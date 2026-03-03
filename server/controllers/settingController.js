@@ -20,11 +20,14 @@ const getSettings = async (req, res, next) => {
 
     res.json({
       success: true,
-      settings: {
-        siteTitle: settings.siteTitle,
-        siteDescription: settings.siteDescription,
-        activeTheme: settings.activeTheme
-      }
+    settings: {
+     siteTitle: settings.siteTitle,
+     siteDescription: settings.siteDescription,
+     activeTheme: settings.activeTheme,
+     contactText: settings.contactText,
+     contactPhone: settings.contactPhone,
+     contactEmail: settings.contactEmail
+  }
     });
   } catch (error) {
     next(error);
@@ -36,7 +39,14 @@ const getSettings = async (req, res, next) => {
  */
 const updateSettings = async (req, res, next) => {
   try {
-    const { siteTitle, siteDescription, activeTheme } = req.body;
+    const { 
+  siteTitle, 
+  siteDescription, 
+  activeTheme,
+  contactText,
+  contactPhone,
+  contactEmail
+} = req.body;
 
     // Get existing settings or create if not exists
     let settings = await Setting.findOne();
@@ -54,6 +64,9 @@ const updateSettings = async (req, res, next) => {
     if (siteTitle !== undefined) updateData.siteTitle = siteTitle;
     if (siteDescription !== undefined) updateData.siteDescription = siteDescription;
     if (activeTheme !== undefined) updateData.activeTheme = activeTheme;
+    if (contactText !== undefined) updateData.contactText = contactText;
+    if (contactPhone !== undefined) updateData.contactPhone = contactPhone;
+    if (contactEmail !== undefined) updateData.contactEmail = contactEmail;
 
     // Update settings
     await settings.update(updateData);

@@ -27,7 +27,6 @@ const Tag = require('./Tag')(sequelize);
 const Comment = require('./Comment')(sequelize);
 const Setting = require('./Setting')(sequelize);
 // sourav
-
 const HomepageSection = require('./HomepageSection')(sequelize, Sequelize.DataTypes);
 const HomepageSectionField = require('./HomepageSectionField')(sequelize, Sequelize.DataTypes);
 

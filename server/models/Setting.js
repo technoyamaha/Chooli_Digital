@@ -21,7 +21,22 @@ module.exports = (sequelize) => {
       type: DataTypes.STRING(100),
       defaultValue: 'default',
       field: 'active_theme'
-    }
+    },
+    contactText: {
+  type: DataTypes.STRING(255),
+  allowNull: true,
+  field: 'contact_text'
+},
+contactPhone: {
+  type: DataTypes.STRING(50),
+  allowNull: true,
+  field: 'contact_phone'
+},
+contactEmail: {
+  type: DataTypes.STRING(150),
+  allowNull: true,
+  field: 'contact_email'
+},
   }, {
     tableName: 'settings',
     timestamps: true,
