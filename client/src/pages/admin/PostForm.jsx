@@ -206,6 +206,7 @@ const PostForm = () => {
       formDataObj.append("file", imageFile);
 
       const data = await mediaService.uploadMedia(formDataObj);
+      
       return data.filePath;
     } catch (err) {
       console.error("Error uploading image:", err);

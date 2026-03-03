@@ -16,8 +16,6 @@ module.exports = {
       idle: 10000
     }
   },
-  
-  
   test: {
     username: process.env.DB_USER || 'root',
     password: process.env.DB_PASSWORD || '',

@@ -1,27 +1,27 @@
 import { useState, useEffect } from 'react';
-import { Link, Outlet } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
+import { Outlet } from 'react-router-dom';
 import api from '../services/api';
+import socialService from '../services/socialService';
+import Header from '../components/layout/Header';
+import Footer from '../components/layout/Footer';
 import styles from './PublicLayout.module.css';
 
 const PublicLayout = () => {
-  const { user, logout } = useAuth();
-  const [pages, setPages] = useState([]);
   const [headerPages, setHeaderPages] = useState([]);
   const [footerPages, setFooterPages] = useState([]);
   const [settings, setSettings] = useState(null);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [socialLinks, setSocialLinks] = useState([]);
 
   useEffect(() => {
     fetchPages();
     fetchSettings();
+    fetchSocialLinks();
   }, []);
 
   const fetchPages = async () => {
     try {
       const response = await api.get('/public/pages');
       const allPages = response.data.pages || [];
-      setPages(allPages);
       
       // Filter pages by menu location
       setHeaderPages(allPages.filter(page => page.menuLocation === 'header'));
@@ -40,58 +40,55 @@ const PublicLayout = () => {
     }
   };
 
+  const fetchSocialLinks = async () => {
+    try {
+      const response = await socialService.getLinks();
+      setSocialLinks(response.socialLinks || []);
+    } catch (err) {
+      console.error('Error fetching social links:', err);
+    }
+  };
+
+  // Transform data for Header component
+  const navigationItems = [
+    { label: 'Home', href: '/' },
+    { label: 'Blog', href: '/blog' },
+    ...headerPages.map(page => ({
+      label: page.title,
+      href: `/page/${page.slug}`
+    }))
+  ];
+
+  // Transform data for Footer component
+  const footerNavigation = footerPages.map(page => ({
+    label: page.title,
+    href: `/page/${page.slug}`
+  }));
+
+  const contactInfo = {
+    address: settings?.address || '',
+    phone: settings?.phone || '812-987-7007',
+    email: settings?.email || 'support@choolidigitalmarketing.com'
+  };
+
+  const transformedSocialLinks = socialLinks.map(link => ({
+    platform: link.platform,
+    url: link.url
+  }));
+
   return (
     <div className={styles.layout}>
-      <header className={`${styles.header} theme-header`}>
-        <div className={styles.container}>
-          <Link to="/" className={styles.logo}>
-            <h1>{settings?.siteTitle || 'ReactPress'}</h1>
-          </Link>
-          
-          <button 
-            className={styles.mobileMenuBtn}
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle menu"
-          >
-            ☰
-          </button>
-
-          <nav className={`${styles.nav} ${mobileMenuOpen ? styles.navOpen : ''}`}>
-            <Link to="/" className={`${styles.navLink} theme-nav-link`} onClick={() => setMobileMenuOpen(false)}>
-              Home
-            </Link>
-            <Link to="/blog" className={`${styles.navLink} theme-nav-link`} onClick={() => setMobileMenuOpen(false)}>
-              Blog
-            </Link>
-            {headerPages.map((page) => (
-              <Link 
-                key={page.id} 
-                to={`/page/${page.slug}`} 
-                className={`${styles.navLink} theme-nav-link`}
-                onClick={() => setMobileMenuOpen(false)}
-              >
-                {page.title}
-              </Link>
-            ))}
-            {user ? (
-              <>
-                {user.role === 'Admin' && (
-                  <Link to="/admin/dashboard" className={`${styles.navLink} theme-nav-link`} onClick={() => setMobileMenuOpen(false)}>
-                    Dashboard
-                  </Link>
-                )}
-                <button onClick={() => { logout(); setMobileMenuOpen(false); }} className={styles.logoutBtn}>
-                  Logout
-                </button>
-              </>
-            ) : (
-              <Link to="/login" className={`${styles.navLink} theme-nav-link`} onClick={() => setMobileMenuOpen(false)}>
-                Login
-              </Link>
-            )}
-          </nav>
-        </div>
-      </header>
+      <Header
+        logo={settings?.logo || 'chooli/public/images/chooli/site-logo.svg'}
+        navigationItems={navigationItems}
+        contactPhone={contactInfo.phone}
+        stickyOnScroll={true}
+        bannerTitle="Chooli Digital Marketing"
+  bannerDescription="Traversing the ups and downs of digital marketing to reach the mountain top together"
+  bannerCtaText="Let's Get Started!"
+  bannerCtaLink="/contact"
+  bannerImage="chooli/public/images/chooli/main-banner.png"
+      />
 
       <main className={styles.main}>
         <div className={styles.container}>
@@ -99,24 +96,13 @@ const PublicLayout = () => {
         </div>
       </main>
 
-      <footer className={`${styles.footer} theme-footer`}>
-        <div className={styles.container}>
-          <p>&copy; {new Date().getFullYear()} {settings?.siteTitle || 'ReactPress'}. All rights reserved.</p>
-          {footerPages.length > 0 && (
-            <div className={styles.footerLinks}>
-              {footerPages.map((page) => (
-                <Link 
-                  key={page.id} 
-                  to={`/page/${page.slug}`} 
-                  className={styles.footerLink}
-                >
-                  {page.title}
-                </Link>
-              ))}
-            </div>
-          )}
-        </div>
-      </footer>
+      <Footer
+        logo={settings?.footerLogo || 'chooli/public/images/chooli/footer-logo.svg'}
+        contactInfo={contactInfo}
+        socialLinks={transformedSocialLinks}
+        footerNavigation={footerNavigation}
+        copyrightText={settings?.copyrightText || 'Designed by Chooli Digital Marketing'}
+      />
     </div>
   );
 };
