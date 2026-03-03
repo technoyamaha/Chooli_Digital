@@ -298,6 +298,10 @@ const updatePost = async (req, res, next) => {
       tagIds
     } = req.body;
 
+    console.log("REQ BODY HEREEEEE---:", req.body);
+
+    console.log("featuredImage  herrere:", featuredImage);
+
     // Find post
     const post = await Post.findByPk(id);
     if (!post) {
@@ -340,7 +344,9 @@ const updatePost = async (req, res, next) => {
       slug: slug !== undefined ? slug : post.slug,
       content: content !== undefined ? content : post.content,
       excerpt: excerpt !== undefined ? excerpt : post.excerpt,
-      featuredImage: featuredImage !== undefined ? featuredImage : post.featuredImage,
+      // sourav
+     featuredImage:typeof featuredImage !== "undefined" ? featuredImage : post.featuredImage,
+      // featuredImage: featuredImage !== undefined ? featuredImage : post.featuredImage,
       status: status !== undefined ? status : post.status,
       metaTitle: metaTitle !== undefined ? metaTitle : post.metaTitle,
       metaDescription: metaDescription !== undefined ? metaDescription : post.metaDescription,
