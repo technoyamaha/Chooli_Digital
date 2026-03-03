@@ -1,0 +1,19 @@
+    # Enable CORS for API requests
+    <IfModule mod_headers.c>
+    Header set Access-Control-Allow-Origin "https://purposeful-yellow-python.147-79-68-79.cpanel.site"
+    Header set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+    Header set Access-Control-Allow-Headers "Content-Type, Authorization"
+    Header set Access-Control-Allow-Credentials "true"
+    </IfModule>
+
+    # Disable mod_security for API
+    <IfModule mod_security.c>
+    SecFilterEngine Off
+    SecFilterScanPOST Off
+    </IfModule>
+
+    # Passenger configuration for Node.js
+    PassengerEnabled on
+    PassengerAppType node
+    PassengerStartupFile server.js
+    PassengerAppRoot /home/chooli/public_html/backend

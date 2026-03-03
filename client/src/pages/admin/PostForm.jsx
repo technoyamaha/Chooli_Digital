@@ -1,0 +1,532 @@
+import { useState, useEffect } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import ReactQuill from "react-quill";
+import "react-quill/dist/quill.snow.css";
+import postService from "../../services/postService";
+import categoryService from "../../services/categoryService";
+import tagService from "../../services/tagService";
+import mediaService from "../../services/mediaService";
+import Button from "../../components/common/Button";
+import Input from "../../components/common/Input";
+import Textarea from "../../components/common/Textarea";
+import Select from "../../components/common/Select";
+import Alert from "../../components/common/Alert";
+import Loading from "../../components/common/Loading";
+import styles from "./PostForm.module.css";
+
+const PostForm = () => {
+  const navigate = useNavigate();
+  const { id } = useParams();
+  const isEditMode = Boolean(id);
+
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const [success, setSuccess] = useState(null);
+  const [categories, setCategories] = useState([]);
+  const [tags, setTags] = useState([]);
+
+  // Form data
+  const [formData, setFormData] = useState({
+    title: "",
+    slug: "",
+    content: "",
+    featuredImage: "",
+    status: "draft",
+    metaTitle: "",
+    metaDescription: "",
+    // sourav
+    keywords: [],
+    categoryIds: [],
+    tagIds: [],
+  });
+
+  // Image upload state
+  const [imageFile, setImageFile] = useState(null);
+  const [imagePreview, setImagePreview] = useState(null);
+  const [uploadingImage, setUploadingImage] = useState(false);
+
+  // sourav
+  const [keywordInput, setKeywordInput] = useState("");
+
+  // Validation errors
+  const [errors, setErrors] = useState({});
+
+  useEffect(() => {
+    fetchCategoriesAndTags();
+    if (isEditMode) {
+      fetchPost();
+    }
+  }, [id]);
+
+  // sourav
+  const handleAddKeyword = () => {
+    const value = keywordInput.trim();
+
+    if (!value) return;
+
+    if (!formData.keywords.includes(value)) {
+      setFormData((prev) => ({
+        ...prev,
+        keywords: [...prev.keywords, value],
+      }));
+    }
+
+    setKeywordInput("");
+  };
+
+  const handleRemoveKeyword = (keyword) => {
+    setFormData((prev) => ({
+      ...prev,
+      keywords: prev.keywords.filter((k) => k !== keyword),
+    }));
+  };
+
+  const fetchCategoriesAndTags = async () => {
+    try {
+      const [categoriesData, tagsData] = await Promise.all([
+        categoryService.getAllCategories(),
+        tagService.getAllTags(),
+      ]);
+      setCategories(categoriesData.categories || []);
+      setTags(tagsData.tags || []);
+    } catch (err) {
+      console.error("Error fetching categories/tags:", err);
+      setError("Failed to load categories and tags");
+    }
+  };
+
+  const fetchPost = async () => {
+    try {
+      setLoading(true);
+      const data = await postService.getPostById(id);
+      const post = data.post;
+
+      setFormData({
+        title: post.title || "",
+        slug: post.slug || "",
+        content: post.content || "",
+        featuredImage: post.featuredImage || "",
+        status: post.status || "draft",
+        metaTitle: post.metaTitle || "",
+        metaDescription: post.metaDescription || "",
+
+        // categoryIds: post.Categories?.map((cat) => cat.id) || [],
+        // tagIds: post.Tags?.map((tag) => tag.id) || [],
+        // sourav
+        categoryIds: post.categories?.map(cat => cat.id) || [],
+        tagIds: post.tags?.map(tag => tag.id) || [],
+        keywords: post.keywords ? post.keywords.split(',') : [],
+      });
+
+      if (post.featuredImage) {
+        setImagePreview(post.featuredImage);
+      }
+    } catch (err) {
+      console.error("Error fetching post:", err);
+      setError("Failed to load post");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const generateSlug = (title) => {
+    return title
+      .toLowerCase()
+      .trim()
+      .replace(/[^\w\s-]/g, "")
+      .replace(/\s+/g, "-")
+      .replace(/-+/g, "-");
+  };
+
+  const handleTitleBlur = () => {
+    if (formData.title && !formData.slug) {
+      setFormData((prev) => ({
+        ...prev,
+        slug: generateSlug(prev.title),
+      }));
+    }
+  };
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+    // Clear error for this field
+    if (errors[name]) {
+      setErrors((prev) => ({ ...prev, [name]: null }));
+    }
+  };
+
+  const handleContentChange = (value) => {
+    setFormData((prev) => ({
+      ...prev,
+      content: value,
+    }));
+  };
+
+  const handleCategoryChange = (categoryId) => {
+    setFormData((prev) => {
+      const categoryIds = prev.categoryIds.includes(categoryId)
+        ? prev.categoryIds.filter((id) => id !== categoryId)
+        : [...prev.categoryIds, categoryId];
+      return { ...prev, categoryIds };
+    });
+  };
+
+  const handleTagChange = (tagId) => {
+    setFormData((prev) => {
+      const tagIds = prev.tagIds.includes(tagId)
+        ? prev.tagIds.filter((id) => id !== tagId)
+        : [...prev.tagIds, tagId];
+      return { ...prev, tagIds };
+    });
+  };
+
+  const handleImageChange = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      setImageFile(file);
+      // Create preview
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setImagePreview(reader.result);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const uploadImage = async () => {
+    if (!imageFile) return formData.featuredImage;
+
+    try {
+      setUploadingImage(true);
+      const formDataObj = new FormData();
+      formDataObj.append("file", imageFile);
+
+      const data = await mediaService.uploadMedia(formDataObj);
+      return data.filePath;
+    } catch (err) {
+      console.error("Error uploading image:", err);
+      throw new Error("Failed to upload image");
+    } finally {
+      setUploadingImage(false);
+    }
+  };
+
+  const validateForm = () => {
+    const newErrors = {};
+
+    if (!formData.title.trim()) {
+      newErrors.title = "Title is required";
+    }
+
+    if (!formData.slug.trim()) {
+      newErrors.slug = "Slug is required";
+    } else if (!/^[a-z0-9-]+$/.test(formData.slug)) {
+      newErrors.slug =
+        "Slug can only contain lowercase letters, numbers, and hyphens";
+    }
+
+    if (!formData.content.trim() || formData.content === "<p><br></p>") {
+      newErrors.content = "Content is required";
+    }
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    if (!validateForm()) {
+      setError("Please fix the validation errors");
+      return;
+    }
+
+    try {
+      setLoading(true);
+      setError(null);
+
+      // Upload image if there's a new one
+      let featuredImage = formData.featuredImage;
+      if (imageFile) {
+        featuredImage = await uploadImage();
+      }
+
+      const postData = {
+        ...formData,
+        featuredImage,
+        keywords: formData.keywords.join(','),
+      };
+
+      if (isEditMode) {
+        await postService.updatePost(id, postData);
+        setSuccess("Post updated successfully");
+      } else {
+        await postService.createPost(postData);
+        setSuccess("Post created successfully");
+      }
+
+      setTimeout(() => {
+        navigate("/admin/posts");
+      }, 1500);
+    } catch (err) {
+      console.error("Error saving post:", err);
+      setError(err.response?.data?.message || "Failed to save post");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const quillModules = {
+    toolbar: [
+      [{ header: [1, 2, 3, false] }],
+      ["bold", "italic", "underline", "strike"],
+      [{ list: "ordered" }, { list: "bullet" }],
+      ["link", "image"],
+      ["clean"],
+    ],
+  };
+
+  if (loading && isEditMode) {
+    return (
+      <div className={styles.container}>
+        <Loading text="Loading post..." />
+      </div>
+    );
+  }
+
+  return (
+    <div className={styles.container}>
+      <div className={styles.header}>
+        <h1>{isEditMode ? "Edit Post" : "Create New Post"}</h1>
+        <Button variant="secondary" onClick={() => navigate("/admin/posts")}>
+          Back to Posts
+        </Button>
+      </div>
+
+      {error && (
+        <Alert type="error" message={error} onClose={() => setError(null)} />
+      )}
+      {success && (
+        <Alert
+          type="success"
+          message={success}
+          onClose={() => setSuccess(null)}
+          autoClose={true}
+          duration={3000}
+        />
+      )}
+
+      <form onSubmit={handleSubmit} className={styles.form}>
+        <div className={styles.mainContent}>
+          <div className={styles.formGroup}>
+            <label htmlFor="title">
+              Title <span className={styles.required}>*</span>
+            </label>
+            <Input
+              id="title"
+              name="title"
+              value={formData.title}
+              onChange={handleInputChange}
+              onBlur={handleTitleBlur}
+              placeholder="Enter post title"
+              error={errors.title}
+            />
+          </div>
+
+          <div className={styles.formGroup}>
+            <label htmlFor="slug">
+              Slug <span className={styles.required}>*</span>
+            </label>
+            <Input
+              id="slug"
+              name="slug"
+              value={formData.slug}
+              onChange={handleInputChange}
+              placeholder="post-url-slug"
+              error={errors.slug}
+            />
+            <small className={styles.hint}>
+              URL-friendly version of the title. Auto-generated from title if
+              left empty.
+            </small>
+          </div>
+
+          <div className={styles.formGroup}>
+            <label htmlFor="content">
+              Content <span className={styles.required}>*</span>
+            </label>
+            <ReactQuill
+              theme="snow"
+              value={formData.content}
+              onChange={handleContentChange}
+              modules={quillModules}
+              className={errors.content ? styles.quillError : ""}
+            />
+            {errors.content && (
+              <span className={styles.error}>{errors.content}</span>
+            )}
+          </div>
+
+          <div className={styles.formGroup}>
+            <label htmlFor="metaTitle">Meta Title (SEO)</label>
+            <Input
+              id="metaTitle"
+              name="metaTitle"
+              value={formData.metaTitle}
+              onChange={handleInputChange}
+              placeholder="SEO title (defaults to post title)"
+            />
+          </div>
+
+          <div className={styles.formGroup}>
+            <label htmlFor="metaDescription">Meta Description (SEO)</label>
+            <Textarea
+              id="metaDescription"
+              name="metaDescription"
+              value={formData.metaDescription}
+              onChange={handleInputChange}
+              placeholder="SEO description (max 160 characters)"
+              rows={3}
+            />
+          </div>
+
+          <div className={styles.formGroup}>
+            <label>Keywords (SEO)</label>
+
+            <div className={styles.keywordInputWrapper}>
+              <input
+                type="text"
+                value={keywordInput}
+                onChange={(e) => setKeywordInput(e.target.value)}
+                placeholder="Enter keyword.."
+                className={styles.input}
+              />
+
+              <button
+  type="button"
+  className={styles.addKeywordBtn}
+  onClick={handleAddKeyword}
+>
+  Add
+</button>
+            </div>
+
+            <div className={styles.keywordList}>
+              {formData.keywords.map((keyword) => (
+                <span key={keyword} className={styles.keywordTag}>
+                  {keyword}
+                  <button
+                    type="button"
+                    onClick={() => handleRemoveKeyword(keyword)}
+                  >
+                    ×
+                  </button>
+                </span>
+              ))}
+            </div>
+
+            <small className={styles.hint}>
+              Press Add to include keywords for SEO.
+            </small>
+          </div>
+
+        </div>
+
+        <div className={styles.sidebar}>
+          <div className={styles.sidebarSection}>
+            <h3>Publish</h3>
+            <div className={styles.formGroup}>
+              <label htmlFor="status">Status</label>
+              <select
+                id="status"
+                name="status"
+                value={formData.status}
+                onChange={handleInputChange}
+                className={styles.select}
+              >
+                <option value="draft">Draft</option>
+                <option value="published">Published</option>
+              </select>
+            </div>
+            <div className={styles.formActions}>
+              <Button type="submit" disabled={loading || uploadingImage}>
+                {loading
+                  ? "Saving..."
+                  : isEditMode
+                    ? "Update Post"
+                    : "Create Post"}
+              </Button>
+            </div>
+          </div>
+
+          <div className={styles.sidebarSection}>
+            <h3>Featured Image</h3>
+            <div className={styles.imageUpload}>
+              <input
+                type="file"
+                accept="image/*"
+                onChange={handleImageChange}
+                className={styles.fileInput}
+                id="featured-image"
+              />
+              <label htmlFor="featured-image" className={styles.fileLabel}>
+                Choose Image
+              </label>
+              {imagePreview && (
+                <div className={styles.imagePreview}>
+                  <img src={imagePreview} alt="Preview" />
+                </div>
+              )}
+            </div>
+          </div>
+
+          <div className={styles.sidebarSection}>
+            <h3>Categories</h3>
+            <div className={styles.checkboxGroup}>
+              {categories.length === 0 ? (
+                <p className={styles.emptyMessage}>No categories available</p>
+              ) : (
+                categories.map((category) => (
+                  <label key={category.id} className={styles.checkbox}>
+                    <input
+                      type="checkbox"
+                      checked={formData.categoryIds.includes(category.id)}
+                      onChange={() => handleCategoryChange(category.id)}
+                    />
+                    <span>{category.name}</span>
+                  </label>
+                ))
+              )}
+            </div>
+          </div>
+
+          <div className={styles.sidebarSection}>
+            <h3>Tags</h3>
+            <div className={styles.checkboxGroup}>
+              {tags.length === 0 ? (
+                <p className={styles.emptyMessage}>No tags available</p>
+              ) : (
+                tags.map((tag) => (
+                  <label key={tag.id} className={styles.checkbox}>
+                    <input
+                      type="checkbox"
+                      checked={formData.tagIds.includes(tag.id)}
+                      onChange={() => handleTagChange(tag.id)}
+                    />
+                    <span>{tag.name}</span>
+                  </label>
+                ))
+              )}
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  );
+};
+
+export default PostForm;

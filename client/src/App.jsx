@@ -1,0 +1,115 @@
+import { useEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { AuthProvider } from './context/AuthContext';
+import { Login, Register } from './pages/auth';
+import { Home, BlogList, SinglePost, SinglePage, CategoryPosts } from './pages/public';
+import {
+  Dashboard,
+  // sourav 
+  Homepage,
+  PostList,
+  PageList,
+  CategoryList,
+  TagList,
+  CommentList,
+  UserList,
+  MediaManager,
+  Settings,
+  SocialSettings,
+} from './pages/admin';
+import PostForm from './pages/admin/PostForm';
+import PageForm from './pages/admin/PageForm';
+import CategoryForm from './pages/admin/CategoryForm';
+import TagForm from './pages/admin/TagForm';
+import UserForm from './pages/admin/UserForm';
+import AdminLayout from './layouts/AdminLayout';
+import PublicLayout from './layouts/PublicLayout';
+import ProtectedRoute from './components/common/ProtectedRoute';
+import { loadTheme } from './utils/themeLoader';
+import settingService from './services/settingService';
+
+function App() {
+  // Load active theme from settings on app initialization
+  useEffect(() => {
+    const initializeTheme = async () => {
+      try {
+        // Fetch settings from API
+        const response = await settingService.getSettings();
+        const activeTheme = response.settings?.activeTheme || 'default';
+        
+        // Load the active theme
+        await loadTheme(activeTheme);
+      } catch (error) {
+        // If settings fetch fails, fall back to default theme
+        console.error('Failed to fetch settings, using default theme:', error);
+        await loadTheme('default');
+      }
+    };
+
+    initializeTheme();
+  }, []);
+
+  return (
+    <Router basename="/chooli">
+      <AuthProvider>
+        <Routes>
+          {/* Public routes with PublicLayout */}
+          <Route element={<PublicLayout />}>
+            <Route path="/" element={<Home />} />
+            <Route path="/blog" element={<BlogList />} />
+            <Route path="/post/:slug" element={<SinglePost />} />
+            <Route path="/page/:slug" element={<SinglePage />} />
+            <Route path="/category/:slug" element={<CategoryPosts />} />
+          </Route>
+
+          {/* Authentication routes (no layout) */}
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+
+          {/* Admin routes - Admin only */}
+          <Route
+            path="/admin"
+            element={
+              <ProtectedRoute allowedRoles={['Admin']}>
+                <AdminLayout />
+              </ProtectedRoute>
+            }
+          >
+            <Route index element={<Navigate to="/admin/dashboard" replace />} />
+            <Route path="dashboard" element={<Dashboard />} />
+            <Route path="posts" element={<PostList />} />
+            <Route path="posts/new" element={<PostForm />} />
+            <Route path="posts/edit/:id" element={<PostForm />} />
+            <Route path="pages" element={<PageList />} />
+            <Route path="pages/new" element={<PageForm />} />
+            <Route path="pages/edit/:id" element={<PageForm />} />
+            <Route path="categories" element={<CategoryList />} />
+            <Route path="categories/new" element={<CategoryForm />} />
+            <Route path="categories/edit/:id" element={<CategoryForm />} />
+            <Route path="tags" element={<TagList />} />
+            <Route path="tags/new" element={<TagForm />} />
+            <Route path="tags/edit/:id" element={<TagForm />} />
+            <Route path="comments" element={<CommentList />} />
+            <Route path="media" element={<MediaManager />} />
+            <Route path="settings" element={<Settings />} />
+            {/* sourav 02-03-2026 */}
+            <Route path="/admin/settings/social" element={<SocialSettings />} />
+            <Route path="users" element={<UserList />} />
+            <Route path="users/new" element={<UserForm />} />
+            <Route path="users/edit/:id" element={<UserForm />} />
+            {/* sourav 27-02-2026 */}
+            <Route path="home" element={<Homepage />} />
+
+           
+
+          </Route>
+
+          {/* Catch all - redirect to home */}
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </AuthProvider>
+    </Router>
+  );
+}
+
+export default App;

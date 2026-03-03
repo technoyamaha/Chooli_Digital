@@ -1,0 +1,374 @@
+/* 
+ * ReactPress Default Theme
+ * This theme provides a clean, modern design for the public website
+ * with full responsive support and accessibility features.
+ */
+
+:root {
+  /* Theme Colors - Primary Palette */
+  --theme-primary: #3498db;
+  --theme-primary-dark: #2980b9;
+  --theme-primary-light: #5dade2;
+  --theme-secondary: #2c3e50;
+  --theme-secondary-dark: #1a252f;
+  --theme-secondary-light: #34495e;
+  
+  /* Theme Colors - Accent */
+  --theme-accent: #e74c3c;
+  --theme-accent-dark: #c0392b;
+  --theme-accent-light: #ec7063;
+  
+  /* Theme Colors - Neutral */
+  --theme-background: #f8f9fa;
+  --theme-surface: #ffffff;
+  --theme-border: #e0e0e0;
+  --theme-divider: #dee2e6;
+  
+  /* Theme Colors - Text */
+  --theme-text-primary: #2c3e50;
+  --theme-text-secondary: #7f8c8d;
+  --theme-text-muted: #95a5a6;
+  --theme-text-inverse: #ffffff;
+  
+  /* Theme Colors - Status */
+  --theme-success: #27ae60;
+  --theme-success-light: #2ecc71;
+  --theme-warning: #f39c12;
+  --theme-warning-light: #f1c40f;
+  --theme-error: #e74c3c;
+  --theme-error-light: #ec7063;
+  --theme-info: #3498db;
+  --theme-info-light: #5dade2;
+  
+  /* Typography - Font Families */
+  --theme-font-primary: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  --theme-font-heading: 'Georgia', 'Times New Roman', serif;
+  --theme-font-mono: 'Courier New', Consolas, Monaco, monospace;
+  
+  /* Typography - Font Sizes */
+  --theme-font-size-xs: 0.75rem;    /* 12px */
+  --theme-font-size-sm: 0.875rem;   /* 14px */
+  --theme-font-size-base: 1rem;     /* 16px */
+  --theme-font-size-lg: 1.125rem;   /* 18px */
+  --theme-font-size-xl: 1.25rem;    /* 20px */
+  --theme-font-size-2xl: 1.5rem;    /* 24px */
+  --theme-font-size-3xl: 1.875rem;  /* 30px */
+  --theme-font-size-4xl: 2.25rem;   /* 36px */
+  --theme-font-size-5xl: 3rem;      /* 48px */
+  
+  /* Typography - Line Heights */
+  --theme-line-height-tight: 1.25;
+  --theme-line-height-normal: 1.5;
+  --theme-line-height-relaxed: 1.75;
+  --theme-line-height-loose: 2;
+  
+  /* Typography - Font Weights */
+  --theme-font-weight-light: 300;
+  --theme-font-weight-normal: 400;
+  --theme-font-weight-medium: 500;
+  --theme-font-weight-semibold: 600;
+  --theme-font-weight-bold: 700;
+  
+  /* Spacing Scale */
+  --theme-space-0: 0;
+  --theme-space-1: 0.25rem;   /* 4px */
+  --theme-space-2: 0.5rem;    /* 8px */
+  --theme-space-3: 0.75rem;   /* 12px */
+  --theme-space-4: 1rem;      /* 16px */
+  --theme-space-5: 1.25rem;   /* 20px */
+  --theme-space-6: 1.5rem;    /* 24px */
+  --theme-space-8: 2rem;      /* 32px */
+  --theme-space-10: 2.5rem;   /* 40px */
+  --theme-space-12: 3rem;     /* 48px */
+  --theme-space-16: 4rem;     /* 64px */
+  --theme-space-20: 5rem;     /* 80px */
+  
+  /* Border Radius */
+  --theme-radius-none: 0;
+  --theme-radius-sm: 0.25rem;
+  --theme-radius-base: 0.375rem;
+  --theme-radius-md: 0.5rem;
+  --theme-radius-lg: 0.75rem;
+  --theme-radius-xl: 1rem;
+  --theme-radius-full: 9999px;
+  
+  /* Shadows */
+  --theme-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --theme-shadow-base: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  --theme-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --theme-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --theme-shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  --theme-shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  
+  /* Transitions */
+  --theme-transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --theme-transition-base: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  --theme-transition-slow: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  
+  /* Layout */
+  --theme-container-max-width: 1200px;
+  --theme-container-padding: 1.5rem;
+  --theme-header-height: 70px;
+  --theme-footer-height: auto;
+  
+  /* Z-Index Scale */
+  --theme-z-dropdown: 1000;
+  --theme-z-sticky: 1020;
+  --theme-z-fixed: 1030;
+  --theme-z-modal-backdrop: 1040;
+  --theme-z-modal: 1050;
+  --theme-z-popover: 1060;
+  --theme-z-tooltip: 1070;
+}
+
+/* Theme-specific component styles */
+
+/* Header Styling */
+.theme-header {
+  background: linear-gradient(135deg, var(--theme-secondary) 0%, var(--theme-secondary-light) 100%);
+  box-shadow: var(--theme-shadow-md);
+  position: sticky;
+  top: 0;
+  z-index: var(--theme-z-sticky);
+}
+
+/* Navigation Links */
+.theme-nav-link {
+  color: var(--theme-text-inverse);
+  font-weight: var(--theme-font-weight-medium);
+  transition: all var(--theme-transition-base);
+  position: relative;
+}
+
+.theme-nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--theme-primary);
+  transition: width var(--theme-transition-base);
+}
+
+.theme-nav-link:hover::after {
+  width: 100%;
+}
+
+/* Post Cards */
+.theme-post-card {
+  background: var(--theme-surface);
+  border-radius: var(--theme-radius-lg);
+  box-shadow: var(--theme-shadow-base);
+  transition: all var(--theme-transition-base);
+  overflow: hidden;
+}
+
+.theme-post-card:hover {
+  box-shadow: var(--theme-shadow-lg);
+  transform: translateY(-2px);
+}
+
+/* Buttons */
+.theme-btn-primary {
+  background-color: var(--theme-primary);
+  color: var(--theme-text-inverse);
+  border: none;
+  padding: var(--theme-space-3) var(--theme-space-6);
+  border-radius: var(--theme-radius-base);
+  font-weight: var(--theme-font-weight-medium);
+  cursor: pointer;
+  transition: all var(--theme-transition-base);
+}
+
+.theme-btn-primary:hover {
+  background-color: var(--theme-primary-dark);
+  box-shadow: var(--theme-shadow-md);
+}
+
+.theme-btn-secondary {
+  background-color: var(--theme-secondary);
+  color: var(--theme-text-inverse);
+  border: none;
+  padding: var(--theme-space-3) var(--theme-space-6);
+  border-radius: var(--theme-radius-base);
+  font-weight: var(--theme-font-weight-medium);
+  cursor: pointer;
+  transition: all var(--theme-transition-base);
+}
+
+.theme-btn-secondary:hover {
+  background-color: var(--theme-secondary-dark);
+}
+
+/* Category Tags */
+.theme-category-tag {
+  background-color: var(--theme-primary);
+  color: var(--theme-text-inverse);
+  padding: var(--theme-space-2) var(--theme-space-4);
+  border-radius: var(--theme-radius-base);
+  font-size: var(--theme-font-size-sm);
+  font-weight: var(--theme-font-weight-medium);
+  text-decoration: none;
+  transition: all var(--theme-transition-base);
+  display: inline-block;
+}
+
+.theme-category-tag:hover {
+  background-color: var(--theme-primary-dark);
+  transform: translateY(-1px);
+}
+
+/* Content Typography */
+.theme-content {
+  font-size: var(--theme-font-size-lg);
+  line-height: var(--theme-line-height-relaxed);
+  color: var(--theme-text-primary);
+}
+
+.theme-content h1,
+.theme-content h2,
+.theme-content h3,
+.theme-content h4,
+.theme-content h5,
+.theme-content h6 {
+  font-family: var(--theme-font-heading);
+  color: var(--theme-text-primary);
+  margin-top: var(--theme-space-8);
+  margin-bottom: var(--theme-space-4);
+  line-height: var(--theme-line-height-tight);
+}
+
+.theme-content h1 { font-size: var(--theme-font-size-4xl); }
+.theme-content h2 { font-size: var(--theme-font-size-3xl); }
+.theme-content h3 { font-size: var(--theme-font-size-2xl); }
+.theme-content h4 { font-size: var(--theme-font-size-xl); }
+.theme-content h5 { font-size: var(--theme-font-size-lg); }
+.theme-content h6 { font-size: var(--theme-font-size-base); }
+
+.theme-content p {
+  margin-bottom: var(--theme-space-4);
+}
+
+.theme-content a {
+  color: var(--theme-primary);
+  text-decoration: underline;
+  transition: color var(--theme-transition-base);
+}
+
+.theme-content a:hover {
+  color: var(--theme-primary-dark);
+}
+
+.theme-content blockquote {
+  border-left: 4px solid var(--theme-primary);
+  padding-left: var(--theme-space-6);
+  margin: var(--theme-space-6) 0;
+  color: var(--theme-text-secondary);
+  font-style: italic;
+  background-color: var(--theme-background);
+  padding: var(--theme-space-4) var(--theme-space-6);
+  border-radius: var(--theme-radius-base);
+}
+
+.theme-content code {
+  background-color: var(--theme-background);
+  padding: var(--theme-space-1) var(--theme-space-2);
+  border-radius: var(--theme-radius-sm);
+  font-family: var(--theme-font-mono);
+  font-size: 0.9em;
+  color: var(--theme-accent);
+}
+
+.theme-content pre {
+  background-color: var(--theme-secondary);
+  color: var(--theme-text-inverse);
+  padding: var(--theme-space-6);
+  border-radius: var(--theme-radius-md);
+  overflow-x: auto;
+  margin: var(--theme-space-6) 0;
+}
+
+.theme-content pre code {
+  background: none;
+  padding: 0;
+  color: inherit;
+}
+
+/* Footer */
+.theme-footer {
+  background: linear-gradient(135deg, var(--theme-secondary-light) 0%, var(--theme-secondary) 100%);
+  color: var(--theme-text-inverse);
+  padding: var(--theme-space-12) 0;
+  margin-top: auto;
+}
+
+/* Responsive Design - Mobile First */
+
+/* Small devices (landscape phones, 640px and up) */
+@media (min-width: 640px) {
+  :root {
+    --theme-container-padding: 2rem;
+  }
+}
+
+/* Medium devices (tablets, 768px and up) */
+@media (min-width: 768px) {
+  :root {
+    --theme-font-size-4xl: 2.5rem;    /* 40px */
+    --theme-font-size-5xl: 3.5rem;    /* 56px */
+  }
+  
+  .theme-post-card {
+    display: flex;
+  }
+}
+
+/* Large devices (desktops, 1024px and up) */
+@media (min-width: 1024px) {
+  :root {
+    --theme-container-padding: 2.5rem;
+  }
+}
+
+/* Extra large devices (large desktops, 1280px and up) */
+@media (min-width: 1280px) {
+  :root {
+    --theme-container-max-width: 1280px;
+  }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+  .theme-btn-primary,
+  .theme-btn-secondary,
+  .theme-category-tag,
+  .theme-nav-link {
+    min-height: 44px;
+    min-width: 44px;
+    padding: var(--theme-space-4) var(--theme-space-6);
+  }
+}
+
+/* Reduced motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Dark mode support (optional, for future enhancement) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --theme-background: #1a1a1a;
+    --theme-surface: #2d2d2d;
+    --theme-text-primary: #e0e0e0;
+    --theme-text-secondary: #b0b0b0;
+    --theme-border: #404040;
+  }
+}

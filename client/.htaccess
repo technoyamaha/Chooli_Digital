@@ -1,0 +1,39 @@
+# Disable mod_security if causing 428 errors
+<IfModule mod_security.c>
+  SecFilterEngine Off
+  SecFilterScanPOST Off
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /chooli/
+  
+  # Allow static assets (CSS, JS, images, fonts) - must come first
+  RewriteCond %{REQUEST_FILENAME} -f
+  RewriteRule ^ - [L]
+  
+  # Proxy API requests to backend (adjust the domain to your actual domain)
+  RewriteCond %{REQUEST_URI} ^/chooli/api/
+  RewriteRule ^api/(.*)$ https://purposeful-yellow-python.147-79-68-79.cpanel.site/backend/api/$1 [P,L]
+  
+  # React Router - serve index.html for all routes
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+# Allow access to assets and disable caching issues
+<FilesMatch "\.(css|js|jpg|jpeg|png|gif|svg|woff|woff2|ttf|eot|ico)$">
+  <IfModule mod_headers.c>
+    Header set Cache-Control "public, max-age=31536000"
+  </IfModule>
+  Order allow,deny
+  Allow from all
+</FilesMatch>
+
+# Ensure proper MIME types
+<IfModule mod_mime.c>
+  AddType text/css .css
+  AddType application/javascript .js
+  AddType image/svg+xml .svg
+</IfModule>

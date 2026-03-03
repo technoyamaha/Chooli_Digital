@@ -1,0 +1,12 @@
+RewriteEngine On
+
+# Enable CORS
+Header set Access-Control-Allow-Origin "https://purposeful-yellow-python.147-79-68-79.cpanel.site"
+Header set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+Header set Access-Control-Allow-Headers "Content-Type, Authorization"
+Header set Access-Control-Allow-Credentials "true"
+
+# Proxy all requests to Node.js app running on port 5001
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ http://localhost:5001/$1 [P,L]
