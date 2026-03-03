@@ -1,0 +1,77 @@
+const { Setting } = require('../models');
+const { isRequired } = require('../utils/validators');
+
+/**
+ * Get settings (returns site configuration)
+ */
+const getSettings = async (req, res, next) => {
+  try {
+    // Settings table should have only one row (singleton pattern)
+    let settings = await Setting.findOne();
+
+    // If no settings exist, create default settings
+    if (!settings) {
+      settings = await Setting.create({
+        siteTitle: 'ReactPress',
+        siteDescription: 'A modern CMS built with React and Node.js',
+        activeTheme: 'default'
+      });
+    }
+
+    res.json({
+      success: true,
+      settings: {
+        siteTitle: settings.siteTitle,
+        siteDescription: settings.siteDescription,
+        activeTheme: settings.activeTheme
+      }
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+/**
+ * Update settings (Admin only)
+ */
+const updateSettings = async (req, res, next) => {
+  try {
+    const { siteTitle, siteDescription, activeTheme } = req.body;
+
+    // Get existing settings or create if not exists
+    let settings = await Setting.findOne();
+    
+    if (!settings) {
+      settings = await Setting.create({
+        siteTitle: 'ReactPress',
+        siteDescription: '',
+        activeTheme: 'default'
+      });
+    }
+
+    // Prepare update data
+    const updateData = {};
+    if (siteTitle !== undefined) updateData.siteTitle = siteTitle;
+    if (siteDescription !== undefined) updateData.siteDescription = siteDescription;
+    if (activeTheme !== undefined) updateData.activeTheme = activeTheme;
+
+    // Update settings
+    await settings.update(updateData);
+
+    res.json({
+      success: true,
+      settings: {
+        siteTitle: settings.siteTitle,
+        siteDescription: settings.siteDescription,
+        activeTheme: settings.activeTheme
+      }
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+module.exports = {
+  getSettings,
+  updateSettings
+};

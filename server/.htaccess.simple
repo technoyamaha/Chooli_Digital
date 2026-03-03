@@ -1,0 +1,10 @@
+# Simple .htaccess for cPanel Node.js App
+# If you're using cPanel's Node.js App Manager, you might not need this file at all
+# Try deleting the .htaccess file completely and let cPanel handle it
+
+# If you need CORS headers, add this:
+<IfModule mod_headers.c>
+  Header set Access-Control-Allow-Origin "*"
+  Header set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+  Header set Access-Control-Allow-Headers "Content-Type, Authorization"
+</IfModule>

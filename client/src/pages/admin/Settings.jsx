@@ -1,0 +1,213 @@
+import { useState, useEffect } from 'react';
+import { useAuth } from '../../context/AuthContext';
+import { useNavigate } from 'react-router-dom';
+import settingService from '../../services/settingService';
+import { loadTheme } from '../../utils/themeLoader';
+import Button from '../../components/common/Button';
+import Input from '../../components/common/Input';
+import Textarea from '../../components/common/Textarea';
+import Alert from '../../components/common/Alert';
+import Loading from '../../components/common/Loading';
+import styles from './Settings.module.css';
+
+const Settings = () => {
+  const { user } = useAuth();
+  const navigate = useNavigate();
+
+  const [formData, setFormData] = useState({
+    siteTitle: '',
+    siteDescription: '',
+    activeTheme: 'default',
+  });
+
+  const [errors, setErrors] = useState({});
+  const [loading, setLoading] = useState(false);
+  const [fetchLoading, setFetchLoading] = useState(true);
+  const [error, setError] = useState('');
+  const [success, setSuccess] = useState('');
+
+  // Check if user is Admin
+  useEffect(() => {
+    if (user && user.role !== 'Admin') {
+      navigate('/admin/dashboard');
+    }
+  }, [user, navigate]);
+
+  useEffect(() => {
+    fetchSettings();
+  }, []);
+
+  const fetchSettings = async () => {
+    try {
+      setFetchLoading(true);
+      const data = await settingService.getSettings();
+      
+      if (data.settings) {
+        setFormData({
+          siteTitle: data.settings.siteTitle || '',
+          siteDescription: data.settings.siteDescription || '',
+          activeTheme: data.settings.activeTheme || 'default',
+        });
+      }
+    } catch (err) {
+      setError(err.response?.data?.message || 'Failed to fetch settings');
+    } finally {
+      setFetchLoading(false);
+    }
+  };
+
+  const handleChange = (field, value) => {
+    setFormData((prev) => ({
+      ...prev,
+      [field]: value,
+    }));
+    
+    // Clear error for this field
+    if (errors[field]) {
+      setErrors((prev) => ({
+        ...prev,
+        [field]: '',
+      }));
+    }
+  };
+
+  const validateForm = () => {
+    const newErrors = {};
+
+    if (!formData.siteTitle.trim()) {
+      newErrors.siteTitle = 'Site title is required';
+    }
+
+    if (!formData.activeTheme.trim()) {
+      newErrors.activeTheme = 'Active theme is required';
+    }
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    
+    if (!validateForm()) {
+      return;
+    }
+
+    try {
+      setLoading(true);
+      setError('');
+      setSuccess('');
+
+      const settingsData = {
+        siteTitle: formData.siteTitle.trim(),
+        siteDescription: formData.siteDescription.trim(),
+        activeTheme: formData.activeTheme.trim(),
+      };
+
+      await settingService.updateSettings(settingsData);
+      
+      // Apply the new theme immediately (don't fail if theme loading fails)
+      try {
+        await loadTheme(settingsData.activeTheme);
+      } catch (themeError) {
+        console.error('Failed to load theme:', themeError);
+        // Continue - settings were saved successfully even if theme loading failed
+      }
+      
+      setSuccess('Settings updated successfully');
+    } catch (err) {
+      setError(err.response?.data?.message || 'Failed to update settings');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  if (fetchLoading) {
+    return (
+      <div className={styles.container}>
+        <h1>Settings</h1>
+        <Loading text="Loading settings..." />
+      </div>
+    );
+  }
+
+  return (
+    <div className={styles.settings}>
+      <div className={styles.header}>
+        <h1>Site Settings</h1>
+      </div>
+
+      {error && <Alert type="error" message={error} onClose={() => setError('')} />}
+      {success && <Alert type="success" message={success} onClose={() => setSuccess('')} autoClose={true} duration={3000} />}
+
+      <form onSubmit={handleSubmit} className={styles.form}>
+        <div className={styles.formContent}>
+          <div className={styles.formGroup}>
+            <label htmlFor="siteTitle">
+              Site Title <span className={styles.required}>*</span>
+            </label>
+            <Input
+              id="siteTitle"
+              type="text"
+              value={formData.siteTitle}
+              onChange={(e) => handleChange('siteTitle', e.target.value)}
+              error={errors.siteTitle}
+              placeholder="Enter site title"
+            />
+            <small className={styles.hint}>
+              The name of your website
+            </small>
+          </div>
+
+          <div className={styles.formGroup}>
+            <label htmlFor="siteDescription">
+              Site Description
+            </label>
+            <Textarea
+              id="siteDescription"
+              value={formData.siteDescription}
+              onChange={(e) => handleChange('siteDescription', e.target.value)}
+              error={errors.siteDescription}
+              placeholder="Enter site description"
+              rows={4}
+            />
+            <small className={styles.hint}>
+              A brief description of your website
+            </small>
+          </div>
+
+          <div className={styles.formGroup}>
+            <label htmlFor="activeTheme">
+              Active Theme <span className={styles.required}>*</span>
+            </label>
+            <select
+              id="activeTheme"
+              value={formData.activeTheme}
+              onChange={(e) => handleChange('activeTheme', e.target.value)}
+              className={errors.activeTheme ? styles.selectError : ''}
+            >
+              <option value="default">Default</option>
+              <option value="dark">Dark</option>
+              <option value="light">Light</option>
+            </select>
+            {errors.activeTheme && <span className={styles.error}>{errors.activeTheme}</span>}
+            <small className={styles.hint}>
+              Choose the visual theme for your public website
+            </small>
+          </div>
+
+          <div className={styles.formActions}>
+            <Button
+              type="submit"
+              disabled={loading}
+            >
+              {loading ? 'Saving...' : 'Save Settings'}
+            </Button>
+          </div>
+        </div>
+      </form>
+    </div>
+  );
+};
+
+export default Settings;

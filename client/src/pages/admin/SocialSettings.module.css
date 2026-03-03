@@ -1,0 +1,109 @@
+.container {
+  background: white;
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.header {
+  margin-bottom: 1.5rem;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  color: #222;
+}
+
+/* LIST */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ROW */
+.row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  background: #fafafa;
+  transition: 0.2s;
+}
+
+.row:hover {
+  background: #f4f6f8;
+}
+
+/* LEFT SIDE */
+.left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 160px;
+}
+
+.icon {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+
+.platformName {
+  font-weight: 600;
+  color: #333;
+}
+
+/* URL INPUT */
+.urlInput {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  font-size: 0.9rem;
+}
+
+.urlInput:focus {
+  outline: none;
+  border-color: #3b82f6;
+}
+
+/* FILE BUTTON */
+.fileUpload {
+  background: #eef2f7;
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: #333;
+  border: 1px solid #ddd;
+  transition: 0.2s;
+}
+
+.fileUpload:hover {
+  background: #e4e9f0;
+}
+
+/* UPDATE BUTTON */
+.updateBtn {
+  background: #3b82f6;
+  border: none;
+  color: white;
+  padding: 7px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: 0.2s;
+}
+
+.updateBtn:hover {
+  background: #2563eb;
+}
+
+.updateBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

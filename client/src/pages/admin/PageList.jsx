@@ -1,0 +1,234 @@
+import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import pageService from '../../services/pageService';
+import Button from '../../components/common/Button';
+import Alert from '../../components/common/Alert';
+import Modal from '../../components/common/Modal';
+import Loading from '../../components/common/Loading';
+import styles from './PageList.module.css';
+
+const PageList = () => {
+  const navigate = useNavigate();
+  const [pages, setPages] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [deleting, setDeleting] = useState(false);
+  const [error, setError] = useState('');
+  const [success, setSuccess] = useState('');
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  const [statusFilter, setStatusFilter] = useState('all');
+  const [deleteModal, setDeleteModal] = useState({ isOpen: false, pageId: null, pageTitle: '' });
+
+  useEffect(() => {
+    fetchPages();
+  }, [currentPage, statusFilter]);
+
+  const fetchPages = async () => {
+    try {
+      setLoading(true);
+      setError('');
+      const params = {
+        page: currentPage,
+        limit: 10,
+      };
+      
+      if (statusFilter !== 'all') {
+        params.status = statusFilter;
+      }
+
+      const data = await pageService.getAllPages(params);
+      setPages(data.pages || []);
+      setTotalPages(data.totalPages || 1);
+    } catch (err) {
+      setError(err.response?.data?.message || 'Failed to fetch pages');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleEdit = (pageId) => {
+    navigate(`/admin/pages/edit/${pageId}`);
+  };
+
+  const handleDeleteClick = (page) => {
+    setDeleteModal({
+      isOpen: true,
+      pageId: page.id,
+      pageTitle: page.title,
+    });
+  };
+
+  const handleDeleteConfirm = async () => {
+    try {
+      setDeleting(true);
+      await pageService.deletePage(deleteModal.pageId);
+      setSuccess('Page deleted successfully');
+      setDeleteModal({ isOpen: false, pageId: null, pageTitle: '' });
+      fetchPages();
+    } catch (err) {
+      setError(err.response?.data?.message || 'Failed to delete page');
+      setDeleteModal({ isOpen: false, pageId: null, pageTitle: '' });
+    } finally {
+      setDeleting(false);
+    }
+  };
+
+  const handleDeleteCancel = () => {
+    setDeleteModal({ isOpen: false, pageId: null, pageTitle: '' });
+  };
+
+  const formatDate = (dateString) => {
+    return new Date(dateString).toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+    });
+  };
+
+  if (loading && pages.length === 0) {
+    return (
+      <div className={styles.pageList}>
+        <h1>Pages</h1>
+        <Loading text="Loading pages..." />
+      </div>
+    );
+  }
+
+  return (
+    <div className={styles.pageList}>
+      <div className={styles.header}>
+        <h1>Pages</h1>
+        <Button onClick={() => navigate('/admin/pages/new')}>
+          Create New Page
+        </Button>
+      </div>
+
+      {error && <Alert type="error" message={error} onClose={() => setError('')} />}
+      {success && <Alert type="success" message={success} onClose={() => setSuccess('')} autoClose={true} duration={3000} />}
+
+      <div className={styles.filters}>
+        <div className={styles.filterGroup}>
+          <label htmlFor="status">Status:</label>
+          <select
+            id="status"
+            value={statusFilter}
+            onChange={(e) => {
+              setStatusFilter(e.target.value);
+              setCurrentPage(1);
+            }}
+            className={styles.filterSelect}
+          >
+            <option value="all">All</option>
+            <option value="draft">Draft</option>
+            <option value="published">Published</option>
+          </select>
+        </div>
+      </div>
+
+      {pages.length === 0 ? (
+        <div className={styles.emptyState}>
+          <p>No pages found. Create your first page to get started!</p>
+          <Button onClick={() => navigate('/admin/pages/new')}>
+            Create New Page
+          </Button>
+        </div>
+      ) : (
+        <>
+          <div className={styles.tableContainer}>
+            <table className={styles.table}>
+              <thead>
+                <tr>
+                  <th>Title</th>
+                  <th>Status</th>
+                  <th>Menu Location</th>
+                  <th>Created</th>
+                  <th>Updated</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                {pages.map((page) => (
+                  <tr key={page.id}>
+                    <td className={styles.titleCell}>
+                      <div className={styles.title}>{page.title}</div>
+                      <div className={styles.slug}>/{page.slug}</div>
+                    </td>
+                    <td>
+                      <span className={`${styles.badge} ${styles[page.status]}`}>
+                        {page.status}
+                      </span>
+                    </td>
+                    <td>
+                      <span className={`${styles.badge} ${styles.menuLocation}`}>
+                        {page.menuLocation === 'header' ? 'Header' : page.menuLocation === 'footer' ? 'Footer' : 'None'}
+                      </span>
+                    </td>
+                    <td>{formatDate(page.createdAt)}</td>
+                    <td>{formatDate(page.updatedAt)}</td>
+                    <td className={styles.actions}>
+                      <Button
+                        variant="secondary"
+                        size="small"
+                        onClick={() => handleEdit(page.id)}
+                      >
+                        Edit
+                      </Button>
+                      <Button
+                        variant="danger"
+                        size="small"
+                        onClick={() => handleDeleteClick(page)}
+                      >
+                        Delete
+                      </Button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          {totalPages > 1 && (
+            <div className={styles.pagination}>
+              <Button
+                variant="secondary"
+                onClick={() => setCurrentPage((prev) => Math.max(1, prev - 1))}
+                disabled={currentPage === 1}
+              >
+                Previous
+              </Button>
+              <span className={styles.pageInfo}>
+                Page {currentPage} of {totalPages}
+              </span>
+              <Button
+                variant="secondary"
+                onClick={() => setCurrentPage((prev) => Math.min(totalPages, prev + 1))}
+                disabled={currentPage === totalPages}
+              >
+                Next
+              </Button>
+            </div>
+          )}
+        </>
+      )}
+
+      <Modal
+        isOpen={deleteModal.isOpen}
+        onClose={handleDeleteCancel}
+        title="Delete Page"
+      >
+        <p>Are you sure you want to delete "{deleteModal.pageTitle}"?</p>
+        <p>This action cannot be undone.</p>
+        <div className={styles.modalActions}>
+          <Button variant="secondary" onClick={handleDeleteCancel} disabled={deleting}>
+            Cancel
+          </Button>
+          <Button variant="danger" onClick={handleDeleteConfirm} disabled={deleting}>
+            {deleting ? 'Deleting...' : 'Delete'}
+          </Button>
+        </div>
+      </Modal>
+    </div>
+  );
+};
+
+export default PageList;
