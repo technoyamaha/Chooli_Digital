@@ -6,12 +6,21 @@ import styles from "./Homepage.module.css";
 const API_BASE = import.meta.env.VITE_API_URL.replace("/api", "");
 
 const Homepage = () => {
+  // 1st banner
   const [banner, setBanner] = useState({
     banner_image: "",
     banner_title: "",
     banner_button_text: "",
     banner_subheading: "",
   });
+
+// 2nd after banner section
+  const [about, setAbout] = useState({
+  about_title: "",
+  about_description: "",
+  about_button_text: "",
+  about_image: "",
+});
 
   const [loading, setLoading] = useState(false);
 
@@ -24,6 +33,7 @@ const fetchHomepage = async () => {
 const res = await homepageService.getHomepage();
 const sections = res.data.data;
 
+  // 1st Banner Section
   const bannerSection = sections.find(
     (s) => s.section_key === "banner"
   );
@@ -36,6 +46,22 @@ const sections = res.data.data;
 
     setBanner((prev) => ({ ...prev, ...fields }));
   }
+
+   // adding for 2nd section  ABOUT
+  const aboutSection = sections.find(
+  (s) => s.section_key === "about_section"
+);
+
+if (aboutSection) {
+  const fields = {};
+  aboutSection.fields.forEach((f) => {
+    fields[f.field_key] = f.field_value;
+  });
+
+  setAbout((prev) => ({ ...prev, ...fields }));
+}
+
+
 };
 
   const handleChange = (key, value) => {
@@ -66,7 +92,13 @@ const sections = res.data.data;
 
   const handleSubmit = async () => {
     setLoading(true);
-    await homepageService.saveHomepage({ banner });
+    // await homepageService.saveHomepage({ banner });
+   
+    await homepageService.saveHomepage({
+  banner,
+  about_section: about,
+});
+    
     setLoading(false);
     alert("Banner Saved Successfully!");
   };
@@ -80,6 +112,7 @@ const sections = res.data.data;
         </button>
       </div>
 
+      {/* 1st banner seciton */}
       <div className={styles.sectionCard}>
         <h3>Section 1 — Banner</h3>
 
@@ -145,6 +178,96 @@ const sections = res.data.data;
           </div>
         </div>
       </div>
+
+     {/* 2nd About Section */}     
+     <div className={styles.sectionCard}>
+  <h3>Section 2 — About / SEO Section</h3>
+
+  <div className={styles.grid}>
+    {/* LEFT IMAGE */}
+    <div className={styles.imageBox}>
+      <label>Section Image</label>
+      <input
+        type="file"
+        accept="image/*"
+        onChange={(e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+
+          const preview = URL.createObjectURL(file);
+          setAbout((prev) => ({ ...prev, about_image: preview }));
+
+          uploadService.uploadImage(file).then((uploadedPath) => {
+            setAbout((prev) => ({
+              ...prev,
+              about_image: uploadedPath,
+            }));
+          });
+        }}
+      />
+
+      {about.about_image && (
+        <div className={styles.preview}>
+          <img
+            src={
+              about.about_image.startsWith("/uploads")
+                ? `${API_BASE}${about.about_image}`
+                : about.about_image
+            }
+            alt="preview"
+          />
+        </div>
+      )}
+    </div>
+
+    {/* RIGHT CONTENT */}
+    <div>
+      <div className={styles.formGroup}>
+        <label>Section Title</label>
+        <input
+          type="text"
+          value={about.about_title}
+          onChange={(e) =>
+            setAbout((prev) => ({
+              ...prev,
+              about_title: e.target.value,
+            }))
+          }
+        />
+      </div>
+
+      <div className={styles.formGroup}>
+        <label>Description</label>
+        <textarea
+          rows="5"
+          value={about.about_description}
+          onChange={(e) =>
+            setAbout((prev) => ({
+              ...prev,
+              about_description: e.target.value,
+            }))
+          }
+        />
+      </div>
+
+      <div className={styles.formGroup}>
+        <label>Button Text</label>
+        <input
+          type="text"
+          value={about.about_button_text}
+          onChange={(e) =>
+            setAbout((prev) => ({
+              ...prev,
+              about_button_text: e.target.value,
+            }))
+          }
+        />
+      </div>
+    </div>
+  </div>
+     </div>
+
+     
     </div>
   );
 };
