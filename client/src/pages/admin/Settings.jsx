@@ -176,7 +176,7 @@ const Settings = () => {
             </small>
           </div>
 
-          <div className={styles.formGroup}>
+          {/* <div className={styles.formGroup}>
             <label htmlFor="activeTheme">
               Active Theme <span className={styles.required}>*</span>
             </label>
@@ -194,7 +194,7 @@ const Settings = () => {
             <small className={styles.hint}>
               Choose the visual theme for your public website
             </small>
-          </div>
+          </div> */}
 
           <div className={styles.formActions}>
             <Button
