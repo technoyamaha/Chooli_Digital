@@ -1,0 +1,200 @@
+/* Contact Strip Styles */
+.contactStrip {
+  position: relative;
+  z-index: 2;
+  background: #fff;
+  padding: 60px 0;
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.contactStripGrid {
+  background: #17376A;
+  border-radius: 20px;
+  display: flex;
+  padding: 0 40px;
+  align-items: center;
+  gap: 9px;
+  min-height: 120px;
+}
+
+.leftContent h4 {
+  font-style: normal;
+  font-weight: 500;
+  font-size: 30px;
+  line-height: 36px;
+  text-transform: capitalize;
+  color: #FFFFFF;
+  width: max-content;
+  margin: 0;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  height: 80px;
+  margin: 0 20px;
+}
+
+.rightContent {
+  display: flex;
+  gap: 35px;
+  align-items: center;
+  flex: 1;
+}
+
+.contactBtn a {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.contactBtn a:hover {
+  opacity: 0.9;
+}
+
+.btnIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.btnIcon svg {
+  display: block;
+}
+
+.btnText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.btnText span {
+  color: #fff;
+  font-size: 14px;
+  line-height: 18px;
+  display: block;
+}
+
+.btnText span:first-child {
+  font-weight: 400;
+}
+
+.callText {
+  font-weight: 600;
+  font-size: 18px !important;
+  line-height: 22px !important;
+  transition: ease all 0.5s;
+  text-decoration: initial !important;
+  width: max-content;
+}
+
+.contactBtn a:hover .callText {
+  color: #F07027;
+}
+
+/* Tablet Styles */
+@media (max-width: 1024px) {
+  .contactStripGrid {
+    padding: 0 30px;
+    gap: 15px;
+  }
+
+  .leftContent h4 {
+    font-size: 26px;
+    line-height: 32px;
+  }
+
+  .rightContent {
+    gap: 25px;
+  }
+
+  .divider {
+    margin: 0 15px;
+  }
+}
+
+/* Mobile Styles */
+@media (max-width: 768px) {
+  .contactStrip {
+    padding: 40px 0;
+  }
+
+  .contactStripGrid {
+    flex-direction: column;
+    padding: 30px 20px;
+    gap: 20px;
+    text-align: center;
+  }
+
+  .leftContent h4 {
+    font-size: 24px;
+    line-height: 30px;
+    width: 100%;
+  }
+
+  .divider {
+    display: none;
+  }
+
+  .rightContent {
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+  }
+
+  .contactBtn {
+    width: 100%;
+  }
+
+  .contactBtn a {
+    justify-content: center;
+  }
+}
+
+/* Small Mobile Styles */
+@media (max-width: 480px) {
+  .contactStrip {
+    padding: 30px 0;
+  }
+
+  .container {
+    padding: 0 16px;
+  }
+
+  .contactStripGrid {
+    padding: 25px 16px;
+    border-radius: 16px;
+  }
+
+  .leftContent h4 {
+    font-size: 20px;
+    line-height: 26px;
+  }
+
+  .contactBtn a {
+    gap: 15px;
+  }
+
+  .btnIcon svg {
+    width: 35px;
+    height: 35px;
+  }
+
+  .btnText span {
+    font-size: 13px;
+    line-height: 16px;
+  }
+
+  .callText {
+    font-size: 16px !important;
+    line-height: 20px !important;
+  }
+}

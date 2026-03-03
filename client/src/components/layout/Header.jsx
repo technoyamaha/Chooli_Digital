@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
+import { getAssetPath } from '../../utils/assetPath'
 import styles from './Header.module.css'
 
 const Header = ({ 
@@ -140,7 +141,7 @@ const Header = ({
       {bannerTitle && (
         <section className={styles.siteMainBanner}>
           <div className={styles.bannerMainImg}>
-            <img src={bannerImage || '/images/chooli/main-banner.png'} alt="banner" />
+            <img src={bannerImage || getAssetPath('/images/chooli/main-banner.png')} alt="banner" />
           </div>
           <div className={styles.container}>
             <div className={styles.bannerContent}>
