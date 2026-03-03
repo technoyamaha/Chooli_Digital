@@ -27,8 +27,9 @@ const Tag = require('./Tag')(sequelize);
 const Comment = require('./Comment')(sequelize);
 const Setting = require('./Setting')(sequelize);
 // sourav
+const HomepageSection = require('./HomepageSection')(sequelize, Sequelize.DataTypes);
+const HomepageSectionField = require('./HomepageSectionField')(sequelize, Sequelize.DataTypes);
 
-const HomepageContent = require('./HomepageContent')(sequelize);
 const SocialLink = require('./SocialLink')(sequelize, Sequelize);
 
 // Define associations
@@ -100,6 +101,18 @@ Comment.belongsTo(User, {
   as: 'author'
 });
 
+
+// Theme Pages HomePage 
+HomepageSection.hasMany(HomepageSectionField, {
+  foreignKey: "section_id",
+  as: "fields",
+  onDelete: "CASCADE"
+});
+
+HomepageSectionField.belongsTo(HomepageSection, {
+  foreignKey: "section_id",
+});
+
 // Export models and sequelize instance
 module.exports = {
   sequelize,
@@ -111,6 +124,7 @@ module.exports = {
   Tag,
   Comment,
   Setting,
-  HomepageContent,
+ HomepageSection,
+HomepageSectionField,
   SocialLink,   
 };

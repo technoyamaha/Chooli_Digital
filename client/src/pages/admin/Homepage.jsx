@@ -1,205 +1,152 @@
-import React, { useState } from "react";
-import styles from "./Homepage.module.css";
+import React, { useEffect, useState } from "react";
 import homepageService from "../../services/homepageService";
 import uploadService from "../../services/uploadService";
-import Alert from "../../components/common/Alert";
-import Loading from "../../components/common/Loading";
+import styles from "./Homepage.module.css";
 
 const API_BASE = import.meta.env.VITE_API_URL.replace("/api", "");
 
 const Homepage = () => {
-  const [formData, setFormData] = useState({
-    section1: {
-      sec1_ban_img: "",
-      sec1_ban_title: "",
-      sec1_ban_button_text: "",
-      sec1_ban_para: "",
-    },
-    section2: {
-      sec2_title: "",
-      sec2_subtitle: "",
-    },
-    section3: {},
-    section4: {},
-    section5: {},
+  const [banner, setBanner] = useState({
+    banner_image: "",
+    banner_title: "",
+    banner_button_text: "",
+    banner_subheading: "",
   });
 
   const [loading, setLoading] = useState(false);
-  const [message, setMessage] = useState(null);
 
-  // update nested fields
-  const handleChange = (section, field, value) => {
-    setFormData((prev) => ({
+  useEffect(() => {
+    fetchHomepage();
+  }, []);
+
+const fetchHomepage = async () => {
+
+const res = await homepageService.getHomepage();
+const sections = res.data.data;
+
+  const bannerSection = sections.find(
+    (s) => s.section_key === "banner"
+  );
+
+  if (bannerSection) {
+    const fields = {};
+    bannerSection.fields.forEach((f) => {
+      fields[f.field_key] = f.field_value;
+    });
+
+    setBanner((prev) => ({ ...prev, ...fields }));
+  }
+};
+
+  const handleChange = (key, value) => {
+    setBanner((prev) => ({
       ...prev,
-      [section]: {
-        ...prev[section],
-        [field]: value,
-      },
+      [key]: value,
     }));
   };
 
-  // upload image to server
-  const handleImageUpload = async (section, field, file) => {
+  const handleImageUpload = async (file) => {
     if (!file) return;
 
-    try {
-      setLoading(true);
-      const imageUrl = await uploadService.uploadImage(file);
-      handleChange(section, field, imageUrl);
-    } catch (err) {
-      alert("Image upload failed");
-    } finally {
-      setLoading(false);
-    }
+    // Local preview
+    const preview = URL.createObjectURL(file);
+    setBanner((prev) => ({
+      ...prev,
+      banner_image: preview,
+    }));
+
+    // Upload to server
+    const uploadedPath = await uploadService.uploadImage(file);
+
+    setBanner((prev) => ({
+      ...prev,
+      banner_image: uploadedPath,
+    }));
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const handleSubmit = async () => {
     setLoading(true);
-    setMessage(null);
-
-    try {
-      await homepageService.saveHomepage(formData);
-      setMessage({ type: "success", text: "Homepage saved successfully!" });
-    } catch (err) {
-      setMessage({ type: "error", text: "Save failed" });
-    } finally {
-      setLoading(false);
-    }
+    await homepageService.saveHomepage({ banner });
+    setLoading(false);
+    alert("Banner Saved Successfully!");
   };
 
-return (
-  <div className={styles.container}>
-    <div className={styles.title}>Homepage Builder</div>
-    <div className={styles.subtitle}>
-      Manage homepage sections dynamically.
-    </div>
+  return (
+    <div className={styles.container}>
+      <div className={styles.header}>
+        <h2>Homepage Builder</h2>
+        <button onClick={handleSubmit} className={styles.saveBtn}>
+          {loading ? "Saving..." : "Save Homepage"}
+        </button>
+      </div>
 
-    {message && <Alert type={message.type} message={message.text} />}
-    {loading && <Loading text="Processing..." />}
-
-    <form onSubmit={handleSubmit}>
-
-      {/* ================= SECTION 1 ================= */}
-      <div className={styles.section}>
+      <div className={styles.sectionCard}>
         <h3>Section 1 — Banner</h3>
 
-        <div className={styles.row}>
-          {/* Banner Image */}
-          <div className={styles.formGroup}>
+        <div className={styles.grid}>
+          {/* LEFT SIDE - IMAGE */}
+          <div className={styles.imageBox}>
             <label>Banner Image</label>
+
             <input
-              className={styles.fileInput}
               type="file"
               accept="image/*"
-              onChange={(e) =>
-                handleImageUpload(
-                  "section1",
-                  "sec1_ban_img",
-                  e.target.files[0]
-                )
-              }
+              onChange={(e) => handleImageUpload(e.target.files[0])}
             />
 
-            {formData.section1.sec1_ban_img && (
+            {banner.banner_image && (
               <div className={styles.preview}>
                 <img
-                  src={`${API_BASE}${formData.section1.sec1_ban_img}`}
+                  src={
+                    banner.banner_image.startsWith("/uploads")
+                      ? `${API_BASE}${banner.banner_image}`
+                      : banner.banner_image
+                  }
                   alt="preview"
                 />
               </div>
             )}
           </div>
 
-          {/* Banner Title */}
-          <div className={styles.formGroup}>
-            <label>Banner Title</label>
-            <input
-              type="text"
-              value={formData.section1.sec1_ban_title}
-              onChange={(e) =>
-                handleChange("section1", "sec1_ban_title", e.target.value)
-              }
-            />
-          </div>
-        </div>
+          {/* RIGHT SIDE - TEXT FIELDS */}
+          <div>
+            <div className={styles.formGroup}>
+              <label>Banner Title</label>
+              <input
+                type="text"
+                value={banner.banner_title}
+                onChange={(e) =>
+                  handleChange("banner_title", e.target.value)
+                }
+              />
+            </div>
 
-        <div className={styles.row}>
-          <div className={styles.formGroup}>
-            <label>Button Text</label>
-            <input
-              type="text"
-              value={formData.section1.sec1_ban_button_text}
-              onChange={(e) =>
-                handleChange(
-                  "section1",
-                  "sec1_ban_button_text",
-                  e.target.value
-                )
-              }
-            />
-          </div>
+            <div className={styles.formGroup}>
+              <label>Banner Button Text</label>
+              <input
+                type="text"
+                value={banner.banner_button_text}
+                onChange={(e) =>
+                  handleChange("banner_button_text", e.target.value)
+                }
+              />
+            </div>
 
-          <div className={styles.formGroup}>
-            <label>Paragraph</label>
-            <textarea
-              rows="4"
-              value={formData.section1.sec1_ban_para}
-              onChange={(e) =>
-                handleChange("section1", "sec1_ban_para", e.target.value)
-              }
-            />
+            <div className={styles.formGroup}>
+              <label>Banner SubHeading</label>
+              <textarea
+                rows="4"
+                value={banner.banner_subheading}
+                onChange={(e) =>
+                  handleChange("banner_subheading", e.target.value)
+                }
+              />
+            </div>
           </div>
         </div>
       </div>
-
-      {/* ================= SECTION 2 ================= */}
-      <div className={styles.section}>
-        <h3>Section 2 — Intro</h3>
-
-        <div className={styles.row}>
-          <div className={styles.formGroup}>
-            <label>Section Title</label>
-            <input
-              type="text"
-              value={formData.section2.sec2_title}
-              onChange={(e) =>
-                handleChange("section2", "sec2_title", e.target.value)
-              }
-            />
-          </div>
-
-          <div className={styles.formGroup}>
-            <label>Subtitle</label>
-            <input
-              type="text"
-              value={formData.section2.sec2_subtitle}
-              onChange={(e) =>
-                handleChange("section2", "sec2_subtitle", e.target.value)
-              }
-            />
-          </div>
-        </div>
-      </div>
-
-      {/* ================= FUTURE ================= */}
-      <div className={styles.section}>
-        <h3>Section 3</h3>
-        <p>Add fields later</p>
-
-        <h3>Section 4</h3>
-        <p>Add fields later</p>
-
-        <h3>Section 5</h3>
-        <p>Add fields later</p>
-      </div>
-
-      <button type="submit" className={styles.saveBtn}>
-        Save Homepage
-      </button>
-    </form>
-  </div>
-);
+    </div>
+  );
 };
 
 export default Homepage;

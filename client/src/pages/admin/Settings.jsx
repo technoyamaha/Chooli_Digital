@@ -18,6 +18,9 @@ const Settings = () => {
     siteTitle: '',
     siteDescription: '',
     activeTheme: 'default',
+    contactText: '',
+    contactPhone: '',
+    contactEmail: ''
   });
 
   const [errors, setErrors] = useState({});
@@ -44,10 +47,13 @@ const Settings = () => {
       
       if (data.settings) {
         setFormData({
-          siteTitle: data.settings.siteTitle || '',
-          siteDescription: data.settings.siteDescription || '',
-          activeTheme: data.settings.activeTheme || 'default',
-        });
+  siteTitle: data.settings.siteTitle || '',
+  siteDescription: data.settings.siteDescription || '',
+  activeTheme: data.settings.activeTheme || 'default',
+  contactText: data.settings.contactText || '',
+  contactPhone: data.settings.contactPhone || '',
+  contactEmail: data.settings.contactEmail || ''
+});
       }
     } catch (err) {
       setError(err.response?.data?.message || 'Failed to fetch settings');
@@ -99,10 +105,13 @@ const Settings = () => {
       setSuccess('');
 
       const settingsData = {
-        siteTitle: formData.siteTitle.trim(),
-        siteDescription: formData.siteDescription.trim(),
-        activeTheme: formData.activeTheme.trim(),
-      };
+  siteTitle: formData.siteTitle.trim(),
+  siteDescription: formData.siteDescription.trim(),
+  activeTheme: formData.activeTheme.trim(),
+  contactText: formData.contactText.trim(),
+  contactPhone: formData.contactPhone.trim(),
+  contactEmail: formData.contactEmail.trim()
+};
 
       await settingService.updateSettings(settingsData);
       
@@ -175,6 +184,40 @@ const Settings = () => {
               A brief description of your website
             </small>
           </div>
+
+          <hr />
+
+<h2>Contact Section</h2>
+
+<div className={styles.formGroup}>
+  <label>Contact Section Text</label>
+  <Input
+    type="text"
+    value={formData.contactText}
+    onChange={(e) => handleChange('contactText', e.target.value)}
+    placeholder="We'd Love To Hear From You"
+  />
+</div>
+
+<div className={styles.formGroup}>
+  <label>Contact Phone Number</label>
+  <Input
+    type="text"
+    value={formData.contactPhone}
+    onChange={(e) => handleChange('contactPhone', e.target.value)}
+    placeholder="812-987-7007"
+  />
+</div>
+
+<div className={styles.formGroup}>
+  <label>Contact Email</label>
+  <Input
+    type="email"
+    value={formData.contactEmail}
+    onChange={(e) => handleChange('contactEmail', e.target.value)}
+    placeholder="support@choolidigitalmarketing.com"
+  />
+</div>
 
           {/* <div className={styles.formGroup}>
             <label htmlFor="activeTheme">

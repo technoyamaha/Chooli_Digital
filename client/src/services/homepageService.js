@@ -2,9 +2,8 @@ import api from "./api";
 
 const homepageService = {
   getHomepage: async () => {
-    const res = await api.get("/homepage");
-    return res.data.data;
-  },
+  return await api.get("/homepage");
+},
 
   saveHomepage: async (content) => {
     const res = await api.post("/homepage", { content });
