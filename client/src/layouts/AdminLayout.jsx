@@ -67,7 +67,7 @@ const AdminLayout = () => {
      // sourav 
     {     
   path: "/admin/theme",
-  label: "Theme Pages",
+  label: "Theme",
   icon: "🎨",
   hasSubmenu: true,
   submenu: [
@@ -76,7 +76,6 @@ const AdminLayout = () => {
     // { path: "/admin/about", label: "About Page", icon: "ℹ️" },
     ],
    },
-    // { path: "/admin/home", label: "Homepage", icon: "🏠" },
     { path: "/admin/pages", label: "Pages", icon: "📄" },
     { path: "/admin/comments", label: "Comments", icon: "💬" },
     { path: "/admin/media", label: "Media", icon: "🖼️" },
