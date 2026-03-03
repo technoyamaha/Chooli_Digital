@@ -298,9 +298,6 @@ const updatePost = async (req, res, next) => {
       tagIds
     } = req.body;
 
-    console.log("REQ BODY HEREEEEE---:", req.body);
-
-    console.log("featuredImage  herrere:", featuredImage);
 
     // Find post
     const post = await Post.findByPk(id);
