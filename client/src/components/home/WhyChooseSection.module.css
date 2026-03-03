@@ -1,0 +1,255 @@
+.whyChooseBlock {
+  background: #fff;
+  position: relative;
+  padding: 166px 0 0 0;
+  margin-top: -46px;
+  overflow: hidden;
+}
+
+.whyChooseBlock:before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 296px;
+  left: 0px;
+  bottom: 0px;
+  background: linear-gradient(360deg, #FFFFFF 0%, rgba(255, 255, 255, 0.8) 40%, rgba(255, 255, 255, 0) 100%);
+  z-index: 7;
+}
+
+.backgroundImage {
+  display: flex;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  top: 60px;
+}
+
+.backgroundImage img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.whyChooseGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 70px;
+  position: relative;
+  z-index: 9;
+}
+
+.topContent {
+  display: flex;
+  gap: 120px;
+  flex-wrap: wrap;
+}
+
+.topContent .subHeading {
+  width: calc(50% - 60px);
+}
+
+.topContent .displayBlock {
+  width: calc(50% - 60px);
+}
+
+.description {
+  font-style: normal;
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 30px;
+  color: rgba(0, 0, 0, 0.7);
+}
+
+.bottomListBox {
+  min-height: 400px;
+  position: relative;
+  max-width: 1182px;
+  margin: 0 auto;
+}
+
+.zigzagWrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+  max-width: 1182px;
+  margin: 0 auto;
+  z-index: 9;
+  position: relative;
+  min-height: 400px;
+  margin-left: 0;
+  left: 40%;
+  transform: translate(-50%, 0);
+}
+
+.zigCard {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform: rotate(45deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin-right: -186px;
+  gap: 30px;
+  padding: 25px 50px;
+  border-radius: 50px 0px 70px;
+}
+
+.zigCard h3 {
+  font-style: normal;
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 36px;
+  text-transform: capitalize;
+  color: #FFFFFF;
+  text-align: left;
+  width: max-content;
+  transform: rotate(-45deg);
+}
+
+.number {
+  position: relative;
+  width: 62px;
+  height: 62px;
+  background: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 42px;
+  text-transform: capitalize;
+  color: #000000;
+  min-width: 62px;
+  transform: rotate(-45deg);
+}
+
+.zigCard:before {
+  content: '';
+  position: absolute;
+  width: 262px;
+  height: 64px;
+  transform: rotate(0deg);
+  min-width: 262px;
+  background: #000;
+  right: 0px;
+  top: -64px;
+}
+
+.card1 {
+  background: #4ACDFE;
+}
+
+.card1:before {
+  background: #226263;
+}
+
+.card2 {
+  background: #00A3D7;
+  top: 2px;
+  right: -1px;
+}
+
+.card2:before {
+  background: #012630;
+}
+
+.card3 {
+  background: #004C64;
+  top: -8px;
+  right: -6px;
+}
+
+.card3:before {
+  background: #8F6105;
+}
+
+.card4 {
+  background: #F7B432;
+  top: -14px;
+  right: -7px;
+}
+
+.card4:before {
+  content: none;
+}
+
+.container {
+  max-width: 1490px;
+  padding: 0 15px;
+  margin: 0 auto;
+}
+
+/* Responsive styles */
+@media (max-width: 1200px) {
+  .topContent {
+    gap: 60px;
+  }
+
+  .topContent .subHeading,
+  .topContent .displayBlock {
+    width: calc(50% - 30px);
+  }
+
+  .zigzagWrapper {
+    left: 50%;
+  }
+}
+
+@media (max-width: 991px) {
+  .whyChooseBlock {
+    padding: 100px 0 0 0;
+  }
+
+  .topContent {
+    gap: 40px;
+  }
+
+  .topContent .subHeading,
+  .topContent .displayBlock {
+    width: 100%;
+  }
+
+  .zigzagWrapper {
+    flex-wrap: wrap;
+    left: 50%;
+    gap: 20px;
+  }
+
+  .zigCard {
+    margin-right: 0;
+    width: calc(50% - 10px);
+  }
+}
+
+@media (max-width: 767px) {
+  .whyChooseBlock {
+    padding: 80px 0 0 0;
+  }
+
+  .whyChooseGrid {
+    gap: 40px;
+  }
+
+  .zigCard {
+    width: 100%;
+    padding: 20px 40px;
+  }
+
+  .zigCard h3 {
+    font-size: 22px;
+    line-height: 30px;
+  }
+
+  .number {
+    width: 50px;
+    height: 50px;
+    font-size: 26px;
+  }
+}
