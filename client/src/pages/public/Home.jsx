@@ -1,10 +1,19 @@
 import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+// import { Link } from 'react-router-dom';
 import api from '../../services/api';
 import settingService from '../../services/settingService';
+import { getAssetPath } from '../../utils/assetPath';
 import Loading from '../../components/common/Loading';
 import Alert from '../../components/common/Alert';
 import SEO from '../../components/common/SEO';
+import BusinessSection from '../../components/home/BusinessSection';
+import ContactStrip from '../../components/home/ContactStrip';
+import WhyChooseSection from '../../components/home/WhyChooseSection';
+import ServicesCircle from '../../components/home/ServicesCircle';
+import BlogSection from '../../components/home/BlogSection';
+import ContactForm from '../../components/home/ContactForm';
+import contactService from '../../services/contactService';
+
 import styles from './Home.module.css';
 
 const Home = () => {
@@ -53,11 +62,81 @@ const Home = () => {
     const text = content.replace(/<[^>]*>/g, '');
     return text.length > maxLength ? text.substring(0, maxLength) + '...' : text;
   };
+  const handleContactSubmit = async (formData) => {
+    try {
+      await contactService.submitContactForm(formData);
+    } catch (err) {
+      console.error('Error submitting contact form:', err);
+      throw err;
+    }
+  };
+
+  const calculateReadTime = (content) => {
+    const words = content.replace(/<[^>]*>/g, '').split(/\s+/).length;
+    return `${Math.ceil(words / 200)} Minutes`;
+  };
 
   if (loading) return <Loading />;
 
   const siteTitle = settings?.siteTitle || 'ReactPress CMS';
   const siteDescription = settings?.siteDescription || 'A modern content management system built with React and Node.js';
+  const services = [
+    {
+      id: 1,
+      title: 'SEO Services',
+      description: 'Boost your online visibility with our comprehensive SEO strategies.',
+      icon: `<svg width="120" height="102" viewBox="0 0 120 102" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M54.7548 83.1414H41.2002V100.853H54.7548V83.1414Z" fill="#F07027"/>
+        <path d="M95.2143 18.5945H0.660156V83.989H95.2143V18.5945Z" fill="white"/>
+        <path d="M95.2143 78.1462H0.660156V86.775H95.2143V78.1462Z" fill="#F07027"/>
+        <path d="M71.6773 0.657471C55.8087 0.657471 42.9443 13.5089 42.9443 29.3616C42.9443 45.2143 55.8087 58.0658 71.6773 58.0658C87.5459 58.0658 100.41 45.2143 100.41 29.3616C100.41 13.5089 87.5459 0.657471 71.6773 0.657471Z" fill="white"/>
+      </svg>`,
+      tags: ['On-Page SEO', 'Technical SEO', 'Link Building'],
+      slug: 'seo-services'
+    },
+    {
+      id: 2,
+      title: 'PPC Advertising',
+      description: 'Drive targeted traffic with data-driven pay-per-click campaigns.',
+      icon: `<svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="60" cy="60" r="50" fill="#F07027"/>
+        <path d="M60 20L70 50H90L74 62L80 90L60 75L40 90L46 62L30 50H50L60 20Z" fill="white"/>
+      </svg>`,
+      tags: ['Google Ads', 'Facebook Ads', 'Campaign Management'],
+      slug: 'ppc-advertising'
+    },
+    {
+      id: 3,
+      title: 'Web Development',
+      description: 'Create stunning, responsive websites that convert visitors into customers.',
+      icon: `<svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="10" y="20" width="100" height="80" rx="5" fill="white" stroke="#F07027" stroke-width="3"/>
+        <rect x="10" y="20" width="100" height="15" fill="#F07027"/>
+        <path d="M35 55L45 65L35 75" stroke="#F07027" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="55" y1="75" x2="75" y2="55" stroke="#F07027" stroke-width="3" stroke-linecap="round"/>
+      </svg>`,
+      tags: ['Custom Design', 'Responsive', 'E-commerce'],
+      slug: 'web-development'
+    },
+    {
+      id: 4,
+      title: 'Content Marketing',
+      description: 'Engage your audience with compelling content that drives results.',
+      icon: `<svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="20" width="80" height="80" rx="5" fill="white" stroke="#F07027" stroke-width="3"/>
+        <line x1="35" y1="40" x2="85" y2="40" stroke="#F07027" stroke-width="3" stroke-linecap="round"/>
+        <line x1="35" y1="55" x2="85" y2="55" stroke="#F07027" stroke-width="3" stroke-linecap="round"/>
+        <line x1="35" y1="70" x2="70" y2="70" stroke="#F07027" stroke-width="3" stroke-linecap="round"/>
+      </svg>`,
+      tags: ['Blog Writing', 'Social Media', 'Email Marketing'],
+      slug: 'content-marketing'
+    }
+  ];
+
+  const postsWithReadTime = posts.map(post => ({
+    ...post,
+    readTime: post.readTime || calculateReadTime(post.content)
+  }));
 
   return (
     <div className={styles.home}>
@@ -66,10 +145,6 @@ const Home = () => {
         description={siteDescription}
         url={window.location.href}
       />
-      <section className={styles.hero}>
-        <h1>Welcome to {siteTitle}</h1>
-        <p>{siteDescription}</p>
-      </section>
 
       {error && (
         <Alert 
@@ -79,51 +154,67 @@ const Home = () => {
         />
       )}
 
-      <section className={styles.postsSection}>
-        <div className={styles.sectionHeader}>
-          <h2>Recent Posts</h2>
-          <Link to="/blog" className={styles.viewAllLink}>View All Posts →</Link>
-        </div>
+      {/* Test - Simple div to verify rendering */}
+      <div style={{ padding: '40px', background: '#f0f0f0', margin: '20px' }}>
+        <h2>Test Section - If you see this, React is working</h2>
+        <p>This is a test to verify the page is rendering</p>
+      </div>
 
-        {posts.length === 0 ? (
-          <p className={styles.noPosts}>No posts available yet.</p>
-        ) : (
-          <div className={styles.postsGrid}>
-            {posts.map((post) => (
-              <article key={post.id} className={styles.postCard}>
-                {post.featuredImage && (
-                  <Link to={`/post/${post.slug}`} className={styles.imageLink}>
-                    <img
-                      src={post.featuredImage}
-                      alt={post.title}
-                      className={styles.featuredImage}
-                    />
-                  </Link>
-                )}
-                <div className={styles.postContent}>
-                  <h3 className={styles.postTitle}>
-                    <Link to={`/post/${post.slug}`}>{post.title}</Link>
-                  </h3>
-                  <div className={styles.postMeta}>
-                    <span className={styles.author}>
-                      By {post.author?.name || 'Unknown'}
-                    </span>
-                    <span className={styles.date}>
-                      {formatDate(post.createdAt)}
-                    </span>
-                  </div>
-                  <p className={styles.excerpt}>
-                    {getExcerpt(post.content)}
-                  </p>
-                  <Link to={`/post/${post.slug}`} className={styles.readMore}>
-                    Read More →
-                  </Link>
-                </div>
-              </article>
-            ))}
-          </div>
-        )}
-      </section>
+      {/* Business Section */}
+      <BusinessSection 
+        title='<span class="orange">SEO</span>, <span class="orange">PPC</span> and <span class="orange">Web Development</span> for Louisville Businesses'
+        paragraphs={[
+          'At Chooli Digital Marketing, we are dedicated to helping businesses in Louisville grow through transparent, results-driven digital marketing solutions.',
+          'From SEO to Pay-Per-Click (PPC) advertising and Web Development, we focus on delivering real value—not just inflated numbers.',
+          '<span class="black">Our goal is simple:</span> to increase leads and conversions for your business, all while maintaining the integrity and transparency you deserve.'
+        ]}
+        image={getAssetPath('/images/chooli/business-img.png')}
+        ctaText="Get Started"
+        ctaLink="/contact"
+      />
+
+      {/* Contact Strip */}
+      <ContactStrip 
+        heading="We'd Love to Hear from You"
+        phone="812-987-7007"
+        email="support@choolidigitalmarketing.com"
+      />
+
+      {/* Why Choose Section */}
+      <WhyChooseSection 
+        title='<span class="orange">Why</span> Chooli Digital Marketing?'
+        description="Local, transparent and results-driven—Chooli Digital Marketing helps your business grow while giving back, donating 10% of every retainer to a local nonprofit."
+        cards={[
+          { number: '01', title: 'Local Expertise ,<br>Community Impact' },
+          { number: '02', title: 'Affordable ,<br>Transparent Pricing' },
+          { number: '03', title: 'Fast Turnaround<br>Times' },
+          { number: '04', title: 'Results That Matter' }
+        ]}
+        backgroundImage={getAssetPath('/images/chooli/why-choose-bg.png')}
+      />
+
+    {/* Services Circle */}
+    <ServicesCircle services={services} />
+
+    {/* Blog Section */}
+    <BlogSection 
+      title='<span class="orange">Latest</span> News'
+      posts={postsWithReadTime}
+      ctaText="View all blogs"
+      ctaLink="/blog"
+    />
+
+    {/* Contact Form */}
+    <ContactForm 
+      title='<span class="orange">Get in Touch</span> with Us'
+      description={[
+        'Have a question or ready to start your digital marketing journey? We\'re here to help!',
+        'Fill out the form below and our team will get back to you within 24 hours.'
+      ]}
+      phone="812-987-7007"
+      onSubmit={handleContactSubmit}
+    />
+
     </div>
   );
 };

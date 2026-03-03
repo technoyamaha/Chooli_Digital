@@ -1,0 +1,257 @@
+/* Service Card Styles */
+.serviceCard {
+  overflow: hidden;
+  margin-bottom: 30px;
+  border: 3px solid transparent;
+  background: rgba(23, 55, 106, 0.1);
+  opacity: 0.4;
+  border-radius: 20px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.serviceCard.active {
+  background: rgba(23, 55, 106, 0.1);
+  border: 3px solid #17376A;
+  opacity: 1;
+}
+
+/* Gradient overlay for inactive cards */
+.serviceCard:before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 296px;
+  left: 0;
+  bottom: 0;
+  background: linear-gradient(360deg, #FFFFFF 0%, rgba(255, 255, 255, 0.8) 40%, rgba(255, 255, 255, 0) 100%);
+  z-index: 7;
+  pointer-events: none;
+}
+
+.serviceCard.active:before {
+  content: none;
+}
+
+.iconBox {
+  display: flex;
+  padding: 30px;
+  transition: 0.5s;
+  gap: 30px;
+  align-items: center;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.serviceIcon {
+  width: 120px;
+  min-width: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.serviceIcon img,
+.serviceIcon .iconSvg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.serviceIcon .iconSvg svg {
+  width: 100%;
+  height: auto;
+}
+
+.iconContent {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  flex: 1;
+}
+
+.title {
+  font-style: normal;
+  font-size: 28px;
+  line-height: 36px;
+  text-transform: capitalize;
+  color: #000000;
+  margin: 0;
+  font-weight: 600;
+}
+
+.text {
+  font-family: 'Golos Text', sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 32px;
+  color: rgba(89, 88, 93, 0.9);
+  margin: 0;
+}
+
+.iconFooter {
+  display: flex;
+  justify-content: flex-start;
+  padding: 30px;
+  flex-wrap: wrap;
+  gap: 10px;
+  position: relative;
+  z-index: 8;
+}
+
+.iconTags {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.tag {
+  border-radius: 20px;
+  padding: 10px 20px;
+  background: #fff;
+  border: 1px solid #FFFFFF;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 32px;
+  color: rgba(89, 88, 93, 0.9);
+  display: inline-block;
+}
+
+.readMoreBtn {
+  border-radius: 20px;
+  padding: 10px 20px;
+  background: #F07027;
+  border: 1px solid #FFFFFF;
+  color: #fff;
+  font-weight: 500;
+  font-style: normal;
+  font-size: 20px;
+  line-height: 32px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.readMoreBtn:hover {
+  background: #17376a;
+}
+
+/* Tablet Styles */
+@media (max-width: 1024px) {
+  .iconBox {
+    padding: 25px;
+    gap: 25px;
+  }
+
+  .serviceIcon {
+    width: 100px;
+    min-width: 100px;
+  }
+
+  .title {
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  .text {
+    font-size: 18px;
+    line-height: 28px;
+  }
+
+  .iconFooter {
+    padding: 25px;
+  }
+
+  .tag,
+  .readMoreBtn {
+    font-size: 18px;
+    line-height: 28px;
+    padding: 8px 18px;
+  }
+}
+
+/* Mobile Styles */
+@media (max-width: 768px) {
+  .serviceCard {
+    margin-bottom: 20px;
+  }
+
+  .iconBox {
+    flex-direction: column;
+    padding: 20px;
+    gap: 20px;
+    align-items: flex-start;
+  }
+
+  .serviceIcon {
+    width: 80px;
+    min-width: 80px;
+  }
+
+  .iconContent {
+    gap: 15px;
+  }
+
+  .title {
+    font-size: 22px;
+    line-height: 28px;
+  }
+
+  .text {
+    font-size: 16px;
+    line-height: 26px;
+  }
+
+  .iconFooter {
+    padding: 20px;
+  }
+
+  .tag,
+  .readMoreBtn {
+    font-size: 16px;
+    line-height: 24px;
+    padding: 8px 16px;
+  }
+}
+
+/* Small Mobile Styles */
+@media (max-width: 480px) {
+  .iconBox {
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .serviceIcon {
+    width: 60px;
+    min-width: 60px;
+  }
+
+  .title {
+    font-size: 20px;
+    line-height: 26px;
+  }
+
+  .text {
+    font-size: 15px;
+    line-height: 24px;
+  }
+
+  .iconFooter {
+    padding: 16px;
+    gap: 8px;
+  }
+
+  .iconTags {
+    gap: 8px;
+  }
+
+  .tag,
+  .readMoreBtn {
+    font-size: 14px;
+    line-height: 20px;
+    padding: 6px 14px;
+  }
+}

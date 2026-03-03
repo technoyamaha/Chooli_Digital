@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Outlet } from 'react-router-dom';
 import api from '../services/api';
 import socialService from '../services/socialService';
+import { getAssetPath } from '../utils/assetPath';
 import Header from '../components/layout/Header';
 import Footer from '../components/layout/Footer';
 import styles from './PublicLayout.module.css';
@@ -79,7 +80,7 @@ const PublicLayout = () => {
   return (
     <div className={styles.layout}>
       <Header
-        logo={settings?.logo || 'chooli/public/images/chooli/site-logo.svg'}
+        logo={settings?.logo || getAssetPath('/images/chooli/site-logo.svg')}
         navigationItems={navigationItems}
         contactPhone={contactInfo.phone}
         stickyOnScroll={true}
@@ -87,7 +88,7 @@ const PublicLayout = () => {
   bannerDescription="Traversing the ups and downs of digital marketing to reach the mountain top together"
   bannerCtaText="Let's Get Started!"
   bannerCtaLink="/contact"
-  bannerImage="chooli/public/images/chooli/main-banner.png"
+  bannerImage={getAssetPath('/images/chooli/main-banner.png')}
       />
 
       <main className={styles.main}>
@@ -97,7 +98,7 @@ const PublicLayout = () => {
       </main>
 
       <Footer
-        logo={settings?.footerLogo || 'chooli/public/images/chooli/footer-logo.svg'}
+        logo={settings?.footerLogo || getAssetPath('/images/chooli/footer-logo.svg')}
         contactInfo={contactInfo}
         socialLinks={transformedSocialLinks}
         footerNavigation={footerNavigation}

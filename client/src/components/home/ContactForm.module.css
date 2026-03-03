@@ -1,0 +1,303 @@
+.contactSection {
+  padding: 80px 0;
+  background-color: #fff;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.contactInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 120px;
+}
+
+.formContentLeft {
+  width: calc(50% - 60px);
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.title {
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #17376a;
+  margin: 0;
+}
+
+.title :global(.orange) {
+  color: #ff6a00;
+}
+
+.descriptionBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.description {
+  font-size: 18px;
+  line-height: 1.6;
+  color: #616161;
+  margin: 0;
+}
+
+.callButton a {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  font-size: 22px;
+  line-height: 20px;
+  color: #616161;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.callButton a:hover {
+  color: #ff6a00;
+}
+
+.callButton a:hover .icon svg path {
+  stroke: #ff6a00;
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.formMainRight {
+  width: calc(50% - 60px);
+  background: linear-gradient(180deg, rgba(237, 237, 237, 1) 0%, rgba(255, 255, 255, 0.8) 100%);
+  border-radius: 30px;
+  padding: 60px;
+  position: relative;
+  z-index: 1;
+}
+
+.alert {
+  margin-bottom: 30px;
+}
+
+.contactForm {
+  display: flex;
+  flex-direction: column;
+  gap: 42px;
+}
+
+.formGroup {
+  margin: 0;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #c5c5c5;
+  display: flex;
+  gap: 25px;
+  align-items: flex-start;
+}
+
+.fieldIcon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.inputWrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.contactForm input,
+.contactForm textarea {
+  border: 0;
+  width: 100%;
+  background: transparent;
+  font-size: 18px;
+  line-height: 22px;
+  color: #696969;
+  resize: none;
+  padding: 0;
+  font-family: inherit;
+}
+
+.contactForm input:focus,
+.contactForm textarea:focus {
+  outline: none;
+}
+
+.contactForm input::placeholder,
+.contactForm textarea::placeholder {
+  color: #696969;
+}
+
+.inputError {
+  border-color: #dc3545 !important;
+}
+
+.errorMessage {
+  font-size: 14px;
+  color: #dc3545;
+  margin-top: 4px;
+}
+
+.formGroupBtn {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.submitButton {
+  padding: 5px 5px 5px 32px;
+  border: 1px solid rgba(0, 0, 0, 0.3);
+  background-color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.submitButton:hover {
+  background-color: #ff6a00;
+  border-color: #ff6a00;
+}
+
+.submitButton:hover .btnText {
+  color: #fff;
+}
+
+.submitButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btnText {
+  font-size: 20px;
+  line-height: 24px;
+  color: #17376a;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.btnIcon {
+  width: 50px;
+  height: 50px;
+  background-color: #ff6a00;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .contactInner {
+    gap: 60px;
+  }
+
+  .formContentLeft,
+  .formMainRight {
+    width: calc(50% - 30px);
+  }
+
+  .formMainRight {
+    padding: 40px;
+  }
+
+  .title {
+    font-size: 36px;
+  }
+}
+
+@media (max-width: 768px) {
+  .contactSection {
+    padding: 60px 0;
+  }
+
+  .contactInner {
+    gap: 40px;
+  }
+
+  .formContentLeft,
+  .formMainRight {
+    width: 100%;
+  }
+
+  .formMainRight {
+    padding: 30px;
+  }
+
+  .title {
+    font-size: 32px;
+  }
+
+  .description {
+    font-size: 16px;
+  }
+
+  .callButton a {
+    font-size: 20px;
+  }
+
+  .contactForm {
+    gap: 30px;
+  }
+
+  .formGroup {
+    gap: 15px;
+  }
+
+  .contactForm input,
+  .contactForm textarea {
+    font-size: 16px;
+  }
+
+  .btnText {
+    font-size: 18px;
+  }
+
+  .btnIcon {
+    width: 45px;
+    height: 45px;
+  }
+}
+
+@media (max-width: 480px) {
+  .contactSection {
+    padding: 40px 0;
+  }
+
+  .formMainRight {
+    padding: 20px;
+  }
+
+  .title {
+    font-size: 28px;
+  }
+
+  .callButton a {
+    font-size: 18px;
+  }
+
+  .submitButton {
+    padding: 5px 5px 5px 20px;
+  }
+
+  .btnText {
+    font-size: 16px;
+  }
+
+  .btnIcon {
+    width: 40px;
+    height: 40px;
+  }
+}

@@ -1,0 +1,217 @@
+/* Business Section Styles */
+.businessBlock {
+  padding: 120px 0;
+  background: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+.decorativeCol {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.decorativeCol img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.businessGrid {
+  display: flex;
+  gap: 60px;
+  align-items: center;
+}
+
+.leftImageCol {
+  flex: 0 0 calc(50% - 30px);
+  max-width: calc(50% - 30px);
+}
+
+.leftImageCol img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+}
+
+.rightContentCol {
+  flex: 0 0 calc(50% - 30px);
+  max-width: calc(50% - 30px);
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.subHeading {
+  font-family: 'CalSans', sans-serif;
+  font-size: 60px;
+  line-height: 78px;
+  font-weight: 600;
+  color: #000;
+  margin: 0;
+}
+
+.subHeading :global(.orange) {
+  color: #F07027;
+}
+
+.paragraphBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.description {
+  font-size: 20px;
+  line-height: 32px;
+  color: #666;
+  margin: 0;
+}
+
+.description :global(.black) {
+  color: #000;
+  font-weight: 600;
+}
+
+.buttonWrapper {
+  margin-top: 10px;
+}
+
+.ctaButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 32px;
+  font-size: 18px;
+  font-weight: 600;
+  border-radius: 50px;
+  transition: all 0.3s ease;
+}
+
+.btnText {
+  display: inline-block;
+}
+
+.btnIcon {
+  display: inline-block;
+  font-size: 20px;
+  transition: transform 0.3s ease;
+}
+
+.ctaButton:hover .btnIcon {
+  transform: translateX(5px);
+}
+
+/* Tablet Styles */
+@media (max-width: 1024px) {
+  .businessBlock {
+    padding: 80px 0;
+  }
+
+  .businessGrid {
+    gap: 40px;
+  }
+
+  .leftImageCol,
+  .rightContentCol {
+    flex: 0 0 calc(50% - 20px);
+    max-width: calc(50% - 20px);
+  }
+
+  .subHeading {
+    font-size: 48px;
+    line-height: 60px;
+  }
+
+  .description {
+    font-size: 18px;
+    line-height: 28px;
+  }
+
+  .rightContentCol {
+    gap: 24px;
+  }
+}
+
+/* Mobile Styles */
+@media (max-width: 768px) {
+  .businessBlock {
+    padding: 60px 0;
+  }
+
+  .businessGrid {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .leftImageCol,
+  .rightContentCol {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+
+  .subHeading {
+    font-size: 36px;
+    line-height: 46px;
+  }
+
+  .description {
+    font-size: 16px;
+    line-height: 26px;
+  }
+
+  .rightContentCol {
+    gap: 20px;
+  }
+
+  .paragraphBlock {
+    gap: 16px;
+  }
+
+  .ctaButton {
+    padding: 14px 28px;
+    font-size: 16px;
+  }
+
+  .decorativeCol {
+    display: none;
+  }
+}
+
+/* Small Mobile Styles */
+@media (max-width: 480px) {
+  .businessBlock {
+    padding: 40px 0;
+  }
+
+  .container {
+    padding: 0 16px;
+  }
+
+  .subHeading {
+    font-size: 28px;
+    line-height: 38px;
+  }
+
+  .description {
+    font-size: 15px;
+    line-height: 24px;
+  }
+
+  .ctaButton {
+    width: 100%;
+    justify-content: center;
+  }
+}

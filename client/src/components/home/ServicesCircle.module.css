@@ -1,0 +1,375 @@
+/* Services Circle Section - Using global classes to match original template */
+.servicesCircle {
+  position: relative;
+  z-index: 99;
+  padding: 120px 0;
+  background: #fff;
+}
+
+/* Override any conflicting styles - let original CSS handle the layout */
+.servicesCircle :global(.grid) {
+  display: flex;
+  gap: 100px;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.servicesCircle :global(.circle-sticky-content) {
+  margin-top: -100px;
+  top: 100px;
+  display: block;
+}
+
+.servicesCircle :global(.service-info-area) {
+  width: 40vw;
+  float: right;
+}
+
+.servicesCircle :global(.service-info-detail) {
+  width: 717px;
+  height: 717px;
+  position: relative;
+  transform: scale(0.8);
+}
+
+.servicesCircle :global(.animated-circle-bx) {
+  height: 100%;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.servicesCircle :global(.animated-circle-inner) {
+  border-radius: 100%;
+  transition: all 0.5s ease-in-out;
+  height: 100%;
+  width: 100%;
+}
+
+.servicesCircle :global(.circle-content) {
+  position: relative;
+  height: 100%;
+  width: 100%;
+}
+
+.servicesCircle :global(.steps) {
+  position: relative;
+  height: 100%;
+  width: 100%;
+}
+
+.servicesCircle :global(.circle-content .step) {
+  position: absolute;
+  height: 50px;
+  width: 50px;
+  border-radius: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.5s ease-in-out;
+  background: #E6E6EB;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 36px;
+  font-family: 'Cal Sans', sans-serif;
+  text-align: center;
+  text-transform: capitalize;
+  color: #FFFFFF;
+}
+
+.servicesCircle :global(.circle-content .step.active) {
+  transform: scaleX(1.8) scaleY(1.8);
+  background: #17376A;
+}
+
+.servicesCircle :global(.service-info-area .circle-bx) {
+  position: absolute;
+  inset: 0;
+  border-radius: 100%;
+}
+
+.servicesCircle :global(.service-info-area .circle-bx::after) {
+  content: "";
+  background-image: url('/images/chooli/circle-round.svg');
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  z-index: 1;
+  background-size: cover;
+}
+
+.servicesCircle :global(.service-info-area .circle-bx .circle-content-bx) {
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  z-index: 99;
+}
+
+.servicesCircle :global(.service-icon) {
+  width: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.servicesCircle :global(.service-icon::after) {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -35%);
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  z-index: -1;
+  background: linear-gradient(180deg, #E8EBF1 0%, rgba(232, 235, 241, 0.2) 51.45%, rgba(232, 235, 241, 0) 100%);
+}
+
+.servicesCircle :global(.service-info-area .circle-bx .circle-content-bx .circle-title) {
+  max-width: 400px;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 48px;
+  line-height: 62px;
+  text-align: center;
+  text-transform: capitalize;
+  color: #000000;
+  font-family: 'Cal Sans', sans-serif;
+}
+
+.servicesCircle :global(.counter-reset) {
+  counter-reset: counter-item;
+}
+
+.servicesCircle :global(.icon-bx-wraper.style-6) {
+  overflow: hidden;
+  margin-bottom: 30px;
+  border: 3px solid transparent;
+  background: rgba(23, 55, 106, 0.1);
+  opacity: 0.4;
+  border-radius: 20px;
+}
+
+.servicesCircle :global(.icon-bx-wraper.style-6.service-card-box.active) {
+  background: rgba(23, 55, 106, 0.1);
+  border: 3px solid #17376A;
+  opacity: 1;
+}
+
+.servicesCircle :global(.counter-reset .counter-increment) {
+  position: relative;
+  counter-increment: counter-item;
+  transition: color 0.3s ease;
+  height: -webkit-fill-available;
+}
+
+.servicesCircle :global(.counter-reset .counter-increment:before) {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 296px;
+  left: 0px;
+  bottom: 0px;
+  background: linear-gradient(360deg, #FFFFFF 0%, rgba(255, 255, 255, 0.8) 40%, rgba(255, 255, 255, 0) 100%);
+  z-index: 7;
+}
+
+.servicesCircle :global(.icon-bx-wraper.style-6.service-card-box.active:before) {
+  content: none;
+}
+
+.servicesCircle :global(.grid .pin-spacer) {
+  width: calc(40% - 50px) !important;
+}
+
+.servicesCircle :global(.grid .g-col-xl-6) {
+  width: calc(55% - 50px) !important;
+}
+
+/* Tablet Styles */
+@media (max-width: 1680px) {
+  .serviceInfoDetail {
+    width: 620px;
+    height: 620px;
+  }
+}
+
+@media (max-width: 1199px) {
+  .grid {
+    flex-direction: column;
+    gap: 60px;
+  }
+
+  .circleStickyContent {
+    width: 100%;
+    margin-top: 0;
+    position: relative !important;
+    top: 0 !important;
+  }
+
+  .serviceInfoArea {
+    width: 100%;
+    float: none;
+    display: flex;
+    justify-content: center;
+  }
+
+  .serviceInfoDetail {
+    transform: scale(0.7);
+  }
+
+  .serviceCards {
+    width: 100%;
+  }
+}
+
+/* Mobile Styles */
+@media (max-width: 768px) {
+  .servicesCircle {
+    padding: 80px 0;
+  }
+
+  .grid {
+    gap: 40px;
+  }
+
+  .serviceInfoDetail {
+    width: 500px;
+    height: 500px;
+    transform: scale(0.6);
+  }
+
+  .staticGrid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .servicesCircle {
+    padding: 60px 0;
+  }
+
+  .serviceInfoDetail {
+    width: 400px;
+    height: 400px;
+    transform: scale(0.5);
+  }
+
+  .steps :global(.step) {
+    height: 40px;
+    width: 40px;
+    font-size: 20px;
+    line-height: 26px;
+  }
+
+  .serviceIcon {
+    width: 80px;
+  }
+
+  .serviceIcon::after {
+    width: 250px;
+    height: 250px;
+  }
+}
+
+
+/* Tablet Styles */
+@media (max-width: 1680px) {
+  .servicesCircle :global(.service-info-detail) {
+    width: 620px;
+    height: 620px;
+  }
+}
+
+@media (max-width: 1199px) {
+  .servicesCircle :global(.grid) {
+    flex-direction: column;
+    gap: 60px;
+  }
+
+  .servicesCircle :global(.circle-sticky-content) {
+    width: 100%;
+    margin-top: 0;
+    position: relative !important;
+    top: 0 !important;
+  }
+
+  .servicesCircle :global(.service-info-area) {
+    width: 100%;
+    float: none;
+    display: flex;
+    justify-content: center;
+  }
+
+  .servicesCircle :global(.service-info-detail) {
+    transform: scale(0.7);
+  }
+
+  .servicesCircle :global(.grid .g-col-xl-6) {
+    width: 100% !important;
+  }
+}
+
+/* Mobile Styles */
+@media (max-width: 768px) {
+  .servicesCircle {
+    padding: 80px 0;
+  }
+
+  .servicesCircle :global(.grid) {
+    gap: 40px;
+  }
+
+  .servicesCircle :global(.service-info-detail) {
+    width: 500px;
+    height: 500px;
+    transform: scale(0.6);
+  }
+
+  .servicesCircle :global(.service-info-area .circle-bx .circle-content-bx .circle-title) {
+    font-size: 32px;
+    line-height: 42px;
+  }
+}
+
+@media (max-width: 480px) {
+  .servicesCircle {
+    padding: 60px 0;
+  }
+
+  .servicesCircle :global(.service-info-detail) {
+    width: 400px;
+    height: 400px;
+    transform: scale(0.5);
+  }
+
+  .servicesCircle :global(.circle-content .step) {
+    height: 40px;
+    width: 40px;
+    font-size: 20px;
+    line-height: 26px;
+  }
+
+  .servicesCircle :global(.service-icon) {
+    width: 80px;
+  }
+
+  .servicesCircle :global(.service-icon::after) {
+    width: 250px;
+    height: 250px;
+  }
+
+  .servicesCircle :global(.service-info-area .circle-bx .circle-content-bx .circle-title) {
+    font-size: 24px;
+    line-height: 32px;
+  }
+}
