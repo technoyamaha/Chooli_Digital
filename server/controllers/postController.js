@@ -51,7 +51,7 @@ const getAllPosts = async (req, res, next) => {
       // posts,
      posts: posts.map(p => ({
   ...p.toJSON(),
-keywords: posts.keywords || ""
+keywords: p.keywords || ""
 })),
       totalPages: Math.ceil(count / limit),
       currentPage: parseInt(page),
@@ -117,7 +117,7 @@ const getPostBySlug = async (req, res, next) => {
       // post
        post: {
     ...post.toJSON(),
-   keywords: p.keywords || ""
+   keywords: post.keywords || ""
   }
     });
   } catch (error) {

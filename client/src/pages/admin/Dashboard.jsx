@@ -1,8 +1,8 @@
-import React, { useState, useEffect } from "react";
-import dashboardService from "../../services/dashboardService";
-import Loading from "../../components/common/Loading";
-import Alert from "../../components/common/Alert";
-import styles from "./Dashboard.module.css";
+import React, { useState, useEffect } from 'react';
+import dashboardService from '../../services/dashboardService';
+import Loading from '../../components/common/Loading';
+import Alert from '../../components/common/Alert';
+import styles from './Dashboard.module.css';
 
 const Dashboard = () => {
   const [stats, setStats] = useState(null);
@@ -20,9 +20,7 @@ const Dashboard = () => {
       const data = await dashboardService.getDashboardStats();
       setStats(data);
     } catch (err) {
-      setError(
-        err.response?.data?.message || "Failed to load dashboard statistics",
-      );
+      setError(err.response?.data?.message || 'Failed to load dashboard statistics');
     } finally {
       setLoading(false);
     }
@@ -49,10 +47,8 @@ const Dashboard = () => {
   return (
     <div className={styles.container}>
       <h1>Dashboard</h1>
-      <p className={styles.welcome}>
-        Welcome to the ReactPress admin dashboard.
-      </p>
-
+      <p className={styles.welcome}>Welcome to the ReactPress admin dashboard.</p>
+      
       <div className={styles.statsGrid}>
         <div className={styles.statCard}>
           <div className={styles.statIcon}>📝</div>
