@@ -1,5 +1,3 @@
-// =========================================================================
-
 import React, { useState } from "react";
 import styles from "./Homepage.module.css";
 import homepageService from "../../services/homepageService";

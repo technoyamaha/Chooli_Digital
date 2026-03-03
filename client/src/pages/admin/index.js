@@ -7,9 +7,6 @@ export { default as CommentList } from './CommentList';
 export { default as UserList } from './UserList';
 export { default as MediaManager } from './MediaManager';
 export { default as Settings } from './Settings';
-
-
-// sourav 27-02-2026
 export { default as Homepage } from "./Homepage";
 
 export { default as SocialSettings } from "./SocialSettings";

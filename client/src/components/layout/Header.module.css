@@ -1,0 +1,617 @@
+/* Header Container */
+.mainSiteHeader {
+  position: fixed;
+  width: 100%;
+  padding: 20px 0 0;
+  top: 0;
+  left: 0;
+  z-index: 999;
+  transition: all 0.3s ease;
+  background: transparent;
+}
+
+.mainSiteHeader.sticky {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  padding: 10px 0;
+}
+
+.container {
+  max-width: 1860px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+.headerInnerGrid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+/* Logo */
+.mainLogo {
+  margin-bottom: -58px;
+  z-index: 10;
+}
+
+.mainLogo a {
+  display: flex;
+}
+
+.mainLogo img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Header Navigation Column */
+.headerNavCol {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+/* Navbar */
+.navbar {
+  background: rgba(23, 55, 106, 0.3);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 400px;
+  padding: 8px 40px;
+  position: relative;
+}
+
+/* Mobile Toggle Button */
+.navbarToggler {
+  display: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  transition: all 0.3s ease;
+}
+
+.navbarToggler:hover {
+  opacity: 0.7;
+}
+
+.navbarToggler:focus {
+  outline: 2px solid #F07027;
+  outline-offset: 2px;
+}
+
+/* Navigation Collapse */
+.navbarCollapse {
+  display: flex;
+  justify-content: center;
+}
+
+/* Navigation List */
+.navbarNav {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 40px;
+  align-items: center;
+}
+
+.navItem {
+  position: relative;
+}
+
+.navLink {
+  font-style: normal;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 22px;
+  color: #FFFFFF;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  display: block;
+  padding: 8px 0;
+}
+
+.navLink:hover,
+.navItem.active .navLink {
+  color: #F07027;
+}
+
+.navLink:focus {
+  outline: 2px solid #F07027;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Contact Button */
+.contactBtn a {
+  background: #FFFFFF;
+  border-radius: 270px;
+  padding: 15px 32px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  text-decoration: none;
+  transition: all 0.5s ease;
+}
+
+.contactBtn a:hover {
+  background: #F07027;
+  box-shadow: 0 5px 20px rgba(240, 112, 39, 0.3);
+}
+
+.contactBtn a:focus {
+  outline: 2px solid #F07027;
+  outline-offset: 4px;
+}
+
+.btnIcon {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.contactBtn a:hover .btnIcon svg path {
+  fill: #fff;
+}
+
+.btnText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.btnText span {
+  font-style: normal;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 22px;
+  color: #8B8B8B;
+  transition: all 0.5s ease;
+  text-decoration: none;
+}
+
+.callText {
+  font-style: normal;
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 26px;
+  color: #000000;
+}
+
+.contactBtn a:hover .btnText span {
+  color: #fff;
+}
+
+/* Sticky Header Adjustments */
+.mainSiteHeader.sticky .contactBtn a {
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Tablet Styles */
+@media (max-width: 1024px) {
+  .container {
+    max-width: 100%;
+    padding: 0 20px;
+  }
+
+  .headerNavCol {
+    gap: 20px;
+  }
+
+  .navbar {
+    padding: 8px 30px;
+  }
+
+  .navbarNav {
+    gap: 30px;
+  }
+
+  .navLink {
+    font-size: 16px;
+  }
+
+  .contactBtn a {
+    padding: 12px 24px;
+    gap: 15px;
+  }
+
+  .btnText span {
+    font-size: 16px;
+  }
+
+  .callText {
+    font-size: 20px;
+  }
+}
+
+/* Mobile Styles */
+@media (max-width: 768px) {
+  .mainSiteHeader {
+    padding: 15px 0;
+  }
+
+  .mainSiteHeader.sticky {
+    padding: 10px 0;
+  }
+
+  .mainLogo {
+    margin-bottom: 0;
+  }
+
+  .mainLogo img {
+    max-width: 120px;
+  }
+
+  .headerNavCol {
+    gap: 15px;
+  }
+
+  /* Show mobile toggle button */
+  .navbarToggler {
+    display: block;
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 1001;
+  }
+
+  /* Mobile Navigation */
+  .navbar {
+    background: rgba(23, 55, 106, 0.95);
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    padding: 60px 20px 20px;
+    position: relative;
+  }
+
+  .navbarCollapse {
+    display: none;
+    width: 100%;
+  }
+
+  .navbarCollapse.show {
+    display: block;
+  }
+
+  .navbarNav {
+    flex-direction: column;
+    gap: 0;
+    width: 100%;
+  }
+
+  .navItem {
+    width: 100%;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .navItem:last-child {
+    border-bottom: none;
+  }
+
+  .navLink {
+    padding: 15px 10px;
+    font-size: 16px;
+  }
+
+  /* Hide contact button text on mobile, show only icon */
+  .contactBtn a {
+    padding: 12px;
+    gap: 0;
+    width: 56px;
+    height: 56px;
+    justify-content: center;
+  }
+
+  .btnText {
+    display: none;
+  }
+
+  .btnIcon svg {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* Small Mobile Styles */
+@media (max-width: 480px) {
+  .container {
+    padding: 0 15px;
+  }
+
+  .mainLogo img {
+    max-width: 100px;
+  }
+
+  .headerNavCol {
+    gap: 10px;
+  }
+
+  .contactBtn a {
+    width: 48px;
+    height: 48px;
+    padding: 10px;
+  }
+
+  .btnIcon svg {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+/* Banner Section */
+.siteMainBanner {
+  position: relative;
+  padding: 242px 0 193px;
+  float: left;
+  width: 100%;
+}
+
+.bannerMainImg {
+  display: flex;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.bannerMainImg img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.bannerContent {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 65px;
+}
+
+.bannerContent h1 {
+  font-style: normal;
+  font-weight: 700;
+  font-size: 140px;
+  line-height: 168px;
+  position: relative;
+  z-index: 1;
+  text-transform: uppercase;
+  color: #000000;
+}
+
+.mainBtn {
+  position: relative;
+  z-index: 9;
+}
+
+.awesomeBtn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  padding: 15px 15px 15px 45px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  cursor: pointer;
+  overflow: hidden;
+  transition: 0.4s ease;
+  background: rgba(255, 255, 255, 0.5);
+  border: 2px solid #F07027;
+  border-radius: 50px;
+  text-decoration: none;
+}
+
+.awesomeBtn .btnText {
+  transition: 0.4s;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 29px;
+  color: #000000;
+}
+
+.awesomeBtn .btnIcon {
+  width: 52px;
+  height: 52px;
+  background: #ff6a00;
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.4s ease;
+}
+
+.awesomeBtn:hover {
+  background: #F07027;
+  box-shadow: 0 10px 30px rgba(255, 106, 0, 0.4);
+}
+
+.awesomeBtn:hover .btnText {
+  color: #fff;
+  transform: translateX(6px);
+}
+
+.awesomeBtn:hover .btnIcon svg path {
+  stroke: #ff6a00;
+}
+
+.awesomeBtn:hover .btnIcon {
+  background: #fff;
+  color: #ff6a00;
+  transform: rotate(45deg) scale(1.1);
+}
+
+.awesomeBtn:focus {
+  outline: 2px solid #F07027;
+  outline-offset: 4px;
+}
+
+.bannerDis {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 100%);
+  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(32px);
+  border-radius: 40px 0px 0px 0px;
+  padding: 40px 193px 40px 80px;
+  position: absolute;
+  right: 0;
+  z-index: 9;
+  bottom: 0;
+}
+
+.bannerDis p {
+  font-style: normal;
+  font-weight: 500;
+  font-size: 30px;
+  line-height: 44px;
+  text-transform: capitalize;
+  color: rgba(0, 0, 0, 0.9);
+  max-width: 528px;
+}
+
+.siteMainBanner::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 296px;
+  left: 0px;
+  bottom: 0px;
+  background: linear-gradient(360deg, #FFFFFF 0%, rgba(255, 255, 255, 0.8) 40%, rgba(255, 255, 255, 0) 100%);
+  z-index: 7;
+}
+
+/* Banner Responsive Styles */
+@media (max-width: 1024px) {
+  .siteMainBanner {
+    padding: 180px 0 150px;
+  }
+
+  .bannerContent h1 {
+    font-size: 100px;
+    line-height: 120px;
+  }
+
+  .bannerContent {
+    gap: 50px;
+  }
+
+  .bannerDis {
+    padding: 30px 100px 30px 60px;
+  }
+
+  .bannerDis p {
+    font-size: 24px;
+    line-height: 36px;
+  }
+
+  .awesomeBtn .btnText {
+    font-size: 20px;
+    line-height: 24px;
+  }
+
+  .awesomeBtn .btnIcon {
+    width: 45px;
+    height: 45px;
+  }
+}
+
+@media (max-width: 768px) {
+  .siteMainBanner {
+    padding: 140px 0 100px;
+  }
+
+  .bannerContent h1 {
+    font-size: 60px;
+    line-height: 72px;
+  }
+
+  .bannerContent {
+    gap: 40px;
+  }
+
+  .bannerDis {
+    position: relative;
+    padding: 30px;
+    border-radius: 20px;
+    right: auto;
+    bottom: auto;
+  }
+
+  .bannerDis p {
+    font-size: 20px;
+    line-height: 32px;
+    max-width: 100%;
+  }
+
+  .awesomeBtn {
+    padding: 12px 12px 12px 32px;
+    gap: 15px;
+  }
+
+  .awesomeBtn .btnText {
+    font-size: 18px;
+    line-height: 22px;
+  }
+
+  .awesomeBtn .btnIcon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .siteMainBanner::before {
+    height: 200px;
+  }
+}
+
+@media (max-width: 480px) {
+  .siteMainBanner {
+    padding: 120px 0 80px;
+  }
+
+  .bannerContent h1 {
+    font-size: 40px;
+    line-height: 48px;
+  }
+
+  .bannerContent {
+    gap: 30px;
+  }
+
+  .bannerDis {
+    padding: 20px;
+  }
+
+  .bannerDis p {
+    font-size: 18px;
+    line-height: 28px;
+  }
+
+  .awesomeBtn {
+    padding: 10px 10px 10px 24px;
+    gap: 12px;
+  }
+
+  .awesomeBtn .btnText {
+    font-size: 16px;
+    line-height: 20px;
+  }
+
+  .awesomeBtn .btnIcon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .awesomeBtn .btnIcon svg {
+    width: 10px;
+    height: 10px;
+  }
+
+  .siteMainBanner::before {
+    height: 150px;
+  }
+}
