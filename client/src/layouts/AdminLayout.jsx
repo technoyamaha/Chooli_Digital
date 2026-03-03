@@ -6,8 +6,6 @@ import styles from "./AdminLayout.module.css";
 const AdminLayout = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
-  // sourav
-  // const [postsSubmenuOpen, setPostsSubmenuOpen] = useState(false);
   const [openSubmenu, setOpenSubmenu] = useState(null);
   const { user, logout } = useAuth();
   const navigate = useNavigate();
@@ -33,11 +31,6 @@ const AdminLayout = () => {
   const toggleProfileDropdown = () => {
     setProfileDropdownOpen(!profileDropdownOpen);
   };
-
-// sourav
-  // const togglePostsSubmenu = () => {
-  //   setPostsSubmenuOpen(!postsSubmenuOpen);
-  // };
 
   const toggleSubmenu = (menu) => {
   setOpenSubmenu(openSubmenu === menu ? null : menu);
@@ -69,8 +62,21 @@ const AdminLayout = () => {
         { path: "/admin/categories", label: "Categories", icon: "📁" },
         { path: "/admin/tags", label: "Tags", icon: "🏷️" },
       ],
-    },
+    },    
+
+     // sourav 
+    {     
+  path: "/admin/theme",
+  label: "Theme Pages",
+  icon: "🎨",
+  hasSubmenu: true,
+  submenu: [
     { path: "/admin/home", label: "Homepage", icon: "🏠" },
+    // Future pages can go here
+    // { path: "/admin/about", label: "About Page", icon: "ℹ️" },
+    ],
+   },
+    // { path: "/admin/home", label: "Homepage", icon: "🏠" },
     { path: "/admin/pages", label: "Pages", icon: "📄" },
     { path: "/admin/comments", label: "Comments", icon: "💬" },
     { path: "/admin/media", label: "Media", icon: "🖼️" },
@@ -79,8 +85,6 @@ const AdminLayout = () => {
   // Add Admin-only menu items
   if (user?.role === "Admin") {
     menuItems.push({ path: "/admin/users", label: "Users", icon: "👥" });
-    // sourav
-    // menuItems.push({ path: "/admin/settings", label: "Settings", icon: "⚙️" });
     menuItems.push({
   path: "/admin/settings",
   label: "Settings",
@@ -150,8 +154,7 @@ const AdminLayout = () => {
                 {item.hasSubmenu ? (
                   <>
                     <button
-                      className={`${styles.navLink} ${isActive(item.path) ? styles.navLinkActive : ""}`}
-                      // onClick={togglePostsSubmenu}  
+                      className={`${styles.navLink} ${isActive(item.path) ? styles.navLinkActive : ""}`}                     
                       onClick={() => toggleSubmenu(item.path)}
                     >
                       <span className={styles.navIcon}>{item.icon}</span>

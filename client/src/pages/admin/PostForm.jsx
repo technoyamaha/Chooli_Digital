@@ -14,6 +14,8 @@ import Alert from "../../components/common/Alert";
 import Loading from "../../components/common/Loading";
 import styles from "./PostForm.module.css";
 
+const API_BASE = import.meta.env.VITE_API_URL.replace("/api", "");
+
 const PostForm = () => {
   const navigate = useNavigate();
   const { id } = useParams();
@@ -113,9 +115,9 @@ const PostForm = () => {
         // categoryIds: post.Categories?.map((cat) => cat.id) || [],
         // tagIds: post.Tags?.map((tag) => tag.id) || [],
         // sourav
-        categoryIds: post.categories?.map(cat => cat.id) || [],
-        tagIds: post.tags?.map(tag => tag.id) || [],
-        keywords: post.keywords ? post.keywords.split(',') : [],
+        categoryIds: post.categories?.map((cat) => cat.id) || [],
+        tagIds: post.tags?.map((tag) => tag.id) || [],
+        keywords: post.keywords ? post.keywords.split(",") : [],
       });
 
       if (post.featuredImage) {
@@ -206,14 +208,22 @@ const PostForm = () => {
       formDataObj.append("file", imageFile);
 
       const data = await mediaService.uploadMedia(formDataObj);
-      
-      return data.filePath;
+      return data.file.path;
     } catch (err) {
       console.error("Error uploading image:", err);
       throw new Error("Failed to upload image");
     } finally {
       setUploadingImage(false);
     }
+  };
+
+  // sourav
+  const getImageSrc = (src) => {
+    if (!src) return "";
+    if (src.startsWith("http") || src.startsWith("data:")) {
+      return src;
+    }
+    return `${API_BASE}${src}`;
   };
 
   const validateForm = () => {
@@ -238,6 +248,7 @@ const PostForm = () => {
     return Object.keys(newErrors).length === 0;
   };
 
+  // sourav
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -250,17 +261,30 @@ const PostForm = () => {
       setLoading(true);
       setError(null);
 
-      // Upload image if there's a new one
-      let featuredImage = formData.featuredImage;
+      let finalFeaturedImage = formData.featuredImage;
+
+      // If new image selected → upload it
       if (imageFile) {
-        featuredImage = await uploadImage();
+        finalFeaturedImage = await uploadImage();
       }
 
+      // Build post data safely
       const postData = {
-        ...formData,
-        featuredImage,
-        keywords: formData.keywords.join(','),
+        title: formData.title,
+        slug: formData.slug,
+        content: formData.content,
+        status: formData.status,
+        metaTitle: formData.metaTitle,
+        metaDescription: formData.metaDescription,
+        categoryIds: formData.categoryIds,
+        tagIds: formData.tagIds,
+        keywords: formData.keywords.join(","),
       };
+
+      // Only include featuredImage if it has a real value
+      if (finalFeaturedImage && finalFeaturedImage.trim() !== "") {
+        postData.featuredImage = finalFeaturedImage;
+      }
 
       if (isEditMode) {
         await postService.updatePost(id, postData);
@@ -408,12 +432,12 @@ const PostForm = () => {
               />
 
               <button
-  type="button"
-  className={styles.addKeywordBtn}
-  onClick={handleAddKeyword}
->
-  Add
-</button>
+                type="button"
+                className={styles.addKeywordBtn}
+                onClick={handleAddKeyword}
+              >
+                Add
+              </button>
             </div>
 
             <div className={styles.keywordList}>
@@ -434,7 +458,6 @@ const PostForm = () => {
               Press Add to include keywords for SEO.
             </small>
           </div>
-
         </div>
 
         <div className={styles.sidebar}>
@@ -479,7 +502,8 @@ const PostForm = () => {
               </label>
               {imagePreview && (
                 <div className={styles.imagePreview}>
-                  <img src={imagePreview} alt="Preview" />
+                  {/* sourav */}
+                  <img src={getImageSrc(imagePreview)} alt="Preview" />
                 </div>
               )}
             </div>
