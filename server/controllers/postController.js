@@ -1,4 +1,5 @@
 const { Post, User, Category, Tag, Comment } = require('../models');
+const { HomepageSection, HomepageSectionField } = require("../models");
 const slugify = require('../utils/slugify');
 const { isRequired } = require('../utils/validators');
 
@@ -431,7 +432,7 @@ const deletePost = async (req, res, next) => {
 /**
  * Get recent posts for homepage (10 most recent published posts)
  */
-const getRecentPosts = async (req, res, next) => {
+const getRecentPostsOLD = async (req, res, next) => {
   try {
     const posts = await Post.findAll({
       where: { status: 'published' },
@@ -469,6 +470,66 @@ const getRecentPosts = async (req, res, next) => {
       success: true,
       posts
     });
+  } catch (error) {
+    next(error);
+  }
+};
+
+const getRecentPosts = async (req, res, next) => {
+  try {
+
+    const posts = await Post.findAll({
+      where: { status: 'published' },
+      limit: 10,
+      include: [
+        {
+          model: User,
+          as: 'author',
+          attributes: ['id', 'name', 'email']
+        },
+        {
+          model: Category,
+          as: 'categories',
+          attributes: ['id', 'name', 'slug'],
+          through: { attributes: [] }
+        },
+        {
+          model: Tag,
+          as: 'tags',
+          attributes: ['id', 'name', 'slug'],
+          through: { attributes: [] }
+        },
+        {
+          model: Comment,
+          as: 'comments',
+          where: { status: 'approved' },
+          required: false,
+          attributes: ['id']
+        }
+      ],
+      order: [['createdAt', 'DESC']]
+    });
+
+    // Fetch Homepage Sections
+    const homepageSections = await HomepageSection.findAll({
+      include: [{ model: HomepageSectionField, as: "fields" }],
+      order: [["sort_order", "ASC"]],
+    });
+
+    const homepage_content = [
+      {
+        type: "sections",
+        data: homepageSections
+      }
+    ];
+
+    
+    res.json({
+      success: true,
+      posts,               
+      homepage_content 
+    });
+
   } catch (error) {
     next(error);
   }
