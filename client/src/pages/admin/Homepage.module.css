@@ -89,3 +89,37 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* NEW 05-03-2026 */
+.headerRow{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+}
+
+.addBtn{
+background:#22c55e;
+color:white;
+border:none;
+padding:8px 16px;
+border-radius:6px;
+cursor:pointer;
+}
+
+.serviceCard{
+border:1px solid #eee;
+padding:20px;
+border-radius:8px;
+margin-bottom:20px;
+}
+
+.deleteBtn{
+background:#ef4444;
+color:white;
+border:none;
+padding:6px 14px;
+border-radius:6px;
+cursor:pointer;
+margin-top:10px;
+}

@@ -281,9 +281,9 @@ const handleBannerUpload = async (file) => {
     modules={quillModules}
   />
 
-  <small className={styles.hint}>
+  {/* <small className={styles.hint}>
     This description appears under the contact section title
-  </small>
+  </small> */}
 </div>
 
           <div className={styles.formGroup}>
