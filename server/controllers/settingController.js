@@ -38,6 +38,8 @@ const getSettings = async (req, res, next) => {
 /**
  * Update settings (Admin only)
  */
+
+// sourav
 const updateSettings = async (req, res, next) => {
   try {
     const {
