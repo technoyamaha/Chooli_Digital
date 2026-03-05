@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useAuth } from "../../context/AuthContext";
 import { useNavigate } from "react-router-dom";
 import settingService from "../../services/settingService";
+import uploadService from "../../services/uploadService";
 import { loadTheme } from "../../utils/themeLoader";
 import Button from "../../components/common/Button";
 import Input from "../../components/common/Input";
@@ -23,6 +24,8 @@ const Settings = () => {
     contactEmail: "",
     bannerImage: "",
   });
+
+  const [bannerPreview, setBannerPreview] = useState("");
 
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
@@ -94,23 +97,22 @@ const Settings = () => {
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleBannerUpload = async (file) => {
-    if (!file) return;
+const handleBannerUpload = async (file) => {
+  if (!file) return;
 
-    const preview = URL.createObjectURL(file);
+  // Preview for UI only
+  const preview = URL.createObjectURL(file);
+  setBannerPreview(preview);
 
-    setFormData((prev) => ({
-      ...prev,
-      bannerImage: preview,
-    }));
+  // Upload to server
+  const uploadedPath = await uploadService.uploadImage(file);
 
-    const uploadedPath = await uploadService.uploadImage(file);
-
-    setFormData((prev) => ({
-      ...prev,
-      bannerImage: uploadedPath,
-    }));
-  };
+  // Save actual path
+  setFormData((prev) => ({
+    ...prev,
+    bannerImage: uploadedPath,
+  }));
+};
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -224,18 +226,18 @@ const Settings = () => {
               onChange={(e) => handleBannerUpload(e.target.files[0])}
             />
 
-            {formData.bannerImage && (
-              <div className={styles.preview}>
-                <img
-                  src={
-                    formData.bannerImage.startsWith("/uploads")
-                      ? `${import.meta.env.VITE_API_URL.replace("/api", "")}${formData.bannerImage}`
-                      : formData.bannerImage
-                  }
-                  alt="banner preview"
-                />
-              </div>
-            )}
+            {(bannerPreview || formData.bannerImage) && (
+  <div className={styles.preview}>
+    <img
+      src={
+        bannerPreview
+          ? bannerPreview
+          : `${import.meta.env.VITE_API_URL.replace("/api", "")}${formData.bannerImage}`
+      }
+      alt="banner preview"
+    />
+  </div>
+)}
           </div>
 
           <hr />
