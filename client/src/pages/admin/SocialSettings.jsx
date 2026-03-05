@@ -13,23 +13,40 @@ const SocialSettings = () => {
   }, []);
 
   const fetchLinks = async () => {
-    try {
-      const data = await socialService.getLinks();
-      setLinks(data.links || []);
-    } catch (err) {
-      console.error("Failed to load social links");
-    }
+    const data = await socialService.getLinks();
+    setLinks(data.links || []);
+  };
+
+  const addRow = () => {
+    setLinks([
+      ...links,
+      {
+        id: "new-" + Date.now(),
+        name: "",
+        url: "",
+        icon: "",
+        isNew: true,
+      },
+    ]);
   };
 
   return (
     <div className={styles.container}>
       <div className={styles.header}>
         <h1>Social Links</h1>
+
+        <button onClick={addRow} className={styles.addBtn}>
+          + Add Social Link
+        </button>
       </div>
 
       <div className={styles.list}>
-        {links.map((link) => (
-          <SocialRow key={link.id} link={link} onUpdated={fetchLinks} />
+        {links.map((link, index) => (
+          <SocialRow
+            key={link.id}
+            link={link}
+            refresh={fetchLinks}
+          />
         ))}
       </div>
     </div>
@@ -38,24 +55,12 @@ const SocialSettings = () => {
 
 export default SocialSettings;
 
-/* ================= ROW COMPONENT ================= */
 
-const SocialRow = ({ link, onUpdated }) => {
+const SocialRow = ({ link, refresh }) => {
+  const [name, setName] = useState(link.name || "");
   const [url, setUrl] = useState(link.url || "");
   const [iconFile, setIconFile] = useState(null);
   const [preview, setPreview] = useState(null);
-  const [loading, setLoading] = useState(false);
-
-  const handleIconChange = (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-
-    setIconFile(file);
-
-    const reader = new FileReader();
-    reader.onloadend = () => setPreview(reader.result);
-    reader.readAsDataURL(file);
-  };
 
   const uploadIcon = async () => {
     if (!iconFile) return link.icon;
@@ -67,58 +72,93 @@ const SocialRow = ({ link, onUpdated }) => {
     return res.file.path;
   };
 
-  const handleUpdate = async () => {
-    try {
-      setLoading(true);
+  const save = async () => {
+    const icon = await uploadIcon();
 
-      const icon = await uploadIcon();
-
-      await socialService.updateLink(link.id, {
+    if (link.isNew) {
+      await socialService.createLink({
+        name,
         url,
         icon,
       });
-
-      onUpdated();
-    } catch (err) {
-      console.error("Update failed");
-    } finally {
-      setLoading(false);
+    } else {
+      await socialService.updateLink(link.id, {
+        name,
+        url,
+        icon,
+      });
     }
+
+    refresh();
+  };
+
+  const remove = async () => {
+    if (!link.isNew) {
+      await socialService.deleteLink(link.id);
+    }
+    refresh();
   };
 
  return (
   <div className={styles.row}>
-    <div className={styles.left}>
-      {(preview || link.icon) && (
+    
+    <div className={styles.iconCell}>
+      {(preview || link.icon) ? (
         <img
           src={preview ? preview : `${API_BASE}${link.icon}`}
-          alt={link.name}
           className={styles.icon}
         />
+      ) : (
+        <div className={styles.iconPlaceholder}>No Icon</div>
       )}
-      <span className={styles.platformName}>{link.name}</span>
     </div>
 
-    <input
-      type="text"
-      value={url}
-      placeholder="Enter URL"
-      onChange={(e) => setUrl(e.target.value)}
-      className={styles.urlInput}
-    />
+    <div className={styles.nameCell}>
+      <input
+        className={styles.input}
+        value={name}
+        placeholder="Platform name"
+        onChange={(e) => setName(e.target.value)}
+      />
+    </div>
 
-    <label className={styles.fileUpload}>
-      Upload
-      <input type="file" onChange={handleIconChange} hidden />
-    </label>
+    <div className={styles.urlCell}>
+      <input
+        className={styles.input}
+        value={url}
+        placeholder="https://example.com"
+        onChange={(e) => setUrl(e.target.value)}
+      />
+    </div>
 
-    <button
-      onClick={handleUpdate}
-      disabled={loading}
-      className={styles.updateBtn}
-    >
-      {loading ? "Saving..." : "Update"}
-    </button>
+    <div className={styles.uploadCell}>
+      <label className={styles.uploadBtn}>
+        Upload
+        <input
+          type="file"
+          hidden
+          onChange={(e) => {
+            const file = e.target.files[0];
+            setIconFile(file);
+
+            const reader = new FileReader();
+            reader.onloadend = () => setPreview(reader.result);
+            reader.readAsDataURL(file);
+          }}
+        />
+      </label>
+    </div>
+
+    <div className={styles.actions}>
+      <button onClick={save} className={styles.saveBtn}>
+        Save
+      </button>
+
+      <button onClick={remove} className={styles.deleteBtn}>
+        Delete
+      </button>
+    </div>
+
   </div>
 );
 };
