@@ -102,6 +102,7 @@ const Home = () => {
   const aboutSection = getSection('about_section');
   const whyusSection = getSection('whyus_section');
   const servicesSection = getSection('services_section');
+  const startusSection = getSection('startus_section');
   
   // Helper to build services array from API data
   const buildServicesArray = () => {
@@ -256,14 +257,20 @@ const Home = () => {
 
     {/* Climbing Section */}
     <ClimbingSection 
-      title="Let's Start Climbing That Mountain Together"
-      paragraphs={[
-        'Ready to take your business to the next level? At Chooli Digital Marketing, we\'re committed to helping small businesses in Louisville thrive with transparent, effective digital marketing solutions. Whether you need SEO, PPC or Web Development, our team is here to deliver real results that make a difference.',
-        'With our affordable pricing, fast turnaround times and dedication to your success, you can trust us to be the partner you need.',
-        '<span class="bold">Contact us today</span> to schedule a free consultation or submit the form below. Let\'s start driving more leads and growing your business—together!'
-      ]}
-      ctaText="Get Started"
-      ctaLink="/contact"
+      title={getFieldValue(startusSection, 'startus_title') || "Let's Start Climbing That Mountain Together"}
+      description={getFieldValue(startusSection, 'startus_description') || `
+        <p class="disc">
+          Ready to take your business to the next level? At Chooli Digital Marketing, we're committed to helping small businesses in Louisville thrive with transparent, effective digital marketing solutions. Whether you need SEO, PPC or Web Development, our team is here to deliver real results that make a difference.
+        </p>
+        <p class="disc">
+          With our affordable pricing, fast turnaround times and dedication to your success, you can trust us to be the partner you need.
+        </p>
+        <p class="disc">
+          <span class="bold">Contact us today</span> to schedule a free consultation or submit the form below. Let's start driving more leads and growing your business—together!
+        </p>
+      `}
+      ctaText={getFieldValue(startusSection, 'startus_button_text') || "Get Started"}
+      ctaLink={getFieldValue(startusSection, 'startus_button_url') || "/contact"}
       backgroundImage="/images/chooli/everst-img.png"
     />
 

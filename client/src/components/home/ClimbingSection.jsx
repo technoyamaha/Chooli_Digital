@@ -4,7 +4,7 @@ import { getAssetPath } from '../../utils/assetPath'
 
 const ClimbingSection = ({
   title = "Let's Start Climbing That Mountain Together",
-  paragraphs = [],
+  description = '',
   ctaText = "Get Started",
   ctaLink = "/contact",
   backgroundImage = '/images/chooli/everst-img.png'
@@ -30,29 +30,17 @@ const ClimbingSection = ({
             </div>
           </div>
           <div className="ryt-col">
-            <div className="disp-blk">
-              {paragraphs && paragraphs.length > 0 ? (
-                paragraphs.map((paragraph, index) => (
-                  <p
-                    key={index}
-                    className="disc"
-                    dangerouslySetInnerHTML={{ __html: paragraph }}
-                  />
-                ))
-              ) : (
-                <>
-                  <p className="disc">
-                    Ready to take your business to the next level? At Chooli Digital Marketing, we're committed to helping small businesses in Louisville thrive with transparent, effective digital marketing solutions. Whether you need SEO, PPC or Web Development, our team is here to deliver real results that make a difference.
-                  </p>
-                  <p className="disc">
-                    With our affordable pricing, fast turnaround times and dedication to your success, you can trust us to be the partner you need.
-                  </p>
-                  <p className="disc">
-                    <span className="bold">Contact us today</span> to schedule a free consultation or submit the form below. Let's start driving more leads and growing your business—together!
-                  </p>
-                </>
-              )}
-            </div>
+            <div className="disp-blk" dangerouslySetInnerHTML={{ __html: description || `
+              <p class="disc">
+                Ready to take your business to the next level? At Chooli Digital Marketing, we're committed to helping small businesses in Louisville thrive with transparent, effective digital marketing solutions. Whether you need SEO, PPC or Web Development, our team is here to deliver real results that make a difference.
+              </p>
+              <p class="disc">
+                With our affordable pricing, fast turnaround times and dedication to your success, you can trust us to be the partner you need.
+              </p>
+              <p class="disc">
+                <span class="bold">Contact us today</span> to schedule a free consultation or submit the form below. Let's start driving more leads and growing your business—together!
+              </p>
+            ` }} />
           </div>
         </div>
       </div>
@@ -62,7 +50,7 @@ const ClimbingSection = ({
 
 ClimbingSection.propTypes = {
   title: PropTypes.string,
-  paragraphs: PropTypes.arrayOf(PropTypes.string),
+  description: PropTypes.string,
   ctaText: PropTypes.string,
   ctaLink: PropTypes.string,
   backgroundImage: PropTypes.string
