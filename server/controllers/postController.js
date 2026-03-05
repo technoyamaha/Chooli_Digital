@@ -480,7 +480,7 @@ const getRecentPosts = async (req, res, next) => {
 
     const posts = await Post.findAll({
       where: { status: 'published' },
-      limit: 10,
+      limit: 3,
       include: [
         {
           model: User,
