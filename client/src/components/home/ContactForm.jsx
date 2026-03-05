@@ -100,9 +100,15 @@ const ContactForm = ({ title, description, phone, onSubmit }) => {
           <div className="form-content-left">
             <h2 className="sub-h2" dangerouslySetInnerHTML={{ __html: title }} />
             <div className="disp-blk">
-              {description && description.map((paragraph, index) => (
-                <p key={index} className="disc">{paragraph}</p>
-              ))}
+              {typeof description === 'string' ? (
+                // If description is HTML string from API
+                <div dangerouslySetInnerHTML={{ __html: description }} />
+              ) : (
+                // If description is array of strings
+                description && description.map((paragraph, index) => (
+                  <p key={index} className="disc">{paragraph}</p>
+                ))
+              )}
             </div>
             {phone && (
               <div className="call-btn">

@@ -101,60 +101,68 @@ const Home = () => {
   const bannerSection = getSection('banner');
   const aboutSection = getSection('about_section');
   const whyusSection = getSection('whyus_section');
+  const servicesSection = getSection('services_section');
   
-  const services = [
-    {
-      id: 1,
-      title: 'SEO Services',
-      description: 'Boost your online visibility with our comprehensive SEO strategies.',
-      icon: `<svg width="120" height="102" viewBox="0 0 120 102" fill="none" xmlns="http://www.w3.org/2000/svg">
+  // Helper to build services array from API data
+  const buildServicesArray = () => {
+    const servicesData = [];
+    const defaultIcons = [
+      `<svg width="120" height="102" viewBox="0 0 120 102" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M54.7548 83.1414H41.2002V100.853H54.7548V83.1414Z" fill="#F07027"/>
         <path d="M95.2143 18.5945H0.660156V83.989H95.2143V18.5945Z" fill="white"/>
         <path d="M95.2143 78.1462H0.660156V86.775H95.2143V78.1462Z" fill="#F07027"/>
         <path d="M71.6773 0.657471C55.8087 0.657471 42.9443 13.5089 42.9443 29.3616C42.9443 45.2143 55.8087 58.0658 71.6773 58.0658C87.5459 58.0658 100.41 45.2143 100.41 29.3616C100.41 13.5089 87.5459 0.657471 71.6773 0.657471Z" fill="white"/>
       </svg>`,
-      tags: ['On-Page SEO', 'Technical SEO', 'Link Building'],
-      slug: 'seo-services'
-    },
-    {
-      id: 2,
-      title: 'PPC Advertising',
-      description: 'Drive targeted traffic with data-driven pay-per-click campaigns.',
-      icon: `<svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      `<svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
         <circle cx="60" cy="60" r="50" fill="#F07027"/>
         <path d="M60 20L70 50H90L74 62L80 90L60 75L40 90L46 62L30 50H50L60 20Z" fill="white"/>
       </svg>`,
-      tags: ['Google Ads', 'Facebook Ads', 'Campaign Management'],
-      slug: 'ppc-advertising'
-    },
-    {
-      id: 3,
-      title: 'Web Development',
-      description: 'Create stunning, responsive websites that convert visitors into customers.',
-      icon: `<svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      `<svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
         <rect x="10" y="20" width="100" height="80" rx="5" fill="white" stroke="#F07027" stroke-width="3"/>
         <rect x="10" y="20" width="100" height="15" fill="#F07027"/>
         <path d="M35 55L45 65L35 75" stroke="#F07027" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
         <line x1="55" y1="75" x2="75" y2="55" stroke="#F07027" stroke-width="3" stroke-linecap="round"/>
       </svg>`,
-      tags: ['Custom Design', 'Responsive', 'E-commerce'],
-      slug: 'web-development'
-    },
-    {
-      id: 4,
-      title: 'Content Marketing',
-      description: 'Engage your audience with compelling content that drives results.',
-      icon: `<svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      `<svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
         <rect x="20" y="20" width="80" height="80" rx="5" fill="white" stroke="#F07027" stroke-width="3"/>
         <line x1="35" y1="40" x2="85" y2="40" stroke="#F07027" stroke-width="3" stroke-linecap="round"/>
         <line x1="35" y1="55" x2="85" y2="55" stroke="#F07027" stroke-width="3" stroke-linecap="round"/>
         <line x1="35" y1="70" x2="70" y2="70" stroke="#F07027" stroke-width="3" stroke-linecap="round"/>
       </svg>`,
-      tags: ['Blog Writing', 'Social Media', 'Email Marketing'],
-      slug: 'content-marketing'
-    }
-  ];
+      `<svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="60" cy="60" r="40" fill="white" stroke="#F07027" stroke-width="3"/>
+        <path d="M60 30V60L75 75" stroke="#F07027" stroke-width="3" stroke-linecap="round"/>
+      </svg>`,
+      `<svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="30" width="80" height="60" rx="5" fill="white" stroke="#F07027" stroke-width="3"/>
+        <circle cx="60" cy="50" r="15" fill="#F07027"/>
+        <path d="M35 75L50 60L70 80L85 65" stroke="#F07027" stroke-width="3" stroke-linecap="round"/>
+      </svg>`
+    ];
 
+    for (let i = 1; i <= 6; i++) {
+      const title = getFieldValue(servicesSection, `service_${i}_title`);
+      const description = getFieldValue(servicesSection, `service_${i}_description`);
+      const keywords = getFieldValue(servicesSection, `service_${i}_keywords`);
+      
+      // Only add service if title exists
+      if (title && title.trim()) {
+        servicesData.push({
+          id: i,
+          title: title,
+          description: description ? description.replace(/<[^>]*>/g, '') : '',
+          icon: defaultIcons[i - 1] || defaultIcons[0],
+          tags: keywords ? keywords.split(',').map(k => k.trim()) : [],
+          slug: title.toLowerCase().replace(/\s+/g, '-')
+        });
+      }
+    }
+
+    return servicesData;
+  };
+
+  const services = buildServicesArray();
+  
   const postsWithReadTime = posts.map(post => ({
     ...post,
     readTime: post.readTime || calculateReadTime(post.content)
@@ -262,10 +270,11 @@ const Home = () => {
     {/* Contact Form */}
     <ContactForm 
       title='<span class="orange">Get in Touch</span> with Us'
-      description={[
-        'Have a question or ready to start your digital marketing journey? We\'re here to help!',
-        'Fill out the form below and our team will get back to you within 24 hours.'
-      ]}
+      description={
+        settings?.contactDescription || 
+        `<p class="disc">Have a question or ready to start your digital marketing journey? We're here to help!</p>
+         <p class="disc">Fill out the form below and our team will get back to you within 24 hours.</p>`
+      }
       phone={settings?.contactPhone || "812-987-7007"}
       onSubmit={handleContactSubmit}
     />
