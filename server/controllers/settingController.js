@@ -23,6 +23,10 @@ const getSettings = async (req, res, next) => {
       settings: {
         siteTitle: settings.siteTitle,
         siteDescription: settings.siteDescription,
+
+        siteButtonText: settings.siteButtonText,
+        siteButtonUrl: settings.siteButtonUrl,
+
         activeTheme: settings.activeTheme,
         footerDescription: settings.footerDescription,
         contactPhone: settings.contactPhone,
@@ -46,6 +50,8 @@ const updateSettings = async (req, res, next) => {
     const {
       siteTitle,
       siteDescription,
+      siteButtonText,
+      siteButtonUrl,
       activeTheme,
       footerDescription,
       contactPhone,
@@ -77,6 +83,8 @@ const updateSettings = async (req, res, next) => {
     if (contactEmail !== undefined) updateData.contactEmail = contactEmail;
     if (bannerImage !== undefined) updateData.bannerImage = bannerImage;
     if (contactDescription !== undefined) updateData.contactDescription = contactDescription;
+    if (siteButtonText !== undefined) updateData.siteButtonText = siteButtonText;
+    if (siteButtonUrl !== undefined)  updateData.siteButtonUrl = siteButtonUrl;
 
   
 

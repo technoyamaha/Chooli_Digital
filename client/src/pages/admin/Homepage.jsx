@@ -19,15 +19,7 @@ const Homepage = () => {
     ],
   };
 
-  // 1st banner
-  const [banner, setBanner] = useState({
-    banner_title: "",
-    banner_button_text: "",
-    banner_button_url: "",
-    banner_subheading: "",
-  });
-
-  // 2nd after banner section
+  // 1st About Us
   const [about, setAbout] = useState({
     about_title: "",
     about_description: "",
@@ -36,7 +28,7 @@ const Homepage = () => {
     about_image: "",
   });
 
-  // 3rd section - Why Us
+  // 2nd section - Why Us
   const [whyus, setWhyus] = useState({
     whyus_title: "",
     whyus_description: "",
@@ -46,11 +38,18 @@ const Homepage = () => {
     whyus_strip4: "",
   });
 
-  // 4th section - Services (dynamic)
+  // 3rd section - Services (dynamic)
   const [services, setServices] = useState([]);
 
-  const [loading, setLoading] = useState(false);
+  // 4th section - Let's Start With Us
+  const [startus, setStartus] = useState({
+    startus_title: "",
+    startus_description: "",
+    startus_button_text: "",
+    startus_button_url: "",
+  });
 
+  const [loading, setLoading] = useState(false);
   useEffect(() => {
     fetchHomepage();
   }, []);
@@ -59,18 +58,7 @@ const Homepage = () => {
     const res = await homepageService.getHomepage();
     const sections = res.data.data;
 
-    // 1st Banner Section
-    const bannerSection = sections.find((s) => s.section_key === "banner");
-    if (bannerSection) {
-      const fields = {};
-      bannerSection.fields.forEach((f) => {
-        fields[f.field_key] = f.field_value;
-      });
-
-      setBanner((prev) => ({ ...prev, ...fields }));
-    }
-
-    // adding for 2nd section  ABOUT
+    // 1st  ABOUT section
     const aboutSection = sections.find(
       (s) => s.section_key === "about_section",
     );
@@ -84,7 +72,7 @@ const Homepage = () => {
       setAbout((prev) => ({ ...prev, ...fields }));
     }
 
-    // 3rd whyusSection Section
+    // 2nd whyusSection Section
     const whyusSection = sections.find(
       (s) => s.section_key === "whyus_section",
     );
@@ -98,7 +86,7 @@ const Homepage = () => {
       setWhyus((prev) => ({ ...prev, ...fields }));
     }
 
-    // 4th Services Section
+    // 3rd Services Section
     const servicesSection = sections.find(
       (s) => s.section_key === "services_section",
     );
@@ -120,13 +108,20 @@ const Homepage = () => {
 
       setServices(Object.values(temp));
     }
-  };
 
-  const handleChange = (key, value) => {
-    setBanner((prev) => ({
-      ...prev,
-      [key]: value,
-    }));
+    // 5th Start With Us Section
+    const startusSection = sections.find(
+      (s) => s.section_key === "startus_section",
+    );
+
+    if (startusSection) {
+      const fields = {};
+      startusSection.fields.forEach((f) => {
+        fields[f.field_key] = f.field_value;
+      });
+
+      setStartus((prev) => ({ ...prev, ...fields }));
+    }
   };
 
   const handleSubmit = async () => {
@@ -143,14 +138,14 @@ const Homepage = () => {
     });
 
     await homepageService.saveHomepage({
-      banner,
       about_section: about,
       whyus_section: whyus,
       services_section: servicesData,
+      startus_section: startus,
     });
 
     setLoading(false);
-    alert("Banner Saved Successfully!");
+    alert("Homepage Saved Successfully!");
   };
 
   // New Method to handle services
@@ -181,64 +176,9 @@ const Homepage = () => {
         </button>
       </div>
 
-      {/* 1st banner seciton */}
+      {/* 1st About Section */}
       <div className={styles.sectionCard}>
-        <h3>Section 1 — Banner</h3>
-
-        <div className={styles.grid}>
-          {/* LEFT SIDE - INPUTS */}
-          <div>
-            <div className={styles.formGroup}>
-              <label>Banner Title</label>
-              <input
-                type="text"
-                value={banner.banner_title}
-                onChange={(e) => handleChange("banner_title", e.target.value)}
-              />
-            </div>
-
-            <div className={styles.formGroup}>
-              <label>Banner Button Text</label>
-              <input
-                type="text"
-                value={banner.banner_button_text}
-                onChange={(e) =>
-                  handleChange("banner_button_text", e.target.value)
-                }
-              />
-            </div>
-
-            <div className={styles.formGroup}>
-              <label>Banner Button URL</label>
-              <input
-                type="text"
-                placeholder="/contact or https://example.com"
-                value={banner.banner_button_url || ""}
-                onChange={(e) =>
-                  handleChange("banner_button_url", e.target.value)
-                }
-              />
-            </div>
-          </div>
-
-          {/* RIGHT SIDE - SUBHEADING */}
-          <div>
-            <div className={styles.formGroup}>
-              <label>Banner SubHeading</label>
-              <ReactQuill
-                theme="snow"
-                value={banner.banner_subheading}
-                onChange={(value) => handleChange("banner_subheading", value)}
-                modules={quillModules}
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* 2nd About Section */}
-      <div className={styles.sectionCard}>
-        <h3>Section 2 — About / SEO Section</h3>
+        <h3>Section 1 — About / SEO Section</h3>
 
         <div className={styles.grid}>
           {/* LEFT IMAGE */}
@@ -341,9 +281,9 @@ const Homepage = () => {
         </div>
       </div>
 
-      {/* 3rd Why Us Section */}
+      {/* 2nd Why Us Section */}
       <div className={styles.sectionCard}>
-        <h3>Section 3 — Why Us</h3>
+        <h3>Section 2 — Why Us</h3>
 
         <div className={styles.grid}>
           {/* LEFT CONTENT */}
@@ -440,10 +380,10 @@ const Homepage = () => {
         </div>
       </div>
 
-      {/* 4th Services Section */}
+      {/* 3rd Services Section */}
       <div className={styles.sectionCard}>
         <div className={styles.headerRow}>
-          <h3>Section 4 — Services</h3>
+          <h3>Section 3 — Services</h3>
 
           <button onClick={addService} className={styles.addBtn}>
             + Add Service
@@ -492,7 +432,75 @@ const Homepage = () => {
         ))}
       </div>
 
-      
+      {/* 4th Start With Us Section */}
+      <div className={styles.sectionCard}>
+        <h3>Section 4 — Let's Start With Us</h3>
+
+        <div className={styles.grid}>
+          <div>
+            <div className={styles.formGroup}>
+              <label>Title</label>
+              <input
+                type="text"
+                value={startus.startus_title}
+                onChange={(e) =>
+                  setStartus((prev) => ({
+                    ...prev,
+                    startus_title: e.target.value,
+                  }))
+                }
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Button Text</label>
+              <input
+                type="text"
+                value={startus.startus_button_text}
+                onChange={(e) =>
+                  setStartus((prev) => ({
+                    ...prev,
+                    startus_button_text: e.target.value,
+                  }))
+                }
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Button URL</label>
+              <input
+                type="text"
+                placeholder="/contact or https://example.com"
+                value={startus.startus_button_url || ""}
+                onChange={(e) =>
+                  setStartus((prev) => ({
+                    ...prev,
+                    startus_button_url: e.target.value,
+                  }))
+                }
+              />
+            </div>
+          </div>
+
+          <div>
+            <div className={styles.formGroup}>
+              <label>Description</label>
+
+              <ReactQuill
+                theme="snow"
+                value={startus.startus_description}
+                onChange={(value) =>
+                  setStartus((prev) => ({
+                    ...prev,
+                    startus_description: value,
+                  }))
+                }
+                modules={quillModules}
+              />
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 };

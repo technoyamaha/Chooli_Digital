@@ -22,6 +22,8 @@ const Settings = () => {
   const [formData, setFormData] = useState({
     siteTitle: "",
     siteDescription: "",
+    siteButtonText: "",
+    siteButtonUrl: "",
     activeTheme: "default",
     footerDescription: "",
     contactPhone: "",
@@ -39,14 +41,14 @@ const Settings = () => {
   const [success, setSuccess] = useState("");
 
   const quillModules = {
-  toolbar: [
-    [{ header: [1, 2, 3, false] }],
-    ["bold", "italic", "underline", "strike"],
-    [{ list: "ordered" }, { list: "bullet" }],
-    ["link"],
-    ["clean"],
-  ],
-};
+    toolbar: [
+      [{ header: [1, 2, 3, false] }],
+      ["bold", "italic", "underline", "strike"],
+      [{ list: "ordered" }, { list: "bullet" }],
+      ["link"],
+      ["clean"],
+    ],
+  };
 
   // Check if user is Admin
   useEffect(() => {
@@ -68,6 +70,8 @@ const Settings = () => {
         setFormData({
           siteTitle: data.settings.siteTitle || "",
           siteDescription: data.settings.siteDescription || "",
+          siteButtonText: data.settings.siteButtonText || "",
+          siteButtonUrl: data.settings.siteButtonUrl || "",
           activeTheme: data.settings.activeTheme || "default",
           footerDescription: data.settings.footerDescription || "",
           contactPhone: data.settings.contactPhone || "",
@@ -113,22 +117,22 @@ const Settings = () => {
     return Object.keys(newErrors).length === 0;
   };
 
-const handleBannerUpload = async (file) => {
-  if (!file) return;
+  const handleBannerUpload = async (file) => {
+    if (!file) return;
 
-  // Preview for UI only
-  const preview = URL.createObjectURL(file);
-  setBannerPreview(preview);
+    // Preview for UI only
+    const preview = URL.createObjectURL(file);
+    setBannerPreview(preview);
 
-  // Upload to server
-  const uploadedPath = await uploadService.uploadImage(file);
+    // Upload to server
+    const uploadedPath = await uploadService.uploadImage(file);
 
-  // Save actual path
-  setFormData((prev) => ({
-    ...prev,
-    bannerImage: uploadedPath,
-  }));
-};
+    // Save actual path
+    setFormData((prev) => ({
+      ...prev,
+      bannerImage: uploadedPath,
+    }));
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -145,6 +149,8 @@ const handleBannerUpload = async (file) => {
       const settingsData = {
         siteTitle: formData.siteTitle.trim(),
         siteDescription: formData.siteDescription.trim(),
+        siteButtonText: formData.siteButtonText.trim(),
+        siteButtonUrl: formData.siteButtonUrl.trim(),
         activeTheme: formData.activeTheme.trim(),
         footerDescription: formData.footerDescription.trim(),
         contactPhone: formData.contactPhone.trim(),
@@ -218,17 +224,37 @@ const handleBannerUpload = async (file) => {
 
           <div className={styles.formGroup}>
             <label htmlFor="siteDescription">Site Description</label>
-            <Textarea
-              id="siteDescription"
+            <ReactQuill
+              theme="snow"
               value={formData.siteDescription}
-              onChange={(e) => handleChange("siteDescription", e.target.value)}
-              error={errors.siteDescription}
-              placeholder="Enter site description"
-              rows={4}
+              onChange={(value) => handleChange("siteDescription", value)}
+              modules={quillModules}
             />
             <small className={styles.hint}>
               A brief description of your website
             </small>
+          </div>
+
+          <div className={styles.formGroup}>
+            <label>Banner Button Text</label>
+
+            <Input
+              type="text"
+              value={formData.siteButtonText}
+              onChange={(e) => handleChange("siteButtonText", e.target.value)}
+              placeholder="Get Started"
+            />
+          </div>
+
+          <div className={styles.formGroup}>
+            <label>Banner Button URL</label>
+
+            <Input
+              type="text"
+              value={formData.siteButtonUrl}
+              onChange={(e) => handleChange("siteButtonUrl", e.target.value)}
+              placeholder="/contact or https://example.com"
+            />
           </div>
 
           <hr />
@@ -244,47 +270,44 @@ const handleBannerUpload = async (file) => {
             />
 
             {(bannerPreview || formData.bannerImage) && (
-  <div className={styles.preview}>
-    <img
-      src={
-        bannerPreview
-          ? bannerPreview
-          : `${import.meta.env.VITE_API_URL.replace("/api", "")}${formData.bannerImage}`
-      }
-      alt="banner preview"
-    />
-  </div>
-)}
+              <div className={styles.preview}>
+                <img
+                  src={
+                    bannerPreview
+                      ? bannerPreview
+                      : `${import.meta.env.VITE_API_URL.replace("/api", "")}${formData.bannerImage}`
+                  }
+                  alt="banner preview"
+                />
+              </div>
+            )}
           </div>
 
           <hr />
 
           <h2>Contact Section</h2>
-
           <div className={styles.formGroup}>
             <label>Contact Title</label>
             <Input
               type="text"
               value={formData.footerDescription}
-              onChange={(e) => handleChange("footerDescription", e.target.value)}
+              onChange={(e) =>
+                handleChange("footerDescription", e.target.value)
+              }
               placeholder="We'd Love To Hear From You"
             />
           </div>
 
-         <div className={styles.formGroup}>
-  <label>Contact Description</label>
+          <div className={styles.formGroup}>
+            <label>Contact Description</label>
 
-  <ReactQuill
-    theme="snow"
-    value={formData.contactDescription}
-    onChange={(value) => handleChange("contactDescription", value)}
-    modules={quillModules}
-  />
-
-  {/* <small className={styles.hint}>
-    This description appears under the contact section title
-  </small> */}
-</div>
+            <ReactQuill
+              theme="snow"
+              value={formData.contactDescription}
+              onChange={(value) => handleChange("contactDescription", value)}
+              modules={quillModules}
+            />
+          </div>
 
           <div className={styles.formGroup}>
             <label>Contact Phone Number</label>
@@ -305,26 +328,6 @@ const handleBannerUpload = async (file) => {
               placeholder="support@choolidigitalmarketing.com"
             />
           </div>
-
-          {/* <div className={styles.formGroup}>
-            <label htmlFor="activeTheme">
-              Active Theme <span className={styles.required}>*</span>
-            </label>
-            <select
-              id="activeTheme"
-              value={formData.activeTheme}
-              onChange={(e) => handleChange('activeTheme', e.target.value)}
-              className={errors.activeTheme ? styles.selectError : ''}
-            >
-              <option value="default">Default</option>
-              <option value="dark">Dark</option>
-              <option value="light">Light</option>
-            </select>
-            {errors.activeTheme && <span className={styles.error}>{errors.activeTheme}</span>}
-            <small className={styles.hint}>
-              Choose the visual theme for your public website
-            </small>
-          </div> */}
 
           <div className={styles.formActions}>
             <Button type="submit" disabled={loading}>
