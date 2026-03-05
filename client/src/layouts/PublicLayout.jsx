@@ -78,6 +78,7 @@ const PublicLayout = () => {
   // Transform data for Header component
   const navigationItems = [
     { label: 'Home', href: '/' },
+    { label: 'Services', href: '/services' },
     { label: 'Blog', href: '/blog' },
     ...headerPages.map(page => ({
       label: page.title,
@@ -86,10 +87,15 @@ const PublicLayout = () => {
   ]
 
   // Transform data for Footer component
-  const footerNavigation = footerPages.map(page => ({
-    label: page.title,
-    href: `/page/${page.slug}`
-  }))
+  const footerNavigation = [
+    { label: 'Home', href: '/' },
+    { label: 'Blog', href: '/blog' },
+    { label: 'Services', href: '/services' },
+    ...footerPages.map(page => ({
+      label: page.title,
+      href: `/page/${page.slug}`
+    }))
+  ]
 
   const contactInfo = {
     address: settings?.address || '',
@@ -129,8 +135,8 @@ const PublicLayout = () => {
       }
     } else if (location.pathname === '/blog') {
       return {
-        title: 'Our Blog',
-        description: 'Latest insights and updates from Chooli Digital Marketing',
+        title: 'Blog',
+        description: '',
         backgroundImage: bannerImage,
         showCta: false
       }
@@ -146,6 +152,14 @@ const PublicLayout = () => {
       // Use dynamic title from child component if available
       return {
         title: dynamicBannerTitle || 'Page',
+        description: '',
+        backgroundImage: bannerImage,
+        showCta: false
+      }
+    } else if (location.pathname === '/services') {
+      // Use dynamic title from child component if available
+      return {
+        title: dynamicBannerTitle || 'Services',
         description: '',
         backgroundImage: bannerImage,
         showCta: false
