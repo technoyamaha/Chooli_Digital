@@ -36,6 +36,16 @@ const Homepage = () => {
     about_image: "",
   });
 
+  // 3rd section - Why Us
+  const [whyus, setWhyus] = useState({
+    whyus_title: "",
+    whyus_description: "",
+    whyus_strip1: "",
+    whyus_strip2: "",
+    whyus_strip3: "",
+    whyus_strip4: "",
+  });
+
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -48,7 +58,6 @@ const Homepage = () => {
 
     // 1st Banner Section
     const bannerSection = sections.find((s) => s.section_key === "banner");
-
     if (bannerSection) {
       const fields = {};
       bannerSection.fields.forEach((f) => {
@@ -71,6 +80,20 @@ const Homepage = () => {
 
       setAbout((prev) => ({ ...prev, ...fields }));
     }
+
+    // 3rd whyusSection Section
+    const whyusSection = sections.find(
+      (s) => s.section_key === "whyus_section",
+    );
+
+    if (whyusSection) {
+      const fields = {};
+      whyusSection.fields.forEach((f) => {
+        fields[f.field_key] = f.field_value;
+      });
+
+      setWhyus((prev) => ({ ...prev, ...fields }));
+    }
   };
 
   const handleChange = (key, value) => {
@@ -86,6 +109,7 @@ const Homepage = () => {
     await homepageService.saveHomepage({
       banner,
       about_section: about,
+      whyus_section: whyus,
     });
 
     setLoading(false);
@@ -106,7 +130,7 @@ const Homepage = () => {
         <h3>Section 1 — Banner</h3>
 
         <div className={styles.grid}>
-          {/* RIGHT SIDE - TEXT FIELDS */}
+          {/* LEFT SIDE - INPUTS */}
           <div>
             <div className={styles.formGroup}>
               <label>Banner Title</label>
@@ -139,7 +163,10 @@ const Homepage = () => {
                 }
               />
             </div>
+          </div>
 
+          {/* RIGHT SIDE - SUBHEADING */}
+          <div>
             <div className={styles.formGroup}>
               <label>Banner SubHeading</label>
               <ReactQuill
@@ -225,19 +252,19 @@ const Homepage = () => {
             </div>
 
             <div className={styles.formGroup}>
-  <label>Button URL</label>
-  <input
-    type="text"
-    placeholder="/services or https://example.com"
-    value={about.about_button_url || ""}
-    onChange={(e) =>
-      setAbout((prev) => ({
-        ...prev,
-        about_button_url: e.target.value,
-      }))
-    }
-  />
-</div>
+              <label>Button URL</label>
+              <input
+                type="text"
+                placeholder="/services or https://example.com"
+                value={about.about_button_url || ""}
+                onChange={(e) =>
+                  setAbout((prev) => ({
+                    ...prev,
+                    about_button_url: e.target.value,
+                  }))
+                }
+              />
+            </div>
 
             <div className={styles.formGroup}>
               <label>Description</label>
@@ -257,6 +284,107 @@ const Homepage = () => {
           </div>
         </div>
       </div>
+
+      {/* 3rd Why Us Section */}
+      <div className={styles.sectionCard}>
+        <h3>Section 3 — Why Us</h3>
+
+        <div className={styles.grid}>
+          {/* LEFT CONTENT */}
+          <div>
+            <div className={styles.formGroup}>
+              <label>Section Title</label>
+              <input
+                type="text"
+                value={whyus.whyus_title}
+                onChange={(e) =>
+                  setWhyus((prev) => ({
+                    ...prev,
+                    whyus_title: e.target.value,
+                  }))
+                }
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Description</label>
+
+              <ReactQuill
+                theme="snow"
+                value={whyus.whyus_description}
+                onChange={(value) =>
+                  setWhyus((prev) => ({
+                    ...prev,
+                    whyus_description: value,
+                  }))
+                }
+                modules={quillModules}
+              />
+            </div>
+          </div>
+
+          {/* RIGHT SIDE STRIPS */}
+          <div>
+            <div className={styles.formGroup}>
+              <label>Strip 1 Text</label>
+              <input
+                type="text"
+                value={whyus.whyus_strip1}
+                onChange={(e) =>
+                  setWhyus((prev) => ({
+                    ...prev,
+                    whyus_strip1: e.target.value,
+                  }))
+                }
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Strip 2 Text</label>
+              <input
+                type="text"
+                value={whyus.whyus_strip2}
+                onChange={(e) =>
+                  setWhyus((prev) => ({
+                    ...prev,
+                    whyus_strip2: e.target.value,
+                  }))
+                }
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Strip 3 Text</label>
+              <input
+                type="text"
+                value={whyus.whyus_strip3}
+                onChange={(e) =>
+                  setWhyus((prev) => ({
+                    ...prev,
+                    whyus_strip3: e.target.value,
+                  }))
+                }
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Strip 4 Text</label>
+              <input
+                type="text"
+                value={whyus.whyus_strip4}
+                onChange={(e) =>
+                  setWhyus((prev) => ({
+                    ...prev,
+                    whyus_strip4: e.target.value,
+                  }))
+                }
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      
     </div>
   );
 };
