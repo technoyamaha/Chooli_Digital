@@ -14,6 +14,7 @@ const PublicLayout = () => {
   const [settings, setSettings] = useState(null)
   const [socialLinks, setSocialLinks] = useState([])
   const [homepageData, setHomepageData] = useState(null)
+  const [dynamicBannerTitle, setDynamicBannerTitle] = useState(null)
   const location = useLocation()
 
   useEffect(() => {
@@ -22,6 +23,11 @@ const PublicLayout = () => {
     fetchSocialLinks()
     fetchHomepageData()
   }, [])
+
+  // Reset dynamic banner title when route changes
+  useEffect(() => {
+    setDynamicBannerTitle(null)
+  }, [location.pathname])
 
   const fetchPages = async () => {
     try {
@@ -98,11 +104,18 @@ const PublicLayout = () => {
 
   // Banner content based on route
   const getBannerContent = () => {
-    // Get banner data from homepage API
-    const bannerTitle = getFieldValue('banner', 'banner_title') || settings?.siteTitle || 'Chooli Digital Marketing'
-    const bannerSubheading = getFieldValue('banner', 'banner_subheading') || settings?.siteDescription || 'Traversing the ups and downs of digital marketing to reach the mountain top together'
+    // Get banner data from settings
+    const bannerTitle = settings?.siteTitle || 'Chooli Digital Marketing'
+    const bannerSubheading = settings?.siteDescription || 'Traversing the ups and downs of digital marketing to reach the mountain top together'
     const bannerButtonText = getFieldValue('banner', 'banner_button_text') || "Let's Get Started!"
-    const bannerImage = getFieldValue('banner', 'banner_image') || '/images/chooli/main-banner.png'
+    
+    // Use bannerImage from settings if available, otherwise use default
+    let bannerImage = settings?.bannerImage || getAssetPath('/images/chooli/main-banner.png')
+    
+    // If bannerImage is from uploads, prepend API URL
+    if (bannerImage && bannerImage.startsWith('/uploads')) {
+      bannerImage = `${import.meta.env.VITE_API_URL?.replace('/api', '') || 'http://localhost:5001'}${bannerImage}`
+    }
 
     if (location.pathname === '/') {
       return {
@@ -110,30 +123,37 @@ const PublicLayout = () => {
         description: bannerSubheading,
         ctaText: bannerButtonText,
         ctaLink: '/contact',
-        backgroundImage: bannerImage.startsWith('/uploads') 
-          ? `${import.meta.env.VITE_API_URL?.replace('/api', '') || 'http://localhost:5001'}${bannerImage}`
-          : getAssetPath(bannerImage),
+        backgroundImage: bannerImage,
         showCta: true
       }
     } else if (location.pathname === '/blog') {
       return {
         title: 'Our Blog',
         description: 'Latest insights and updates from Chooli Digital Marketing',
-        backgroundImage: getAssetPath('/images/chooli/main-banner.png'),
+        backgroundImage: bannerImage,
         showCta: false
       }
     } else if (location.pathname.startsWith('/post/')) {
+      // Use dynamic title from child component if available
       return {
-        title: 'Blog Post',
+        title: dynamicBannerTitle || 'Blog Post',
         description: '',
-        backgroundImage: getAssetPath('/images/chooli/main-banner.png'),
+        backgroundImage: bannerImage,
+        showCta: false
+      }
+    } else if (location.pathname.startsWith('/page/')) {
+      // Use dynamic title from child component if available
+      return {
+        title: dynamicBannerTitle || 'Page',
+        description: '',
+        backgroundImage: bannerImage,
         showCta: false
       }
     } else {
       return {
         title: bannerTitle,
         description: '',
-        backgroundImage: getAssetPath('/images/chooli/main-banner.png'),
+        backgroundImage: bannerImage,
         showCta: false
       }
     }
@@ -155,7 +175,7 @@ const PublicLayout = () => {
           <Banner {...bannerContent} />
 
           <main>
-            <Outlet />
+            <Outlet context={{ setBannerTitle: setDynamicBannerTitle }} />
           </main>
 
           <Footer
