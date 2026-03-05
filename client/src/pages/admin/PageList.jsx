@@ -46,9 +46,17 @@ const PageList = () => {
     }
   };
 
-  const handleEdit = (pageId) => {
-    navigate(`/admin/pages/edit/${pageId}`);
-  };
+const handleEdit = (page) => {
+
+  // If homepage → go to homepage builder
+  if (page.slug === "homepage") {
+    navigate("/admin/home");
+    return;
+  }
+
+  // Otherwise normal page edit
+  navigate(`/admin/pages/edit/${page.id}`);
+};
 
   const handleDeleteClick = (page) => {
     setDeleteModal({
@@ -169,17 +177,17 @@ const PageList = () => {
                       <Button
                         variant="secondary"
                         size="small"
-                        onClick={() => handleEdit(page.id)}
+                        onClick={() => handleEdit(page)}
                       >
                         Edit
                       </Button>
-                      <Button
+                      {/* <Button
                         variant="danger"
                         size="small"
                         onClick={() => handleDeleteClick(page)}
                       >
                         Delete
-                      </Button>
+                      </Button> */}
                     </td>
                   </tr>
                 ))}
