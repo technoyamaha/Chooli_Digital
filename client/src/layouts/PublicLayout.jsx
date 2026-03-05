@@ -192,7 +192,11 @@ const PublicLayout = () => {
           <Banner {...bannerContent} />
 
           <main>
-            <Outlet context={{ setBannerTitle: setDynamicBannerTitle }} />
+            <Outlet context={{ 
+              setBannerTitle: setDynamicBannerTitle,
+              settings,
+              homepageData
+            }} />
           </main>
 
           <Footer

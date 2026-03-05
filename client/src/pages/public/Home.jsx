@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
-// import { Link } from 'react-router-dom';
+import { useOutletContext } from 'react-router-dom';
 import api from '../../services/api';
-import settingService from '../../services/settingService';
 import { getAssetPath } from '../../utils/assetPath';
 import Loading from '../../components/common/Loading';
 import Alert from '../../components/common/Alert';
@@ -18,37 +17,25 @@ import contactService from '../../services/contactService';
 import styles from './Home.module.css';
 
 const Home = () => {
+  const { settings, homepageData } = useOutletContext() || {};
   const [posts, setPosts] = useState([]);
-  const [homepageData, setHomepageData] = useState(null);
-  const [settings, setSettings] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    fetchHomepageData();
-    fetchSettings();
+    fetchPosts();
   }, []);
 
-  const fetchHomepageData = async () => {
+  const fetchPosts = async () => {
     try {
       setLoading(true);
       const response = await api.get('/public/posts/recent');
       setPosts(response.data.posts || []);
-      setHomepageData(response.data.homepage_content || []);
     } catch (err) {
-      console.error('Error fetching homepage data:', err);
-      setError('Failed to load homepage data');
+      console.error('Error fetching posts:', err);
+      setError('Failed to load posts');
     } finally {
       setLoading(false);
-    }
-  };
-
-  const fetchSettings = async () => {
-    try {
-      const response = await settingService.getSettings();
-      setSettings(response.settings);
-    } catch (err) {
-      console.error('Error fetching settings:', err);
     }
   };
 
@@ -88,8 +75,7 @@ const Home = () => {
   // Helper function to get section by key
   const getSection = (sectionKey) => {
     if (!homepageData || homepageData.length === 0) return null;
-    const sectionsData = homepageData.find(item => item.type === 'sections');
-    return sectionsData?.data?.find(section => section.section_key === sectionKey);
+    return homepageData.find(section => section.section_key === sectionKey);
   };
 
   if (loading) return <Loading />;
