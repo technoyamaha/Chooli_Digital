@@ -189,7 +189,7 @@ const Settings = () => {
   return (
     <div className={styles.settings}>
       <div className={styles.header}>
-        <h1>Site Settings</h1>
+        <h1>Website Settings</h1>
       </div>
 
       {error && (
@@ -209,7 +209,7 @@ const Settings = () => {
         <div className={styles.formContent}>
           <div className={styles.formGroup}>
             <label htmlFor="siteTitle">
-              Site Title <span className={styles.required}>*</span>
+              Banner Title <span className={styles.required}>*</span>
             </label>
             <Input
               id="siteTitle"
@@ -223,7 +223,7 @@ const Settings = () => {
           </div>
 
           <div className={styles.formGroup}>
-            <label htmlFor="siteDescription">Site Description</label>
+            <label htmlFor="siteDescription">Banner Description</label>
             <ReactQuill
               theme="snow"
               value={formData.siteDescription}
