@@ -46,6 +46,9 @@ const Homepage = () => {
     whyus_strip4: "",
   });
 
+  // 4th section - Services (dynamic)
+  const [services, setServices] = useState([]);
+
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -94,6 +97,29 @@ const Homepage = () => {
 
       setWhyus((prev) => ({ ...prev, ...fields }));
     }
+
+    // 4th Services Section
+    const servicesSection = sections.find(
+      (s) => s.section_key === "services_section",
+    );
+
+    if (servicesSection) {
+      const temp = {};
+
+      servicesSection.fields.forEach((f) => {
+        const match = f.field_key.match(/service_(\d+)_(.+)/);
+        if (!match) return;
+
+        const index = match[1];
+        const key = match[2];
+
+        if (!temp[index]) temp[index] = {};
+
+        temp[index][key] = f.field_value;
+      });
+
+      setServices(Object.values(temp));
+    }
   };
 
   const handleChange = (key, value) => {
@@ -106,15 +132,45 @@ const Homepage = () => {
   const handleSubmit = async () => {
     setLoading(true);
 
+    const servicesData = {};
+
+    services.forEach((service, i) => {
+      const index = i + 1;
+
+      servicesData[`service_${index}_title`] = service.title;
+      servicesData[`service_${index}_description`] = service.description;
+      servicesData[`service_${index}_keywords`] = service.keywords;
+    });
+
     await homepageService.saveHomepage({
       banner,
       about_section: about,
       whyus_section: whyus,
+      services_section: servicesData,
     });
 
     setLoading(false);
     alert("Banner Saved Successfully!");
   };
+
+  // New Method to handle services
+  const addService = () => {
+    setServices([...services, { title: "", description: "", keywords: "" }]);
+  };
+
+  const deleteService = (index) => {
+    const updated = [...services];
+    updated.splice(index, 1);
+    setServices(updated);
+  };
+
+  const updateService = (index, key, value) => {
+    const updated = [...services];
+    updated[index][key] = value;
+    setServices(updated);
+  };
+
+  // END HERE ---- >> New Method to handle services
 
   return (
     <div className={styles.container}>
@@ -382,6 +438,58 @@ const Homepage = () => {
             </div>
           </div>
         </div>
+      </div>
+
+      {/* 4th Services Section */}
+      <div className={styles.sectionCard}>
+        <div className={styles.headerRow}>
+          <h3>Section 4 — Services</h3>
+
+          <button onClick={addService} className={styles.addBtn}>
+            + Add Service
+          </button>
+        </div>
+
+        {services.map((service, index) => (
+          <div key={index} className={styles.serviceCard}>
+            <div className={styles.formGroup}>
+              <label>Service Title</label>
+              <input
+                value={service.title}
+                onChange={(e) => updateService(index, "title", e.target.value)}
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Description</label>
+
+              <ReactQuill
+                theme="snow"
+                value={service.description}
+                onChange={(value) => updateService(index, "description", value)}
+                modules={quillModules}
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Keywords</label>
+              <input
+                value={service.keywords}
+                placeholder="Keyword1, Keyword2, Keyword3"
+                onChange={(e) =>
+                  updateService(index, "keywords", e.target.value)
+                }
+              />
+            </div>
+
+            <button
+              className={styles.deleteBtn}
+              onClick={() => deleteService(index)}
+            >
+              Delete Service
+            </button>
+          </div>
+        ))}
       </div>
 
       
