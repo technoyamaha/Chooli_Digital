@@ -1,73 +1,41 @@
-import { useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import PropTypes from 'prop-types'
-import Button from '../common/Button'
 import BlogCard from './BlogCard'
-import styles from './BlogSection.module.css'
 
-const BlogSection = ({ title, posts, ctaText, ctaLink }) => {
-  const navigate = useNavigate()
-
-  const handleViewAllClick = () => {
-    if (ctaLink) {
-      // Check if it's an external link
-      if (ctaLink.startsWith('http://') || ctaLink.startsWith('https://')) {
-        window.location.href = ctaLink
-      } else {
-        navigate(ctaLink)
-      }
-    }
-  }
-
-  // Check if we have posts to display
-  const hasPosts = posts && posts.length > 0
-
+const BlogSection = ({ title, posts, viewAllLink }) => {
   return (
-    <section className={styles.latestNewsBlock}>
-      <div className={styles.container}>
-        <div className={styles.latestNewsInner}>
-          <div className={styles.topHeading}>
-            {title && (
-              <h2 
-                className={styles.subHeading}
-                dangerouslySetInnerHTML={{ __html: title }}
-              />
-            )}
+    <section className="latest-news-blk define_float">
+      <div className="container">
+        <div className="latest-news-blk-inner">
+          <div className="top-heading">
+            <h2 className="sub-h2" dangerouslySetInnerHTML={{ __html: title }} />
           </div>
-
-          {hasPosts ? (
-            <>
-              <div className={styles.newsGridMain}>
-                {/* First post - large variant */}
-                <div className={styles.mainNews}>
-                  <BlogCard post={posts[0]} variant="large" />
+          <div className="new-grid-main">
+            {posts && posts.length > 0 && (
+              <>
+                <div className="main-news">
+                  <BlogCard post={posts[0]} featured />
                 </div>
-
-                {/* Remaining posts - small variant */}
                 {posts.length > 1 && (
-                  <div className={styles.mainNewsGrid}>
-                    {posts.slice(1, 3).map((post) => (
-                      <BlogCard key={post.id} post={post} variant="small" />
+                  <div className="main-news-grid">
+                    {posts.slice(1).map((post) => (
+                      <BlogCard key={post.id} post={post} />
                     ))}
                   </div>
                 )}
-              </div>
-
-              {ctaText && (
-                <div className={styles.buttonWrapper}>
-                  <Button 
-                    variant="primary" 
-                    onClick={handleViewAllClick}
-                    className={styles.ctaButton}
-                  >
-                    <span className={styles.btnText}>{ctaText}</span>
-                    <span className={styles.btnIcon}>→</span>
-                  </Button>
-                </div>
-              )}
-            </>
-          ) : (
-            <div className={styles.emptyState}>
-              <p>No blog posts are currently available. Check back soon for updates!</p>
+              </>
+            )}
+          </div>
+          {viewAllLink && (
+            <div className="main-btn-all more-news-btn">
+              <Link to={viewAllLink} className="awesome-btn">
+                <span className="btn-text">Read more blogs</span>
+                <span className="btn-icon">
+                  <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M0.74932 11.6218L11.3559 1.01522M11.3559 1.01522L3.13581 0.750059M11.3559 1.01522L11.6211 9.23534" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                </span>
+              </Link>
             </div>
           )}
         </div>
