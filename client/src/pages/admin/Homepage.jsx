@@ -21,7 +21,6 @@ const Homepage = () => {
 
   // 1st banner
   const [banner, setBanner] = useState({
-    banner_image: "",
     banner_title: "",
     banner_button_text: "",
     banner_subheading: "",
@@ -79,25 +78,6 @@ const Homepage = () => {
     }));
   };
 
-  const handleImageUpload = async (file) => {
-    if (!file) return;
-
-    // Local preview
-    const preview = URL.createObjectURL(file);
-    setBanner((prev) => ({
-      ...prev,
-      banner_image: preview,
-    }));
-
-    // Upload to server
-    const uploadedPath = await uploadService.uploadImage(file);
-
-    setBanner((prev) => ({
-      ...prev,
-      banner_image: uploadedPath,
-    }));
-  };
-
   const handleSubmit = async () => {
     setLoading(true);
     // await homepageService.saveHomepage({ banner });
@@ -125,30 +105,6 @@ const Homepage = () => {
         <h3>Section 1 — Banner</h3>
 
         <div className={styles.grid}>
-          {/* LEFT SIDE - IMAGE */}
-          <div className={styles.imageBox}>
-            <label>Banner Image</label>
-
-            <input
-              type="file"
-              accept="image/*"
-              onChange={(e) => handleImageUpload(e.target.files[0])}
-            />
-
-            {banner.banner_image && (
-              <div className={styles.preview}>
-                <img
-                  src={
-                    banner.banner_image.startsWith("/uploads")
-                      ? `${API_BASE}${banner.banner_image}`
-                      : banner.banner_image
-                  }
-                  alt="preview"
-                />
-              </div>
-            )}
-          </div>
-
           {/* RIGHT SIDE - TEXT FIELDS */}
           <div>
             <div className={styles.formGroup}>

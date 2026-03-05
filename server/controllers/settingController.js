@@ -1,5 +1,5 @@
-const { Setting } = require('../models');
-const { isRequired } = require('../utils/validators');
+const { Setting } = require("../models");
+const { isRequired } = require("../utils/validators");
 
 /**
  * Get settings (returns site configuration)
@@ -12,22 +12,22 @@ const getSettings = async (req, res, next) => {
     // If no settings exist, create default settings
     if (!settings) {
       settings = await Setting.create({
-        siteTitle: 'ReactPress',
-        siteDescription: 'A modern CMS built with React and Node.js',
-        activeTheme: 'default'
+        siteTitle: "ReactPress",
+        siteDescription: "A modern CMS built with React and Node.js",
+        activeTheme: "default",
       });
     }
 
     res.json({
       success: true,
-    settings: {
-     siteTitle: settings.siteTitle,
-     siteDescription: settings.siteDescription,
-     activeTheme: settings.activeTheme,
-     contactText: settings.contactText,
-     contactPhone: settings.contactPhone,
-     contactEmail: settings.contactEmail
-  }
+      settings: {
+        siteTitle: settings.siteTitle,
+        siteDescription: settings.siteDescription,
+        activeTheme: settings.activeTheme,
+        contactText: settings.contactText,
+        contactPhone: settings.contactPhone,
+        contactEmail: settings.contactEmail,
+      },
     });
   } catch (error) {
     next(error);
@@ -39,34 +39,37 @@ const getSettings = async (req, res, next) => {
  */
 const updateSettings = async (req, res, next) => {
   try {
-    const { 
-  siteTitle, 
-  siteDescription, 
-  activeTheme,
-  contactText,
-  contactPhone,
-  contactEmail
-} = req.body;
+    const {
+      siteTitle,
+      siteDescription,
+      activeTheme,
+      contactText,
+      contactPhone,
+      contactEmail,
+      bannerImage,
+    } = req.body;
 
     // Get existing settings or create if not exists
     let settings = await Setting.findOne();
-    
+
     if (!settings) {
       settings = await Setting.create({
-        siteTitle: 'ReactPress',
-        siteDescription: '',
-        activeTheme: 'default'
+        siteTitle: "ReactPress",
+        siteDescription: "",
+        activeTheme: "default",
       });
     }
 
     // Prepare update data
     const updateData = {};
     if (siteTitle !== undefined) updateData.siteTitle = siteTitle;
-    if (siteDescription !== undefined) updateData.siteDescription = siteDescription;
+    if (siteDescription !== undefined)
+      updateData.siteDescription = siteDescription;
     if (activeTheme !== undefined) updateData.activeTheme = activeTheme;
     if (contactText !== undefined) updateData.contactText = contactText;
     if (contactPhone !== undefined) updateData.contactPhone = contactPhone;
     if (contactEmail !== undefined) updateData.contactEmail = contactEmail;
+    if (bannerImage !== undefined) updateData.bannerImage = bannerImage;
 
     // Update settings
     await settings.update(updateData);
@@ -76,8 +79,9 @@ const updateSettings = async (req, res, next) => {
       settings: {
         siteTitle: settings.siteTitle,
         siteDescription: settings.siteDescription,
-        activeTheme: settings.activeTheme
-      }
+        activeTheme: settings.activeTheme,
+        bannerImage: settings.bannerImage,
+      },
     });
   } catch (error) {
     next(error);
@@ -86,5 +90,5 @@ const updateSettings = async (req, res, next) => {
 
 module.exports = {
   getSettings,
-  updateSettings
+  updateSettings,
 };
