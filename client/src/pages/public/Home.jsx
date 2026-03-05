@@ -11,6 +11,7 @@ import ContactStrip from '../../components/home/ContactStrip';
 import WhyChooseSection from '../../components/home/WhyChooseSection';
 import ServicesCircle from '../../components/home/ServicesCircle';
 import BlogSection from '../../components/home/BlogSection';
+import ClimbingSection from '../../components/home/ClimbingSection';
 import ContactForm from '../../components/home/ContactForm';
 import contactService from '../../services/contactService';
 
@@ -99,6 +100,7 @@ const Home = () => {
   // Get dynamic sections data
   const bannerSection = getSection('banner');
   const aboutSection = getSection('about_section');
+  const whyusSection = getSection('whyus_section');
   
   const services = [
     {
@@ -210,13 +212,25 @@ const Home = () => {
 
       {/* Why Choose Section */}
       <WhyChooseSection 
-        title='<span class="orange">Why</span> Chooli Digital Marketing?'
-        description="Local, transparent and results-driven—Chooli Digital Marketing helps your business grow while giving back, donating 10% of every retainer to a local nonprofit."
+        title={getFieldValue(whyusSection, 'whyus_title') || '<span class="orange">Why</span> Chooli Digital Marketing?'}
+        description={getFieldValue(whyusSection, 'whyus_description') || "Local, transparent and results-driven—Chooli Digital Marketing helps your business grow while giving back, donating 10% of every retainer to a local nonprofit."}
         cards={[
-          { number: '01', title: 'Local Expertise ,<br>Community Impact' },
-          { number: '02', title: 'Affordable ,<br>Transparent Pricing' },
-          { number: '03', title: 'Fast Turnaround<br>Times' },
-          { number: '04', title: 'Results That Matter' }
+          { 
+            number: '01', 
+            title: getFieldValue(whyusSection, 'whyus_strip1') || 'Local Expertise ,<br>Community Impact' 
+          },
+          { 
+            number: '02', 
+            title: getFieldValue(whyusSection, 'whyus_strip2') || 'Affordable ,<br>Transparent Pricing' 
+          },
+          { 
+            number: '03', 
+            title: getFieldValue(whyusSection, 'whyus_strip3') || 'Fast Turnaround<br>Times' 
+          },
+          { 
+            number: '04', 
+            title: getFieldValue(whyusSection, 'whyus_strip4') || 'Results That Matter' 
+          }
         ]}
         backgroundImage={getAssetPath('/images/chooli/why-choose-bg.png')}
       />
@@ -230,6 +244,19 @@ const Home = () => {
       posts={postsWithReadTime}
       ctaText="View all blogs"
       ctaLink="/blog"
+    />
+
+    {/* Climbing Section */}
+    <ClimbingSection 
+      title="Let's Start Climbing That Mountain Together"
+      paragraphs={[
+        'Ready to take your business to the next level? At Chooli Digital Marketing, we\'re committed to helping small businesses in Louisville thrive with transparent, effective digital marketing solutions. Whether you need SEO, PPC or Web Development, our team is here to deliver real results that make a difference.',
+        'With our affordable pricing, fast turnaround times and dedication to your success, you can trust us to be the partner you need.',
+        '<span class="bold">Contact us today</span> to schedule a free consultation or submit the form below. Let\'s start driving more leads and growing your business—together!'
+      ]}
+      ctaText="Get Started"
+      ctaLink="/contact"
+      backgroundImage="/images/chooli/everst-img.png"
     />
 
     {/* Contact Form */}
