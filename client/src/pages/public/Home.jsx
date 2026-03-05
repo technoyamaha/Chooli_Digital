@@ -198,7 +198,7 @@ const Home = () => {
             : getAssetPath('/images/chooli/business-img.png')
         }
         ctaText={getFieldValue(aboutSection, 'about_button_text') || "Get Started"}
-        ctaLink="/contact"
+        ctaLink={getFieldValue(aboutSection, 'about_button_url') || "/contact"}
       />
 
       {/* Contact Strip */}
