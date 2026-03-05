@@ -2,10 +2,10 @@ import { useState, useEffect } from 'react';
 import { useParams, Link, useNavigate, useOutletContext } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import api from '../../services/api';
+import { getAssetPath } from '../../utils/assetPath';
 import Loading from '../../components/common/Loading';
 import Alert from '../../components/common/Alert';
 import SEO from '../../components/common/SEO';
-import styles from './SinglePost.module.css';
 
 const SinglePost = () => {
   const { slug } = useParams();
@@ -64,6 +64,18 @@ const SinglePost = () => {
     return text.length > maxLength ? text.substring(0, maxLength) + '...' : text;
   };
 
+  // Handle image URL - prepend base URL for uploaded images
+  const getImageUrl = (featuredImage) => {
+    if (featuredImage) {
+      if (featuredImage.startsWith('/uploads/')) {
+        const baseUrl = import.meta.env.VITE_API_URL.replace('/api', '');
+        return `${baseUrl}${featuredImage}`;
+      }
+      return featuredImage;
+    }
+    return null;
+  };
+
   const handleCommentSubmit = async (e) => {
     e.preventDefault();
     if (!commentContent.trim()) {
@@ -81,6 +93,7 @@ const SinglePost = () => {
       setCommentContent('');
       setCommentSuccess(true);
       setTimeout(() => setCommentSuccess(false), 3000);
+      fetchPost(); // Refresh to show new comment if auto-approved
     } catch (err) {
       console.error('Error submitting comment:', err);
       setCommentError(err.response?.data?.message || 'Failed to submit comment');
@@ -93,143 +106,223 @@ const SinglePost = () => {
 
   if (error) {
     return (
-      <div className={styles.errorContainer}>
-        <h1>{error}</h1>
-        <button onClick={() => navigate('/blog')} className={styles.backBtn}>
-          ← Back to Blog
-        </button>
-      </div>
+      <section className="bussiness-block define_float">
+        <div className="container">
+          <div className="heading-wrapper text-center">
+            <h2 className="sub-h2">{error}</h2>
+            <div className="main-btn-all" style={{ marginTop: '30px' }}>
+              <button onClick={() => navigate('/blog')} className="awesome-btn">
+                <span className="btn-text">← Back to Blog</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
     );
   }
 
   if (!post) return null;
 
   const approvedComments = comments.filter(c => c.status === 'approved');
-
-  // SEO metadata with fallbacks
   const metaTitle = post.metaTitle || post.title;
   const metaDescription = post.metaDescription || generateDescription(post.content);
-  const metaImage = post.featuredImage || '';
+  const metaImage = getImageUrl(post.featuredImage) || '';
 
   return (
-    <article className={styles.singlePost}>
+    <>
       <SEO 
         title={metaTitle}
         description={metaDescription}
         image={metaImage}
         url={window.location.href}
       />
-      <div className={styles.postHeader}>
-        <h1 className={styles.title}>{post.title}</h1>
-        <div className={styles.meta}>
-          <span className={styles.author}>By {post.author?.name || 'Unknown'}</span>
-          <span className={styles.date}>{formatDate(post.createdAt)}</span>
+
+      {/* Main Content Section */}
+      <section className="bussiness-block define_float seo-service-section">
+        <div className="container">
+          <div className="heading-wrapper text-center">
+            <h2 className="sub-h2">{post.title}</h2>
+            <div style={{ display: 'flex', gap: '20px', justifyContent: 'center', marginTop: '15px', flexWrap: 'wrap' }}>
+              <span style={{ color: '#17376A', fontWeight: '500' }}>
+                By {post.author?.name || 'Unknown'}
+              </span>
+              <span style={{ color: '#F07027', fontWeight: '500' }}>
+                {formatDate(post.created_at)}
+              </span>
+            </div>
+            {post.categories && post.categories.length > 0 && (
+              <div style={{ display: 'flex', gap: '10px', justifyContent: 'center', marginTop: '15px', flexWrap: 'wrap' }}>
+                {post.categories.map((category) => (
+                  <Link
+                    key={category.id}
+                    to={`/category/${category.slug}`}
+                    style={{
+                      background: '#F07027',
+                      color: 'white',
+                      padding: '5px 15px',
+                      borderRadius: '20px',
+                      textDecoration: 'none',
+                      fontSize: '14px'
+                    }}
+                  >
+                    {category.name}
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
-        {post.categories && post.categories.length > 0 && (
-          <div className={styles.categories}>
-            {post.categories.map((category) => (
-              <Link
-                key={category.id}
-                to={`/category/${category.slug}`}
-                className={styles.categoryTag}
-              >
-                {category.name}
-              </Link>
-            ))}
+
+        {post.featuredImage && (
+          <div className="container" style={{ marginTop: '40px', marginBottom: '40px' }}>
+            <div className="image-wrapper">
+              <img
+                src={getImageUrl(post.featuredImage)}
+                alt={post.title}
+                style={{ width: '100%', borderRadius: '10px' }}
+              />
+            </div>
           </div>
         )}
-      </div>
 
-      {post.featuredImage && (
-        <div className={styles.featuredImageContainer}>
-          <img
-            src={post.featuredImage}
-            alt={post.title}
-            className={styles.featuredImage}
-          />
-        </div>
-      )}
-
-      <div
-        className={styles.content}
-        dangerouslySetInnerHTML={{ __html: post.content }}
-      />
-
-      {post.tags && post.tags.length > 0 && (
-        <div className={styles.tags}>
-          <strong>Tags:</strong>
-          {post.tags.map((tag) => (
-            <span key={tag.id} className={styles.tag}>
-              #{tag.name}
-            </span>
-          ))}
-        </div>
-      )}
-
-      <div className={styles.commentsSection}>
-        <h2>Comments ({approvedComments.length})</h2>
-
-        {user ? (
-          <form onSubmit={handleCommentSubmit} className={styles.commentForm}>
-            <textarea
-              value={commentContent}
-              onChange={(e) => setCommentContent(e.target.value)}
-              placeholder="Write your comment..."
-              className={styles.commentTextarea}
-              rows="4"
-            />
-            {commentError && (
-              <Alert 
-                type="error" 
-                message={commentError} 
-                onClose={() => setCommentError(null)} 
-              />
-            )}
-            {commentSuccess && (
-              <Alert 
-                type="success" 
-                message="Comment submitted! It will appear after approval." 
-                autoClose={true}
-                duration={3000}
-              />
-            )}
-            <button
-              type="submit"
-              disabled={submitting}
-              className={styles.submitBtn}
-            >
-              {submitting ? 'Submitting...' : 'Submit Comment'}
-            </button>
-          </form>
-        ) : (
-          <p className={styles.loginPrompt}>
-            <Link to="/login">Log in</Link> to leave a comment
-          </p>
-        )}
-
-        <div className={styles.commentsList}>
-          {approvedComments.length === 0 ? (
-            <p className={styles.noComments}>No comments yet. Be the first to comment!</p>
-          ) : (
-            approvedComments.map((comment) => (
-              <div key={comment.id} className={styles.comment}>
-                <div className={styles.commentHeader}>
-                  <strong>{comment.author?.name || 'Anonymous'}</strong>
-                  <span className={styles.commentDate}>
-                    {formatDate(comment.createdAt)}
-                  </span>
-                </div>
-                <p className={styles.commentContent}>{comment.content}</p>
+        <div className="container">
+          <div className="business-inner-grid">
+            <div className="ryt-content-td" style={{ width: '100%' }}>
+              <div className="disp-blk">
+                <div
+                  className="disc"
+                  dangerouslySetInnerHTML={{ __html: post.content }}
+                  style={{ lineHeight: '1.8' }}
+                />
               </div>
-            ))
-          )}
-        </div>
-      </div>
 
-      <div className={styles.backLink}>
-        <Link to="/blog">← Back to Blog</Link>
-      </div>
-    </article>
+              {post.tags && post.tags.length > 0 && (
+                <div style={{ marginTop: '30px', display: 'flex', gap: '10px', flexWrap: 'wrap', alignItems: 'center' }}>
+                  <strong style={{ color: '#17376A' }}>Tags:</strong>
+                  {post.tags.map((tag) => (
+                    <span
+                      key={tag.id}
+                      style={{
+                        background: '#f5f5f5',
+                        color: '#17376A',
+                        padding: '5px 12px',
+                        borderRadius: '15px',
+                        fontSize: '14px'
+                      }}
+                    >
+                      #{tag.name}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Comments Section */}
+      <section className="bussiness-block define_float bg-grey">
+        <div className="container">
+          <div className="heading-wrapper text-center">
+            <h2 className="sub-h2">
+              <span className="orange">Comments</span> ({approvedComments.length})
+            </h2>
+          </div>
+
+          <div className="container" style={{ maxWidth: '800px', margin: '0 auto' }}>
+            {user ? (
+              <form onSubmit={handleCommentSubmit} style={{ marginBottom: '40px' }}>
+                <div className="form-group">
+                  <textarea
+                    value={commentContent}
+                    onChange={(e) => setCommentContent(e.target.value)}
+                    placeholder="Write your comment..."
+                    rows="4"
+                    style={{
+                      width: '100%',
+                      padding: '15px',
+                      border: '1px solid #ddd',
+                      borderRadius: '5px',
+                      fontSize: '16px',
+                      fontFamily: 'inherit'
+                    }}
+                  />
+                </div>
+                {commentError && (
+                  <Alert 
+                    type="error" 
+                    message={commentError} 
+                    onClose={() => setCommentError(null)} 
+                  />
+                )}
+                {commentSuccess && (
+                  <Alert 
+                    type="success" 
+                    message="Comment submitted! It will appear after approval." 
+                    autoClose={true}
+                    duration={3000}
+                  />
+                )}
+                <div className="main-btn-all" style={{ marginTop: '20px' }}>
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="awesome-btn"
+                  >
+                    <span className="btn-text">
+                      {submitting ? 'Submitting...' : 'Submit Comment'}
+                    </span>
+                  </button>
+                </div>
+              </form>
+            ) : (
+              <p style={{ textAlign: 'center', marginBottom: '40px', fontSize: '16px' }}>
+                <Link to="/login" style={{ color: '#F07027', fontWeight: 'bold' }}>Log in</Link> to leave a comment
+              </p>
+            )}
+
+            <div>
+              {approvedComments.length === 0 ? (
+                <p style={{ textAlign: 'center', color: '#666' }}>
+                  No comments yet. Be the first to comment!
+                </p>
+              ) : (
+                approvedComments.map((comment) => (
+                  <div
+                    key={comment.id}
+                    style={{
+                      background: 'white',
+                      padding: '20px',
+                      borderRadius: '10px',
+                      marginBottom: '20px',
+                      boxShadow: '0 2px 5px rgba(0,0,0,0.05)'
+                    }}
+                  >
+                    <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px' }}>
+                      <strong style={{ color: '#17376A' }}>
+                        {comment.author?.name || 'Anonymous'}
+                      </strong>
+                      <span style={{ color: '#999', fontSize: '14px' }}>
+                        {formatDate(comment.created_at)}
+                      </span>
+                    </div>
+                    <p style={{ color: '#333', lineHeight: '1.6', margin: 0 }}>
+                      {comment.content}
+                    </p>
+                  </div>
+                ))
+              )}
+            </div>
+          </div>
+
+          <div className="main-btn-all" style={{ marginTop: '40px', textAlign: 'center' }}>
+            <Link to="/blog" className="awesome-btn">
+              <span className="btn-text">← Back to Blog</span>
+            </Link>
+          </div>
+        </div>
+      </section>
+    </>
   );
 };
 

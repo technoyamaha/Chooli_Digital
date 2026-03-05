@@ -1,27 +1,21 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../../services/api';
-import settingService from '../../services/settingService';
 import Loading from '../../components/common/Loading';
 import Alert from '../../components/common/Alert';
 import SEO from '../../components/common/SEO';
-import styles from './BlogList.module.css';
+import { getAssetPath } from '../../utils/assetPath';
 
 const BlogList = () => {
   const [posts, setPosts] = useState([]);
-  const [categories, setCategories] = useState([]);
-  const [tags, setTags] = useState([]);
-  const [settings, setSettings] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
-  const postsPerPage = 10;
+  const postsPerPage = 9; // 3 posts per row, multiple rows
 
   useEffect(() => {
     fetchPosts();
-    fetchCategoriesAndTags();
-    fetchSettings();
   }, [currentPage]);
 
   const fetchPosts = async () => {
@@ -43,40 +37,35 @@ const BlogList = () => {
     }
   };
 
-  const fetchCategoriesAndTags = async () => {
-    try {
-      const [categoriesRes, tagsRes] = await Promise.all([
-        api.get('/categories'),
-        api.get('/tags')
-      ]);
-      setCategories(categoriesRes.data.categories || []);
-      setTags(tagsRes.data.tags || []);
-    } catch (err) {
-      console.error('Error fetching categories/tags:', err);
-    }
-  };
-
-  const fetchSettings = async () => {
-    try {
-      const response = await settingService.getSettings();
-      setSettings(response.settings);
-    } catch (err) {
-      console.error('Error fetching settings:', err);
-    }
-  };
-
   const formatDate = (dateString) => {
     const date = new Date(dateString);
     return date.toLocaleDateString('en-US', {
       year: 'numeric',
       month: 'long',
-      day: 'numeric'
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
     });
   };
 
-  const getExcerpt = (content, maxLength = 200) => {
-    const text = content.replace(/<[^>]*>/g, '');
-    return text.length > maxLength ? text.substring(0, maxLength) + '...' : text;
+  const getReadTime = (content) => {
+    if (!content) return '4 Minutes';
+    const wordsPerMinute = 200;
+    const wordCount = content.split(/\s+/).length;
+    const minutes = Math.ceil(wordCount / wordsPerMinute);
+    return `${minutes} Minute${minutes !== 1 ? 's' : ''}`;
+  };
+
+  // Handle image URL - prepend base URL for uploaded images
+  const getImageUrl = (featuredImage) => {
+    if (featuredImage) {
+      if (featuredImage.startsWith('/uploads/')) {
+        const baseUrl = import.meta.env.VITE_API_URL.replace('/api', '');
+        return `${baseUrl}${featuredImage}`;
+      }
+      return featuredImage;
+    }
+    return getAssetPath('/images/news-img.png');
   };
 
   const handlePageChange = (page) => {
@@ -84,23 +73,21 @@ const BlogList = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  // Group posts into rows of 3 (1 large + 2 small)
+  const groupedPosts = [];
+  for (let i = 0; i < posts.length; i += 3) {
+    groupedPosts.push(posts.slice(i, i + 3));
+  }
+
   if (loading && currentPage === 1) return <Loading />;
 
-  const siteTitle = settings?.siteTitle || 'ReactPress CMS';
-  const pageTitle = `Blog - ${siteTitle}`;
-  const pageDescription = 'Explore our latest articles and insights';
-
   return (
-    <div className={styles.blogList}>
+    <>
       <SEO 
-        title={pageTitle}
-        description={pageDescription}
+        title="Blog - Chooli Digital Marketing"
+        description="Latest News & Marketing Tips"
         url={window.location.href}
       />
-      <div className={styles.header}>
-        <h1>Blog</h1>
-        <p>Explore our latest articles and insights</p>
-      </div>
 
       {error && (
         <Alert 
@@ -110,127 +97,126 @@ const BlogList = () => {
         />
       )}
 
-      <div className={styles.content}>
-        <div className={styles.postsColumn}>
-          {loading ? (
-            <Loading />
-          ) : posts.length === 0 ? (
-            <p className={styles.noPosts}>No posts available yet.</p>
-          ) : (
-            <>
-              <div className={styles.posts}>
-                {posts.map((post) => (
-                  <article key={post.id} className={styles.postCard}>
-                    {post.featuredImage && (
-                      <Link to={`/post/${post.slug}`} className={styles.imageLink}>
-                        <img
-                          src={post.featuredImage}
-                          alt={post.title}
-                          className={styles.featuredImage}
-                        />
-                      </Link>
-                    )}
-                    <div className={styles.postContent}>
-                      <h2 className={styles.postTitle}>
-                        <Link to={`/post/${post.slug}`}>{post.title}</Link>
-                      </h2>
-                      <div className={styles.postMeta}>
-                        <span className={styles.author}>
-                          By {post.author?.name || 'Unknown'}
-                        </span>
-                        <span className={styles.date}>
-                          {formatDate(post.createdAt)}
-                        </span>
+      <section className="latest-news-blk define_float">
+        <div className="container">
+          <div className="latest-news-blk-inner">
+            <div className="top-heading">
+              <h2 className="sub-h2">Latest <span className="orange">News & Marketing</span> Tips</h2>
+            </div>
+
+            {loading ? (
+              <Loading />
+            ) : posts.length === 0 ? (
+              <p style={{ textAlign: 'center', padding: '40px 0' }}>No posts available yet.</p>
+            ) : (
+              <>
+                {groupedPosts.map((group, groupIndex) => {
+                  const isReverse = groupIndex % 2 === 1;
+                  const mainPost = group[0];
+                  const sidePosts = group.slice(1);
+
+                  return (
+                    <div key={groupIndex} className={`new-grid-main ${isReverse ? 'reverse-grid' : ''}`}>
+                      {/* Main Large Post */}
+                      <div className="main-news">
+                        <div className="news-item">
+                          <div className="news-img">
+                            <img
+                              src={getImageUrl(mainPost.featuredImage)}
+                              alt={mainPost.title}
+                            />
+                          </div>
+                          <div className="news-content">
+                            <div className="reading-timing">
+                              <span>Read Time</span>
+                              <span className="blnk"></span>
+                              <span>{getReadTime(mainPost.content)}</span>
+                            </div>
+                            <div className="news-heading">
+                              <h3>{mainPost.title}</h3>
+                            </div>
+                            <div className="news-btm-blk">
+                              <span className="date-time-col">
+                                {formatDate(mainPost.created_at)}
+                              </span>
+                              <Link to={`/post/${mainPost.slug}`} className="read-more">
+                                Read more
+                                <img src={getAssetPath('/images/orng-arrow.svg')} alt="icon" />
+                              </Link>
+                            </div>
+                          </div>
+                        </div>
                       </div>
-                      {post.categories && post.categories.length > 0 && (
-                        <div className={styles.categories}>
-                          {post.categories.map((category) => (
-                            <Link
-                              key={category.id}
-                              to={`/category/${category.slug}`}
-                              className={styles.categoryTag}
-                            >
-                              {category.name}
-                            </Link>
+
+                      {/* Side Posts Grid */}
+                      {sidePosts.length > 0 && (
+                        <div className="main-news-grid">
+                          {sidePosts.map((post) => (
+                            <div key={post.id} className="news-item">
+                              <div className="news-img">
+                                <img
+                                  src={getImageUrl(post.featuredImage)}
+                                  alt={post.title}
+                                />
+                              </div>
+                              <div className="news-content">
+                                <div className="reading-timing">
+                                  <span>Read Time</span>
+                                  <span className="blnk"></span>
+                                  <span>{getReadTime(post.content)}</span>
+                                </div>
+                                <div className="news-heading">
+                                  <h3>{post.title}</h3>
+                                </div>
+                                <div className="news-btm-blk">
+                                  <span className="date-time-col">
+                                    {formatDate(post.created_at)}
+                                  </span>
+                                  <Link to={`/post/${post.slug}`} className="read-more">
+                                    Read more
+                                    <img src={getAssetPath('/images/orng-arrow.svg')} alt="icon" />
+                                  </Link>
+                                </div>
+                              </div>
+                            </div>
                           ))}
                         </div>
                       )}
-                      <p className={styles.excerpt}>
-                        {getExcerpt(post.content)}
-                      </p>
-                      {post.tags && post.tags.length > 0 && (
-                        <div className={styles.tags}>
-                          {post.tags.map((tag) => (
-                            <span key={tag.id} className={styles.tag}>
-                              #{tag.name}
-                            </span>
-                          ))}
-                        </div>
-                      )}
-                      <Link to={`/post/${post.slug}`} className={styles.readMore}>
-                        Read More →
-                      </Link>
                     </div>
-                  </article>
-                ))}
-              </div>
+                  );
+                })}
 
-              {totalPages > 1 && (
-                <div className={styles.pagination}>
-                  <button
-                    onClick={() => handlePageChange(currentPage - 1)}
-                    disabled={currentPage === 1}
-                    className={styles.pageBtn}
-                  >
-                    ← Previous
-                  </button>
-                  <span className={styles.pageInfo}>
-                    Page {currentPage} of {totalPages}
-                  </span>
-                  <button
-                    onClick={() => handlePageChange(currentPage + 1)}
-                    disabled={currentPage === totalPages}
-                    className={styles.pageBtn}
-                  >
-                    Next →
-                  </button>
-                </div>
-              )}
-            </>
-          )}
+                {/* Pagination */}
+                {totalPages > 1 && (
+                  <div className="main-btn-all more-news-btn" style={{ display: 'flex', gap: '20px', justifyContent: 'center', marginTop: '40px' }}>
+                    {currentPage > 1 && (
+                      <button
+                        onClick={() => handlePageChange(currentPage - 1)}
+                        className="awesome-btn"
+                        style={{ background: '#17376A' }}
+                      >
+                        <span className="btn-text">← Previous</span>
+                      </button>
+                    )}
+                    <span style={{ display: 'flex', alignItems: 'center', color: '#17376A', fontWeight: 'bold' }}>
+                      Page {currentPage} of {totalPages}
+                    </span>
+                    {currentPage < totalPages && (
+                      <button
+                        onClick={() => handlePageChange(currentPage + 1)}
+                        className="awesome-btn"
+                      >
+                        <span className="btn-text">Next →</span>
+                      </button>
+                    )}
+                  </div>
+                )}
+              </>
+            )}
+          </div>
         </div>
-
-        <aside className={styles.sidebar}>
-          {categories.length > 0 && (
-            <div className={styles.sidebarSection}>
-              <h3>Categories</h3>
-              <ul className={styles.categoryList}>
-                {categories.map((category) => (
-                  <li key={category.id}>
-                    <Link to={`/category/${category.slug}`}>
-                      {category.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-
-          {tags.length > 0 && (
-            <div className={styles.sidebarSection}>
-              <h3>Tags</h3>
-              <div className={styles.tagCloud}>
-                {tags.map((tag) => (
-                  <span key={tag.id} className={styles.sidebarTag}>
-                    #{tag.name}
-                  </span>
-                ))}
-              </div>
-            </div>
-          )}
-        </aside>
-      </div>
-    </div>
+      </section>
+    </>
   );
 };
 

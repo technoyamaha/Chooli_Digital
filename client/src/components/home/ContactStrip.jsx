@@ -1,4 +1,5 @@
 import PropTypes from 'prop-types'
+import { getAssetPath } from '../../utils/assetPath'
 
 const ContactStrip = ({ heading, phone, email }) => {
   return (
@@ -9,7 +10,7 @@ const ContactStrip = ({ heading, phone, email }) => {
             <h4>{heading}</h4>
           </div>
           <div className="devider">
-            <img src="/images/devider.svg" alt="" />
+            <img src={getAssetPath('/images/devider.svg')} alt="img" />
           </div>
           <div className="ryt-content">
             <div className="contact-btn">

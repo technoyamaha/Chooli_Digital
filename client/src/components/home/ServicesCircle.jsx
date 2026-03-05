@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react'
 import PropTypes from 'prop-types'
 import ServiceCard from './ServiceCard'
-import styles from './ServicesCircle.module.css'
 
 const ServicesCircle = ({ services }) => {
   const sectionRef = useRef(null)
@@ -292,7 +291,7 @@ const ServicesCircle = ({ services }) => {
 
   return (
     <section 
-      className={`content-inner-1 circle-content-over define_float ${styles.servicesCircle}`}
+      className={`content-inner-1 circle-content-over define_float`}
       ref={sectionRef}
     >
       <div className="container">

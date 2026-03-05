@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import Alert from '../common/Alert'
+import { getAssetPath } from '../../utils/assetPath'
 
 const ContactForm = ({ title, description, phone, onSubmit }) => {
   const [formData, setFormData] = useState({
@@ -130,7 +131,7 @@ const ContactForm = ({ title, description, phone, onSubmit }) => {
 
             <form className="contact-from-main" onSubmit={handleSubmit}>
               <div className="form-group">
-                <img src="/images/user.svg" alt="icon" />
+                <img src={getAssetPath('/images/user.svg')} alt="icon" />
                 <input
                   type="text"
                   name="name"
@@ -144,7 +145,7 @@ const ContactForm = ({ title, description, phone, onSubmit }) => {
               </div>
 
               <div className="form-group">
-                <img src="/images/email.svg" alt="icon" />
+                <img src={getAssetPath('/images/email.svg')} alt="icon" />
                 <input
                   type="text"
                   name="email"
@@ -158,7 +159,7 @@ const ContactForm = ({ title, description, phone, onSubmit }) => {
               </div>
 
               <div className="form-group">
-                <img src="/images/edit.svg" alt="icon" />
+                <img src={getAssetPath('/images/edit.svg')} alt="icon" />
                 <textarea
                   name="message"
                   value={formData.message}

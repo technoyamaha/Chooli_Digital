@@ -6,6 +6,7 @@ const Header = ({
   logo = '/images/site-logo.svg',
   navigationItems = [],
   contactPhone = '812-987-7007',
+  contactEmail = 'support@choolidigitalmarketing.com',
   stickyOnScroll = true
 }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
@@ -123,7 +124,7 @@ const Header = ({
           </a>
         </div>
         <div className="contact-btn">
-          <a href="mailto:support@choolidigitalmarketing.com">
+          <a href={`mailto:${contactEmail}`}>
             <span className="icon">
               <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M4.99937 7.5L3.47688 8.51625C2.38438 9.24375 1.83813 9.60749 1.54188 10.1625C1.24563 10.7187 1.24813 11.3712 1.25313 12.675C1.25813 14.2475 1.27313 15.8475 1.31313 17.4675C1.40938 21.3112 1.45688 23.2325 2.87063 24.645C4.28313 26.0575 6.23062 26.1075 10.1256 26.205C12.5415 26.2654 14.9585 26.2654 17.3743 26.205C21.2693 26.1075 23.2168 26.0587 24.6293 24.645C26.0418 23.2325 26.0906 21.3112 26.1868 17.4675C26.2268 15.8475 26.2418 14.2475 26.2468 12.6762C26.2506 11.3712 26.2531 10.7187 25.9568 10.1637C25.6618 9.60749 25.1156 9.24375 24.0231 8.51625L22.4993 7.5" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"/>
@@ -147,6 +148,7 @@ Header.propTypes = {
     })
   ),
   contactPhone: PropTypes.string,
+  contactEmail: PropTypes.string,
   stickyOnScroll: PropTypes.bool
 }
 

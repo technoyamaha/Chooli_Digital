@@ -1,6 +1,5 @@
 import { useNavigate } from 'react-router-dom'
 import PropTypes from 'prop-types'
-import styles from './ServiceCard.module.css'
 
 const ServiceCard = ({ service, isActive, stepNumber, onReadMore }) => {
   const navigate = useNavigate()
@@ -13,54 +12,40 @@ const ServiceCard = ({ service, isActive, stepNumber, onReadMore }) => {
     }
   }
 
-  const renderIcon = () => {
-    if (!service.icon) return null
-
-    // Check if icon is an SVG string
-    if (typeof service.icon === 'string' && service.icon.includes('<svg')) {
-      return (
-        <div 
-          className={styles.iconSvg}
-          dangerouslySetInnerHTML={{ __html: service.icon }}
-        />
-      )
-    }
-
-    // Otherwise treat as image path
-    return <img src={service.icon} alt={service.title} />
-  }
-
   return (
-    <div 
-      className={`${styles.serviceCard} ${isActive ? styles.active : ''}`}
-      data-step={stepNumber}
-    >
-      <div className={styles.iconBox}>
-        <div className={styles.serviceIcon}>
-          {renderIcon()}
+    <>
+      <div className="icon-box">
+        <div className="icon service-icon" style={{ display: 'none' }}>
+          {/* Hidden icon for initCircleSlider to read */}
+          {service.icon && (
+            <div dangerouslySetInnerHTML={{ __html: service.icon }} />
+          )}
         </div>
-        <div className={styles.iconContent}>
-          <h3 className={styles.title}>{service.title}</h3>
-          <p className={styles.text}>{service.description}</p>
+        <div className="icon-content">
+          <h2 className="title">{service.title}</h2>
+          <p className="text">{service.description}</p>
         </div>
       </div>
-      <div className={styles.iconFooter}>
-        <div className={styles.iconTags}>
+      <div className="icon-footer">
+        <div className="icon-tags">
           {service.tags && service.tags.map((tag, index) => (
-            <span key={index} className={styles.tag}>
+            <a key={index} href="#" className="">
               {tag}
-            </span>
+            </a>
           ))}
-          <button 
-            className={styles.readMoreBtn}
-            onClick={handleReadMore}
-            aria-label={`Read more about ${service.title}`}
+          <a 
+            href="#"
+            className="read-more-tbn"
+            onClick={(e) => {
+              e.preventDefault()
+              handleReadMore()
+            }}
           >
             Read more
-          </button>
+          </a>
         </div>
       </div>
-    </div>
+    </>
   )
 }
 
