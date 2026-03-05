@@ -18,23 +18,25 @@ import styles from './Home.module.css';
 
 const Home = () => {
   const [posts, setPosts] = useState([]);
+  const [homepageData, setHomepageData] = useState(null);
   const [settings, setSettings] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    fetchRecentPosts();
+    fetchHomepageData();
     fetchSettings();
   }, []);
 
-  const fetchRecentPosts = async () => {
+  const fetchHomepageData = async () => {
     try {
       setLoading(true);
       const response = await api.get('/public/posts/recent');
       setPosts(response.data.posts || []);
+      setHomepageData(response.data.homepage_content || []);
     } catch (err) {
-      console.error('Error fetching recent posts:', err);
-      setError('Failed to load posts');
+      console.error('Error fetching homepage data:', err);
+      setError('Failed to load homepage data');
     } finally {
       setLoading(false);
     }
@@ -76,10 +78,28 @@ const Home = () => {
     return `${Math.ceil(words / 200)} Minutes`;
   };
 
+  // Helper function to get field value from section
+  const getFieldValue = (section, fieldKey) => {
+    const field = section?.fields?.find(f => f.field_key === fieldKey);
+    return field?.field_value || '';
+  };
+
+  // Helper function to get section by key
+  const getSection = (sectionKey) => {
+    if (!homepageData || homepageData.length === 0) return null;
+    const sectionsData = homepageData.find(item => item.type === 'sections');
+    return sectionsData?.data?.find(section => section.section_key === sectionKey);
+  };
+
   if (loading) return <Loading />;
 
   const siteTitle = settings?.siteTitle || 'ReactPress CMS';
   const siteDescription = settings?.siteDescription || 'A modern content management system built with React and Node.js';
+  
+  // Get dynamic sections data
+  const bannerSection = getSection('banner');
+  const aboutSection = getSection('about_section');
+  
   const services = [
     {
       id: 1,
@@ -155,21 +175,29 @@ const Home = () => {
       )}
 
       {/* Test - Simple div to verify rendering */}
-      <div style={{ padding: '40px', background: '#f0f0f0', margin: '20px' }}>
+      {/* <div style={{ padding: '40px', background: '#f0f0f0', margin: '20px' }}>
         <h2>Test Section - If you see this, React is working</h2>
         <p>This is a test to verify the page is rendering</p>
-      </div>
+      </div> */}
 
-      {/* Business Section */}
+      {/* Business Section - Dynamic */}
       <BusinessSection 
-        title='<span class="orange">SEO</span>, <span class="orange">PPC</span> and <span class="orange">Web Development</span> for Louisville Businesses'
-        paragraphs={[
-          'At Chooli Digital Marketing, we are dedicated to helping businesses in Louisville grow through transparent, results-driven digital marketing solutions.',
-          'From SEO to Pay-Per-Click (PPC) advertising and Web Development, we focus on delivering real value—not just inflated numbers.',
-          '<span class="black">Our goal is simple:</span> to increase leads and conversions for your business, all while maintaining the integrity and transparency you deserve.'
-        ]}
-        image={getAssetPath('/images/chooli/business-img.png')}
-        ctaText="Get Started"
+        title={getFieldValue(aboutSection, 'about_title') || '<span class="orange">SEO</span>, <span class="orange">PPC</span> and <span class="orange">Web Development</span> for Louisville Businesses'}
+        paragraphs={
+          getFieldValue(aboutSection, 'about_description')
+            ? getFieldValue(aboutSection, 'about_description').split('\n\n').filter(p => p.trim())
+            : [
+                'At Chooli Digital Marketing, we are dedicated to helping businesses in Louisville grow through transparent, results-driven digital marketing solutions.',
+                'From SEO to Pay-Per-Click (PPC) advertising and Web Development, we focus on delivering real value—not just inflated numbers.',
+                '<span class="black">Our goal is simple:</span> to increase leads and conversions for your business, all while maintaining the integrity and transparency you deserve.'
+              ]
+        }
+        image={
+          getFieldValue(aboutSection, 'about_image') 
+            ? `${import.meta.env.VITE_API_URL?.replace('/api', '') || 'http://localhost:5001'}${getFieldValue(aboutSection, 'about_image')}`
+            : getAssetPath('/images/chooli/business-img.png')
+        }
+        ctaText={getFieldValue(aboutSection, 'about_button_text') || "Get Started"}
         ctaLink="/contact"
       />
 

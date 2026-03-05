@@ -108,7 +108,7 @@
   color: #FFFFFF;
   text-align: left;
   width: max-content;
-  transform: rotate(-45deg);
+  /* transform: rotate(-45deg); */
 }
 
 .number {
@@ -127,7 +127,7 @@
   text-transform: capitalize;
   color: #000000;
   min-width: 62px;
-  transform: rotate(-45deg);
+  /* transform: rotate(-45deg); */
 }
 
 .zigCard:before {

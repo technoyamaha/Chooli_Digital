@@ -1,41 +1,39 @@
-import styles from './WhyChooseSection.module.css'
-
-const WhyChooseSection = ({ 
-  title, 
-  description, 
+const WhyChooseSection = ({
+  title,
+  description,
   cards,
-  backgroundImage 
+  backgroundImage
 }) => {
   return (
-    <section className={styles.whyChooseBlock}>
+    <section className="why-choose-blk define_float">
       {backgroundImage && (
-        <div className={styles.backgroundImage}>
+        <div className="why-choode-bg">
           <img src={backgroundImage} alt="" />
         </div>
       )}
-      <div className={styles.container}>
-        <div className={styles.whyChooseGrid}>
-          <div className={styles.topContent}>
+      <div className="container">
+        <div className="why-choose-blk-grid">
+          <div className="top-content">
             {title && (
-              <h2 
-                className={styles.subHeading}
+              <h2
+                className="sub-h2"
                 dangerouslySetInnerHTML={{ __html: title }}
               />
             )}
             {description && (
-              <div className={styles.displayBlock}>
-                <p className={styles.description}>{description}</p>
+              <div className="disp-blk">
+                <p className="disc">{description}</p>
               </div>
             )}
           </div>
-          <div className={styles.bottomListBox}>
-            <div className={styles.zigzagWrapper}>
+          <div className="bottom-list-box">
+            <div className="zigzag-wrapper">
               {cards && cards.map((card, index) => (
-                <div 
-                  key={index} 
-                  className={`${styles.zigCard} ${styles[`card${index + 1}`]}`}
+                <div
+                  key={index}
+                  className={`zig-card card-${index + 1}`}
                 >
-                  <div className={styles.number}>{card.number}</div>
+                  <div className="number">{card.number}</div>
                   <h3 dangerouslySetInnerHTML={{ __html: card.title }} />
                 </div>
               ))}
