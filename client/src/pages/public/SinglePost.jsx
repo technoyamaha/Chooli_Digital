@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useParams, Link, useNavigate, useOutletContext } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import api from '../../services/api';
 import Loading from '../../components/common/Loading';
@@ -11,6 +11,7 @@ const SinglePost = () => {
   const { slug } = useParams();
   const navigate = useNavigate();
   const { user } = useAuth();
+  const { setBannerTitle } = useOutletContext();
   const [post, setPost] = useState(null);
   const [comments, setComments] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -23,6 +24,13 @@ const SinglePost = () => {
   useEffect(() => {
     fetchPost();
   }, [slug]);
+
+  // Update banner title when post is loaded
+  useEffect(() => {
+    if (post && setBannerTitle) {
+      setBannerTitle(post.title);
+    }
+  }, [post, setBannerTitle]);
 
   const fetchPost = async () => {
     try {
