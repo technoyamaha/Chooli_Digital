@@ -23,10 +23,10 @@ module.exports = (sequelize) => {
       defaultValue: 'default',
       field: 'active_theme'
     },
-    contactText: {
+    footerDescription: {
   type: DataTypes.STRING(255),
   allowNull: true,
-  field: 'contact_text'
+  field: 'footer_description'
 },
 contactDescription: {
   type: DataTypes.TEXT,

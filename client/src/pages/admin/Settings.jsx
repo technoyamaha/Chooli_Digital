@@ -23,7 +23,7 @@ const Settings = () => {
     siteTitle: "",
     siteDescription: "",
     activeTheme: "default",
-    contactText: "",
+    footerDescription: "",
     contactPhone: "",
     contactEmail: "",
     contactDescription: "",
@@ -69,7 +69,7 @@ const Settings = () => {
           siteTitle: data.settings.siteTitle || "",
           siteDescription: data.settings.siteDescription || "",
           activeTheme: data.settings.activeTheme || "default",
-          contactText: data.settings.contactText || "",
+          footerDescription: data.settings.footerDescription || "",
           contactPhone: data.settings.contactPhone || "",
           contactEmail: data.settings.contactEmail || "",
           contactDescription: data.settings.contactDescription || "",
@@ -146,7 +146,7 @@ const handleBannerUpload = async (file) => {
         siteTitle: formData.siteTitle.trim(),
         siteDescription: formData.siteDescription.trim(),
         activeTheme: formData.activeTheme.trim(),
-        contactText: formData.contactText.trim(),
+        footerDescription: formData.footerDescription.trim(),
         contactPhone: formData.contactPhone.trim(),
         contactEmail: formData.contactEmail.trim(),
         contactDescription: formData.contactDescription.trim(),
@@ -265,8 +265,8 @@ const handleBannerUpload = async (file) => {
             <label>Contact Title</label>
             <Input
               type="text"
-              value={formData.contactText}
-              onChange={(e) => handleChange("contactText", e.target.value)}
+              value={formData.footerDescription}
+              onChange={(e) => handleChange("footerDescription", e.target.value)}
               placeholder="We'd Love To Hear From You"
             />
           </div>
