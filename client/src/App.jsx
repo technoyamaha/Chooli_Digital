@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import { AuthProvider } from './context/AuthContext';
 import { Login, Register } from './pages/auth';
 import { Home, BlogList, SinglePost, SinglePage, CategoryPosts } from './pages/public';
+import Services from './pages/public/Services';
 import {
   Dashboard,
   // sourav 
@@ -60,6 +61,7 @@ function App() {
             <Route path="/post/:slug" element={<SinglePost />} />
             <Route path="/page/:slug" element={<SinglePage />} />
             <Route path="/category/:slug" element={<CategoryPosts />} />
+            <Route path="/services" element={<Services />} />
           </Route>
 
           {/* Authentication routes (no layout) */}

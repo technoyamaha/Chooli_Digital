@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import PropTypes from 'prop-types'
 import BlogCard from './BlogCard'
 
-const BlogSection = ({ title, posts, viewAllLink }) => {
+const BlogSection = ({ title, posts, ctaText = "Read more blogs", ctaLink }) => {
   return (
     <section className="latest-news-blk define_float">
       <div className="container">
@@ -26,10 +26,10 @@ const BlogSection = ({ title, posts, viewAllLink }) => {
               </>
             )}
           </div>
-          {viewAllLink && (
+          {ctaLink && (
             <div className="main-btn-all more-news-btn">
-              <Link to={viewAllLink} className="awesome-btn">
-                <span className="btn-text">Read more blogs</span>
+              <Link to={ctaLink} className="awesome-btn">
+                <span className="btn-text">{ctaText}</span>
                 <span className="btn-icon">
                   <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M0.74932 11.6218L11.3559 1.01522M11.3559 1.01522L3.13581 0.750059M11.3559 1.01522L11.6211 9.23534" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
