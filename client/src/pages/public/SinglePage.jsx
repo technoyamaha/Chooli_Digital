@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useParams, Link, useNavigate, useOutletContext } from 'react-router-dom';
 import api from '../../services/api';
 import Loading from '../../components/common/Loading';
 import SEO from '../../components/common/SEO';
@@ -8,6 +8,7 @@ import styles from './SinglePage.module.css';
 const SinglePage = () => {
   const { slug } = useParams();
   const navigate = useNavigate();
+  const { setBannerTitle } = useOutletContext();
   const [page, setPage] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -15,6 +16,13 @@ const SinglePage = () => {
   useEffect(() => {
     fetchPage();
   }, [slug]);
+
+  // Update banner title when page is loaded
+  useEffect(() => {
+    if (page && setBannerTitle) {
+      setBannerTitle(page.title);
+    }
+  }, [page, setBannerTitle]);
 
   const fetchPage = async () => {
     try {
