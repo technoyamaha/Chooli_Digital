@@ -70,12 +70,12 @@ const AdminLayout = () => {
   label: "Theme",
   icon: "🎨",
   hasSubmenu: true,
-  submenu: [
-    { path: "/admin/home", label: "Homepage", icon: "🏠" },
-    // Future pages can go here
-    // { path: "/admin/about", label: "About Page", icon: "ℹ️" },
-    ],
-   },
+ submenu: [
+    { path: "/admin/settings", label: "Website Settings", icon: "🛠️" },
+    { path: "/admin/settings/social", label: "Social Links", icon: "🔗" },
+  ],
+    },
+   
     { path: "/admin/pages", label: "Pages", icon: "📄" },
     { path: "/admin/comments", label: "Comments", icon: "💬" },
     { path: "/admin/media", label: "Media", icon: "🖼️" },
@@ -84,16 +84,16 @@ const AdminLayout = () => {
   // Add Admin-only menu items
   if (user?.role === "Admin") {
     menuItems.push({ path: "/admin/users", label: "Users", icon: "👥" });
-    menuItems.push({
-  path: "/admin/settings",
-  label: "Settings",
-  icon: "⚙️",
-  hasSubmenu: true,
-  submenu: [
-    { path: "/admin/settings", label: "Site Settings", icon: "🛠️" },
-    { path: "/admin/settings/social", label: "Social Links", icon: "🔗" },
-  ],
-});
+//     menuItems.push({
+//   path: "/admin/settings",
+//   label: "Settings",
+//   icon: "⚙️",
+//   hasSubmenu: true,
+//   submenu: [
+//     { path: "/admin/settings", label: "Site Settings", icon: "🛠️" },
+//     { path: "/admin/settings/social", label: "Social Links", icon: "🔗" },
+//   ],
+// });
   }
 
   return (
