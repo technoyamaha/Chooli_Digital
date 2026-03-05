@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom'
 import PropTypes from 'prop-types'
+import { getAssetPath } from '../../utils/assetPath'
+
 
 const BlogCard = ({ post, featured }) => {
   const formatDate = (dateString) => {
@@ -21,11 +23,24 @@ const BlogCard = ({ post, featured }) => {
     return `${minutes} Minute${minutes !== 1 ? 's' : ''}`
   }
 
+  // Handle image URL - prepend API URL for uploaded images
+  const getImageUrl = () => {
+    if (post.featuredImage) {
+      // If it's an uploaded image, prepend base URL (without /api)
+      if (post.featuredImage.startsWith('/uploads/')) {
+        const baseUrl = import.meta.env.VITE_API_URL.replace('/api', '')
+        return `${baseUrl}${post.featuredImage}`
+      }
+      return post.featuredImage
+    }
+    return getAssetPath('/images/news-img.png')
+  }
+
   return (
     <div className="news-item">
       <div className="news-img">
         <img
-          src={post.featured_image || '/images/news-img.png'}
+          src={getImageUrl()}
           alt={post.title}
         />
       </div>
@@ -42,9 +57,9 @@ const BlogCard = ({ post, featured }) => {
           <span className="date-time-col">
             {formatDate(post.created_at)}
           </span>
-          <Link to={`/blog/${post.slug}`} className="read-more">
+          <Link to={`post/${post.slug}`} className="read-more">
             Read more
-            <img src="/images/orng-arrow.svg" alt="icon" />
+            <img src={getAssetPath('/images/orng-arrow.svg')} alt="icon" />
           </Link>
         </div>
       </div>
