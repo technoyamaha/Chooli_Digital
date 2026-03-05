@@ -17,6 +17,7 @@ module.exports = (sequelize) => {
       allowNull: true,
       field: 'site_description'
     },
+    
     activeTheme: {
       type: DataTypes.STRING(100),
       defaultValue: 'default',
@@ -26,6 +27,11 @@ module.exports = (sequelize) => {
   type: DataTypes.STRING(255),
   allowNull: true,
   field: 'contact_text'
+},
+contactDescription: {
+  type: DataTypes.TEXT,
+  allowNull: true,
+  field: "contact_description"
 },
 contactPhone: {
   type: DataTypes.STRING(50),

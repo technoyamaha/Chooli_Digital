@@ -27,6 +27,7 @@ const getSettings = async (req, res, next) => {
         contactText: settings.contactText,
         contactPhone: settings.contactPhone,
         contactEmail: settings.contactEmail,
+        contactDescription: settings.contactDescription,
         bannerImage: settings.bannerImage 
       },
     });
@@ -49,6 +50,7 @@ const updateSettings = async (req, res, next) => {
       contactText,
       contactPhone,
       contactEmail,
+      contactDescription,
       bannerImage,
     } = req.body;
 
@@ -63,6 +65,7 @@ const updateSettings = async (req, res, next) => {
       });
     }
 
+   
     // Prepare update data
     const updateData = {};
     if (siteTitle !== undefined) updateData.siteTitle = siteTitle;
@@ -73,6 +76,10 @@ const updateSettings = async (req, res, next) => {
     if (contactPhone !== undefined) updateData.contactPhone = contactPhone;
     if (contactEmail !== undefined) updateData.contactEmail = contactEmail;
     if (bannerImage !== undefined) updateData.bannerImage = bannerImage;
+    if (contactDescription !== undefined) updateData.contactDescription = contactDescription;
+
+  
+
 
     // Update settings
     await settings.update(updateData);

@@ -9,6 +9,10 @@ import Input from "../../components/common/Input";
 import Textarea from "../../components/common/Textarea";
 import Alert from "../../components/common/Alert";
 import Loading from "../../components/common/Loading";
+
+import ReactQuill from "react-quill";
+import "react-quill/dist/quill.snow.css";
+
 import styles from "./Settings.module.css";
 
 const Settings = () => {
@@ -22,6 +26,7 @@ const Settings = () => {
     contactText: "",
     contactPhone: "",
     contactEmail: "",
+    contactDescription: "",
     bannerImage: "",
   });
 
@@ -32,6 +37,16 @@ const Settings = () => {
   const [fetchLoading, setFetchLoading] = useState(true);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+
+  const quillModules = {
+  toolbar: [
+    [{ header: [1, 2, 3, false] }],
+    ["bold", "italic", "underline", "strike"],
+    [{ list: "ordered" }, { list: "bullet" }],
+    ["link"],
+    ["clean"],
+  ],
+};
 
   // Check if user is Admin
   useEffect(() => {
@@ -57,6 +72,7 @@ const Settings = () => {
           contactText: data.settings.contactText || "",
           contactPhone: data.settings.contactPhone || "",
           contactEmail: data.settings.contactEmail || "",
+          contactDescription: data.settings.contactDescription || "",
           bannerImage: data.settings.bannerImage || "",
         });
       }
@@ -133,6 +149,7 @@ const handleBannerUpload = async (file) => {
         contactText: formData.contactText.trim(),
         contactPhone: formData.contactPhone.trim(),
         contactEmail: formData.contactEmail.trim(),
+        contactDescription: formData.contactDescription.trim(),
         bannerImage: formData.bannerImage,
       };
 
@@ -245,7 +262,7 @@ const handleBannerUpload = async (file) => {
           <h2>Contact Section</h2>
 
           <div className={styles.formGroup}>
-            <label>Contact Section Text</label>
+            <label>Contact Title</label>
             <Input
               type="text"
               value={formData.contactText}
@@ -253,6 +270,21 @@ const handleBannerUpload = async (file) => {
               placeholder="We'd Love To Hear From You"
             />
           </div>
+
+         <div className={styles.formGroup}>
+  <label>Contact Description</label>
+
+  <ReactQuill
+    theme="snow"
+    value={formData.contactDescription}
+    onChange={(value) => handleChange("contactDescription", value)}
+    modules={quillModules}
+  />
+
+  <small className={styles.hint}>
+    This description appears under the contact section title
+  </small>
+</div>
 
           <div className={styles.formGroup}>
             <label>Contact Phone Number</label>
