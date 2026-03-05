@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { getAssetPath } from '../../utils/assetPath'
 
 const Footer = ({
   logo = '/images/footer-logo.svg',
@@ -23,7 +24,7 @@ const Footer = ({
               <h4>Let's start driving more leads and growing your business—together!</h4>
             </div>
             <div className="center-img">
-              <img src="/images/foot.svg" alt="" aria-hidden="true" />
+              <img src={getAssetPath('/images/foot.svg')} alt="icon" />
             </div>
             <div className="ryt-btn">
               <div className="main-btn-all more-news-btn">
@@ -51,7 +52,7 @@ const Footer = ({
               <div className="top-col">
                 <div className="footer-logo">
                   <Link to="/" aria-label="Home">
-                    <img src={logo} alt="Site Logo" />
+                    <img src={getAssetPath(logo)} alt="Site Logo" />
                   </Link>
                 </div>
                 <div className="footer-disc">

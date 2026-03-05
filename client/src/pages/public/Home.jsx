@@ -204,8 +204,8 @@ const Home = () => {
       {/* Contact Strip */}
       <ContactStrip 
         heading="We'd Love to Hear from You"
-        phone="812-987-7007"
-        email="support@choolidigitalmarketing.com"
+        phone={settings?.contactPhone || "812-987-7007"}
+        email={settings?.contactEmail || "support@choolidigitalmarketing.com"}
       />
 
       {/* Why Choose Section */}
@@ -239,7 +239,7 @@ const Home = () => {
         'Have a question or ready to start your digital marketing journey? We\'re here to help!',
         'Fill out the form below and our team will get back to you within 24 hours.'
       ]}
-      phone="812-987-7007"
+      phone={settings?.contactPhone || "812-987-7007"}
       onSubmit={handleContactSubmit}
     />
 

@@ -3,7 +3,6 @@ import { useParams, Link, useNavigate, useOutletContext } from 'react-router-dom
 import api from '../../services/api';
 import Loading from '../../components/common/Loading';
 import SEO from '../../components/common/SEO';
-import styles from './SinglePage.module.css';
 
 const SinglePage = () => {
   const { slug } = useParams();
@@ -50,12 +49,18 @@ const SinglePage = () => {
 
   if (error) {
     return (
-      <div className={styles.errorContainer}>
-        <h1>{error}</h1>
-        <button onClick={() => navigate('/')} className={styles.backBtn}>
-          ← Back to Home
-        </button>
-      </div>
+      <section className="bussiness-block define_float">
+        <div className="container">
+          <div className="heading-wrapper text-center">
+            <h2 className="sub-h2">{error}</h2>
+            <div className="main-btn-all" style={{ marginTop: '30px' }}>
+              <button onClick={() => navigate('/')} className="awesome-btn">
+                <span className="btn-text">← Back to Home</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
     );
   }
 
@@ -66,25 +71,42 @@ const SinglePage = () => {
   const metaDescription = page.metaDescription || generateDescription(page.content);
 
   return (
-    <article className={styles.singlePage}>
+    <>
       <SEO 
         title={metaTitle}
         description={metaDescription}
         url={window.location.href}
       />
-      <div className={styles.pageHeader}>
-        <h1 className={styles.title}>{page.title}</h1>
-      </div>
 
-      <div
-        className={styles.content}
-        dangerouslySetInnerHTML={{ __html: page.content }}
-      />
+      {/* Main Content Section */}
+      <section className="bussiness-block define_float seo-service-section">
+        <div className="container">
+          <div className="heading-wrapper text-center">
+            <h2 className="sub-h2">{page.title}</h2>
+          </div>
+        </div>
 
-      <div className={styles.backLink}>
-        <Link to="/">← Back to Home</Link>
-      </div>
-    </article>
+        <div className="container">
+          <div className="business-inner-grid">
+            <div className="ryt-content-td" style={{ width: '100%' }}>
+              <div className="disp-blk">
+                <div
+                  className="disc"
+                  dangerouslySetInnerHTML={{ __html: page.content }}
+                  style={{ lineHeight: '1.8' }}
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="main-btn-all" style={{ marginTop: '40px', textAlign: 'center' }}>
+          <Link to="/" className="awesome-btn">
+            <span className="btn-text">← Back to Home</span>
+          </Link>
+        </div>
+      </section>
+    </>
   );
 };
 

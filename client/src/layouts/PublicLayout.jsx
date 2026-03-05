@@ -93,8 +93,8 @@ const PublicLayout = () => {
 
   const contactInfo = {
     address: settings?.address || '',
-    phone: settings?.phone || '812-987-7007',
-    email: settings?.email || 'support@choolidigitalmarketing.com'
+    phone: settings?.contactPhone || '812-987-7007',
+    email: settings?.contactEmail || 'support@choolidigitalmarketing.com'
   }
 
   const transformedSocialLinks = socialLinks.map(link => ({
@@ -169,6 +169,7 @@ const PublicLayout = () => {
             logo={settings?.logo || getAssetPath('/images/chooli/site-logo.svg')}
             navigationItems={navigationItems}
             contactPhone={contactInfo.phone}
+            contactEmail={contactInfo.email}
             stickyOnScroll={true}
           />
 
