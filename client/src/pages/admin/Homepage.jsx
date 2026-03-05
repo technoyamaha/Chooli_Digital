@@ -3,9 +3,22 @@ import homepageService from "../../services/homepageService";
 import uploadService from "../../services/uploadService";
 import styles from "./Homepage.module.css";
 
+import ReactQuill from "react-quill";
+import "react-quill/dist/quill.snow.css";
+
 const API_BASE = import.meta.env.VITE_API_URL.replace("/api", "");
 
 const Homepage = () => {
+  const quillModules = {
+    toolbar: [
+      [{ header: [1, 2, 3, false] }],
+      ["bold", "italic", "underline", "strike"],
+      [{ list: "ordered" }, { list: "bullet" }],
+      ["link", "image"],
+      ["clean"],
+    ],
+  };
+
   // 1st banner
   const [banner, setBanner] = useState({
     banner_image: "",
@@ -14,13 +27,13 @@ const Homepage = () => {
     banner_subheading: "",
   });
 
-// 2nd after banner section
+  // 2nd after banner section
   const [about, setAbout] = useState({
-  about_title: "",
-  about_description: "",
-  about_button_text: "",
-  about_image: "",
-});
+    about_title: "",
+    about_description: "",
+    about_button_text: "",
+    about_image: "",
+  });
 
   const [loading, setLoading] = useState(false);
 
@@ -28,41 +41,36 @@ const Homepage = () => {
     fetchHomepage();
   }, []);
 
-const fetchHomepage = async () => {
+  const fetchHomepage = async () => {
+    const res = await homepageService.getHomepage();
+    const sections = res.data.data;
 
-const res = await homepageService.getHomepage();
-const sections = res.data.data;
+    // 1st Banner Section
+    const bannerSection = sections.find((s) => s.section_key === "banner");
 
-  // 1st Banner Section
-  const bannerSection = sections.find(
-    (s) => s.section_key === "banner"
-  );
+    if (bannerSection) {
+      const fields = {};
+      bannerSection.fields.forEach((f) => {
+        fields[f.field_key] = f.field_value;
+      });
 
-  if (bannerSection) {
-    const fields = {};
-    bannerSection.fields.forEach((f) => {
-      fields[f.field_key] = f.field_value;
-    });
+      setBanner((prev) => ({ ...prev, ...fields }));
+    }
 
-    setBanner((prev) => ({ ...prev, ...fields }));
-  }
+    // adding for 2nd section  ABOUT
+    const aboutSection = sections.find(
+      (s) => s.section_key === "about_section",
+    );
 
-   // adding for 2nd section  ABOUT
-  const aboutSection = sections.find(
-  (s) => s.section_key === "about_section"
-);
+    if (aboutSection) {
+      const fields = {};
+      aboutSection.fields.forEach((f) => {
+        fields[f.field_key] = f.field_value;
+      });
 
-if (aboutSection) {
-  const fields = {};
-  aboutSection.fields.forEach((f) => {
-    fields[f.field_key] = f.field_value;
-  });
-
-  setAbout((prev) => ({ ...prev, ...fields }));
-}
-
-
-};
+      setAbout((prev) => ({ ...prev, ...fields }));
+    }
+  };
 
   const handleChange = (key, value) => {
     setBanner((prev) => ({
@@ -93,12 +101,12 @@ if (aboutSection) {
   const handleSubmit = async () => {
     setLoading(true);
     // await homepageService.saveHomepage({ banner });
-   
+
     await homepageService.saveHomepage({
-  banner,
-  about_section: about,
-});
-    
+      banner,
+      about_section: about,
+    });
+
     setLoading(false);
     alert("Banner Saved Successfully!");
   };
@@ -148,9 +156,7 @@ if (aboutSection) {
               <input
                 type="text"
                 value={banner.banner_title}
-                onChange={(e) =>
-                  handleChange("banner_title", e.target.value)
-                }
+                onChange={(e) => handleChange("banner_title", e.target.value)}
               />
             </div>
 
@@ -167,107 +173,106 @@ if (aboutSection) {
 
             <div className={styles.formGroup}>
               <label>Banner SubHeading</label>
-              <textarea
-                rows="4"
+              <ReactQuill
+                theme="snow"
                 value={banner.banner_subheading}
-                onChange={(e) =>
-                  handleChange("banner_subheading", e.target.value)
-                }
+                onChange={(value) => handleChange("banner_subheading", value)}
+                modules={quillModules}
               />
             </div>
           </div>
         </div>
       </div>
 
-     {/* 2nd About Section */}     
-     <div className={styles.sectionCard}>
-  <h3>Section 2 — About / SEO Section</h3>
+      {/* 2nd About Section */}
+      <div className={styles.sectionCard}>
+        <h3>Section 2 — About / SEO Section</h3>
 
-  <div className={styles.grid}>
-    {/* LEFT IMAGE */}
-    <div className={styles.imageBox}>
-      <label>Section Image</label>
-      <input
-        type="file"
-        accept="image/*"
-        onChange={(e) => {
-          const file = e.target.files[0];
-          if (!file) return;
+        <div className={styles.grid}>
+          {/* LEFT IMAGE */}
+          <div className={styles.imageBox}>
+            <label>Section Image</label>
+            <input
+              type="file"
+              accept="image/*"
+              onChange={(e) => {
+                const file = e.target.files[0];
+                if (!file) return;
 
-          const preview = URL.createObjectURL(file);
-          setAbout((prev) => ({ ...prev, about_image: preview }));
+                const preview = URL.createObjectURL(file);
+                setAbout((prev) => ({ ...prev, about_image: preview }));
 
-          uploadService.uploadImage(file).then((uploadedPath) => {
-            setAbout((prev) => ({
-              ...prev,
-              about_image: uploadedPath,
-            }));
-          });
-        }}
-      />
+                uploadService.uploadImage(file).then((uploadedPath) => {
+                  setAbout((prev) => ({
+                    ...prev,
+                    about_image: uploadedPath,
+                  }));
+                });
+              }}
+            />
 
-      {about.about_image && (
-        <div className={styles.preview}>
-          <img
-            src={
-              about.about_image.startsWith("/uploads")
-                ? `${API_BASE}${about.about_image}`
-                : about.about_image
-            }
-            alt="preview"
-          />
+            {about.about_image && (
+              <div className={styles.preview}>
+                <img
+                  src={
+                    about.about_image.startsWith("/uploads")
+                      ? `${API_BASE}${about.about_image}`
+                      : about.about_image
+                  }
+                  alt="preview"
+                />
+              </div>
+            )}
+          </div>
+
+          {/* RIGHT CONTENT */}
+          <div>
+            <div className={styles.formGroup}>
+              <label>Section Title</label>
+              <input
+                type="text"
+                value={about.about_title}
+                onChange={(e) =>
+                  setAbout((prev) => ({
+                    ...prev,
+                    about_title: e.target.value,
+                  }))
+                }
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Button Text</label>
+              <input
+                type="text"
+                value={about.about_button_text}
+                onChange={(e) =>
+                  setAbout((prev) => ({
+                    ...prev,
+                    about_button_text: e.target.value,
+                  }))
+                }
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Description</label>
+
+              <ReactQuill
+                theme="snow"
+                value={about.about_description}
+                onChange={(value) =>
+                  setAbout((prev) => ({
+                    ...prev,
+                    about_description: value,
+                  }))
+                }
+                modules={quillModules}
+              />
+            </div>
+          </div>
         </div>
-      )}
-    </div>
-
-    {/* RIGHT CONTENT */}
-    <div>
-      <div className={styles.formGroup}>
-        <label>Section Title</label>
-        <input
-          type="text"
-          value={about.about_title}
-          onChange={(e) =>
-            setAbout((prev) => ({
-              ...prev,
-              about_title: e.target.value,
-            }))
-          }
-        />
       </div>
-
-      <div className={styles.formGroup}>
-        <label>Description</label>
-        <textarea
-          rows="5"
-          value={about.about_description}
-          onChange={(e) =>
-            setAbout((prev) => ({
-              ...prev,
-              about_description: e.target.value,
-            }))
-          }
-        />
-      </div>
-
-      <div className={styles.formGroup}>
-        <label>Button Text</label>
-        <input
-          type="text"
-          value={about.about_button_text}
-          onChange={(e) =>
-            setAbout((prev) => ({
-              ...prev,
-              about_button_text: e.target.value,
-            }))
-          }
-        />
-      </div>
-    </div>
-  </div>
-     </div>
-
-     
     </div>
   );
 };
