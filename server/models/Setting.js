@@ -37,6 +37,11 @@ contactEmail: {
   allowNull: true,
   field: 'contact_email'
 },
+bannerImage: {
+  type: DataTypes.STRING,
+  allowNull: true,
+  field: "banner_image"
+},
   }, {
     tableName: 'settings',
     timestamps: true,

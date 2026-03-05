@@ -1,38 +1,39 @@
-import { useState, useEffect } from 'react';
-import { useAuth } from '../../context/AuthContext';
-import { useNavigate } from 'react-router-dom';
-import settingService from '../../services/settingService';
-import { loadTheme } from '../../utils/themeLoader';
-import Button from '../../components/common/Button';
-import Input from '../../components/common/Input';
-import Textarea from '../../components/common/Textarea';
-import Alert from '../../components/common/Alert';
-import Loading from '../../components/common/Loading';
-import styles from './Settings.module.css';
+import { useState, useEffect } from "react";
+import { useAuth } from "../../context/AuthContext";
+import { useNavigate } from "react-router-dom";
+import settingService from "../../services/settingService";
+import { loadTheme } from "../../utils/themeLoader";
+import Button from "../../components/common/Button";
+import Input from "../../components/common/Input";
+import Textarea from "../../components/common/Textarea";
+import Alert from "../../components/common/Alert";
+import Loading from "../../components/common/Loading";
+import styles from "./Settings.module.css";
 
 const Settings = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
-    siteTitle: '',
-    siteDescription: '',
-    activeTheme: 'default',
-    contactText: '',
-    contactPhone: '',
-    contactEmail: ''
+    siteTitle: "",
+    siteDescription: "",
+    activeTheme: "default",
+    contactText: "",
+    contactPhone: "",
+    contactEmail: "",
+    bannerImage: "",
   });
 
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
   const [fetchLoading, setFetchLoading] = useState(true);
-  const [error, setError] = useState('');
-  const [success, setSuccess] = useState('');
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
 
   // Check if user is Admin
   useEffect(() => {
-    if (user && user.role !== 'Admin') {
-      navigate('/admin/dashboard');
+    if (user && user.role !== "Admin") {
+      navigate("/admin/dashboard");
     }
   }, [user, navigate]);
 
@@ -44,19 +45,20 @@ const Settings = () => {
     try {
       setFetchLoading(true);
       const data = await settingService.getSettings();
-      
+
       if (data.settings) {
         setFormData({
-  siteTitle: data.settings.siteTitle || '',
-  siteDescription: data.settings.siteDescription || '',
-  activeTheme: data.settings.activeTheme || 'default',
-  contactText: data.settings.contactText || '',
-  contactPhone: data.settings.contactPhone || '',
-  contactEmail: data.settings.contactEmail || ''
-});
+          siteTitle: data.settings.siteTitle || "",
+          siteDescription: data.settings.siteDescription || "",
+          activeTheme: data.settings.activeTheme || "default",
+          contactText: data.settings.contactText || "",
+          contactPhone: data.settings.contactPhone || "",
+          contactEmail: data.settings.contactEmail || "",
+          bannerImage: data.settings.bannerImage || "",
+        });
       }
     } catch (err) {
-      setError(err.response?.data?.message || 'Failed to fetch settings');
+      setError(err.response?.data?.message || "Failed to fetch settings");
     } finally {
       setFetchLoading(false);
     }
@@ -67,12 +69,12 @@ const Settings = () => {
       ...prev,
       [field]: value,
     }));
-    
+
     // Clear error for this field
     if (errors[field]) {
       setErrors((prev) => ({
         ...prev,
-        [field]: '',
+        [field]: "",
       }));
     }
   };
@@ -81,51 +83,70 @@ const Settings = () => {
     const newErrors = {};
 
     if (!formData.siteTitle.trim()) {
-      newErrors.siteTitle = 'Site title is required';
+      newErrors.siteTitle = "Site title is required";
     }
 
     if (!formData.activeTheme.trim()) {
-      newErrors.activeTheme = 'Active theme is required';
+      newErrors.activeTheme = "Active theme is required";
     }
 
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
 
+  const handleBannerUpload = async (file) => {
+    if (!file) return;
+
+    const preview = URL.createObjectURL(file);
+
+    setFormData((prev) => ({
+      ...prev,
+      bannerImage: preview,
+    }));
+
+    const uploadedPath = await uploadService.uploadImage(file);
+
+    setFormData((prev) => ({
+      ...prev,
+      bannerImage: uploadedPath,
+    }));
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
+
     if (!validateForm()) {
       return;
     }
 
     try {
       setLoading(true);
-      setError('');
-      setSuccess('');
+      setError("");
+      setSuccess("");
 
       const settingsData = {
-  siteTitle: formData.siteTitle.trim(),
-  siteDescription: formData.siteDescription.trim(),
-  activeTheme: formData.activeTheme.trim(),
-  contactText: formData.contactText.trim(),
-  contactPhone: formData.contactPhone.trim(),
-  contactEmail: formData.contactEmail.trim()
-};
+        siteTitle: formData.siteTitle.trim(),
+        siteDescription: formData.siteDescription.trim(),
+        activeTheme: formData.activeTheme.trim(),
+        contactText: formData.contactText.trim(),
+        contactPhone: formData.contactPhone.trim(),
+        contactEmail: formData.contactEmail.trim(),
+        bannerImage: formData.bannerImage,
+      };
 
       await settingService.updateSettings(settingsData);
-      
+
       // Apply the new theme immediately (don't fail if theme loading fails)
       try {
         await loadTheme(settingsData.activeTheme);
       } catch (themeError) {
-        console.error('Failed to load theme:', themeError);
+        console.error("Failed to load theme:", themeError);
         // Continue - settings were saved successfully even if theme loading failed
       }
-      
-      setSuccess('Settings updated successfully');
+
+      setSuccess("Settings updated successfully");
     } catch (err) {
-      setError(err.response?.data?.message || 'Failed to update settings');
+      setError(err.response?.data?.message || "Failed to update settings");
     } finally {
       setLoading(false);
     }
@@ -146,8 +167,18 @@ const Settings = () => {
         <h1>Site Settings</h1>
       </div>
 
-      {error && <Alert type="error" message={error} onClose={() => setError('')} />}
-      {success && <Alert type="success" message={success} onClose={() => setSuccess('')} autoClose={true} duration={3000} />}
+      {error && (
+        <Alert type="error" message={error} onClose={() => setError("")} />
+      )}
+      {success && (
+        <Alert
+          type="success"
+          message={success}
+          onClose={() => setSuccess("")}
+          autoClose={true}
+          duration={3000}
+        />
+      )}
 
       <form onSubmit={handleSubmit} className={styles.form}>
         <div className={styles.formContent}>
@@ -159,23 +190,19 @@ const Settings = () => {
               id="siteTitle"
               type="text"
               value={formData.siteTitle}
-              onChange={(e) => handleChange('siteTitle', e.target.value)}
+              onChange={(e) => handleChange("siteTitle", e.target.value)}
               error={errors.siteTitle}
               placeholder="Enter site title"
             />
-            <small className={styles.hint}>
-              The name of your website
-            </small>
+            <small className={styles.hint}>The name of your website</small>
           </div>
 
           <div className={styles.formGroup}>
-            <label htmlFor="siteDescription">
-              Site Description
-            </label>
+            <label htmlFor="siteDescription">Site Description</label>
             <Textarea
               id="siteDescription"
               value={formData.siteDescription}
-              onChange={(e) => handleChange('siteDescription', e.target.value)}
+              onChange={(e) => handleChange("siteDescription", e.target.value)}
               error={errors.siteDescription}
               placeholder="Enter site description"
               rows={4}
@@ -186,38 +213,64 @@ const Settings = () => {
           </div>
 
           <hr />
+          <h2>Homepage Banner</h2>
 
-<h2>Contact Section</h2>
+          <div className={styles.formGroup}>
+            <label>Banner Image</label>
 
-<div className={styles.formGroup}>
-  <label>Contact Section Text</label>
-  <Input
-    type="text"
-    value={formData.contactText}
-    onChange={(e) => handleChange('contactText', e.target.value)}
-    placeholder="We'd Love To Hear From You"
-  />
-</div>
+            <input
+              type="file"
+              accept="image/*"
+              onChange={(e) => handleBannerUpload(e.target.files[0])}
+            />
 
-<div className={styles.formGroup}>
-  <label>Contact Phone Number</label>
-  <Input
-    type="text"
-    value={formData.contactPhone}
-    onChange={(e) => handleChange('contactPhone', e.target.value)}
-    placeholder="812-987-7007"
-  />
-</div>
+            {formData.bannerImage && (
+              <div className={styles.preview}>
+                <img
+                  src={
+                    formData.bannerImage.startsWith("/uploads")
+                      ? `${import.meta.env.VITE_API_URL.replace("/api", "")}${formData.bannerImage}`
+                      : formData.bannerImage
+                  }
+                  alt="banner preview"
+                />
+              </div>
+            )}
+          </div>
 
-<div className={styles.formGroup}>
-  <label>Contact Email</label>
-  <Input
-    type="email"
-    value={formData.contactEmail}
-    onChange={(e) => handleChange('contactEmail', e.target.value)}
-    placeholder="support@choolidigitalmarketing.com"
-  />
-</div>
+          <hr />
+
+          <h2>Contact Section</h2>
+
+          <div className={styles.formGroup}>
+            <label>Contact Section Text</label>
+            <Input
+              type="text"
+              value={formData.contactText}
+              onChange={(e) => handleChange("contactText", e.target.value)}
+              placeholder="We'd Love To Hear From You"
+            />
+          </div>
+
+          <div className={styles.formGroup}>
+            <label>Contact Phone Number</label>
+            <Input
+              type="text"
+              value={formData.contactPhone}
+              onChange={(e) => handleChange("contactPhone", e.target.value)}
+              placeholder="812-987-7007"
+            />
+          </div>
+
+          <div className={styles.formGroup}>
+            <label>Contact Email</label>
+            <Input
+              type="email"
+              value={formData.contactEmail}
+              onChange={(e) => handleChange("contactEmail", e.target.value)}
+              placeholder="support@choolidigitalmarketing.com"
+            />
+          </div>
 
           {/* <div className={styles.formGroup}>
             <label htmlFor="activeTheme">
@@ -240,11 +293,8 @@ const Settings = () => {
           </div> */}
 
           <div className={styles.formActions}>
-            <Button
-              type="submit"
-              disabled={loading}
-            >
-              {loading ? 'Saving...' : 'Save Settings'}
+            <Button type="submit" disabled={loading}>
+              {loading ? "Saving..." : "Save Settings"}
             </Button>
           </div>
         </div>
