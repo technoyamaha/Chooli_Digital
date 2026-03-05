@@ -108,6 +108,7 @@ const PublicLayout = () => {
     const bannerTitle = settings?.siteTitle || 'Chooli Digital Marketing'
     const bannerSubheading = settings?.siteDescription || 'Traversing the ups and downs of digital marketing to reach the mountain top together'
     const bannerButtonText = getFieldValue('banner', 'banner_button_text') || "Let's Get Started!"
+    const bannerButtonUrl = getFieldValue('banner', 'banner_button_url') || '/contact'
     
     // Use bannerImage from settings if available, otherwise use default
     let bannerImage = settings?.bannerImage || getAssetPath('/images/chooli/main-banner.png')
@@ -122,7 +123,7 @@ const PublicLayout = () => {
         title: bannerTitle,
         description: bannerSubheading,
         ctaText: bannerButtonText,
-        ctaLink: '/contact',
+        ctaLink: bannerButtonUrl,
         backgroundImage: bannerImage,
         showCta: true
       }
@@ -170,6 +171,7 @@ const PublicLayout = () => {
             navigationItems={navigationItems}
             contactPhone={contactInfo.phone}
             contactEmail={contactInfo.email}
+            socialLinks={socialLinks}
             stickyOnScroll={true}
           />
 
