@@ -27,6 +27,7 @@ const getSettings = async (req, res, next) => {
         contactText: settings.contactText,
         contactPhone: settings.contactPhone,
         contactEmail: settings.contactEmail,
+        bannerImage: settings.bannerImage 
       },
     });
   } catch (error) {

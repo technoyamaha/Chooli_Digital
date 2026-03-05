@@ -23,6 +23,7 @@ const Homepage = () => {
   const [banner, setBanner] = useState({
     banner_title: "",
     banner_button_text: "",
+    banner_button_url: "",
     banner_subheading: "",
   });
 
@@ -31,6 +32,7 @@ const Homepage = () => {
     about_title: "",
     about_description: "",
     about_button_text: "",
+    about_button_url: "",
     about_image: "",
   });
 
@@ -80,7 +82,6 @@ const Homepage = () => {
 
   const handleSubmit = async () => {
     setLoading(true);
-    // await homepageService.saveHomepage({ banner });
 
     await homepageService.saveHomepage({
       banner,
@@ -123,6 +124,18 @@ const Homepage = () => {
                 value={banner.banner_button_text}
                 onChange={(e) =>
                   handleChange("banner_button_text", e.target.value)
+                }
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Banner Button URL</label>
+              <input
+                type="text"
+                placeholder="/contact or https://example.com"
+                value={banner.banner_button_url || ""}
+                onChange={(e) =>
+                  handleChange("banner_button_url", e.target.value)
                 }
               />
             </div>
@@ -210,6 +223,21 @@ const Homepage = () => {
                 }
               />
             </div>
+
+            <div className={styles.formGroup}>
+  <label>Button URL</label>
+  <input
+    type="text"
+    placeholder="/services or https://example.com"
+    value={about.about_button_url || ""}
+    onChange={(e) =>
+      setAbout((prev) => ({
+        ...prev,
+        about_button_url: e.target.value,
+      }))
+    }
+  />
+</div>
 
             <div className={styles.formGroup}>
               <label>Description</label>
