@@ -1,45 +1,42 @@
 import PropTypes from 'prop-types'
-import styles from './ContactStrip.module.css'
 
 const ContactStrip = ({ heading, phone, email }) => {
   return (
-    <section className={styles.contactStrip}>
-      <div className={styles.container}>
-        <div className={styles.contactStripGrid}>
-          <div className={styles.leftContent}>
+    <section className="contact-strip-blk define_float">
+      <div className="container">
+        <div className="contact-strip-blk-grid">
+          <div className="left-content">
             <h4>{heading}</h4>
           </div>
-          <div className={styles.divider}>
-            <svg width="2" height="80" viewBox="0 0 2 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <line x1="1" y1="0" x2="1" y2="80" stroke="white" strokeWidth="2" strokeOpacity="0.3"/>
-            </svg>
+          <div className="devider">
+            <img src="/images/devider.svg" alt="" />
           </div>
-          <div className={styles.rightContent}>
-            <div className={styles.contactBtn}>
+          <div className="ryt-content">
+            <div className="contact-btn">
               <a href={`tel:${phone}`}>
-                <span className={styles.btnIcon}>
+                <span className="btn-icon">
                   <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path fillRule="evenodd" clipRule="evenodd" d="M2.14205 6.83317C3.13173 23.4749 15.8894 36.743 31.8911 37.7722C33.553 37.7553 34.8951 36.349 34.8951 34.6167V26.8317L26.1519 23.1945L23.5422 27.718C23.2554 28.2151 22.65 28.4003 22.1501 28.1439C17.4813 25.7492 13.7026 21.8194 11.4001 16.9638C11.1535 16.444 11.3316 15.8143 11.8096 15.5161L16.1591 12.802L12.6618 3.70902H5.17626C3.51056 3.70902 2.15834 5.10486 2.14205 6.83317ZM0 6.86476C0 3.89164 2.31749 1.48145 5.17626 1.48145H13.3869C13.8248 1.48145 14.2186 1.75872 14.3812 2.18158L18.4865 12.8554C18.6818 13.363 18.4939 13.9428 18.0432 14.2241L13.7767 16.8864C15.7382 20.5857 18.6675 23.6323 22.2246 25.6722L24.7845 21.235C25.0549 20.7663 25.6125 20.5709 26.1005 20.774L36.3638 25.0435C36.7704 25.2126 37.037 25.6222 37.037 26.0776V34.6167C37.037 37.5898 34.7195 40 31.8608 40C31.8391 40 31.8174 39.9993 31.7958 39.9979C14.6857 38.9165 1.04176 24.7268 0.00197208 6.93232C0.000657678 6.90982 0 6.88729 0 6.86476Z" fill="white"/>
                     <path fillRule="evenodd" clipRule="evenodd" d="M25.1836 8.67731C25.1836 7.976 25.6384 7.40747 26.1995 7.40747C28.9112 7.40747 31.1095 10.1554 31.1095 13.545C31.1095 14.2464 30.6547 14.8149 30.0936 14.8149C29.5326 14.8149 29.0778 14.2464 29.0778 13.545C29.0778 11.558 27.7891 9.94715 26.1995 9.94715C25.6384 9.94715 25.1836 9.37863 25.1836 8.67731Z" fill="white"/>
                     <path fillRule="evenodd" clipRule="evenodd" d="M25.1836 1.09739C25.1836 0.49132 25.6749 0 26.281 0C33.8569 0 39.9984 6.1415 39.9984 13.7174C39.9984 14.3235 39.5071 14.8148 38.901 14.8148C38.2949 14.8148 37.8036 14.3235 37.8036 13.7174C37.8036 7.35364 32.6448 2.19479 26.281 2.19479C25.6749 2.19479 25.1836 1.70347 25.1836 1.09739Z" fill="white"/>
                   </svg>
                 </span>
-                <span className={styles.btnText}>
+                <span className="btn-text">
                   <span>Call Us Now!</span>
-                  <span className={styles.callText}>{phone}</span>
+                  <span className="call-text">{phone}</span>
                 </span>
               </a>
             </div>
-            <div className={styles.contactBtn}>
+            <div className="contact-btn">
               <a href={`mailto:${email}`}>
-                <span className={styles.btnIcon}>
+                <span className="btn-icon">
                   <svg width="45" height="39" viewBox="0 0 45 39" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M22.5 0.5C10.4388 0.5 0.5 8.82914 0.5 19.2761C0.5 23.0113 1.85968 26.4556 4.05078 29.3686C3.50002 31.8008 2.30897 34.1788 1.4375 35.3751H1.43945C0.951296 36.0449 0.973467 36.919 1.34766 37.5368C1.72185 38.1545 2.48888 38.5889 3.31641 38.4845C5.59724 38.197 9.25664 37.6921 12.8848 35.9792C13.2155 35.8321 13.4397 35.5197 13.4708 35.1626C13.5019 34.8055 13.3349 34.4598 13.0344 34.2591C12.734 34.0584 12.3471 34.0342 12.0234 34.1958C8.73309 35.7492 5.31761 36.2397 3.06641 36.5235C4.17793 34.9961 5.52355 32.3597 6.10938 29.4651C6.16667 29.1797 6.09379 28.8838 5.91016 28.6564C3.74607 25.964 2.5 22.7468 2.5 19.2761C2.5 10.0753 11.3652 2.47643 22.5 2.47643C33.6348 2.47643 42.5 10.0753 42.5 19.2761C42.5 28.4768 33.6348 36.0757 22.5 36.0757C20.5013 36.0757 18.5725 35.8283 16.7539 35.3712C16.2183 35.2369 15.674 35.5571 15.5381 36.0863C15.4022 36.6156 15.7262 37.1535 16.2617 37.2878C18.2411 37.7853 20.3347 38.0521 22.5 38.0521C34.5612 38.0521 44.5 29.723 44.5 19.2761C44.5 8.82914 34.5612 0.5 22.5 0.5ZM13.5 17.2996C12.3954 17.2996 11.5 18.1845 11.5 19.2761C11.5 20.3676 12.3954 21.2525 13.5 21.2525C14.6046 21.2525 15.5 20.3676 15.5 19.2761C15.5 18.1845 14.6046 17.2996 13.5 17.2996ZM22.5 17.2996C21.3954 17.2996 20.5 18.1845 20.5 19.2761C20.5 20.3676 21.3954 21.2525 22.5 21.2525C23.6046 21.2525 24.5 20.3676 24.5 19.2761C24.5 18.1845 23.6046 17.2996 22.5 17.2996ZM31.5 17.2996C30.3954 17.2996 29.5 18.1845 29.5 19.2761C29.5 20.3676 30.3954 21.2525 31.5 21.2525C32.6046 21.2525 33.5 20.3676 33.5 19.2761C33.5 18.1845 32.6046 17.2996 31.5 17.2996Z" fill="white" stroke="white"/>
                   </svg>
                 </span>
-                <span className={styles.btnText}>
+                <span className="btn-text">
                   <span>Talk to us</span>
-                  <span className={styles.callText}>{email}</span>
+                  <span className="call-text">{email}</span>
                 </span>
               </a>
             </div>

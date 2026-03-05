@@ -1,14 +1,12 @@
 import { useNavigate } from 'react-router-dom'
-import Button from '../common/Button'
-import styles from './BusinessSection.module.css'
 
-const BusinessSection = ({ 
-  title, 
-  paragraphs, 
-  ctaText, 
-  ctaLink, 
-  image, 
-  decorativeImage 
+const BusinessSection = ({
+  title,
+  paragraphs,
+  ctaText,
+  ctaLink,
+  image,
+  decorativeImage
 }) => {
   const navigate = useNavigate()
 
@@ -24,43 +22,46 @@ const BusinessSection = ({
   }
 
   return (
-    <section className={styles.businessBlock}>
+    <section className="bussiness-block define_float">
       {decorativeImage && (
-        <div className={styles.decorativeCol}>
+        <div className="botm-aset-col">
           <img src={decorativeImage} alt="" />
         </div>
       )}
-      <div className={styles.container}>
-        <div className={styles.businessGrid}>
-          <div className={styles.leftImageCol}>
+      <div className="container">
+        <div className="business-inner-grid">
+          <div className="left-img-col-td">
             <img src={image} alt="Business" />
           </div>
-          <div className={styles.rightContentCol}>
+          <div className="ryt-content-td">
             {title && (
-              <h2 
-                className={styles.subHeading}
+              <h2
+                className="sub-h2"
                 dangerouslySetInnerHTML={{ __html: title }}
               />
             )}
-            <div className={styles.paragraphBlock}>
+            <div className="disp-blk">
               {paragraphs && paragraphs.map((paragraph, index) => (
-                <p 
-                  key={index} 
-                  className={styles.description}
+                <p
+                  key={index}
+                  className="disc"
                   dangerouslySetInnerHTML={{ __html: paragraph }}
                 />
               ))}
             </div>
             {ctaText && (
-              <div className={styles.buttonWrapper}>
-                <Button 
-                  variant="primary" 
+              <div className="main-btn-all more-news-btn">
+                <button
                   onClick={handleCtaClick}
-                  className={styles.ctaButton}
+                  className="awesome-btn"
                 >
-                  <span className={styles.btnText}>{ctaText}</span>
-                  <span className={styles.btnIcon}>→</span>
-                </Button>
+                  <span className="btn-text">{ctaText}</span>
+                  <span className="btn-icon">
+                    <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M0.74932 11.6218L11.3559 1.01522M11.3559 1.01522L3.13581 0.750059M11.3559 1.01522L11.6211 9.23534" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                    </svg>
+                  </span>
+                </button>
               </div>
             )}
           </div>
