@@ -17,6 +17,11 @@ const Services = () => {
     ],
   };
 
+  // MAIN PAGE BANNER
+const [pageBanner, setPageBanner] = useState({
+  page_title: "",
+});
+
   // 1st section Title
   const [hero, setHero] = useState({
     service_title: "",
@@ -86,6 +91,21 @@ const Services = () => {
   const fetchServicesPage = async () => {
     const res = await servicesPageService.getServicesPage();
     const sections = res.data.data;
+
+    // MAIN PAGE BANNER
+const bannerSection = sections.find(
+  (s) => s.section_key === "services_page_banner",
+);
+
+if (bannerSection) {
+  const fields = {};
+
+  bannerSection.fields.forEach((f) => {
+    fields[f.field_key] = f.field_value;
+  });
+
+  setPageBanner((prev) => ({ ...prev, ...fields }));
+}
 
     // 1st   section Title
     const heroSection = sections.find((s) => s.section_key === "hero_section");
@@ -213,6 +233,7 @@ const Services = () => {
     });
 
     await servicesPageService.saveServicesPage({
+      services_page_banner: pageBanner,
       hero_section: hero,
       services_sub_heading: subHeading,
       seo_strategy_section: seoStrategy,
@@ -258,6 +279,29 @@ const Services = () => {
           {loading ? "Saving..." : "Save Page"}
         </button>
       </div>
+
+      {/* MAIN PAGE BANNER */}
+<div className={styles.sectionCard}>
+  <h3>Main Page Banner</h3>
+
+  <div className={styles.grid}>
+    <div className={styles.formGroup}>
+      <label>Page Title</label>
+
+      <input
+        type="text"
+        placeholder="SERVICES"
+        value={pageBanner.page_title}
+        onChange={(e) =>
+          setPageBanner((prev) => ({
+            ...prev,
+            page_title: e.target.value,
+          }))
+        }
+      />
+    </div>
+  </div>
+</div>
 
       {/* SECTION 1 */}
       <div className={styles.sectionCard}>

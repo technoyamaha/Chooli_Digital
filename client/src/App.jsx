@@ -19,6 +19,7 @@ import {
   SocialSettings,
 } from './pages/admin';
 import ServicesBuilder from './pages/admin/Services';
+import AboutUsBuilder from './pages/admin/AboutUs';
 
 import PostForm from './pages/admin/PostForm';
 import PageForm from './pages/admin/PageForm';
@@ -64,6 +65,7 @@ function App() {
             <Route path="/page/:slug" element={<SinglePage />} />
             <Route path="/category/:slug" element={<CategoryPosts />} />
             <Route path="/services" element={<Services />} />
+            <Route path="/about-us" element={<Services />} />
           </Route>
 
           {/* Authentication routes (no layout) */}
@@ -105,8 +107,7 @@ function App() {
             <Route path="home" element={<Homepage />} />
 
             <Route path="services" element={<ServicesBuilder />} />
-
-           
+            <Route path="about-us" element={<AboutUsBuilder />} />           
 
           </Route>
 
