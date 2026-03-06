@@ -86,13 +86,13 @@ const Services = () => {
           </div>
         </div>
         <div className="botm-aset-col">
-          <img src="/chooli/images/graphic-ast-ryt.png" alt="img" />
+          <img src="/images/chooli/graphic-ast-ryt.png" alt="img" />
         </div>
         <div className="container">
           <div className="business-inner-grid">
             <div className="left-img-col-td image-wrapper">
               <img 
-                src={getImageUrl(getFieldValue(subHeadingSection, 'sub_image'), '/chooli/images/seo-service-img.png')} 
+                src={getImageUrl(getFieldValue(subHeadingSection, 'sub_image'), '/images/chooli/seo-service-img.png')} 
                 alt="img" 
               />
             </div>
@@ -240,7 +240,7 @@ const Services = () => {
                     </div>
                     <div className="ryt-content-td seo-inner-tab-content-right">
                       <div className="image-wrapper">
-                        <img src={getImageUrl(getFieldValue(tabsSection, 'tab_1_image'), '/chooli/images/tab-img.png')} alt="tab" />
+                        <img src={getImageUrl(getFieldValue(tabsSection, 'tab_1_image'), '/images/chooli/tab-img.png')} alt="tab" />
                       </div>
                     </div>
                   </div>
@@ -254,7 +254,7 @@ const Services = () => {
                     </div>
                     <div className="ryt-content-td seo-inner-tab-content-right">
                       <div className="image-wrapper">
-                        <img src={getImageUrl(getFieldValue(tabsSection, 'tab_2_image'), '/chooli/images/blog-small1.png')} alt="tab" />
+                        <img src={getImageUrl(getFieldValue(tabsSection, 'tab_2_image'), '/images/chooli/blog-small1.png')} alt="tab" />
                       </div>
                     </div>
                   </div>
@@ -268,7 +268,7 @@ const Services = () => {
                     </div>
                     <div className="ryt-content-td seo-inner-tab-content-right">
                       <div className="image-wrapper">
-                        <img src={getImageUrl(getFieldValue(tabsSection, 'tab_3_image'), '/chooli/images/blog-img.png')} alt="tab" />
+                        <img src={getImageUrl(getFieldValue(tabsSection, 'tab_3_image'), '/images/chooli/blog-img.png')} alt="tab" />
                       </div>
                     </div>
                   </div>
@@ -282,7 +282,7 @@ const Services = () => {
                     </div>
                     <div className="ryt-content-td seo-inner-tab-content-right">
                       <div className="image-wrapper">
-                        <img src={getImageUrl(getFieldValue(tabsSection, 'tab_4_image'), '/chooli/images/blog-small1.png')} alt="tab" />
+                        <img src={getImageUrl(getFieldValue(tabsSection, 'tab_4_image'), '/images/chooli/blog-small1.png')} alt="tab" />
                       </div>
                     </div>
                   </div>
@@ -296,7 +296,7 @@ const Services = () => {
                     </div>
                     <div className="ryt-content-td seo-inner-tab-content-right">
                       <div className="image-wrapper">
-                        <img src={getImageUrl(getFieldValue(tabsSection, 'tab_5_image'), '/chooli/images/blog-small2.png')} alt="tab" />
+                        <img src={getImageUrl(getFieldValue(tabsSection, 'tab_5_image'), '/images/chooli/blog-small2.png')} alt="tab" />
                       </div>
                     </div>
                   </div>
@@ -379,7 +379,7 @@ const Services = () => {
             <div className="seo-digital-left-box">
               <div className="image-wrapper">
                 <img 
-                  src={getImageUrl(getFieldValue(whyChooseSection, 'left_image'), '/chooli/images/seo-digital-img.png')} 
+                  src={getImageUrl(getFieldValue(whyChooseSection, 'left_image'), '/images/chooli/seo-digital-img.png')} 
                   alt="seo-digital" 
                 />
               </div>
@@ -402,7 +402,7 @@ const Services = () => {
             <div className="seo-digital-right-box">
               <div className="image-wrapper">
                 <img 
-                  src={getImageUrl(getFieldValue(whyChooseSection, 'right_image'), '/chooli/images/seo-digital-small-img.png')} 
+                  src={getImageUrl(getFieldValue(whyChooseSection, 'right_image'), '/images/chooli/seo-digital-small-img.png')} 
                   alt="seo-digital" 
                 />
               </div>
