@@ -1,0 +1,641 @@
+import React, { useEffect, useState } from "react";
+import ReactQuill from "react-quill";
+import "react-quill/dist/quill.snow.css";
+
+import aboutPageService from "../../services/aboutPageService";
+import styles from "./AboutUs.module.css";
+
+const AboutUs = () => {
+  const quillModules = {
+    toolbar: [
+      [{ header: [1, 2, 3, false] }],
+      ["bold", "italic", "underline", "strike"],
+      [{ list: "ordered" }, { list: "bullet" }],
+      ["link", "image"],
+      ["clean"],
+    ],
+  };
+
+  //   Main Page Title
+  const [pageBanner, setPageBanner] = useState({
+    page_title: "",
+  });
+
+  //  1st About_us Title Section
+  const [aboutHero, setAboutHero] = useState({
+    about_title: "",
+    about_description: "",
+  });
+
+  //  2nd about-Intro Title Section
+  const [aboutIntro, setAboutIntro] = useState({
+    section_image: "",
+    section_title: "",
+    section_description: "",
+  });
+
+  // 3rd about_commitment_section
+  const [commitmentSection, setCommitmentSection] = useState({
+    section_title: "",
+    left_description: "",
+    right_description: "",
+    bottom_description: "",
+    card_1_title: "",
+    card_1_description: "",
+    card_2_title: "",
+    card_2_description: "",
+    card_3_title: "",
+    card_3_description: "",
+  });
+
+  // 4th about_founder_section
+  const [founderSection, setFounderSection] = useState({
+    section_title: "",
+    section_subtitle: "",
+    section_description: "",
+    section_image: "",
+    button_text: "",
+    button_url: "",
+  });
+
+  const [loading, setLoading] = useState(false);
+  useEffect(() => {
+    fetchAboutPage();
+  }, []);
+
+  const fetchAboutPage = async () => {
+    try {
+      const res = await aboutPageService.getAboutPage();
+      const sections = res.data.data;
+
+      //   Main Page Banner Title
+      const bannerSection = sections.find(
+        (s) => s.section_key === "about_page_banner",
+      );
+
+      if (bannerSection) {
+        const fields = {};
+
+        bannerSection.fields.forEach((f) => {
+          fields[f.field_key] = f.field_value;
+        });
+
+        setPageBanner((prev) => ({
+          ...prev,
+          ...fields,
+        }));
+      }
+
+      //   1st About-Us Title section
+      const heroSection = sections.find(
+        (s) => s.section_key === "about_hero_section",
+      );
+
+      if (heroSection) {
+        const fields = {};
+
+        heroSection.fields.forEach((f) => {
+          fields[f.field_key] = f.field_value;
+        });
+
+        setAboutHero((prev) => ({
+          ...prev,
+          ...fields,
+        }));
+      }
+
+      //   2nd About-Us Intro section
+      const introSection = sections.find(
+        (s) => s.section_key === "about_intro_section",
+      );
+
+      if (introSection) {
+        const fields = {};
+
+        introSection.fields.forEach((f) => {
+          fields[f.field_key] = f.field_value;
+        });
+
+        setAboutIntro((prev) => ({
+          ...prev,
+          ...fields,
+        }));
+      }
+
+      //   3rd about_commitment_section
+      const commitmentData = sections.find(
+        (s) => s.section_key === "about_commitment_section",
+      );
+
+      if (commitmentData) {
+        const fields = {};
+
+        commitmentData.fields.forEach((f) => {
+          fields[f.field_key] = f.field_value;
+        });
+
+        setCommitmentSection((prev) => ({
+          ...prev,
+          ...fields,
+        }));
+      }
+
+      // 4th about_founder_section
+      const founderData = sections.find(
+        (s) => s.section_key === "about_founder_section",
+      );
+
+      if (founderData) {
+        const fields = {};
+
+        founderData.fields.forEach((f) => {
+          fields[f.field_key] = f.field_value;
+        });
+
+        setFounderSection((prev) => ({
+          ...prev,
+          ...fields,
+        }));
+      }
+    } catch (error) {
+      console.error("Error fetching about page:", error);
+    }
+  };
+
+  const handleSubmit = async () => {
+    try {
+      setLoading(true);
+
+      await aboutPageService.saveAboutPage({
+        about_page_banner: pageBanner,
+        about_hero_section: aboutHero,
+        about_intro_section: aboutIntro,
+        about_commitment_section: commitmentSection,
+        about_founder_section: founderSection,
+      });
+
+      alert("About Page Saved!");
+    } catch (error) {
+      console.error("Error saving about page:", error);
+      alert("Failed to save About Page");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className={styles.container}>
+      <div className={styles.header}>
+        <h2>About Us Page Builder</h2>
+
+        <button onClick={handleSubmit} className={styles.saveBtn}>
+          {loading ? "Saving..." : "Save Page"}
+        </button>
+      </div>
+
+      {/* PAGE BANNER TITLE */}
+      <div className={styles.sectionCard}>
+        <h3>Main Page Banner</h3>
+
+        <div className={styles.formGroup}>
+          <label>Page Title</label>
+
+          <input
+            type="text"
+            placeholder="ABOUT US"
+            value={pageBanner.page_title}
+            onChange={(e) =>
+              setPageBanner((prev) => ({
+                ...prev,
+                page_title: e.target.value,
+              }))
+            }
+          />
+        </div>
+      </div>
+
+      {/* SECTION 1 */}
+      <div className={styles.sectionCard}>
+        <h3>Section 1 — About Us Hero</h3>
+
+        <div className={styles.formGroup}>
+          <label>About Title</label>
+
+          <input
+            type="text"
+            placeholder="About Us"
+            value={aboutHero.about_title}
+            onChange={(e) =>
+              setAboutHero((prev) => ({
+                ...prev,
+                about_title: e.target.value,
+              }))
+            }
+          />
+        </div>
+
+        <div className={styles.formGroup}>
+          <label>About Description</label>
+
+          <ReactQuill
+            theme="snow"
+            value={aboutHero.about_description}
+            onChange={(value) =>
+              setAboutHero((prev) => ({
+                ...prev,
+                about_description: value,
+              }))
+            }
+            modules={quillModules}
+          />
+        </div>
+      </div>
+
+      {/* SECTION 2 — ABOUT INTRO SECTION */}
+      <div className={styles.sectionCard}>
+        <h3>Section 2 — About Intro</h3>
+
+        <div className={styles.grid}>
+          {/* LEFT IMAGE */}
+          <div className={styles.imageBox}>
+            <label>Section Image</label>
+
+            <input
+              type="file"
+              accept="image/*"
+              onChange={(e) => {
+                const file = e.target.files[0];
+
+                if (!file) return;
+
+                const preview = URL.createObjectURL(file);
+
+                setAboutIntro((prev) => ({
+                  ...prev,
+                  section_image: preview,
+                }));
+
+                uploadService.uploadImage(file).then((uploadedPath) => {
+                  setAboutIntro((prev) => ({
+                    ...prev,
+                    section_image: uploadedPath,
+                  }));
+                });
+              }}
+            />
+
+            {aboutIntro.section_image && (
+              <div className={styles.preview}>
+                <img
+                  src={
+                    aboutIntro.section_image.startsWith("/uploads")
+                      ? `${API_BASE}${aboutIntro.section_image}`
+                      : aboutIntro.section_image
+                  }
+                  alt="About intro preview"
+                />
+              </div>
+            )}
+          </div>
+
+          {/* RIGHT CONTENT */}
+          <div>
+            <div className={styles.formGroup}>
+              <label>Section Title</label>
+
+              <input
+                type="text"
+                placeholder="Shout It From The Mountain Top"
+                value={aboutIntro.section_title}
+                onChange={(e) =>
+                  setAboutIntro((prev) => ({
+                    ...prev,
+                    section_title: e.target.value,
+                  }))
+                }
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Section Description</label>
+
+              <ReactQuill
+                theme="snow"
+                value={aboutIntro.section_description}
+                onChange={(value) =>
+                  setAboutIntro((prev) => ({
+                    ...prev,
+                    section_description: value,
+                  }))
+                }
+                modules={quillModules}
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* SECTION 3 — OUR FOCUS & COMMITMENT */}
+      <div className={styles.sectionCard}>
+        <h3>Section 3 — Our Focus & Commitment</h3>
+
+        <div className={styles.formGroup}>
+          <label>Section Title</label>
+          <input
+            type="text"
+            placeholder="Our Focus & Commitment to You"
+            value={commitmentSection.section_title}
+            onChange={(e) =>
+              setCommitmentSection((prev) => ({
+                ...prev,
+                section_title: e.target.value,
+              }))
+            }
+          />
+        </div>
+
+        <div className={styles.grid}>
+          <div>
+            <div className={styles.formGroup}>
+              <label>Left Description</label>
+              <ReactQuill
+                theme="snow"
+                value={commitmentSection.left_description}
+                onChange={(value) =>
+                  setCommitmentSection((prev) => ({
+                    ...prev,
+                    left_description: value,
+                  }))
+                }
+                modules={quillModules}
+              />
+            </div>
+          </div>
+
+          <div>
+            <div className={styles.formGroup}>
+              <label>Right Description</label>
+              <ReactQuill
+                theme="snow"
+                value={commitmentSection.right_description}
+                onChange={(value) =>
+                  setCommitmentSection((prev) => ({
+                    ...prev,
+                    right_description: value,
+                  }))
+                }
+                modules={quillModules}
+              />
+            </div>
+          </div>
+        </div>
+
+        <div className={styles.formGroup}>
+          <label>Bottom Description</label>
+          <ReactQuill
+            theme="snow"
+            value={commitmentSection.bottom_description}
+            onChange={(value) =>
+              setCommitmentSection((prev) => ({
+                ...prev,
+                bottom_description: value,
+              }))
+            }
+            modules={quillModules}
+          />
+        </div>
+
+        <div className={styles.cardsGrid}>
+          <div className={styles.miniCard}>
+            <div className={styles.formGroup}>
+              <label>Card 1 Title</label>
+              <input
+                type="text"
+                placeholder="Personalized Expertise"
+                value={commitmentSection.card_1_title}
+                onChange={(e) =>
+                  setCommitmentSection((prev) => ({
+                    ...prev,
+                    card_1_title: e.target.value,
+                  }))
+                }
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Card 1 Description</label>
+              <ReactQuill
+                theme="snow"
+                value={commitmentSection.card_1_description}
+                onChange={(value) =>
+                  setCommitmentSection((prev) => ({
+                    ...prev,
+                    card_1_description: value,
+                  }))
+                }
+                modules={quillModules}
+              />
+            </div>
+          </div>
+
+          <div className={styles.miniCard}>
+            <div className={styles.formGroup}>
+              <label>Card 2 Title</label>
+              <input
+                type="text"
+                placeholder="Global Knowledge, Local Impact"
+                value={commitmentSection.card_2_title}
+                onChange={(e) =>
+                  setCommitmentSection((prev) => ({
+                    ...prev,
+                    card_2_title: e.target.value,
+                  }))
+                }
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Card 2 Description</label>
+              <ReactQuill
+                theme="snow"
+                value={commitmentSection.card_2_description}
+                onChange={(value) =>
+                  setCommitmentSection((prev) => ({
+                    ...prev,
+                    card_2_description: value,
+                  }))
+                }
+                modules={quillModules}
+              />
+            </div>
+          </div>
+
+          <div className={styles.miniCard}>
+            <div className={styles.formGroup}>
+              <label>Card 3 Title</label>
+              <input
+                type="text"
+                placeholder="Giving Back"
+                value={commitmentSection.card_3_title}
+                onChange={(e) =>
+                  setCommitmentSection((prev) => ({
+                    ...prev,
+                    card_3_title: e.target.value,
+                  }))
+                }
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Card 3 Description</label>
+              <ReactQuill
+                theme="snow"
+                value={commitmentSection.card_3_description}
+                onChange={(value) =>
+                  setCommitmentSection((prev) => ({
+                    ...prev,
+                    card_3_description: value,
+                  }))
+                }
+                modules={quillModules}
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* SECTION 4 — ABOUT FOUNDER */}
+      <div className={styles.sectionCard}>
+        <h3>Section 4 — About Founder</h3>
+
+        <div className={styles.grid}>
+          {/* LEFT CONTENT */}
+          <div>
+            <div className={styles.formGroup}>
+              <label>Section Title</label>
+              <input
+                type="text"
+                placeholder="A little about our Founder, Kie"
+                value={founderSection.section_title}
+                onChange={(e) =>
+                  setFounderSection((prev) => ({
+                    ...prev,
+                    section_title: e.target.value,
+                  }))
+                }
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Subtitle</label>
+              <input
+                type="text"
+                placeholder="The wizard behind the curtain"
+                value={founderSection.section_subtitle}
+                onChange={(e) =>
+                  setFounderSection((prev) => ({
+                    ...prev,
+                    section_subtitle: e.target.value,
+                  }))
+                }
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Description</label>
+              <ReactQuill
+                theme="snow"
+                value={founderSection.section_description}
+                onChange={(value) =>
+                  setFounderSection((prev) => ({
+                    ...prev,
+                    section_description: value,
+                  }))
+                }
+                modules={quillModules}
+              />
+            </div>
+
+            <div className={styles.gridTwo}>
+              <div className={styles.formGroup}>
+                <label>Button Text</label>
+                <input
+                  type="text"
+                  placeholder="Let's Connect!"
+                  value={founderSection.button_text}
+                  onChange={(e) =>
+                    setFounderSection((prev) => ({
+                      ...prev,
+                      button_text: e.target.value,
+                    }))
+                  }
+                />
+              </div>
+
+              <div className={styles.formGroup}>
+                <label>Button URL</label>
+                <input
+                  type="text"
+                  placeholder="/contact or https://example.com"
+                  value={founderSection.button_url}
+                  onChange={(e) =>
+                    setFounderSection((prev) => ({
+                      ...prev,
+                      button_url: e.target.value,
+                    }))
+                  }
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* RIGHT IMAGE */}
+          <div className={styles.imageBox}>
+            <label>Founder Image</label>
+
+            <input
+              type="file"
+              accept="image/*"
+              onChange={(e) => {
+                const file = e.target.files[0];
+
+                if (!file) return;
+
+                const preview = URL.createObjectURL(file);
+
+                setFounderSection((prev) => ({
+                  ...prev,
+                  section_image: preview,
+                }));
+
+                uploadService.uploadImage(file).then((uploadedPath) => {
+                  setFounderSection((prev) => ({
+                    ...prev,
+                    section_image: uploadedPath,
+                  }));
+                });
+              }}
+            />
+
+            {founderSection.section_image && (
+              <div className={styles.preview}>
+                <img
+                  src={
+                    founderSection.section_image.startsWith("/uploads")
+                      ? `${API_BASE}${founderSection.section_image}`
+                      : founderSection.section_image
+                  }
+                  alt="Founder preview"
+                />
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      
+    </div>
+  );
+};
+
+export default AboutUs;
