@@ -405,5 +405,61 @@ section.content-inner-1 .icon-bx-wraper.style-6 .icon-footer .icon-tags a.read-m
     line-height: normal;
 }
 .admin-main-form-login form.main-login-form button:hover {
-    background: #000;
+    background: #17376a;
+}
+._adminLayout_7ye1g_1 ._rowGrid_tmf6b_261 ._preview_tmf6b_273 {
+    width: 250px;
+    height: 170px;
+}
+._adminLayout_7ye1g_1 ._rowGrid_tmf6b_261 ._preview_tmf6b_273 img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+._adminLayout_7ye1g_1 ._formActions_tmf6b_121 button {
+    background: #F07027;
+    color: #fff;
+    padding: 10px 15px;
+    border-radius: 10px;
+}
+._adminLayout_7ye1g_1 ._formActions_tmf6b_121 button:hover {
+    background: #17376a;
+}
+._adminLayout_7ye1g_1 form._form_tmf6b_51 ._inputGroup_a8s54_1 input:focus, ._adminLayout_7ye1g_1 form._form_14ggm_53 ._inputGroup_a8s54_1 input:focus, ._formGroup_14ggm_121 ._textareaGroup_1jad2_1 textarea:focus {
+    outline: none;
+    box-shadow: none;
+}
+._adminLayout_7ye1g_1 form._form_tmf6b_51 ._inputGroup_a8s54_1 input,._adminLayout_7ye1g_1 form._form_14ggm_53 ._inputGroup_a8s54_1 input, ._formGroup_14ggm_121 ._textareaGroup_1jad2_1 textarea{
+    padding: 12px;
+    background: #fafafa;
+    border: 1px solid #ddd;
+}
+._adminLayout_7ye1g_1 form._form_tmf6b_51 ._formContent_tmf6b_65 {
+    gap: 20px;
+}
+._adminLayout_7ye1g_1 form._form_tmf6b_51 ._formContent_tmf6b_65 ._formGroup_tmf6b_77 label {
+    margin-bottom: 2px;
+}
+._adminLayout_7ye1g_1 form._form_tmf6b_51 ._formContent_tmf6b_65 ._formActions_tmf6b_121 {
+    border: 0;
+    padding: 0;
+}
+._adminLayout_7ye1g_1 form._form_tmf6b_51 ._formContent_tmf6b_65 .quill .ql-toolbar.ql-snow, ._adminLayout_7ye1g_1 ._formGroup_14ggm_121 .quill .ql-toolbar.ql-snow {
+    background: #f1efef;
+}
+._keywordInputWrapper_14ggm_507 button._addKeywordBtn_14ggm_539 {
+    background: #17376a;
+}
+._formActions_14ggm_233 button._button_pk2c6_1._primary_pk2c6_53 {
+    background: #ff6a00;
+    color: #fff;
+    padding: 10px 15px;
+    border-radius: 10px;
+    font-size: 15px;
+}
+._formActions_14ggm_233 button._button_pk2c6_1._primary_pk2c6_53:hover {
+    background: #17376a;
+}
+._sectionCard_b4dyf_23 {
+    margin-bottom: 20px;
 }
