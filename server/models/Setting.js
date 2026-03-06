@@ -59,6 +59,11 @@ module.exports = (sequelize) => {
         allowNull: true,
         field: "banner_image",
       },
+      logoImage: {
+  type: DataTypes.STRING,
+  allowNull: true,
+  field: "logo_image",
+},
     },
     {
       tableName: "settings",
