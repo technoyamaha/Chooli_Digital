@@ -14,6 +14,15 @@ const Footer = ({
 }) => {
   const currentYear = new Date().getFullYear()
 
+  // Get logo URL - handle uploaded images
+  const getLogoUrl = () => {
+    if (!logo) return '/images/footer-logo.svg'
+    if (logo.startsWith('/uploads/')) {
+      return `${import.meta.env.VITE_API_URL?.replace('/api', '') || 'http://localhost:5001'}${logo}`
+    }
+    return getAssetPath(logo)
+  }
+
   return (
     <footer className="site-footer define_float" role="contentinfo">
       {/* Top CTA Section */}
@@ -52,7 +61,7 @@ const Footer = ({
               <div className="top-col">
                 <div className="footer-logo">
                   <Link to="/" aria-label="Home">
-                    <img src={getAssetPath(logo)} alt="Site Logo" />
+                    <img src={getLogoUrl()} alt="Site Logo" />
                   </Link>
                 </div>
                 <div className="footer-disc">
