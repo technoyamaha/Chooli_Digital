@@ -1,10 +1,11 @@
-import React, { useEffect, useState } from "react";
-import servicesPageService from "../../services/servicesPageService";
-
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
-
 import styles from "./Services.module.css";
+import React, { useEffect, useState } from "react";
+import servicesPageService from "../../services/servicesPageService";
+import uploadService from "../../services/uploadService";
+const API_BASE = import.meta.env.VITE_API_URL.replace("/api", "");
+
 
 const Services = () => {
   const quillModules = {
@@ -18,9 +19,9 @@ const Services = () => {
   };
 
   // MAIN PAGE BANNER
-const [pageBanner, setPageBanner] = useState({
-  page_title: "",
-});
+  const [pageBanner, setPageBanner] = useState({
+    page_title: "",
+  });
 
   // 1st section Title
   const [hero, setHero] = useState({
@@ -88,24 +89,28 @@ const [pageBanner, setPageBanner] = useState({
     fetchServicesPage();
   }, []);
 
+  const [subImagePreview, setSubImagePreview] = useState("");
+  const [whyLeftImagePreview, setWhyLeftImagePreview] = useState("");
+  const [whyRightImagePreview, setWhyRightImagePreview] = useState("");
+
   const fetchServicesPage = async () => {
     const res = await servicesPageService.getServicesPage();
     const sections = res.data.data;
 
     // MAIN PAGE BANNER
-const bannerSection = sections.find(
-  (s) => s.section_key === "services_page_banner",
-);
+    const bannerSection = sections.find(
+      (s) => s.section_key === "services_page_banner",
+    );
 
-if (bannerSection) {
-  const fields = {};
+    if (bannerSection) {
+      const fields = {};
 
-  bannerSection.fields.forEach((f) => {
-    fields[f.field_key] = f.field_value;
-  });
+      bannerSection.fields.forEach((f) => {
+        fields[f.field_key] = f.field_value;
+      });
 
-  setPageBanner((prev) => ({ ...prev, ...fields }));
-}
+      setPageBanner((prev) => ({ ...prev, ...fields }));
+    }
 
     // 1st   section Title
     const heroSection = sections.find((s) => s.section_key === "hero_section");
@@ -218,7 +223,44 @@ if (bannerSection) {
     }
   };
 
+  // const handleSubmit = async () => {
+  //   setLoading(true);
+
+  //   const tabsData = {};
+
+  //   tabs.forEach((tab, i) => {
+  //     const index = i + 1;
+
+  //     tabsData[`tab_${index}_title`] = tab.title;
+  //     tabsData[`tab_${index}_description`] = tab.description;
+  //     tabsData[`tab_${index}_points`] = tab.points;
+  //     tabsData[`tab_${index}_image`] = tab.image;
+  //   });
+
+  //   await servicesPageService.saveServicesPage({
+  //     services_page_banner: pageBanner,
+  //     hero_section: hero,
+  //     services_sub_heading: subHeading,
+  //     seo_strategy_section: seoStrategy,
+  //     services_tabs_section: {
+  //       ...tabsSection,
+  //       ...tabsData,
+  //     },
+  //     reviews_content_section: reviewsSection,
+  //     why_choose_section: whyChoose,
+  //     cta_section: ctaSection,
+  //   });
+
+  //   setLoading(false);
+
+  //   alert("Services Page Saved!");
+  // };
+
+  //   New Method
+ 
+
   const handleSubmit = async () => {
+  try {
     setLoading(true);
 
     const tabsData = {};
@@ -226,32 +268,76 @@ if (bannerSection) {
     tabs.forEach((tab, i) => {
       const index = i + 1;
 
-      tabsData[`tab_${index}_title`] = tab.title;
-      tabsData[`tab_${index}_description`] = tab.description;
-      tabsData[`tab_${index}_points`] = tab.points;
-      tabsData[`tab_${index}_image`] = tab.image;
+      tabsData[`tab_${index}_title`] = tab.title || "";
+      tabsData[`tab_${index}_description`] = tab.description || "";
+      tabsData[`tab_${index}_points`] = tab.points || "";
+      tabsData[`tab_${index}_image`] = tab.image || "";
     });
 
-    await servicesPageService.saveServicesPage({
-      services_page_banner: pageBanner,
-      hero_section: hero,
-      services_sub_heading: subHeading,
-      seo_strategy_section: seoStrategy,
+    const payload = {
+      services_page_banner: {
+        page_title: pageBanner.page_title || "",
+      },
+      hero_section: {
+        service_title: hero.service_title || "",
+      },
+      services_sub_heading: {
+        sub_title: subHeading.sub_title || "",
+        sub_description: subHeading.sub_description || "",
+        sub_image: subHeading.sub_image || "",
+      },
+      seo_strategy_section: {
+        section_title: seoStrategy.section_title || "",
+        section_description: seoStrategy.section_description || "",
+        left_title: seoStrategy.left_title || "",
+        left_description: seoStrategy.left_description || "",
+        benefits_title: seoStrategy.benefits_title || "",
+        benefit_1: seoStrategy.benefit_1 || "",
+        benefit_2: seoStrategy.benefit_2 || "",
+        benefit_3: seoStrategy.benefit_3 || "",
+      },
       services_tabs_section: {
-        ...tabsSection,
+        services_tabs_title: tabsSection.services_tabs_title || "",
+        services_tabs_description:
+          tabsSection.services_tabs_description || "",
         ...tabsData,
       },
-      reviews_content_section: reviewsSection,
-      why_choose_section: whyChoose,
-      cta_section: ctaSection,
-    });
+      reviews_content_section: {
+        section_title: reviewsSection.section_title || "",
+        left_title: reviewsSection.left_title || "",
+        left_description: reviewsSection.left_description || "",
+        left_points: reviewsSection.left_points || "",
+        right_title: reviewsSection.right_title || "",
+        right_points: reviewsSection.right_points || "",
+        right_description: reviewsSection.right_description || "",
+      },
+      why_choose_section: {
+        section_title: whyChoose.section_title || "",
+        section_description: whyChoose.section_description || "",
+        left_image: whyChoose.left_image || "",
+        right_image: whyChoose.right_image || "",
+        points: whyChoose.points || "",
+      },
+      cta_section: {
+        cta_title: ctaSection.cta_title || "",
+        cta_description: ctaSection.cta_description || "",
+        cta_button_text: ctaSection.cta_button_text || "",
+        cta_button_url: ctaSection.cta_button_url || "",
+      },
+    };
 
-    setLoading(false);
+    await servicesPageService.saveServicesPage(payload);
 
     alert("Services Page Saved!");
-  };
-
-  //   New Method
+  } catch (error) {
+    console.error("Save failed:", error);
+    alert("Failed to save Services Page");
+  } finally {
+    setLoading(false);
+  }
+};
+ 
+ 
   const addTab = () => {
     setTabs([...tabs, { title: "", description: "", points: "", image: "" }]);
   };
@@ -281,27 +367,27 @@ if (bannerSection) {
       </div>
 
       {/* MAIN PAGE BANNER */}
-<div className={styles.sectionCard}>
-  <h3>Main Page Banner</h3>
+      <div className={styles.sectionCard}>
+        <h3>Main Page Banner</h3>
 
-  <div className={styles.grid}>
-    <div className={styles.formGroup}>
-      <label>Page Title</label>
+        <div className={styles.grid}>
+          <div className={styles.formGroup}>
+            <label>Page Title</label>
 
-      <input
-        type="text"
-        placeholder="SERVICES"
-        value={pageBanner.page_title}
-        onChange={(e) =>
-          setPageBanner((prev) => ({
-            ...prev,
-            page_title: e.target.value,
-          }))
-        }
-      />
-    </div>
-  </div>
-</div>
+            <input
+              type="text"
+              placeholder="SERVICES"
+              value={pageBanner.page_title}
+              onChange={(e) =>
+                setPageBanner((prev) => ({
+                  ...prev,
+                  page_title: e.target.value,
+                }))
+              }
+            />
+          </div>
+        </div>
+      </div>
 
       {/* SECTION 1 */}
       <div className={styles.sectionCard}>
@@ -339,24 +425,23 @@ if (bannerSection) {
             <input
               type="file"
               accept="image/*"
-              onChange={(e) => {
+              onChange={async (e) => {
                 const file = e.target.files[0];
-
                 if (!file) return;
 
                 const preview = URL.createObjectURL(file);
+                setSubImagePreview(preview);
 
-                setSubHeading((prev) => ({
-                  ...prev,
-                  sub_image: preview,
-                }));
+                try {
+                  const uploadedPath = await uploadService.uploadImage(file);
 
-                uploadService.uploadImage(file).then((uploadedPath) => {
                   setSubHeading((prev) => ({
                     ...prev,
                     sub_image: uploadedPath,
                   }));
-                });
+                } catch (error) {
+                  console.error("Image upload failed:", error);
+                }
               }}
             />
 
@@ -364,9 +449,11 @@ if (bannerSection) {
               <div className={styles.preview}>
                 <img
                   src={
-                    subHeading.sub_image.startsWith("/uploads")
-                      ? `${API_BASE}${subHeading.sub_image}`
+                    subImagePreview
+                      ? subImagePreview
                       : subHeading.sub_image
+                        ? `${API_BASE}${subHeading.sub_image}`
+                        : ""
                   }
                   alt="preview"
                 />
@@ -628,19 +715,44 @@ if (bannerSection) {
 
               <input
                 type="file"
-                onChange={(e) => {
+                onChange={async (e) => {
                   const file = e.target.files[0];
+                  if (!file) return;
 
-                  uploadService.uploadImage(file).then((uploadedPath) => {
-                    updateTab(index, "image", uploadedPath);
-                  });
+                  const preview = URL.createObjectURL(file);
+
+                  const updated = [...tabs];
+                  updated[index] = {
+                    ...updated[index],
+                    preview,
+                  };
+                  setTabs(updated);
+
+                  try {
+                    const uploadedPath = await uploadService.uploadImage(file);
+
+                    const uploadedTabs = [...tabs];
+                    uploadedTabs[index] = {
+                      ...uploadedTabs[index],
+                      image: uploadedPath,
+                    };
+                    setTabs(uploadedTabs);
+                  } catch (error) {
+                    console.error("Tab image upload failed:", error);
+                  }
                 }}
               />
 
               {tab.image && (
                 <img
                   className={styles.preview}
-                  src={`${API_BASE}${tab.image}`}
+                  src={
+                    tab.preview
+                      ? tab.preview
+                      : tab.image
+                        ? `${API_BASE}${tab.image}`
+                        : ""
+                  }
                 />
               )}
             </div>
@@ -815,24 +927,23 @@ if (bannerSection) {
             <input
               type="file"
               accept="image/*"
-              onChange={(e) => {
+              onChange={async (e) => {
                 const file = e.target.files[0];
-
                 if (!file) return;
 
                 const preview = URL.createObjectURL(file);
+                setWhyLeftImagePreview(preview);
 
-                setWhyChoose((prev) => ({
-                  ...prev,
-                  left_image: preview,
-                }));
+                try {
+                  const uploadedPath = await uploadService.uploadImage(file);
 
-                uploadService.uploadImage(file).then((uploadedPath) => {
                   setWhyChoose((prev) => ({
                     ...prev,
                     left_image: uploadedPath,
                   }));
-                });
+                } catch (error) {
+                  console.error("Left image upload failed:", error);
+                }
               }}
             />
 
@@ -840,9 +951,11 @@ if (bannerSection) {
               <div className={styles.preview}>
                 <img
                   src={
-                    whyChoose.left_image.startsWith("/uploads")
-                      ? `${API_BASE}${whyChoose.left_image}`
+                    whyLeftImagePreview
+                      ? whyLeftImagePreview
                       : whyChoose.left_image
+                        ? `${API_BASE}${whyChoose.left_image}`
+                        : ""
                   }
                 />
               </div>
@@ -857,24 +970,23 @@ if (bannerSection) {
             <input
               type="file"
               accept="image/*"
-              onChange={(e) => {
+              onChange={async (e) => {
                 const file = e.target.files[0];
-
                 if (!file) return;
 
                 const preview = URL.createObjectURL(file);
+                setWhyRightImagePreview(preview);
 
-                setWhyChoose((prev) => ({
-                  ...prev,
-                  right_image: preview,
-                }));
+                try {
+                  const uploadedPath = await uploadService.uploadImage(file);
 
-                uploadService.uploadImage(file).then((uploadedPath) => {
                   setWhyChoose((prev) => ({
                     ...prev,
                     right_image: uploadedPath,
                   }));
-                });
+                } catch (error) {
+                  console.error("Right image upload failed:", error);
+                }
               }}
             />
 
@@ -882,9 +994,11 @@ if (bannerSection) {
               <div className={styles.preview}>
                 <img
                   src={
-                    whyChoose.right_image.startsWith("/uploads")
-                      ? `${API_BASE}${whyChoose.right_image}`
+                    whyRightImagePreview
+                      ? whyRightImagePreview
                       : whyChoose.right_image
+                        ? `${API_BASE}${whyChoose.right_image}`
+                        : ""
                   }
                 />
               </div>

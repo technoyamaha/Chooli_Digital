@@ -55,25 +55,30 @@ const saveServicesPage = async (req, res, next) => {
       }
 
       for (const fieldKey of Object.keys(sectionData)) {
-        const value = sectionData[fieldKey];
+  if (fieldKey.endsWith("_preview") || fieldKey === "preview") continue;
 
-        const [field, created] =
-          await ServicesPageSectionField.findOrCreate({
-            where: {
-              section_id: section.id,
-              field_key: fieldKey,
-            },
-            defaults: {
-              field_value: value,
-              field_type: fieldKey.includes("image") ? "image" : "text",
-            },
-          });
+  const value = sectionData[fieldKey];
 
-        if (!created) {
-          field.field_value = value;
-          await field.save();
-        }
-      }
+  if (typeof value === "string" && value.startsWith("blob:")) continue;
+
+  const [field, created] =
+    await ServicesPageSectionField.findOrCreate({
+      where: {
+        section_id: section.id,
+        field_key: fieldKey,
+      },
+      defaults: {
+        field_value: value,
+        field_type: fieldKey.includes("image") ? "image" : "text",
+      },
+    });
+
+  if (!created) {
+    field.field_value = value;
+    field.field_type = fieldKey.includes("image") ? "image" : "text";
+    await field.save();
+  }
+}
     }
 
     res.json({

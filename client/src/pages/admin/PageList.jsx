@@ -47,26 +47,21 @@ const PageList = () => {
   };
 
 const handleEdit = (page) => {
-
   // If homepage → go to homepage builder
   if (page.slug === "homepage") {
     navigate("/admin/home");
     return;
   }
-
    // If service page → go to services builder
   if (page.slug === "services") {
     navigate("/admin/services");
     return;
   }
-
   // If about-us page → go to About-Us builder
   if (page.slug === "about-us") {
     navigate("/admin/about-us");
     return;
   }
-  
-
   // Otherwise normal page edit
   navigate(`/admin/pages/edit/${page.id}`);
 };
