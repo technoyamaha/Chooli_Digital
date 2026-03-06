@@ -185,7 +185,7 @@ const PublicLayout = () => {
       <div id="smooth-content" className="define_float">
         <div className="page-wraper define_float">
           <Header
-            logo={settings?.logo || getAssetPath('/images/chooli/site-logo.svg')}
+            logo={settings?.logoImage || getAssetPath('/images/chooli/site-logo.svg')}
             navigationItems={navigationItems}
             contactPhone={contactInfo.phone}
             contactEmail={contactInfo.email}
@@ -204,7 +204,7 @@ const PublicLayout = () => {
           </main>
 
           <Footer
-            logo={settings?.logo || getAssetPath('/images/chooli/site-logo.svg')}
+            logo={settings?.logoImage || getAssetPath('/images/chooli/footer-logo.svg')}
             contactInfo={contactInfo}
             socialLinks={transformedSocialLinks}
             footerNavigation={footerNavigation}
