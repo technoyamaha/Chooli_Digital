@@ -30,9 +30,11 @@ const Settings = () => {
     contactEmail: "",
     contactDescription: "",
     bannerImage: "",
+    logoImage: "",
   });
 
   const [bannerPreview, setBannerPreview] = useState("");
+  const [logoPreview, setLogoPreview] = useState("");
 
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
@@ -78,6 +80,7 @@ const Settings = () => {
           contactEmail: data.settings.contactEmail || "",
           contactDescription: data.settings.contactDescription || "",
           bannerImage: data.settings.bannerImage || "",
+          logoImage: data.settings.logoImage || "",
         });
       }
     } catch (err) {
@@ -134,6 +137,21 @@ const Settings = () => {
     }));
   };
 
+  // Logo Upload Method
+  const handleLogoUpload = async (file) => {
+    if (!file) return;
+
+    const preview = URL.createObjectURL(file);
+    setLogoPreview(preview);
+
+    const uploadedPath = await uploadService.uploadImage(file);
+
+    setFormData((prev) => ({
+      ...prev,
+      logoImage: uploadedPath,
+    }));
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -157,6 +175,7 @@ const Settings = () => {
         contactEmail: formData.contactEmail.trim(),
         contactDescription: formData.contactDescription.trim(),
         bannerImage: formData.bannerImage,
+        logoImage: formData.logoImage,
       };
 
       await settingService.updateSettings(settingsData);
@@ -207,80 +226,56 @@ const Settings = () => {
 
       <form onSubmit={handleSubmit} className={styles.form}>
         <div className={styles.formContent}>
-          <div className={styles.formGroup}>
-            <label htmlFor="siteTitle">
-              Banner Title <span className={styles.required}>*</span>
-            </label>
-            <Input
-              id="siteTitle"
-              type="text"
-              value={formData.siteTitle}
-              onChange={(e) => handleChange("siteTitle", e.target.value)}
-              error={errors.siteTitle}
-              placeholder="Enter site title"
-            />
-            <small className={styles.hint}>The name of your website</small>
-          </div>
-
-          <div className={styles.formGroup}>
-            <label htmlFor="siteDescription">Banner Description</label>
-            <ReactQuill
-              theme="snow"
-              value={formData.siteDescription}
-              onChange={(value) => handleChange("siteDescription", value)}
-              modules={quillModules}
-            />
-            <small className={styles.hint}>
-              A brief description of your website
-            </small>
-          </div>
-
-          <div className={styles.formGroup}>
-            <label>Banner Button Text</label>
-
-            <Input
-              type="text"
-              value={formData.siteButtonText}
-              onChange={(e) => handleChange("siteButtonText", e.target.value)}
-              placeholder="Get Started"
-            />
-          </div>
-
-          <div className={styles.formGroup}>
-            <label>Banner Button URL</label>
-
-            <Input
-              type="text"
-              value={formData.siteButtonUrl}
-              onChange={(e) => handleChange("siteButtonUrl", e.target.value)}
-              placeholder="/contact or https://example.com"
-            />
-          </div>
-
           <hr />
-          <h2>Homepage Banner</h2>
+          <h2>Branding</h2>
+          <div className={styles.rowGrid}>
+            {/* WEBSITE LOGO */}
+            <div className={styles.formGroup}>
+              <label>Website Logo</label>
 
-          <div className={styles.formGroup}>
-            <label>Banner Image</label>
+              <input
+                type="file"
+                accept="image/*"
+                onChange={(e) => handleLogoUpload(e.target.files[0])}
+              />
 
-            <input
-              type="file"
-              accept="image/*"
-              onChange={(e) => handleBannerUpload(e.target.files[0])}
-            />
+              {(logoPreview || formData.logoImage) && (
+                <div className={styles.preview}>
+                  <img
+                    src={
+                      logoPreview
+                        ? logoPreview
+                        : `${import.meta.env.VITE_API_URL.replace("/api", "")}${formData.logoImage}`
+                    }
+                    alt="logo preview"
+                  />
+                </div>
+              )}
+            </div>
 
-            {(bannerPreview || formData.bannerImage) && (
-              <div className={styles.preview}>
-                <img
-                  src={
-                    bannerPreview
-                      ? bannerPreview
-                      : `${import.meta.env.VITE_API_URL.replace("/api", "")}${formData.bannerImage}`
-                  }
-                  alt="banner preview"
-                />
-              </div>
-            )}
+            {/* HOMEPAGE BANNER */}
+            <div className={styles.formGroup}>
+              <label>Homepage Banner</label>
+
+              <input
+                type="file"
+                accept="image/*"
+                onChange={(e) => handleBannerUpload(e.target.files[0])}
+              />
+
+              {(bannerPreview || formData.bannerImage) && (
+                <div className={styles.preview}>
+                  <img
+                    src={
+                      bannerPreview
+                        ? bannerPreview
+                        : `${import.meta.env.VITE_API_URL.replace("/api", "")}${formData.bannerImage}`
+                    }
+                    alt="banner preview"
+                  />
+                </div>
+              )}
+            </div>
           </div>
 
           <hr />

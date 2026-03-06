@@ -32,7 +32,8 @@ const getSettings = async (req, res, next) => {
         contactPhone: settings.contactPhone,
         contactEmail: settings.contactEmail,
         contactDescription: settings.contactDescription,
-        bannerImage: settings.bannerImage 
+        bannerImage: settings.bannerImage ,
+        logoImage: settings.logoImage 
       },
     });
   } catch (error) {
@@ -58,6 +59,7 @@ const updateSettings = async (req, res, next) => {
       contactEmail,
       contactDescription,
       bannerImage,
+      logoImage,
     } = req.body;
 
     // Get existing settings or create if not exists
@@ -82,6 +84,7 @@ const updateSettings = async (req, res, next) => {
     if (contactPhone !== undefined) updateData.contactPhone = contactPhone;
     if (contactEmail !== undefined) updateData.contactEmail = contactEmail;
     if (bannerImage !== undefined) updateData.bannerImage = bannerImage;
+    if (logoImage !== undefined) updateData.logoImage = logoImage;
     if (contactDescription !== undefined) updateData.contactDescription = contactDescription;
     if (siteButtonText !== undefined) updateData.siteButtonText = siteButtonText;
     if (siteButtonUrl !== undefined)  updateData.siteButtonUrl = siteButtonUrl;
@@ -98,7 +101,9 @@ const updateSettings = async (req, res, next) => {
         siteTitle: settings.siteTitle,
         siteDescription: settings.siteDescription,
         activeTheme: settings.activeTheme,
+        
         bannerImage: settings.bannerImage,
+        logoImage: settings.logoImage,
       },
     });
   } catch (error) {
