@@ -96,9 +96,9 @@ const Login = () => {
   };
 
   return (
-    <div className={styles.authContainer}>
-      <div className={styles.authCard}>
-        <div className={styles.authHeader}>
+    <div className="admin-main-form-login">
+      <div className="inner-custm-form">
+        <div className="form-top-heading">
           <h1 className={styles.authTitle}>Welcome Back</h1>
           <p className={styles.authSubtitle}>Sign in to your account</p>
         </div>
@@ -111,7 +111,7 @@ const Login = () => {
           />
         )}
         
-        <form onSubmit={handleSubmit} className={styles.authForm}>
+        <form onSubmit={handleSubmit} className="main-login-form">
           <Input
             label="Email"
             type="email"
@@ -146,7 +146,7 @@ const Login = () => {
           </Button>
         </form>
         
-        <div className={styles.authFooter}>
+        <div className="buttom-form-btn">
           <p>
             Don't have an account?{' '}
             <Link to="/register" className={styles.authLink}>
