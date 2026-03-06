@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useOutletContext } from 'react-router-dom';
+import api from '../../services/api';
 
 function Contact() {
   const { setPageTitle, settings } = useOutletContext();
@@ -29,13 +30,16 @@ function Contact() {
     setSubmitMessage('');
 
     try {
-      // Add your API call here to submit the form
-      // await api.post('/contact', formData);
+      const response = await api.post('/contact', formData);
       
-      // For now, just show success message
-      setSubmitMessage('Thank you for your message! We will get back to you soon.');
-      setFormData({ name: '', email: '', message: '' });
+      if (response.data.success) {
+        setSubmitMessage('Thank you for your message! We will get back to you soon.');
+        setFormData({ name: '', email: '', message: '' });
+      } else {
+        setSubmitMessage('Sorry, there was an error submitting your message. Please try again.');
+      }
     } catch (error) {
+      console.error('Contact form error:', error);
       setSubmitMessage('Sorry, there was an error submitting your message. Please try again.');
     } finally {
       setIsSubmitting(false);
