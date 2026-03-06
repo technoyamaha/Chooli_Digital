@@ -7,15 +7,31 @@ import styles from "./AboutUs.module.css";
 
 
 const AboutUs = () => {
+
   const quillModules = {
-    toolbar: [
-      [{ header: [1, 2, 3, false] }],
-      ["bold", "italic", "underline", "strike"],
-      [{ list: "ordered" }, { list: "bullet" }],
-      ["link", "image"],
-      ["clean"],
-    ],
-  };
+  toolbar: [
+    [{ header: [1, 2, 3, false] }],
+    ["bold", "italic", "underline", "strike"],
+    [{ color: [] }, { background: [] }],
+    [{ list: "ordered" }, { list: "bullet" }],
+    ["link", "image"],
+    ["clean"],
+  ],
+};
+
+const quillFormats = [
+  "header",
+  "bold",
+  "italic",
+  "underline",
+  "strike",
+  "color",
+  "background",
+  "list",
+  "bullet",
+  "link",
+  "image",
+];
 
   //   Main Page Title
   const [pageBanner, setPageBanner] = useState({
@@ -247,6 +263,7 @@ const AboutUs = () => {
                 about_description: value,
               }))
             }
+            formats={quillFormats}
             modules={quillModules}
           />
         </div>
@@ -329,6 +346,7 @@ const AboutUs = () => {
                     section_description: value,
                   }))
                 }
+                formats={quillFormats}
                 modules={quillModules}
               />
             </div>
@@ -368,6 +386,7 @@ const AboutUs = () => {
                     left_description: value,
                   }))
                 }
+                formats={quillFormats}
                 modules={quillModules}
               />
             </div>
@@ -383,8 +402,9 @@ const AboutUs = () => {
                   setCommitmentSection((prev) => ({
                     ...prev,
                     right_description: value,
-                  }))
+                  }))                  
                 }
+                formats={quillFormats}
                 modules={quillModules}
               />
             </div>
@@ -402,6 +422,7 @@ const AboutUs = () => {
                 bottom_description: value,
               }))
             }
+            formats={quillFormats}
             modules={quillModules}
           />
         </div>
@@ -434,6 +455,7 @@ const AboutUs = () => {
                     card_1_description: value,
                   }))
                 }
+                formats={quillFormats}
                 modules={quillModules}
               />
             </div>
@@ -466,6 +488,7 @@ const AboutUs = () => {
                     card_2_description: value,
                   }))
                 }
+                formats={quillFormats}
                 modules={quillModules}
               />
             </div>
@@ -498,6 +521,7 @@ const AboutUs = () => {
                     card_3_description: value,
                   }))
                 }
+                formats={quillFormats}
                 modules={quillModules}
               />
             </div>
@@ -553,6 +577,7 @@ const AboutUs = () => {
                     section_description: value,
                   }))
                 }
+                formats={quillFormats}
                 modules={quillModules}
               />
             </div>
