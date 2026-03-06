@@ -7,6 +7,7 @@ const Services = () => {
   const { setBannerTitle } = useOutletContext() || {}
   const [servicesData, setServicesData] = useState(null)
   const [loading, setLoading] = useState(true)
+  const [activeTab, setActiveTab] = useState('tab-content-1')
 
   useEffect(() => {
     fetchServicesData()
@@ -49,6 +50,17 @@ const Services = () => {
     return pointsString.split('\n').filter(p => p.trim())
   }
 
+  // Helper to get image URL (handles blob URLs and uploaded images)
+  const getImageUrl = (imageValue, fallbackImage) => {
+    if (!imageValue || imageValue.startsWith('blob:')) {
+      return fallbackImage
+    }
+    if (imageValue.startsWith('/uploads/')) {
+      return `${import.meta.env.VITE_API_URL.replace('/api', '')}${imageValue}`
+    }
+    return imageValue
+  }
+
   if (loading) {
     return <Loading />
   }
@@ -74,12 +86,15 @@ const Services = () => {
           </div>
         </div>
         <div className="botm-aset-col">
-          <img src="/chooli/images/graphic-ast-ryt.png" alt="img" />
+          <img src="/images/chooli/graphic-ast-ryt.png" alt="img" />
         </div>
         <div className="container">
           <div className="business-inner-grid">
             <div className="left-img-col-td image-wrapper">
-              <img src="/chooli/images/seo-service-img.png" alt="img" />
+              <img 
+                src={getImageUrl(getFieldValue(subHeadingSection, 'sub_image'), '/images/chooli/seo-service-img.png')} 
+                alt="img" 
+              />
             </div>
             <div className="ryt-content-td">
               <h2 className="sub-h2" dangerouslySetInnerHTML={{ 
@@ -160,27 +175,57 @@ const Services = () => {
             <nav className="seo-services-nav">
               <div className="nav nav-tabs seo-service-nav-tabs" id="nav-tab" role="tablist">
                 {getFieldValue(tabsSection, 'tab_1_title') && (
-                  <button className="nav-link active" id="tab-1" data-toggle="tab" data-target="#tab-content-1" type="button" role="tab">
+                  <button 
+                    className={`nav-link ${activeTab === 'tab-content-1' ? 'active' : ''}`} 
+                    id="tab-1" 
+                    type="button" 
+                    role="tab"
+                    onClick={() => setActiveTab('tab-content-1')}
+                  >
                     {getFieldValue(tabsSection, 'tab_1_title')}
                   </button>
                 )}
                 {getFieldValue(tabsSection, 'tab_2_title') && (
-                  <button className="nav-link" id="tab-2" data-toggle="tab" data-target="#tab-content-2" type="button" role="tab">
+                  <button 
+                    className={`nav-link ${activeTab === 'tab-content-2' ? 'active' : ''}`} 
+                    id="tab-2" 
+                    type="button" 
+                    role="tab"
+                    onClick={() => setActiveTab('tab-content-2')}
+                  >
                     {getFieldValue(tabsSection, 'tab_2_title')}
                   </button>
                 )}
                 {getFieldValue(tabsSection, 'tab_3_title') && (
-                  <button className="nav-link" id="tab-3" data-toggle="tab" data-target="#tab-content-3" type="button" role="tab">
+                  <button 
+                    className={`nav-link ${activeTab === 'tab-content-3' ? 'active' : ''}`} 
+                    id="tab-3" 
+                    type="button" 
+                    role="tab"
+                    onClick={() => setActiveTab('tab-content-3')}
+                  >
                     {getFieldValue(tabsSection, 'tab_3_title')}
                   </button>
                 )}
                 {getFieldValue(tabsSection, 'tab_4_title') && (
-                  <button className="nav-link" id="tab-4" data-toggle="tab" data-target="#tab-content-4" type="button" role="tab">
+                  <button 
+                    className={`nav-link ${activeTab === 'tab-content-4' ? 'active' : ''}`} 
+                    id="tab-4" 
+                    type="button" 
+                    role="tab"
+                    onClick={() => setActiveTab('tab-content-4')}
+                  >
                     {getFieldValue(tabsSection, 'tab_4_title')}
                   </button>
                 )}
                 {getFieldValue(tabsSection, 'tab_5_title') && (
-                  <button className="nav-link" id="tab-5" data-toggle="tab" data-target="#tab-content-5" type="button" role="tab">
+                  <button 
+                    className={`nav-link ${activeTab === 'tab-content-5' ? 'active' : ''}`} 
+                    id="tab-5" 
+                    type="button" 
+                    role="tab"
+                    onClick={() => setActiveTab('tab-content-5')}
+                  >
                     {getFieldValue(tabsSection, 'tab_5_title')}
                   </button>
                 )}
@@ -188,61 +233,71 @@ const Services = () => {
             </nav>
             <div className="tab-content seo-service-tab-content">
               {getFieldValue(tabsSection, 'tab_1_description') && (
-                <div className="tab-pane fade show active" id="tab-content-1" role="tabpanel">
+                <div className={`tab-pane fade ${activeTab === 'tab-content-1' ? 'show active' : ''}`} id="tab-content-1" role="tabpanel">
                   <div className="seo-service-tab-inner-box-wrapper">
                     <div className="left-content-td seo-inner-tab-content-left">
                       <div className="disp-blk" dangerouslySetInnerHTML={{ __html: getFieldValue(tabsSection, 'tab_1_description') }} />
                     </div>
                     <div className="ryt-content-td seo-inner-tab-content-right">
-                      <div className="image-wrapper"><img src="/chooli/images/tab-img.png" alt="tab" /></div>
+                      <div className="image-wrapper">
+                        <img src={getImageUrl(getFieldValue(tabsSection, 'tab_1_image'), '/images/chooli/tab-img.png')} alt="tab" />
+                      </div>
                     </div>
                   </div>
                 </div>
               )}
               {getFieldValue(tabsSection, 'tab_2_description') && (
-                <div className="tab-pane fade" id="tab-content-2" role="tabpanel">
+                <div className={`tab-pane fade ${activeTab === 'tab-content-2' ? 'show active' : ''}`} id="tab-content-2" role="tabpanel">
                   <div className="seo-service-tab-inner-box-wrapper">
                     <div className="left-content-td seo-inner-tab-content-left">
                       <div className="disp-blk" dangerouslySetInnerHTML={{ __html: getFieldValue(tabsSection, 'tab_2_description') }} />
                     </div>
                     <div className="ryt-content-td seo-inner-tab-content-right">
-                      <div className="image-wrapper"><img src="/chooli/images/blog-small1.png" alt="tab" /></div>
+                      <div className="image-wrapper">
+                        <img src={getImageUrl(getFieldValue(tabsSection, 'tab_2_image'), '/images/chooli/blog-small1.png')} alt="tab" />
+                      </div>
                     </div>
                   </div>
                 </div>
               )}
               {getFieldValue(tabsSection, 'tab_3_description') && (
-                <div className="tab-pane fade" id="tab-content-3" role="tabpanel">
+                <div className={`tab-pane fade ${activeTab === 'tab-content-3' ? 'show active' : ''}`} id="tab-content-3" role="tabpanel">
                   <div className="seo-service-tab-inner-box-wrapper">
                     <div className="left-content-td seo-inner-tab-content-left">
                       <div className="disp-blk" dangerouslySetInnerHTML={{ __html: getFieldValue(tabsSection, 'tab_3_description') }} />
                     </div>
                     <div className="ryt-content-td seo-inner-tab-content-right">
-                      <div className="image-wrapper"><img src="/chooli/images/blog-img.png" alt="tab" /></div>
+                      <div className="image-wrapper">
+                        <img src={getImageUrl(getFieldValue(tabsSection, 'tab_3_image'), '/images/chooli/blog-img.png')} alt="tab" />
+                      </div>
                     </div>
                   </div>
                 </div>
               )}
               {getFieldValue(tabsSection, 'tab_4_description') && (
-                <div className="tab-pane fade" id="tab-content-4" role="tabpanel">
+                <div className={`tab-pane fade ${activeTab === 'tab-content-4' ? 'show active' : ''}`} id="tab-content-4" role="tabpanel">
                   <div className="seo-service-tab-inner-box-wrapper">
                     <div className="left-content-td seo-inner-tab-content-left">
                       <div className="disp-blk" dangerouslySetInnerHTML={{ __html: getFieldValue(tabsSection, 'tab_4_description') }} />
                     </div>
                     <div className="ryt-content-td seo-inner-tab-content-right">
-                      <div className="image-wrapper"><img src="/chooli/images/blog-small1.png" alt="tab" /></div>
+                      <div className="image-wrapper">
+                        <img src={getImageUrl(getFieldValue(tabsSection, 'tab_4_image'), '/images/chooli/blog-small1.png')} alt="tab" />
+                      </div>
                     </div>
                   </div>
                 </div>
               )}
               {getFieldValue(tabsSection, 'tab_5_description') && (
-                <div className="tab-pane fade" id="tab-content-5" role="tabpanel">
+                <div className={`tab-pane fade ${activeTab === 'tab-content-5' ? 'show active' : ''}`} id="tab-content-5" role="tabpanel">
                   <div className="seo-service-tab-inner-box-wrapper">
                     <div className="left-content-td seo-inner-tab-content-left">
                       <div className="disp-blk" dangerouslySetInnerHTML={{ __html: getFieldValue(tabsSection, 'tab_5_description') }} />
                     </div>
                     <div className="ryt-content-td seo-inner-tab-content-right">
-                      <div className="image-wrapper"><img src="/chooli/images/blog-small2.png" alt="tab" /></div>
+                      <div className="image-wrapper">
+                        <img src={getImageUrl(getFieldValue(tabsSection, 'tab_5_image'), '/images/chooli/blog-small2.png')} alt="tab" />
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -321,7 +376,14 @@ const Services = () => {
             <div className="disc" dangerouslySetInnerHTML={{ __html: getFieldValue(whyChooseSection, 'section_description') }} />
           </div>
           <div className="seo-digital-wrapper">
-            <div className="seo-digital-left-box"><div className="image-wrapper"><img src="/chooli/images/seo-digital-img.png" alt="seo-digital" /></div></div>
+            <div className="seo-digital-left-box">
+              <div className="image-wrapper">
+                <img 
+                  src={getImageUrl(getFieldValue(whyChooseSection, 'left_image'), '/images/chooli/seo-digital-img.png')} 
+                  alt="seo-digital" 
+                />
+              </div>
+            </div>
             <div className="seo-digital-middle-box">
               <ul className="seo-benefits-list">
                 {parsePoints(getFieldValue(whyChooseSection, 'points')).map((point, idx) => {
@@ -337,7 +399,14 @@ const Services = () => {
                 })}
               </ul>
             </div>
-            <div className="seo-digital-right-box"><div className="image-wrapper"><img src="/chooli/images/seo-digital-small-img.png" alt="seo-digital" /></div></div>
+            <div className="seo-digital-right-box">
+              <div className="image-wrapper">
+                <img 
+                  src={getImageUrl(getFieldValue(whyChooseSection, 'right_image'), '/images/chooli/seo-digital-small-img.png')} 
+                  alt="seo-digital" 
+                />
+              </div>
+            </div>
           </div>
         </div>
       </section>
