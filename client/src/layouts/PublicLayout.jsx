@@ -79,7 +79,9 @@ const PublicLayout = () => {
   const navigationItems = [
     { label: 'Home', href: '/' },
     { label: 'Services', href: '/services' },
+    { label: 'About', href: '/about' },
     { label: 'Blog', href: '/blog' },
+    { label: 'Contact', href: '/contact' },
     ...headerPages.map(page => ({
       label: page.title,
       href: `/page/${page.slug}`
@@ -91,6 +93,8 @@ const PublicLayout = () => {
     { label: 'Home', href: '/' },
     { label: 'Blog', href: '/blog' },
     { label: 'Services', href: '/services' },
+    { label: 'About', href: '/about' },
+    { label: 'Contact', href: '/contact' },
     ...footerPages.map(page => ({
       label: page.title,
       href: `/page/${page.slug}`
