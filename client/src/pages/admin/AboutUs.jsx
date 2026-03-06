@@ -5,6 +5,7 @@ import "react-quill/dist/quill.snow.css";
 import aboutPageService from "../../services/aboutPageService";
 import styles from "./AboutUs.module.css";
 
+
 const AboutUs = () => {
   const quillModules = {
     toolbar: [
