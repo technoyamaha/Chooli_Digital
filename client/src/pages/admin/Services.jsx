@@ -509,10 +509,6 @@ const Services = () => {
       <div className={styles.sectionCard}>
         <div className={styles.headerRow}>
           <h3>Section 4 — SEO Services Tabs</h3>
-
-          <button onClick={addTab} className={styles.addBtn}>
-            + Add Tab
-          </button>
         </div>
 
         {/* SECTION HEADING */}
@@ -548,11 +544,13 @@ const Services = () => {
         </div>
 
         {/* TABS */}
-
+        <button onClick={addTab} className={styles.addBtn}>
+          + Add Tab
+        </button>
         {tabs.map((tab, index) => (
           <div key={index} className={styles.serviceCard}>
             <div className={styles.formGroup}>
-              <label>Tab Title</label>
+              <label>Tab Name</label>
 
               <input
                 value={tab.title}
@@ -938,8 +936,6 @@ const Services = () => {
           </div>
         </div>
       </div>
-
-
     </div>
   );
 };
