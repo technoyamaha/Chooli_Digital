@@ -9,77 +9,52 @@
   background-color: brown;
 }
 
-.authCard {
-  background: var(--color-white);
-  border-radius: var(--radius-lg);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
-  padding: var(--spacing-2xl);
-  width: 100%;
-  max-width: 450px;
+
+
+.inner-custm-form {
+    width: 450px;
+    margin: 0 auto;
+    padding: 40px;
+    border-radius: 20px;
+    border: 1px solid #0000000a;
+    background: #f1f1f1;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+.form-top-heading h1 {
+    font-size: 35px;
+    font-weight: 600;
+    font-family: 'Golos Text';
+    color: #000;
+}
+.form-top-heading p {
+    font-size: 18px;
+    font-weight: 500;
+    color: rgba(89, 88, 93, 0.9);
+}
+form.main-login-form {
+    background: #fff;
+    padding: 30px;
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
+    margin: 22px 0 12px;
+}
+._inputGroup_a8s54_1 {
+    margin-bottom: 15px;
+}
+form.main-login-form input {
+    padding: 12px;
+    border: 1px solid #dddddd;
+    background: #fbfbfb;
+    font-size: 14px;
+    box-shadow: #dddddd 1px 1px 4px 0px inset, rgba(255, 255, 255, 0.5) -2px 0px 0px 1px inset;
+    color: #000;
+}
+form.main-login-form input:focus {
+    outline: none;
+    box-shadow: none;
+    border-color: #dddddd;
 }
 
-.authHeader {
-  text-align: center;
-  margin-bottom: var(--spacing-xl);
-}
 
-.authTitle {
-  font-size: 1.875rem;
-  font-weight: 700;
-  color: var(--color-gray-900);
-  margin: 0 0 var(--spacing-xs) 0;
-}
-
-.authSubtitle {
-  font-size: 1rem;
-  color: var(--color-gray-600);
-  margin: 0;
-}
-
-.authForm {
-  margin-bottom: var(--spacing-lg);
-}
-
-.submitButton {
-  width: 100%;
-  margin-top: var(--spacing-md);
-}
-
-.authFooter {
-  text-align: center;
-  padding-top: var(--spacing-lg);
-  border-top: 1px solid var(--color-gray-200);
-}
-
-.authFooter p {
-  margin: 0;
-  color: var(--color-gray-600);
-  font-size: 0.875rem;
-}
-
-.authLink {
-  color: var(--color-primary);
-  text-decoration: none;
-  font-weight: 500;
-  transition: color var(--transition-base);
-}
-
-.authLink:hover {
-  color: var(--color-primary-dark);
-  text-decoration: underline;
-}
-
-/* Responsive design */
-@media (max-width: 640px) {
-  .authContainer {
-    padding: var(--spacing-md);
-  }
-  
-  .authCard {
-    padding: var(--spacing-xl);
-  }
-  
-  .authTitle {
-    font-size: 1.5rem;
-  }
-}

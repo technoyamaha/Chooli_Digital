@@ -343,3 +343,67 @@ section.content-inner-1 .icon-bx-wraper.style-6 .icon-footer .icon-tags a.read-m
 @media (max-width:370px){
 
 }
+
+
+/* damanjeet */
+
+
+
+.admin-main-form-login .inner-custm-form {
+    width: 450px;
+    margin: 0 auto;
+    padding: 40px;
+    border-radius: 20px;
+    border: 1px solid #0000000a;
+    background: #f1f1f1;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+.admin-main-form-login .form-top-heading h1 {
+    font-size: 35px;
+    font-weight: 600;
+    font-family: 'Golos Text';
+    color: #000;
+}
+.admin-main-form-login .form-top-heading p {
+    font-size: 18px;
+    font-weight: 500;
+    color: rgba(89, 88, 93, 0.9);
+}
+.admin-main-form-login form.main-login-form {
+    background: #fff;
+    padding: 30px;
+    box-shadow: rgba(0, 0, 0, 0.16) 0px 1px 4px;
+    margin: 22px 0 12px;
+}
+.admin-main-form-login ._inputGroup_a8s54_1 {
+    margin-bottom: 15px;
+}
+.admin-main-form-login form.main-login-form input {
+    padding: 12px;
+    border: 1px solid #dddddd;
+    background: #fbfbfb;
+    font-size: 14px;
+    box-shadow: #dddddd 1px 1px 4px 0px inset, rgba(255, 255, 255, 0.5) -2px 0px 0px 1px inset;
+    color: #000;
+}
+.admin-main-form-login form.main-login-form input:focus {
+    outline: none;
+    box-shadow: none;
+    border-color: #dddddd;
+}
+.form-top-heading {
+    text-align: center;
+}
+.admin-main-form-login form.main-login-form button {
+    background: #F07027;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 50px;
+    line-height: normal;
+}
+.admin-main-form-login form.main-login-form button:hover {
+    background: #000;
+}
