@@ -57,26 +57,36 @@ const saveAboutPage = async (req, res, next) => {
         await section.save();
       }
 
-      for (const fieldKey of Object.keys(sectionData)) {
-        const value = sectionData[fieldKey];
+     for (const fieldKey of Object.keys(sectionData)) {
+  const value = sectionData[fieldKey];
 
-        const [field, created] = await AboutPageSectionField.findOrCreate({
-          where: {
-            section_id: section.id,
-            field_key: fieldKey,
-          },
-          defaults: {
-            field_value: value,
-            field_type: fieldKey.includes("image") ? "image" : "text",
-          },
-        });
+  let finalValue = value;
 
-        if (!created) {
-          field.field_value = value;
-          field.field_type = fieldKey.includes("image") ? "image" : "text";
-          await field.save();
-        }
-      }
+  if (
+    typeof finalValue === "string" &&
+    finalValue.startsWith("blob:") &&
+    fieldKey.includes("image")
+  ) {
+    finalValue = "";
+  }
+
+  const [field, created] = await AboutPageSectionField.findOrCreate({
+    where: {
+      section_id: section.id,
+      field_key: fieldKey,
+    },
+    defaults: {
+      field_value: finalValue,
+      field_type: fieldKey.includes("image") ? "image" : "text",
+    },
+  });
+
+  if (!created) {
+    field.field_value = finalValue;
+    field.field_type = fieldKey.includes("image") ? "image" : "text";
+    await field.save();
+  }
+}
 
       sortOrder++;
     }
