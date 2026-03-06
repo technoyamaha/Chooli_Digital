@@ -40,7 +40,18 @@ module.exports = (sequelize) => {
       type: DataTypes.TEXT,
       allowNull: true,
       field: 'meta_description'
-    }
+    },
+  template: {
+  type: DataTypes.ENUM('normal', 'service_parent', 'service_child'),
+  allowNull: false,
+  defaultValue: 'normal',
+  field: 'template',
+},
+parentId: {
+  type: DataTypes.INTEGER,
+  allowNull: true,
+  field: 'parent_id',
+},
   }, {
     tableName: 'pages',
     timestamps: true,

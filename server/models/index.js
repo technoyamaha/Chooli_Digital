@@ -124,6 +124,17 @@ Comment.belongsTo(User, {
   as: "author",
 });
 
+// Page self associations
+Page.belongsTo(Page, {
+  foreignKey: "parent_id",
+  as: "parent",
+});
+
+Page.hasMany(Page, {
+  foreignKey: "parent_id",
+  as: "children",
+});
+
 // HomePage  Admin UI
 HomepageSection.hasMany(HomepageSectionField, {
   foreignKey: "section_id",
