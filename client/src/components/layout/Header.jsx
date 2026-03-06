@@ -14,6 +14,15 @@ const Header = ({
   const [isSticky, setIsSticky] = useState(false)
   const location = useLocation()
 
+  // Get logo URL - handle uploaded images
+  const getLogoUrl = () => {
+    if (!logo) return '/images/site-logo.svg'
+    if (logo.startsWith('/uploads/')) {
+      return `${import.meta.env.VITE_API_URL?.replace('/api', '') || 'http://localhost:5001'}${logo}`
+    }
+    return logo
+  }
+
   // Handle scroll for sticky header
   useEffect(() => {
     if (!stickyOnScroll) return
@@ -47,7 +56,7 @@ const Header = ({
           {/* Logo */}
           <div className="main-logo">
             <Link to="/">
-              <img src={logo} alt="logo" />
+              <img src={getLogoUrl()} alt="logo" />
             </Link>
           </div>
 
