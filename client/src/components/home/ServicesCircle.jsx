@@ -34,7 +34,7 @@ const ServicesCircle = ({ services }) => {
           console.log('⏳ Loading jQuery...')
           await new Promise((resolve, reject) => {
             const script = document.createElement('script')
-            script.src = 'chooli/js/jquery-3.7.1.min.js'
+            script.src = '/chooli/js/jquery-3.7.1.min.js'
             script.onload = () => {
               console.log('✅ jQuery loaded')
               resolve()
@@ -49,7 +49,7 @@ const ServicesCircle = ({ services }) => {
           console.log('⏳ Loading GSAP...')
           await new Promise((resolve, reject) => {
             const script = document.createElement('script')
-            script.src = 'chooli/js/gsap.min.js'
+            script.src = '/chooli/js/gsap.min.js'
             script.onload = () => {
               console.log('✅ GSAP loaded')
               resolve()
@@ -64,7 +64,7 @@ const ServicesCircle = ({ services }) => {
           console.log('⏳ Loading ScrollTrigger...')
           await new Promise((resolve, reject) => {
             const script = document.createElement('script')
-            script.src = 'chooli/js/ScrollTrigger.min.js'
+            script.src = '/chooli/js/ScrollTrigger.min.js'
             script.onload = () => {
               console.log('✅ ScrollTrigger loaded')
               resolve()
@@ -85,7 +85,7 @@ const ServicesCircle = ({ services }) => {
           console.log('⏳ Loading dz.smothscroll.init.js...')
           await new Promise((resolve, reject) => {
             const script = document.createElement('script')
-            script.src = 'chooli/js/dz.smothscroll.init.js'
+            script.src = '/chooli/js/dz.smothscroll.init.js'
             script.onload = () => {
               console.log('✅ Animation script loaded')
               resolve()
