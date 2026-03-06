@@ -18,6 +18,8 @@ import {
   Settings,
   SocialSettings,
 } from './pages/admin';
+import ServicesBuilder from './pages/admin/Services';
+
 import PostForm from './pages/admin/PostForm';
 import PageForm from './pages/admin/PageForm';
 import CategoryForm from './pages/admin/CategoryForm';
@@ -101,6 +103,8 @@ function App() {
             <Route path="users/edit/:id" element={<UserForm />} />
             {/* sourav 27-02-2026 */}
             <Route path="home" element={<Homepage />} />
+
+            <Route path="services" element={<ServicesBuilder />} />
 
            
 

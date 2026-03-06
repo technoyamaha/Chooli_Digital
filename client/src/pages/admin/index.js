@@ -10,3 +10,5 @@ export { default as Settings } from './Settings';
 export { default as Homepage } from "./Homepage";
 
 export { default as SocialSettings } from "./SocialSettings";
+
+export { default as Services } from "./Services";

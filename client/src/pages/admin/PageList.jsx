@@ -54,17 +54,22 @@ const handleEdit = (page) => {
     return;
   }
 
+  if (page.slug === "services") {
+    navigate("/admin/services");
+    return;
+  }
+
   // Otherwise normal page edit
   navigate(`/admin/pages/edit/${page.id}`);
 };
 
-  const handleDeleteClick = (page) => {
-    setDeleteModal({
-      isOpen: true,
-      pageId: page.id,
-      pageTitle: page.title,
-    });
-  };
+  // const handleDeleteClick = (page) => {
+  //   setDeleteModal({
+  //     isOpen: true,
+  //     pageId: page.id,
+  //     pageTitle: page.title,
+  //   });
+  // };
 
   const handleDeleteConfirm = async () => {
     try {

@@ -1,7 +1,7 @@
-const { Sequelize } = require('sequelize');
-const config = require('../config/database');
+const { Sequelize } = require("sequelize");
+const config = require("../config/database");
 
-const env = process.env.NODE_ENV || 'development';
+const env = process.env.NODE_ENV || "development";
 const dbConfig = config[env];
 
 // Initialize Sequelize
@@ -14,102 +14,126 @@ const sequelize = new Sequelize(
     port: dbConfig.port,
     dialect: dbConfig.dialect,
     logging: dbConfig.logging,
-    pool: dbConfig.pool
-  }
+    pool: dbConfig.pool,
+  },
 );
 
 // Import models
-const User = require('./User')(sequelize);
-const Post = require('./Post')(sequelize);
-const Page = require('./Page')(sequelize);
-const Category = require('./Category')(sequelize);
-const Tag = require('./Tag')(sequelize);
-const Comment = require('./Comment')(sequelize);
-const Setting = require('./Setting')(sequelize);
+const User = require("./User")(sequelize);
+const Post = require("./Post")(sequelize);
+const Page = require("./Page")(sequelize);
+const Category = require("./Category")(sequelize);
+const Tag = require("./Tag")(sequelize);
+const Comment = require("./Comment")(sequelize);
+const Setting = require("./Setting")(sequelize);
 // sourav
-const HomepageSection = require('./HomepageSection')(sequelize, Sequelize.DataTypes);
-const HomepageSectionField = require('./HomepageSectionField')(sequelize, Sequelize.DataTypes);
+const HomepageSection = require("./HomepageSection")(
+  sequelize,
+  Sequelize.DataTypes,
+);
+const HomepageSectionField = require("./HomepageSectionField")(
+  sequelize,
+  Sequelize.DataTypes,
+);
+const ServicesPageSection = require("./ServicesPageSection")(
+  sequelize,
+  Sequelize.DataTypes,
+);
+const ServicesPageSectionField = require("./ServicesPageSectionField")(
+  sequelize,
+  Sequelize.DataTypes,
+);
 
-const SocialLink = require('./SocialLink')(sequelize, Sequelize);
+const SocialLink = require("./SocialLink")(sequelize, Sequelize);
 
 // Define associations
 
 // User associations
 User.hasMany(Post, {
-  foreignKey: 'author_id',
-  as: 'posts'
+  foreignKey: "author_id",
+  as: "posts",
 });
 
 User.hasMany(Comment, {
-  foreignKey: 'user_id',
-  as: 'comments'
+  foreignKey: "user_id",
+  as: "comments",
 });
 
 // Post associations
 Post.belongsTo(User, {
-  foreignKey: 'author_id',
-  as: 'author'
+  foreignKey: "author_id",
+  as: "author",
 });
 
 Post.belongsToMany(Category, {
-  through: 'post_categories',
-  foreignKey: 'post_id',
-  otherKey: 'category_id',
-  as: 'categories',
-  timestamps: false
+  through: "post_categories",
+  foreignKey: "post_id",
+  otherKey: "category_id",
+  as: "categories",
+  timestamps: false,
 });
 
 Post.belongsToMany(Tag, {
-  through: 'post_tags',
-  foreignKey: 'post_id',
-  otherKey: 'tag_id',
-  as: 'tags',
-  timestamps: false
+  through: "post_tags",
+  foreignKey: "post_id",
+  otherKey: "tag_id",
+  as: "tags",
+  timestamps: false,
 });
 
 Post.hasMany(Comment, {
-  foreignKey: 'post_id',
-  as: 'comments'
+  foreignKey: "post_id",
+  as: "comments",
 });
 
 // Category associations
 Category.belongsToMany(Post, {
-  through: 'post_categories',
-  foreignKey: 'category_id',
-  otherKey: 'post_id',
-  as: 'posts',
-  timestamps: false
+  through: "post_categories",
+  foreignKey: "category_id",
+  otherKey: "post_id",
+  as: "posts",
+  timestamps: false,
 });
 
 // Tag associations
 Tag.belongsToMany(Post, {
-  through: 'post_tags',
-  foreignKey: 'tag_id',
-  otherKey: 'post_id',
-  as: 'posts',
-  timestamps: false
+  through: "post_tags",
+  foreignKey: "tag_id",
+  otherKey: "post_id",
+  as: "posts",
+  timestamps: false,
 });
 
 // Comment associations
 Comment.belongsTo(Post, {
-  foreignKey: 'post_id',
-  as: 'post'
+  foreignKey: "post_id",
+  as: "post",
 });
 
 Comment.belongsTo(User, {
-  foreignKey: 'user_id',
-  as: 'author'
+  foreignKey: "user_id",
+  as: "author",
 });
 
-
-// Theme Pages HomePage 
+// HomePage  Admin UI
 HomepageSection.hasMany(HomepageSectionField, {
   foreignKey: "section_id",
   as: "fields",
-  onDelete: "CASCADE"
+  onDelete: "CASCADE",
 });
 
 HomepageSectionField.belongsTo(HomepageSection, {
+  foreignKey: "section_id",
+});
+
+// Services Admin UI
+ServicesPageSection.hasMany(ServicesPageSectionField, {
+  foreignKey: "section_id",
+  as: "fields",
+  onDelete: "CASCADE",
+});
+
+ServicesPageSectionField.belongsTo(ServicesPageSection, {
   foreignKey: "section_id",
 });
 
@@ -124,7 +148,9 @@ module.exports = {
   Tag,
   Comment,
   Setting,
- HomepageSection,
-HomepageSectionField,
-  SocialLink,   
+  HomepageSection,
+  HomepageSectionField,
+  ServicesPageSection,
+  ServicesPageSectionField,
+  SocialLink,
 };
