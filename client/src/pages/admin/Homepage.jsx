@@ -19,7 +19,15 @@ const Homepage = () => {
     ],
   };
 
-  // 1st About Us
+  //  1st Banner Homepage Section
+   const [banner, setBanner] = useState({
+    banner_title: "",
+    banner_button_text: "",
+    banner_button_url: "",
+    banner_subheading: "",
+  });
+
+  // 2nd About Us
   const [about, setAbout] = useState({
     about_title: "",
     about_description: "",
@@ -28,7 +36,7 @@ const Homepage = () => {
     about_image: "",
   });
 
-  // 2nd section - Why Us
+  // 3rd section - Why Us
   const [whyus, setWhyus] = useState({
     whyus_title: "",
     whyus_description: "",
@@ -38,10 +46,10 @@ const Homepage = () => {
     whyus_strip4: "",
   });
 
-  // 3rd section - Services (dynamic)
+  // 4th section - Services (dynamic)
   const [services, setServices] = useState([]);
 
-  // 4th section - Let's Start With Us
+  // 5th section - Let's Start With Us
   const [startus, setStartus] = useState({
     startus_title: "",
     startus_description: "",
@@ -58,7 +66,18 @@ const Homepage = () => {
     const res = await homepageService.getHomepage();
     const sections = res.data.data;
 
-    // 1st  ABOUT section
+
+     // 1st Banner section 
+    const bannerSection = sections.find((s) => s.section_key === "banner");
+    if (bannerSection) {
+      const fields = {};
+      bannerSection.fields.forEach((f) => {
+        fields[f.field_key] = f.field_value;
+      });
+      setBanner((prev) => ({ ...prev, ...fields }));
+    }
+
+    // 2nd  ABOUT section
     const aboutSection = sections.find(
       (s) => s.section_key === "about_section",
     );
@@ -72,7 +91,7 @@ const Homepage = () => {
       setAbout((prev) => ({ ...prev, ...fields }));
     }
 
-    // 2nd whyusSection Section
+    // 3rd whyusSection Section
     const whyusSection = sections.find(
       (s) => s.section_key === "whyus_section",
     );
@@ -86,7 +105,7 @@ const Homepage = () => {
       setWhyus((prev) => ({ ...prev, ...fields }));
     }
 
-    // 3rd Services Section
+    // 4th Services Section
     const servicesSection = sections.find(
       (s) => s.section_key === "services_section",
     );
@@ -124,6 +143,14 @@ const Homepage = () => {
     }
   };
 
+  
+  const handleChange = (key, value) => {
+    setBanner((prev) => ({
+      ...prev,
+      [key]: value,
+    }));
+  };
+
   const handleSubmit = async () => {
     setLoading(true);
 
@@ -138,6 +165,7 @@ const Homepage = () => {
     });
 
     await homepageService.saveHomepage({
+      banner,
       about_section: about,
       whyus_section: whyus,
       services_section: servicesData,
@@ -166,7 +194,6 @@ const Homepage = () => {
   };
 
   // END HERE ---- >> New Method to handle services
-
   return (
     <div className={styles.container}>
       <div className={styles.header}>
@@ -176,9 +203,74 @@ const Homepage = () => {
         </button>
       </div>
 
-      {/* 1st About Section */}
+      {/* 1st Banner Section */}
       <div className={styles.sectionCard}>
-        <h3>Section 1 — About / SEO Section</h3>
+        <h3>Section 1 — Banner</h3>
+
+        <div className={styles.grid}>
+          {/* LEFT SIDE */}
+
+          <div>
+            <div className={styles.formGroup}>
+              <label>Banner Title</label>
+
+              <input
+                type="text"
+                value={banner.banner_title}
+                onChange={(e) =>
+                  handleChange("banner_title", e.target.value)
+                }
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Banner Button Text</label>
+
+              <input
+                type="text"
+                value={banner.banner_button_text}
+                onChange={(e) =>
+                  handleChange("banner_button_text", e.target.value)
+                }
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Banner Button URL</label>
+
+              <input
+                type="text"
+                placeholder="/contact or https://example.com"
+                value={banner.banner_button_url || ""}
+                onChange={(e) =>
+                  handleChange("banner_button_url", e.target.value)
+                }
+              />
+            </div>
+          </div>
+
+          {/* RIGHT SIDE */}
+
+          <div>
+            <div className={styles.formGroup}>
+              <label>Banner SubHeading</label>
+
+              <ReactQuill
+                theme="snow"
+                value={banner.banner_subheading}
+                onChange={(value) =>
+                  handleChange("banner_subheading", value)
+                }
+                modules={quillModules}
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* 2nd About Section */}
+      <div className={styles.sectionCard}>
+        <h3>Section 2 — About / SEO Section</h3>
 
         <div className={styles.grid}>
           {/* LEFT IMAGE */}
@@ -281,9 +373,9 @@ const Homepage = () => {
         </div>
       </div>
 
-      {/* 2nd Why Us Section */}
+      {/* 3rd Why Us Section */}
       <div className={styles.sectionCard}>
-        <h3>Section 2 — Why Us</h3>
+        <h3>Section 3 — Why Us</h3>
 
         <div className={styles.grid}>
           {/* LEFT CONTENT */}
@@ -380,10 +472,10 @@ const Homepage = () => {
         </div>
       </div>
 
-      {/* 3rd Services Section */}
+      {/* 4th Services Section */}
       <div className={styles.sectionCard}>
         <div className={styles.headerRow}>
-          <h3>Section 3 — Services</h3>
+          <h3>Section 4 — Services</h3>
 
           <button onClick={addService} className={styles.addBtn}>
             + Add Service
@@ -432,9 +524,9 @@ const Homepage = () => {
         ))}
       </div>
 
-      {/* 4th Start With Us Section */}
+      {/* 5th Start With Us Section */}
       <div className={styles.sectionCard}>
-        <h3>Section 4 — Let's Start With Us</h3>
+        <h3>Section 5 — Let's Start With Us</h3>
 
         <div className={styles.grid}>
           <div>
