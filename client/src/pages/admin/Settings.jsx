@@ -227,7 +227,7 @@ const Settings = () => {
       <form onSubmit={handleSubmit} className={styles.form}>
         <div className={styles.formContent}>
           <hr />
-          <h2>Branding</h2>
+          <h2>Branding For All Pages</h2>
           <div className={styles.rowGrid}>
             {/* WEBSITE LOGO */}
             <div className={styles.formGroup}>
@@ -255,7 +255,7 @@ const Settings = () => {
 
             {/* HOMEPAGE BANNER */}
             <div className={styles.formGroup}>
-              <label>Homepage Banner</label>
+              <label>Banner</label>
 
               <input
                 type="file"
