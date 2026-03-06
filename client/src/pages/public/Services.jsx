@@ -1,14 +1,48 @@
-import { useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import { useOutletContext } from 'react-router-dom'
+import api from '../../services/api'
+import Loading from '../../components/common/Loading'
 
 const Services = () => {
   const { setBannerTitle } = useOutletContext() || {}
+  const [servicesData, setServicesData] = useState(null)
+  const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    if (setBannerTitle) {
+    fetchServicesData()
+  }, [])
+
+  const fetchServicesData = async () => {
+    try {
+      setLoading(true)
+      const response = await api.get('/services-page')
+      setServicesData(response.data)
+      
+      // Set banner title from API if available
+      if (setBannerTitle && response.data?.page_title) {
+        setBannerTitle(response.data.page_title)
+      }
+    } catch (err) {
+      console.error('Error fetching services data:', err)
+      // Set default banner title on error
+      if (setBannerTitle) {
+        setBannerTitle('SEO Service')
+      }
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  useEffect(() => {
+    // Set default banner title if no API data
+    if (setBannerTitle && !servicesData) {
       setBannerTitle('SEO Service')
     }
-  }, [setBannerTitle])
+  }, [setBannerTitle, servicesData])
+
+  if (loading) {
+    return <Loading />
+  }
 
   return (
     <>
