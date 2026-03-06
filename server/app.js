@@ -14,6 +14,7 @@ const settingRoutes = require('./routes/settingRoutes');
 const socialRoutes = require('./routes/socialRoutes');
 const dashboardRoutes = require('./routes/dashboardRoutes');
 const publicRoutes = require('./routes/publicRoutes');
+const servicesPageRoutes = require("./routes/servicesPageRoutes");
 
 // sourav
 const homepageRoutes = require("./routes/homepageRoutes");
@@ -58,6 +59,7 @@ app.use('/api/dashboard', dashboardRoutes);
 app.use('/api/homepage', homepageRoutes);
 app.use('/api/upload', uploadRoutes);
 app.use('/api/social-links', socialRoutes);
+app.use("/api/services-page", servicesPageRoutes);
 
 // Health check route
 app.get('/api/health', (req, res) => {
