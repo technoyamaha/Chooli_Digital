@@ -62,18 +62,16 @@ const handleEdit = (page) => {
     navigate("/admin/about-us");
     return;
   }
+  // If web-development page → go to Web-development builder
+  if (page.slug === "web-development") {
+  navigate("/admin/web-development");
+  return;
+}
   // Otherwise normal page edit
   navigate(`/admin/pages/edit/${page.id}`);
 };
 
-  // const handleDeleteClick = (page) => {
-  //   setDeleteModal({
-  //     isOpen: true,
-  //     pageId: page.id,
-  //     pageTitle: page.title,
-  //   });
-  // };
-
+  
   const handleDeleteConfirm = async () => {
     try {
       setDeleting(true);
