@@ -15,11 +15,38 @@ const Homepage = () => {
     toolbar: [
       [{ header: [1, 2, 3, false] }],
       ["bold", "italic", "underline", "strike"],
+      [
+        { color: ["#F07027", "#000000", "#FFFFFF"] },
+        { background: ["#F07027", "#000000", "#FFFFFF"] },
+      ],
       [{ list: "ordered" }, { list: "bullet" }],
       ["link", "image"],
       ["clean"],
     ],
   };
+
+  const quillTitleModules = {
+    toolbar: [
+      [{ header: [1, 2, false] }],
+      ["bold", "italic", "underline"],
+      [{ color: ["#F07027", "#000000", "#FFFFFF"] }],
+      ["clean"],
+    ],
+  };
+
+  const quillFormats = [
+    "header",
+    "bold",
+    "italic",
+    "underline",
+    "strike",
+    "color",
+    "background",
+    "list",
+    "bullet",
+    "link",
+    "image",
+  ];
 
   // For the Alert
   const [alert, setAlert] = useState({
@@ -283,13 +310,15 @@ const Homepage = () => {
           {/* LEFT SIDE */}
 
           <div>
-            <div className={styles.formGroup}>
+            <div className={`${styles.formGroup} ${styles.titleEditor}`}>
               <label>Banner Title</label>
 
-              <input
-                type="text"
+              <ReactQuill
+                theme="snow"
                 value={banner.banner_title}
-                onChange={(e) => handleChange("banner_title", e.target.value)}
+                onChange={(value) => handleChange("banner_title", value)}
+                formats={quillFormats}
+                modules={quillTitleModules}
               />
             </div>
 
@@ -379,17 +408,20 @@ const Homepage = () => {
 
           {/* RIGHT CONTENT */}
           <div>
-            <div className={styles.formGroup}>
+            <div className={`${styles.formGroup} ${styles.titleEditor}`}>
               <label>Section Title</label>
-              <input
-                type="text"
+
+              <ReactQuill
+                theme="snow"
                 value={about.about_title}
-                onChange={(e) =>
+                onChange={(value) =>
                   setAbout((prev) => ({
                     ...prev,
-                    about_title: e.target.value,
+                    about_title: value,
                   }))
                 }
+                formats={quillFormats}
+                modules={quillTitleModules}
               />
             </div>
 
@@ -448,17 +480,20 @@ const Homepage = () => {
         <div className={styles.grid}>
           {/* LEFT CONTENT */}
           <div>
-            <div className={styles.formGroup}>
+            <div className={`${styles.formGroup} ${styles.titleEditor}`}>
               <label>Section Title</label>
-              <input
-                type="text"
+
+              <ReactQuill
+                theme="snow"
                 value={whyus.whyus_title}
-                onChange={(e) =>
+                onChange={(value) =>
                   setWhyus((prev) => ({
                     ...prev,
-                    whyus_title: e.target.value,
+                    whyus_title: value,
                   }))
                 }
+                formats={quillFormats}
+                modules={quillTitleModules}
               />
             </div>
 
@@ -584,11 +619,15 @@ const Homepage = () => {
               )}
             </div>
 
-            <div className={styles.formGroup}>
+            <div className={`${styles.formGroup} ${styles.titleEditor}`}>
               <label>Service Title</label>
-              <input
+
+              <ReactQuill
+                theme="snow"
                 value={service.title}
-                onChange={(e) => updateService(index, "title", e.target.value)}
+                onChange={(value) => updateService(index, "title", value)}
+                formats={quillFormats}
+                modules={quillTitleModules}
               />
             </div>
 
@@ -642,17 +681,20 @@ const Homepage = () => {
 
         <div className={styles.grid}>
           <div>
-            <div className={styles.formGroup}>
+            <div className={`${styles.formGroup} ${styles.titleEditor}`}>
               <label>Title</label>
-              <input
-                type="text"
+
+              <ReactQuill
+                theme="snow"
                 value={startus.startus_title}
-                onChange={(e) =>
+                onChange={(value) =>
                   setStartus((prev) => ({
                     ...prev,
-                    startus_title: e.target.value,
+                    startus_title: value,
                   }))
                 }
+                formats={quillFormats}
+                modules={quillTitleModules}
               />
             </div>
 
@@ -712,17 +754,20 @@ const Homepage = () => {
 
         <div className={styles.grid}>
           <div>
-            <div className={styles.formGroup}>
+            <div className={`${styles.formGroup} ${styles.titleEditor}`}>
               <label>Contact Title</label>
-              <input
-                type="text"
+
+              <ReactQuill
+                theme="snow"
                 value={contactInfo.contact_title}
-                onChange={(e) =>
+                onChange={(value) =>
                   setContactInfo((prev) => ({
                     ...prev,
-                    contact_title: e.target.value,
+                    contact_title: value,
                   }))
                 }
+                formats={quillFormats}
+                modules={quillTitleModules}
               />
             </div>
 
@@ -753,7 +798,6 @@ const Homepage = () => {
                 }
               />
             </div> */}
-            
           </div>
 
           <div>
