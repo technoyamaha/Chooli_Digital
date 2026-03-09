@@ -19,76 +19,130 @@ const ServiceDetail = () => {
   const fetchServiceData = async () => {
     try {
       setLoading(true);
-      // TODO: Replace with actual API endpoint when ready
-      // const response = await api.get(`/service-detail/${slug}`);
-      // setServiceData(response.data);
+      setError(null);
       
-      // For now, using static data
-      setServiceData({
-        title: 'Web Development',
-        metaDescription: 'Expert web development and website design services in Louisville',
-        hero: {
-          title: 'Web Development',
-          image: getAssetPath('/images/chooli/main-banner-01.png')
-        },
+      // Fetch service detail from API
+      const response = await api.get(`/services/${slug}`);
+      const apiData = response.data.data;
+      
+      // Helper to get section by key
+      const getSection = (sectionKey) => {
+        return apiData?.find(section => section.section_key === sectionKey);
+      };
+      
+      // Helper to get field value
+      const getFieldValue = (section, fieldKey) => {
+        const field = section?.fields?.find(f => f.field_key === fieldKey);
+        return field?.field_value || '';
+      };
+      
+      // Helper to get image URL
+      const getImageUrl = (imageValue) => {
+        if (!imageValue || imageValue.trim() === '') return null;
+        if (imageValue.startsWith('blob:')) return imageValue;
+        if (imageValue.startsWith('/uploads/')) {
+          const baseUrl = import.meta.env.VITE_API_URL?.replace('/api', '') || 'http://localhost:5001';
+          return `${baseUrl}${imageValue}`;
+        }
+        return imageValue;
+      };
+      
+      // Get sections
+      const bannerSection = getSection('web_development_page_banner');
+      const heroSection = getSection('web_development_hero_section');
+      const whyChooseSection = getSection('web_development_why_choose_section');
+      const servicesGridSection = getSection('web_development_services_grid_section');
+      const benefitsSection = getSection('web_development_benefits_section');
+      const ctaSection = getSection('web_development_cta_section');
+      
+      // Build service data object
+      const serviceData = {
+        title: getFieldValue(bannerSection, 'page_title') || 'Web Development',
+        metaDescription: getFieldValue(heroSection, 'section_title') || '',
         intro: {
-          heading: '<span class="orange">Web Development &</span> Website Design in Louisville | Custom Websites by <span class="orange">Chooli Digital Marketing</span>',
-          subheading: 'Why Choose <span class="orange">Chooli Digital Marketing</span> for Website Design in Louisville?',
-          description: 'Looking for expert web development and website design services in Louisville? At Chooli Digital Marketing, we specialize in creating custom websites that not only look stunning but are built to drive conversions and grow your business.',
-          image: getAssetPath('/images/chooli/seo-service-img.png'),
+          heading: getFieldValue(heroSection, 'section_title') || '',
+          subheading: getFieldValue(whyChooseSection, 'section_title') || '',
+          description: getFieldValue(whyChooseSection, 'section_description') || '',
+          image: getImageUrl(getFieldValue(whyChooseSection, 'section_image')) || getAssetPath('/images/chooli/seo-service-img.png'),
           features: [
             {
-              title: 'Custom Website Design',
-              description: 'Your website is often the first impression potential customers have of your business. Our team of web designers creates custom websites tailored to your brand.'
+              title: getFieldValue(whyChooseSection, 'card_1_title'),
+              description: getFieldValue(whyChooseSection, 'card_1_description')
             },
             {
-              title: 'Transparent Web Development Process',
-              description: 'We believe in full transparency throughout the web development process. You\'ll be involved at every step, from initial concept discussions to the final launch.'
+              title: getFieldValue(whyChooseSection, 'card_3_title'),
+              description: getFieldValue(whyChooseSection, 'card_3_description')
             },
             {
-              title: 'SEO-Friendly Web Development',
-              description: 'At Chooli Digital Marketing, we build websites with SEO best practices from the ground up.',
-              list: [
-                { label: 'Fast Loading Times', text: 'Speed is crucial for both user experience and SEO.' },
-                { label: 'Mobile Responsiveness', text: 'We design sites that are fully responsive and optimized for mobile.' },
-                { label: 'Optimized Code & Structure', text: 'Clean code helps search engines crawl and index your site.' }
-              ]
+              title: getFieldValue(whyChooseSection, 'card_2_title'),
+              description: getFieldValue(whyChooseSection, 'card_2_description')
             }
-          ]
+          ].filter(f => f.title && f.title.trim())
         },
         services: {
-          heading: '<span class="orange">Full-</span>Service Web <span class="orange">Development</span>',
-          description: 'From concept to launch, our web development team handles every aspect of your project.',
+          heading: getFieldValue(servicesGridSection, 'section_title') || '',
+          description: getFieldValue(servicesGridSection, 'section_description') || '',
           items: [
-            { title: 'Responsive Design', description: 'Your website will adapt to any device, ensuring a seamless experience.' },
-            { title: 'CMS Integration', description: 'We build websites using popular content management systems like WordPress.' },
-            { title: 'eCommerce Solutions', description: 'We develop eCommerce websites that are secure, scalable, and optimized.' },
-            { title: 'Custom Functionality', description: 'Need specific features? We can build tailored solutions.' }
-          ]
+            {
+              title: getFieldValue(servicesGridSection, 'card_1_title'),
+              description: getFieldValue(servicesGridSection, 'card_1_description')
+            },
+            {
+              title: getFieldValue(servicesGridSection, 'card_2_title'),
+              description: getFieldValue(servicesGridSection, 'card_2_description')
+            },
+            {
+              title: getFieldValue(servicesGridSection, 'card_3_title'),
+              description: getFieldValue(servicesGridSection, 'card_3_description')
+            },
+            {
+              title: getFieldValue(servicesGridSection, 'card_4_title'),
+              description: getFieldValue(servicesGridSection, 'card_4_description')
+            }
+          ].filter(item => item.title && item.title.trim())
         },
         benefits: {
-          heading: '<span class="orange">How Our Web Design</span> & Development Services Benefit <span class="orange">Your Louisville Business</span>',
+          heading: getFieldValue(benefitsSection, 'section_title') || '',
           items: [
-            { title: 'Increase Conversions with User-Friendly Design', description: 'A well-designed, professional site builds trust and credibility with your audience.' },
-            { title: 'Build Credibility with a Professional Website', description: 'We specialize in local SEO to ensure your website is optimized for searches within Louisville.' },
-            { title: 'Improve Local Visibility', description: 'We offer ongoing website maintenance and support to ensure it remains secure and up-to-date.' },
-            { title: 'Ongoing Website Support & Maintenance', description: 'Let\'s create a website that not only looks great but drives results.' }
-          ]
+            {
+              title: getFieldValue(benefitsSection, 'card_1_title'),
+              description: getFieldValue(benefitsSection, 'card_1_description')
+            },
+            {
+              title: getFieldValue(benefitsSection, 'card_2_title'),
+              description: getFieldValue(benefitsSection, 'card_2_description')
+            },
+            {
+              title: getFieldValue(benefitsSection, 'card_3_title'),
+              description: getFieldValue(benefitsSection, 'card_3_description')
+            },
+            {
+              title: getFieldValue(benefitsSection, 'card_4_title'),
+              description: getFieldValue(benefitsSection, 'card_4_description')
+            }
+          ].filter(item => item.title && item.title.trim())
         },
         cta: {
-          heading: 'Ready for a Custom Website That Grows Your Business?',
-          description: 'If you\'re ready to elevate your online presence with a custom website, contact Chooli Digital Marketing today.',
-          buttonText: 'Get Started',
-          buttonUrl: '/contact'
+          heading: getFieldValue(ctaSection, 'section_title') || '',
+          description: getFieldValue(ctaSection, 'section_description') || '',
+          buttonText: getFieldValue(ctaSection, 'button_text') || 'Get Started',
+          buttonUrl: getFieldValue(ctaSection, 'button_url') || '/contact'
         }
-      });
+      };
       
-      if (setBannerTitle) {
-        setBannerTitle('Web Development');
+      setServiceData(serviceData);
+      
+      // Set banner title
+      if (setBannerTitle && serviceData.title) {
+        setBannerTitle(serviceData.title);
       }
     } catch (err) {
       console.error('Error fetching service data:', err);
-      setError('Failed to load service details');
+      if (err.response?.status === 404) {
+        setError('Service not found');
+      } else {
+        setError('Failed to load service details');
+      }
     } finally {
       setLoading(false);
     }
@@ -121,7 +175,7 @@ const ServiceDetail = () => {
             </div>
             <div className="ryt-content-td">
               <h2 className="sub-h2" dangerouslySetInnerHTML={{ __html: serviceData.intro.subheading }} />
-              <p className="disc">{serviceData.intro.description}</p>
+              <div className="disc" dangerouslySetInnerHTML={{ __html: serviceData.intro.description }} />
             </div>
           </div>
 
@@ -130,7 +184,7 @@ const ServiceDetail = () => {
               {serviceData.intro.features.slice(0, 2).map((feature, index) => (
                 <div key={index} className="why-choose-ppc-box white-box">
                   <h4>{feature.title}</h4>
-                  <p className="disc">{feature.description}</p>
+                  <div className="disc" dangerouslySetInnerHTML={{ __html: feature.description }} />
                 </div>
               ))}
             </div>
@@ -138,24 +192,10 @@ const ServiceDetail = () => {
               {serviceData.intro.features.slice(2).map((feature, index) => (
                 <div key={index} className="why-choose-ppc-box white-box">
                   <h4>{feature.title}</h4>
-                  <p className="disc">{feature.description}</p>
-                  {feature.list && (
-                    <ul className="seo-benefits-list">
-                      {feature.list.map((item, idx) => (
-                        <li key={idx}>
-                          <span className="tick-icon">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                              <rect width="24" height="24" rx="12" fill="#31A347" />
-                              <path d="M7.47656 12.0468L10.3325 14.9027C10.3749 14.9451 10.4324 14.9689 10.4923 14.9689C10.5523 14.9689 10.6098 14.9451 10.6522 14.9027L16.5239 9.03101" stroke="white" strokeWidth="1.2" />
-                            </svg>
-                          </span>
-                          <span className="list-text">
-                            <strong>{item.label}:</strong> {item.text}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
+                  <div 
+                    className="disc seo-benefits-wrapper" 
+                    dangerouslySetInnerHTML={{ __html: feature.description }} 
+                  />
                 </div>
               ))}
             </div>
@@ -168,13 +208,13 @@ const ServiceDetail = () => {
         <div className="container">
           <div className="heading-wrapper text-center heading-container-sm">
             <h2 className="sub-h2" dangerouslySetInnerHTML={{ __html: serviceData.services.heading }} />
-            <p className="disc">{serviceData.services.description}</p>
+            <div className="disc" dangerouslySetInnerHTML={{ __html: serviceData.services.description }} />
           </div>
           <div className="why-choose-ppc-box-wrapper web-development-services-box-wrapper">
             {serviceData.services.items.map((item, index) => (
               <div key={index} className="why-choose-ppc-box white-box">
                 <h4>{item.title}</h4>
-                <p className="disc">{item.description}</p>
+                <div className="disc" dangerouslySetInnerHTML={{ __html: item.description }} />
               </div>
             ))}
           </div>
@@ -194,7 +234,7 @@ const ServiceDetail = () => {
             {serviceData.benefits.items.map((item, index) => (
               <div key={index} className="why-choose-ppc-box web-development-benefits-box white-box">
                 <h4>{item.title}</h4>
-                <p className="disc">{item.description}</p>
+                <div className="disc" dangerouslySetInnerHTML={{ __html: item.description }} />
               </div>
             ))}
           </div>
@@ -210,7 +250,7 @@ const ServiceDetail = () => {
                 <h2 className="sub-h2">{serviceData.cta.heading}</h2>
               </div>
               <div className="rank-higher-content rank-block">
-                <p className="disc">{serviceData.cta.description}</p>
+                <div className="disc" dangerouslySetInnerHTML={{ __html: serviceData.cta.description }} />
               </div>
             </div>
 

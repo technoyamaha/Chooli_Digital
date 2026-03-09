@@ -150,7 +150,7 @@ const PublicLayout = () => {
     } else if (location.pathname.startsWith('/post/')) {
       // Use dynamic title and image from child component if available
       return {
-        title: dynamicBannerTitle || 'Blog Post',
+        title: dynamicBannerTitle !== null ? dynamicBannerTitle : 'Blog Post',
         description: '',
         backgroundImage: dynamicBannerImage || bannerImage,
         showCta: false
