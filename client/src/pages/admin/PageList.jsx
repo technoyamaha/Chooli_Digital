@@ -1,23 +1,27 @@
-import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import pageService from '../../services/pageService';
-import Button from '../../components/common/Button';
-import Alert from '../../components/common/Alert';
-import Modal from '../../components/common/Modal';
-import Loading from '../../components/common/Loading';
-import styles from './PageList.module.css';
+import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import pageService from "../../services/pageService";
+import Button from "../../components/common/Button";
+import Alert from "../../components/common/Alert";
+import Modal from "../../components/common/Modal";
+import Loading from "../../components/common/Loading";
+import styles from "./PageList.module.css";
 
 const PageList = () => {
   const navigate = useNavigate();
   const [pages, setPages] = useState([]);
   const [loading, setLoading] = useState(true);
   const [deleting, setDeleting] = useState(false);
-  const [error, setError] = useState('');
-  const [success, setSuccess] = useState('');
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
-  const [statusFilter, setStatusFilter] = useState('all');
-  const [deleteModal, setDeleteModal] = useState({ isOpen: false, pageId: null, pageTitle: '' });
+  const [statusFilter, setStatusFilter] = useState("all");
+  const [deleteModal, setDeleteModal] = useState({
+    isOpen: false,
+    pageId: null,
+    pageTitle: "",
+  });
 
   useEffect(() => {
     fetchPages();
@@ -26,13 +30,13 @@ const PageList = () => {
   const fetchPages = async () => {
     try {
       setLoading(true);
-      setError('');
+      setError("");
       const params = {
         page: currentPage,
         limit: 10,
       };
-      
-      if (statusFilter !== 'all') {
+
+      if (statusFilter !== "all") {
         params.status = statusFilter;
       }
 
@@ -40,62 +44,70 @@ const PageList = () => {
       setPages(data.pages || []);
       setTotalPages(data.totalPages || 1);
     } catch (err) {
-      setError(err.response?.data?.message || 'Failed to fetch pages');
+      setError(err.response?.data?.message || "Failed to fetch pages");
     } finally {
       setLoading(false);
     }
   };
 
-const handleEdit = (page) => {
-  // If homepage → go to homepage builder
-  if (page.slug === "homepage") {
-    navigate("/admin/home");
-    return;
-  }
-   // If service page → go to services builder
-  if (page.slug === "services") {
-    navigate("/admin/services");
-    return;
-  }
-  // If about-us page → go to About-Us builder
-  if (page.slug === "about-us") {
-    navigate("/admin/about-us");
-    return;
-  }
-  // If web-development page → go to Web-development builder
-  if (page.slug === "web-development") {
-  navigate("/admin/web-development");
-  return;
-}
-  // Otherwise normal page edit
-  navigate(`/admin/pages/edit/${page.id}`);
-};
+  const handleEdit = (page) => {
+    // If homepage → go to homepage builder
+    if (page.slug === "homepage") {
+      navigate("/admin/home");
+      return;
+    }
+    // If service page → go to services builder
+    if (page.slug === "services") {
+      navigate("/admin/services");
+      return;
+    }
+    // If about-us page → go to About-Us builder
+    if (page.slug === "about-us") {
+      navigate("/admin/about-us");
+      return;
+    }
 
-  
+    // If service child page → go to its builder
+    if (page.template === "service") {
+      if (page.slug === "web-development") {
+        navigate("/admin/web-development");
+        return;
+      }
+
+      if (page.slug === "pay-per-click") {
+        navigate("/admin/pay-per-click");
+        return;
+      }
+    }
+
+    // Otherwise normal page edit
+    navigate(`/admin/pages/edit/${page.id}`);
+  };
+
   const handleDeleteConfirm = async () => {
     try {
       setDeleting(true);
       await pageService.deletePage(deleteModal.pageId);
-      setSuccess('Page deleted successfully');
-      setDeleteModal({ isOpen: false, pageId: null, pageTitle: '' });
+      setSuccess("Page deleted successfully");
+      setDeleteModal({ isOpen: false, pageId: null, pageTitle: "" });
       fetchPages();
     } catch (err) {
-      setError(err.response?.data?.message || 'Failed to delete page');
-      setDeleteModal({ isOpen: false, pageId: null, pageTitle: '' });
+      setError(err.response?.data?.message || "Failed to delete page");
+      setDeleteModal({ isOpen: false, pageId: null, pageTitle: "" });
     } finally {
       setDeleting(false);
     }
   };
 
   const handleDeleteCancel = () => {
-    setDeleteModal({ isOpen: false, pageId: null, pageTitle: '' });
+    setDeleteModal({ isOpen: false, pageId: null, pageTitle: "" });
   };
 
   const formatDate = (dateString) => {
-    return new Date(dateString).toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric',
+    return new Date(dateString).toLocaleDateString("en-US", {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
     });
   };
 
@@ -112,13 +124,23 @@ const handleEdit = (page) => {
     <div className={styles.pageList}>
       <div className={styles.header}>
         <h1>Pages</h1>
-        <Button onClick={() => navigate('/admin/pages/new')}>
+        <Button onClick={() => navigate("/admin/pages/new")}>
           Create New Page
         </Button>
       </div>
 
-      {error && <Alert type="error" message={error} onClose={() => setError('')} />}
-      {success && <Alert type="success" message={success} onClose={() => setSuccess('')} autoClose={true} duration={3000} />}
+      {error && (
+        <Alert type="error" message={error} onClose={() => setError("")} />
+      )}
+      {success && (
+        <Alert
+          type="success"
+          message={success}
+          onClose={() => setSuccess("")}
+          autoClose={true}
+          duration={3000}
+        />
+      )}
 
       <div className={styles.filters}>
         <div className={styles.filterGroup}>
@@ -142,7 +164,7 @@ const handleEdit = (page) => {
       {pages.length === 0 ? (
         <div className={styles.emptyState}>
           <p>No pages found. Create your first page to get started!</p>
-          <Button onClick={() => navigate('/admin/pages/new')}>
+          <Button onClick={() => navigate("/admin/pages/new")}>
             Create New Page
           </Button>
         </div>
@@ -168,13 +190,21 @@ const handleEdit = (page) => {
                       <div className={styles.slug}>/{page.slug}</div>
                     </td>
                     <td>
-                      <span className={`${styles.badge} ${styles[page.status]}`}>
+                      <span
+                        className={`${styles.badge} ${styles[page.status]}`}
+                      >
                         {page.status}
                       </span>
                     </td>
                     <td>
-                      <span className={`${styles.badge} ${styles.menuLocation}`}>
-                        {page.menuLocation === 'header' ? 'Header' : page.menuLocation === 'footer' ? 'Footer' : 'None'}
+                      <span
+                        className={`${styles.badge} ${styles.menuLocation}`}
+                      >
+                        {page.menuLocation === "header"
+                          ? "Header"
+                          : page.menuLocation === "footer"
+                            ? "Footer"
+                            : "None"}
                       </span>
                     </td>
                     <td>{formatDate(page.createdAt)}</td>
@@ -215,7 +245,9 @@ const handleEdit = (page) => {
               </span>
               <Button
                 variant="secondary"
-                onClick={() => setCurrentPage((prev) => Math.min(totalPages, prev + 1))}
+                onClick={() =>
+                  setCurrentPage((prev) => Math.min(totalPages, prev + 1))
+                }
                 disabled={currentPage === totalPages}
               >
                 Next
@@ -233,11 +265,19 @@ const handleEdit = (page) => {
         <p>Are you sure you want to delete "{deleteModal.pageTitle}"?</p>
         <p>This action cannot be undone.</p>
         <div className={styles.modalActions}>
-          <Button variant="secondary" onClick={handleDeleteCancel} disabled={deleting}>
+          <Button
+            variant="secondary"
+            onClick={handleDeleteCancel}
+            disabled={deleting}
+          >
             Cancel
           </Button>
-          <Button variant="danger" onClick={handleDeleteConfirm} disabled={deleting}>
-            {deleting ? 'Deleting...' : 'Delete'}
+          <Button
+            variant="danger"
+            onClick={handleDeleteConfirm}
+            disabled={deleting}
+          >
+            {deleting ? "Deleting..." : "Delete"}
           </Button>
         </div>
       </Modal>

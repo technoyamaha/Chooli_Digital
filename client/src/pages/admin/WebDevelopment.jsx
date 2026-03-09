@@ -2,7 +2,10 @@ import React, { useEffect, useState } from "react";
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
 import styles from "./WebDevelopment.module.css";
-import webDevelopmentPageService from "../../services/webDevelopmentPageService";
+// import webDevelopmentPageService from "../../services/webDevelopmentPageService";
+
+import serviceChildPageService from "../../services/serviceChildPageService";
+
 import uploadService from "../../services/uploadService";
 
 import Alert from "../../components/common/Alert";
@@ -90,7 +93,8 @@ const WebDevelopment = () => {
 
   const fetchWebDevelopmentPage = async () => {
     try {
-      const res = await webDevelopmentPageService.getWebDevelopmentPage();
+      // const res = await webDevelopmentPageService.getWebDevelopmentPage();
+      const res = await serviceChildPageService.getServicePage("web-development");
       const sections = res.data.data;
 
       const bannerSection = sections.find(
@@ -286,7 +290,8 @@ const WebDevelopment = () => {
         },
       };
 
-      await webDevelopmentPageService.saveWebDevelopmentPage(payload);
+      // await webDevelopmentPageService.saveWebDevelopmentPage(payload);
+      await serviceChildPageService.saveServicePage("web-development", payload);
 
       setAlert({
         show: true,
@@ -298,7 +303,7 @@ const WebDevelopment = () => {
       console.error("Save failed:", error);
       setAlert({
         show: false,
-        type: "success",
+        type: "error",
         message: "Failed to save Web Development Page",
       });
 
