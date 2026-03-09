@@ -355,7 +355,7 @@ const PageForm = () => {
           <div className={styles.sidebarSection}>
             <h3>Template</h3>
 
-            {/* <div className={styles.formGroup}>
+            <div className={styles.formGroup}>
               <label htmlFor="template">Page Template</label>
               <Select
                 id="template"
@@ -371,7 +371,7 @@ const PageForm = () => {
                 Select what type of page this is so the frontend can render it
                 correctly.
               </small>
-            </div> */}
+            </div>
 
             {/* NEW */}
 
