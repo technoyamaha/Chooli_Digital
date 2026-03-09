@@ -34,6 +34,17 @@ module.exports = (sequelize) => {
         defaultValue: "default",
         field: "active_theme",
       },
+      
+      contactPhone: {
+        type: DataTypes.STRING(50),
+        allowNull: true,
+        field: "contact_phone",
+      },
+      contactEmail: {
+        type: DataTypes.STRING(150),
+        allowNull: true,
+        field: "contact_email",
+      },
       bannerImage: {
         type: DataTypes.STRING,
         allowNull: true,

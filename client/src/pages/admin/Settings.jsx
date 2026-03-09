@@ -25,7 +25,8 @@ const Settings = () => {
     siteButtonText: "",
     siteButtonUrl: "",
     activeTheme: "default",
-   
+    contactPhone: "",
+    contactEmail: "",
     bannerImage: "",
     logoImage: "",
   });
@@ -74,6 +75,8 @@ const Settings = () => {
           activeTheme: data.settings.activeTheme || "default",
           bannerImage: data.settings.bannerImage || "",
           logoImage: data.settings.logoImage || "",
+          contactPhone: data.settings.contactPhone || "",
+          contactEmail: data.settings.contactEmail || "",
         });
       }
     } catch (err) {
@@ -165,6 +168,8 @@ const Settings = () => {
         activeTheme: formData.activeTheme.trim(),
         bannerImage: formData.bannerImage,
         logoImage: formData.logoImage,
+        contactPhone: formData.contactPhone.trim(),
+        contactEmail: formData.contactEmail.trim(),
       };
 
       await settingService.updateSettings(settingsData);
@@ -269,8 +274,9 @@ const Settings = () => {
 
           <hr />
 
-          {/* <h2>Contact Section</h2>
-          <div className={styles.formGroup}>
+          <h2>Contact Section</h2>
+
+          {/* <div className={styles.formGroup}>
             <label>Contact Title</label>
             <Input
               type="text"
@@ -291,7 +297,7 @@ const Settings = () => {
               onChange={(value) => handleChange("contactDescription", value)}
               modules={quillModules}
             />
-          </div>
+          </div> */}
 
           <div className={styles.formGroup}>
             <label>Contact Phone Number</label>
@@ -311,7 +317,7 @@ const Settings = () => {
               onChange={(e) => handleChange("contactEmail", e.target.value)}
               placeholder="support@choolidigitalmarketing.com"
             />
-          </div> */}
+          </div>
 
           <div className={styles.formActions}>
             <Button type="submit" disabled={loading}>
