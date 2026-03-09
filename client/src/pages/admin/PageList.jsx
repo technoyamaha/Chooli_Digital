@@ -5,6 +5,8 @@ import Button from "../../components/common/Button";
 import Alert from "../../components/common/Alert";
 import Modal from "../../components/common/Modal";
 import Loading from "../../components/common/Loading";
+
+
 import styles from "./PageList.module.css";
 
 const PageList = () => {
@@ -21,6 +23,11 @@ const PageList = () => {
     isOpen: false,
     pageId: null,
     pageTitle: "",
+  });
+
+  const [createModal, setCreateModal] = useState({
+    isOpen: false,
+    pageKind: "default",
   });
 
   useEffect(() => {
@@ -84,6 +91,8 @@ const PageList = () => {
     navigate(`/admin/pages/edit/${page.id}`);
   };
 
+  // helper's Method
+
   const handleDeleteConfirm = async () => {
     try {
       setDeleting(true);
@@ -111,6 +120,17 @@ const PageList = () => {
     });
   };
 
+  const handleCreateModalClose = () => {
+    setCreateModal({ isOpen: false, pageKind: "default" });
+  };
+
+  const handleCreatePage = () => {
+    navigate("/admin/pages/new", {
+      state: { pageKind: createModal.pageKind },
+    });
+    setCreateModal({ isOpen: false, pageKind: "default" });
+  };
+
   if (loading && pages.length === 0) {
     return (
       <div className={styles.pageList}>
@@ -124,7 +144,9 @@ const PageList = () => {
     <div className={styles.pageList}>
       <div className={styles.header}>
         <h1>Pages</h1>
-        <Button onClick={() => navigate("/admin/pages/new")}>
+        <Button
+          onClick={() => setCreateModal({ isOpen: true, pageKind: "default" })}
+        >
           Create New Page
         </Button>
       </div>
@@ -164,7 +186,11 @@ const PageList = () => {
       {pages.length === 0 ? (
         <div className={styles.emptyState}>
           <p>No pages found. Create your first page to get started!</p>
-          <Button onClick={() => navigate("/admin/pages/new")}>
+          <Button
+            onClick={() =>
+              setCreateModal({ isOpen: true, pageKind: "default" })
+            }
+          >
             Create New Page
           </Button>
         </div>
@@ -256,6 +282,51 @@ const PageList = () => {
           )}
         </>
       )}
+
+      <Modal
+        isOpen={createModal.isOpen}
+        onClose={handleCreateModalClose}
+        title="Create New Page"
+      >
+        <div className={styles.createPageModal}>
+          <div className={styles.createPageIcon}>＋</div>
+
+          <p className={styles.createPageText}>
+            Choose what kind of page you want to create.
+          </p>
+
+          <div className={styles.createField}>
+            <label htmlFor="pageKind">Page Type</label>
+            <select
+              id="pageKind"
+              value={createModal.pageKind}
+              onChange={(e) =>
+                setCreateModal((prev) => ({
+                  ...prev,
+                  pageKind: e.target.value,
+                }))
+              }
+              className={styles.createSelect}
+            >
+              <option value="default">Default Page</option>
+              <option value="service">Service Page</option>
+            </select>
+          </div>
+
+          <div className={styles.createHintBox}>
+            {createModal.pageKind === "default"
+              ? "This will open the regular page form with content editor."
+              : "This will open the service page form with service-specific options."}
+          </div>
+
+          <div className={styles.createModalActions}>
+            <Button variant="secondary" onClick={handleCreateModalClose}>
+              Cancel
+            </Button>
+            <Button onClick={handleCreatePage}>Continue</Button>
+          </div>
+        </div>
+      </Modal>
 
       <Modal
         isOpen={deleteModal.isOpen}
