@@ -15,8 +15,8 @@ const ServiceCard = ({ service, isActive, stepNumber, onReadMore }) => {
   return (
     <>
       <div className="icon-box">
-        <div className="icon service-icon" style={{ display: 'none' }}>
-          {/* Hidden icon for initCircleSlider to read */}
+        {/* Visible icon in the card */}
+        <div className="icon service-icon">
           {service.icon && (
             <div dangerouslySetInnerHTML={{ __html: service.icon }} />
           )}

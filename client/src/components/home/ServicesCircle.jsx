@@ -344,14 +344,6 @@ const ServicesCircle = ({ services }) => {
                   data-step={index + 1}
                   data-title={service.title}
                 >
-                  <div className="icon-box">
-                    <div className="icon service-icon" style={{ display: 'none' }}>
-                      {/* Hidden icon for initCircleSlider to read */}
-                      {service.icon && (
-                        <div dangerouslySetInnerHTML={{ __html: service.icon }} />
-                      )}
-                    </div>
-                  </div>
                   <ServiceCard
                     service={service}
                     isActive={index === 0}
