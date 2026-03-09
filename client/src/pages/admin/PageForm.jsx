@@ -24,6 +24,7 @@ const PageForm = () => {
     metaTitle: "",
     metaDescription: "",
     template: "normal",
+    parentId: "",
   });
 
   const [errors, setErrors] = useState({});
@@ -31,12 +32,36 @@ const PageForm = () => {
   const [fetchLoading, setFetchLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+  const [parentPages, setParentPages] = useState([]);
+
+  // useEffect(() => {
+  //   if (isEditMode) {
+  //     fetchPage();
+  //   }
+  // }, [id]);
 
   useEffect(() => {
+    fetchParentPages();
+
     if (isEditMode) {
       fetchPage();
     }
   }, [id]);
+
+  // new method to fetch the pages
+  const fetchParentPages = async () => {
+    try {
+      const data = await pageService.getAllPages({
+        page: 1,
+        limit: 100,
+        template: "service_parent",
+      });
+
+      setParentPages(data.pages || []);
+    } catch (err) {
+      console.error("Failed to fetch parent pages", err);
+    }
+  };
 
   const fetchPage = async () => {
     try {
@@ -54,6 +79,7 @@ const PageForm = () => {
           metaTitle: page.metaTitle || "",
           metaDescription: page.metaDescription || "",
           template: page.template || "normal",
+          parentId: page.parentId || "",
         });
       }
     } catch (err) {
@@ -82,10 +108,18 @@ const PageForm = () => {
   };
 
   const handleChange = (field, value) => {
-    setFormData((prev) => ({
-      ...prev,
-      [field]: value,
-    }));
+    setFormData((prev) => {
+      const updated = {
+        ...prev,
+        [field]: value,
+      };
+
+      if (field === "template" && value !== "service_child") {
+        updated.parentId = "";
+      }
+
+      return updated;
+    });
 
     if (errors[field]) {
       setErrors((prev) => ({
@@ -113,6 +147,10 @@ const PageForm = () => {
       newErrors.content = "Content is required";
     }
 
+    if (formData.template === "service_child" && !formData.parentId) {
+      newErrors.parentId = "Parent page is required for service child pages";
+    }
+
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
@@ -138,6 +176,10 @@ const PageForm = () => {
         metaTitle: formData.metaTitle.trim() || null,
         metaDescription: formData.metaDescription.trim() || null,
         template: formData.template,
+        parentId:
+          formData.template === "service_child"
+            ? Number(formData.parentId)
+            : null,
       };
 
       if (isEditMode) {
@@ -313,7 +355,7 @@ const PageForm = () => {
           <div className={styles.sidebarSection}>
             <h3>Template</h3>
 
-            <div className={styles.formGroup}>
+            {/* <div className={styles.formGroup}>
               <label htmlFor="template">Page Template</label>
               <Select
                 id="template"
@@ -329,7 +371,36 @@ const PageForm = () => {
                 Select what type of page this is so the frontend can render it
                 correctly.
               </small>
-            </div>
+            </div> */}
+
+            {/* NEW */}
+
+            {formData.template === "service_child" && (
+              <div className={styles.formGroup}>
+                <label htmlFor="parentId">
+                  Parent Service Page <span className={styles.required}>*</span>
+                </label>
+                <Select
+                  id="parentId"
+                  value={formData.parentId}
+                  onChange={(e) => handleChange("parentId", e.target.value)}
+                  options={[
+                    { value: "", label: "Select parent page" },
+                    ...parentPages.map((page) => ({
+                      value: page.id,
+                      label: `${page.title} (${page.slug})`,
+                    })),
+                  ]}
+                />
+                {errors.parentId && (
+                  <span className={styles.errorText}>{errors.parentId}</span>
+                )}
+                <small className={styles.hint}>
+                  Choose the Services Parent Page under which this child page
+                  will appear.
+                </small>
+              </div>
+            )}
           </div>
 
           <div className={styles.sidebarSection}>
