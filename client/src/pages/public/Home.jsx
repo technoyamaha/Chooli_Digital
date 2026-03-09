@@ -144,6 +144,7 @@ const Home = () => {
       const description = getFieldValue(servicesSection, `service_${i}_description`);
       const keywords = getFieldValue(servicesSection, `service_${i}_keywords`);
       const imageField = getFieldValue(servicesSection, `service_${i}_image`);
+      const readMoreUrl = getFieldValue(servicesSection, `service_${i}_read_more_url`);
       
       // Only add service if title exists
       if (title && title.trim()) {
@@ -155,7 +156,7 @@ const Home = () => {
           description: description ? description.replace(/<[^>]*>/g, '') : '',
           icon: imageUrl ? `<img src="${imageUrl}" alt="${title}" style="width: 120px; height: 120px; object-fit: contain;" />` : (defaultIcons[i - 1] || defaultIcons[0]),
           tags: keywords ? keywords.split(',').map(k => k.trim()) : [],
-          slug: title.toLowerCase().replace(/\s+/g, '-')
+          slug: readMoreUrl || title.toLowerCase().replace(/\s+/g, '-')
         });
       }
     }

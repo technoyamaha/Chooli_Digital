@@ -15,6 +15,7 @@ const PublicLayout = () => {
   const [socialLinks, setSocialLinks] = useState([])
   const [homepageData, setHomepageData] = useState(null)
   const [dynamicBannerTitle, setDynamicBannerTitle] = useState(null)
+  const [dynamicBannerImage, setDynamicBannerImage] = useState(null)
   const location = useLocation()
 
   useEffect(() => {
@@ -24,9 +25,10 @@ const PublicLayout = () => {
     fetchHomepageData()
   }, [])
 
-  // Reset dynamic banner title when route changes
+  // Reset dynamic banner title and image when route changes
   useEffect(() => {
     setDynamicBannerTitle(null)
+    setDynamicBannerImage(null)
   }, [location.pathname])
 
   const fetchPages = async () => {
@@ -146,11 +148,11 @@ const PublicLayout = () => {
         showCta: false
       }
     } else if (location.pathname.startsWith('/post/')) {
-      // Use dynamic title from child component if available
+      // Use dynamic title and image from child component if available
       return {
         title: dynamicBannerTitle || 'Blog Post',
         description: '',
-        backgroundImage: bannerImage,
+        backgroundImage: dynamicBannerImage || bannerImage,
         showCta: false
       }
     } else if (location.pathname.startsWith('/page/')) {
@@ -199,6 +201,7 @@ const PublicLayout = () => {
           <main>
             <Outlet context={{ 
               setBannerTitle: setDynamicBannerTitle,
+              setBannerImage: setDynamicBannerImage,
               settings,
               homepageData
             }} />

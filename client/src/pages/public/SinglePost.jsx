@@ -11,7 +11,7 @@ const SinglePost = () => {
   const { slug } = useParams();
   const navigate = useNavigate();
   const { user } = useAuth();
-  const { setBannerTitle } = useOutletContext();
+  const { setBannerTitle, setBannerImage } = useOutletContext();
   const [post, setPost] = useState(null);
   const [comments, setComments] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -25,12 +25,17 @@ const SinglePost = () => {
     fetchPost();
   }, [slug]);
 
-  // Update banner title when post is loaded
+  // Update banner title and image when post is loaded
   useEffect(() => {
-    if (post && setBannerTitle) {
-      setBannerTitle(post.title);
+    if (post) {
+      if (setBannerTitle) {
+        setBannerTitle(post.title);
+      }
+      if (setBannerImage && post.featuredImage) {
+        setBannerImage(getImageUrl(post.featuredImage));
+      }
     }
-  }, [post, setBannerTitle]);
+  }, [post, setBannerTitle, setBannerImage]);
 
   const fetchPost = async () => {
     try {
@@ -147,7 +152,7 @@ const SinglePost = () => {
                 By {post.author?.name || 'Unknown'}
               </span>
               <span style={{ color: '#F07027', fontWeight: '500' }}>
-                {formatDate(post.created_at)}
+                {formatDate(post.createdAt || post.created_at)}
               </span>
             </div>
             {post.categories && post.categories.length > 0 && (
@@ -172,18 +177,6 @@ const SinglePost = () => {
             )}
           </div>
         </div>
-
-        {post.featuredImage && (
-          <div className="container" style={{ marginTop: '40px', marginBottom: '40px' }}>
-            <div className="image-wrapper">
-              <img
-                src={getImageUrl(post.featuredImage)}
-                alt={post.title}
-                style={{ width: '100%', borderRadius: '10px' }}
-              />
-            </div>
-          </div>
-        )}
 
         <div className="container">
           <div className="business-inner-grid">
@@ -303,7 +296,7 @@ const SinglePost = () => {
                         {comment.author?.name || 'Anonymous'}
                       </strong>
                       <span style={{ color: '#999', fontSize: '14px' }}>
-                        {formatDate(comment.created_at)}
+                        {formatDate(comment.createdAt || comment.created_at)}
                       </span>
                     </div>
                     <p style={{ color: '#333', lineHeight: '1.6', margin: 0 }}>

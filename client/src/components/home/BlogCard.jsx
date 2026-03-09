@@ -55,7 +55,7 @@ const BlogCard = ({ post, featured }) => {
         </div>
         <div className="news-btm-blk">
           <span className="date-time-col">
-            {formatDate(post.created_at)}
+            {formatDate(post.createdAt || post.created_at)}
           </span>
           <Link to={`post/${post.slug}`} className="read-more">
             Read more
