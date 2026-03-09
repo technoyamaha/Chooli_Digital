@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useOutletContext } from 'react-router-dom';
+import api from '../../services/api';
 
 function Contact() {
   const { setPageTitle, settings } = useOutletContext();
@@ -29,13 +30,16 @@ function Contact() {
     setSubmitMessage('');
 
     try {
-      // Add your API call here to submit the form
-      // await api.post('/contact', formData);
+      const response = await api.post('/contact', formData);
       
-      // For now, just show success message
-      setSubmitMessage('Thank you for your message! We will get back to you soon.');
-      setFormData({ name: '', email: '', message: '' });
+      if (response.data.success) {
+        setSubmitMessage('Thank you for your message! We will get back to you soon.');
+        setFormData({ name: '', email: '', message: '' });
+      } else {
+        setSubmitMessage('Sorry, there was an error submitting your message. Please try again.');
+      }
     } catch (error) {
+      console.error('Contact form error:', error);
       setSubmitMessage('Sorry, there was an error submitting your message. Please try again.');
     } finally {
       setIsSubmitting(false);
@@ -44,13 +48,14 @@ function Contact() {
 
   const contactPhone = settings?.contactPhone || '812-987-7007';
   const contactEmail = settings?.contactEmail || 'support@choolidigitalmarketing.com';
+  const contactDescription = settings?.contactDescription || '<p>Have a question or ready to start your digital marketing journey? We\'re here to help!</p>';
 
   return (
     <section className="bussiness-block define_float contact-section">
       <div className="container">
         <div className="heading-wrapper">
           <h2 className="sub-h2"><span className="orange"> Send</span> Us a <span className="orange">Message</span></h2>
-          <p className="disc"> Here's how you can contact us for any questions or concerns. Feel free to submit a form over to the right or reach out with one of the methods below!</p>
+          <div className="disc" dangerouslySetInnerHTML={{ __html: contactDescription }} />
         </div>
         <div className="contact-wrapper cal-to-action-blk-inner define_float">
           <div className="contact-block">

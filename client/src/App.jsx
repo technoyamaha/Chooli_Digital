@@ -67,9 +67,8 @@ function App() {
             <Route path="/page/:slug" element={<SinglePage />} />
             <Route path="/category/:slug" element={<CategoryPosts />} />
             <Route path="/services" element={<Services />} />
-            <Route path="/about" element={<About />} />
+            <Route path="/about-us" element={<About />} />
             <Route path="/contact" element={<Contact />} />
-            <Route path="/about-us" element={<Services />} />
           </Route>
 
           {/* Authentication routes (no layout) */}
