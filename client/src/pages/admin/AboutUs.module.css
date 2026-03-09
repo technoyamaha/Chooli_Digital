@@ -126,6 +126,36 @@
   padding: 20px;
 }
 
+
+/* 09-03 */
+
+:global(.ql-snow .ql-picker.ql-color .ql-picker-item[data-value="#F07027"]),
+:global(.ql-snow .ql-picker.ql-color .ql-picker-label[data-value="#F07027"]),
+:global(.ql-snow .ql-picker.ql-background .ql-picker-item[data-value="#F07027"]),
+:global(.ql-snow .ql-picker.ql-background .ql-picker-label[data-value="#F07027"]) {
+  background-color: #F07027;
+}
+
+:global(.ql-snow .ql-picker.ql-color .ql-picker-item[data-value="#000000"]),
+:global(.ql-snow .ql-picker.ql-color .ql-picker-label[data-value="#000000"]),
+:global(.ql-snow .ql-picker.ql-background .ql-picker-item[data-value="#000000"]),
+:global(.ql-snow .ql-picker.ql-background .ql-picker-label[data-value="#000000"]) {
+  background-color: #000000;
+}
+
+:global(.ql-snow .ql-picker.ql-color .ql-picker-item[data-value="#FFFFFF"]),
+:global(.ql-snow .ql-picker.ql-color .ql-picker-label[data-value="#FFFFFF"]),
+:global(.ql-snow .ql-picker.ql-background .ql-picker-item[data-value="#FFFFFF"]),
+:global(.ql-snow .ql-picker.ql-background .ql-picker-label[data-value="#FFFFFF"]) {
+  background-color: #FFFFFF;
+  border: 1px solid #ccc;
+}
+
+
+.titleEditor :global(.ql-editor) {
+  min-height: 60px;
+}
+
 @media (max-width: 992px) {
   .cardsGrid {
     grid-template-columns: 1fr;

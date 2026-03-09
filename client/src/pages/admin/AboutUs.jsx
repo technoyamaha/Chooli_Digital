@@ -11,13 +11,36 @@ import Alert from "../../components/common/Alert";
 const API_BASE = import.meta.env.VITE_API_URL.replace("/api", "");
 
 const AboutUs = () => {
+  // const quillModules = {
+  //   toolbar: [
+  //     [{ header: [1, 2, 3, false] }],
+  //     ["bold", "italic", "underline", "strike"],
+  //     [{ color: [] }, { background: [] }],
+  //     [{ list: "ordered" }, { list: "bullet" }],
+  //     ["link", "image"],
+  //     ["clean"],
+  //   ],
+  // };
+
   const quillModules = {
     toolbar: [
       [{ header: [1, 2, 3, false] }],
       ["bold", "italic", "underline", "strike"],
-      [{ color: [] }, { background: [] }],
+      [
+        { color: ["#F07027", "#000000", "#FFFFFF"] },
+        { background: ["#F07027", "#000000", "#FFFFFF"] },
+      ],
       [{ list: "ordered" }, { list: "bullet" }],
       ["link", "image"],
+      ["clean"],
+    ],
+  };
+
+  const quillTitleModules = {
+    toolbar: [
+      [{ header: [1, 2, false] }],
+      ["bold", "italic", "underline"],
+      [{ color: ["#F07027", "#000000", "#FFFFFF"] }],
       ["clean"],
     ],
   };
@@ -36,12 +59,12 @@ const AboutUs = () => {
     "image",
   ];
 
-   // For the Alert
-    const [alert, setAlert] = useState({
-      show: false,
-      type: "success",
-      message: "",
-    });
+  // For the Alert
+  const [alert, setAlert] = useState({
+    show: false,
+    type: "success",
+    message: "",
+  });
 
   //   Main Page Title
   const [pageBanner, setPageBanner] = useState({
@@ -285,9 +308,7 @@ const AboutUs = () => {
         <h3>Section 1 — About Us Hero</h3>
 
         <div className={styles.formGroup}>
-          <label>About Title</label>
-
-          <div className={styles.formGroup}>
+          <div className={`${styles.formGroup} ${styles.titleEditor}`}>
             <label>About Title</label>
 
             <ReactQuill
@@ -300,7 +321,7 @@ const AboutUs = () => {
                 }))
               }
               formats={quillFormats}
-              modules={quillModules}
+              modules={quillTitleModules}
             />
           </div>
         </div>
@@ -357,10 +378,10 @@ const AboutUs = () => {
                 } catch (error) {
                   console.error("Image upload failed:", error);
                   setAlert({
-        show: true,
-        type: "error",
-        message: "Failed to upload image",
-      });
+                    show: true,
+                    type: "error",
+                    message: "Failed to upload image",
+                  });
                   // alert("Failed to upload image");
                 }
               }}
@@ -382,19 +403,20 @@ const AboutUs = () => {
 
           {/* RIGHT CONTENT */}
           <div>
-            <div className={styles.formGroup}>
+            <div className={`${styles.formGroup} ${styles.titleEditor}`}>
               <label>Section Title</label>
 
-              <input
-                type="text"
-                placeholder="Shout It From The Mountain Top"
+              <ReactQuill
+                theme="snow"
                 value={aboutIntro.section_title}
-                onChange={(e) =>
+                onChange={(value) =>
                   setAboutIntro((prev) => ({
                     ...prev,
-                    section_title: e.target.value,
+                    section_title: value,
                   }))
                 }
+                formats={quillFormats}
+                modules={quillModules}
               />
             </div>
 
@@ -422,18 +444,20 @@ const AboutUs = () => {
       <div className={styles.sectionCard}>
         <h3>Section 3 — Our Focus & Commitment</h3>
 
-        <div className={styles.formGroup}>
+        <div className={`${styles.formGroup} ${styles.titleEditor}`}>
           <label>Section Title</label>
-          <input
-            type="text"
-            placeholder="Our Focus & Commitment to You"
+
+          <ReactQuill
+            theme="snow"
             value={commitmentSection.section_title}
-            onChange={(e) =>
+            onChange={(value) =>
               setCommitmentSection((prev) => ({
                 ...prev,
-                section_title: e.target.value,
+                section_title: value,
               }))
             }
+            formats={quillFormats}
+            modules={quillTitleModules}
           />
         </div>
 
@@ -493,18 +517,20 @@ const AboutUs = () => {
 
         <div className={styles.cardsGrid}>
           <div className={styles.miniCard}>
-            <div className={styles.formGroup}>
+            <div className={`${styles.formGroup} ${styles.titleEditor}`}>
               <label>Card 1 Title</label>
-              <input
-                type="text"
-                placeholder="Personalized Expertise"
+
+              <ReactQuill
+                theme="snow"
                 value={commitmentSection.card_1_title}
-                onChange={(e) =>
+                onChange={(value) =>
                   setCommitmentSection((prev) => ({
                     ...prev,
-                    card_1_title: e.target.value,
+                    card_1_title: value,
                   }))
                 }
+                formats={quillFormats}
+                modules={quillTitleModules}
               />
             </div>
 
@@ -526,18 +552,22 @@ const AboutUs = () => {
           </div>
 
           <div className={styles.miniCard}>
-            <div className={styles.formGroup}>
+            
+
+             <div className={`${styles.formGroup} ${styles.titleEditor}`}>
               <label>Card 2 Title</label>
-              <input
-                type="text"
-                placeholder="Global Knowledge, Local Impact"
+
+              <ReactQuill
+                theme="snow"
                 value={commitmentSection.card_2_title}
-                onChange={(e) =>
+                onChange={(value) =>
                   setCommitmentSection((prev) => ({
                     ...prev,
-                    card_2_title: e.target.value,
+                    card_2_title: value,
                   }))
                 }
+                formats={quillFormats}
+                modules={quillTitleModules}
               />
             </div>
 
@@ -559,18 +589,22 @@ const AboutUs = () => {
           </div>
 
           <div className={styles.miniCard}>
-            <div className={styles.formGroup}>
+          
+
+             <div className={`${styles.formGroup} ${styles.titleEditor}`}>
               <label>Card 3 Title</label>
-              <input
-                type="text"
-                placeholder="Giving Back"
+
+              <ReactQuill
+                theme="snow"
                 value={commitmentSection.card_3_title}
-                onChange={(e) =>
+                onChange={(value) =>
                   setCommitmentSection((prev) => ({
                     ...prev,
-                    card_3_title: e.target.value,
+                    card_3_title: value,
                   }))
                 }
+                formats={quillFormats}
+                modules={quillTitleModules}
               />
             </div>
 
@@ -627,10 +661,10 @@ const AboutUs = () => {
                   } catch (error) {
                     console.error("Image upload failed:", error);
                     setAlert({
-        show: true,
-        type: "error",
-        message: "Failed to upload image",
-      });
+                      show: true,
+                      type: "error",
+                      message: "Failed to upload image",
+                    });
                     // alert("Failed to upload image");
                   }
                 }}
