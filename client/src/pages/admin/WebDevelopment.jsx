@@ -31,11 +31,7 @@ const WebDevelopment = () => {
   });
 
   // SECTION 2 — SUB HEADING
-  // const [subHeading, setSubHeading] = useState({
-  //   sub_title: "",
-    // sub_description: "",
-    // sub_image: "",
-  // });
+
 
   // SECTION 3 — Why Choose US
   const [whyChooseSection, setWhyChooseSection] = useState({
@@ -244,11 +240,7 @@ const WebDevelopment = () => {
         web_development_hero_section: {
           section_title: heroSection.section_title || "",
         },
-        web_development_sub_heading: {
-          sub_title: subHeading.sub_title || "",
-          sub_description: subHeading.sub_description || "",
-          sub_image: subHeading.sub_image || "",
-        },
+      
         // Section 3 = Why Choose US
         web_development_why_choose_section: {
           section_image: whyChooseSection.section_image || "",
@@ -287,7 +279,7 @@ const WebDevelopment = () => {
         },
       };
 
-      await webDevelopmentPageService.saveWebDevelopmentPage(payload);
+    await webDevelopmentPageService.saveWebDevelopmentPage(payload);
 
       alert("Web Development Page Saved!");
     } catch (error) {
