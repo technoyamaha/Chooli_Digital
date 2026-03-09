@@ -23,6 +23,8 @@ import {
 import ServicesBuilder from './pages/admin/Services';
 import AboutUsBuilder from './pages/admin/AboutUs';
 
+// 09-03-2026
+import WebDevelopmentBuilder from "./pages/admin/WebDevelopment";
 import PostForm from './pages/admin/PostForm';
 import PageForm from './pages/admin/PageForm';
 import CategoryForm from './pages/admin/CategoryForm';
@@ -110,7 +112,8 @@ function App() {
             <Route path="home" element={<Homepage />} />
 
             <Route path="services" element={<ServicesBuilder />} />
-            <Route path="about-us" element={<AboutUsBuilder />} />           
+            <Route path="about-us" element={<AboutUsBuilder />} /> 
+            <Route path="web-development" element={<WebDevelopmentBuilder />} />           
 
           </Route>
 

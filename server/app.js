@@ -21,6 +21,9 @@ const contactRoutes = require("./routes/contactRoutes");
 const homepageRoutes = require("./routes/homepageRoutes");
 const uploadRoutes = require("./routes/uploadRoutes");
 
+// 09-03-2026
+const webDevelopmentPageRoutes = require("./routes/webDevelopmentPageRoutes");
+
 const { verifyToken } = require('./middleware/authMiddleware');
 const errorHandler = require('./middleware/errorHandler');
 
@@ -63,6 +66,9 @@ app.use('/api/social-links', socialRoutes);
 app.use("/api/services-page", servicesPageRoutes);
 app.use("/api/contact", contactRoutes);
 app.use("/api/about-page", aboutPageRoutes);
+
+// 09-03-2026
+app.use("/api/web-development-page", webDevelopmentPageRoutes);
 
 // Health check route
 app.get('/api/health', (req, res) => {
