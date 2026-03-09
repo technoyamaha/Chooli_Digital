@@ -25,10 +25,7 @@ const Settings = () => {
     siteButtonText: "",
     siteButtonUrl: "",
     activeTheme: "default",
-    footerDescription: "",
-    contactPhone: "",
-    contactEmail: "",
-    contactDescription: "",
+   
     bannerImage: "",
     logoImage: "",
   });
@@ -75,10 +72,6 @@ const Settings = () => {
           siteButtonText: data.settings.siteButtonText || "",
           siteButtonUrl: data.settings.siteButtonUrl || "",
           activeTheme: data.settings.activeTheme || "default",
-          footerDescription: data.settings.footerDescription || "",
-          contactPhone: data.settings.contactPhone || "",
-          contactEmail: data.settings.contactEmail || "",
-          contactDescription: data.settings.contactDescription || "",
           bannerImage: data.settings.bannerImage || "",
           logoImage: data.settings.logoImage || "",
         });
@@ -170,10 +163,6 @@ const Settings = () => {
         siteButtonText: formData.siteButtonText.trim(),
         siteButtonUrl: formData.siteButtonUrl.trim(),
         activeTheme: formData.activeTheme.trim(),
-        footerDescription: formData.footerDescription.trim(),
-        contactPhone: formData.contactPhone.trim(),
-        contactEmail: formData.contactEmail.trim(),
-        contactDescription: formData.contactDescription.trim(),
         bannerImage: formData.bannerImage,
         logoImage: formData.logoImage,
       };
@@ -280,7 +269,7 @@ const Settings = () => {
 
           <hr />
 
-          <h2>Contact Section</h2>
+          {/* <h2>Contact Section</h2>
           <div className={styles.formGroup}>
             <label>Contact Title</label>
             <Input
@@ -322,7 +311,7 @@ const Settings = () => {
               onChange={(e) => handleChange("contactEmail", e.target.value)}
               placeholder="support@choolidigitalmarketing.com"
             />
-          </div>
+          </div> */}
 
           <div className={styles.formActions}>
             <Button type="submit" disabled={loading}>

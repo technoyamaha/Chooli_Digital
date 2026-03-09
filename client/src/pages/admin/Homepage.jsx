@@ -57,6 +57,14 @@ const Homepage = () => {
     startus_button_url: "",
   });
 
+  // 6th section - Contact Info
+  const [contactInfo, setContactInfo] = useState({
+    contact_title: "",
+    contact_description: "",
+    contact_phone: "",
+    contact_email: "",
+  });
+
   const [loading, setLoading] = useState(false);
   useEffect(() => {
     fetchHomepage();
@@ -147,6 +155,20 @@ const Homepage = () => {
 
       setStartus((prev) => ({ ...prev, ...fields }));
     }
+
+    // 6th Contact Info Section
+    const contactSection = sections.find(
+      (s) => s.section_key === "contact_section",
+    );
+
+    if (contactSection) {
+      const fields = {};
+      contactSection.fields.forEach((f) => {
+        fields[f.field_key] = f.field_value;
+      });
+
+      setContactInfo((prev) => ({ ...prev, ...fields }));
+    }
   };
 
   const handleChange = (key, value) => {
@@ -176,6 +198,7 @@ const Homepage = () => {
       whyus_section: whyus,
       services_section: servicesData,
       startus_section: startus,
+      contact_section: contactInfo,
     });
 
     setLoading(false);
@@ -520,7 +543,7 @@ const Homepage = () => {
                 </div>
               )}
             </div>
-            
+
             <div className={styles.formGroup}>
               <label>Service Title</label>
               <input
@@ -622,6 +645,75 @@ const Homepage = () => {
                   setStartus((prev) => ({
                     ...prev,
                     startus_description: value,
+                  }))
+                }
+                modules={quillModules}
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* 6th Contact Info Section */}
+      <div className={styles.sectionCard}>
+        <h3>Section 6 — Contact Info</h3>
+
+        <div className={styles.grid}>
+          <div>
+            <div className={styles.formGroup}>
+              <label>Contact Title</label>
+              <input
+                type="text"
+                value={contactInfo.contact_title}
+                onChange={(e) =>
+                  setContactInfo((prev) => ({
+                    ...prev,
+                    contact_title: e.target.value,
+                  }))
+                }
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Contact Phone Number</label>
+              <input
+                type="text"
+                value={contactInfo.contact_phone}
+                onChange={(e) =>
+                  setContactInfo((prev) => ({
+                    ...prev,
+                    contact_phone: e.target.value,
+                  }))
+                }
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Contact Email</label>
+              <input
+                type="email"
+                value={contactInfo.contact_email}
+                onChange={(e) =>
+                  setContactInfo((prev) => ({
+                    ...prev,
+                    contact_email: e.target.value,
+                  }))
+                }
+              />
+            </div>
+          </div>
+
+          <div>
+            <div className={styles.formGroup}>
+              <label>Contact Description</label>
+
+              <ReactQuill
+                theme="snow"
+                value={contactInfo.contact_description}
+                onChange={(value) =>
+                  setContactInfo((prev) => ({
+                    ...prev,
+                    contact_description: value,
                   }))
                 }
                 modules={quillModules}
