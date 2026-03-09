@@ -147,6 +147,7 @@ const Homepage = () => {
           description: item.description || "",
           keywords: item.keywords || "",
           image: item.image || "",
+          read_more_url: item.read_more_url || "",
         })),
       );
     }
@@ -187,37 +188,6 @@ const Homepage = () => {
     }));
   };
 
-  const handleSubmitOLD = async () => {
-    setLoading(true);
-
-    const servicesData = {};
-
-    services.forEach((service, i) => {
-      const index = i + 1;
-
-      servicesData[`service_${index}_title`] = service.title;
-      servicesData[`service_${index}_description`] = service.description;
-      servicesData[`service_${index}_keywords`] = service.keywords;
-      servicesData[`service_${index}_image`] = service.image;
-    });
-
-    await homepageService.saveHomepage({
-      banner,
-      about_section: about,
-      whyus_section: whyus,
-      services_section: servicesData,
-      startus_section: startus,
-      contact_section: contactInfo,
-    });
-
-    setLoading(false);
-    setAlert({
-      show: true,
-      type: "success",
-      message: "Homepage saved successfully!",
-    });
-  };
-
   const handleSubmit = async () => {
     try {
       setLoading(true);
@@ -231,6 +201,7 @@ const Homepage = () => {
         servicesData[`service_${index}_description`] = service.description;
         servicesData[`service_${index}_keywords`] = service.keywords;
         servicesData[`service_${index}_image`] = service.image;
+        servicesData[`service_${index}_read_more_url`] = service.read_more_url;
       });
 
       await homepageService.saveHomepage({
@@ -262,7 +233,13 @@ const Homepage = () => {
   const addService = () => {
     setServices([
       ...services,
-      { title: "", description: "", keywords: "", image: "" },
+      {
+        title: "",
+        description: "",
+        keywords: "",
+        image: "",
+        read_more_url: "",
+      },
     ]);
   };
 
@@ -281,8 +258,6 @@ const Homepage = () => {
   // END HERE ---- >> New Method to handle services
   return (
     <div className={styles.container}>
-
-      
       {alert.show && (
         <Alert
           type={alert.type}
@@ -635,6 +610,18 @@ const Homepage = () => {
                 placeholder="Keyword1, Keyword2, Keyword3"
                 onChange={(e) =>
                   updateService(index, "keywords", e.target.value)
+                }
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Read More URL</label>
+              <input
+                type="text"
+                value={service.read_more_url || ""}
+                placeholder="/services/ppc or https://example.com"
+                onChange={(e) =>
+                  updateService(index, "read_more_url", e.target.value)
                 }
               />
             </div>
