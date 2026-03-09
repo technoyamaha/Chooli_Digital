@@ -726,7 +726,7 @@ const Homepage = () => {
               />
             </div>
 
-            <div className={styles.formGroup}>
+            {/* <div className={styles.formGroup}>
               <label>Contact Phone Number</label>
               <input
                 type="text"
@@ -752,7 +752,8 @@ const Homepage = () => {
                   }))
                 }
               />
-            </div>
+            </div> */}
+            
           </div>
 
           <div>
