@@ -664,10 +664,10 @@ const WebDevelopment = () => {
         </div>
       </div>
 
-      {/* SECTION 4 */}
+      {/* SECTION 3 */}
       <div className={styles.sectionCard}>
         <div className={styles.headerRow}>
-          <h3>Section 4 — Full-Service Web Development</h3>
+          <h3>Section 3 — Full-Service Web Development</h3>
         </div>
 
         <div className={styles.formGroup}>
@@ -745,10 +745,10 @@ const WebDevelopment = () => {
         ))}
       </div>
 
-      {/* SECTION 5 */}
+      {/* SECTION 4 */}
       <div className={styles.sectionCard}>
         <div className={styles.headerRow}>
-          <h3>Section 5 — Benefits Section</h3>
+          <h3>Section 4 — Benefits Section</h3>
         </div>
 
         <div className={styles.formGroup}>
@@ -813,7 +813,7 @@ const WebDevelopment = () => {
 
       {/* SECTION 6 */}
       <div className={styles.sectionCard}>
-        <h3>Section 6 — CTA Section</h3>
+        <h3>Section 5 — CTA Section</h3>
 
         <div className={styles.formGroup}>
           <label>Section Title</label>
