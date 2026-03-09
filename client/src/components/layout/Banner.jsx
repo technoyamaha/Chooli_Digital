@@ -17,7 +17,7 @@ const Banner = ({
       </div>
       <div className="container">
         <div className="banner-content">
-          <h1>{title}</h1>
+          {title && <h1>{title}</h1>}
           {showCta && (
             <div className="main-btn">
               <Link to={ctaLink} className="awesome-btn">
