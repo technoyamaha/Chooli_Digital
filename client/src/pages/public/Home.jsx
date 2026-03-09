@@ -247,15 +247,7 @@ const Home = () => {
     {/* Services Circle */}
     <ServicesCircle services={services} />
 
-    {/* Blog Section */}
-    <BlogSection 
-      title='<span class="orange">Latest</span> News'
-      posts={postsWithReadTime}
-      ctaText="View all blogs"
-      ctaLink="/blog"
-    />
-
-    {/* Climbing Section */}
+         {/* Climbing Section */}
     <ClimbingSection 
       title={getFieldValue(startusSection, 'startus_title') || "Let's Start Climbing That Mountain Together"}
       description={getFieldValue(startusSection, 'startus_description') || `
@@ -273,6 +265,16 @@ const Home = () => {
       ctaLink={getFieldValue(startusSection, 'startus_button_url') || "/contact"}
       backgroundImage="/images/chooli/everst-img.png"
     />
+    
+    {/* Blog Section */}
+    <BlogSection 
+      title='<span class="orange">Latest</span> News'
+      posts={postsWithReadTime}
+      ctaText="View all blogs"
+      ctaLink="/blog"
+    />
+
+   
 
     {/* Contact Form */}
     <ContactForm 
