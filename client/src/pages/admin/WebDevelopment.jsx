@@ -31,11 +31,11 @@ const WebDevelopment = () => {
   });
 
   // SECTION 2 — SUB HEADING
-  const [subHeading, setSubHeading] = useState({
-    sub_title: "",
-    sub_description: "",
-    sub_image: "",
-  });
+  // const [subHeading, setSubHeading] = useState({
+  //   sub_title: "",
+    // sub_description: "",
+    // sub_image: "",
+  // });
 
   // SECTION 3 — Why Choose US
   const [whyChooseSection, setWhyChooseSection] = useState({
@@ -113,17 +113,20 @@ const WebDevelopment = () => {
         setHeroSection((prev) => ({ ...prev, ...fields }));
       }
 
-      const subSection = sections.find(
-        (s) => s.section_key === "web_development_sub_heading",
-      );
 
-      if (subSection) {
-        const fields = {};
-        subSection.fields.forEach((f) => {
-          fields[f.field_key] = f.field_value;
-        });
-        setSubHeading((prev) => ({ ...prev, ...fields }));
-      }
+      // 2nd section sub heading
+
+      // const subSection = sections.find(
+      //   (s) => s.section_key === "web_development_sub_heading",
+      // );
+
+      // if (subSection) {
+      //   const fields = {};
+      //   subSection.fields.forEach((f) => {
+      //     fields[f.field_key] = f.field_value;
+      //   });
+      //   setSubHeading((prev) => ({ ...prev, ...fields }));
+      // }
 
       // SECTION 3 — Why Choose US
       const whyChoose = sections.find(
@@ -383,10 +386,14 @@ const WebDevelopment = () => {
       </div>
 
       {/* SECTION 2 */}
-      <div className={styles.sectionCard}>
+
+      
+      {/* <div className={styles.sectionCard}>
         <h3>Section 2 — Sub Heading</h3>
 
         <div className={styles.grid}>
+          
+          
           <div className={styles.imageBox}>
             <label>Section Image</label>
 
@@ -458,11 +465,11 @@ const WebDevelopment = () => {
             </div>
           </div>
         </div>
-      </div>
+      </div> */}
 
       {/* SECTION 3 */}
       <div className={styles.sectionCard}>
-        <h3>Section 3 — Why Choose Section</h3>
+        <h3>Section 2 — Why Choose Section</h3>
 
         <div className={styles.grid}>
           {/* IMAGE */}
