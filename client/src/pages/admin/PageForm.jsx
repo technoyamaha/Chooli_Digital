@@ -24,7 +24,7 @@ const PageForm = () => {
     metaTitle: "",
     metaDescription: "",
     template: "normal",
-    parentId: "",
+    pageType: "none",
   });
 
   const [errors, setErrors] = useState({});
@@ -32,36 +32,12 @@ const PageForm = () => {
   const [fetchLoading, setFetchLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
-  const [parentPages, setParentPages] = useState([]);
-
-  // useEffect(() => {
-  //   if (isEditMode) {
-  //     fetchPage();
-  //   }
-  // }, [id]);
 
   useEffect(() => {
-    fetchParentPages();
-
     if (isEditMode) {
       fetchPage();
     }
   }, [id]);
-
-  // new method to fetch the pages
-  const fetchParentPages = async () => {
-    try {
-      const data = await pageService.getAllPages({
-        page: 1,
-        limit: 100,
-        template: "service_parent",
-      });
-
-      setParentPages(data.pages || []);
-    } catch (err) {
-      console.error("Failed to fetch parent pages", err);
-    }
-  };
 
   const fetchPage = async () => {
     try {
@@ -79,7 +55,7 @@ const PageForm = () => {
           metaTitle: page.metaTitle || "",
           metaDescription: page.metaDescription || "",
           template: page.template || "normal",
-          parentId: page.parentId || "",
+          pageType: page.pageType || "none",
         });
       }
     } catch (err) {
@@ -114,8 +90,8 @@ const PageForm = () => {
         [field]: value,
       };
 
-      if (field === "template" && value !== "service_child") {
-        updated.parentId = "";
+      if (field === "template" && value !== "service") {
+        updated.pageType = "none";
       }
 
       return updated;
@@ -147,8 +123,8 @@ const PageForm = () => {
       newErrors.content = "Content is required";
     }
 
-    if (formData.template === "service_child" && !formData.parentId) {
-      newErrors.parentId = "Parent page is required for service child pages";
+    if (formData.template === "service" && formData.pageType === "none") {
+      newErrors.pageType = "Please select Parent or Child";
     }
 
     setErrors(newErrors);
@@ -176,10 +152,7 @@ const PageForm = () => {
         metaTitle: formData.metaTitle.trim() || null,
         metaDescription: formData.metaDescription.trim() || null,
         template: formData.template,
-        parentId:
-          formData.template === "service_child"
-            ? Number(formData.parentId)
-            : null,
+        pageType: formData.template === "service" ? formData.pageType : "none",
       };
 
       if (isEditMode) {
@@ -363,8 +336,7 @@ const PageForm = () => {
                 onChange={(e) => handleChange("template", e.target.value)}
                 options={[
                   { value: "normal", label: "Normal Page" },
-                  { value: "service_parent", label: "Services Parent Page" },
-                  { value: "service_child", label: "Services Child Page" },
+                  { value: "service", label: "Service Page" },
                 ]}
               />
               <small className={styles.hint}>
@@ -373,31 +345,20 @@ const PageForm = () => {
               </small>
             </div>
 
-            {/* NEW */}
-
-            {formData.template === "service_child" && (
+            {formData.template === "service" && (
               <div className={styles.formGroup}>
-                <label htmlFor="parentId">
-                  Parent Service Page <span className={styles.required}>*</span>
-                </label>
+                <label htmlFor="pageType">Page Type</label>
                 <Select
-                  id="parentId"
-                  value={formData.parentId}
-                  onChange={(e) => handleChange("parentId", e.target.value)}
+                  id="pageType"
+                  value={formData.pageType}
+                  onChange={(e) => handleChange("pageType", e.target.value)}
                   options={[
-                    { value: "", label: "Select parent page" },
-                    ...parentPages.map((page) => ({
-                      value: page.id,
-                      label: `${page.title} (${page.slug})`,
-                    })),
+                    { value: "parent", label: "Parent" },
+                    { value: "child", label: "Child" },
                   ]}
                 />
-                {errors.parentId && (
-                  <span className={styles.errorText}>{errors.parentId}</span>
-                )}
                 <small className={styles.hint}>
-                  Choose the Services Parent Page under which this child page
-                  will appear.
+                  Select whether this service page is a parent or child page.
                 </small>
               </div>
             )}

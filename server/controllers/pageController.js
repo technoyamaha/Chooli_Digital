@@ -2,7 +2,6 @@
 // const slugify = require('../utils/slugify');
 // const { isRequired } = require('../utils/validators');
 
-
 // const getAllPages = async (req, res, next) => {
 //   try {
 //     const { page = 1, limit = 10, status } = req.query;
@@ -34,7 +33,6 @@
 //   }
 // };
 
-
 // const getPageById = async (req, res, next) => {
 //   try {
 //     const { id } = req.params;
@@ -57,13 +55,12 @@
 //   }
 // };
 
-
 // const getPageBySlug = async (req, res, next) => {
 //   try {
 //     const { slug } = req.params;
 
 //     const page = await Page.findOne({
-//       where: { 
+//       where: {
 //         slug,
 //         status: 'published' // Only return published pages for public access
 //       }
@@ -84,7 +81,6 @@
 //     next(error);
 //   }
 // };
-
 
 // const createPageOLD = async (req, res, next) => {
 //   try {
@@ -230,11 +226,11 @@
 //     // Check slug uniqueness only if slug is being changed
 //     if (slug && slug !== page.slug) {
 //       const { Op } = require('sequelize');
-//       const existingPage = await Page.findOne({ 
-//         where: { 
+//       const existingPage = await Page.findOne({
+//         where: {
 //           slug,
 //           id: { [Op.ne]: id }
-//         } 
+//         }
 //       });
 //       if (existingPage) {
 //         return res.status(400).json({
@@ -247,7 +243,7 @@
 //     // Update page - only update fields that are provided and changed
 //     const updateData = {};
 //     const fieldsToUpdate = [];
-    
+
 //     if (title !== undefined && title !== page.title) {
 //       updateData.title = title;
 //       fieldsToUpdate.push('title');
@@ -398,12 +394,10 @@
 //   }
 // };
 
-
 // const deletePage = async (req, res, next) => {
 //   try {
 //     const { id } = req.params;
 
-    
 //     const page = await Page.findByPk(id);
 //     if (!page) {
 //       return res.status(404).json({
@@ -433,37 +427,38 @@
 //   deletePage
 // };
 
+const { Page } = require("../models");
+const slugify = require("../utils/slugify");
+const { isRequired } = require("../utils/validators");
+const { Op } = require("sequelize");
 
-const { Page } = require('../models');
-const slugify = require('../utils/slugify');
-const { isRequired } = require('../utils/validators');
-const { Op } = require('sequelize');
-
-const ALLOWED_TEMPLATES = ['normal', 'service_parent', 'service_child'];
+const ALLOWED_TEMPLATES = ["normal", "service"];
+const ALLOWED_PAGE_TYPES = ["none", "parent", "child"];
 
 const getAllPages = async (req, res, next) => {
   try {
-    const { page = 1, limit = 10, status, template } = req.query;
+    const { page = 1, limit = 10, status, template, pageType } = req.query;
     const offset = (parseInt(page) - 1) * parseInt(limit);
 
     const where = {};
     if (status) where.status = status;
     if (template) where.template = template;
+    if (pageType) where.pageType = pageType;
 
     const { count, rows: pages } = await Page.findAndCountAll({
       where,
       include: [
         {
           model: Page,
-          as: 'parent',
-          attributes: ['id', 'title', 'slug', 'template'],
-          required: false
-        }
+          as: "parent",
+          attributes: ["id", "title", "slug", "template"],
+          required: false,
+        },
       ],
       distinct: true,
       limit: parseInt(limit),
       offset: parseInt(offset),
-      order: [['createdAt', 'DESC']]
+      order: [["createdAt", "DESC"]],
     });
 
     res.json({
@@ -471,13 +466,12 @@ const getAllPages = async (req, res, next) => {
       pages,
       totalPages: Math.ceil(count / parseInt(limit)),
       currentPage: parseInt(page),
-      totalCount: count
+      totalCount: count,
     });
   } catch (error) {
     next(error);
   }
 };
-
 
 const getPageById = async (req, res, next) => {
   try {
@@ -487,29 +481,29 @@ const getPageById = async (req, res, next) => {
       include: [
         {
           model: Page,
-          as: 'parent',
-          attributes: ['id', 'title', 'slug', 'template'],
-          required: false
+          as: "parent",
+          attributes: ["id", "title", "slug", "template"],
+          required: false,
         },
         {
           model: Page,
-          as: 'children',
-          attributes: ['id', 'title', 'slug', 'template', 'status'],
-          required: false
-        }
-      ]
+          as: "children",
+          attributes: ["id", "title", "slug", "template", "status"],
+          required: false,
+        },
+      ],
     });
 
     if (!page) {
       return res.status(404).json({
-        error: 'Not Found',
-        message: 'Page not found'
+        error: "Not Found",
+        message: "Page not found",
       });
     }
 
     res.json({
       success: true,
-      page
+      page,
     });
   } catch (error) {
     next(error);
@@ -523,35 +517,35 @@ const getPageBySlug = async (req, res, next) => {
     const page = await Page.findOne({
       where: {
         slug,
-        status: 'published'
+        status: "published",
       },
       include: [
         {
           model: Page,
-          as: 'parent',
-          attributes: ['id', 'title', 'slug', 'template'],
-          required: false
+          as: "parent",
+          attributes: ["id", "title", "slug", "template"],
+          required: false,
         },
         {
           model: Page,
-          as: 'children',
-          where: { status: 'published' },
-          attributes: ['id', 'title', 'slug', 'template'],
-          required: false
-        }
-      ]
+          as: "children",
+          where: { status: "published" },
+          attributes: ["id", "title", "slug", "template"],
+          required: false,
+        },
+      ],
     });
 
     if (!page) {
       return res.status(404).json({
-        error: 'Not Found',
-        message: 'Page not found'
+        error: "Not Found",
+        message: "Page not found",
       });
     }
 
     res.json({
       success: true,
-      page
+      page,
     });
   } catch (error) {
     next(error);
@@ -564,25 +558,46 @@ const createPage = async (req, res, next) => {
       title,
       slug,
       content,
-      status = 'draft',
-      menuLocation = 'none',
-      template = 'normal',
-      parentId = null,
+      status = "draft",
+      menuLocation = "none",
+      template = "normal",
+      pageType = "none",
       metaTitle,
-      metaDescription
+      metaDescription,
     } = req.body;
 
     if (!isRequired(title)) {
       return res.status(400).json({
-        error: 'Validation Error',
-        message: 'Title is required'
+        error: "Validation Error",
+        message: "Title is required",
       });
     }
 
     if (!ALLOWED_TEMPLATES.includes(template)) {
       return res.status(400).json({
-        error: 'Validation Error',
-        message: 'Invalid template selected'
+        error: "Validation Error",
+        message: "Invalid template selected",
+      });
+    }
+
+    if (!ALLOWED_PAGE_TYPES.includes(pageType)) {
+      return res.status(400).json({
+        error: "Validation Error",
+        message: "Invalid page type selected",
+      });
+    }
+
+    if (template === "normal" && pageType !== "none") {
+      return res.status(400).json({
+        error: "Validation Error",
+        message: "Normal pages must have page type as none",
+      });
+    }
+
+    if (template === "service" && pageType === "none") {
+      return res.status(400).json({
+        error: "Validation Error",
+        message: "Service pages must have page type as parent or child",
       });
     }
 
@@ -591,41 +606,9 @@ const createPage = async (req, res, next) => {
     const existingPage = await Page.findOne({ where: { slug: finalSlug } });
     if (existingPage) {
       return res.status(400).json({
-        error: 'Validation Error',
-        message: 'A page with this slug already exists'
+        error: "Validation Error",
+        message: "A page with this slug already exists",
       });
-    }
-
-    let validatedParentId = null;
-
-    if (template === 'service_child') {
-      if (!parentId) {
-        return res.status(400).json({
-          error: 'Validation Error',
-          message: 'Parent page is required for service child pages'
-        });
-      }
-
-      const parentPage = await Page.findByPk(parentId);
-      if (!parentPage) {
-        return res.status(400).json({
-          error: 'Validation Error',
-          message: 'Selected parent page does not exist'
-        });
-      }
-
-      if (parentPage.template !== 'service_parent') {
-        return res.status(400).json({
-          error: 'Validation Error',
-          message: 'Parent page must be a Services Parent Page'
-        });
-      }
-
-      validatedParentId = parentId;
-    }
-
-    if (template !== 'service_child') {
-      validatedParentId = null;
     }
 
     const page = await Page.create({
@@ -635,25 +618,25 @@ const createPage = async (req, res, next) => {
       status,
       menuLocation,
       template,
-      parentId: validatedParentId,
+      pageType,
       metaTitle,
-      metaDescription
+      metaDescription,
     });
 
     const createdPage = await Page.findByPk(page.id, {
       include: [
         {
           model: Page,
-          as: 'parent',
-          attributes: ['id', 'title', 'slug', 'template'],
-          required: false
-        }
-      ]
+          as: "parent",
+          attributes: ["id", "title", "slug", "template"],
+          required: false,
+        },
+      ],
     });
 
     res.status(201).json({
       success: true,
-      page: createdPage
+      page: createdPage,
     });
   } catch (error) {
     next(error);
@@ -662,7 +645,6 @@ const createPage = async (req, res, next) => {
 
 const updatePage = async (req, res, next) => {
   try {
-    const { id } = req.params;
     const {
       title,
       slug,
@@ -670,24 +652,23 @@ const updatePage = async (req, res, next) => {
       status,
       menuLocation,
       template,
-      parentId,
+      pageType,
       metaTitle,
-      metaDescription
+      metaDescription,
     } = req.body;
-
     const page = await Page.findByPk(id);
 
     if (!page) {
       return res.status(404).json({
-        error: 'Not Found',
-        message: 'Page not found'
+        error: "Not Found",
+        message: "Page not found",
       });
     }
 
     if (title !== undefined && !isRequired(title)) {
       return res.status(400).json({
-        error: 'Validation Error',
-        message: 'Title cannot be empty'
+        error: "Validation Error",
+        message: "Title cannot be empty",
       });
     }
 
@@ -695,59 +676,47 @@ const updatePage = async (req, res, next) => {
       const existingPage = await Page.findOne({
         where: {
           slug,
-          id: { [Op.ne]: id }
-        }
+          id: { [Op.ne]: id },
+        },
       });
 
       if (existingPage) {
         return res.status(400).json({
-          error: 'Validation Error',
-          message: 'A page with this slug already exists'
+          error: "Validation Error",
+          message: "A page with this slug already exists",
         });
       }
     }
 
     if (template !== undefined && !ALLOWED_TEMPLATES.includes(template)) {
       return res.status(400).json({
-        error: 'Validation Error',
-        message: 'Invalid template selected'
+        error: "Validation Error",
+        message: "Invalid template selected",
+      });
+    }
+
+    if (pageType !== undefined && !ALLOWED_PAGE_TYPES.includes(pageType)) {
+      return res.status(400).json({
+        error: "Validation Error",
+        message: "Invalid page type selected",
       });
     }
 
     const finalTemplate = template !== undefined ? template : page.template;
-    let finalParentId = parentId !== undefined ? parentId : page.parentId;
+    const finalPageType = pageType !== undefined ? pageType : page.pageType;
 
-    if (finalTemplate === 'service_child') {
-      if (!finalParentId) {
-        return res.status(400).json({
-          error: 'Validation Error',
-          message: 'Parent page is required for service child pages'
-        });
-      }
+    if (finalTemplate === "normal" && finalPageType !== "none") {
+      return res.status(400).json({
+        error: "Validation Error",
+        message: "Normal pages must have page type as none",
+      });
+    }
 
-      if (parseInt(finalParentId) === parseInt(id)) {
-        return res.status(400).json({
-          error: 'Validation Error',
-          message: 'A page cannot be its own parent'
-        });
-      }
-
-      const parentPage = await Page.findByPk(finalParentId);
-      if (!parentPage) {
-        return res.status(400).json({
-          error: 'Validation Error',
-          message: 'Selected parent page does not exist'
-        });
-      }
-
-      if (parentPage.template !== 'service_parent') {
-        return res.status(400).json({
-          error: 'Validation Error',
-          message: 'Parent page must be a Services Parent Page'
-        });
-      }
-    } else {
-      finalParentId = null;
+    if (finalTemplate === "service" && finalPageType === "none") {
+      return res.status(400).json({
+        error: "Validation Error",
+        message: "Service pages must have page type as parent or child",
+      });
     }
 
     const updateData = {};
@@ -755,47 +724,46 @@ const updatePage = async (req, res, next) => {
 
     if (title !== undefined && title !== page.title) {
       updateData.title = title;
-      fieldsToUpdate.push('title');
+      fieldsToUpdate.push("title");
     }
 
     if (slug !== undefined && slug !== page.slug) {
       updateData.slug = slug;
-      fieldsToUpdate.push('slug');
+      fieldsToUpdate.push("slug");
     }
 
     if (content !== undefined && content !== page.content) {
       updateData.content = content;
-      fieldsToUpdate.push('content');
+      fieldsToUpdate.push("content");
     }
 
     if (status !== undefined && status !== page.status) {
       updateData.status = status;
-      fieldsToUpdate.push('status');
+      fieldsToUpdate.push("status");
     }
 
     if (menuLocation !== undefined && menuLocation !== page.menuLocation) {
       updateData.menuLocation = menuLocation;
-      fieldsToUpdate.push('menuLocation');
+      fieldsToUpdate.push("menuLocation");
     }
 
     if (template !== undefined && template !== page.template) {
       updateData.template = template;
-      fieldsToUpdate.push('template');
+      fieldsToUpdate.push("template");
     }
 
-    if (finalParentId !== page.parentId) {
-      updateData.parentId = finalParentId;
-      fieldsToUpdate.push('parentId');
-    }
-
+  
     if (metaTitle !== undefined && metaTitle !== page.metaTitle) {
       updateData.metaTitle = metaTitle;
-      fieldsToUpdate.push('metaTitle');
+      fieldsToUpdate.push("metaTitle");
     }
 
-    if (metaDescription !== undefined && metaDescription !== page.metaDescription) {
+    if (
+      metaDescription !== undefined &&
+      metaDescription !== page.metaDescription
+    ) {
       updateData.metaDescription = metaDescription;
-      fieldsToUpdate.push('metaDescription');
+      fieldsToUpdate.push("metaDescription");
     }
 
     if (fieldsToUpdate.length > 0) {
@@ -806,22 +774,44 @@ const updatePage = async (req, res, next) => {
       include: [
         {
           model: Page,
-          as: 'parent',
-          attributes: ['id', 'title', 'slug', 'template'],
-          required: false
+          as: "parent",
+          attributes: [
+            "id",
+            "title",
+            "slug",
+            "template",
+            "pageType",
+            "serviceId",
+          ],
+          required: false,
         },
         {
           model: Page,
-          as: 'children',
-          attributes: ['id', 'title', 'slug', 'template', 'status'],
-          required: false
-        }
-      ]
+          as: "children",
+          attributes: [
+            "id",
+            "title",
+            "slug",
+            "template",
+            "pageType",
+            "serviceId",
+            "status",
+          ],
+          required: false,
+        },
+      ],
     });
+
+    if (pageType !== undefined && pageType !== page.pageType) {
+      updateData.pageType = pageType;
+      fieldsToUpdate.push("pageType");
+    }
+
+  
 
     res.json({
       success: true,
-      page: updatedPage
+      page: updatedPage,
     });
   } catch (error) {
     next(error);
@@ -835,8 +825,8 @@ const deletePage = async (req, res, next) => {
     const page = await Page.findByPk(id);
     if (!page) {
       return res.status(404).json({
-        error: 'Not Found',
-        message: 'Page not found'
+        error: "Not Found",
+        message: "Page not found",
       });
     }
 
@@ -844,7 +834,7 @@ const deletePage = async (req, res, next) => {
 
     res.json({
       success: true,
-      message: 'Page deleted successfully'
+      message: "Page deleted successfully",
     });
   } catch (error) {
     next(error);
@@ -857,5 +847,5 @@ module.exports = {
   getPageBySlug,
   createPage,
   updatePage,
-  deletePage
+  deletePage,
 };
