@@ -114,18 +114,19 @@ const PublicLayout = () => {
 
   // Banner content based on route
   const getBannerContent = () => {
-    // Get banner data from settings
-    const bannerTitle = settings?.siteTitle || 'Chooli Digital Marketing'
-    const bannerSubheading = settings?.siteDescription || 'Traversing the ups and downs of digital marketing to reach the mountain top together'
-    const bannerButtonText = getFieldValue('banner', 'banner_button_text') || "Let's Get Started!"
-    const bannerButtonUrl = getFieldValue('banner', 'banner_button_url') || '/contact'
+    // Get banner data from homepage API for home page
+    const bannerSection = homepageData?.find(section => section.section_key === 'banner');
+    const bannerTitle = getFieldValue('banner', 'banner_title') || settings?.siteTitle || 'Chooli Digital Marketing';
+    const bannerSubheading = getFieldValue('banner', 'banner_subheading') || settings?.siteDescription || 'Traversing the ups and downs of digital marketing to reach the mountain top together';
+    const bannerButtonText = getFieldValue('banner', 'banner_button_text') || "Let's Get Started!";
+    const bannerButtonUrl = getFieldValue('banner', 'banner_button_url') || '/contact';
     
-    // Use bannerImage from settings if available, otherwise use default
-    let bannerImage = settings?.bannerImage || getAssetPath('/images/chooli/main-banner.png')
+    // Get banner image from homepage API first, then fallback to settings
+    let bannerImage = getFieldValue('banner', 'banner_image') || settings?.bannerImage || getAssetPath('/images/chooli/main-banner.png');
     
     // If bannerImage is from uploads, prepend API URL
     if (bannerImage && bannerImage.startsWith('/uploads')) {
-      bannerImage = `${import.meta.env.VITE_API_URL?.replace('/api', '') || 'http://localhost:5001'}${bannerImage}`
+      bannerImage = `${import.meta.env.VITE_API_URL?.replace('/api', '') || 'http://localhost:5001'}${bannerImage}`;
     }
 
     if (location.pathname === '/') {

@@ -22,7 +22,7 @@ const WhyChooseSection = ({
             )}
             {description && (
               <div className="disp-blk">
-                <p className="disc">{description}</p>
+                <div className="disc" dangerouslySetInnerHTML={{ __html: description }} />
               </div>
             )}
           </div>
