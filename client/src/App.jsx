@@ -4,6 +4,7 @@ import { AuthProvider } from './context/AuthContext';
 import { Login, Register } from './pages/auth';
 import { Home, BlogList, SinglePost, SinglePage, CategoryPosts } from './pages/public';
 import Services from './pages/public/Services';
+import ServiceDetail from './pages/public/ServiceDetail';
 import About from './pages/public/About';
 import Contact from './pages/public/Contact';
 import {
@@ -69,6 +70,7 @@ function App() {
             <Route path="/page/:slug" element={<SinglePage />} />
             <Route path="/category/:slug" element={<CategoryPosts />} />
             <Route path="/services" element={<Services />} />
+            <Route path="/services/:slug" element={<ServiceDetail />} />
             <Route path="/about-us" element={<About />} />
             <Route path="/contact" element={<Contact />} />
           </Route>
