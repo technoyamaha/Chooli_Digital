@@ -36,6 +36,13 @@ const AboutUs = () => {
     "image",
   ];
 
+   // For the Alert
+    const [alert, setAlert] = useState({
+      show: false,
+      type: "success",
+      message: "",
+    });
+
   //   Main Page Title
   const [pageBanner, setPageBanner] = useState({
     page_title: "",
@@ -186,27 +193,6 @@ const AboutUs = () => {
     }
   };
 
-  // const handleSubmit = async () => {
-  //   try {
-  //     setLoading(true);
-
-  //     await aboutPageService.saveAboutPage({
-  //       about_page_banner: pageBanner,
-  //       about_hero_section: aboutHero,
-  //       about_intro_section: aboutIntro,
-  //       about_commitment_section: commitmentSection,
-  //       about_founder_section: founderSection,
-  //     });
-
-  //     alert("About Page Saved!");
-  //   } catch (error) {
-  //     console.error("Error saving about page:", error);
-  //     alert("Failed to save About Page");
-  //   } finally {
-  //     setLoading(false);
-  //   }
-  // };
-
   const handleSubmit = async () => {
     try {
       setLoading(true);
@@ -244,7 +230,7 @@ const AboutUs = () => {
       console.error("Error saving about page:", error);
       setAlert({
         show: false,
-        type: "success",
+        type: "error",
         message: "Failed to save About Page",
       });
       // alert("Failed to save About Page");
@@ -301,17 +287,22 @@ const AboutUs = () => {
         <div className={styles.formGroup}>
           <label>About Title</label>
 
-          <input
-            type="text"
-            placeholder="About Us"
-            value={aboutHero.about_title}
-            onChange={(e) =>
-              setAboutHero((prev) => ({
-                ...prev,
-                about_title: e.target.value,
-              }))
-            }
-          />
+          <div className={styles.formGroup}>
+            <label>About Title</label>
+
+            <ReactQuill
+              theme="snow"
+              value={aboutHero.about_title}
+              onChange={(value) =>
+                setAboutHero((prev) => ({
+                  ...prev,
+                  about_title: value,
+                }))
+              }
+              formats={quillFormats}
+              modules={quillModules}
+            />
+          </div>
         </div>
 
         <div className={styles.formGroup}>
@@ -365,7 +356,12 @@ const AboutUs = () => {
                   }));
                 } catch (error) {
                   console.error("Image upload failed:", error);
-                  alert("Failed to upload image");
+                  setAlert({
+        show: true,
+        type: "error",
+        message: "Failed to upload image",
+      });
+                  // alert("Failed to upload image");
                 }
               }}
             />
@@ -630,7 +626,12 @@ const AboutUs = () => {
                     }));
                   } catch (error) {
                     console.error("Image upload failed:", error);
-                    alert("Failed to upload image");
+                    setAlert({
+        show: true,
+        type: "error",
+        message: "Failed to upload image",
+      });
+                    // alert("Failed to upload image");
                   }
                 }}
               />
