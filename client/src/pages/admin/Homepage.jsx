@@ -20,7 +20,7 @@ const Homepage = () => {
   };
 
   //  1st Banner Homepage Section
-   const [banner, setBanner] = useState({
+  const [banner, setBanner] = useState({
     banner_title: "",
     banner_button_text: "",
     banner_button_url: "",
@@ -66,8 +66,7 @@ const Homepage = () => {
     const res = await homepageService.getHomepage();
     const sections = res.data.data;
 
-
-     // 1st Banner section 
+    // 1st Banner section
     const bannerSection = sections.find((s) => s.section_key === "banner");
     if (bannerSection) {
       const fields = {};
@@ -125,7 +124,14 @@ const Homepage = () => {
         temp[index][key] = f.field_value;
       });
 
-      setServices(Object.values(temp));
+      setServices(
+        Object.values(temp).map((item) => ({
+          title: item.title || "",
+          description: item.description || "",
+          keywords: item.keywords || "",
+          image: item.image || "",
+        })),
+      );
     }
 
     // 5th Start With Us Section
@@ -143,7 +149,6 @@ const Homepage = () => {
     }
   };
 
-  
   const handleChange = (key, value) => {
     setBanner((prev) => ({
       ...prev,
@@ -162,6 +167,7 @@ const Homepage = () => {
       servicesData[`service_${index}_title`] = service.title;
       servicesData[`service_${index}_description`] = service.description;
       servicesData[`service_${index}_keywords`] = service.keywords;
+      servicesData[`service_${index}_image`] = service.image;
     });
 
     await homepageService.saveHomepage({
@@ -178,7 +184,10 @@ const Homepage = () => {
 
   // New Method to handle services
   const addService = () => {
-    setServices([...services, { title: "", description: "", keywords: "" }]);
+    setServices([
+      ...services,
+      { title: "", description: "", keywords: "", image: "" },
+    ]);
   };
 
   const deleteService = (index) => {
@@ -217,9 +226,7 @@ const Homepage = () => {
               <input
                 type="text"
                 value={banner.banner_title}
-                onChange={(e) =>
-                  handleChange("banner_title", e.target.value)
-                }
+                onChange={(e) => handleChange("banner_title", e.target.value)}
               />
             </div>
 
@@ -258,9 +265,7 @@ const Homepage = () => {
               <ReactQuill
                 theme="snow"
                 value={banner.banner_subheading}
-                onChange={(value) =>
-                  handleChange("banner_subheading", value)
-                }
+                onChange={(value) => handleChange("banner_subheading", value)}
                 modules={quillModules}
               />
             </div>
@@ -484,6 +489,38 @@ const Homepage = () => {
 
         {services.map((service, index) => (
           <div key={index} className={styles.serviceCard}>
+            <div className={styles.formGroup}>
+              <label>Service Image</label>
+              <input
+                type="file"
+                accept="image/*"
+                onChange={(e) => {
+                  const file = e.target.files[0];
+                  if (!file) return;
+
+                  const preview = URL.createObjectURL(file);
+                  updateService(index, "image", preview);
+
+                  uploadService.uploadImage(file).then((uploadedPath) => {
+                    updateService(index, "image", uploadedPath);
+                  });
+                }}
+              />
+
+              {service.image && (
+                <div className={styles.preview}>
+                  <img
+                    src={
+                      service.image.startsWith("/uploads")
+                        ? `${API_BASE}${service.image}`
+                        : service.image
+                    }
+                    alt="service preview"
+                  />
+                </div>
+              )}
+            </div>
+            
             <div className={styles.formGroup}>
               <label>Service Title</label>
               <input
