@@ -12,6 +12,8 @@ const ServiceCard = ({ service, isActive, stepNumber, onReadMore }) => {
     }
   }
 
+  const readMoreUrl = service.slug ? `/services/${service.slug}` : '#'
+
   return (
     <>
       <div className="icon-box">
@@ -34,7 +36,7 @@ const ServiceCard = ({ service, isActive, stepNumber, onReadMore }) => {
             </a>
           ))}
           <a 
-            href="#"
+            href={readMoreUrl}
             className="read-more-tbn"
             onClick={(e) => {
               e.preventDefault()
