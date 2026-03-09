@@ -23,17 +23,15 @@ const getSettings = async (req, res, next) => {
       settings: {
         siteTitle: settings.siteTitle,
         siteDescription: settings.siteDescription,
-
         siteButtonText: settings.siteButtonText,
         siteButtonUrl: settings.siteButtonUrl,
-
         activeTheme: settings.activeTheme,
         footerDescription: settings.footerDescription,
+        contactDescription: settings.contactDescription,
+        bannerImage: settings.bannerImage,
+        logoImage: settings.logoImage,
         contactPhone: settings.contactPhone,
         contactEmail: settings.contactEmail,
-        contactDescription: settings.contactDescription,
-        bannerImage: settings.bannerImage ,
-        logoImage: settings.logoImage 
       },
     });
   } catch (error) {
@@ -73,24 +71,23 @@ const updateSettings = async (req, res, next) => {
       });
     }
 
-   
     // Prepare update data
     const updateData = {};
     if (siteTitle !== undefined) updateData.siteTitle = siteTitle;
     if (siteDescription !== undefined)
       updateData.siteDescription = siteDescription;
     if (activeTheme !== undefined) updateData.activeTheme = activeTheme;
-    if (footerDescription !== undefined) updateData.footerDescription = footerDescription;
+    if (footerDescription !== undefined)
+      updateData.footerDescription = footerDescription;
     if (contactPhone !== undefined) updateData.contactPhone = contactPhone;
     if (contactEmail !== undefined) updateData.contactEmail = contactEmail;
     if (bannerImage !== undefined) updateData.bannerImage = bannerImage;
     if (logoImage !== undefined) updateData.logoImage = logoImage;
-    if (contactDescription !== undefined) updateData.contactDescription = contactDescription;
-    if (siteButtonText !== undefined) updateData.siteButtonText = siteButtonText;
-    if (siteButtonUrl !== undefined)  updateData.siteButtonUrl = siteButtonUrl;
-
-  
-
+    if (contactDescription !== undefined)
+      updateData.contactDescription = contactDescription;
+    if (siteButtonText !== undefined)
+      updateData.siteButtonText = siteButtonText;
+    if (siteButtonUrl !== undefined) updateData.siteButtonUrl = siteButtonUrl;
 
     // Update settings
     await settings.update(updateData);
@@ -101,9 +98,10 @@ const updateSettings = async (req, res, next) => {
         siteTitle: settings.siteTitle,
         siteDescription: settings.siteDescription,
         activeTheme: settings.activeTheme,
-        
         bannerImage: settings.bannerImage,
         logoImage: settings.logoImage,
+        contactPhone: settings.contactPhone,
+        contactEmail: settings.contactEmail,
       },
     });
   } catch (error) {
