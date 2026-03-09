@@ -6,17 +6,43 @@ import servicesPageService from "../../services/servicesPageService";
 import uploadService from "../../services/uploadService";
 const API_BASE = import.meta.env.VITE_API_URL.replace("/api", "");
 
-
 const Services = () => {
   const quillModules = {
     toolbar: [
       [{ header: [1, 2, 3, false] }],
       ["bold", "italic", "underline", "strike"],
+      [
+        { color: ["#F07027", "#000000", "#FFFFFF"] },
+        { background: ["#F07027", "#000000", "#FFFFFF"] },
+      ],
       [{ list: "ordered" }, { list: "bullet" }],
       ["link", "image"],
       ["clean"],
     ],
   };
+
+  const quillTitleModules = {
+    toolbar: [
+      [{ header: [1, 2, false] }],
+      ["bold", "italic", "underline"],
+      [{ color: ["#F07027", "#000000", "#FFFFFF"] }],
+      ["clean"],
+    ],
+  };
+
+  const quillFormats = [
+    "header",
+    "bold",
+    "italic",
+    "underline",
+    "strike",
+    "color",
+    "background",
+    "list",
+    "bullet",
+    "link",
+    "image",
+  ];
 
   // MAIN PAGE BANNER
   const [pageBanner, setPageBanner] = useState({
@@ -257,87 +283,85 @@ const Services = () => {
   // };
 
   //   New Method
- 
 
   const handleSubmit = async () => {
-  try {
-    setLoading(true);
+    try {
+      setLoading(true);
 
-    const tabsData = {};
+      const tabsData = {};
 
-    tabs.forEach((tab, i) => {
-      const index = i + 1;
+      tabs.forEach((tab, i) => {
+        const index = i + 1;
 
-      tabsData[`tab_${index}_title`] = tab.title || "";
-      tabsData[`tab_${index}_description`] = tab.description || "";
-      tabsData[`tab_${index}_points`] = tab.points || "";
-      tabsData[`tab_${index}_image`] = tab.image || "";
-    });
+        tabsData[`tab_${index}_title`] = tab.title || "";
+        tabsData[`tab_${index}_description`] = tab.description || "";
+        tabsData[`tab_${index}_points`] = tab.points || "";
+        tabsData[`tab_${index}_image`] = tab.image || "";
+      });
 
-    const payload = {
-      services_page_banner: {
-        page_title: pageBanner.page_title || "",
-      },
-      hero_section: {
-        service_title: hero.service_title || "",
-      },
-      services_sub_heading: {
-        sub_title: subHeading.sub_title || "",
-        sub_description: subHeading.sub_description || "",
-        sub_image: subHeading.sub_image || "",
-      },
-      seo_strategy_section: {
-        section_title: seoStrategy.section_title || "",
-        section_description: seoStrategy.section_description || "",
-        left_title: seoStrategy.left_title || "",
-        left_description: seoStrategy.left_description || "",
-        benefits_title: seoStrategy.benefits_title || "",
-        benefit_1: seoStrategy.benefit_1 || "",
-        benefit_2: seoStrategy.benefit_2 || "",
-        benefit_3: seoStrategy.benefit_3 || "",
-      },
-      services_tabs_section: {
-        services_tabs_title: tabsSection.services_tabs_title || "",
-        services_tabs_description:
-          tabsSection.services_tabs_description || "",
-        ...tabsData,
-      },
-      reviews_content_section: {
-        section_title: reviewsSection.section_title || "",
-        left_title: reviewsSection.left_title || "",
-        left_description: reviewsSection.left_description || "",
-        left_points: reviewsSection.left_points || "",
-        right_title: reviewsSection.right_title || "",
-        right_points: reviewsSection.right_points || "",
-        right_description: reviewsSection.right_description || "",
-      },
-      why_choose_section: {
-        section_title: whyChoose.section_title || "",
-        section_description: whyChoose.section_description || "",
-        left_image: whyChoose.left_image || "",
-        right_image: whyChoose.right_image || "",
-        points: whyChoose.points || "",
-      },
-      cta_section: {
-        cta_title: ctaSection.cta_title || "",
-        cta_description: ctaSection.cta_description || "",
-        cta_button_text: ctaSection.cta_button_text || "",
-        cta_button_url: ctaSection.cta_button_url || "",
-      },
-    };
+      const payload = {
+        services_page_banner: {
+          page_title: pageBanner.page_title || "",
+        },
+        hero_section: {
+          service_title: hero.service_title || "",
+        },
+        services_sub_heading: {
+          sub_title: subHeading.sub_title || "",
+          sub_description: subHeading.sub_description || "",
+          sub_image: subHeading.sub_image || "",
+        },
+        seo_strategy_section: {
+          section_title: seoStrategy.section_title || "",
+          section_description: seoStrategy.section_description || "",
+          left_title: seoStrategy.left_title || "",
+          left_description: seoStrategy.left_description || "",
+          benefits_title: seoStrategy.benefits_title || "",
+          benefit_1: seoStrategy.benefit_1 || "",
+          benefit_2: seoStrategy.benefit_2 || "",
+          benefit_3: seoStrategy.benefit_3 || "",
+        },
+        services_tabs_section: {
+          services_tabs_title: tabsSection.services_tabs_title || "",
+          services_tabs_description:
+            tabsSection.services_tabs_description || "",
+          ...tabsData,
+        },
+        reviews_content_section: {
+          section_title: reviewsSection.section_title || "",
+          left_title: reviewsSection.left_title || "",
+          left_description: reviewsSection.left_description || "",
+          left_points: reviewsSection.left_points || "",
+          right_title: reviewsSection.right_title || "",
+          right_points: reviewsSection.right_points || "",
+          right_description: reviewsSection.right_description || "",
+        },
+        why_choose_section: {
+          section_title: whyChoose.section_title || "",
+          section_description: whyChoose.section_description || "",
+          left_image: whyChoose.left_image || "",
+          right_image: whyChoose.right_image || "",
+          points: whyChoose.points || "",
+        },
+        cta_section: {
+          cta_title: ctaSection.cta_title || "",
+          cta_description: ctaSection.cta_description || "",
+          cta_button_text: ctaSection.cta_button_text || "",
+          cta_button_url: ctaSection.cta_button_url || "",
+        },
+      };
 
-    await servicesPageService.saveServicesPage(payload);
+      await servicesPageService.saveServicesPage(payload);
 
-    alert("Services Page Saved!");
-  } catch (error) {
-    console.error("Save failed:", error);
-    alert("Failed to save Services Page");
-  } finally {
-    setLoading(false);
-  }
-};
- 
- 
+      alert("Services Page Saved!");
+    } catch (error) {
+      console.error("Save failed:", error);
+      alert("Failed to save Services Page");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   const addTab = () => {
     setTabs([...tabs, { title: "", description: "", points: "", image: "" }]);
   };
@@ -393,19 +417,20 @@ const Services = () => {
       <div className={styles.sectionCard}>
         <h3>Section 1 — Hero Title</h3>
         <div className={styles.grid}>
-          <div className={styles.formGroup}>
+          <div className={`${styles.formGroup} ${styles.titleEditor}`}>
             <label>Service Title</label>
 
-            <input
-              type="text"
-              placeholder="SEO SERVICE"
+            <ReactQuill
+              theme="snow"
               value={hero.service_title}
-              onChange={(e) =>
+              onChange={(value) =>
                 setHero((prev) => ({
                   ...prev,
-                  service_title: e.target.value,
+                  service_title: value,
                 }))
               }
+              formats={quillFormats}
+              modules={quillTitleModules}
             />
           </div>
         </div>
@@ -464,18 +489,20 @@ const Services = () => {
           {/* TEXT CONTENT */}
 
           <div>
-            <div className={styles.formGroup}>
+            <div className={`${styles.formGroup} ${styles.titleEditor}`}>
               <label>Title</label>
 
-              <input
-                type="text"
+              <ReactQuill
+                theme="snow"
                 value={subHeading.sub_title}
-                onChange={(e) =>
+                onChange={(value) =>
                   setSubHeading((prev) => ({
                     ...prev,
-                    sub_title: e.target.value,
+                    sub_title: value,
                   }))
                 }
+                formats={quillFormats}
+                modules={quillTitleModules}
               />
             </div>
 
@@ -503,18 +530,19 @@ const Services = () => {
       <div className={styles.sectionCard}>
         <h3>Section 3 — SEO Strategy</h3>
 
-        <div className={styles.formGroup}>
+        <div className={`${styles.formGroup} ${styles.titleEditor}`}>
           <label>Section Title</label>
-
-          <input
-            type="text"
+          <ReactQuill
+            theme="snow"
             value={seoStrategy.section_title}
-            onChange={(e) =>
+            onChange={(value) =>
               setSeoStrategy((prev) => ({
                 ...prev,
-                section_title: e.target.value,
+                section_title: value,
               }))
             }
+            formats={quillFormats}
+            modules={quillTitleModules}
           />
         </div>
 
@@ -538,20 +566,22 @@ const Services = () => {
           {/* LEFT CONTENT */}
 
           <div>
-            <div className={styles.formGroup}>
-              <label>Left Title</label>
+            <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+  <label>Left Title</label>
 
-              <input
-                type="text"
-                value={seoStrategy.left_title}
-                onChange={(e) =>
-                  setSeoStrategy((prev) => ({
-                    ...prev,
-                    left_title: e.target.value,
-                  }))
-                }
-              />
-            </div>
+  <ReactQuill
+    theme="snow"
+    value={seoStrategy.left_title}
+    onChange={(value) =>
+      setSeoStrategy((prev) => ({
+        ...prev,
+        left_title: value,
+      }))
+    }
+    formats={quillFormats}
+    modules={quillTitleModules}
+  />
+</div>
 
             <div className={styles.formGroup}>
               <label>Left Description</label>
@@ -573,20 +603,22 @@ const Services = () => {
           {/* BENEFITS LIST */}
 
           <div>
-            <div className={styles.formGroup}>
-              <label>Benefits Title</label>
+           <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+  <label>Benefits Title</label>
 
-              <input
-                type="text"
-                value={seoStrategy.benefits_title}
-                onChange={(e) =>
-                  setSeoStrategy((prev) => ({
-                    ...prev,
-                    benefits_title: e.target.value,
-                  }))
-                }
-              />
-            </div>
+  <ReactQuill
+    theme="snow"
+    value={seoStrategy.benefits_title}
+    onChange={(value) =>
+      setSeoStrategy((prev) => ({
+        ...prev,
+        benefits_title: value,
+      }))
+    }
+    formats={quillFormats}
+    modules={quillModules}
+  />
+</div>
 
             <div className={styles.formGroup}>
               <label>Benefit 1</label>
@@ -644,19 +676,22 @@ const Services = () => {
 
         {/* SECTION HEADING */}
 
-        <div className={styles.formGroup}>
-          <label>Section Title</label>
+       <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+  <label>Section Title</label>
 
-          <input
-            value={tabsSection.services_tabs_title}
-            onChange={(e) =>
-              setTabsSection((prev) => ({
-                ...prev,
-                services_tabs_title: e.target.value,
-              }))
-            }
-          />
-        </div>
+  <ReactQuill
+    theme="snow"
+    value={tabsSection.services_tabs_title}
+    onChange={(value) =>
+      setTabsSection((prev) => ({
+        ...prev,
+        services_tabs_title: value,
+      }))
+    }
+    formats={quillFormats}
+    modules={quillModules}
+  />
+</div>
 
         <div className={styles.formGroup}>
           <label>Section Description</label>
@@ -771,36 +806,42 @@ const Services = () => {
       <div className={styles.sectionCard}>
         <h3>Section 5 — Reviews & Content</h3>
 
-        <div className={styles.formGroup}>
-          <label>Section Title</label>
+       <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+  <label>Section Title</label>
 
-          <input
-            value={reviewsSection.section_title}
-            onChange={(e) =>
-              setReviewsSection((prev) => ({
-                ...prev,
-                section_title: e.target.value,
-              }))
-            }
-          />
-        </div>
+  <ReactQuill
+    theme="snow"
+    value={reviewsSection.section_title}
+    onChange={(value) =>
+      setReviewsSection((prev) => ({
+        ...prev,
+        section_title: value,
+      }))
+    }
+    formats={quillFormats}
+    modules={quillModules}
+  />
+</div>
 
         <div className={styles.grid}>
           {/* LEFT COLUMN */}
           <div>
-            <div className={styles.formGroup}>
-              <label>Left Title</label>
+           <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+  <label>Left Title</label>
 
-              <input
-                value={reviewsSection.left_title}
-                onChange={(e) =>
-                  setReviewsSection((prev) => ({
-                    ...prev,
-                    left_title: e.target.value,
-                  }))
-                }
-              />
-            </div>
+  <ReactQuill
+    theme="snow"
+    value={reviewsSection.left_title}
+    onChange={(value) =>
+      setReviewsSection((prev) => ({
+        ...prev,
+        left_title: value,
+      }))
+    }
+    formats={quillFormats}
+    modules={quillTitleModules}
+  />
+</div>
 
             <div className={styles.formGroup}>
               <label>Left Description</label>
@@ -836,19 +877,22 @@ const Services = () => {
 
           {/* RIGHT COLUMN */}
           <div>
-            <div className={styles.formGroup}>
-              <label>Right Title</label>
+            <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+  <label>Right Title</label>
 
-              <input
-                value={reviewsSection.right_title}
-                onChange={(e) =>
-                  setReviewsSection((prev) => ({
-                    ...prev,
-                    right_title: e.target.value,
-                  }))
-                }
-              />
-            </div>
+  <ReactQuill
+    theme="snow"
+    value={reviewsSection.right_title}
+    onChange={(value) =>
+      setReviewsSection((prev) => ({
+        ...prev,
+        right_title: value,
+      }))
+    }
+    formats={quillFormats}
+    modules={quillTitleModules}
+  />
+</div>
 
             <div className={styles.formGroup}>
               <label>Right Bullet Points</label>
@@ -888,19 +932,22 @@ const Services = () => {
       <div className={styles.sectionCard}>
         <h3>Section 6 — Why Choose Us</h3>
 
-        <div className={styles.formGroup}>
-          <label>Section Title</label>
+       <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+  <label>Section Title</label>
 
-          <input
-            value={whyChoose.section_title}
-            onChange={(e) =>
-              setWhyChoose((prev) => ({
-                ...prev,
-                section_title: e.target.value,
-              }))
-            }
-          />
-        </div>
+  <ReactQuill
+    theme="snow"
+    value={whyChoose.section_title}
+    onChange={(value) =>
+      setWhyChoose((prev) => ({
+        ...prev,
+        section_title: value,
+      }))
+    }
+    formats={quillFormats}
+    modules={quillTitleModules}
+  />
+</div>
 
         <div className={styles.formGroup}>
           <label>Description</label>
@@ -1028,20 +1075,22 @@ const Services = () => {
 
         <div className={styles.grid}>
           <div>
-            <div className={styles.formGroup}>
-              <label>Title</label>
+            <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+  <label>Title</label>
 
-              <input
-                type="text"
-                value={ctaSection.cta_title}
-                onChange={(e) =>
-                  setCtaSection((prev) => ({
-                    ...prev,
-                    cta_title: e.target.value,
-                  }))
-                }
-              />
-            </div>
+  <ReactQuill
+    theme="snow"
+    value={ctaSection.cta_title}
+    onChange={(value) =>
+      setCtaSection((prev) => ({
+        ...prev,
+        cta_title: value,
+      }))
+    }
+    formats={quillFormats}
+    modules={quillTitleModules}
+  />
+</div>
 
             <div className={styles.formGroup}>
               <label>Button Text</label>

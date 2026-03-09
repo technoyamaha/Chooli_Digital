@@ -17,11 +17,38 @@ const WebDevelopment = () => {
     toolbar: [
       [{ header: [1, 2, 3, false] }],
       ["bold", "italic", "underline", "strike"],
+      [
+        { color: ["#F07027", "#000000", "#FFFFFF"] },
+        { background: ["#F07027", "#000000", "#FFFFFF"] },
+      ],
       [{ list: "ordered" }, { list: "bullet" }],
       ["link", "image"],
       ["clean"],
     ],
   };
+
+  const quillTitleModules = {
+    toolbar: [
+      [{ header: [1, 2, false] }],
+      ["bold", "italic", "underline"],
+      [{ color: ["#F07027", "#000000", "#FFFFFF"] }],
+      ["clean"],
+    ],
+  };
+
+  const quillFormats = [
+    "header",
+    "bold",
+    "italic",
+    "underline",
+    "strike",
+    "color",
+    "background",
+    "list",
+    "bullet",
+    "link",
+    "image",
+  ];
 
   const [loading, setLoading] = useState(false);
 
@@ -94,7 +121,8 @@ const WebDevelopment = () => {
   const fetchWebDevelopmentPage = async () => {
     try {
       // const res = await webDevelopmentPageService.getWebDevelopmentPage();
-      const res = await serviceChildPageService.getServicePage("web-development");
+      const res =
+        await serviceChildPageService.getServicePage("web-development");
       const sections = res.data.data;
 
       const bannerSection = sections.find(
@@ -393,18 +421,20 @@ const WebDevelopment = () => {
         <h3>Section 1 — Hero Title</h3>
 
         <div className={styles.grid}>
-          <div className={styles.formGroup}>
+          <div className={`${styles.formGroup} ${styles.titleEditor}`}>
             <label>Section Title</label>
-            <input
-              type="text"
-              placeholder="WEB DEVELOPMENT"
+
+            <ReactQuill
+              theme="snow"
               value={heroSection.section_title}
-              onChange={(e) =>
+              onChange={(value) =>
                 setHeroSection((prev) => ({
                   ...prev,
-                  section_title: e.target.value,
+                  section_title: value,
                 }))
               }
+              formats={quillFormats}
+              modules={quillTitleModules}
             />
           </div>
         </div>
@@ -539,17 +569,20 @@ const WebDevelopment = () => {
 
           {/* MAIN CONTENT */}
           <div>
-            <div className={styles.formGroup}>
+            <div className={`${styles.formGroup} ${styles.titleEditor}`}>
               <label>Main Title</label>
-              <input
-                type="text"
+
+              <ReactQuill
+                theme="snow"
                 value={whyChooseSection.section_title}
-                onChange={(e) =>
+                onChange={(value) =>
                   setWhyChooseSection((prev) => ({
                     ...prev,
-                    section_title: e.target.value,
+                    section_title: value,
                   }))
                 }
+                formats={quillFormats}
+                modules={quillTitleModules}
               />
             </div>
 
@@ -574,17 +607,20 @@ const WebDevelopment = () => {
         <div className={styles.serviceCard}>
           <h4>Card 1</h4>
 
-          <div className={styles.formGroup}>
+          <div className={`${styles.formGroup} ${styles.titleEditor}`}>
             <label>Card 1 Title</label>
-            <input
-              type="text"
+
+            <ReactQuill
+              theme="snow"
               value={whyChooseSection.card_1_title}
-              onChange={(e) =>
+              onChange={(value) =>
                 setWhyChooseSection((prev) => ({
                   ...prev,
-                  card_1_title: e.target.value,
+                  card_1_title: value,
                 }))
               }
+              formats={quillFormats}
+              modules={quillTitleModules}
             />
           </div>
 
@@ -608,17 +644,20 @@ const WebDevelopment = () => {
         <div className={styles.serviceCard}>
           <h4>Card 2</h4>
 
-          <div className={styles.formGroup}>
+          <div className={`${styles.formGroup} ${styles.titleEditor}`}>
             <label>Card 2 Title</label>
-            <input
-              type="text"
+
+            <ReactQuill
+              theme="snow"
               value={whyChooseSection.card_2_title}
-              onChange={(e) =>
+              onChange={(value) =>
                 setWhyChooseSection((prev) => ({
                   ...prev,
-                  card_2_title: e.target.value,
+                  card_2_title: value,
                 }))
               }
+              formats={quillFormats}
+              modules={quillTitleModules}
             />
           </div>
 
@@ -657,17 +696,20 @@ const WebDevelopment = () => {
         <div className={styles.serviceCard}>
           <h4>Card 3</h4>
 
-          <div className={styles.formGroup}>
+          <div className={`${styles.formGroup} ${styles.titleEditor}`}>
             <label>Card 3 Title</label>
-            <input
-              type="text"
+
+            <ReactQuill
+              theme="snow"
               value={whyChooseSection.card_3_title}
-              onChange={(e) =>
+              onChange={(value) =>
                 setWhyChooseSection((prev) => ({
                   ...prev,
-                  card_3_title: e.target.value,
+                  card_3_title: value,
                 }))
               }
+              formats={quillFormats}
+              modules={quillTitleModules}
             />
           </div>
 
@@ -694,17 +736,19 @@ const WebDevelopment = () => {
           <h3>Section 3 — Full-Service Web Development</h3>
         </div>
 
-        <div className={styles.formGroup}>
+        <div className={`${styles.formGroup} ${styles.titleEditor}`}>
           <label>Section Title</label>
-          <input
-            type="text"
+          <ReactQuill
+            theme="snow"
             value={servicesGridSection.section_title}
-            onChange={(e) =>
+            onChange={(value) =>
               setServicesGridSection((prev) => ({
                 ...prev,
-                section_title: e.target.value,
+                section_title: value,
               }))
             }
+            formats={quillFormats}
+            modules={quillTitleModules}
             placeholder="Full-Service Web Development"
           />
         </div>
@@ -734,14 +778,14 @@ const WebDevelopment = () => {
 
         {serviceCards.map((card, index) => (
           <div key={index} className={styles.serviceCard}>
-            <div className={styles.formGroup}>
+            <div className={`${styles.formGroup} ${styles.titleEditor}`}>
               <label>Card Title</label>
-              <input
-                type="text"
+              <ReactQuill
+                theme="snow"
                 value={card.title || ""}
-                onChange={(e) =>
-                  updateServiceCard(index, "title", e.target.value)
-                }
+                onChange={(value) => updateServiceCard(index, "title", value)}
+                formats={quillFormats}
+                modules={quillTitleModules}
                 placeholder="Responsive Design"
               />
             </div>
@@ -775,17 +819,20 @@ const WebDevelopment = () => {
           <h3>Section 4 — Benefits Section</h3>
         </div>
 
-        <div className={styles.formGroup}>
+        <div className={`${styles.formGroup} ${styles.titleEditor}`}>
           <label>Section Title</label>
-          <input
-            type="text"
+
+          <ReactQuill
+            theme="snow"
             value={benefitsSection.section_title}
-            onChange={(e) =>
+            onChange={(value) =>
               setBenefitsSection((prev) => ({
                 ...prev,
-                section_title: e.target.value,
+                section_title: value,
               }))
             }
+            formats={quillFormats}
+            modules={quillTitleModules}
             placeholder="How Our Web Design & Development Services Benefit Your Louisville Business"
           />
         </div>
@@ -839,20 +886,23 @@ const WebDevelopment = () => {
       <div className={styles.sectionCard}>
         <h3>Section 5 — CTA Section</h3>
 
-        <div className={styles.formGroup}>
-          <label>Section Title</label>
-          <input
-            type="text"
-            value={ctaSection.section_title}
-            onChange={(e) =>
-              setCtaSection((prev) => ({
-                ...prev,
-                section_title: e.target.value,
-              }))
-            }
-            placeholder="Ready for a Custom Website That Grows Your Business?"
-          />
-        </div>
+        <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+  <label>Section Title</label>
+
+  <ReactQuill
+    theme="snow"
+    value={ctaSection.section_title}
+    onChange={(value) =>
+      setCtaSection((prev) => ({
+        ...prev,
+        section_title: value,
+      }))
+    }
+    formats={quillFormats}
+    modules={quillTitleModules}
+    placeholder="Ready for a Custom Website That Grows Your Business?"
+  />
+</div>
 
         <div className={styles.formGroup}>
           <label>Section Description</label>
