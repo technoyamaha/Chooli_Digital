@@ -34,36 +34,16 @@ module.exports = (sequelize) => {
         defaultValue: "default",
         field: "active_theme",
       },
-      footerDescription: {
-        type: DataTypes.STRING(255),
-        allowNull: true,
-        field: "footer_description",
-      },
-      contactDescription: {
-        type: DataTypes.TEXT,
-        allowNull: true,
-        field: "contact_description",
-      },
-      contactPhone: {
-        type: DataTypes.STRING(50),
-        allowNull: true,
-        field: "contact_phone",
-      },
-      contactEmail: {
-        type: DataTypes.STRING(150),
-        allowNull: true,
-        field: "contact_email",
-      },
       bannerImage: {
         type: DataTypes.STRING,
         allowNull: true,
         field: "banner_image",
       },
       logoImage: {
-  type: DataTypes.STRING,
-  allowNull: true,
-  field: "logo_image",
-},
+        type: DataTypes.STRING,
+        allowNull: true,
+        field: "logo_image",
+      },
     },
     {
       tableName: "settings",
