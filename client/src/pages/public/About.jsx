@@ -4,14 +4,9 @@ import api from '../../services/api';
 import Loading from '../../components/common/Loading';
 
 function About() {
-  const { setPageTitle } = useOutletContext();
+  const { setBannerTitle } = useOutletContext();
   const [aboutData, setAboutData] = useState(null);
   const [loading, setLoading] = useState(true);
-
-  // Set banner title
-  if (setPageTitle) {
-    setPageTitle('About Us');
-  }
 
   useEffect(() => {
     fetchAboutData();
@@ -22,6 +17,13 @@ function About() {
       setLoading(true);
       const response = await api.get('/about-page');
       setAboutData(response.data.data);
+      
+      // Set banner title from API
+      const bannerSection = response.data.data?.find(s => s.section_key === 'about_page_banner');
+      const pageTitle = bannerSection?.fields?.find(f => f.field_key === 'page_title')?.field_value;
+      if (setBannerTitle && pageTitle) {
+        setBannerTitle(pageTitle);
+      }
     } catch (err) {
       console.error('Error fetching about data:', err);
     } finally {

@@ -150,7 +150,7 @@ const PublicLayout = () => {
     } else if (location.pathname.startsWith('/post/')) {
       // Use dynamic title and image from child component if available
       return {
-        title: dynamicBannerTitle || 'Blog Post',
+        title: dynamicBannerTitle !== null ? dynamicBannerTitle : 'Blog Post',
         description: '',
         backgroundImage: dynamicBannerImage || bannerImage,
         showCta: false
@@ -171,9 +171,25 @@ const PublicLayout = () => {
         backgroundImage: bannerImage,
         showCta: false
       }
+    } else if (location.pathname === '/about-us') {
+      // Use dynamic title from child component if available
+      return {
+        title: dynamicBannerTitle || 'About Us',
+        description: '',
+        backgroundImage: bannerImage,
+        showCta: false
+      }
+    } else if (location.pathname === '/contact') {
+      // Use dynamic title from child component if available
+      return {
+        title: dynamicBannerTitle || 'Contact',
+        description: '',
+        backgroundImage: bannerImage,
+        showCta: false
+      }
     } else {
       return {
-        title: bannerTitle,
+        title: dynamicBannerTitle || bannerTitle,
         description: '',
         backgroundImage: bannerImage,
         showCta: false

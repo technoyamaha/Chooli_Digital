@@ -25,11 +25,12 @@ const SinglePost = () => {
     fetchPost();
   }, [slug]);
 
-  // Update banner title and image when post is loaded
+  // Update banner image when post is loaded (no title)
   useEffect(() => {
     if (post) {
+      // Don't set banner title for blog posts
       if (setBannerTitle) {
-        setBannerTitle(post.title);
+        setBannerTitle(''); // Empty title
       }
       if (setBannerImage && post.featuredImage) {
         setBannerImage(getImageUrl(post.featuredImage));
