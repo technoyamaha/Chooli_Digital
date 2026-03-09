@@ -6,6 +6,8 @@ import styles from "./Homepage.module.css";
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
 
+import Alert from "../../components/common/Alert";
+
 const API_BASE = import.meta.env.VITE_API_URL.replace("/api", "");
 
 const Homepage = () => {
@@ -18,6 +20,13 @@ const Homepage = () => {
       ["clean"],
     ],
   };
+
+  // For the Alert
+  const [alert, setAlert] = useState({
+    show: false,
+    type: "success",
+    message: "",
+  });
 
   //  1st Banner Homepage Section
   const [banner, setBanner] = useState({
@@ -138,6 +147,7 @@ const Homepage = () => {
           description: item.description || "",
           keywords: item.keywords || "",
           image: item.image || "",
+          read_more_url: item.read_more_url || "",
         })),
       );
     }
@@ -179,37 +189,57 @@ const Homepage = () => {
   };
 
   const handleSubmit = async () => {
-    setLoading(true);
+    try {
+      setLoading(true);
 
-    const servicesData = {};
+      const servicesData = {};
 
-    services.forEach((service, i) => {
-      const index = i + 1;
+      services.forEach((service, i) => {
+        const index = i + 1;
 
-      servicesData[`service_${index}_title`] = service.title;
-      servicesData[`service_${index}_description`] = service.description;
-      servicesData[`service_${index}_keywords`] = service.keywords;
-      servicesData[`service_${index}_image`] = service.image;
-    });
+        servicesData[`service_${index}_title`] = service.title;
+        servicesData[`service_${index}_description`] = service.description;
+        servicesData[`service_${index}_keywords`] = service.keywords;
+        servicesData[`service_${index}_image`] = service.image;
+        servicesData[`service_${index}_read_more_url`] = service.read_more_url;
+      });
 
-    await homepageService.saveHomepage({
-      banner,
-      about_section: about,
-      whyus_section: whyus,
-      services_section: servicesData,
-      startus_section: startus,
-      contact_section: contactInfo,
-    });
+      await homepageService.saveHomepage({
+        banner,
+        about_section: about,
+        whyus_section: whyus,
+        services_section: servicesData,
+        startus_section: startus,
+        contact_section: contactInfo,
+      });
 
-    setLoading(false);
-    alert("Homepage Saved Successfully!");
+      setAlert({
+        show: true,
+        type: "success",
+        message: "Homepage saved successfully!",
+      });
+    } catch (error) {
+      setAlert({
+        show: true,
+        type: "error",
+        message: "Failed to save homepage.",
+      });
+    } finally {
+      setLoading(false);
+    }
   };
 
   // New Method to handle services
   const addService = () => {
     setServices([
       ...services,
-      { title: "", description: "", keywords: "", image: "" },
+      {
+        title: "",
+        description: "",
+        keywords: "",
+        image: "",
+        read_more_url: "",
+      },
     ]);
   };
 
@@ -228,6 +258,16 @@ const Homepage = () => {
   // END HERE ---- >> New Method to handle services
   return (
     <div className={styles.container}>
+      {alert.show && (
+        <Alert
+          type={alert.type}
+          message={alert.message}
+          autoClose={true}
+          duration={4000}
+          onClose={() => setAlert({ ...alert, show: false })}
+        />
+      )}
+
       <div className={styles.header}>
         <h2>Homepage Builder</h2>
         <button onClick={handleSubmit} className={styles.saveBtn}>
@@ -570,6 +610,18 @@ const Homepage = () => {
                 placeholder="Keyword1, Keyword2, Keyword3"
                 onChange={(e) =>
                   updateService(index, "keywords", e.target.value)
+                }
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Read More URL</label>
+              <input
+                type="text"
+                value={service.read_more_url || ""}
+                placeholder="/services/ppc or https://example.com"
+                onChange={(e) =>
+                  updateService(index, "read_more_url", e.target.value)
                 }
               />
             </div>

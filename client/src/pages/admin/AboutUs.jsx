@@ -6,34 +6,35 @@ import aboutPageService from "../../services/aboutPageService";
 import styles from "./AboutUs.module.css";
 import uploadService from "../../services/uploadService";
 
+import Alert from "../../components/common/Alert";
+
 const API_BASE = import.meta.env.VITE_API_URL.replace("/api", "");
 
 const AboutUs = () => {
-
   const quillModules = {
-  toolbar: [
-    [{ header: [1, 2, 3, false] }],
-    ["bold", "italic", "underline", "strike"],
-    [{ color: [] }, { background: [] }],
-    [{ list: "ordered" }, { list: "bullet" }],
-    ["link", "image"],
-    ["clean"],
-  ],
-};
+    toolbar: [
+      [{ header: [1, 2, 3, false] }],
+      ["bold", "italic", "underline", "strike"],
+      [{ color: [] }, { background: [] }],
+      [{ list: "ordered" }, { list: "bullet" }],
+      ["link", "image"],
+      ["clean"],
+    ],
+  };
 
-const quillFormats = [
-  "header",
-  "bold",
-  "italic",
-  "underline",
-  "strike",
-  "color",
-  "background",
-  "list",
-  "bullet",
-  "link",
-  "image",
-];
+  const quillFormats = [
+    "header",
+    "bold",
+    "italic",
+    "underline",
+    "strike",
+    "color",
+    "background",
+    "list",
+    "bullet",
+    "link",
+    "image",
+  ];
 
   //   Main Page Title
   const [pageBanner, setPageBanner] = useState({
@@ -47,12 +48,12 @@ const quillFormats = [
   });
 
   //  2nd about-Intro Title Section
- const [aboutIntro, setAboutIntro] = useState({
-  section_image: "",
-  section_image_preview: "",
-  section_title: "",
-  section_description: "",
-});
+  const [aboutIntro, setAboutIntro] = useState({
+    section_image: "",
+    section_image_preview: "",
+    section_title: "",
+    section_description: "",
+  });
 
   // 3rd about_commitment_section
   const [commitmentSection, setCommitmentSection] = useState({
@@ -69,15 +70,15 @@ const quillFormats = [
   });
 
   // 4th about_founder_section
- const [founderSection, setFounderSection] = useState({
-  section_title: "",
-  section_subtitle: "",
-  section_description: "",
-  section_image: "",
-  section_image_preview: "",
-  button_text: "",
-  button_url: "",
-});
+  const [founderSection, setFounderSection] = useState({
+    section_title: "",
+    section_subtitle: "",
+    section_description: "",
+    section_image: "",
+    section_image_preview: "",
+    button_text: "",
+    button_url: "",
+  });
 
   const [loading, setLoading] = useState(false);
   useEffect(() => {
@@ -137,11 +138,11 @@ const quillFormats = [
           fields[f.field_key] = f.field_value;
         });
 
-       setAboutIntro((prev) => ({
-  ...prev,
-  ...fields,
-  section_image_preview: fields.section_image || "",
-}));
+        setAboutIntro((prev) => ({
+          ...prev,
+          ...fields,
+          section_image_preview: fields.section_image || "",
+        }));
       }
 
       //   3rd about_commitment_section
@@ -174,11 +175,11 @@ const quillFormats = [
           fields[f.field_key] = f.field_value;
         });
 
-       setFounderSection((prev) => ({
-  ...prev,
-  ...fields,
-  section_image_preview: fields.section_image || "",
-}));
+        setFounderSection((prev) => ({
+          ...prev,
+          ...fields,
+          section_image_preview: fields.section_image || "",
+        }));
       }
     } catch (error) {
       console.error("Error fetching about page:", error);
@@ -206,47 +207,64 @@ const quillFormats = [
   //   }
   // };
 
-
-
   const handleSubmit = async () => {
-  try {
-    setLoading(true);
+    try {
+      setLoading(true);
 
-    const cleanedAboutIntro = {
-      section_image: aboutIntro.section_image,
-      section_title: aboutIntro.section_title,
-      section_description: aboutIntro.section_description,
-    };
+      const cleanedAboutIntro = {
+        section_image: aboutIntro.section_image,
+        section_title: aboutIntro.section_title,
+        section_description: aboutIntro.section_description,
+      };
 
-    const cleanedFounderSection = {
-      section_title: founderSection.section_title,
-      section_subtitle: founderSection.section_subtitle,
-      section_description: founderSection.section_description,
-      section_image: founderSection.section_image,
-      button_text: founderSection.button_text,
-      button_url: founderSection.button_url,
-    };
+      const cleanedFounderSection = {
+        section_title: founderSection.section_title,
+        section_subtitle: founderSection.section_subtitle,
+        section_description: founderSection.section_description,
+        section_image: founderSection.section_image,
+        button_text: founderSection.button_text,
+        button_url: founderSection.button_url,
+      };
 
-    await aboutPageService.saveAboutPage({
-      about_page_banner: pageBanner,
-      about_hero_section: aboutHero,
-      about_intro_section: cleanedAboutIntro,
-      about_commitment_section: commitmentSection,
-      about_founder_section: cleanedFounderSection,
-    });
+      await aboutPageService.saveAboutPage({
+        about_page_banner: pageBanner,
+        about_hero_section: aboutHero,
+        about_intro_section: cleanedAboutIntro,
+        about_commitment_section: commitmentSection,
+        about_founder_section: cleanedFounderSection,
+      });
 
-    alert("About Page Saved!");
-  } catch (error) {
-    console.error("Error saving about page:", error);
-    alert("Failed to save About Page");
-  } finally {
-    setLoading(false);
-  }
-};
-
+      // alert("About Page Saved!");
+      setAlert({
+        show: true,
+        type: "success",
+        message: "About Page Saved!",
+      });
+    } catch (error) {
+      console.error("Error saving about page:", error);
+      setAlert({
+        show: false,
+        type: "success",
+        message: "Failed to save About Page",
+      });
+      // alert("Failed to save About Page");
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <div className={styles.container}>
+      {alert.show && (
+        <Alert
+          type={alert.type}
+          message={alert.message}
+          autoClose={true}
+          duration={4000}
+          onClose={() => setAlert({ ...alert, show: false })}
+        />
+      )}
+
       <div className={styles.header}>
         <h2>About Us Page Builder</h2>
 
@@ -324,46 +342,46 @@ const quillFormats = [
             <label>Section Image</label>
 
             <input
-  type="file"
-  accept="image/*"
-  onChange={async (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
+              type="file"
+              accept="image/*"
+              onChange={async (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
 
-    const preview = URL.createObjectURL(file);
+                const preview = URL.createObjectURL(file);
 
-    setAboutIntro((prev) => ({
-      ...prev,
-      section_image_preview: preview,
-    }));
+                setAboutIntro((prev) => ({
+                  ...prev,
+                  section_image_preview: preview,
+                }));
 
-    try {
-      const uploadedPath = await uploadService.uploadImage(file);
+                try {
+                  const uploadedPath = await uploadService.uploadImage(file);
 
-      setAboutIntro((prev) => ({
-        ...prev,
-        section_image: uploadedPath,
-        section_image_preview: uploadedPath,
-      }));
-    } catch (error) {
-      console.error("Image upload failed:", error);
-      alert("Failed to upload image");
-    }
-  }}
-/>
+                  setAboutIntro((prev) => ({
+                    ...prev,
+                    section_image: uploadedPath,
+                    section_image_preview: uploadedPath,
+                  }));
+                } catch (error) {
+                  console.error("Image upload failed:", error);
+                  alert("Failed to upload image");
+                }
+              }}
+            />
 
-           {aboutIntro.section_image_preview && (
-  <div className={styles.preview}>
-    <img
-      src={
-        aboutIntro.section_image_preview.startsWith("/uploads")
-          ? `${API_BASE}${aboutIntro.section_image_preview}`
-          : aboutIntro.section_image_preview
-      }
-      alt="About intro preview"
-    />
-  </div>
-)}
+            {aboutIntro.section_image_preview && (
+              <div className={styles.preview}>
+                <img
+                  src={
+                    aboutIntro.section_image_preview.startsWith("/uploads")
+                      ? `${API_BASE}${aboutIntro.section_image_preview}`
+                      : aboutIntro.section_image_preview
+                  }
+                  alt="About intro preview"
+                />
+              </div>
+            )}
           </div>
 
           {/* RIGHT CONTENT */}
@@ -452,7 +470,7 @@ const quillFormats = [
                   setCommitmentSection((prev) => ({
                     ...prev,
                     right_description: value,
-                  }))                  
+                  }))
                 }
                 formats={quillFormats}
                 modules={quillModules}
@@ -588,34 +606,34 @@ const quillFormats = [
           <div>
             <div className={styles.formGroup}>
               <label>Section Title</label>
-             <input
-  type="file"
-  accept="image/*"
-  onChange={async (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
+              <input
+                type="file"
+                accept="image/*"
+                onChange={async (e) => {
+                  const file = e.target.files[0];
+                  if (!file) return;
 
-    const preview = URL.createObjectURL(file);
+                  const preview = URL.createObjectURL(file);
 
-    setFounderSection((prev) => ({
-      ...prev,
-      section_image_preview: preview,
-    }));
+                  setFounderSection((prev) => ({
+                    ...prev,
+                    section_image_preview: preview,
+                  }));
 
-    try {
-      const uploadedPath = await uploadService.uploadImage(file);
+                  try {
+                    const uploadedPath = await uploadService.uploadImage(file);
 
-      setFounderSection((prev) => ({
-        ...prev,
-        section_image: uploadedPath,
-        section_image_preview: uploadedPath,
-      }));
-    } catch (error) {
-      console.error("Image upload failed:", error);
-      alert("Failed to upload image");
-    }
-  }}
-/>
+                    setFounderSection((prev) => ({
+                      ...prev,
+                      section_image: uploadedPath,
+                      section_image_preview: uploadedPath,
+                    }));
+                  } catch (error) {
+                    console.error("Image upload failed:", error);
+                    alert("Failed to upload image");
+                  }
+                }}
+              />
             </div>
 
             <div className={styles.formGroup}>
@@ -711,22 +729,20 @@ const quillFormats = [
             />
 
             {founderSection.section_image_preview && (
-  <div className={styles.preview}>
-    <img
-      src={
-        founderSection.section_image_preview.startsWith("/uploads")
-          ? `${API_BASE}${founderSection.section_image_preview}`
-          : founderSection.section_image_preview
-      }
-      alt="Founder preview"
-    />
-  </div>
-)}
+              <div className={styles.preview}>
+                <img
+                  src={
+                    founderSection.section_image_preview.startsWith("/uploads")
+                      ? `${API_BASE}${founderSection.section_image_preview}`
+                      : founderSection.section_image_preview
+                  }
+                  alt="Founder preview"
+                />
+              </div>
+            )}
           </div>
         </div>
       </div>
-
-      
     </div>
   );
 };

@@ -5,6 +5,8 @@ import styles from "./WebDevelopment.module.css";
 import webDevelopmentPageService from "../../services/webDevelopmentPageService";
 import uploadService from "../../services/uploadService";
 
+import Alert from "../../components/common/Alert";
+
 const API_BASE = import.meta.env.VITE_API_URL.replace("/api", "");
 
 const WebDevelopment = () => {
@@ -25,13 +27,19 @@ const WebDevelopment = () => {
     page_title: "",
   });
 
+  // For the Alert
+  const [alert, setAlert] = useState({
+    show: false,
+    type: "success",
+    message: "",
+  });
+
   // SECTION 1 — HERO
   const [heroSection, setHeroSection] = useState({
     section_title: "",
   });
 
   // SECTION 2 — SUB HEADING
-
 
   // SECTION 3 — Why Choose US
   const [whyChooseSection, setWhyChooseSection] = useState({
@@ -108,7 +116,6 @@ const WebDevelopment = () => {
         });
         setHeroSection((prev) => ({ ...prev, ...fields }));
       }
-
 
       // 2nd section sub heading
 
@@ -240,7 +247,7 @@ const WebDevelopment = () => {
         web_development_hero_section: {
           section_title: heroSection.section_title || "",
         },
-      
+
         // Section 3 = Why Choose US
         web_development_why_choose_section: {
           section_image: whyChooseSection.section_image || "",
@@ -279,12 +286,23 @@ const WebDevelopment = () => {
         },
       };
 
-    await webDevelopmentPageService.saveWebDevelopmentPage(payload);
+      await webDevelopmentPageService.saveWebDevelopmentPage(payload);
 
-      alert("Web Development Page Saved!");
+      setAlert({
+        show: true,
+        type: "success",
+        message: "Web Development Page Saved!",
+      });
+      // alert("Web Development Page Saved!");
     } catch (error) {
       console.error("Save failed:", error);
-      alert("Failed to save Web Development Page");
+      setAlert({
+        show: false,
+        type: "success",
+        message: "Failed to save Web Development Page",
+      });
+
+      // alert("Failed to save Web Development Page");
     } finally {
       setLoading(false);
     }
@@ -325,6 +343,16 @@ const WebDevelopment = () => {
 
   return (
     <div className={styles.container}>
+      {alert.show && (
+        <Alert
+          type={alert.type}
+          message={alert.message}
+          autoClose={true}
+          duration={4000}
+          onClose={() => setAlert({ ...alert, show: false })}
+        />
+      )}
+
       <div className={styles.header}>
         <h2>Web Development Page Builder</h2>
 
@@ -379,7 +407,6 @@ const WebDevelopment = () => {
 
       {/* SECTION 2 */}
 
-      
       {/* <div className={styles.sectionCard}>
         <h3>Section 2 — Sub Heading</h3>
 
