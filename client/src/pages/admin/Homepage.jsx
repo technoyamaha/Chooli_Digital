@@ -6,6 +6,8 @@ import styles from "./Homepage.module.css";
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
 
+import Alert from "../../components/common/Alert";
+
 const API_BASE = import.meta.env.VITE_API_URL.replace("/api", "");
 
 const Homepage = () => {
@@ -18,6 +20,13 @@ const Homepage = () => {
       ["clean"],
     ],
   };
+
+  // For the Alert
+  const [alert, setAlert] = useState({
+    show: false,
+    type: "success",
+    message: "",
+  });
 
   //  1st Banner Homepage Section
   const [banner, setBanner] = useState({
@@ -178,7 +187,7 @@ const Homepage = () => {
     }));
   };
 
-  const handleSubmit = async () => {
+  const handleSubmitOLD = async () => {
     setLoading(true);
 
     const servicesData = {};
@@ -202,7 +211,51 @@ const Homepage = () => {
     });
 
     setLoading(false);
-    alert("Homepage Saved Successfully!");
+    setAlert({
+      show: true,
+      type: "success",
+      message: "Homepage saved successfully!",
+    });
+  };
+
+  const handleSubmit = async () => {
+    try {
+      setLoading(true);
+
+      const servicesData = {};
+
+      services.forEach((service, i) => {
+        const index = i + 1;
+
+        servicesData[`service_${index}_title`] = service.title;
+        servicesData[`service_${index}_description`] = service.description;
+        servicesData[`service_${index}_keywords`] = service.keywords;
+        servicesData[`service_${index}_image`] = service.image;
+      });
+
+      await homepageService.saveHomepage({
+        banner,
+        about_section: about,
+        whyus_section: whyus,
+        services_section: servicesData,
+        startus_section: startus,
+        contact_section: contactInfo,
+      });
+
+      setAlert({
+        show: true,
+        type: "success",
+        message: "Homepage saved successfully!",
+      });
+    } catch (error) {
+      setAlert({
+        show: true,
+        type: "error",
+        message: "Failed to save homepage.",
+      });
+    } finally {
+      setLoading(false);
+    }
   };
 
   // New Method to handle services
@@ -228,6 +281,18 @@ const Homepage = () => {
   // END HERE ---- >> New Method to handle services
   return (
     <div className={styles.container}>
+
+      
+      {alert.show && (
+        <Alert
+          type={alert.type}
+          message={alert.message}
+          autoClose={true}
+          duration={4000}
+          onClose={() => setAlert({ ...alert, show: false })}
+        />
+      )}
+
       <div className={styles.header}>
         <h2>Homepage Builder</h2>
         <button onClick={handleSubmit} className={styles.saveBtn}>
