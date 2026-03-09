@@ -32,7 +32,7 @@ const Banner = ({
           )}
           {description && (
             <div className="banner-dis">
-              <p>{description}</p>
+              <div dangerouslySetInnerHTML={{ __html: description }} />
             </div>
           )}
         </div>
