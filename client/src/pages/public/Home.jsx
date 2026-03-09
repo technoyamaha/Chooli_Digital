@@ -127,18 +127,32 @@ const Home = () => {
       </svg>`
     ];
 
+    // Helper to get image URL
+    const getImageUrl = (imagePath) => {
+      if (!imagePath || imagePath.trim() === '') return null;
+      if (imagePath.startsWith('blob:')) return imagePath;
+      if (imagePath.startsWith('/uploads/')) {
+        const baseUrl = import.meta.env.VITE_API_URL?.replace('/api', '') || 'http://localhost:5001';
+        return `${baseUrl}${imagePath}`;
+      }
+      return imagePath;
+    };
+
     for (let i = 1; i <= 6; i++) {
       const title = getFieldValue(servicesSection, `service_${i}_title`);
       const description = getFieldValue(servicesSection, `service_${i}_description`);
       const keywords = getFieldValue(servicesSection, `service_${i}_keywords`);
+      const imageField = getFieldValue(servicesSection, `service_${i}_image`);
       
       // Only add service if title exists
       if (title && title.trim()) {
+        const imageUrl = getImageUrl(imageField);
+        
         servicesData.push({
           id: i,
           title: title,
           description: description ? description.replace(/<[^>]*>/g, '') : '',
-          icon: defaultIcons[i - 1] || defaultIcons[0],
+          icon: imageUrl ? `<img src="${imageUrl}" alt="${title}" style="width: 120px; height: 120px; object-fit: contain;" />` : (defaultIcons[i - 1] || defaultIcons[0]),
           tags: keywords ? keywords.split(',').map(k => k.trim()) : [],
           slug: title.toLowerCase().replace(/\s+/g, '-')
         });
