@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams, useLocation } from "react-router-dom";
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
 import pageService from "../../services/pageService";
@@ -33,11 +33,26 @@ const PageForm = () => {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
+  const location = useLocation();
+  const selectedPageKind = location.state?.pageKind || "default";
+
   useEffect(() => {
     if (isEditMode) {
       fetchPage();
     }
   }, [id]);
+
+  // sourav
+  useEffect(() => {
+    if (!isEditMode) {
+      setFormData((prev) => ({
+        ...prev,
+        template: selectedPageKind === "service" ? "service" : "normal",
+        pageType:
+          selectedPageKind === "service" ? prev.pageType || "parent" : "none",
+      }));
+    }
+  }, [selectedPageKind, isEditMode]);
 
   const fetchPage = async () => {
     try {
@@ -54,8 +69,10 @@ const PageForm = () => {
           menuLocation: page.menuLocation || "none",
           metaTitle: page.metaTitle || "",
           metaDescription: page.metaDescription || "",
-          template: page.template || "normal",
-          pageType: page.pageType || "none",
+          // template: page.template || "normal",
+          // pageType: page.pageType || "none",
+          template: selectedPageKind === "service" ? "service" : "normal",
+          pageType: selectedPageKind === "service" ? "parent" : "none",
         });
       }
     } catch (err) {
@@ -119,7 +136,10 @@ const PageForm = () => {
         "Slug can only contain lowercase letters, numbers, and hyphens";
     }
 
-    if (!formData.content.trim() || formData.content === "<p><br></p>") {
+    if (
+      formData.template !== "service" &&
+      (!formData.content.trim() || formData.content === "<p><br></p>")
+    ) {
       newErrors.content = "Content is required";
     }
 
@@ -209,7 +229,14 @@ const PageForm = () => {
   return (
     <div className={styles.pageForm}>
       <div className={styles.header}>
-        <h1>{isEditMode ? "Edit Page" : "Create New Page"}</h1>
+        {/* <h1>{isEditMode ? "Edit Page" : "Create New Page"}</h1> */}
+        <h1>
+          {isEditMode
+            ? "Edit Page"
+            : selectedPageKind === "service"
+              ? "Create New Service Page"
+              : "Create New Page"}
+        </h1>
         <Button variant="secondary" onClick={() => navigate("/admin/pages")}>
           Back to Pages
         </Button>
@@ -263,24 +290,26 @@ const PageForm = () => {
             </small>
           </div>
 
-          <div className={styles.formGroup}>
-            <label htmlFor="content">
-              Content <span className={styles.required}>*</span>
-            </label>
-            <div className={styles.editorWrapper}>
-              <ReactQuill
-                theme="snow"
-                value={formData.content}
-                onChange={(value) => handleChange("content", value)}
-                modules={quillModules}
-                formats={quillFormats}
-                placeholder="Write your page content here..."
-              />
+          {formData.template !== "service" && (
+            <div className={styles.formGroup}>
+              <label htmlFor="content">
+                Content <span className={styles.required}>*</span>
+              </label>
+              <div className={styles.editorWrapper}>
+                <ReactQuill
+                  theme="snow"
+                  value={formData.content}
+                  onChange={(value) => handleChange("content", value)}
+                  modules={quillModules}
+                  formats={quillFormats}
+                  placeholder="Write your page content here..."
+                />
+              </div>
+              {errors.content && (
+                <span className={styles.errorText}>{errors.content}</span>
+              )}
             </div>
-            {errors.content && (
-              <span className={styles.errorText}>{errors.content}</span>
-            )}
-          </div>
+          )}
         </div>
 
         <div className={styles.sidebar}>
@@ -326,24 +355,27 @@ const PageForm = () => {
           </div>
 
           <div className={styles.sidebarSection}>
-            <h3>Template</h3>
+            
 
-            <div className={styles.formGroup}>
-              <label htmlFor="template">Page Template</label>
-              <Select
-                id="template"
-                value={formData.template}
-                onChange={(e) => handleChange("template", e.target.value)}
-                options={[
-                  { value: "normal", label: "Normal Page" },
-                  { value: "service", label: "Service Page" },
-                ]}
-              />
-              <small className={styles.hint}>
-                Select what type of page this is so the frontend can render it
-                correctly.
-              </small>
-            </div>
+            {isEditMode && (
+              <div className={styles.formGroup}>
+                <h3>Template</h3>
+                <label htmlFor="template">Page Template</label>
+                <Select
+                  id="template"
+                  value={formData.template}
+                  onChange={(e) => handleChange("template", e.target.value)}
+                  options={[
+                    { value: "normal", label: "Normal Page" },
+                    { value: "service", label: "Service Page" },
+                  ]}
+                />
+                <small className={styles.hint}>
+                  Select what type of page this is so the frontend can render it
+                  correctly.
+                </small>
+              </div>
+            )}
 
             {formData.template === "service" && (
               <div className={styles.formGroup}>
