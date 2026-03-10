@@ -89,7 +89,7 @@ function About() {
               <h2 className="sub-h2" dangerouslySetInnerHTML={{ 
                 __html: getFieldValue(introSection, 'section_title') || '<span class="orange"> Shout It</span> From The Mountain <span class="orange">Top</span>' 
               }} />
-              <div className="disp-blk" dangerouslySetInnerHTML={{ 
+              <div className="disp-blk disc" dangerouslySetInnerHTML={{ 
                 __html: getFieldValue(introSection, 'section_description') || '<p>At Chooli Digital Marketing, we\'re more than just a Louisville digital marketing agency.</p>' 
               }} />
             </div>
@@ -110,17 +110,17 @@ function About() {
         <div className="container">
           <div className="business-inner-grid commitment-inner-grid">
             <div className="left-content-td">
-              <div className="disp-blk" dangerouslySetInnerHTML={{ 
+              <div className="disp-blk disc" dangerouslySetInnerHTML={{ 
                 __html: getFieldValue(commitmentSection, 'left_description') || '<p>We specialize in the core digital marketing services.</p>' 
               }} />
             </div>
             <div className="ryt-content-td">
-              <div className="disp-blk" dangerouslySetInnerHTML={{ 
+              <div className="disp-blk disc" dangerouslySetInnerHTML={{ 
                 __html: getFieldValue(commitmentSection, 'right_description') || '<p>Transparency is at the heart of everything we do.</p>' 
               }} />
             </div>
             <div className="bottom-content-td">
-              <div className="disp-blk" dangerouslySetInnerHTML={{ 
+              <div className="disp-blk disc" dangerouslySetInnerHTML={{ 
                 __html: getFieldValue(commitmentSection, 'bottom_description') || '<p class="text-center">And we don\'t just work for you—we work with you.</p>' 
               }} />
             </div>
@@ -128,19 +128,19 @@ function About() {
           <div className="commitment-box-wrapper">
             <div className="commitment-box">
               <h3 className="orange" dangerouslySetInnerHTML={{ __html: getFieldValue(commitmentSection, 'card_1_title') || 'Personalized Expertise' }} />
-              <div className="disp-blk" dangerouslySetInnerHTML={{ 
+              <div className="disp-blk disc" dangerouslySetInnerHTML={{ 
                 __html: getFieldValue(commitmentSection, 'card_1_description') || '<p class="disc">We take the time to understand your unique business needs.</p>' 
               }} />
             </div>
             <div className="commitment-box">
               <h3 className="orange" dangerouslySetInnerHTML={{ __html: getFieldValue(commitmentSection, 'card_2_title') || 'Global Knowledge, Local Impact' }} />
-              <div className="disp-blk" dangerouslySetInnerHTML={{ 
+              <div className="disp-blk disc" dangerouslySetInnerHTML={{ 
                 __html: getFieldValue(commitmentSection, 'card_2_description') || '<p class="disc">With every member of our team having global SEO experience.</p>' 
               }} />
             </div>
             <div className="commitment-box">
               <h3 className="orange" dangerouslySetInnerHTML={{ __html: getFieldValue(commitmentSection, 'card_3_title') || 'Giving Back' }} />
-              <div className="disp-blk" dangerouslySetInnerHTML={{ 
+              <div className="disp-blk disc" dangerouslySetInnerHTML={{ 
                 __html: getFieldValue(commitmentSection, 'card_3_description') || '<p class="disc">10% of every monthly retainer is donated.</p>' 
               }} />
             </div>
@@ -159,7 +159,7 @@ function About() {
               <h2 className="sub-h2" dangerouslySetInnerHTML={{ 
                 __html: getFieldValue(founderSection, 'section_title') || 'A little about our <span class="orange">Founder, Kie</span>' 
               }} />
-              <div className="disp-blk">
+              <div className="disp-blk disc">
                 <p className="disc"><span className="black bold-text">{getFieldValue(founderSection, 'section_subtitle') || 'The wizard behind the curtain'}</span></p>
                 <div dangerouslySetInnerHTML={{ 
                   __html: getFieldValue(founderSection, 'section_description') || '<p>To keep things short and sweet, hi I\'m Kie.</p>' 
