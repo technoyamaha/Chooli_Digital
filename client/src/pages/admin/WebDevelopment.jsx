@@ -2,11 +2,9 @@ import React, { useEffect, useState } from "react";
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
 import styles from "./WebDevelopment.module.css";
-// import webDevelopmentPageService from "../../services/webDevelopmentPageService";
-
 import serviceChildPageService from "../../services/serviceChildPageService";
-
 import uploadService from "../../services/uploadService";
+import pageService from "../../services/pageService";
 
 import Alert from "../../components/common/Alert";
 
@@ -114,13 +112,22 @@ const WebDevelopment = () => {
     button_url: "",
   });
 
+  // Page Model Settings
+  const [pageSettings, setPageSettings] = useState({
+    status: "draft",
+    menuLocation: "none",
+    metaTitle: "",
+    metaDescription: "",
+  });
+
+  const [pageId, setPageId] = useState(null);
+
   useEffect(() => {
     fetchWebDevelopmentPage();
   }, []);
 
   const fetchWebDevelopmentPage = async () => {
     try {
-      // const res = await webDevelopmentPageService.getWebDevelopmentPage();
       const res =
         await serviceChildPageService.getServicePage("web-development");
       const sections = res.data.data;
@@ -247,6 +254,24 @@ const WebDevelopment = () => {
         });
         setCtaSection((prev) => ({ ...prev, ...fields }));
       }
+
+      // NEW
+      const pageRes = await pageService.getAllPages({
+        page: 1,
+        limit: 1,
+        slug: "web-development",
+      });
+      const page = pageRes.pages?.[0];
+
+      if (page) {
+        setPageId(page.id);
+        setPageSettings({
+          status: page.status || "draft",
+          menuLocation: page.menuLocation || "none",
+          metaTitle: page.metaTitle || "",
+          metaDescription: page.metaDescription || "",
+        });
+      }
     } catch (error) {
       console.error("Failed to fetch Web Development page:", error);
     }
@@ -318,8 +343,16 @@ const WebDevelopment = () => {
         },
       };
 
-      // await webDevelopmentPageService.saveWebDevelopmentPage(payload);
       await serviceChildPageService.saveServicePage("web-development", payload);
+
+      if (pageId) {
+        await pageService.updatePage(pageId, {
+          status: pageSettings.status,
+          menuLocation: pageSettings.menuLocation,
+          metaTitle: pageSettings.metaTitle,
+          metaDescription: pageSettings.metaDescription,
+        });
+      }
 
       setAlert({
         show: true,
@@ -375,74 +408,76 @@ const WebDevelopment = () => {
   };
 
   return (
-    <div className={styles.container}>
-      {alert.show && (
-        <Alert
-          type={alert.type}
-          message={alert.message}
-          autoClose={true}
-          duration={4000}
-          onClose={() => setAlert({ ...alert, show: false })}
-        />
-      )}
-
-      <div className={styles.header}>
-        <h2>Web Development Page Builder</h2>
-
-        <button onClick={handleSubmit} className={styles.saveBtn}>
-          {loading ? "Saving..." : "Save Page"}
-        </button>
-      </div>
-
-      {/* MAIN PAGE BANNER */}
-      <div className={styles.sectionCard}>
-        <h3>Main Page Banner</h3>
-
-        <div className={styles.grid}>
-          <div className={styles.formGroup}>
-            <label>Page Title</label>
-            <input
-              type="text"
-              placeholder="WEB DEVELOPMENT"
-              value={pageBanner.page_title}
-              onChange={(e) =>
-                setPageBanner((prev) => ({
-                  ...prev,
-                  page_title: e.target.value,
-                }))
-              }
+    <div className={styles.pageLayout}>
+      <div className={styles.mainContent}>
+        <div className={styles.container}>
+          {alert.show && (
+            <Alert
+              type={alert.type}
+              message={alert.message}
+              autoClose={true}
+              duration={4000}
+              onClose={() => setAlert({ ...alert, show: false })}
             />
+          )}
+
+          <div className={styles.header}>
+            <h2>Web Development Page Builder</h2>
+
+            <button onClick={handleSubmit} className={styles.saveBtn}>
+              {loading ? "Saving..." : "Save Page"}
+            </button>
           </div>
-        </div>
-      </div>
 
-      {/* SECTION 1 */}
-      <div className={styles.sectionCard}>
-        <h3>Section 1 — Hero Title</h3>
+          {/* MAIN PAGE BANNER */}
+          <div className={styles.sectionCard}>
+            <h3>Main Page Banner</h3>
 
-        <div className={styles.grid}>
-          <div className={`${styles.formGroup} ${styles.titleEditor}`}>
-            <label>Section Title</label>
-
-            <ReactQuill
-              theme="snow"
-              value={heroSection.section_title}
-              onChange={(value) =>
-                setHeroSection((prev) => ({
-                  ...prev,
-                  section_title: value,
-                }))
-              }
-              formats={quillFormats}
-              modules={quillTitleModules}
-            />
+            <div className={styles.grid}>
+              <div className={styles.formGroup}>
+                <label>Page Title</label>
+                <input
+                  type="text"
+                  placeholder="WEB DEVELOPMENT"
+                  value={pageBanner.page_title}
+                  onChange={(e) =>
+                    setPageBanner((prev) => ({
+                      ...prev,
+                      page_title: e.target.value,
+                    }))
+                  }
+                />
+              </div>
+            </div>
           </div>
-        </div>
-      </div>
 
-      {/* SECTION 2 */}
+          {/* SECTION 1 */}
+          <div className={styles.sectionCard}>
+            <h3>Section 1 — Hero Title</h3>
 
-      {/* <div className={styles.sectionCard}>
+            <div className={styles.grid}>
+              <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+                <label>Section Title</label>
+
+                <ReactQuill
+                  theme="snow"
+                  value={heroSection.section_title}
+                  onChange={(value) =>
+                    setHeroSection((prev) => ({
+                      ...prev,
+                      section_title: value,
+                    }))
+                  }
+                  formats={quillFormats}
+                  modules={quillTitleModules}
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* SECTION 2 */}
+
+          {/* <div className={styles.sectionCard}>
         <h3>Section 2 — Sub Heading</h3>
 
         <div className={styles.grid}>
@@ -521,78 +556,246 @@ const WebDevelopment = () => {
         </div>
       </div> */}
 
-      {/* SECTION 3 */}
-      <div className={styles.sectionCard}>
-        <h3>Section 2 — Why Choose Section</h3>
+          {/* SECTION 3 */}
+          <div className={styles.sectionCard}>
+            <h3>Section 2 — Why Choose Section</h3>
 
-        <div className={styles.grid}>
-          {/* IMAGE */}
-          <div className={styles.imageBox}>
-            <label>Section Image</label>
+            <div className={styles.grid}>
+              {/* IMAGE */}
+              <div className={styles.imageBox}>
+                <label>Section Image</label>
 
-            <input
-              type="file"
-              accept="image/*"
-              onChange={async (e) => {
-                const file = e.target.files[0];
-                if (!file) return;
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={async (e) => {
+                    const file = e.target.files[0];
+                    if (!file) return;
 
-                const preview = URL.createObjectURL(file);
-                setWhyChooseImagePreview(preview);
+                    const preview = URL.createObjectURL(file);
+                    setWhyChooseImagePreview(preview);
 
-                try {
-                  const uploadedPath = await uploadService.uploadImage(file);
+                    try {
+                      const uploadedPath =
+                        await uploadService.uploadImage(file);
 
-                  setWhyChooseSection((prev) => ({
-                    ...prev,
-                    section_image: uploadedPath,
-                  }));
-                } catch (error) {
-                  console.error("Why choose image upload failed:", error);
-                }
-              }}
-            />
+                      setWhyChooseSection((prev) => ({
+                        ...prev,
+                        section_image: uploadedPath,
+                      }));
+                    } catch (error) {
+                      console.error("Why choose image upload failed:", error);
+                    }
+                  }}
+                />
 
-            {whyChooseSection.section_image && (
-              <div className={styles.preview}>
-                <img
-                  src={
-                    whyChooseImagePreview
-                      ? whyChooseImagePreview
-                      : `${API_BASE}${whyChooseSection.section_image}`
+                {whyChooseSection.section_image && (
+                  <div className={styles.preview}>
+                    <img
+                      src={
+                        whyChooseImagePreview
+                          ? whyChooseImagePreview
+                          : `${API_BASE}${whyChooseSection.section_image}`
+                      }
+                      alt="Why Choose Preview"
+                    />
+                  </div>
+                )}
+              </div>
+
+              {/* MAIN CONTENT */}
+              <div>
+                <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+                  <label>Main Title</label>
+
+                  <ReactQuill
+                    theme="snow"
+                    value={whyChooseSection.section_title}
+                    onChange={(value) =>
+                      setWhyChooseSection((prev) => ({
+                        ...prev,
+                        section_title: value,
+                      }))
+                    }
+                    formats={quillFormats}
+                    modules={quillTitleModules}
+                  />
+                </div>
+
+                <div className={styles.formGroup}>
+                  <label>Main Description</label>
+                  <ReactQuill
+                    theme="snow"
+                    value={whyChooseSection.section_description}
+                    onChange={(value) =>
+                      setWhyChooseSection((prev) => ({
+                        ...prev,
+                        section_description: value,
+                      }))
+                    }
+                    modules={quillModules}
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* CARD 1 */}
+            <div className={styles.serviceCard}>
+              <h4>Card 1</h4>
+
+              <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+                <label>Card 1 Title</label>
+
+                <ReactQuill
+                  theme="snow"
+                  value={whyChooseSection.card_1_title}
+                  onChange={(value) =>
+                    setWhyChooseSection((prev) => ({
+                      ...prev,
+                      card_1_title: value,
+                    }))
                   }
-                  alt="Why Choose Preview"
+                  formats={quillFormats}
+                  modules={quillTitleModules}
                 />
               </div>
-            )}
+
+              <div className={styles.formGroup}>
+                <label>Card 1 Description</label>
+                <ReactQuill
+                  theme="snow"
+                  value={whyChooseSection.card_1_description}
+                  onChange={(value) =>
+                    setWhyChooseSection((prev) => ({
+                      ...prev,
+                      card_1_description: value,
+                    }))
+                  }
+                  modules={quillModules}
+                />
+              </div>
+            </div>
+
+            {/* CARD 2 */}
+            <div className={styles.serviceCard}>
+              <h4>Card 2</h4>
+
+              <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+                <label>Card 2 Title</label>
+
+                <ReactQuill
+                  theme="snow"
+                  value={whyChooseSection.card_2_title}
+                  onChange={(value) =>
+                    setWhyChooseSection((prev) => ({
+                      ...prev,
+                      card_2_title: value,
+                    }))
+                  }
+                  formats={quillFormats}
+                  modules={quillTitleModules}
+                />
+              </div>
+
+              <div className={styles.formGroup}>
+                <label>Card 2 Description</label>
+                <ReactQuill
+                  theme="snow"
+                  value={whyChooseSection.card_2_description}
+                  onChange={(value) =>
+                    setWhyChooseSection((prev) => ({
+                      ...prev,
+                      card_2_description: value,
+                    }))
+                  }
+                  modules={quillModules}
+                />
+              </div>
+
+              {/* <div className={styles.formGroup}>
+                <label>Card 2 Bullet Points</label>
+                <ReactQuill
+                  theme="snow"
+                  value={whyChooseSection.card_2_points}
+                  onChange={(value) =>
+                    setWhyChooseSection((prev) => ({
+                      ...prev,
+                      card_2_points: value,
+                    }))
+                  }
+                  modules={quillModules}
+                />
+              </div> */}
+            </div>
+
+            {/* CARD 3 */}
+            <div className={styles.serviceCard}>
+              <h4>Card 3</h4>
+
+              <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+                <label>Card 3 Title</label>
+
+                <ReactQuill
+                  theme="snow"
+                  value={whyChooseSection.card_3_title}
+                  onChange={(value) =>
+                    setWhyChooseSection((prev) => ({
+                      ...prev,
+                      card_3_title: value,
+                    }))
+                  }
+                  formats={quillFormats}
+                  modules={quillTitleModules}
+                />
+              </div>
+
+              <div className={styles.formGroup}>
+                <label>Card 3 Description</label>
+                <ReactQuill
+                  theme="snow"
+                  value={whyChooseSection.card_3_description}
+                  onChange={(value) =>
+                    setWhyChooseSection((prev) => ({
+                      ...prev,
+                      card_3_description: value,
+                    }))
+                  }
+                  modules={quillModules}
+                />
+              </div>
+            </div>
           </div>
 
-          {/* MAIN CONTENT */}
-          <div>
-            <div className={`${styles.formGroup} ${styles.titleEditor}`}>
-              <label>Main Title</label>
+          {/* SECTION 3 */}
+          <div className={styles.sectionCard}>
+            <div className={styles.headerRow}>
+              <h3>Section 3 — Full-Service Web Development</h3>
+            </div>
 
+            <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+              <label>Section Title</label>
               <ReactQuill
                 theme="snow"
-                value={whyChooseSection.section_title}
+                value={servicesGridSection.section_title}
                 onChange={(value) =>
-                  setWhyChooseSection((prev) => ({
+                  setServicesGridSection((prev) => ({
                     ...prev,
                     section_title: value,
                   }))
                 }
                 formats={quillFormats}
                 modules={quillTitleModules}
+                placeholder="Full-Service Web Development"
               />
             </div>
 
             <div className={styles.formGroup}>
-              <label>Main Description</label>
+              <label>Section Description</label>
               <ReactQuill
                 theme="snow"
-                value={whyChooseSection.section_description}
+                value={servicesGridSection.section_description}
                 onChange={(value) =>
-                  setWhyChooseSection((prev) => ({
+                  setServicesGridSection((prev) => ({
                     ...prev,
                     section_description: value,
                   }))
@@ -600,354 +803,273 @@ const WebDevelopment = () => {
                 modules={quillModules}
               />
             </div>
-          </div>
-        </div>
 
-        {/* CARD 1 */}
-        <div className={styles.serviceCard}>
-          <h4>Card 1</h4>
+            <button
+              type="button"
+              onClick={addServiceCard}
+              className={styles.addBtn}
+            >
+              + Add Card
+            </button>
 
-          <div className={`${styles.formGroup} ${styles.titleEditor}`}>
-            <label>Card 1 Title</label>
+            {serviceCards.map((card, index) => (
+              <div key={index} className={styles.serviceCard}>
+                <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+                  <label>Card Title</label>
+                  <ReactQuill
+                    theme="snow"
+                    value={card.title || ""}
+                    onChange={(value) =>
+                      updateServiceCard(index, "title", value)
+                    }
+                    formats={quillFormats}
+                    modules={quillTitleModules}
+                    placeholder="Responsive Design"
+                  />
+                </div>
 
-            <ReactQuill
-              theme="snow"
-              value={whyChooseSection.card_1_title}
-              onChange={(value) =>
-                setWhyChooseSection((prev) => ({
-                  ...prev,
-                  card_1_title: value,
-                }))
-              }
-              formats={quillFormats}
-              modules={quillTitleModules}
-            />
-          </div>
+                <div className={styles.formGroup}>
+                  <label>Card Description</label>
+                  <ReactQuill
+                    theme="snow"
+                    value={card.description || ""}
+                    onChange={(value) =>
+                      updateServiceCard(index, "description", value)
+                    }
+                    modules={quillModules}
+                  />
+                </div>
 
-          <div className={styles.formGroup}>
-            <label>Card 1 Description</label>
-            <ReactQuill
-              theme="snow"
-              value={whyChooseSection.card_1_description}
-              onChange={(value) =>
-                setWhyChooseSection((prev) => ({
-                  ...prev,
-                  card_1_description: value,
-                }))
-              }
-              modules={quillModules}
-            />
-          </div>
-        </div>
-
-        {/* CARD 2 */}
-        <div className={styles.serviceCard}>
-          <h4>Card 2</h4>
-
-          <div className={`${styles.formGroup} ${styles.titleEditor}`}>
-            <label>Card 2 Title</label>
-
-            <ReactQuill
-              theme="snow"
-              value={whyChooseSection.card_2_title}
-              onChange={(value) =>
-                setWhyChooseSection((prev) => ({
-                  ...prev,
-                  card_2_title: value,
-                }))
-              }
-              formats={quillFormats}
-              modules={quillTitleModules}
-            />
+                <button
+                  type="button"
+                  className={styles.deleteBtn}
+                  onClick={() => deleteServiceCard(index)}
+                >
+                  Delete Card
+                </button>
+              </div>
+            ))}
           </div>
 
-          <div className={styles.formGroup}>
-            <label>Card 2 Description</label>
-            <ReactQuill
-              theme="snow"
-              value={whyChooseSection.card_2_description}
-              onChange={(value) =>
-                setWhyChooseSection((prev) => ({
-                  ...prev,
-                  card_2_description: value,
-                }))
-              }
-              modules={quillModules}
-            />
-          </div>
+          {/* SECTION 4 */}
+          <div className={styles.sectionCard}>
+            <div className={styles.headerRow}>
+              <h3>Section 4 — Benefits Section</h3>
+            </div>
 
-          <div className={styles.formGroup}>
-            <label>Card 2 Bullet Points</label>
-            <ReactQuill
-              theme="snow"
-              value={whyChooseSection.card_2_points}
-              onChange={(value) =>
-                setWhyChooseSection((prev) => ({
-                  ...prev,
-                  card_2_points: value,
-                }))
-              }
-              modules={quillModules}
-            />
-          </div>
-        </div>
-
-        {/* CARD 3 */}
-        <div className={styles.serviceCard}>
-          <h4>Card 3</h4>
-
-          <div className={`${styles.formGroup} ${styles.titleEditor}`}>
-            <label>Card 3 Title</label>
-
-            <ReactQuill
-              theme="snow"
-              value={whyChooseSection.card_3_title}
-              onChange={(value) =>
-                setWhyChooseSection((prev) => ({
-                  ...prev,
-                  card_3_title: value,
-                }))
-              }
-              formats={quillFormats}
-              modules={quillTitleModules}
-            />
-          </div>
-
-          <div className={styles.formGroup}>
-            <label>Card 3 Description</label>
-            <ReactQuill
-              theme="snow"
-              value={whyChooseSection.card_3_description}
-              onChange={(value) =>
-                setWhyChooseSection((prev) => ({
-                  ...prev,
-                  card_3_description: value,
-                }))
-              }
-              modules={quillModules}
-            />
-          </div>
-        </div>
-      </div>
-
-      {/* SECTION 3 */}
-      <div className={styles.sectionCard}>
-        <div className={styles.headerRow}>
-          <h3>Section 3 — Full-Service Web Development</h3>
-        </div>
-
-        <div className={`${styles.formGroup} ${styles.titleEditor}`}>
-          <label>Section Title</label>
-          <ReactQuill
-            theme="snow"
-            value={servicesGridSection.section_title}
-            onChange={(value) =>
-              setServicesGridSection((prev) => ({
-                ...prev,
-                section_title: value,
-              }))
-            }
-            formats={quillFormats}
-            modules={quillTitleModules}
-            placeholder="Full-Service Web Development"
-          />
-        </div>
-
-        <div className={styles.formGroup}>
-          <label>Section Description</label>
-          <ReactQuill
-            theme="snow"
-            value={servicesGridSection.section_description}
-            onChange={(value) =>
-              setServicesGridSection((prev) => ({
-                ...prev,
-                section_description: value,
-              }))
-            }
-            modules={quillModules}
-          />
-        </div>
-
-        <button
-          type="button"
-          onClick={addServiceCard}
-          className={styles.addBtn}
-        >
-          + Add Card
-        </button>
-
-        {serviceCards.map((card, index) => (
-          <div key={index} className={styles.serviceCard}>
             <div className={`${styles.formGroup} ${styles.titleEditor}`}>
-              <label>Card Title</label>
+              <label>Section Title</label>
+
               <ReactQuill
                 theme="snow"
-                value={card.title || ""}
-                onChange={(value) => updateServiceCard(index, "title", value)}
+                value={benefitsSection.section_title}
+                onChange={(value) =>
+                  setBenefitsSection((prev) => ({
+                    ...prev,
+                    section_title: value,
+                  }))
+                }
                 formats={quillFormats}
                 modules={quillTitleModules}
-                placeholder="Responsive Design"
-              />
-            </div>
-
-            <div className={styles.formGroup}>
-              <label>Card Description</label>
-              <ReactQuill
-                theme="snow"
-                value={card.description || ""}
-                onChange={(value) =>
-                  updateServiceCard(index, "description", value)
-                }
-                modules={quillModules}
+                placeholder="How Our Web Design & Development Services Benefit Your Louisville Business"
               />
             </div>
 
             <button
               type="button"
-              className={styles.deleteBtn}
-              onClick={() => deleteServiceCard(index)}
+              onClick={addBenefitCard}
+              className={styles.addBtn}
             >
-              Delete Card
+              + Add Benefit Card
             </button>
+
+            {benefitCards.map((card, index) => (
+              <div key={index} className={styles.serviceCard}>
+                <div className={styles.formGroup}>
+                  <label>Card Title</label>
+                  <input
+                    type="text"
+                    value={card.title || ""}
+                    onChange={(e) =>
+                      updateBenefitCard(index, "title", e.target.value)
+                    }
+                    placeholder="Increase Conversions With User-Friendly Design"
+                  />
+                </div>
+
+                <div className={styles.formGroup}>
+                  <label>Card Description</label>
+                  <ReactQuill
+                    theme="snow"
+                    value={card.description || ""}
+                    onChange={(value) =>
+                      updateBenefitCard(index, "description", value)
+                    }
+                    modules={quillModules}
+                  />
+                </div>
+
+                <button
+                  type="button"
+                  className={styles.deleteBtn}
+                  onClick={() => deleteBenefitCard(index)}
+                >
+                  Delete Card
+                </button>
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
 
-      {/* SECTION 4 */}
-      <div className={styles.sectionCard}>
-        <div className={styles.headerRow}>
-          <h3>Section 4 — Benefits Section</h3>
-        </div>
+          {/* SECTION 6 */}
+          <div className={styles.sectionCard}>
+            <h3>Section 5 — CTA Section</h3>
 
-        <div className={`${styles.formGroup} ${styles.titleEditor}`}>
-          <label>Section Title</label>
+            <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+              <label>Section Title</label>
 
-          <ReactQuill
-            theme="snow"
-            value={benefitsSection.section_title}
-            onChange={(value) =>
-              setBenefitsSection((prev) => ({
-                ...prev,
-                section_title: value,
-              }))
-            }
-            formats={quillFormats}
-            modules={quillTitleModules}
-            placeholder="How Our Web Design & Development Services Benefit Your Louisville Business"
-          />
-        </div>
-
-        <button
-          type="button"
-          onClick={addBenefitCard}
-          className={styles.addBtn}
-        >
-          + Add Benefit Card
-        </button>
-
-        {benefitCards.map((card, index) => (
-          <div key={index} className={styles.serviceCard}>
-            <div className={styles.formGroup}>
-              <label>Card Title</label>
-              <input
-                type="text"
-                value={card.title || ""}
-                onChange={(e) =>
-                  updateBenefitCard(index, "title", e.target.value)
+              <ReactQuill
+                theme="snow"
+                value={ctaSection.section_title}
+                onChange={(value) =>
+                  setCtaSection((prev) => ({
+                    ...prev,
+                    section_title: value,
+                  }))
                 }
-                placeholder="Increase Conversions With User-Friendly Design"
+                formats={quillFormats}
+                modules={quillTitleModules}
+                placeholder="Ready for a Custom Website That Grows Your Business?"
               />
             </div>
 
             <div className={styles.formGroup}>
-              <label>Card Description</label>
+              <label>Section Description</label>
               <ReactQuill
                 theme="snow"
-                value={card.description || ""}
+                value={ctaSection.section_description}
                 onChange={(value) =>
-                  updateBenefitCard(index, "description", value)
+                  setCtaSection((prev) => ({
+                    ...prev,
+                    section_description: value,
+                  }))
                 }
                 modules={quillModules}
               />
             </div>
 
-            <button
-              type="button"
-              className={styles.deleteBtn}
-              onClick={() => deleteBenefitCard(index)}
-            >
-              Delete Card
-            </button>
+            <div className={styles.grid}>
+              <div className={styles.formGroup}>
+                <label>Button Text</label>
+                <input
+                  type="text"
+                  value={ctaSection.button_text}
+                  onChange={(e) =>
+                    setCtaSection((prev) => ({
+                      ...prev,
+                      button_text: e.target.value,
+                    }))
+                  }
+                  placeholder="Get Started"
+                />
+              </div>
+
+              <div className={styles.formGroup}>
+                <label>Button URL</label>
+                <input
+                  type="text"
+                  value={ctaSection.button_url}
+                  onChange={(e) =>
+                    setCtaSection((prev) => ({
+                      ...prev,
+                      button_url: e.target.value,
+                    }))
+                  }
+                  placeholder="/contact or https://example.com"
+                />
+              </div>
+            </div>
           </div>
-        ))}
+        </div>
       </div>
 
-      {/* SECTION 6 */}
-      <div className={styles.sectionCard}>
-        <h3>Section 5 — CTA Section</h3>
+      <div className={styles.sidebar}>
+        <div className={styles.sidebarCard}>
+          <h3>Publish</h3>
 
-        <div className={`${styles.formGroup} ${styles.titleEditor}`}>
-  <label>Section Title</label>
-
-  <ReactQuill
-    theme="snow"
-    value={ctaSection.section_title}
-    onChange={(value) =>
-      setCtaSection((prev) => ({
-        ...prev,
-        section_title: value,
-      }))
-    }
-    formats={quillFormats}
-    modules={quillTitleModules}
-    placeholder="Ready for a Custom Website That Grows Your Business?"
-  />
-</div>
-
-        <div className={styles.formGroup}>
-          <label>Section Description</label>
-          <ReactQuill
-            theme="snow"
-            value={ctaSection.section_description}
-            onChange={(value) =>
-              setCtaSection((prev) => ({
-                ...prev,
-                section_description: value,
-              }))
-            }
-            modules={quillModules}
-          />
-        </div>
-
-        <div className={styles.grid}>
           <div className={styles.formGroup}>
-            <label>Button Text</label>
-            <input
-              type="text"
-              value={ctaSection.button_text}
+            <label>Status</label>
+            <select
+              value={pageSettings.status}
               onChange={(e) =>
-                setCtaSection((prev) => ({
+                setPageSettings((prev) => ({
                   ...prev,
-                  button_text: e.target.value,
+                  status: e.target.value,
                 }))
               }
-              placeholder="Get Started"
-            />
+            >
+              <option value="draft">Draft</option>
+              <option value="published">Published</option>
+            </select>
           </div>
 
           <div className={styles.formGroup}>
-            <label>Button URL</label>
-            <input
-              type="text"
-              value={ctaSection.button_url}
+            <label>Menu Location</label>
+            <select
+              value={pageSettings.menuLocation}
               onChange={(e) =>
-                setCtaSection((prev) => ({
+                setPageSettings((prev) => ({
                   ...prev,
-                  button_url: e.target.value,
+                  menuLocation: e.target.value,
                 }))
               }
-              placeholder="/contact or https://example.com"
+            >
+              <option value="none">None</option>
+              <option value="header">Header Menu</option>
+              <option value="footer">Footer Menu</option>
+            </select>
+            <small className={styles.hint}>
+              Choose where this page link should appear
+            </small>
+          </div>
+        </div>
+
+        <div className={styles.sidebarCard}>
+          <h3>SEO</h3>
+
+          <div className={styles.formGroup}>
+            <label>Meta Title</label>
+            <input
+              type="text"
+              value={pageSettings.metaTitle}
+              onChange={(e) =>
+                setPageSettings((prev) => ({
+                  ...prev,
+                  metaTitle: e.target.value,
+                }))
+              }
+              placeholder="Custom title for search engines"
             />
+            <small className={styles.hint}>
+              Leave empty to use the page title
+            </small>
+          </div>
+
+          <div className={styles.formGroup}>
+            <label>Meta Description</label>
+            <textarea
+              rows="4"
+              value={pageSettings.metaDescription}
+              onChange={(e) =>
+                setPageSettings((prev) => ({
+                  ...prev,
+                  metaDescription: e.target.value,
+                }))
+              }
+              placeholder="Brief description for search engines"
+            />
+            <small className={styles.hint}>
+              Recommended: 150-160 characters
+            </small>
           </div>
         </div>
       </div>

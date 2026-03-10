@@ -4,7 +4,10 @@ import styles from "./Services.module.css";
 import React, { useEffect, useState } from "react";
 import servicesPageService from "../../services/servicesPageService";
 import uploadService from "../../services/uploadService";
+import pageService from "../../services/pageService";
 const API_BASE = import.meta.env.VITE_API_URL.replace("/api", "");
+
+import Alert from "../../components/common/Alert";
 
 const Services = () => {
   const quillModules = {
@@ -43,6 +46,13 @@ const Services = () => {
     "link",
     "image",
   ];
+
+  // For the Alert
+  const [alert, setAlert] = useState({
+    show: false,
+    type: "success",
+    message: "",
+  });
 
   // MAIN PAGE BANNER
   const [pageBanner, setPageBanner] = useState({
@@ -102,13 +112,22 @@ const Services = () => {
   });
 
   // SECTION 7 — CTA SECTION
-
   const [ctaSection, setCtaSection] = useState({
     cta_title: "",
     cta_description: "",
     cta_button_text: "",
     cta_button_url: "",
   });
+
+  // Page Model Settings
+  const [pageSettings, setPageSettings] = useState({
+    status: "draft",
+    menuLocation: "none",
+    metaTitle: "",
+    metaDescription: "",
+  });
+
+  const [pageId, setPageId] = useState(null);
 
   const [loading, setLoading] = useState(false);
   useEffect(() => {
@@ -120,169 +139,144 @@ const Services = () => {
   const [whyRightImagePreview, setWhyRightImagePreview] = useState("");
 
   const fetchServicesPage = async () => {
-    const res = await servicesPageService.getServicesPage();
-    const sections = res.data.data;
+    try {
+      const [builderRes, pageRes] = await Promise.all([
+        servicesPageService.getServicesPage(),
+        pageService.getAllPages({
+          page: 1,
+          limit: 1,
+          slug: "services",
+        }),
+      ]);
 
-    // MAIN PAGE BANNER
-    const bannerSection = sections.find(
-      (s) => s.section_key === "services_page_banner",
-    );
+      const sections = builderRes.data.data;
+      const page = pageRes.pages?.[0];
 
-    if (bannerSection) {
-      const fields = {};
+      if (page) {
+        setPageId(page.id);
+        setPageSettings({
+          status: page.status || "draft",
+          menuLocation: page.menuLocation || "none",
+          metaTitle: page.metaTitle || "",
+          metaDescription: page.metaDescription || "",
+        });
+      }
 
-      bannerSection.fields.forEach((f) => {
-        fields[f.field_key] = f.field_value;
-      });
+      // MAIN PAGE BANNER
+      const bannerSection = sections.find(
+        (s) => s.section_key === "services_page_banner",
+      );
 
-      setPageBanner((prev) => ({ ...prev, ...fields }));
-    }
-
-    // 1st   section Title
-    const heroSection = sections.find((s) => s.section_key === "hero_section");
-    if (heroSection) {
-      const fields = {};
-
-      heroSection.fields.forEach((f) => {
-        fields[f.field_key] = f.field_value;
-      });
-
-      setHero((prev) => ({ ...prev, ...fields }));
-    }
-
-    //  2nd Sub-Title and Description
-    const subSection = sections.find(
-      (s) => s.section_key === "services_sub_heading",
-    );
-    if (subSection) {
-      const fields = {};
-      subSection.fields.forEach((f) => {
-        fields[f.field_key] = f.field_value;
-      });
-      setSubHeading((prev) => ({ ...prev, ...fields }));
-    }
-
-    // 3rd SEO Strategy Section
-    const seoSection = sections.find(
-      (s) => s.section_key === "seo_strategy_section",
-    );
-
-    if (seoSection) {
-      const fields = {};
-
-      seoSection.fields.forEach((f) => {
-        fields[f.field_key] = f.field_value;
-      });
-
-      setSeoStrategy((prev) => ({ ...prev, ...fields }));
-    }
-
-    // SECTION 4 — SERVICES TABS
-    const tabsSectionData = sections.find(
-      (s) => s.section_key === "services_tabs_section",
-    );
-    if (tabsSectionData) {
-      const fields = {};
-      const tempTabs = {};
-
-      tabsSectionData.fields.forEach((f) => {
-        if (f.field_key.startsWith("tab_")) {
-          const match = f.field_key.match(/tab_(\d+)_(.+)/);
-
-          if (!match) return;
-
-          const index = match[1];
-          const key = match[2];
-
-          if (!tempTabs[index]) tempTabs[index] = {};
-
-          tempTabs[index][key] = f.field_value;
-        } else {
+      if (bannerSection) {
+        const fields = {};
+        bannerSection.fields.forEach((f) => {
           fields[f.field_key] = f.field_value;
-        }
-      });
+        });
+        setPageBanner((prev) => ({ ...prev, ...fields }));
+      }
 
-      setTabsSection(fields);
-      setTabs(Object.values(tempTabs));
-    }
+      // 1st section Title
+      const heroSection = sections.find(
+        (s) => s.section_key === "hero_section",
+      );
+      if (heroSection) {
+        const fields = {};
+        heroSection.fields.forEach((f) => {
+          fields[f.field_key] = f.field_value;
+        });
+        setHero((prev) => ({ ...prev, ...fields }));
+      }
 
-    // SECTION 5 — REVIEWS CONTENT
-    const reviewSection = sections.find(
-      (s) => s.section_key === "reviews_content_section",
-    );
-    if (reviewSection) {
-      const fields = {};
-      reviewSection.fields.forEach((f) => {
-        fields[f.field_key] = f.field_value;
-      });
-      setReviewsSection((prev) => ({ ...prev, ...fields }));
-    }
+      // 2nd Sub-Title and Description
+      const subSection = sections.find(
+        (s) => s.section_key === "services_sub_heading",
+      );
+      if (subSection) {
+        const fields = {};
+        subSection.fields.forEach((f) => {
+          fields[f.field_key] = f.field_value;
+        });
+        setSubHeading((prev) => ({ ...prev, ...fields }));
+      }
 
-    // SECTION 6 — WHY CHOOSE
-    const whySection = sections.find(
-      (s) => s.section_key === "why_choose_section",
-    );
+      // 3rd SEO Strategy Section
+      const seoSection = sections.find(
+        (s) => s.section_key === "seo_strategy_section",
+      );
+      if (seoSection) {
+        const fields = {};
+        seoSection.fields.forEach((f) => {
+          fields[f.field_key] = f.field_value;
+        });
+        setSeoStrategy((prev) => ({ ...prev, ...fields }));
+      }
 
-    if (whySection) {
-      const fields = {};
+      // SECTION 4 — SERVICES TABS
+      const tabsSectionData = sections.find(
+        (s) => s.section_key === "services_tabs_section",
+      );
+      if (tabsSectionData) {
+        const fields = {};
+        const tempTabs = {};
 
-      whySection.fields.forEach((f) => {
-        fields[f.field_key] = f.field_value;
-      });
-      setWhyChoose((prev) => ({ ...prev, ...fields }));
-    }
+        tabsSectionData.fields.forEach((f) => {
+          if (f.field_key.startsWith("tab_")) {
+            const match = f.field_key.match(/tab_(\d+)_(.+)/);
+            if (!match) return;
 
-    // SECTION 7 — CTA
+            const index = match[1];
+            const key = match[2];
 
-    const ctaSectionData = sections.find(
-      (s) => s.section_key === "cta_section",
-    );
+            if (!tempTabs[index]) tempTabs[index] = {};
+            tempTabs[index][key] = f.field_value;
+          } else {
+            fields[f.field_key] = f.field_value;
+          }
+        });
 
-    if (ctaSectionData) {
-      const fields = {};
+        setTabsSection(fields);
+        setTabs(Object.values(tempTabs));
+      }
 
-      ctaSectionData.fields.forEach((f) => {
-        fields[f.field_key] = f.field_value;
-      });
+      // SECTION 5 — REVIEWS CONTENT
+      const reviewSection = sections.find(
+        (s) => s.section_key === "reviews_content_section",
+      );
+      if (reviewSection) {
+        const fields = {};
+        reviewSection.fields.forEach((f) => {
+          fields[f.field_key] = f.field_value;
+        });
+        setReviewsSection((prev) => ({ ...prev, ...fields }));
+      }
 
-      setCtaSection((prev) => ({ ...prev, ...fields }));
+      // SECTION 6 — WHY CHOOSE
+      const whySection = sections.find(
+        (s) => s.section_key === "why_choose_section",
+      );
+      if (whySection) {
+        const fields = {};
+        whySection.fields.forEach((f) => {
+          fields[f.field_key] = f.field_value;
+        });
+        setWhyChoose((prev) => ({ ...prev, ...fields }));
+      }
+
+      // SECTION 7 — CTA
+      const ctaSectionData = sections.find(
+        (s) => s.section_key === "cta_section",
+      );
+      if (ctaSectionData) {
+        const fields = {};
+        ctaSectionData.fields.forEach((f) => {
+          fields[f.field_key] = f.field_value;
+        });
+        setCtaSection((prev) => ({ ...prev, ...fields }));
+      }
+    } catch (error) {
+      console.error("Failed to fetch services page:", error);
     }
   };
-
-  // const handleSubmit = async () => {
-  //   setLoading(true);
-
-  //   const tabsData = {};
-
-  //   tabs.forEach((tab, i) => {
-  //     const index = i + 1;
-
-  //     tabsData[`tab_${index}_title`] = tab.title;
-  //     tabsData[`tab_${index}_description`] = tab.description;
-  //     tabsData[`tab_${index}_points`] = tab.points;
-  //     tabsData[`tab_${index}_image`] = tab.image;
-  //   });
-
-  //   await servicesPageService.saveServicesPage({
-  //     services_page_banner: pageBanner,
-  //     hero_section: hero,
-  //     services_sub_heading: subHeading,
-  //     seo_strategy_section: seoStrategy,
-  //     services_tabs_section: {
-  //       ...tabsSection,
-  //       ...tabsData,
-  //     },
-  //     reviews_content_section: reviewsSection,
-  //     why_choose_section: whyChoose,
-  //     cta_section: ctaSection,
-  //   });
-
-  //   setLoading(false);
-
-  //   alert("Services Page Saved!");
-  // };
-
-  //   New Method
 
   const handleSubmit = async () => {
     try {
@@ -352,11 +346,32 @@ const Services = () => {
       };
 
       await servicesPageService.saveServicesPage(payload);
+      if (pageId) {
+        await pageService.updatePage(pageId, {
+          status: pageSettings.status,
+          menuLocation: pageSettings.menuLocation,
+          metaTitle: pageSettings.metaTitle,
+          metaDescription: pageSettings.metaDescription,
+        });
+      }
 
-      alert("Services Page Saved!");
+      setAlert({
+        show: true,
+        type: "success",
+        message: "Services Page Saved!",
+      });
+
+      // alert("Services Page Saved!");
     } catch (error) {
       console.error("Save failed:", error);
-      alert("Failed to save Services Page");
+
+      setAlert({
+        show: true,
+        type: "error",
+        message: "Failed to save Services Page",
+      });
+
+      // alert("Failed to save Services Page");
     } finally {
       setLoading(false);
     }
@@ -378,8 +393,6 @@ const Services = () => {
     setTabs(updated);
   };
 
-  // END
-
   return (
     <div className={styles.container}>
       <div className={styles.header}>
@@ -390,115 +403,556 @@ const Services = () => {
         </button>
       </div>
 
-      {/* MAIN PAGE BANNER */}
-      <div className={styles.sectionCard}>
-        <h3>Main Page Banner</h3>
+      {alert.show && (
+        <Alert
+          type={alert.type}
+          message={alert.message}
+          autoClose={true}
+          duration={4000}
+          onClose={() => setAlert({ ...alert, show: false })}
+        />
+      )}
 
-        <div className={styles.grid}>
-          <div className={styles.formGroup}>
-            <label>Page Title</label>
+      <div className={styles.pageLayout}>
+        <div className={styles.mainContent}>
+          {/* MAIN PAGE BANNER */}
+          <div className={styles.sectionCard}>
+            <h3>Main Page Banner</h3>
 
-            <input
-              type="text"
-              placeholder="SERVICES"
-              value={pageBanner.page_title}
-              onChange={(e) =>
-                setPageBanner((prev) => ({
-                  ...prev,
-                  page_title: e.target.value,
-                }))
-              }
-            />
-          </div>
-        </div>
-      </div>
+            <div className={styles.grid}>
+              <div className={styles.formGroup}>
+                <label>Page Title</label>
 
-      {/* SECTION 1 */}
-      <div className={styles.sectionCard}>
-        <h3>Section 1 — Hero Title</h3>
-        <div className={styles.grid}>
-          <div className={`${styles.formGroup} ${styles.titleEditor}`}>
-            <label>Service Title</label>
-
-            <ReactQuill
-              theme="snow"
-              value={hero.service_title}
-              onChange={(value) =>
-                setHero((prev) => ({
-                  ...prev,
-                  service_title: value,
-                }))
-              }
-              formats={quillFormats}
-              modules={quillTitleModules}
-            />
-          </div>
-        </div>
-      </div>
-
-      {/* ================= SERVICES SUB HEADING ================= */}
-
-      <div className={styles.sectionCard}>
-        <h3>Section 2 — Services Sub Heading</h3>
-
-        <div className={styles.grid}>
-          {/* IMAGE */}
-
-          <div className={styles.imageBox}>
-            <label>Section Image</label>
-
-            <input
-              type="file"
-              accept="image/*"
-              onChange={async (e) => {
-                const file = e.target.files[0];
-                if (!file) return;
-
-                const preview = URL.createObjectURL(file);
-                setSubImagePreview(preview);
-
-                try {
-                  const uploadedPath = await uploadService.uploadImage(file);
-
-                  setSubHeading((prev) => ({
-                    ...prev,
-                    sub_image: uploadedPath,
-                  }));
-                } catch (error) {
-                  console.error("Image upload failed:", error);
-                }
-              }}
-            />
-
-            {subHeading.sub_image && (
-              <div className={styles.preview}>
-                <img
-                  src={
-                    subImagePreview
-                      ? subImagePreview
-                      : subHeading.sub_image
-                        ? `${API_BASE}${subHeading.sub_image}`
-                        : ""
+                <input
+                  type="text"
+                  placeholder="SERVICES"
+                  value={pageBanner.page_title}
+                  onChange={(e) =>
+                    setPageBanner((prev) => ({
+                      ...prev,
+                      page_title: e.target.value,
+                    }))
                   }
-                  alt="preview"
                 />
               </div>
-            )}
+            </div>
           </div>
 
-          {/* TEXT CONTENT */}
+          {/* SECTION 1 */}
+          <div className={styles.sectionCard}>
+            <h3>Section 1 — Hero Title</h3>
+            <div className={styles.grid}>
+              <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+                <label>Service Title</label>
 
-          <div>
+                <ReactQuill
+                  theme="snow"
+                  value={hero.service_title}
+                  onChange={(value) =>
+                    setHero((prev) => ({
+                      ...prev,
+                      service_title: value,
+                    }))
+                  }
+                  formats={quillFormats}
+                  modules={quillTitleModules}
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* SECTION 2 — SERVICES SUB HEADING */}
+          <div className={styles.sectionCard}>
+            <h3>Section 2 — Services Sub Heading</h3>
+
+            <div className={styles.grid}>
+              <div className={styles.imageBox}>
+                <label>Section Image</label>
+
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={async (e) => {
+                    const file = e.target.files[0];
+                    if (!file) return;
+
+                    const preview = URL.createObjectURL(file);
+                    setSubImagePreview(preview);
+
+                    try {
+                      const uploadedPath =
+                        await uploadService.uploadImage(file);
+
+                      setSubHeading((prev) => ({
+                        ...prev,
+                        sub_image: uploadedPath,
+                      }));
+                    } catch (error) {
+                      console.error("Image upload failed:", error);
+                    }
+                  }}
+                />
+
+                {subHeading.sub_image && (
+                  <div className={styles.preview}>
+                    <img
+                      src={
+                        subImagePreview
+                          ? subImagePreview
+                          : subHeading.sub_image
+                            ? `${API_BASE}${subHeading.sub_image}`
+                            : ""
+                      }
+                      alt="preview"
+                    />
+                  </div>
+                )}
+              </div>
+
+              <div>
+                <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+                  <label>Title</label>
+
+                  <ReactQuill
+                    theme="snow"
+                    value={subHeading.sub_title}
+                    onChange={(value) =>
+                      setSubHeading((prev) => ({
+                        ...prev,
+                        sub_title: value,
+                      }))
+                    }
+                    formats={quillFormats}
+                    modules={quillTitleModules}
+                  />
+                </div>
+
+                <div className={styles.formGroup}>
+                  <label>Description</label>
+
+                  <ReactQuill
+                    theme="snow"
+                    value={subHeading.sub_description}
+                    onChange={(value) =>
+                      setSubHeading((prev) => ({
+                        ...prev,
+                        sub_description: value,
+                      }))
+                    }
+                    modules={quillModules}
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* SECTION 3 — SEO STRATEGY */}
+          <div className={styles.sectionCard}>
+            <h3>Section 3 — SEO Strategy</h3>
+
             <div className={`${styles.formGroup} ${styles.titleEditor}`}>
-              <label>Title</label>
+              <label>Section Title</label>
+              <ReactQuill
+                theme="snow"
+                value={seoStrategy.section_title}
+                onChange={(value) =>
+                  setSeoStrategy((prev) => ({
+                    ...prev,
+                    section_title: value,
+                  }))
+                }
+                formats={quillFormats}
+                modules={quillTitleModules}
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Section Description</label>
 
               <ReactQuill
                 theme="snow"
-                value={subHeading.sub_title}
+                value={seoStrategy.section_description}
                 onChange={(value) =>
-                  setSubHeading((prev) => ({
+                  setSeoStrategy((prev) => ({
                     ...prev,
-                    sub_title: value,
+                    section_description: value,
+                  }))
+                }
+                modules={quillModules}
+              />
+            </div>
+
+            <div className={styles.grid}>
+              <div>
+                <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+                  <label>Left Title</label>
+
+                  <ReactQuill
+                    theme="snow"
+                    value={seoStrategy.left_title}
+                    onChange={(value) =>
+                      setSeoStrategy((prev) => ({
+                        ...prev,
+                        left_title: value,
+                      }))
+                    }
+                    formats={quillFormats}
+                    modules={quillTitleModules}
+                  />
+                </div>
+
+                <div className={styles.formGroup}>
+                  <label>Left Description</label>
+
+                  <ReactQuill
+                    theme="snow"
+                    value={seoStrategy.left_description}
+                    onChange={(value) =>
+                      setSeoStrategy((prev) => ({
+                        ...prev,
+                        left_description: value,
+                      }))
+                    }
+                    modules={quillModules}
+                  />
+                </div>
+              </div>
+
+              <div>
+                <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+                  <label>Benefits Title</label>
+
+                  <ReactQuill
+                    theme="snow"
+                    value={seoStrategy.benefits_title}
+                    onChange={(value) =>
+                      setSeoStrategy((prev) => ({
+                        ...prev,
+                        benefits_title: value,
+                      }))
+                    }
+                    formats={quillFormats}
+                    modules={quillModules}
+                  />
+                </div>
+
+                <div className={styles.formGroup}>
+                  <label>Benefit 1</label>
+                  <input
+                    type="text"
+                    value={seoStrategy.benefit_1}
+                    onChange={(e) =>
+                      setSeoStrategy((prev) => ({
+                        ...prev,
+                        benefit_1: e.target.value,
+                      }))
+                    }
+                  />
+                </div>
+
+                <div className={styles.formGroup}>
+                  <label>Benefit 2</label>
+                  <input
+                    type="text"
+                    value={seoStrategy.benefit_2}
+                    onChange={(e) =>
+                      setSeoStrategy((prev) => ({
+                        ...prev,
+                        benefit_2: e.target.value,
+                      }))
+                    }
+                  />
+                </div>
+
+                <div className={styles.formGroup}>
+                  <label>Benefit 3</label>
+                  <input
+                    type="text"
+                    value={seoStrategy.benefit_3}
+                    onChange={(e) =>
+                      setSeoStrategy((prev) => ({
+                        ...prev,
+                        benefit_3: e.target.value,
+                      }))
+                    }
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* SECTION 4 — SEO SERVICES TABS */}
+          <div className={styles.sectionCard}>
+            <div className={styles.headerRow}>
+              <h3>Section 4 — SEO Services Tabs</h3>
+            </div>
+
+            <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+              <label>Section Title</label>
+
+              <ReactQuill
+                theme="snow"
+                value={tabsSection.services_tabs_title}
+                onChange={(value) =>
+                  setTabsSection((prev) => ({
+                    ...prev,
+                    services_tabs_title: value,
+                  }))
+                }
+                formats={quillFormats}
+                modules={quillModules}
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Section Description</label>
+
+              <ReactQuill
+                theme="snow"
+                value={tabsSection.services_tabs_description}
+                onChange={(value) =>
+                  setTabsSection((prev) => ({
+                    ...prev,
+                    services_tabs_description: value,
+                  }))
+                }
+                modules={quillModules}
+              />
+            </div>
+
+            <button onClick={addTab} className={styles.addBtn}>
+              + Add Tab
+            </button>
+
+            {tabs.map((tab, index) => (
+              <div key={index} className={styles.serviceCard}>
+                <div className={styles.formGroup}>
+                  <label>Tab Name</label>
+
+                  <input
+                    value={tab.title}
+                    onChange={(e) => updateTab(index, "title", e.target.value)}
+                  />
+                </div>
+
+                <div className={styles.formGroup}>
+                  <label>Description</label>
+
+                  <ReactQuill
+                    theme="snow"
+                    value={tab.description}
+                    onChange={(value) => updateTab(index, "description", value)}
+                    modules={quillModules}
+                  />
+                </div>
+
+                {/* <div className={styles.formGroup}>
+                  <label>Bullet Points</label>
+
+                  <textarea
+                    value={tab.points}
+                    placeholder="One point per line"
+                    onChange={(e) => updateTab(index, "points", e.target.value)}
+                  />
+                </div> */}
+
+                <div className={styles.formGroup}>
+                  <label>Image</label>
+
+                  <input
+                    type="file"
+                    onChange={async (e) => {
+                      const file = e.target.files[0];
+                      if (!file) return;
+
+                      const preview = URL.createObjectURL(file);
+
+                      const updated = [...tabs];
+                      updated[index] = {
+                        ...updated[index],
+                        preview,
+                      };
+                      setTabs(updated);
+
+                      try {
+                        const uploadedPath =
+                          await uploadService.uploadImage(file);
+
+                        const uploadedTabs = [...tabs];
+                        uploadedTabs[index] = {
+                          ...uploadedTabs[index],
+                          image: uploadedPath,
+                        };
+                        setTabs(uploadedTabs);
+                      } catch (error) {
+                        console.error("Tab image upload failed:", error);
+                      }
+                    }}
+                  />
+
+                  {tab.image && (
+                    <img
+                      className={styles.preview}
+                      src={
+                        tab.preview
+                          ? tab.preview
+                          : tab.image
+                            ? `${API_BASE}${tab.image}`
+                            : ""
+                      }
+                      alt="tab preview"
+                    />
+                  )}
+                </div>
+
+                <button
+                  className={styles.deleteBtn}
+                  onClick={() => deleteTab(index)}
+                >
+                  Delete Tab
+                </button>
+              </div>
+            ))}
+          </div>
+
+          {/* SECTION 5 — REVIEWS & CONTENT */}
+          <div className={styles.sectionCard}>
+            <h3>Section 5 — Reviews & Content</h3>
+
+            <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+              <label>Section Title</label>
+
+              <ReactQuill
+                theme="snow"
+                value={reviewsSection.section_title}
+                onChange={(value) =>
+                  setReviewsSection((prev) => ({
+                    ...prev,
+                    section_title: value,
+                  }))
+                }
+                formats={quillFormats}
+                modules={quillModules}
+              />
+            </div>
+
+            <div className={styles.grid}>
+              <div>
+                <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+                  <label>Left Title</label>
+
+                  <ReactQuill
+                    theme="snow"
+                    value={reviewsSection.left_title}
+                    onChange={(value) =>
+                      setReviewsSection((prev) => ({
+                        ...prev,
+                        left_title: value,
+                      }))
+                    }
+                    formats={quillFormats}
+                    modules={quillTitleModules}
+                  />
+                </div>
+
+                <div className={styles.formGroup}>
+                  <label>Left Description</label>
+
+                  <ReactQuill
+                    theme="snow"
+                    value={reviewsSection.left_description}
+                    onChange={(value) =>
+                      setReviewsSection((prev) => ({
+                        ...prev,
+                        left_description: value,
+                      }))
+                    }
+                    modules={quillModules}
+                  />
+                </div>
+
+                {/* <div className={styles.formGroup}>
+                  <label>Left Bullet Points</label>
+
+                  <textarea
+                    placeholder="One point per line"
+                    value={reviewsSection.left_points}
+                    onChange={(e) =>
+                      setReviewsSection((prev) => ({
+                        ...prev,
+                        left_points: e.target.value,
+                      }))
+                    }
+                  />
+                </div> */}
+              </div>
+
+              <div>
+                <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+                  <label>Right Title</label>
+
+                  <ReactQuill
+                    theme="snow"
+                    value={reviewsSection.right_title}
+                    onChange={(value) =>
+                      setReviewsSection((prev) => ({
+                        ...prev,
+                        right_title: value,
+                      }))
+                    }
+                    formats={quillFormats}
+                    modules={quillTitleModules}
+                  />
+                </div>
+
+                {/* <div className={styles.formGroup}>
+                  <label>Right Bullet Points</label>
+
+                  <textarea
+                    placeholder="One point per line"
+                    value={reviewsSection.right_points}
+                    onChange={(e) =>
+                      setReviewsSection((prev) => ({
+                        ...prev,
+                        right_points: e.target.value,
+                      }))
+                    }
+                  />
+                </div> */}
+
+                <div className={styles.formGroup}>
+                  <label>Right Description</label>
+
+                  <ReactQuill
+                    theme="snow"
+                    value={reviewsSection.right_description}
+                    onChange={(value) =>
+                      setReviewsSection((prev) => ({
+                        ...prev,
+                        right_description: value,
+                      }))
+                    }
+                    modules={quillModules}
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* SECTION 6 — WHY CHOOSE US */}
+          <div className={styles.sectionCard}>
+            <h3>Section 6 — Why Choose Us</h3>
+
+            <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+              <label>Section Title</label>
+
+              <ReactQuill
+                theme="snow"
+                value={whyChoose.section_title}
+                onChange={(value) =>
+                  setWhyChoose((prev) => ({
+                    ...prev,
+                    section_title: value,
                   }))
                 }
                 formats={quillFormats}
@@ -511,634 +965,275 @@ const Services = () => {
 
               <ReactQuill
                 theme="snow"
-                value={subHeading.sub_description}
+                value={whyChoose.section_description}
                 onChange={(value) =>
-                  setSubHeading((prev) => ({
+                  setWhyChoose((prev) => ({
                     ...prev,
-                    sub_description: value,
+                    section_description: value,
                   }))
                 }
                 modules={quillModules}
               />
             </div>
-          </div>
-        </div>
-      </div>
 
-      {/* ================= SEO STRATEGY SECTION ================= */}
+            <div className={styles.grid}>
+              <div className={styles.imageBox}>
+                <label>Left Image</label>
 
-      <div className={styles.sectionCard}>
-        <h3>Section 3 — SEO Strategy</h3>
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={async (e) => {
+                    const file = e.target.files[0];
+                    if (!file) return;
 
-        <div className={`${styles.formGroup} ${styles.titleEditor}`}>
-          <label>Section Title</label>
-          <ReactQuill
-            theme="snow"
-            value={seoStrategy.section_title}
-            onChange={(value) =>
-              setSeoStrategy((prev) => ({
-                ...prev,
-                section_title: value,
-              }))
-            }
-            formats={quillFormats}
-            modules={quillTitleModules}
-          />
-        </div>
+                    const preview = URL.createObjectURL(file);
+                    setWhyLeftImagePreview(preview);
 
-        <div className={styles.formGroup}>
-          <label>Section Description</label>
+                    try {
+                      const uploadedPath =
+                        await uploadService.uploadImage(file);
 
-          <ReactQuill
-            theme="snow"
-            value={seoStrategy.section_description}
-            onChange={(value) =>
-              setSeoStrategy((prev) => ({
-                ...prev,
-                section_description: value,
-              }))
-            }
-            modules={quillModules}
-          />
-        </div>
+                      setWhyChoose((prev) => ({
+                        ...prev,
+                        left_image: uploadedPath,
+                      }));
+                    } catch (error) {
+                      console.error("Left image upload failed:", error);
+                    }
+                  }}
+                />
 
-        <div className={styles.grid}>
-          {/* LEFT CONTENT */}
+                {whyChoose.left_image && (
+                  <div className={styles.preview}>
+                    <img
+                      src={
+                        whyLeftImagePreview
+                          ? whyLeftImagePreview
+                          : whyChoose.left_image
+                            ? `${API_BASE}${whyChoose.left_image}`
+                            : ""
+                      }
+                      alt="left preview"
+                    />
+                  </div>
+                )}
+              </div>
 
-          <div>
-            <div className={`${styles.formGroup} ${styles.titleEditor}`}>
-  <label>Left Title</label>
+              <div className={styles.imageBox}>
+                <label>Right Image</label>
 
-  <ReactQuill
-    theme="snow"
-    value={seoStrategy.left_title}
-    onChange={(value) =>
-      setSeoStrategy((prev) => ({
-        ...prev,
-        left_title: value,
-      }))
-    }
-    formats={quillFormats}
-    modules={quillTitleModules}
-  />
-</div>
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={async (e) => {
+                    const file = e.target.files[0];
+                    if (!file) return;
 
-            <div className={styles.formGroup}>
-              <label>Left Description</label>
+                    const preview = URL.createObjectURL(file);
+                    setWhyRightImagePreview(preview);
 
-              <ReactQuill
-                theme="snow"
-                value={seoStrategy.left_description}
-                onChange={(value) =>
-                  setSeoStrategy((prev) => ({
-                    ...prev,
-                    left_description: value,
-                  }))
-                }
-                modules={quillModules}
-              />
-            </div>
-          </div>
+                    try {
+                      const uploadedPath =
+                        await uploadService.uploadImage(file);
 
-          {/* BENEFITS LIST */}
+                      setWhyChoose((prev) => ({
+                        ...prev,
+                        right_image: uploadedPath,
+                      }));
+                    } catch (error) {
+                      console.error("Right image upload failed:", error);
+                    }
+                  }}
+                />
 
-          <div>
-           <div className={`${styles.formGroup} ${styles.titleEditor}`}>
-  <label>Benefits Title</label>
-
-  <ReactQuill
-    theme="snow"
-    value={seoStrategy.benefits_title}
-    onChange={(value) =>
-      setSeoStrategy((prev) => ({
-        ...prev,
-        benefits_title: value,
-      }))
-    }
-    formats={quillFormats}
-    modules={quillModules}
-  />
-</div>
-
-            <div className={styles.formGroup}>
-              <label>Benefit 1</label>
-
-              <input
-                type="text"
-                value={seoStrategy.benefit_1}
-                onChange={(e) =>
-                  setSeoStrategy((prev) => ({
-                    ...prev,
-                    benefit_1: e.target.value,
-                  }))
-                }
-              />
+                {whyChoose.right_image && (
+                  <div className={styles.preview}>
+                    <img
+                      src={
+                        whyRightImagePreview
+                          ? whyRightImagePreview
+                          : whyChoose.right_image
+                            ? `${API_BASE}${whyChoose.right_image}`
+                            : ""
+                      }
+                      alt="right preview"
+                    />
+                  </div>
+                )}
+              </div>
             </div>
 
-            <div className={styles.formGroup}>
-              <label>Benefit 2</label>
-
-              <input
-                type="text"
-                value={seoStrategy.benefit_2}
-                onChange={(e) =>
-                  setSeoStrategy((prev) => ({
-                    ...prev,
-                    benefit_2: e.target.value,
-                  }))
-                }
-              />
-            </div>
-
-            <div className={styles.formGroup}>
-              <label>Benefit 3</label>
-
-              <input
-                type="text"
-                value={seoStrategy.benefit_3}
-                onChange={(e) =>
-                  setSeoStrategy((prev) => ({
-                    ...prev,
-                    benefit_3: e.target.value,
-                  }))
-                }
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* SECTION 4 — SEO SERVICES TABS */}
-      <div className={styles.sectionCard}>
-        <div className={styles.headerRow}>
-          <h3>Section 4 — SEO Services Tabs</h3>
-        </div>
-
-        {/* SECTION HEADING */}
-
-       <div className={`${styles.formGroup} ${styles.titleEditor}`}>
-  <label>Section Title</label>
-
-  <ReactQuill
-    theme="snow"
-    value={tabsSection.services_tabs_title}
-    onChange={(value) =>
-      setTabsSection((prev) => ({
-        ...prev,
-        services_tabs_title: value,
-      }))
-    }
-    formats={quillFormats}
-    modules={quillModules}
-  />
-</div>
-
-        <div className={styles.formGroup}>
-          <label>Section Description</label>
-
-          <ReactQuill
-            theme="snow"
-            value={tabsSection.services_tabs_description}
-            onChange={(value) =>
-              setTabsSection((prev) => ({
-                ...prev,
-                services_tabs_description: value,
-              }))
-            }
-            modules={quillModules}
-          />
-        </div>
-
-        {/* TABS */}
-        <button onClick={addTab} className={styles.addBtn}>
-          + Add Tab
-        </button>
-        {tabs.map((tab, index) => (
-          <div key={index} className={styles.serviceCard}>
-            <div className={styles.formGroup}>
-              <label>Tab Name</label>
-
-              <input
-                value={tab.title}
-                onChange={(e) => updateTab(index, "title", e.target.value)}
-              />
-            </div>
-
-            <div className={styles.formGroup}>
-              <label>Description</label>
-
-              <ReactQuill
-                theme="snow"
-                value={tab.description}
-                onChange={(value) => updateTab(index, "description", value)}
-                modules={quillModules}
-              />
-            </div>
-
-            <div className={styles.formGroup}>
+            {/* <div className={styles.formGroup}>
               <label>Bullet Points</label>
 
               <textarea
-                value={tab.points}
                 placeholder="One point per line"
-                onChange={(e) => updateTab(index, "points", e.target.value)}
-              />
-            </div>
-
-            <div className={styles.formGroup}>
-              <label>Image</label>
-
-              <input
-                type="file"
-                onChange={async (e) => {
-                  const file = e.target.files[0];
-                  if (!file) return;
-
-                  const preview = URL.createObjectURL(file);
-
-                  const updated = [...tabs];
-                  updated[index] = {
-                    ...updated[index],
-                    preview,
-                  };
-                  setTabs(updated);
-
-                  try {
-                    const uploadedPath = await uploadService.uploadImage(file);
-
-                    const uploadedTabs = [...tabs];
-                    uploadedTabs[index] = {
-                      ...uploadedTabs[index],
-                      image: uploadedPath,
-                    };
-                    setTabs(uploadedTabs);
-                  } catch (error) {
-                    console.error("Tab image upload failed:", error);
-                  }
-                }}
-              />
-
-              {tab.image && (
-                <img
-                  className={styles.preview}
-                  src={
-                    tab.preview
-                      ? tab.preview
-                      : tab.image
-                        ? `${API_BASE}${tab.image}`
-                        : ""
-                  }
-                />
-              )}
-            </div>
-
-            <button
-              className={styles.deleteBtn}
-              onClick={() => deleteTab(index)}
-            >
-              Delete Tab
-            </button>
-          </div>
-        ))}
-      </div>
-
-      {/* SECTION 5 — REVIEWS & CONTENT */}
-      <div className={styles.sectionCard}>
-        <h3>Section 5 — Reviews & Content</h3>
-
-       <div className={`${styles.formGroup} ${styles.titleEditor}`}>
-  <label>Section Title</label>
-
-  <ReactQuill
-    theme="snow"
-    value={reviewsSection.section_title}
-    onChange={(value) =>
-      setReviewsSection((prev) => ({
-        ...prev,
-        section_title: value,
-      }))
-    }
-    formats={quillFormats}
-    modules={quillModules}
-  />
-</div>
-
-        <div className={styles.grid}>
-          {/* LEFT COLUMN */}
-          <div>
-           <div className={`${styles.formGroup} ${styles.titleEditor}`}>
-  <label>Left Title</label>
-
-  <ReactQuill
-    theme="snow"
-    value={reviewsSection.left_title}
-    onChange={(value) =>
-      setReviewsSection((prev) => ({
-        ...prev,
-        left_title: value,
-      }))
-    }
-    formats={quillFormats}
-    modules={quillTitleModules}
-  />
-</div>
-
-            <div className={styles.formGroup}>
-              <label>Left Description</label>
-
-              <ReactQuill
-                theme="snow"
-                value={reviewsSection.left_description}
-                onChange={(value) =>
-                  setReviewsSection((prev) => ({
-                    ...prev,
-                    left_description: value,
-                  }))
-                }
-                modules={quillModules}
-              />
-            </div>
-
-            <div className={styles.formGroup}>
-              <label>Left Bullet Points</label>
-
-              <textarea
-                placeholder="One point per line"
-                value={reviewsSection.left_points}
+                value={whyChoose.points}
                 onChange={(e) =>
-                  setReviewsSection((prev) => ({
-                    ...prev,
-                    left_points: e.target.value,
-                  }))
-                }
-              />
-            </div>
-          </div>
-
-          {/* RIGHT COLUMN */}
-          <div>
-            <div className={`${styles.formGroup} ${styles.titleEditor}`}>
-  <label>Right Title</label>
-
-  <ReactQuill
-    theme="snow"
-    value={reviewsSection.right_title}
-    onChange={(value) =>
-      setReviewsSection((prev) => ({
-        ...prev,
-        right_title: value,
-      }))
-    }
-    formats={quillFormats}
-    modules={quillTitleModules}
-  />
-</div>
-
-            <div className={styles.formGroup}>
-              <label>Right Bullet Points</label>
-
-              <textarea
-                placeholder="One point per line"
-                value={reviewsSection.right_points}
-                onChange={(e) =>
-                  setReviewsSection((prev) => ({
-                    ...prev,
-                    right_points: e.target.value,
-                  }))
-                }
-              />
-            </div>
-
-            <div className={styles.formGroup}>
-              <label>Right Description</label>
-
-              <ReactQuill
-                theme="snow"
-                value={reviewsSection.right_description}
-                onChange={(value) =>
-                  setReviewsSection((prev) => ({
-                    ...prev,
-                    right_description: value,
-                  }))
-                }
-                modules={quillModules}
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* SECTION 6 — WHY CHOOSE US */}
-      <div className={styles.sectionCard}>
-        <h3>Section 6 — Why Choose Us</h3>
-
-       <div className={`${styles.formGroup} ${styles.titleEditor}`}>
-  <label>Section Title</label>
-
-  <ReactQuill
-    theme="snow"
-    value={whyChoose.section_title}
-    onChange={(value) =>
-      setWhyChoose((prev) => ({
-        ...prev,
-        section_title: value,
-      }))
-    }
-    formats={quillFormats}
-    modules={quillTitleModules}
-  />
-</div>
-
-        <div className={styles.formGroup}>
-          <label>Description</label>
-
-          <ReactQuill
-            theme="snow"
-            value={whyChoose.section_description}
-            onChange={(value) =>
-              setWhyChoose((prev) => ({
-                ...prev,
-                section_description: value,
-              }))
-            }
-            modules={quillModules}
-          />
-        </div>
-
-        <div className={styles.grid}>
-          {/* LEFT IMAGE */}
-
-          <div className={styles.imageBox}>
-            <label>Left Image</label>
-
-            <input
-              type="file"
-              accept="image/*"
-              onChange={async (e) => {
-                const file = e.target.files[0];
-                if (!file) return;
-
-                const preview = URL.createObjectURL(file);
-                setWhyLeftImagePreview(preview);
-
-                try {
-                  const uploadedPath = await uploadService.uploadImage(file);
-
                   setWhyChoose((prev) => ({
                     ...prev,
-                    left_image: uploadedPath,
-                  }));
-                } catch (error) {
-                  console.error("Left image upload failed:", error);
+                    points: e.target.value,
+                  }))
                 }
-              }}
-            />
-
-            {whyChoose.left_image && (
-              <div className={styles.preview}>
-                <img
-                  src={
-                    whyLeftImagePreview
-                      ? whyLeftImagePreview
-                      : whyChoose.left_image
-                        ? `${API_BASE}${whyChoose.left_image}`
-                        : ""
-                  }
-                />
-              </div>
-            )}
+              />
+            </div> */}
           </div>
 
-          {/* RIGHT IMAGE */}
+          {/* SECTION 7 — CTA */}
+          <div className={styles.sectionCard}>
+            <h3>Section 7 — Call To Action</h3>
 
-          <div className={styles.imageBox}>
-            <label>Right Image</label>
+            <div className={styles.grid}>
+              <div>
+                <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+                  <label>Title</label>
 
-            <input
-              type="file"
-              accept="image/*"
-              onChange={async (e) => {
-                const file = e.target.files[0];
-                if (!file) return;
+                  <ReactQuill
+                    theme="snow"
+                    value={ctaSection.cta_title}
+                    onChange={(value) =>
+                      setCtaSection((prev) => ({
+                        ...prev,
+                        cta_title: value,
+                      }))
+                    }
+                    formats={quillFormats}
+                    modules={quillTitleModules}
+                  />
+                </div>
 
-                const preview = URL.createObjectURL(file);
-                setWhyRightImagePreview(preview);
+                <div className={styles.formGroup}>
+                  <label>Button Text</label>
 
-                try {
-                  const uploadedPath = await uploadService.uploadImage(file);
+                  <input
+                    type="text"
+                    value={ctaSection.cta_button_text}
+                    onChange={(e) =>
+                      setCtaSection((prev) => ({
+                        ...prev,
+                        cta_button_text: e.target.value,
+                      }))
+                    }
+                  />
+                </div>
 
-                  setWhyChoose((prev) => ({
-                    ...prev,
-                    right_image: uploadedPath,
-                  }));
-                } catch (error) {
-                  console.error("Right image upload failed:", error);
-                }
-              }}
-            />
+                <div className={styles.formGroup}>
+                  <label>Button URL</label>
 
-            {whyChoose.right_image && (
-              <div className={styles.preview}>
-                <img
-                  src={
-                    whyRightImagePreview
-                      ? whyRightImagePreview
-                      : whyChoose.right_image
-                        ? `${API_BASE}${whyChoose.right_image}`
-                        : ""
-                  }
-                />
+                  <input
+                    type="text"
+                    placeholder="/contact or https://example.com"
+                    value={ctaSection.cta_button_url}
+                    onChange={(e) =>
+                      setCtaSection((prev) => ({
+                        ...prev,
+                        cta_button_url: e.target.value,
+                      }))
+                    }
+                  />
+                </div>
               </div>
-            )}
+
+              <div>
+                <div className={styles.formGroup}>
+                  <label>Description</label>
+
+                  <ReactQuill
+                    theme="snow"
+                    value={ctaSection.cta_description}
+                    onChange={(value) =>
+                      setCtaSection((prev) => ({
+                        ...prev,
+                        cta_description: value,
+                      }))
+                    }
+                    modules={quillModules}
+                  />
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div className={styles.formGroup}>
-          <label>Bullet Points</label>
-
-          <textarea
-            placeholder="One point per line"
-            value={whyChoose.points}
-            onChange={(e) =>
-              setWhyChoose((prev) => ({
-                ...prev,
-                points: e.target.value,
-              }))
-            }
-          />
-        </div>
-      </div>
-
-      {/* SECTION 7 — CTA */}
-      <div className={styles.sectionCard}>
-        <h3>Section 7 — Call To Action</h3>
-
-        <div className={styles.grid}>
-          <div>
-            <div className={`${styles.formGroup} ${styles.titleEditor}`}>
-  <label>Title</label>
-
-  <ReactQuill
-    theme="snow"
-    value={ctaSection.cta_title}
-    onChange={(value) =>
-      setCtaSection((prev) => ({
-        ...prev,
-        cta_title: value,
-      }))
-    }
-    formats={quillFormats}
-    modules={quillTitleModules}
-  />
-</div>
+        <div className={styles.sidebar}>
+          <div className={styles.sidebarCard}>
+            <h3>Publish</h3>
 
             <div className={styles.formGroup}>
-              <label>Button Text</label>
-
-              <input
-                type="text"
-                value={ctaSection.cta_button_text}
+              <label>Status</label>
+              <select
+                value={pageSettings.status}
                 onChange={(e) =>
-                  setCtaSection((prev) => ({
+                  setPageSettings((prev) => ({
                     ...prev,
-                    cta_button_text: e.target.value,
+                    status: e.target.value,
                   }))
                 }
-              />
+              >
+                <option value="draft">Draft</option>
+                <option value="published">Published</option>
+              </select>
             </div>
 
             <div className={styles.formGroup}>
-              <label>Button URL</label>
-
-              <input
-                type="text"
-                placeholder="/contact or https://example.com"
-                value={ctaSection.cta_button_url}
+              <label>Menu Location</label>
+              <select
+                value={pageSettings.menuLocation}
                 onChange={(e) =>
-                  setCtaSection((prev) => ({
+                  setPageSettings((prev) => ({
                     ...prev,
-                    cta_button_url: e.target.value,
+                    menuLocation: e.target.value,
                   }))
                 }
-              />
+              >
+                <option value="none">None</option>
+                <option value="header">Header Menu</option>
+                <option value="footer">Footer Menu</option>
+              </select>
+              <small className={styles.hint}>
+                Choose where this page link should appear
+              </small>
             </div>
           </div>
 
-          <div>
-            <div className={styles.formGroup}>
-              <label>Description</label>
+          <div className={styles.sidebarCard}>
+            <h3>SEO</h3>
 
-              <ReactQuill
-                theme="snow"
-                value={ctaSection.cta_description}
-                onChange={(value) =>
-                  setCtaSection((prev) => ({
+            <div className={styles.formGroup}>
+              <label>Meta Title</label>
+              <input
+                type="text"
+                value={pageSettings.metaTitle}
+                onChange={(e) =>
+                  setPageSettings((prev) => ({
                     ...prev,
-                    cta_description: value,
+                    metaTitle: e.target.value,
                   }))
                 }
-                modules={quillModules}
+                placeholder="Custom title for search engines"
               />
+              <small className={styles.hint}>
+                Leave empty to use the page title
+              </small>
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Meta Description</label>
+              <textarea
+                rows="4"
+                value={pageSettings.metaDescription}
+                onChange={(e) =>
+                  setPageSettings((prev) => ({
+                    ...prev,
+                    metaDescription: e.target.value,
+                  }))
+                }
+                placeholder="Brief description for search engines"
+              />
+              <small className={styles.hint}>
+                Recommended: 150-160 characters
+              </small>
             </div>
           </div>
         </div>

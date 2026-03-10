@@ -53,16 +53,13 @@ const AboutPageSectionField = require("./AboutPageSectionField")(
   Sequelize.DataTypes,
 );
 
-
 // Web Development Admin UI
 const WebDevelopmentPageSection = require("./WebDevelopmentPageSection")(
   sequelize,
-  Sequelize.DataTypes
+  Sequelize.DataTypes,
 );
-const WebDevelopmentPageSectionField = require("./WebDevelopmentPageSectionField")(
-  sequelize,
-  Sequelize.DataTypes
-);
+const WebDevelopmentPageSectionField =
+  require("./WebDevelopmentPageSectionField")(sequelize, Sequelize.DataTypes);
 
 const SocialLink = require("./SocialLink")(sequelize, Sequelize);
 
@@ -137,12 +134,12 @@ Comment.belongsTo(User, {
 
 // Page self associations
 Page.belongsTo(Page, {
-  foreignKey: "parent_id",
+  foreignKey: "serviceId",
   as: "parent",
 });
 
 Page.hasMany(Page, {
-  foreignKey: "parent_id",
+  foreignKey: "serviceId",
   as: "children",
 });
 
@@ -179,7 +176,6 @@ AboutPageSectionField.belongsTo(AboutPageSection, {
   foreignKey: "section_id",
 });
 
-
 // Web Development Admin UI associations
 WebDevelopmentPageSection.hasMany(WebDevelopmentPageSectionField, {
   foreignKey: "section_id",
@@ -190,7 +186,6 @@ WebDevelopmentPageSection.hasMany(WebDevelopmentPageSectionField, {
 WebDevelopmentPageSectionField.belongsTo(WebDevelopmentPageSection, {
   foreignKey: "section_id",
 });
-
 
 // Export models and sequelize instance
 module.exports = {

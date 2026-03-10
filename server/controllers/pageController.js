@@ -437,13 +437,14 @@ const ALLOWED_PAGE_TYPES = ["none", "parent", "child"];
 
 const getAllPages = async (req, res, next) => {
   try {
-    const { page = 1, limit = 10, status, template, pageType } = req.query;
+    const { page = 1, limit = 10, status, template, pageType, slug } = req.query;
     const offset = (parseInt(page) - 1) * parseInt(limit);
 
     const where = {};
     if (status) where.status = status;
     if (template) where.template = template;
     if (pageType) where.pageType = pageType;
+    if (slug) where.slug = slug;
 
     const { count, rows: pages } = await Page.findAndCountAll({
       where,
@@ -451,7 +452,14 @@ const getAllPages = async (req, res, next) => {
         {
           model: Page,
           as: "parent",
-          attributes: ["id", "title", "slug", "template"],
+          attributes: [
+            "id",
+            "title",
+            "slug",
+            "template",
+            "pageType",
+            "serviceId",
+          ],
           required: false,
         },
       ],
@@ -562,6 +570,7 @@ const createPage = async (req, res, next) => {
       menuLocation = "none",
       template = "normal",
       pageType = "none",
+      serviceId = null,
       metaTitle,
       metaDescription,
     } = req.body;
@@ -601,6 +610,20 @@ const createPage = async (req, res, next) => {
       });
     }
 
+    if (template === "service" && pageType === "parent" && serviceId) {
+      return res.status(400).json({
+        error: "Validation Error",
+        message: "Parent service pages cannot have a parent serviceId",
+      });
+    }
+
+    if (template === "service" && pageType === "child" && !serviceId) {
+      return res.status(400).json({
+        error: "Validation Error",
+        message: "Child service pages must have a serviceId",
+      });
+    }
+
     const finalSlug = slug || slugify(title);
 
     const existingPage = await Page.findOne({ where: { slug: finalSlug } });
@@ -611,6 +634,27 @@ const createPage = async (req, res, next) => {
       });
     }
 
+    if (serviceId) {
+      const parentPage = await Page.findByPk(serviceId);
+
+      if (!parentPage) {
+        return res.status(400).json({
+          error: "Validation Error",
+          message: "Selected parent service page does not exist",
+        });
+      }
+
+      if (
+        parentPage.template !== "service" ||
+        parentPage.pageType !== "parent"
+      ) {
+        return res.status(400).json({
+          error: "Validation Error",
+          message: "serviceId must point to a parent service page",
+        });
+      }
+    }
+
     const page = await Page.create({
       title,
       slug: finalSlug,
@@ -619,6 +663,7 @@ const createPage = async (req, res, next) => {
       menuLocation,
       template,
       pageType,
+      serviceId,
       metaTitle,
       metaDescription,
     });
@@ -643,7 +688,10 @@ const createPage = async (req, res, next) => {
   }
 };
 
+
 const updatePage = async (req, res, next) => {
+  const { id } = req.params;
+
   try {
     const {
       title,
@@ -653,9 +701,11 @@ const updatePage = async (req, res, next) => {
       menuLocation,
       template,
       pageType,
+      serviceId,
       metaTitle,
       metaDescription,
     } = req.body;
+
     const page = await Page.findByPk(id);
 
     if (!page) {
@@ -704,6 +754,7 @@ const updatePage = async (req, res, next) => {
 
     const finalTemplate = template !== undefined ? template : page.template;
     const finalPageType = pageType !== undefined ? pageType : page.pageType;
+    const finalServiceId = serviceId !== undefined ? serviceId : page.serviceId;
 
     if (finalTemplate === "normal" && finalPageType !== "none") {
       return res.status(400).json({
@@ -717,6 +768,56 @@ const updatePage = async (req, res, next) => {
         error: "Validation Error",
         message: "Service pages must have page type as parent or child",
       });
+    }
+
+    if (
+      finalTemplate === "service" &&
+      finalPageType === "parent" &&
+      finalServiceId
+    ) {
+      return res.status(400).json({
+        error: "Validation Error",
+        message: "Parent service pages cannot have a parent serviceId",
+      });
+    }
+
+    if (
+      finalTemplate === "service" &&
+      finalPageType === "child" &&
+      !finalServiceId
+    ) {
+      return res.status(400).json({
+        error: "Validation Error",
+        message: "Child service pages must have a serviceId",
+      });
+    }
+
+    if (finalServiceId) {
+      if (parseInt(finalServiceId) === parseInt(id)) {
+        return res.status(400).json({
+          error: "Validation Error",
+          message: "A page cannot be its own parent",
+        });
+      }
+
+      const parentPage = await Page.findByPk(finalServiceId);
+
+      if (!parentPage) {
+        return res.status(400).json({
+          error: "Validation Error",
+          message: "Selected parent service page does not exist",
+        });
+      }
+
+      if (
+        parentPage.template !== "service" ||
+        parentPage.pageType !== "parent"
+      ) {
+        return res.status(400).json({
+          error: "Validation Error",
+          message: "serviceId must point to a parent service page",
+        });
+      }
     }
 
     const updateData = {};
@@ -752,7 +853,16 @@ const updatePage = async (req, res, next) => {
       fieldsToUpdate.push("template");
     }
 
-  
+    if (pageType !== undefined && pageType !== page.pageType) {
+      updateData.pageType = pageType;
+      fieldsToUpdate.push("pageType");
+    }
+
+    if (serviceId !== undefined && serviceId !== page.serviceId) {
+      updateData.serviceId = serviceId;
+      fieldsToUpdate.push("serviceId");
+    }
+
     if (metaTitle !== undefined && metaTitle !== page.metaTitle) {
       updateData.metaTitle = metaTitle;
       fieldsToUpdate.push("metaTitle");
@@ -801,13 +911,6 @@ const updatePage = async (req, res, next) => {
         },
       ],
     });
-
-    if (pageType !== undefined && pageType !== page.pageType) {
-      updateData.pageType = pageType;
-      fieldsToUpdate.push("pageType");
-    }
-
-  
 
     res.json({
       success: true,

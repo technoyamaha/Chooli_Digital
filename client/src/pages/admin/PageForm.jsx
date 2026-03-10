@@ -15,6 +15,28 @@ const PageForm = () => {
   const { id } = useParams();
   const isEditMode = Boolean(id);
 
+  const quillModules = {
+    toolbar: [
+      [{ header: [1, 2, 3, false] }],
+      ["bold", "italic", "underline", "strike"],
+      [{ list: "ordered" }, { list: "bullet" }],
+      ["link", "image"],
+      ["clean"],
+    ],
+  };
+
+  const quillFormats = [
+    "header",
+    "bold",
+    "italic",
+    "underline",
+    "strike",
+    "list",
+    "bullet",
+    "link",
+    "image",
+  ];
+
   const [formData, setFormData] = useState({
     title: "",
     slug: "",
@@ -25,6 +47,9 @@ const PageForm = () => {
     metaDescription: "",
     template: "normal",
     pageType: "none",
+    // NEW
+    builderType: "",
+    serviceId: null,
   });
 
   const [errors, setErrors] = useState({});
@@ -32,6 +57,7 @@ const PageForm = () => {
   const [fetchLoading, setFetchLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+  const [servicesParentId, setServicesParentId] = useState(null);
 
   const location = useLocation();
   const selectedPageKind = location.state?.pageKind || "default";
@@ -42,15 +68,21 @@ const PageForm = () => {
     }
   }, [id]);
 
-  // sourav
   useEffect(() => {
     if (!isEditMode) {
       setFormData((prev) => ({
         ...prev,
         template: selectedPageKind === "service" ? "service" : "normal",
-        pageType:
-          selectedPageKind === "service" ? prev.pageType || "parent" : "none",
+        pageType: selectedPageKind === "service" ? "parent" : "none",
+        builderType: selectedPageKind === "service" ? "" : "",
+        serviceId: null,
       }));
+    }
+  }, [selectedPageKind, isEditMode]);
+
+  useEffect(() => {
+    if (selectedPageKind === "service" || isEditMode) {
+      fetchServicesParentId();
     }
   }, [selectedPageKind, isEditMode]);
 
@@ -71,14 +103,37 @@ const PageForm = () => {
           metaDescription: page.metaDescription || "",
           // template: page.template || "normal",
           // pageType: page.pageType || "none",
-          template: selectedPageKind === "service" ? "service" : "normal",
-          pageType: selectedPageKind === "service" ? "parent" : "none",
+          template: page.template || "normal",
+          pageType: page.pageType || "none",
+          builderType:
+            page.slug === "services"
+              ? "services"
+              : page.slug === "web-development"
+                ? "web-development"
+                : "",
+          serviceId: page.serviceId || null,
         });
       }
     } catch (err) {
       setError(err.response?.data?.message || "Failed to fetch page");
     } finally {
       setFetchLoading(false);
+    }
+  };
+
+  // Method to fetch the Services Parent Id
+  const fetchServicesParentId = async () => {
+    try {
+      const data = await pageService.getAllPages({ page: 1, limit: 100 });
+      const servicesPage = (data.pages || []).find(
+        (page) => page.slug === "services",
+      );
+
+      if (servicesPage) {
+        setServicesParentId(servicesPage.id);
+      }
+    } catch (err) {
+      console.error("Failed to fetch services parent page:", err);
     }
   };
 
@@ -100,6 +155,28 @@ const PageForm = () => {
     }
   };
 
+  const handleChangeOLD = (field, value) => {
+    setFormData((prev) => {
+      const updated = {
+        ...prev,
+        [field]: value,
+      };
+
+      if (field === "template" && value !== "service") {
+        updated.pageType = "none";
+      }
+
+      return updated;
+    });
+
+    if (errors[field]) {
+      setErrors((prev) => ({
+        ...prev,
+        [field]: "",
+      }));
+    }
+  };
+
   const handleChange = (field, value) => {
     setFormData((prev) => {
       const updated = {
@@ -109,6 +186,31 @@ const PageForm = () => {
 
       if (field === "template" && value !== "service") {
         updated.pageType = "none";
+        updated.builderType = "";
+        updated.serviceId = null;
+      }
+
+      if (field === "builderType") {
+        if (value === "services") {
+          updated.slug = "services";
+          updated.template = "service";
+          updated.pageType = "parent";
+          updated.serviceId = null;
+        } else if (value === "web-development") {
+          updated.slug = "web-development";
+          updated.template = "service";
+          updated.pageType = "child";
+          updated.serviceId = servicesParentId;
+        } else if (value === "pay-per-click") {
+          updated.slug = "pay-per-click";
+          updated.template = "service";
+          updated.pageType = "child";
+          updated.serviceId = servicesParentId;
+        } else {
+          updated.template = "service";
+          updated.pageType = "parent";
+          updated.serviceId = null;
+        }
       }
 
       return updated;
@@ -143,8 +245,8 @@ const PageForm = () => {
       newErrors.content = "Content is required";
     }
 
-    if (formData.template === "service" && formData.pageType === "none") {
-      newErrors.pageType = "Please select Parent or Child";
+    if (selectedPageKind === "service" && !formData.builderType) {
+      newErrors.builderType = "Please select a builder type";
     }
 
     setErrors(newErrors);
@@ -173,19 +275,35 @@ const PageForm = () => {
         metaDescription: formData.metaDescription.trim() || null,
         template: formData.template,
         pageType: formData.template === "service" ? formData.pageType : "none",
+        serviceId: formData.template === "service" ? formData.serviceId : null,
       };
 
       if (isEditMode) {
         await pageService.updatePage(id, pageData);
         setSuccess("Page updated successfully");
+
+        setTimeout(() => {
+          navigate("/admin/pages");
+        }, 1500);
       } else {
         await pageService.createPage(pageData);
         setSuccess("Page created successfully");
-      }
 
-      setTimeout(() => {
-        navigate("/admin/pages");
-      }, 1500);
+        setTimeout(() => {
+          if (selectedPageKind === "service") {
+            if (formData.builderType === "services") {
+              navigate("/admin/services");
+              return;
+            }
+
+            if (formData.builderType === "web-development") {
+              navigate("/admin/web-development");
+              return;
+            }
+          }
+          navigate("/admin/pages");
+        }, 1500);
+      }
     } catch (err) {
       setError(
         err.response?.data?.message ||
@@ -195,28 +313,6 @@ const PageForm = () => {
       setLoading(false);
     }
   };
-
-  const quillModules = {
-    toolbar: [
-      [{ header: [1, 2, 3, false] }],
-      ["bold", "italic", "underline", "strike"],
-      [{ list: "ordered" }, { list: "bullet" }],
-      ["link", "image"],
-      ["clean"],
-    ],
-  };
-
-  const quillFormats = [
-    "header",
-    "bold",
-    "italic",
-    "underline",
-    "strike",
-    "list",
-    "bullet",
-    "link",
-    "image",
-  ];
 
   if (fetchLoading) {
     return (
@@ -355,8 +451,6 @@ const PageForm = () => {
           </div>
 
           <div className={styles.sidebarSection}>
-            
-
             {isEditMode && (
               <div className={styles.formGroup}>
                 <h3>Template</h3>
@@ -377,21 +471,29 @@ const PageForm = () => {
               </div>
             )}
 
-            {formData.template === "service" && (
+            {selectedPageKind === "service" && (
               <div className={styles.formGroup}>
-                <label htmlFor="pageType">Page Type</label>
+                <label htmlFor="builderType">
+                  Builder Type <span className={styles.required}>*</span>
+                </label>
                 <Select
-                  id="pageType"
-                  value={formData.pageType}
-                  onChange={(e) => handleChange("pageType", e.target.value)}
+                  id="builderType"
+                  value={formData.builderType}
+                  onChange={(e) => handleChange("builderType", e.target.value)}
                   options={[
-                    { value: "parent", label: "Parent" },
-                    { value: "child", label: "Child" },
+                    { value: "", label: "Select Builder" },
+                    { value: "services", label: "Services" },
+                    { value: "web-development", label: "Web Development" },
+                    { value: "pay-per-click", label: "Pay Per Click" },
                   ]}
                 />
                 <small className={styles.hint}>
-                  Select whether this service page is a parent or child page.
+                  Select which service page builder should be used for this
+                  page.
                 </small>
+                {errors.builderType && (
+                  <span className={styles.errorText}>{errors.builderType}</span>
+                )}
               </div>
             )}
           </div>
