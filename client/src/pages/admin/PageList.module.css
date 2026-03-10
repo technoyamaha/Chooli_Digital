@@ -259,6 +259,23 @@
   border-top: 1px solid #e5e7eb;
 }
 
+
+.createInput {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid #ced4da;
+  border-radius: 6px;
+  background: white;
+  font-size: 0.95rem;
+}
+
+.createInput:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+
 /* Responsive Design */
 @media (max-width: 768px) {
   .pageList {
