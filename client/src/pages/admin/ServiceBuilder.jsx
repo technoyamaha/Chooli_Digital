@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
 import styles from "./WebDevelopment.module.css";
@@ -126,10 +127,14 @@ const WebDevelopment = () => {
     fetchWebDevelopmentPage();
   }, []);
 
+  const { slug } = useParams();
+
   const fetchWebDevelopmentPage = async () => {
     try {
       const res =
-        await serviceChildPageService.getServicePage("web-development");
+        // await serviceChildPageService.getServicePage("web-development");
+        await serviceChildPageService.getServicePage(slug);
+
       const sections = res.data.data;
 
       const bannerSection = sections.find(
@@ -407,6 +412,13 @@ const WebDevelopment = () => {
     setBenefitCards(updated);
   };
 
+
+  // page Ttile 
+  const pageTitle = slug
+  .split("-")
+  .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+  .join(" ");
+
   return (
     <div className={styles.pageLayout}>
       <div className={styles.mainContent}>
@@ -422,7 +434,7 @@ const WebDevelopment = () => {
           )}
 
           <div className={styles.header}>
-            <h2>Web Development Page Builder</h2>
+            <h2>{pageTitle}  Page Builder</h2>
 
             <button onClick={handleSubmit} className={styles.saveBtn}>
               {loading ? "Saving..." : "Save Page"}
