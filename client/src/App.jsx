@@ -25,6 +25,7 @@ import ServicesBuilder from './pages/admin/Services';
 import AboutUsBuilder from './pages/admin/AboutUs';
 
 // 09-03-2026
+import ContactUsBuilder from './pages/admin/ContactUs';
 import WebDevelopmentBuilder from "./pages/admin/WebDevelopment";
 import PostForm from './pages/admin/PostForm';
 import PageForm from './pages/admin/PageForm';
@@ -115,7 +116,8 @@ function App() {
 
             <Route path="services" element={<ServicesBuilder />} />
             <Route path="about-us" element={<AboutUsBuilder />} /> 
-            <Route path="web-development" element={<WebDevelopmentBuilder />} />           
+            <Route path="web-development" element={<WebDevelopmentBuilder />} />   
+            <Route path="contact-us" element={<ContactUsBuilder />} />          
 
           </Route>
 

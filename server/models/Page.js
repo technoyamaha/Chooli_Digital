@@ -54,11 +54,11 @@ module.exports = (sequelize) => {
         allowNull: false,
         defaultValue: "none",
         field: "page_type",
-      },
-      serviceId: {
+      },     
+      parentId: {
         type: DataTypes.INTEGER,
         allowNull: true,
-        field: "service_id",
+        field: "parent_id",
       },
     },
     {

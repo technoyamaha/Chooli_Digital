@@ -26,15 +26,34 @@ const PageList = () => {
 
   const [createModal, setCreateModal] = useState({
     isOpen: false,
-    pageKind: "default",
-    builderType: "",
+    layout: "default",
+    pageSlug: "",
     title: "",
     creating: false,
   });
 
+  const [pageOptions, setPageOptions] = useState([]);
+
   useEffect(() => {
     fetchPages();
   }, [currentPage, statusFilter]);
+
+  useEffect(() => {
+    fetchPageOptions();
+  }, []);
+
+  const fetchPageOptions = async () => {
+    try {
+      const data = await pageService.getAllPages({
+        page: 1,
+        limit: 100,
+      });
+
+      setPageOptions(data.pages || []);
+    } catch (err) {
+      console.error("Failed to fetch page options:", err);
+    }
+  };
 
   const fetchPages = async () => {
     try {
@@ -59,16 +78,7 @@ const PageList = () => {
     }
   };
 
-  // NEW
-  const getServicesParentPage = async () => {
-    const data = await pageService.getAllPages({ page: 1, limit: 100 });
-    return (data.pages || []).find(
-      (page) =>
-        page.slug === "services" &&
-        page.template === "service" &&
-        page.pageType === "parent",
-    );
-  };
+  
 
   const generateSlug = (title) => {
     return title
@@ -103,13 +113,18 @@ const PageList = () => {
         return;
       }
     }
-
+   
+     // If about-us page → go to About-Us builder
+    if (page.slug === "contact-us") {
+      navigate("/admin/contact-us");
+      return;
+    }    
+    console.log('page-------------',page)
     // Otherwise normal page edit
     navigate(`/admin/pages/edit/${page.id}`);
   };
 
   // helper's Method
-
   const handleDeleteConfirm = async () => {
     try {
       setDeleting(true);
@@ -140,65 +155,68 @@ const PageList = () => {
   const handleCreateModalClose = () => {
     setCreateModal({
       isOpen: false,
-      pageKind: "default",
-      builderType: "",
+      layout: "default",
+      pageSlug: "",
       title: "",
       creating: false,
     });
   };
 
+  const getServicesParentPage = async () => {
+    const data = await pageService.getAllPages({
+      page: 1,
+      limit: 100,
+      slug: "services",
+    });
+
+    return (
+      (data.pages || []).find(
+        (page) => page.template === "service" && page.pageType === "parent",
+      ) || null
+    );
+  };
+
   const handleCreatePage = async () => {
-    if (createModal.pageKind === "default") {
-      navigate("/admin/pages/new", {
-        state: { pageKind: "default" },
-      });
-      handleCreateModalClose();
-      return;
-    }
-
-    if (!createModal.builderType) {
-      setError("Please select a service builder");
-      return;
-    }
-
     if (!createModal.title.trim()) {
       setError("Please enter a page title");
       return;
     }
-
     try {
       setCreateModal((prev) => ({ ...prev, creating: true }));
       setError("");
       setSuccess("");
-
+const select = document.getElementById("pageSlug");
+const pageSlug = select ? select.value : null;
+console.log("pageSlug",pageSlug)
       let slug = generateSlug(createModal.title);
-      let pageType = "parent";
-      let serviceId = null;
+      let template = "normal";
+      let pageType = "none";
 
-      if (createModal.builderType === "services") {
-        slug = "services";
-        pageType = "parent";
-        serviceId = null;
-      }
+      let parentId = null;
+console.log('createModal.layout------------',createModal.layout)
+console.log('pageSlug------------',pageSlug)
+      if (createModal.layout === "service") {
+        template = "service";
+        if (pageSlug != null) {
+          pageType = "Child";
+console.log(1)
 
-      if (createModal.builderType === "web-development") {
-        const servicesParent = await getServicesParentPage();
+          parentId = pageSlug;
+        } else {
+          console.log(2)
+          const servicesParent = await getServicesParentPage();
 
-        if (!servicesParent) {
-          setError("Please add a Service parent first");
-          setCreateModal({
-            isOpen: true,
-            pageKind: "default",
-            builderType: "",
-            title: "",
-            creating: false,
-          });
-          return;
+          // if (!servicesParent) {
+          //   setError("Please create the Services parent page first");
+          //   setCreateModal((prev) => ({ ...prev, creating: false }));
+          //   return;
+          // }
+
+          pageType = "Parent";
+          parentId = null;
+
+
         }
-
-        slug = "web-development";
-        pageType = "child";
-        serviceId = servicesParent.id;
       }
 
       await pageService.createPage({
@@ -209,25 +227,17 @@ const PageList = () => {
         menuLocation: "none",
         metaTitle: null,
         metaDescription: null,
-        template: "service",
+        template,
         pageType,
-        serviceId,
+        parentId,
       });
 
       handleCreateModalClose();
       fetchPages();
-
-      if (createModal.builderType === "services") {
-        navigate("/admin/services");
-        return;
-      }
-
-      if (createModal.builderType === "web-development") {
-        navigate("/admin/web-development");
-        return;
-      }
+      navigate("/admin/pages");
     } catch (err) {
       setError(err.response?.data?.message || "Failed to create page");
+      console.log("ERORR HEREEE----- " , err.message)
       setCreateModal((prev) => ({ ...prev, creating: false }));
     }
   };
@@ -249,8 +259,8 @@ const PageList = () => {
           onClick={() =>
             setCreateModal({
               isOpen: true,
-              pageKind: "default",
-              builderType: "",
+              layout: "default",
+              pageSlug: "",
               title: "",
               creating: false,
             })
@@ -299,8 +309,8 @@ const PageList = () => {
             onClick={() =>
               setCreateModal({
                 isOpen: true,
-                pageKind: "default",
-                builderType: "",
+                layout: "default",
+                pageSlug: "",
                 title: "",
                 creating: false,
               })
@@ -404,86 +414,77 @@ const PageList = () => {
         title="Create New Page"
       >
         <div className={styles.createPageModal}>
-          <div className={styles.createPageIcon}>＋</div>
+          {/* <div className={styles.createPageIcon}>＋</div> */}
 
           <p className={styles.createPageText}>
             Choose what kind of page you want to create.
           </p>
 
           <div className={styles.createField}>
-            <label htmlFor="pageKind">Page Type</label>
+            <label htmlFor="layout">Layout</label>
             <select
-              id="pageKind"
-              value={createModal.pageKind}
+              id="layout"
+              value={createModal.layout}
               onChange={(e) =>
                 setCreateModal((prev) => ({
                   ...prev,
-                  pageKind: e.target.value,
-                  builderType: "",
-                  title: "",
+                  layout: e.target.value,
+                  pageSlug: "",
                 }))
               }
               className={styles.createSelect}
             >
-              <option value="default">Default Page</option>
-              <option value="service">Service Page</option>
+              <option value="default">Default</option>
+              <option value="service">Service Layout</option>
             </select>
           </div>
 
-          {createModal.pageKind === "service" && (
-            <>
-              <div className={styles.createField}>
-                <label htmlFor="builderType">Builder Type</label>
-                <select
-                  id="builderType"
-                  value={createModal.builderType}
-                  onChange={(e) =>
-                    setCreateModal((prev) => ({
-                      ...prev,
-                      builderType: e.target.value,
-                      title:
-                        e.target.value === "services"
-                          ? "Services"
-                          : e.target.value === "web-development"
-                            ? "Web Development"
-                            : prev.title,
-                    }))
-                  }
-                  className={styles.createSelect}
-                >
-                  <option value="">Select Builder</option>
-                  <option value="services">Services</option>
-                  <option value="web-development">Web Development</option>
-                </select>
-              </div>
-
-              <div className={styles.createField}>
-                <label htmlFor="pageTitle">Page Title</label>
-                <input
-                  id="pageTitle"
-                  type="text"
-                  value={createModal.title}
-                  onChange={(e) =>
-                    setCreateModal((prev) => ({
-                      ...prev,
-                      title: e.target.value,
-                    }))
-                  }
-                  className={styles.createInput}
-                  placeholder="Enter page title"
-                />
-              </div>
-            </>
+          {createModal.layout === "service" && (
+            <div className={styles.createField}>
+              <label htmlFor="pageSlug">Pages</label>
+              <select
+              
+                id="pageSlug"
+                value={createModal.pageSlug}
+                onChange={(e) =>
+                  setCreateModal((prev) => ({
+                    ...prev,
+                    pageSlug: e.target.value,
+                  }))
+                }
+                className={styles.createSelect}
+              >
+                <option value="">Select Page</option>
+                {pageOptions.map((page) => (
+                  <option key={page.id} value={page.slug}>
+                    {page.title}
+                  </option>
+                ))}
+              </select>
+            </div>
           )}
 
+          <div className={styles.createField}>
+            <label htmlFor="pageTitle">Page Title</label>
+            <input
+              id="pageTitle"
+              type="text"
+              value={createModal.title}
+              onChange={(e) =>
+                setCreateModal((prev) => ({
+                  ...prev,
+                  title: e.target.value,
+                }))
+              }
+              className={styles.createInput}
+              placeholder="Enter page title"
+            />
+          </div>
+
           <div className={styles.createHintBox}>
-            {createModal.pageKind === "default"
-              ? "This will open the regular page form with content editor."
-              : createModal.builderType === "services"
-                ? "This will create the Services parent page and open its builder."
-                : createModal.builderType === "web-development"
-                  ? "This will create the Web Development child page and open its builder."
-                  : "Select a builder and title to continue."}
+            {createModal.layout === "default"
+              ? "This will create a normal page."
+              : "Select a page if you want to link it under Services, otherwise it will be created as a parent service page."}
           </div>
 
           <div className={styles.createModalActions}>

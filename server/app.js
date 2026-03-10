@@ -21,6 +21,8 @@ const contactRoutes = require("./routes/contactRoutes");
 const homepageRoutes = require("./routes/homepageRoutes");
 const uploadRoutes = require("./routes/uploadRoutes");
 
+const contactPageRoutes = require("./routes/contactPageRoutes");
+
 // 09-03-2026
 const servicePageRoutes = require("./routes/servicePageRoutes");
 
@@ -70,6 +72,9 @@ app.use("/api/about-page", aboutPageRoutes);
 // 09-03-2026
 
 app.use("/api/services", servicePageRoutes);
+
+app.use("/api/contact-page", contactPageRoutes);
+
 
 // Health check route
 app.get('/api/health', (req, res) => {
