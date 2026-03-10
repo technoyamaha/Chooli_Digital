@@ -3,7 +3,16 @@ const {
   WebDevelopmentPageSectionField,
 } = require("../models");
 
-const getServicePage = async (req, res, next) => {
+
+const {
+  PageSection,
+  PageSectionField,
+} = require("../models");
+
+
+
+
+const getServicePageOLD = async (req, res, next) => {
   try {
     const { slug } = req.params;
 
@@ -27,6 +36,30 @@ const getServicePage = async (req, res, next) => {
     return res.status(404).json({
       success: false,
       message: "Service page not found",
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+const getServicePage = async (req, res, next) => {
+  try {
+    const { slug } = req.params;
+
+    const sections = await PageSection.findAll({
+      where: { page_slug: slug },
+      include: [
+        {
+          model: PageSectionField,
+          as: "fields",
+        },
+      ],
+      order: [["sort_order", "ASC"]],
+    });
+
+    res.json({
+      success: true,
+      data: sections,
     });
   } catch (error) {
     next(error);

@@ -61,6 +61,16 @@ const WebDevelopmentPageSection = require("./WebDevelopmentPageSection")(
 const WebDevelopmentPageSectionField =
   require("./WebDevelopmentPageSectionField")(sequelize, Sequelize.DataTypes);
 
+  // Contact-US Admin UI
+const ContactPageSection = require("./ContactPageSection")(
+  sequelize,
+  Sequelize.DataTypes,
+);
+const ContactPageSectionField = require("./ContactPageSectionField")(
+  sequelize,
+  Sequelize.DataTypes,
+);
+
 const SocialLink = require("./SocialLink")(sequelize, Sequelize);
 
 // Define associations
@@ -187,6 +197,18 @@ WebDevelopmentPageSectionField.belongsTo(WebDevelopmentPageSection, {
   foreignKey: "section_id",
 });
 
+
+// Contact Page Admin UI
+ContactPageSection.hasMany(ContactPageSectionField, {
+  foreignKey: "section_id",
+  as: "fields",
+  onDelete: "CASCADE",
+});
+
+ContactPageSectionField.belongsTo(ContactPageSection, {
+  foreignKey: "section_id",
+});
+
 // Export models and sequelize instance
 module.exports = {
   sequelize,
@@ -205,6 +227,8 @@ module.exports = {
   AboutPageSection,
   AboutPageSectionField,
   WebDevelopmentPageSection,
-  WebDevelopmentPageSectionField,
+  WebDevelopmentPageSectionField,  
+  ContactPageSection,
+  ContactPageSectionField,  
   SocialLink,
 };
