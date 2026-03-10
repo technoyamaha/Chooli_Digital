@@ -118,7 +118,7 @@ const Footer = ({
                   <span>
                     Follow Us: {' '}
                     {socialLinks.map((link, index) => (
-                      <span key={index}>
+                      <span key={index} className='black'>
                         {index > 0 && ', '}
                         <a
                           href={link.url}
