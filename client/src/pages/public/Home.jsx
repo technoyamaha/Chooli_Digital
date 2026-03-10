@@ -148,14 +148,16 @@ const Home = () => {
       // Only add service if title exists
       if (title && title.trim()) {
         const imageUrl = getImageUrl(imageField);
+        // Strip HTML tags from title for slug generation
+        const plainTitle = title.replace(/<[^>]*>/g, '');
         
         servicesData.push({
           id: i,
           title: title,
           description: description || '',
-          icon: imageUrl ? `<img src="${imageUrl}" alt="${title}" style="width: 120px; height: 120px; object-fit: contain;" />` : (defaultIcons[i - 1] || defaultIcons[0]),
+          icon: imageUrl ? `<img src="${imageUrl}" alt="${plainTitle}" style="width: 120px; height: 120px; object-fit: contain;" />` : (defaultIcons[i - 1] || defaultIcons[0]),
           tags: keywords ? keywords.split(',').map(k => k.trim()) : [],
-          slug: title.toLowerCase().replace(/\s+/g, '-')
+          slug: plainTitle.toLowerCase().replace(/\s+/g, '-')
         });
       }
     }
