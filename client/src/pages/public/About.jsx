@@ -162,22 +162,48 @@ function About() {
               <div className="disp-blk disc">
                 <p className="disc"><span className="black bold-text">{getFieldValue(founderSection, 'section_subtitle') || 'The wizard behind the curtain'}</span></p>
                 <div dangerouslySetInnerHTML={{ 
-                  __html: getFieldValue(founderSection, 'section_description') || '<p>To keep things short and sweet, hi I\'m Kie.</p>' 
+                  __html: getFieldValue(founderSection, 'intro_description') || '<p class="disc">To keep things short and sweet, hi I\'m Kie (like pie but with a K).</p>' 
                 }} />
               </div>
+              <ul className="disp-list-blk">
+                <li className="disc" dangerouslySetInnerHTML={{ 
+                  __html: getFieldValue(founderSection, 'point_left') || '<span class="black">1)</span> spending money on digital marketing without understanding what was actually being done, or' 
+                }} />
+                <li className="disc" dangerouslySetInnerHTML={{ 
+                  __html: getFieldValue(founderSection, 'point_right') || '<span class="black">2)</span> paying far too much for the quality, or amount of services, they were receiving.' 
+                }} />
+              </ul>
             </div>
           </div>
           <div className="business-inner-grid commitment-inner-grid">
+            <div className="left-content-td">
+              <div className="disp-blk disc" dangerouslySetInnerHTML={{ 
+                __html: getFieldValue(founderSection, 'left_bottom_description') || '<p class="disc">This frustration, combined with my desire to make a real difference in local communities, led to the creation of Chooli.</p>' 
+              }} />
+            </div>
+            <div className="ryt-content-td">
+              <div className="disp-blk disc" dangerouslySetInnerHTML={{ 
+                __html: getFieldValue(founderSection, 'right_bottom_description') || '<p class="disc">While my time is largely dedicated to work, family, and coaching cross country for local youth.</p>' 
+              }} />
+            </div>
             <div className="bottom-content-td text-center">
-              <div className="main-btn-all more-news-btn">
-                <a className="awesome-btn grey-border" href={getFieldValue(founderSection, 'button_url') || '/contact'}>
-                  <span className="btn-text">{getFieldValue(founderSection, 'button_text') || "Let's Connect!"}</span>
-                  <span className="btn-icon">
-                    <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M0.74932 11.6218L11.3559 1.01522M11.3559 1.01522L3.13581 0.750059M11.3559 1.01522L11.6211 9.23534" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"></path>
-                    </svg>
-                  </span>
-                </a>
+              <div className="disp-blk disc">
+                <div dangerouslySetInnerHTML={{ 
+                  __html: getFieldValue(founderSection, 'bottom_center_description') || '<p class="disc text-center">That\'s why at Chooli, our first priority is giving back and helping others.</p>' 
+                }} />
+                <div dangerouslySetInnerHTML={{ 
+                  __html: getFieldValue(founderSection, 'final_description') || '<p class="disc text-center">That already got more wordy than I wanted so let\'s connect!</p>' 
+                }} />
+                <div className="main-btn-all more-news-btn">
+                  <a className="awesome-btn grey-border" href={getFieldValue(founderSection, 'button_url') || '/contact'}>
+                    <span className="btn-text">{getFieldValue(founderSection, 'button_text') || "Let's Connect!"}</span>
+                    <span className="btn-icon">
+                      <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M0.74932 11.6218L11.3559 1.01522M11.3559 1.01522L3.13581 0.750059M11.3559 1.01522L11.6211 9.23534" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"></path>
+                      </svg>
+                    </span>
+                  </a>
+                </div>
               </div>
             </div>
           </div>
