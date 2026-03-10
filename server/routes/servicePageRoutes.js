@@ -9,6 +9,6 @@ const {
 const { verifyToken } = require("../middleware/authMiddleware");
 
 router.get("/:slug", getServicePage);
-router.post("/:slug", verifyToken, saveServicePage);
+// router.post("/:slug", verifyToken, saveServicePage);
 
 module.exports = router;

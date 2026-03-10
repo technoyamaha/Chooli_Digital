@@ -71,6 +71,21 @@ const ContactPageSectionField = require("./ContactPageSectionField")(
   Sequelize.DataTypes,
 );
 
+
+// NEW GENERIC SERVICE BUILDER
+const ServicePageSection = require("./ServicePageSection")(
+  sequelize,
+  Sequelize.DataTypes
+);
+
+const ServicePageSectionField = require("./ServicePageSectionField")(
+  sequelize,
+  Sequelize.DataTypes
+);
+
+
+
+
 const SocialLink = require("./SocialLink")(sequelize, Sequelize);
 
 // Define associations
@@ -153,6 +168,18 @@ Page.hasMany(Page, {
   as: "children",
 });
 
+// Generic Service Page Builder
+ServicePageSection.hasMany(ServicePageSectionField, {
+  foreignKey: "section_id",
+  as: "fields",
+  onDelete: "CASCADE",
+});
+
+ServicePageSectionField.belongsTo(ServicePageSection, {
+  foreignKey: "section_id",
+});
+
+
 // HomePage  Admin UI
 HomepageSection.hasMany(HomepageSectionField, {
   foreignKey: "section_id",
@@ -209,6 +236,12 @@ ContactPageSectionField.belongsTo(ContactPageSection, {
   foreignKey: "section_id",
 });
 
+
+
+
+
+
+
 // Export models and sequelize instance
 module.exports = {
   sequelize,
@@ -230,5 +263,8 @@ module.exports = {
   WebDevelopmentPageSectionField,  
   ContactPageSection,
   ContactPageSectionField,  
+  ServicePageSection,
+  ServicePageSectionField,
+
   SocialLink,
 };
