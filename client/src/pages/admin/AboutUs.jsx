@@ -242,8 +242,6 @@ const AboutUs = () => {
         about_commitment_section: commitmentSection,
         about_founder_section: cleanedFounderSection,
       });
-
-      // alert("About Page Saved!");
       setAlert({
         show: true,
         type: "success",
@@ -252,11 +250,10 @@ const AboutUs = () => {
     } catch (error) {
       console.error("Error saving about page:", error);
       setAlert({
-        show: false,
+        show: true,
         type: "error",
         message: "Failed to save About Page",
       });
-      // alert("Failed to save About Page");
     } finally {
       setLoading(false);
     }
@@ -382,7 +379,6 @@ const AboutUs = () => {
                     type: "error",
                     message: "Failed to upload image",
                   });
-                  // alert("Failed to upload image");
                 }
               }}
             />
