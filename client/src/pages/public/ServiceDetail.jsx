@@ -183,7 +183,7 @@ const ServiceDetail = () => {
             <div className="ppc-campaigns-offer-left">
               {serviceData.intro.features.slice(0, 2).map((feature, index) => (
                 <div key={index} className="why-choose-ppc-box white-box">
-                  <h4>{feature.title}</h4>
+                  <h4 dangerouslySetInnerHTML={{ __html: feature.title }} />
                   <div className="disc" dangerouslySetInnerHTML={{ __html: feature.description }} />
                 </div>
               ))}
@@ -191,7 +191,7 @@ const ServiceDetail = () => {
             <div className="ppc-campaigns-offer-right">
               {serviceData.intro.features.slice(2).map((feature, index) => (
                 <div key={index} className="why-choose-ppc-box white-box">
-                  <h4>{feature.title}</h4>
+                  <h4 dangerouslySetInnerHTML={{ __html: feature.title }} />
                   <div 
                     className="disc seo-benefits-wrapper" 
                     dangerouslySetInnerHTML={{ __html: feature.description }} 
@@ -213,7 +213,7 @@ const ServiceDetail = () => {
           <div className="why-choose-ppc-box-wrapper web-development-services-box-wrapper">
             {serviceData.services.items.map((item, index) => (
               <div key={index} className="why-choose-ppc-box white-box">
-                <h4>{item.title}</h4>
+                <h4 dangerouslySetInnerHTML={{ __html: item.title }} />
                 <div className="disc" dangerouslySetInnerHTML={{ __html: item.description }} />
               </div>
             ))}
@@ -233,7 +233,7 @@ const ServiceDetail = () => {
           <div className="why-choose-ppc-box-wrapper ppc-campaigns-offer-box web-development-box-wrapper web-development-benefits-box-wrapper">
             {serviceData.benefits.items.map((item, index) => (
               <div key={index} className="why-choose-ppc-box web-development-benefits-box white-box">
-                <h4>{item.title}</h4>
+                <h4 dangerouslySetInnerHTML={{ __html: item.title }} />
                 <div className="disc" dangerouslySetInnerHTML={{ __html: item.description }} />
               </div>
             ))}
@@ -247,7 +247,7 @@ const ServiceDetail = () => {
           <div className="rank-higher-wrapper">
             <div className="rank-higher-inner-content">
               <div className="rank-higher-heading-blk rank-block">
-                <h2 className="sub-h2">{serviceData.cta.heading}</h2>
+                <h2 className="sub-h2" dangerouslySetInnerHTML={{ __html: serviceData.cta.heading }} />
               </div>
               <div className="rank-higher-content rank-block">
                 <div className="disc" dangerouslySetInnerHTML={{ __html: serviceData.cta.description }} />
