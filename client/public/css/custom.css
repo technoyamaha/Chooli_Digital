@@ -268,7 +268,7 @@ footer.site-footer { position: relative; background-image: url(../images/footer-
  .footer-inner-btm-col .left-col-footer .footer-copyright-blok { padding: 31px 0; }
 .footer-inner-btm-col .left-col-footer .footer-copyright-blok { padding: 31px 0; display: flex; justify-content: space-between; gap: 10px; align-items: center; }
 .footer-inner-btm-col .left-col-footer .footer-copyright-blok span { font-style: normal; font-weight: 400; font-size: 20px; line-height: 24px; text-transform: capitalize; color: #696969; }
-.footer-copyright-blok span span.black { color: #000!important; }
+.footer-copyright-blok span span.black, .footer-copyright-blok span span.black a { color: #000!important; }
 .footer-copyright-blok span.blnk { width: 331px; height: 0px; border: 1px solid rgba(0, 0, 0, 0.2); }
 .footer-inner-btm-col .left-col-footer .footer-copyright-blok span:last-child { font-size: 22px; line-height: 26px; }
 
