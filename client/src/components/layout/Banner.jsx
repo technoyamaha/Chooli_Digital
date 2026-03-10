@@ -17,7 +17,7 @@ const Banner = ({
       </div>
       <div className="container">
         <div className="banner-content">
-          {title && <h1>{title}</h1>}
+          {title && <h1 dangerouslySetInnerHTML={{ __html: title }} />}
           {showCta && (
             <div className="main-btn">
               <Link to={ctaLink} className="awesome-btn">

@@ -89,7 +89,6 @@ const Home = () => {
   const whyusSection = getSection('whyus_section');
   const servicesSection = getSection('services_section');
   const startusSection = getSection('startus_section');
-  const contactSection = getSection('contact_section');
   
   // Helper to build services array from API data
   const buildServicesArray = () => {
@@ -144,7 +143,6 @@ const Home = () => {
       const description = getFieldValue(servicesSection, `service_${i}_description`);
       const keywords = getFieldValue(servicesSection, `service_${i}_keywords`);
       const imageField = getFieldValue(servicesSection, `service_${i}_image`);
-      const readMoreUrl = getFieldValue(servicesSection, `service_${i}_read_more_url`);
       
       // Only add service if title exists
       if (title && title.trim()) {
@@ -156,7 +154,7 @@ const Home = () => {
           description: description ? description.replace(/<[^>]*>/g, '') : '',
           icon: imageUrl ? `<img src="${imageUrl}" alt="${title}" style="width: 120px; height: 120px; object-fit: contain;" />` : (defaultIcons[i - 1] || defaultIcons[0]),
           tags: keywords ? keywords.split(',').map(k => k.trim()) : [],
-          slug: readMoreUrl || title.toLowerCase().replace(/\s+/g, '-')
+          slug: title.toLowerCase().replace(/\s+/g, '-')
         });
       }
     }
@@ -248,8 +246,7 @@ const Home = () => {
 
     {/* Services Circle */}
     <ServicesCircle services={services} />
-
-         {/* Climbing Section */}
+    {/* Climbing Section */}
     <ClimbingSection 
       title={getFieldValue(startusSection, 'startus_title') || "Let's Start Climbing That Mountain Together"}
       description={getFieldValue(startusSection, 'startus_description') || `
@@ -267,7 +264,7 @@ const Home = () => {
       ctaLink={getFieldValue(startusSection, 'startus_button_url') || "/contact"}
       backgroundImage="/images/chooli/everst-img.png"
     />
-    
+
     {/* Blog Section */}
     <BlogSection 
       title='<span class="orange">Latest</span> News'
@@ -276,13 +273,11 @@ const Home = () => {
       ctaLink="/blog"
     />
 
-   
 
     {/* Contact Form */}
     <ContactForm 
-      title={getFieldValue(contactSection, 'contact_title') || '<span class="orange">Get in Touch</span> with Us'}
+      title='<span class="orange">Get in Touch</span> with Us'
       description={
-        getFieldValue(contactSection, 'contact_description') || 
         settings?.contactDescription || 
         `<p class="disc">Have a question or ready to start your digital marketing journey? We're here to help!</p>
          <p class="disc">Fill out the form below and our team will get back to you within 24 hours.</p>`

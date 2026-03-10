@@ -127,19 +127,19 @@ function About() {
           </div>
           <div className="commitment-box-wrapper">
             <div className="commitment-box">
-              <h3 className="orange">{getFieldValue(commitmentSection, 'card_1_title') || 'Personalized Expertise'}</h3>
+              <h3 className="orange" dangerouslySetInnerHTML={{ __html: getFieldValue(commitmentSection, 'card_1_title') || 'Personalized Expertise' }} />
               <div className="disp-blk" dangerouslySetInnerHTML={{ 
                 __html: getFieldValue(commitmentSection, 'card_1_description') || '<p class="disc">We take the time to understand your unique business needs.</p>' 
               }} />
             </div>
             <div className="commitment-box">
-              <h3 className="orange">{getFieldValue(commitmentSection, 'card_2_title') || 'Global Knowledge, Local Impact'}</h3>
+              <h3 className="orange" dangerouslySetInnerHTML={{ __html: getFieldValue(commitmentSection, 'card_2_title') || 'Global Knowledge, Local Impact' }} />
               <div className="disp-blk" dangerouslySetInnerHTML={{ 
                 __html: getFieldValue(commitmentSection, 'card_2_description') || '<p class="disc">With every member of our team having global SEO experience.</p>' 
               }} />
             </div>
             <div className="commitment-box">
-              <h3 className="orange">{getFieldValue(commitmentSection, 'card_3_title') || 'Giving Back'}</h3>
+              <h3 className="orange" dangerouslySetInnerHTML={{ __html: getFieldValue(commitmentSection, 'card_3_title') || 'Giving Back' }} />
               <div className="disp-blk" dangerouslySetInnerHTML={{ 
                 __html: getFieldValue(commitmentSection, 'card_3_description') || '<p class="disc">10% of every monthly retainer is donated.</p>' 
               }} />
