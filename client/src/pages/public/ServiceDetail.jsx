@@ -242,14 +242,14 @@ const ServiceDetail = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="bussiness-block define_float rank-higher-section">
+      <section className="bussiness-block define_float rank-higher-section ">
         <div className="container">
           <div className="rank-higher-wrapper">
             <div className="rank-higher-inner-content">
               <div className="rank-higher-heading-blk rank-block">
                 <h2 className="sub-h2" dangerouslySetInnerHTML={{ __html: serviceData.cta.heading }} />
               </div>
-              <div className="rank-higher-content rank-block">
+              <div className="rank-higher-content rank-block disc">
                 <div className="disc" dangerouslySetInnerHTML={{ __html: serviceData.cta.description }} />
               </div>
             </div>

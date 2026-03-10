@@ -893,6 +893,135 @@ section.bussiness-block.define_float.contact-section p.disc {
     margin-right: auto;
     margin-bottom: 0;
 }
-
-
+.seo-service-tab-inner-box-wrapper .seo-inner-tab-content-left ul li {
+    margin-bottom: 10px;
+    position: relative;
+    padding-left: 40px;
+}
+.seo-service-tab-inner-box-wrapper .seo-inner-tab-content-left ul li:before {
+content: '';
+position: absolute;
+left: 0;
+top: 7px;
+width: 24px;
+height: 24px;
+background-color: #31A347;
+border-radius: 50%;
+background-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M7.47656 12.0468L10.3325 14.9027C10.3749 14.9451 10.4324 14.9689 10.4923 14.9689C10.5523 14.9689 10.6098 14.9451 10.6522 14.9027L16.5239 9.03101' stroke='white' stroke-width='1.2'/%3E%3C/svg%3E");
+background-repeat: no-repeat;
+background-position: center;
+}
+.seo-service-tab-inner-box-wrapper .seo-inner-tab-content-left ul li strong {
+    color: #000000;
+    font-weight: 600;
+}
 /* Web-development-benefits-section-css-end */
+
+
+/*==================----------------Resposnive-start-here---------------------=====================*/
+@media (max-width:1600px){
+
+}
+@media (max-width:1480px){
+    .heading-wrapper { margin-bottom: 90px; }
+.rank-higher-wrapper { padding: 60px; border-radius: 50px; }
+
+
+
+
+
+
+}
+@media (max-width:1300px){
+
+}
+
+@media (max-width:1199px){
+.heading-wrapper { margin-bottom: 70px; }
+.seo-benefits-list li { font-size: 18px; line-height: 28px; }
+.seo-digital-wrapper { grid-template-columns: 300px 1fr 150px; gap: 20px; }
+.image-wrapper { border-radius: 20px; }
+.seo-services-nav .seo-service-nav-tabs .nav-link { font-size: 18px; padding: 16px 26px; }
+.about-banner-content h1 { font-size: 60px; line-height: 74px; }
+.rank-higher-wrapper { padding: 40px; border-radius: 30px; }
+.rank-higher-inner-content { gap: 30px; }
+
+
+}
+
+@media (max-width:991px){
+.bussiness-block .botm-aset-col img { max-width: 350px; }
+.seo-strategy-grid .white-box, .white-box { padding: 20px; }
+.seo-service-tab-inner-box-wrapper { grid-template-columns: 1fr 250px; gap: 30px; }
+.seo-digital-wrapper { grid-template-columns: 1fr .5fr; gap: 20px; }
+.seo-digital-wrapper .seo-digital-left-box { order: 1; }
+.seo-digital-wrapper .seo-digital-middle-box { grid-column: -1/1; order: 3; }
+.seo-digital-wrapper .seo-digital-right-box { order: 2; }
+.rank-higher-wrapper { padding: 20px; }
+.rank-higher-inner-content { margin-bottom: 30px; }
+.heading-wrapper { margin-bottom: 40px; }
+.seo-services-nav { text-align: center; overflow: scroll; }
+.seo-service-nav-tabs { flex-wrap: nowrap; overflow: auto; }
+.seo-services-nav .seo-service-nav-tabs .nav-link { min-width: 210px; }
+}
+
+@media (max-width:767px){
+.about-banner-content h1 { font-size: 50px; line-height: 60px; }
+.bussiness-block .botm-aset-col img { max-width: 300px; }
+.commitment-inner-grid { grid-template-columns: 1fr; }
+.seo-strategy-grid h4, .why-choose-ppc-box h4 { font-size: 24px; }
+.seo-services-tab-wrapper { padding: 10px; }
+.seo-service-tab-content { padding: 20px; margin-top: 10px; }
+.seo-service-tab-inner-box-wrapper { grid-template-columns: 1fr; gap: 20px; }
+.seo-high-quality-section .heading-wrapper { margin-bottom: 30px; }
+span.tick-icon svg { width: 20px; height: 20px; }
+.seo-strategy-grid .disc { margin-bottom: 0; }
+.rank-higher-section { padding: 170px 0 0; background-position: center; }
+.rank-higher-inner-content { grid-template-columns: 1fr; }
+.rank-higher-inner-content { margin-bottom: 20px; gap: 20px; }
+.seo-service-tab-inner-box-wrapper .seo-inner-tab-content-left ul li:before { width: 20px; height: 20px; }
+.seo-service-tab-inner-box-wrapper .seo-inner-tab-content-left ul li { padding-left: 30px; }
+
+
+}
+
+@media (max-width:575px){
+.about-banner-content h1 { font-size: 44px; line-height: 54px; }
+.heading-wrapper { margin-bottom: 30px; }
+.seo-benefits-list li { font-size: 16px; line-height: 26px; }
+.seo-strategy-grid h4, .why-choose-ppc-box h4 { font-size: 22px; }
+.seo-comprehensive-section .heading-wrapper { margin-bottom: 30px; gap: 20px; }
+.rank-higher-wrapper { border-radius: 20px; }
+.seo-service-tab-content { border-radius: 15px; }
+.seo-strategy-grid h3 { font-size: 28px; }
+
+
+
+
+}
+@media (max-width:480px){
+.about-banner-content h1 { font-size: 36px; line-height: 44px; }
+.seo-service-tab-content { padding: 15px; }
+.seo-digital-wrapper { grid-template-columns: 1fr .5fr; gap:30px 15px; }
+.seo-digital-wrapper .image-wrapper { border: 2px solid #F07027; border-radius: 15px; }
+
+
+
+
+
+
+
+}
+
+@media (max-width:370px){
+.about-banner-content h1 { font-size: 32px; line-height: 40px; }
+.seo-digital-wrapper { grid-template-columns: 1fr; gap: 15px; }
+
+
+
+
+
+
+
+
+}
