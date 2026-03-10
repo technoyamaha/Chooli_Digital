@@ -151,7 +151,7 @@ const Home = () => {
         servicesData.push({
           id: i,
           title: title,
-          description: description ? description.replace(/<[^>]*>/g, '') : '',
+          description: description || '',
           icon: imageUrl ? `<img src="${imageUrl}" alt="${title}" style="width: 120px; height: 120px; object-fit: contain;" />` : (defaultIcons[i - 1] || defaultIcons[0]),
           tags: keywords ? keywords.split(',').map(k => k.trim()) : [],
           slug: title.toLowerCase().replace(/\s+/g, '-')

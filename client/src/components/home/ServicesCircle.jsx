@@ -178,7 +178,7 @@ const ServicesCircle = ({ services }) => {
                 // Update title
                 const circleTextEl = document.getElementById("circleText")
                 if (circleTextEl) {
-                  circleTextEl.textContent = data.dataset.title || ""
+                  circleTextEl.innerHTML = data.dataset.title || ""
                 }
 
                 // Update step visibility
@@ -324,9 +324,7 @@ const ServicesCircle = ({ services }) => {
                         )}
                       </div>
                       {/* Text container with exact ID */}
-                      <h2 id="circleText" className="circle-title">
-                        {services[0]?.title || ''}
-                      </h2>
+                      <h2 id="circleText" className="circle-title" dangerouslySetInnerHTML={{ __html: services[0]?.title || '' }} />
                     </div>
                   </div>
                 </div>
