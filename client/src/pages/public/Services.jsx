@@ -125,7 +125,7 @@ const Services = () => {
           <div className="business-inner-grid commitment-inner-grid seo-strategy-grid">
             <div className="left-content-td">
               <div className="disp-blk">
-                <h3>{getFieldValue(strategySection, 'left_title') || 'What is SEO?'}</h3>
+                <h3 dangerouslySetInnerHTML={{ __html: getFieldValue(strategySection, 'left_title') || 'What is SEO?' }} />
                 <div dangerouslySetInnerHTML={{ 
                   __html: getFieldValue(strategySection, 'left_description') || '' 
                 }} />
@@ -133,7 +133,7 @@ const Services = () => {
             </div>
             <div className="ryt-content-td white-box">
               <div className="disp-blk">
-                <h4>{getFieldValue(strategySection, 'benefits_title') || 'Benefits of SEO include:'}</h4>
+                <h4 dangerouslySetInnerHTML={{ __html: getFieldValue(strategySection, 'benefits_title') || 'Benefits of SEO include:' }} />
                 <ul className="seo-benefits-list">
                   {[1, 2, 3].map(num => {
                     const benefit = getFieldValue(strategySection, `benefit_${num}`)
@@ -318,7 +318,7 @@ const Services = () => {
           <div className="business-inner-grid commitment-inner-grid seo-strategy-grid seo-high-quality-grid">
             <div className="left-content-td">
               <div className="disp-blk">
-                <h3>{getFieldValue(reviewsSection, 'left_title')}</h3>
+                <h3 dangerouslySetInnerHTML={{ __html: getFieldValue(reviewsSection, 'left_title') }} />
                 <div dangerouslySetInnerHTML={{ __html: getFieldValue(reviewsSection, 'left_description') }} />
               </div>
               <div className="seo-review-bottom-content">
@@ -417,7 +417,7 @@ const Services = () => {
           <div className="rank-higher-wrapper">
             <div className="rank-higher-inner-content">
               <div className="rank-higher-heading-blk rank-block">
-                <h2 className="sub-h2">{getFieldValue(ctaSection, 'cta_title') || 'Ready to Rank Higher?'}</h2>
+                <h2 className="sub-h2" dangerouslySetInnerHTML={{ __html: getFieldValue(ctaSection, 'cta_title') || 'Ready to Rank Higher?' }} />
               </div>
               <div className="rank-higher-content rank-block">
                 <div dangerouslySetInnerHTML={{ __html: getFieldValue(ctaSection, 'cta_description') }} />

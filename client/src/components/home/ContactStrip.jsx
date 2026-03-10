@@ -7,7 +7,7 @@ const ContactStrip = ({ heading, phone, email }) => {
       <div className="container">
         <div className="contact-strip-blk-grid">
           <div className="left-content">
-            <h4>{heading}</h4>
+            <h4 dangerouslySetInnerHTML={{ __html: heading }} />
           </div>
           <div className="devider">
             <img src={getAssetPath('/images/devider.svg')} alt="img" />
