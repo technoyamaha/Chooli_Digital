@@ -242,8 +242,6 @@ const AboutUs = () => {
         about_commitment_section: commitmentSection,
         about_founder_section: cleanedFounderSection,
       });
-
-      // alert("About Page Saved!");
       setAlert({
         show: true,
         type: "success",
@@ -252,11 +250,10 @@ const AboutUs = () => {
     } catch (error) {
       console.error("Error saving about page:", error);
       setAlert({
-        show: false,
+        show: true,
         type: "error",
         message: "Failed to save About Page",
       });
-      // alert("Failed to save About Page");
     } finally {
       setLoading(false);
     }
@@ -382,7 +379,6 @@ const AboutUs = () => {
                     type: "error",
                     message: "Failed to upload image",
                   });
-                  // alert("Failed to upload image");
                 }
               }}
             />
@@ -552,9 +548,7 @@ const AboutUs = () => {
           </div>
 
           <div className={styles.miniCard}>
-            
-
-             <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+            <div className={`${styles.formGroup} ${styles.titleEditor}`}>
               <label>Card 2 Title</label>
 
               <ReactQuill
@@ -589,9 +583,7 @@ const AboutUs = () => {
           </div>
 
           <div className={styles.miniCard}>
-          
-
-             <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+            <div className={`${styles.formGroup} ${styles.titleEditor}`}>
               <label>Card 3 Title</label>
 
               <ReactQuill
@@ -634,40 +626,20 @@ const AboutUs = () => {
         <div className={styles.grid}>
           {/* LEFT CONTENT */}
           <div>
-            <div className={styles.formGroup}>
+            <div className={`${styles.formGroup} ${styles.titleEditor}`}>
               <label>Section Title</label>
-              <input
-                type="file"
-                accept="image/*"
-                onChange={async (e) => {
-                  const file = e.target.files[0];
-                  if (!file) return;
 
-                  const preview = URL.createObjectURL(file);
-
+              <ReactQuill
+                theme="snow"
+                value={founderSection.section_title}
+                onChange={(value) =>
                   setFounderSection((prev) => ({
                     ...prev,
-                    section_image_preview: preview,
-                  }));
-
-                  try {
-                    const uploadedPath = await uploadService.uploadImage(file);
-
-                    setFounderSection((prev) => ({
-                      ...prev,
-                      section_image: uploadedPath,
-                      section_image_preview: uploadedPath,
-                    }));
-                  } catch (error) {
-                    console.error("Image upload failed:", error);
-                    setAlert({
-                      show: true,
-                      type: "error",
-                      message: "Failed to upload image",
-                    });
-                    // alert("Failed to upload image");
-                  }
-                }}
+                    section_title: value,
+                  }))
+                }
+                formats={quillFormats}
+                modules={quillTitleModules}
               />
             </div>
 
