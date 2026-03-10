@@ -10,13 +10,15 @@ const Banner = ({
   backgroundImage = 'images/main-banner.png',
   showCta = true
 }) => {
+  
   return (
     <section className="site-main-banner define_float">
       <div className="banner-mina-img">
         <img src={backgroundImage} alt="banner" />
       </div>
       <div className="container">
-        <div className="banner-content">
+        {/* <div className="banner-content"> */}
+        <div className={`banner-content ${location.pathname !== "/chooli" ? "about-banner-content" : ""}`}>
           {title && <h1 dangerouslySetInnerHTML={{ __html: title }} />}
           {showCta && (
             <div className="main-btn">

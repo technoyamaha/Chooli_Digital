@@ -86,7 +86,7 @@ const Services = () => {
           </div>
         </div>
         <div className="botm-aset-col">
-          <img src="/images/chooli/graphic-ast-ryt.png" alt="img" />
+          <img src="images/chooli/graphic-ast-ryt.png" alt="img" />
         </div>
         <div className="container">
           <div className="business-inner-grid">
@@ -100,7 +100,7 @@ const Services = () => {
               <h2 className="sub-h2" dangerouslySetInnerHTML={{ 
                 __html: getFieldValue(subHeadingSection, 'sub_title') || 'Expert SEO Marketing Services' 
               }} />
-              <div className="disp-blk" dangerouslySetInnerHTML={{ 
+              <div className="disp-blk disc" dangerouslySetInnerHTML={{ 
                 __html: getFieldValue(subHeadingSection, 'sub_description') || '<p>Our SEO services help your business grow.</p>' 
               }} />
             </div>
@@ -124,7 +124,7 @@ const Services = () => {
         <div className="container">
           <div className="business-inner-grid commitment-inner-grid seo-strategy-grid">
             <div className="left-content-td">
-              <div className="disp-blk">
+              <div className="disp-blk disc">
                 <h3 dangerouslySetInnerHTML={{ __html: getFieldValue(strategySection, 'left_title') || 'What is SEO?' }} />
                 <div dangerouslySetInnerHTML={{ 
                   __html: getFieldValue(strategySection, 'left_description') || '' 
@@ -132,7 +132,7 @@ const Services = () => {
               </div>
             </div>
             <div className="ryt-content-td white-box">
-              <div className="disp-blk">
+              <div className="disp-blk disc">
                 <h4 dangerouslySetInnerHTML={{ __html: getFieldValue(strategySection, 'benefits_title') || 'Benefits of SEO include:' }} />
                 <ul className="seo-benefits-list">
                   {[1, 2, 3].map(num => {
@@ -236,7 +236,7 @@ const Services = () => {
                 <div className={`tab-pane fade ${activeTab === 'tab-content-1' ? 'show active' : ''}`} id="tab-content-1" role="tabpanel">
                   <div className="seo-service-tab-inner-box-wrapper">
                     <div className="left-content-td seo-inner-tab-content-left">
-                      <div className="disp-blk" dangerouslySetInnerHTML={{ __html: getFieldValue(tabsSection, 'tab_1_description') }} />
+                      <div className="disp-blk disc" dangerouslySetInnerHTML={{ __html: getFieldValue(tabsSection, 'tab_1_description') }} />
                     </div>
                     <div className="ryt-content-td seo-inner-tab-content-right">
                       <div className="image-wrapper">
@@ -250,7 +250,7 @@ const Services = () => {
                 <div className={`tab-pane fade ${activeTab === 'tab-content-2' ? 'show active' : ''}`} id="tab-content-2" role="tabpanel">
                   <div className="seo-service-tab-inner-box-wrapper">
                     <div className="left-content-td seo-inner-tab-content-left">
-                      <div className="disp-blk" dangerouslySetInnerHTML={{ __html: getFieldValue(tabsSection, 'tab_2_description') }} />
+                      <div className="disp-blk disc" dangerouslySetInnerHTML={{ __html: getFieldValue(tabsSection, 'tab_2_description') }} />
                     </div>
                     <div className="ryt-content-td seo-inner-tab-content-right">
                       <div className="image-wrapper">
@@ -317,13 +317,13 @@ const Services = () => {
         <div className="container">
           <div className="business-inner-grid commitment-inner-grid seo-strategy-grid seo-high-quality-grid">
             <div className="left-content-td">
-              <div className="disp-blk">
+              <div className="disp-blk disc">
                 <h3 dangerouslySetInnerHTML={{ __html: getFieldValue(reviewsSection, 'left_title') }} />
                 <div dangerouslySetInnerHTML={{ __html: getFieldValue(reviewsSection, 'left_description') }} />
               </div>
               <div className="seo-review-bottom-content">
                 <div className="ryt-content-td seo-review-bottom">
-                  <div className="disp-blk">
+                  <div className="disp-blk disc">
                     <div className="white-box">
                       <ul className="seo-benefits-list">
                         {parsePoints(getFieldValue(reviewsSection, 'left_points')).map((point, idx) => {
@@ -345,7 +345,7 @@ const Services = () => {
             </div>
             <div className="ryt-content-td">
               <div className="disp-blk"><p className="disc">{getFieldValue(reviewsSection, 'right_title')}</p></div>
-              <div className="disp-blk">
+              <div className="disp-blk disc">
                 <div className="white-box">
                   <ul className="seo-benefits-list">
                     {parsePoints(getFieldValue(reviewsSection, 'right_points')).map((point, idx) => {
@@ -362,7 +362,7 @@ const Services = () => {
                   </ul>
                 </div>
               </div>
-              <div className="disp-blk" dangerouslySetInnerHTML={{ __html: getFieldValue(reviewsSection, 'right_description') }} />
+              <div className="disp-blk disc" dangerouslySetInnerHTML={{ __html: getFieldValue(reviewsSection, 'right_description') }} />
             </div>
           </div>
         </div>
@@ -412,14 +412,14 @@ const Services = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="bussiness-block define_float rank-higher-section">
+      <section className="bussiness-block define_float rank-higher-section ">
         <div className="container">
           <div className="rank-higher-wrapper">
             <div className="rank-higher-inner-content">
               <div className="rank-higher-heading-blk rank-block">
                 <h2 className="sub-h2" dangerouslySetInnerHTML={{ __html: getFieldValue(ctaSection, 'cta_title') || 'Ready to Rank Higher?' }} />
               </div>
-              <div className="rank-higher-content rank-block">
+              <div className="rank-higher-content rank-block disc">
                 <div dangerouslySetInnerHTML={{ __html: getFieldValue(ctaSection, 'cta_description') }} />
               </div>
             </div>

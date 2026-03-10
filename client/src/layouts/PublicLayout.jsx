@@ -55,7 +55,8 @@ const PublicLayout = () => {
   const fetchSocialLinks = async () => {
     try {
       const response = await socialService.getLinks()
-      setSocialLinks(response.socialLinks || [])
+      console.log('Social Links Response:', response)
+      setSocialLinks(response.links || response.socialLinks || [])
     } catch (err) {
       console.error('Error fetching social links:', err)
     }
@@ -110,7 +111,7 @@ const PublicLayout = () => {
   }
 
   const transformedSocialLinks = socialLinks.map(link => ({
-    platform: link.platform,
+    platform: (link.name || link.platform).charAt(0).toUpperCase() + (link.name || link.platform).slice(1),
     url: link.url
   }))
 

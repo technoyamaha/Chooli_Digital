@@ -89,6 +89,7 @@ const Home = () => {
   const whyusSection = getSection('whyus_section');
   const servicesSection = getSection('services_section');
   const startusSection = getSection('startus_section');
+  const contactSection = getSection('contact_section');
   
   // Helper to build services array from API data
   const buildServicesArray = () => {
@@ -147,14 +148,16 @@ const Home = () => {
       // Only add service if title exists
       if (title && title.trim()) {
         const imageUrl = getImageUrl(imageField);
+        // Strip HTML tags from title for slug generation
+        const plainTitle = title.replace(/<[^>]*>/g, '');
         
         servicesData.push({
           id: i,
           title: title,
-          description: description ? description.replace(/<[^>]*>/g, '') : '',
-          icon: imageUrl ? `<img src="${imageUrl}" alt="${title}" style="width: 120px; height: 120px; object-fit: contain;" />` : (defaultIcons[i - 1] || defaultIcons[0]),
+          description: description || '',
+          icon: imageUrl ? `<img src="${imageUrl}" alt="${plainTitle}" style="width: 120px; height: 120px; object-fit: contain;" />` : (defaultIcons[i - 1] || defaultIcons[0]),
           tags: keywords ? keywords.split(',').map(k => k.trim()) : [],
-          slug: title.toLowerCase().replace(/\s+/g, '-')
+          slug: plainTitle.toLowerCase().replace(/\s+/g, '-')
         });
       }
     }
@@ -276,9 +279,9 @@ const Home = () => {
 
     {/* Contact Form */}
     <ContactForm 
-      title='<span class="orange">Get in Touch</span> with Us'
+      title={getFieldValue(contactSection, 'contact_title') || '<span class="orange">Get in Touch</span> with Us'}
       description={
-        settings?.contactDescription || 
+        getFieldValue(contactSection, 'contact_description') || 
         `<p class="disc">Have a question or ready to start your digital marketing journey? We're here to help!</p>
          <p class="disc">Fill out the form below and our team will get back to you within 24 hours.</p>`
       }

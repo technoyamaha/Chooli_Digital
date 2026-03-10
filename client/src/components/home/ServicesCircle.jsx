@@ -178,7 +178,7 @@ const ServicesCircle = ({ services }) => {
                 // Update title
                 const circleTextEl = document.getElementById("circleText")
                 if (circleTextEl) {
-                  circleTextEl.textContent = data.dataset.title || ""
+                  circleTextEl.innerHTML = data.dataset.title || ""
                 }
 
                 // Update step visibility
@@ -324,9 +324,7 @@ const ServicesCircle = ({ services }) => {
                         )}
                       </div>
                       {/* Text container with exact ID */}
-                      <h2 id="circleText" className="circle-title">
-                        {services[0]?.title || ''}
-                      </h2>
+                      <h2 id="circleText" className="circle-title" dangerouslySetInnerHTML={{ __html: services[0]?.title || '' }} />
                     </div>
                   </div>
                 </div>
@@ -337,20 +335,25 @@ const ServicesCircle = ({ services }) => {
           {/* Service Cards Column */}
           <div className="g-col-12 g-col-xl-6 g-col-lg-12">
             <div className="counter-reset">
-              {services.map((service, index) => (
-                <div
-                  key={service.id}
-                  className="icon-bx-wraper style-6 counter-increment service-card-box"
-                  data-step={index + 1}
-                  data-title={service.title}
-                >
-                  <ServiceCard
-                    service={service}
-                    isActive={index === 0}
-                    stepNumber={index + 1}
-                  />
-                </div>
-              ))}
+              {services.map((service, index) => {
+                // Strip HTML tags from title for data-title attribute
+                const plainTitle = service.title.replace(/<[^>]*>/g, '');
+                
+                return (
+                  <div
+                    key={service.id}
+                    className="icon-bx-wraper style-6 counter-increment service-card-box"
+                    data-step={index + 1}
+                    data-title={plainTitle}
+                  >
+                    <ServiceCard
+                      service={service}
+                      isActive={index === 0}
+                      stepNumber={index + 1}
+                    />
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>

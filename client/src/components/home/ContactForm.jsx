@@ -99,7 +99,7 @@ const ContactForm = ({ title, description, phone, onSubmit }) => {
         <div className="cal-to-action-blk-inner">
           <div className="form-content-left">
             <h2 className="sub-h2" dangerouslySetInnerHTML={{ __html: title }} />
-            <div className="disp-blk">
+            <div className="disp-blk disc">
               {typeof description === 'string' ? (
                 // If description is HTML string from API
                 <div dangerouslySetInnerHTML={{ __html: description }} />
