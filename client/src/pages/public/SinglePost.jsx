@@ -257,7 +257,7 @@ const SinglePost = () => {
                     duration={3000}
                   />
                 )}
-                <div className="main-btn-all" style={{ marginTop: '20px' }}>
+                <div className="main-btn-all more-news-btn" style={{ marginTop: '20px' }}>
                   <button
                     type="submit"
                     disabled={submitting}
@@ -266,6 +266,7 @@ const SinglePost = () => {
                     <span className="btn-text">
                       {submitting ? 'Submitting...' : 'Submit Comment'}
                     </span>
+                    <span class="btn-icon"><svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0.74932 11.6218L11.3559 1.01522M11.3559 1.01522L3.13581 0.750059M11.3559 1.01522L11.6211 9.23534" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
                   </button>
                 </div>
               </form>
@@ -309,9 +310,10 @@ const SinglePost = () => {
             </div>
           </div>
 
-          <div className="main-btn-all" style={{ marginTop: '40px', textAlign: 'center' }}>
+          <div className="main-btn-all more-news-btn" style={{ marginTop: '40px', textAlign: 'center' }}>
             <Link to="/blog" className="awesome-btn">
-              <span className="btn-text">← Back to Blog</span>
+              <span className="btn-text">Back to Blog</span>
+              <span class="btn-icon"><svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0.74932 11.6217L11.3559 1.0151M11.3559 1.0151L3.13581 0.749937M11.3559 1.0151L11.6211 9.23522" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
             </Link>
           </div>
         </div>
