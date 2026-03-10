@@ -103,7 +103,13 @@ const AboutUs = () => {
   const [founderSection, setFounderSection] = useState({
     section_title: "",
     section_subtitle: "",
-    section_description: "",
+    intro_description: "",
+    point_left: "",
+    point_right: "",
+    left_bottom_description: "",
+    right_bottom_description: "",
+    bottom_center_description: "",
+    final_description: "",
     section_image: "",
     section_image_preview: "",
     button_text: "",
@@ -229,7 +235,13 @@ const AboutUs = () => {
       const cleanedFounderSection = {
         section_title: founderSection.section_title,
         section_subtitle: founderSection.section_subtitle,
-        section_description: founderSection.section_description,
+        intro_description: founderSection.intro_description,
+        point_left: founderSection.point_left,
+        point_right: founderSection.point_right,
+        left_bottom_description: founderSection.left_bottom_description,
+        right_bottom_description: founderSection.right_bottom_description,
+        bottom_center_description: founderSection.bottom_center_description,
+        final_description: founderSection.final_description,
         section_image: founderSection.section_image,
         button_text: founderSection.button_text,
         button_url: founderSection.button_url,
@@ -659,14 +671,114 @@ const AboutUs = () => {
             </div>
 
             <div className={styles.formGroup}>
-              <label>Description</label>
+              <label>Intro Description</label>
               <ReactQuill
                 theme="snow"
-                value={founderSection.section_description}
+                value={founderSection.intro_description}
                 onChange={(value) =>
                   setFounderSection((prev) => ({
                     ...prev,
-                    section_description: value,
+                    intro_description: value,
+                  }))
+                }
+                formats={quillFormats}
+                modules={quillModules}
+              />
+            </div>
+
+            <div className={styles.gridTwo}>
+              <div className={styles.formGroup}>
+                <label>Point Left</label>
+                <ReactQuill
+                  theme="snow"
+                  value={founderSection.point_left}
+                  onChange={(value) =>
+                    setFounderSection((prev) => ({
+                      ...prev,
+                      point_left: value,
+                    }))
+                  }
+                  formats={quillFormats}
+                  modules={quillModules}
+                />
+              </div>
+
+              <div className={styles.formGroup}>
+                <label>Point Right</label>
+                <ReactQuill
+                  theme="snow"
+                  value={founderSection.point_right}
+                  onChange={(value) =>
+                    setFounderSection((prev) => ({
+                      ...prev,
+                      point_right: value,
+                    }))
+                  }
+                  formats={quillFormats}
+                  modules={quillModules}
+                />
+              </div>
+            </div>
+
+            <div className={styles.gridTwo}>
+              <div className={styles.formGroup}>
+                <label>Left Bottom Description</label>
+                <ReactQuill
+                  theme="snow"
+                  value={founderSection.left_bottom_description}
+                  onChange={(value) =>
+                    setFounderSection((prev) => ({
+                      ...prev,
+                      left_bottom_description: value,
+                    }))
+                  }
+                  formats={quillFormats}
+                  modules={quillModules}
+                />
+              </div>
+
+              <div className={styles.formGroup}>
+                <label>Right Bottom Description</label>
+                <ReactQuill
+                  theme="snow"
+                  value={founderSection.right_bottom_description}
+                  onChange={(value) =>
+                    setFounderSection((prev) => ({
+                      ...prev,
+                      right_bottom_description: value,
+                    }))
+                  }
+                  formats={quillFormats}
+                  modules={quillModules}
+                />
+              </div>
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Bottom Center Description</label>
+              <ReactQuill
+                theme="snow"
+                value={founderSection.bottom_center_description}
+                onChange={(value) =>
+                  setFounderSection((prev) => ({
+                    ...prev,
+                    bottom_center_description: value,
+                  }))
+                }
+                formats={quillFormats}
+                modules={quillModules}
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Final Description</label>
+              <ReactQuill
+                theme="snow"
+                value={founderSection.final_description}
+                onChange={(value) =>
+                  setFounderSection((prev) => ({
+                    ...prev,
+                    final_description: value,
                   }))
                 }
                 formats={quillFormats}
@@ -714,24 +826,33 @@ const AboutUs = () => {
             <input
               type="file"
               accept="image/*"
-              onChange={(e) => {
+              onChange={async (e) => {
                 const file = e.target.files[0];
-
                 if (!file) return;
 
                 const preview = URL.createObjectURL(file);
 
                 setFounderSection((prev) => ({
                   ...prev,
-                  section_image: preview,
+                  section_image_preview: preview,
                 }));
 
-                uploadService.uploadImage(file).then((uploadedPath) => {
+                try {
+                  const uploadedPath = await uploadService.uploadImage(file);
+
                   setFounderSection((prev) => ({
                     ...prev,
                     section_image: uploadedPath,
+                    section_image_preview: uploadedPath,
                   }));
-                });
+                } catch (error) {
+                  console.error("Founder image upload failed:", error);
+                  setAlert({
+                    show: true,
+                    type: "error",
+                    message: "Failed to upload founder image",
+                  });
+                }
               }}
             />
 
