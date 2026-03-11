@@ -47,13 +47,13 @@ const ServiceDetail = () => {
         return imageValue;
       };
       
-      // Get sections
-      const bannerSection = getSection('web_development_page_banner');
-      const heroSection = getSection('web_development_hero_section');
-      const whyChooseSection = getSection('web_development_why_choose_section');
-      const servicesGridSection = getSection('web_development_services_grid_section');
-      const benefitsSection = getSection('web_development_benefits_section');
-      const ctaSection = getSection('web_development_cta_section');
+      // Get sections (using generic keys without slug prefix)
+      const bannerSection = getSection('page_banner');
+      const heroSection = getSection('hero_section');
+      const whyChooseSection = getSection('why_choose_section');
+      const servicesGridSection = getSection('services_grid_section');
+      const benefitsSection = getSection('benefits_section');
+      const ctaSection = getSection('cta_section');
       
       // Build service data object
       const serviceData = {
