@@ -512,6 +512,7 @@ const PageList = () => {
         <div className={styles.modalActions}>
           <Button
             variant="secondary"
+            className="cancelBtnCustom"
             onClick={handleDeleteCancel}
             disabled={deleting}
           >
@@ -519,6 +520,7 @@ const PageList = () => {
           </Button>
           <Button
             variant="danger"
+            className="deleteBtnCustom"
             onClick={handleDeleteConfirm}
             disabled={deleting}
           >

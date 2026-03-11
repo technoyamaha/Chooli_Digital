@@ -188,12 +188,14 @@ const PostList = () => {
                       <Button
                         variant="secondary"
                         size="small"
+                        className='editBtnCustom'
                         onClick={() => handleEdit(post.id)}
                       >
                         Edit
                       </Button>
                       <Button
                         variant="danger"
+                        className='deleteBtnCustom'
                         size="small"
                         onClick={() => handleDelete(post.id)}
                       >
