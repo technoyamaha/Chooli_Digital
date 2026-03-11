@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
 
@@ -11,29 +11,65 @@ import Alert from "../../components/common/Alert";
 const API_BASE = import.meta.env.VITE_API_URL.replace("/api", "");
 
 const AboutUs = () => {
-  // const quillModules = {
-  //   toolbar: [
-  //     [{ header: [1, 2, 3, false] }],
-  //     ["bold", "italic", "underline", "strike"],
-  //     [{ color: [] }, { background: [] }],
-  //     [{ list: "ordered" }, { list: "bullet" }],
-  //     ["link", "image"],
-  //     ["clean"],
-  //   ],
-  // };
+  const handleQuillImageUpload = async (editorRef) => {
+    const input = document.createElement("input");
+    input.setAttribute("type", "file");
+    input.setAttribute("accept", "image/*");
+    input.click();
 
-  const quillModules = {
-    toolbar: [
-      [{ header: [1, 2, 3, false] }],
-      ["bold", "italic", "underline", "strike"],
-      [
-        { color: ["#F07027", "#000000", "#FFFFFF"] },
-        { background: ["#F07027", "#000000", "#FFFFFF"] },
+    input.onchange = async () => {
+      const file = input.files?.[0];
+      if (!file) return;
+
+      try {
+        const uploadedPath = await uploadService.uploadImage(file);
+        const quill = editorRef?.current?.getEditor();
+
+        if (!quill) return;
+
+        const range = quill.getSelection(true);
+        const imageUrl = uploadedPath.replace(API_BASE, "");
+
+        quill.insertEmbed(range?.index || 0, "image", imageUrl, "user");
+        quill.setSelection((range?.index || 0) + 1, 0);
+      } catch (error) {
+        console.error("Quill image upload failed:", error);
+        setAlert({
+          show: true,
+          type: "error",
+          message: "Image upload failed",
+        });
+      }
+    };
+  };
+
+  const getQuillModules = (editorRef) => ({
+    toolbar: {
+      container: [
+        [{ header: [1, 2, 3, false] }],
+        ["bold", "italic", "underline", "strike"],
+        [
+          { color: ["#F07027", "#000000", "#FFFFFF"] },
+          { background: ["#F07027", "#000000", "#FFFFFF"] },
+        ],
+        [{ list: "ordered" }, { list: "bullet" }],
+        ["link", "image"],
+        ["clean"],
       ],
-      [{ list: "ordered" }, { list: "bullet" }],
-      ["link", "image"],
-      ["clean"],
-    ],
+      handlers: {
+        image: () => handleQuillImageUpload(editorRef),
+      },
+    },
+  });
+
+  const stripApiBaseFromHtml = (html) => {
+    if (!html || typeof html !== "string") return html;
+    return html.replaceAll(`${API_BASE}/uploads/`, "/uploads/");
+  };
+
+  const addApiBaseToHtmlImages = (html) => {
+    if (!html || typeof html !== "string") return html;
+    return html.replaceAll('src="/uploads/', `src="${API_BASE}/uploads/`);
   };
 
   const quillTitleModules = {
@@ -115,6 +151,107 @@ const AboutUs = () => {
     button_text: "",
     button_url: "",
   });
+
+  // <---- EDITOR IMAGE HANDLING ---->
+  const aboutHeroDescriptionRef = useRef(null);
+  const aboutIntroTitleRef = useRef(null);
+  const aboutIntroDescriptionRef = useRef(null);
+  const commitmentLeftDescriptionRef = useRef(null);
+  const commitmentRightDescriptionRef = useRef(null);
+  const commitmentBottomDescriptionRef = useRef(null);
+  const commitmentCard1DescriptionRef = useRef(null);
+  const commitmentCard2DescriptionRef = useRef(null);
+  const commitmentCard3DescriptionRef = useRef(null);
+  const founderIntroDescriptionRef = useRef(null);
+  const founderPointLeftRef = useRef(null);
+  const founderPointRightRef = useRef(null);
+  const founderLeftBottomDescriptionRef = useRef(null);
+  const founderRightBottomDescriptionRef = useRef(null);
+  const founderBottomCenterDescriptionRef = useRef(null);
+  const founderFinalDescriptionRef = useRef(null);
+  // <---- EDITOR IMAGE HANDLING END HERE---->
+
+  // <---- HELPER FOR IMAGE UPLOAD ---->
+  const aboutHeroDescriptionModules = useMemo(
+    () => getQuillModules(aboutHeroDescriptionRef),
+    [],
+  );
+
+  const aboutIntroTitleModules = useMemo(
+    () => getQuillModules(aboutIntroTitleRef),
+    [],
+  );
+
+  const aboutIntroDescriptionModules = useMemo(
+    () => getQuillModules(aboutIntroDescriptionRef),
+    [],
+  );
+
+  const commitmentLeftDescriptionModules = useMemo(
+    () => getQuillModules(commitmentLeftDescriptionRef),
+    [],
+  );
+
+  const commitmentRightDescriptionModules = useMemo(
+    () => getQuillModules(commitmentRightDescriptionRef),
+    [],
+  );
+
+  const commitmentBottomDescriptionModules = useMemo(
+    () => getQuillModules(commitmentBottomDescriptionRef),
+    [],
+  );
+
+  const commitmentCard1DescriptionModules = useMemo(
+    () => getQuillModules(commitmentCard1DescriptionRef),
+    [],
+  );
+
+  const commitmentCard2DescriptionModules = useMemo(
+    () => getQuillModules(commitmentCard2DescriptionRef),
+    [],
+  );
+
+  const commitmentCard3DescriptionModules = useMemo(
+    () => getQuillModules(commitmentCard3DescriptionRef),
+    [],
+  );
+
+  const founderIntroDescriptionModules = useMemo(
+    () => getQuillModules(founderIntroDescriptionRef),
+    [],
+  );
+
+  const founderPointLeftModules = useMemo(
+    () => getQuillModules(founderPointLeftRef),
+    [],
+  );
+
+  const founderPointRightModules = useMemo(
+    () => getQuillModules(founderPointRightRef),
+    [],
+  );
+
+  const founderLeftBottomDescriptionModules = useMemo(
+    () => getQuillModules(founderLeftBottomDescriptionRef),
+    [],
+  );
+
+  const founderRightBottomDescriptionModules = useMemo(
+    () => getQuillModules(founderRightBottomDescriptionRef),
+    [],
+  );
+
+  const founderBottomCenterDescriptionModules = useMemo(
+    () => getQuillModules(founderBottomCenterDescriptionRef),
+    [],
+  );
+
+  const founderFinalDescriptionModules = useMemo(
+    () => getQuillModules(founderFinalDescriptionRef),
+    [],
+  );
+  // <---- HELPER FOR IMAGE UPLOAD END HERE ---->
 
   const [loading, setLoading] = useState(false);
   useEffect(() => {
@@ -228,20 +365,32 @@ const AboutUs = () => {
 
       const cleanedAboutIntro = {
         section_image: aboutIntro.section_image,
-        section_title: aboutIntro.section_title,
-        section_description: aboutIntro.section_description,
+        section_title: stripApiBaseFromHtml(aboutIntro.section_title || ""),
+        section_description: stripApiBaseFromHtml(
+          aboutIntro.section_description || "",
+        ),
       };
 
       const cleanedFounderSection = {
         section_title: founderSection.section_title,
         section_subtitle: founderSection.section_subtitle,
-        intro_description: founderSection.intro_description,
-        point_left: founderSection.point_left,
-        point_right: founderSection.point_right,
-        left_bottom_description: founderSection.left_bottom_description,
-        right_bottom_description: founderSection.right_bottom_description,
-        bottom_center_description: founderSection.bottom_center_description,
-        final_description: founderSection.final_description,
+        intro_description: stripApiBaseFromHtml(
+          founderSection.intro_description || "",
+        ),
+        point_left: stripApiBaseFromHtml(founderSection.point_left || ""),
+        point_right: stripApiBaseFromHtml(founderSection.point_right || ""),
+        left_bottom_description: stripApiBaseFromHtml(
+          founderSection.left_bottom_description || "",
+        ),
+        right_bottom_description: stripApiBaseFromHtml(
+          founderSection.right_bottom_description || "",
+        ),
+        bottom_center_description: stripApiBaseFromHtml(
+          founderSection.bottom_center_description || "",
+        ),
+        final_description: stripApiBaseFromHtml(
+          founderSection.final_description || "",
+        ),
         section_image: founderSection.section_image,
         button_text: founderSection.button_text,
         button_url: founderSection.button_url,
@@ -249,9 +398,34 @@ const AboutUs = () => {
 
       await aboutPageService.saveAboutPage({
         about_page_banner: pageBanner,
-        about_hero_section: aboutHero,
+        about_hero_section: {
+          ...aboutHero,
+          about_description: stripApiBaseFromHtml(
+            aboutHero.about_description || "",
+          ),
+        },
         about_intro_section: cleanedAboutIntro,
-        about_commitment_section: commitmentSection,
+        about_commitment_section: {
+          ...commitmentSection,
+          left_description: stripApiBaseFromHtml(
+            commitmentSection.left_description || "",
+          ),
+          right_description: stripApiBaseFromHtml(
+            commitmentSection.right_description || "",
+          ),
+          bottom_description: stripApiBaseFromHtml(
+            commitmentSection.bottom_description || "",
+          ),
+          card_1_description: stripApiBaseFromHtml(
+            commitmentSection.card_1_description || "",
+          ),
+          card_2_description: stripApiBaseFromHtml(
+            commitmentSection.card_2_description || "",
+          ),
+          card_3_description: stripApiBaseFromHtml(
+            commitmentSection.card_3_description || "",
+          ),
+        },
         about_founder_section: cleanedFounderSection,
       });
       setAlert({
@@ -339,16 +513,17 @@ const AboutUs = () => {
           <label>About Description</label>
 
           <ReactQuill
+            ref={aboutHeroDescriptionRef}
             theme="snow"
-            value={aboutHero.about_description}
+            value={addApiBaseToHtmlImages(aboutHero.about_description)}
             onChange={(value) =>
               setAboutHero((prev) => ({
                 ...prev,
-                about_description: value,
+                about_description: stripApiBaseFromHtml(value),
               }))
             }
             formats={quillFormats}
-            modules={quillModules}
+            modules={aboutHeroDescriptionModules}
           />
         </div>
       </div>
@@ -424,7 +599,7 @@ const AboutUs = () => {
                   }))
                 }
                 formats={quillFormats}
-                modules={quillModules}
+                modules={quillTitleModules}
               />
             </div>
 
@@ -432,16 +607,17 @@ const AboutUs = () => {
               <label>Section Description</label>
 
               <ReactQuill
+                ref={aboutIntroDescriptionRef}
                 theme="snow"
-                value={aboutIntro.section_description}
+                value={addApiBaseToHtmlImages(aboutIntro.section_description)}
                 onChange={(value) =>
                   setAboutIntro((prev) => ({
                     ...prev,
-                    section_description: value,
+                    section_description: stripApiBaseFromHtml(value),
                   }))
                 }
                 formats={quillFormats}
-                modules={quillModules}
+                modules={aboutIntroDescriptionModules}
               />
             </div>
           </div>
@@ -474,16 +650,19 @@ const AboutUs = () => {
             <div className={styles.formGroup}>
               <label>Left Description</label>
               <ReactQuill
+                ref={commitmentLeftDescriptionRef}
                 theme="snow"
-                value={commitmentSection.left_description}
+                value={addApiBaseToHtmlImages(
+                  commitmentSection.left_description,
+                )}
                 onChange={(value) =>
                   setCommitmentSection((prev) => ({
                     ...prev,
-                    left_description: value,
+                    left_description: stripApiBaseFromHtml(value),
                   }))
                 }
                 formats={quillFormats}
-                modules={quillModules}
+                modules={commitmentLeftDescriptionModules}
               />
             </div>
           </div>
@@ -492,16 +671,19 @@ const AboutUs = () => {
             <div className={styles.formGroup}>
               <label>Right Description</label>
               <ReactQuill
+                ref={commitmentRightDescriptionRef}
                 theme="snow"
-                value={commitmentSection.right_description}
+                value={addApiBaseToHtmlImages(
+                  commitmentSection.right_description,
+                )}
                 onChange={(value) =>
                   setCommitmentSection((prev) => ({
                     ...prev,
-                    right_description: value,
+                    right_description: stripApiBaseFromHtml(value),
                   }))
                 }
                 formats={quillFormats}
-                modules={quillModules}
+                modules={commitmentRightDescriptionModules}
               />
             </div>
           </div>
@@ -510,16 +692,17 @@ const AboutUs = () => {
         <div className={styles.formGroup}>
           <label>Bottom Description</label>
           <ReactQuill
+            ref={commitmentBottomDescriptionRef}
             theme="snow"
-            value={commitmentSection.bottom_description}
+            value={addApiBaseToHtmlImages(commitmentSection.bottom_description)}
             onChange={(value) =>
               setCommitmentSection((prev) => ({
                 ...prev,
-                bottom_description: value,
+                bottom_description: stripApiBaseFromHtml(value),
               }))
             }
             formats={quillFormats}
-            modules={quillModules}
+            modules={commitmentBottomDescriptionModules}
           />
         </div>
 
@@ -545,16 +728,19 @@ const AboutUs = () => {
             <div className={styles.formGroup}>
               <label>Card 1 Description</label>
               <ReactQuill
+                ref={commitmentCard1DescriptionRef}
                 theme="snow"
-                value={commitmentSection.card_1_description}
+                value={addApiBaseToHtmlImages(
+                  commitmentSection.card_1_description,
+                )}
                 onChange={(value) =>
                   setCommitmentSection((prev) => ({
                     ...prev,
-                    card_1_description: value,
+                    card_1_description: stripApiBaseFromHtml(value),
                   }))
                 }
                 formats={quillFormats}
-                modules={quillModules}
+                modules={commitmentCard1DescriptionModules}
               />
             </div>
           </div>
@@ -580,16 +766,19 @@ const AboutUs = () => {
             <div className={styles.formGroup}>
               <label>Card 2 Description</label>
               <ReactQuill
+                ref={commitmentCard2DescriptionRef}
                 theme="snow"
-                value={commitmentSection.card_2_description}
+                value={addApiBaseToHtmlImages(
+                  commitmentSection.card_2_description,
+                )}
                 onChange={(value) =>
                   setCommitmentSection((prev) => ({
                     ...prev,
-                    card_2_description: value,
+                    card_2_description: stripApiBaseFromHtml(value),
                   }))
                 }
                 formats={quillFormats}
-                modules={quillModules}
+                modules={commitmentCard2DescriptionModules}
               />
             </div>
           </div>
@@ -615,16 +804,19 @@ const AboutUs = () => {
             <div className={styles.formGroup}>
               <label>Card 3 Description</label>
               <ReactQuill
+                ref={commitmentCard3DescriptionRef}
                 theme="snow"
-                value={commitmentSection.card_3_description}
+                value={addApiBaseToHtmlImages(
+                  commitmentSection.card_3_description,
+                )}
                 onChange={(value) =>
                   setCommitmentSection((prev) => ({
                     ...prev,
-                    card_3_description: value,
+                    card_3_description: stripApiBaseFromHtml(value),
                   }))
                 }
                 formats={quillFormats}
-                modules={quillModules}
+                modules={commitmentCard3DescriptionModules}
               />
             </div>
           </div>
@@ -673,16 +865,17 @@ const AboutUs = () => {
             <div className={styles.formGroup}>
               <label>Intro Description</label>
               <ReactQuill
+                ref={founderIntroDescriptionRef}
                 theme="snow"
-                value={founderSection.intro_description}
+                value={addApiBaseToHtmlImages(founderSection.intro_description)}
                 onChange={(value) =>
                   setFounderSection((prev) => ({
                     ...prev,
-                    intro_description: value,
+                    intro_description: stripApiBaseFromHtml(value),
                   }))
                 }
                 formats={quillFormats}
-                modules={quillModules}
+                modules={founderIntroDescriptionModules}
               />
             </div>
 
@@ -690,32 +883,34 @@ const AboutUs = () => {
               <div className={styles.formGroup}>
                 <label>Point Left</label>
                 <ReactQuill
+                  ref={founderPointLeftRef}
                   theme="snow"
-                  value={founderSection.point_left}
+                  value={addApiBaseToHtmlImages(founderSection.point_left)}
                   onChange={(value) =>
                     setFounderSection((prev) => ({
                       ...prev,
-                      point_left: value,
+                      point_left: stripApiBaseFromHtml(value),
                     }))
                   }
                   formats={quillFormats}
-                  modules={quillModules}
+                  modules={founderPointLeftModules}
                 />
               </div>
 
               <div className={styles.formGroup}>
                 <label>Point Right</label>
                 <ReactQuill
+                  ref={founderPointRightRef}
                   theme="snow"
-                  value={founderSection.point_right}
+                  value={addApiBaseToHtmlImages(founderSection.point_right)}
                   onChange={(value) =>
                     setFounderSection((prev) => ({
                       ...prev,
-                      point_right: value,
+                      point_right: stripApiBaseFromHtml(value),
                     }))
                   }
                   formats={quillFormats}
-                  modules={quillModules}
+                  modules={founderPointRightModules}
                 />
               </div>
             </div>
@@ -724,32 +919,38 @@ const AboutUs = () => {
               <div className={styles.formGroup}>
                 <label>Left Bottom Description</label>
                 <ReactQuill
+                  ref={founderLeftBottomDescriptionRef}
                   theme="snow"
-                  value={founderSection.left_bottom_description}
+                  value={addApiBaseToHtmlImages(
+                    founderSection.left_bottom_description,
+                  )}
                   onChange={(value) =>
                     setFounderSection((prev) => ({
                       ...prev,
-                      left_bottom_description: value,
+                      left_bottom_description: stripApiBaseFromHtml(value),
                     }))
                   }
                   formats={quillFormats}
-                  modules={quillModules}
+                  modules={founderLeftBottomDescriptionModules}
                 />
               </div>
 
               <div className={styles.formGroup}>
                 <label>Right Bottom Description</label>
                 <ReactQuill
+                  ref={founderRightBottomDescriptionRef}
                   theme="snow"
-                  value={founderSection.right_bottom_description}
+                  value={addApiBaseToHtmlImages(
+                    founderSection.right_bottom_description,
+                  )}
                   onChange={(value) =>
                     setFounderSection((prev) => ({
                       ...prev,
-                      right_bottom_description: value,
+                      right_bottom_description: stripApiBaseFromHtml(value),
                     }))
                   }
                   formats={quillFormats}
-                  modules={quillModules}
+                  modules={founderRightBottomDescriptionModules}
                 />
               </div>
             </div>
@@ -757,32 +958,36 @@ const AboutUs = () => {
             <div className={styles.formGroup}>
               <label>Bottom Center Description</label>
               <ReactQuill
+                ref={founderBottomCenterDescriptionRef}
                 theme="snow"
-                value={founderSection.bottom_center_description}
+                value={addApiBaseToHtmlImages(
+                  founderSection.bottom_center_description,
+                )}
                 onChange={(value) =>
                   setFounderSection((prev) => ({
                     ...prev,
-                    bottom_center_description: value,
+                    bottom_center_description: stripApiBaseFromHtml(value),
                   }))
                 }
                 formats={quillFormats}
-                modules={quillModules}
+                modules={founderBottomCenterDescriptionModules}
               />
             </div>
 
             <div className={styles.formGroup}>
               <label>Final Description</label>
               <ReactQuill
+                ref={founderFinalDescriptionRef}
                 theme="snow"
-                value={founderSection.final_description}
+                value={addApiBaseToHtmlImages(founderSection.final_description)}
                 onChange={(value) =>
                   setFounderSection((prev) => ({
                     ...prev,
-                    final_description: value,
+                    final_description: stripApiBaseFromHtml(value),
                   }))
                 }
                 formats={quillFormats}
-                modules={quillModules}
+                modules={founderFinalDescriptionModules}
               />
             </div>
 
