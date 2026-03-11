@@ -348,7 +348,8 @@ const WebDevelopment = () => {
         },
       };
 
-      await serviceChildPageService.saveServicePage("web-development", payload);
+      // await serviceChildPageService.saveServicePage("web-development", payload);
+      await serviceChildPageService.saveServicePage(slug, payload);
 
       if (pageId) {
         await pageService.updatePage(pageId, {
