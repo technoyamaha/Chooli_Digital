@@ -164,6 +164,7 @@
   color: #6b7280;
 }
 
+
 @media (max-width: 1024px) {
   .pageLayout {
     grid-template-columns: 1fr;
