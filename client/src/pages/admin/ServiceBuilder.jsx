@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
-import styles from "./WebDevelopment.module.css";
+import styles from "./ServiceBuilder.module.css";
 import serviceChildPageService from "../../services/serviceChildPageService";
 import uploadService from "../../services/uploadService";
 import pageService from "../../services/pageService";
@@ -348,7 +348,6 @@ const WebDevelopment = () => {
         },
       };
 
-      // await serviceChildPageService.saveServicePage("web-development", payload);
       await serviceChildPageService.saveServicePage(slug, payload);
 
       if (pageId) {
