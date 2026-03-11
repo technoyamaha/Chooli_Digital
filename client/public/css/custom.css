@@ -340,6 +340,17 @@ section.content-inner-1 .icon-bx-wraper.style-6 .icon-footer .icon-tags a.read-m
 .editBtnCustom:hover { color: #fff!important; background: #28a745!important; border: 1px solid #28a745!important; }
 .DeleteBtnCustom{ padding: 10px 30px!important; background: #fff!important; border-radius: 4px!important; color:    #dc2626!important; border: 1px solid #dc2626!important; }
 .DeleteBtnCustom:hover{ background:  #dc2626!important; color:    #fff!important; }
+.rejectBtnCustom {
+    padding: 10px 30px !important;
+    background: #fff !important;
+    border-radius: 4px !important;
+    border: 1px solid #6c6c6c !important;
+    color: #6c6c6c !important;
+}
+.rejectBtnCustom:hover {
+    background: #6c6c6c !important;
+    color: #fff !important;
+}
 
 
 

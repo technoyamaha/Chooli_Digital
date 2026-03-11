@@ -289,7 +289,23 @@
     border-color: #2271b1;
 }
 
+.actions button{
+  line-height: normal;
+}
+
+
+
 /* Responsive Design */
+
+
+
+@media(max-width:1299px){
+
+  .table td {
+    min-width: 160px;
+}
+}
+
 @media (max-width: 768px) {
   .pageList {
     padding: 1rem;

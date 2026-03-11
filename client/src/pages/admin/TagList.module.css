@@ -113,6 +113,16 @@
 
 
 /* Responsive Design */
+
+
+
+@media(max-width:1299px){
+
+  .table td {
+    min-width: 120px;
+}
+}
+
 @media (max-width: 768px) {
   .tagList {
     padding: 1rem;
