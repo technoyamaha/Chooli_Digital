@@ -78,8 +78,6 @@ const PageList = () => {
     }
   };
 
-  
-
   const generateSlug = (title) => {
     return title
       .toLowerCase()
@@ -108,18 +106,16 @@ const PageList = () => {
 
     // If service child page → go to its builder
     if (page.template === "service") {
-      if (page.slug === "web-development") {
-        navigate("/admin/web-development");
-        return;
-      }
+      navigate(`/admin/services/${page.slug}`);
+      return;
     }
-   
-     // If about-us page → go to About-Us builder
+
+    // If about-us page → go to About-Us builder
     if (page.slug === "contact-us") {
       navigate("/admin/contact-us");
       return;
-    }    
-    console.log('page-------------',page)
+    }
+    console.log("page-------------", page);
     // Otherwise normal page edit
     navigate(`/admin/pages/edit/${page.id}`);
   };
@@ -185,25 +181,25 @@ const PageList = () => {
       setCreateModal((prev) => ({ ...prev, creating: true }));
       setError("");
       setSuccess("");
-const select = document.getElementById("pageSlug");
-const pageSlug = select ? select.value : null;
-console.log("pageSlug",pageSlug)
+      const select = document.getElementById("pageSlug");
+      const pageSlug = select ? select.value : null;
+      console.log("pageSlug", pageSlug);
       let slug = generateSlug(createModal.title);
       let template = "normal";
       let pageType = "none";
 
       let parentId = null;
-console.log('createModal.layout------------',createModal.layout)
-console.log('pageSlug------------',pageSlug)
+      console.log("createModal.layout------------", createModal.layout);
+      console.log("pageSlug------------", pageSlug);
       if (createModal.layout === "service") {
         template = "service";
         if (pageSlug != null) {
           pageType = "Child";
-console.log(1)
+          console.log(1);
 
           parentId = pageSlug;
         } else {
-          console.log(2)
+          console.log(2);
           const servicesParent = await getServicesParentPage();
 
           // if (!servicesParent) {
@@ -214,8 +210,6 @@ console.log(1)
 
           pageType = "Parent";
           parentId = null;
-
-
         }
       }
 
@@ -237,7 +231,7 @@ console.log(1)
       navigate("/admin/pages");
     } catch (err) {
       setError(err.response?.data?.message || "Failed to create page");
-      console.log("ERORR HEREEE----- " , err.message)
+      console.log("ERORR HEREEE----- ", err.message);
       setCreateModal((prev) => ({ ...prev, creating: false }));
     }
   };
@@ -443,7 +437,6 @@ console.log(1)
             <div className={styles.createField}>
               <label htmlFor="pageSlug">Pages</label>
               <select
-              
                 id="pageSlug"
                 value={createModal.pageSlug}
                 onChange={(e) =>
