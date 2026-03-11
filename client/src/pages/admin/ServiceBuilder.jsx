@@ -175,7 +175,7 @@ const SubServiceBuilder = () => {
 
   // <---- HELPER FOR IMAGE UPLOAD ---->
 
-  
+
   const whyChooseDescriptionModules = useMemo(
     () => getQuillModules(whyChooseDescriptionRef),
     [],
@@ -1033,7 +1033,8 @@ const SubServiceBuilder = () => {
           </div>
 
           {/* MANUAL CUSTOM SECTIONS */}
-          <div className={styles.sectionCard}>
+          
+          {/* <div className={styles.sectionCard}>
             <div className={styles.headerRow}>
               <h3>Custom Manual Sections</h3>
             </div>
@@ -1266,7 +1267,7 @@ const SubServiceBuilder = () => {
                 </div>
               );
             })}
-          </div>
+          </div> */}
 
           {/* SECTION 4 */}
           <div className={styles.sectionCard}>
