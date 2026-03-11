@@ -178,7 +178,26 @@
   margin-top: 1.5rem;
 }
 
+
+/* 11-03-2026 */
+
+.table .postCell {
+    max-width: 280px;
+}
+
 /* Responsive design */
+
+
+@media(max-width:1299px){
+    .table .postCell {
+     min-width: 280px;
+}
+  .table td {
+    min-width: 160px;
+}
+}
+
+
 @media (max-width: 768px) {
   .container {
     padding: 1rem;
@@ -216,4 +235,5 @@
   .actions {
     flex-direction: column;
   }
+
 }
