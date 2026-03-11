@@ -115,6 +115,7 @@ const CategoryList = () => {
                     <Button
                       variant="secondary"
                       size="small"
+                      className='editBtnCustom'
                       onClick={() => handleEdit(category.id)}
                     >
                       Edit
@@ -122,6 +123,7 @@ const CategoryList = () => {
                     <Button
                       variant="danger"
                       size="small"
+                      className='DeleteBtnCustom'
                       onClick={() => handleDeleteClick(category)}
                     >
                       Delete

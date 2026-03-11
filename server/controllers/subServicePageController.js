@@ -152,17 +152,17 @@
 
 
 // NEW
-const { ServicePageSection, ServicePageSectionField } = require("../models");
+const { SubServicePageSection, SubServicePageSectionField } = require("../models");
 
 const getServicePage = async (req, res, next) => {
   try {
     const { slug } = req.params;
 
-    const sections = await ServicePageSection.findAll({
+    const sections = await SubServicePageSection.findAll({
       where: { page_slug: slug },
       include: [
         {
-          model: ServicePageSectionField,
+          model: SubServicePageSectionField,
           as: "fields",
         },
       ],
@@ -195,7 +195,7 @@ const saveServicePage = async (req, res, next) => {
     for (const sectionKey of Object.keys(content)) {
       const sectionData = content[sectionKey];
 
-      let section = await ServicePageSection.findOne({
+      let section = await SubServicePageSection.findOne({
         where: {
           section_key: sectionKey,
           page_slug: slug,
@@ -203,7 +203,7 @@ const saveServicePage = async (req, res, next) => {
       });
 
       if (!section) {
-        section = await ServicePageSection.create({
+        section = await SubServicePageSection.create({
           page_slug: slug,
           section_key: sectionKey,
           title: sectionKey.replace(/_/g, " ").toUpperCase(),
@@ -222,7 +222,7 @@ const saveServicePage = async (req, res, next) => {
         if (typeof value === "string" && value.startsWith("blob:")) continue;
 
         const [field, created] =
-          await ServicePageSectionField.findOrCreate({
+          await SubServicePageSectionField.findOrCreate({
             where: {
               section_id: section.id,
               field_key: fieldKey,

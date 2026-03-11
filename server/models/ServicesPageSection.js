@@ -1,8 +1,7 @@
 const { DataTypes } = require("sequelize");
 
 module.exports = (sequelize) => {
-  const ServicesPageSection = sequelize.define(
-    "ServicesPageSection",
+ const MainServicePageSection = sequelize.define("MainServicePageSection",
     {
       section_key: {
         type: DataTypes.STRING,
@@ -22,20 +21,20 @@ module.exports = (sequelize) => {
       },
     },
     {
-      tableName: "services_page_sections",
+      tableName: "main_service_page_sections",
       timestamps: true,
       createdAt: "created_at",
       updatedAt: "updated_at",
     }
   );
 
-  ServicesPageSection.associate = (models) => {
-    ServicesPageSection.hasMany(models.ServicesPageSectionField, {
+  MainServicePageSection.associate = (models) => {
+    MainServicePageSection.hasMany(models.MainServicePageSectionField, {
       foreignKey: "section_id",
       as: "fields",
       onDelete: "CASCADE",
     });
   };
 
-  return ServicesPageSection;
+  return MainServicePageSection;
 };

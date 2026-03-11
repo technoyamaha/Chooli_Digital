@@ -14,7 +14,7 @@ const settingRoutes = require('./routes/settingRoutes');
 const socialRoutes = require('./routes/socialRoutes');
 const dashboardRoutes = require('./routes/dashboardRoutes');
 const publicRoutes = require('./routes/publicRoutes');
-const servicesPageRoutes = require("./routes/servicesPageRoutes");
+const servicesPageRoutes = require("./routes/mainServicePageRoutes");
 const aboutPageRoutes = require("./routes/aboutPageRoutes");
 const contactRoutes = require("./routes/contactRoutes");
 // sourav
@@ -24,7 +24,7 @@ const uploadRoutes = require("./routes/uploadRoutes");
 const contactPageRoutes = require("./routes/contactPageRoutes");
 
 // 09-03-2026
-const servicePageRoutes = require("./routes/servicePageRoutes");
+const servicePageRoutes = require("./routes/subServicePageRoutes");
 
 const { verifyToken } = require('./middleware/authMiddleware');
 const errorHandler = require('./middleware/errorHandler');
