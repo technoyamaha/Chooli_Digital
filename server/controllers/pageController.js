@@ -954,15 +954,15 @@ const updatePage = async (req, res, next) => {
         });
       }
 
-      if (
-        parentPage.template !== "service" ||
-        parentPage.pageType !== "parent"
-      ) {
-        return res.status(400).json({
-          error: "Validation Error",
-          message: "parentId must point to a parent service page",
-        });
-      }
+      // if (
+      //   parentPage.template !== "service" ||
+      //   parentPage.pageType !== "parent"
+      // ) {
+      //   return res.status(400).json({
+      //     error: "Validation Error",
+      //     message: "parentId must point to a parent service page",
+      //   });
+      // }
     }
 
     const updateData = {};
