@@ -4,7 +4,7 @@ const router = express.Router();
 const {
   getServicePage,
   saveServicePage,
-} = require("../controllers/servicePageController");
+} = require("../controllers/subServicePageController");
 
 const { verifyToken } = require("../middleware/authMiddleware");
 

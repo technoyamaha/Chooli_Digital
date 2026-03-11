@@ -1,16 +1,15 @@
 const {
-  ServicesPageSection,
-  ServicesPageSectionField,
+  MainServicePageSection,
+  MainServicePageSectionField,
 } = require("../models");
-
 
 // GET SERVICES PAGE CONTENT
 const getServicesPage = async (req, res, next) => {
   try {
-    const sections = await ServicesPageSection.findAll({
+    const sections = await MainServicePageSection.findAll({
       include: [
         {
-          model: ServicesPageSectionField,
+          model: MainServicePageSectionField,
           as: "fields",
         },
       ],
@@ -42,12 +41,12 @@ const saveServicesPage = async (req, res, next) => {
     for (const sectionKey of Object.keys(content)) {
       const sectionData = content[sectionKey];
 
-      let section = await ServicesPageSection.findOne({
+      let section = await MainServicePageSection.findOne({
         where: { section_key: sectionKey },
       });
 
       if (!section) {
-        section = await ServicesPageSection.create({
+        section = await MainServicePageSection.create({
           section_key: sectionKey,
           title: sectionKey.replace("_", " ").toUpperCase(),
           sort_order: 1,
@@ -62,7 +61,7 @@ const saveServicesPage = async (req, res, next) => {
   if (typeof value === "string" && value.startsWith("blob:")) continue;
 
   const [field, created] =
-    await ServicesPageSectionField.findOrCreate({
+    await MainServicePageSectionField.findOrCreate({
       where: {
         section_id: section.id,
         field_key: fieldKey,

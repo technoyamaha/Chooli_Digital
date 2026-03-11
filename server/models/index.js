@@ -35,11 +35,11 @@ const HomepageSectionField = require("./HomepageSectionField")(
   sequelize,
   Sequelize.DataTypes,
 );
-const ServicesPageSection = require("./ServicesPageSection")(
+const MainServicePageSection = require("./ServicesPageSection")(
   sequelize,
   Sequelize.DataTypes,
 );
-const ServicesPageSectionField = require("./ServicesPageSectionField")(
+const MainServicePageSectionField = require("./ServicesPageSectionField")(
   sequelize,
   Sequelize.DataTypes,
 );
@@ -73,12 +73,12 @@ const ContactPageSectionField = require("./ContactPageSectionField")(
 
 
 // NEW GENERIC SERVICE BUILDER
-const ServicePageSection = require("./ServicePageSection")(
+const SubServicePageSection = require("./ServicePageSection")(
   sequelize,
   Sequelize.DataTypes
 );
 
-const ServicePageSectionField = require("./ServicePageSectionField")(
+const SubServicePageSectionField = require("./ServicePageSectionField")(
   sequelize,
   Sequelize.DataTypes
 );
@@ -169,13 +169,13 @@ Page.hasMany(Page, {
 });
 
 // Generic Service Page Builder
-ServicePageSection.hasMany(ServicePageSectionField, {
+SubServicePageSection.hasMany(SubServicePageSectionField, {
   foreignKey: "section_id",
   as: "fields",
   onDelete: "CASCADE",
 });
 
-ServicePageSectionField.belongsTo(ServicePageSection, {
+SubServicePageSectionField.belongsTo(SubServicePageSection, {
   foreignKey: "section_id",
 });
 
@@ -191,14 +191,14 @@ HomepageSectionField.belongsTo(HomepageSection, {
   foreignKey: "section_id",
 });
 
-// Services Admin UI
-ServicesPageSection.hasMany(ServicesPageSectionField, {
+// Service Admin UI
+MainServicePageSection.hasMany(MainServicePageSectionField, {
   foreignKey: "section_id",
   as: "fields",
   onDelete: "CASCADE",
 });
 
-ServicesPageSectionField.belongsTo(ServicesPageSection, {
+MainServicePageSectionField.belongsTo(MainServicePageSection, {
   foreignKey: "section_id",
 });
 
@@ -255,16 +255,15 @@ module.exports = {
   Setting,
   HomepageSection,
   HomepageSectionField,
-  ServicesPageSection,
-  ServicesPageSectionField,
+  MainServicePageSection,
+  MainServicePageSectionField,
   AboutPageSection,
   AboutPageSectionField,
   WebDevelopmentPageSection,
   WebDevelopmentPageSectionField,  
   ContactPageSection,
   ContactPageSectionField,  
-  ServicePageSection,
-  ServicePageSectionField,
-
+  SubServicePageSection,
+  SubServicePageSectionField,
   SocialLink,
 };

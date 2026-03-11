@@ -1,8 +1,7 @@
 const { DataTypes } = require("sequelize");
 
 module.exports = (sequelize) => {
-  const ServicePageSectionField = sequelize.define(
-    "ServicePageSectionField",
+ const SubServicePageSectionField = sequelize.define("SubServicePageSectionField",
     {
       section_id: {
         type: DataTypes.INTEGER,
@@ -19,18 +18,18 @@ module.exports = (sequelize) => {
       },
     },
     {
-      tableName: "service_page_section_fields",
+      tableName: "sub_service_page_section_fields",
       timestamps: true,
       createdAt: "created_at",
       updatedAt: "updated_at",
     }
   );
 
-  ServicePageSectionField.associate = (models) => {
-    ServicePageSectionField.belongsTo(models.ServicePageSection, {
+  SubServicePageSectionField.associate = (models) => {
+    SubServicePageSectionField.belongsTo(models.SubServicePageSection, {
       foreignKey: "section_id",
     });
   };
 
-  return ServicePageSectionField;
+  return SubServicePageSectionField;
 };
