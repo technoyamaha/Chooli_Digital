@@ -11,7 +11,7 @@ import Alert from "../../components/common/Alert";
 
 const API_BASE = import.meta.env.VITE_API_URL.replace("/api", "");
 
-const WebDevelopment = () => {
+const SubServiceBuilder = () => {
   const quillModules = {
     toolbar: [
       [{ header: [1, 2, 3, false] }],
@@ -113,6 +113,10 @@ const WebDevelopment = () => {
     button_url: "",
   });
 
+  // MANUAL  SECTION
+  const [manualSections, setManualSections] = useState([]);
+  const [manualImagePreviews, setManualImagePreviews] = useState({});
+
   // Page Model Settings
   const [pageSettings, setPageSettings] = useState({
     status: "draft",
@@ -123,20 +127,31 @@ const WebDevelopment = () => {
 
   const [pageId, setPageId] = useState(null);
 
-  useEffect(() => {
-    fetchWebDevelopmentPage();
-  }, []);
-
   const { slug } = useParams();
 
-  const fetchWebDevelopmentPage = async () => {
-    try {
-      const res =
-        // await serviceChildPageService.getServicePage("web-development");
-        await serviceChildPageService.getServicePage(slug);
+  // page Ttile
+  const pageTitle =
+    slug
+      ?.split("-")
+      .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+      .join(" ") || "";
 
+  // useEffect(() => {
+  //   fetchSubServiceChildPage();
+  // }, []);
+
+  useEffect(() => {
+    if (slug) {
+      fetchSubServiceChildPage();
+    }
+  }, [slug]);
+
+  const fetchSubServiceChildPage = async () => {
+    try {
+      const res = await serviceChildPageService.getServicePage(slug);
       const sections = res.data.data;
 
+      // SECTION 1 — Banner Section
       const bannerSection = sections.find(
         (s) => s.section_key === "page_banner",
       );
@@ -158,22 +173,7 @@ const WebDevelopment = () => {
         });
         setHeroSection((prev) => ({ ...prev, ...fields }));
       }
-
-      // 2nd section sub heading
-
-      // const subSection = sections.find(
-      //   (s) => s.section_key === "web_development_sub_heading",
-      // );
-
-      // if (subSection) {
-      //   const fields = {};
-      //   subSection.fields.forEach((f) => {
-      //     fields[f.field_key] = f.field_value;
-      //   });
-      //   setSubHeading((prev) => ({ ...prev, ...fields }));
-      // }
-
-      // SECTION 3 — Why Choose US
+      // SECTION 2 — Why Choose US
       const whyChoose = sections.find(
         (s) => s.section_key === "why_choose_section",
       );
@@ -215,6 +215,38 @@ const WebDevelopment = () => {
         setServiceCards(Object.values(tempCards));
       }
 
+      // MANUAL SECTION
+      const customManualSections = sections
+        .filter((s) => s.section_key.startsWith("manual_section_"))
+        .sort((a, b) => a.sort_order - b.sort_order);
+
+      if (customManualSections.length) {
+        const parsedManualSections = customManualSections.map((section) => {
+          const fields = {
+            section_key: section.section_key,
+            main_title: "",
+            sub_title: "",
+            left_image: "",
+            right_image: "",
+            left_title: "",
+            left_description: "",
+            right_title: "",
+            right_description: "",
+            bottom_description: "",
+          };
+
+          section.fields.forEach((f) => {
+            fields[f.field_key] = f.field_value;
+          });
+
+          return fields;
+        });
+
+        setManualSections(parsedManualSections);
+      } else {
+        setManualSections([]);
+      }
+
       //   Section 5 = Benefits Section
       const benefits = sections.find(
         (s) => s.section_key === "benefits_section",
@@ -245,7 +277,6 @@ const WebDevelopment = () => {
       }
 
       //   Section 6 = CTA Section
-
       const cta = sections.find((s) => s.section_key === "cta_section");
 
       if (cta) {
@@ -257,11 +288,18 @@ const WebDevelopment = () => {
       }
 
       // NEW
+      // const pageRes = await pageService.getAllPages({
+      //   page: 1,
+      //   limit: 1,
+      //   slug: "web-development",
+      // });
+
       const pageRes = await pageService.getAllPages({
         page: 1,
         limit: 1,
-        slug: "web-development",
+        slug,
       });
+
       const page = pageRes.pages?.[0];
 
       if (page) {
@@ -274,7 +312,7 @@ const WebDevelopment = () => {
         });
       }
     } catch (error) {
-      console.error("Failed to fetch Web Development page:", error);
+      console.error(`Failed to fetch ${slug} page:`, error);
     }
   };
 
@@ -289,9 +327,27 @@ const WebDevelopment = () => {
         serviceCardsData[`card_${index}_description`] = card.description || "";
       });
 
+      // MANUAL SECTION
+      const manualSectionsData = {};
+
+      manualSections.forEach((section, i) => {
+        const sectionIndex = i + 1;
+
+        manualSectionsData[`manual_section_${sectionIndex}`] = {
+          main_title: section.main_title || "",
+          sub_title: section.sub_title || "",
+          left_image: section.left_image || "",
+          right_image: section.right_image || "",
+          left_title: section.left_title || "",
+          left_description: section.left_description || "",
+          right_title: section.right_title || "",
+          right_description: section.right_description || "",
+          bottom_description: section.bottom_description || "",
+        };
+      });
+
       //   Section 5 = Benefits Section
       const benefitCardsData = {};
-
       benefitCards.forEach((card, i) => {
         const index = i + 1;
         benefitCardsData[`card_${index}_title`] = card.title || "";
@@ -328,6 +384,9 @@ const WebDevelopment = () => {
           ...serviceCardsData,
         },
 
+        // MANUAL SECTION/
+        ...manualSectionsData,
+
         benefits_section: {
           section_title: benefitsSection.section_title || "",
           ...benefitCardsData,
@@ -351,22 +410,18 @@ const WebDevelopment = () => {
           metaDescription: pageSettings.metaDescription,
         });
       }
-
       setAlert({
         show: true,
         type: "success",
-        message: "Web Development Page Saved!",
+        message: `${pageTitle} Page Saved!`,
       });
-      // alert("Web Development Page Saved!");
     } catch (error) {
       console.error("Save failed:", error);
       setAlert({
-        show: false,
+        show: true,
         type: "error",
-        message: "Failed to save Web Development Page",
+        message: `Failed to save ${pageTitle} Page`,
       });
-
-      // alert("Failed to save Web Development Page");
     } finally {
       setLoading(false);
     }
@@ -405,11 +460,67 @@ const WebDevelopment = () => {
     setBenefitCards(updated);
   };
 
-  // page Ttile
-  const pageTitle = slug
-    .split("-")
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(" ");
+  // MANUAL SECTION
+
+  const addManualSection = () => {
+    setManualSections((prev) => [
+      ...prev,
+      {
+        main_title: "",
+        sub_title: "",
+        left_image: "",
+        right_image: "",
+        left_title: "",
+        left_description: "",
+        right_title: "",
+        right_description: "",
+        bottom_description: "",
+      },
+    ]);
+  };
+
+  const deleteManualSection = (index) => {
+    setManualSections((prev) => prev.filter((_, i) => i !== index));
+
+    setManualImagePreviews((prev) => {
+      const updated = { ...prev };
+      delete updated[`left_${index}`];
+      delete updated[`right_${index}`];
+      return updated;
+    });
+  };
+
+  const updateManualSection = (index, key, value) => {
+    setManualSections((prev) =>
+      prev.map((section, i) =>
+        i === index ? { ...section, [key]: value } : section,
+      ),
+    );
+  };
+
+  const handleManualSectionImageUpload = async (index, side, file) => {
+    if (!file) return;
+
+    const preview = URL.createObjectURL(file);
+    const previewKey = `${side}_${index}`;
+
+    setManualImagePreviews((prev) => ({
+      ...prev,
+      [previewKey]: preview,
+    }));
+
+    try {
+      const uploadedPath = await uploadService.uploadImage(file);
+
+      updateManualSection(
+        index,
+        side === "left" ? "left_image" : "right_image",
+        uploadedPath,
+      );
+    } catch (error) {
+      console.error(`${side} image upload failed:`, error);
+    }
+  };
 
   return (
     <div className={styles.pageLayout}>
@@ -442,7 +553,7 @@ const WebDevelopment = () => {
                 <label>Page Title</label>
                 <input
                   type="text"
-                  placeholder="WEB DEVELOPMENT"
+                  placeholder={`${pageTitle}`}
                   value={pageBanner.page_title}
                   onChange={(e) =>
                     setPageBanner((prev) => ({
@@ -480,87 +591,6 @@ const WebDevelopment = () => {
           </div>
 
           {/* SECTION 2 */}
-
-          {/* <div className={styles.sectionCard}>
-        <h3>Section 2 — Sub Heading</h3>
-
-        <div className={styles.grid}>
-          
-          
-          <div className={styles.imageBox}>
-            <label>Section Image</label>
-
-            <input
-              type="file"
-              accept="image/*"
-              onChange={async (e) => {
-                const file = e.target.files[0];
-                if (!file) return;
-
-                const preview = URL.createObjectURL(file);
-                setSubImagePreview(preview);
-
-                try {
-                  const uploadedPath = await uploadService.uploadImage(file);
-
-                  setSubHeading((prev) => ({
-                    ...prev,
-                    sub_image: uploadedPath,
-                  }));
-                } catch (error) {
-                  console.error("Image upload failed:", error);
-                }
-              }}
-            />
-
-            {subHeading.sub_image && (
-              <div className={styles.preview}>
-                <img
-                  src={
-                    subImagePreview
-                      ? subImagePreview
-                      : `${API_BASE}${subHeading.sub_image}`
-                  }
-                  alt="preview"
-                />
-              </div>
-            )}
-          </div>
-
-          <div>
-            <div className={styles.formGroup}>
-              <label>Title</label>
-              <input
-                type="text"
-                value={subHeading.sub_title}
-                onChange={(e) =>
-                  setSubHeading((prev) => ({
-                    ...prev,
-                    sub_title: e.target.value,
-                  }))
-                }
-              />
-            </div>
-
-            <div className={styles.formGroup}>
-              <label>Description</label>
-              <ReactQuill
-                theme="snow"
-                value={subHeading.sub_description}
-                onChange={(value) =>
-                  setSubHeading((prev) => ({
-                    ...prev,
-                    sub_description: value,
-                  }))
-                }
-                modules={quillModules}
-              />
-            </div>
-          </div>
-        </div>
-      </div> */}
-
-          {/* SECTION 3 */}
           <div className={styles.sectionCard}>
             <h3>Section 2 — Why Choose Section</h3>
 
@@ -773,7 +803,7 @@ const WebDevelopment = () => {
           {/* SECTION 3 */}
           <div className={styles.sectionCard}>
             <div className={styles.headerRow}>
-              <h3>Section 3 — Full-Service Web Development</h3>
+              <h3>Section 3 — Full-Service {pageTitle}</h3>
             </div>
 
             <div className={`${styles.formGroup} ${styles.titleEditor}`}>
@@ -789,7 +819,7 @@ const WebDevelopment = () => {
                 }
                 formats={quillFormats}
                 modules={quillTitleModules}
-                placeholder="Full-Service Web Development"
+                placeholder={`Full-Service ${pageTitle}`}
               />
             </div>
 
@@ -853,6 +883,205 @@ const WebDevelopment = () => {
                 </button>
               </div>
             ))}
+          </div>
+
+          {/* MANUAL SECTION */}
+          {/* MANUAL CUSTOM SECTIONS */}
+          <div className={styles.sectionCard}>
+            <div className={styles.headerRow}>
+              <h3>Custom Manual Sections</h3>
+            </div>
+
+            <button
+              type="button"
+              onClick={addManualSection}
+              className={styles.addBtn}
+            >
+              + Add New Manual Section
+            </button>
+
+            {manualSections.map((section, index) => {
+              const leftPreviewKey = `left_${index}`;
+              const rightPreviewKey = `right_${index}`;
+
+              return (
+                <div key={index} className={styles.serviceCard}>
+                  <h4>Manual Section {index + 1}</h4>
+
+                  <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+                    <label>Main Header / Title</label>
+                    <ReactQuill
+                      theme="snow"
+                      value={section.main_title || ""}
+                      onChange={(value) =>
+                        updateManualSection(index, "main_title", value)
+                      }
+                      formats={quillFormats}
+                      modules={quillTitleModules}
+                    />
+                  </div>
+
+                  <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+                    <label>Sub-Header / Sub-Title</label>
+                    <ReactQuill
+                      theme="snow"
+                      value={section.sub_title || ""}
+                      onChange={(value) =>
+                        updateManualSection(index, "sub_title", value)
+                      }
+                      formats={quillFormats}
+                      modules={quillTitleModules}
+                    />
+                  </div>
+
+                  <div className={styles.grid}>
+                    <div className={styles.imageBox}>
+                      <label>Left Image</label>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={(e) =>
+                          handleManualSectionImageUpload(
+                            index,
+                            "left",
+                            e.target.files[0],
+                          )
+                        }
+                      />
+
+                      {section.left_image && (
+                        <div className={styles.preview}>
+                          <img
+                            src={
+                              manualImagePreviews[leftPreviewKey]
+                                ? manualImagePreviews[leftPreviewKey]
+                                : `${API_BASE}${section.left_image}`
+                            }
+                            alt="Left Preview"
+                          />
+                        </div>
+                      )}
+                    </div>
+
+                    <div className={styles.imageBox}>
+                      <label>Right Image</label>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={(e) =>
+                          handleManualSectionImageUpload(
+                            index,
+                            "right",
+                            e.target.files[0],
+                          )
+                        }
+                      />
+
+                      {section.right_image && (
+                        <div className={styles.preview}>
+                          <img
+                            src={
+                              manualImagePreviews[rightPreviewKey]
+                                ? manualImagePreviews[rightPreviewKey]
+                                : `${API_BASE}${section.right_image}`
+                            }
+                            alt="Right Preview"
+                          />
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className={styles.grid}>
+                    <div>
+                      <div
+                        className={`${styles.formGroup} ${styles.titleEditor}`}
+                      >
+                        <label>Left Title</label>
+                        <ReactQuill
+                          theme="snow"
+                          value={section.left_title || ""}
+                          onChange={(value) =>
+                            updateManualSection(index, "left_title", value)
+                          }
+                          formats={quillFormats}
+                          modules={quillTitleModules}
+                        />
+                      </div>
+
+                      <div className={styles.formGroup}>
+                        <label>Left Description</label>
+                        <ReactQuill
+                          theme="snow"
+                          value={section.left_description || ""}
+                          onChange={(value) =>
+                            updateManualSection(
+                              index,
+                              "left_description",
+                              value,
+                            )
+                          }
+                          modules={quillModules}
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <div
+                        className={`${styles.formGroup} ${styles.titleEditor}`}
+                      >
+                        <label>Right Title</label>
+                        <ReactQuill
+                          theme="snow"
+                          value={section.right_title || ""}
+                          onChange={(value) =>
+                            updateManualSection(index, "right_title", value)
+                          }
+                          formats={quillFormats}
+                          modules={quillTitleModules}
+                        />
+                      </div>
+
+                      <div className={styles.formGroup}>
+                        <label>Right Description</label>
+                        <ReactQuill
+                          theme="snow"
+                          value={section.right_description || ""}
+                          onChange={(value) =>
+                            updateManualSection(
+                              index,
+                              "right_description",
+                              value,
+                            )
+                          }
+                          modules={quillModules}
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className={styles.formGroup}>
+                    <label>Bottom Description</label>
+                    <ReactQuill
+                      theme="snow"
+                      value={section.bottom_description || ""}
+                      onChange={(value) =>
+                        updateManualSection(index, "bottom_description", value)
+                      }
+                      modules={quillModules}
+                    />
+                  </div>
+
+                  <button
+                    type="button"
+                    className={styles.deleteBtn}
+                    onClick={() => deleteManualSection(index)}
+                  >
+                    Delete Manual Section
+                  </button>
+                </div>
+              );
+            })}
           </div>
 
           {/* SECTION 4 */}
@@ -924,7 +1153,7 @@ const WebDevelopment = () => {
             ))}
           </div>
 
-          {/* SECTION 6 */}
+          {/* SECTION 5 */}
           <div className={styles.sectionCard}>
             <h3>Section 5 — CTA Section</h3>
 
@@ -1081,4 +1310,4 @@ const WebDevelopment = () => {
   );
 };
 
-export default WebDevelopment;
+export default SubServiceBuilder;
