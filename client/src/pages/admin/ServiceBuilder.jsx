@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
@@ -12,6 +12,39 @@ import Alert from "../../components/common/Alert";
 const API_BASE = import.meta.env.VITE_API_URL.replace("/api", "");
 
 const SubServiceBuilder = () => {
+  const handleQuillImageUpload = async (editorRef) => {
+    const input = document.createElement("input");
+    input.setAttribute("type", "file");
+    input.setAttribute("accept", "image/*");
+    input.click();
+
+    input.onchange = async () => {
+      const file = input.files?.[0];
+      if (!file) return;
+
+      try {
+        const uploadedPath = await uploadService.uploadImage(file);
+        const quill = editorRef?.current?.getEditor();
+
+        if (!quill) return;
+
+        const range = quill.getSelection(true);
+        const imageUrl = uploadedPath.replace(API_BASE, "");
+
+        quill.insertEmbed(range?.index || 0, "image", imageUrl, "user");
+
+        quill.setSelection((range?.index || 0) + 1, 0);
+      } catch (error) {
+        console.error("Quill image upload failed:", error);
+        setAlert({
+          show: true,
+          type: "error",
+          message: "Image upload failed",
+        });
+      }
+    };
+  };
+
   const quillModules = {
     toolbar: [
       [{ header: [1, 2, 3, false] }],
@@ -34,6 +67,25 @@ const SubServiceBuilder = () => {
       ["clean"],
     ],
   };
+
+  const getQuillModules = (editorRef) => ({
+    toolbar: {
+      container: [
+        [{ header: [1, 2, 3, false] }],
+        ["bold", "italic", "underline", "strike"],
+        [
+          { color: ["#F07027", "#000000", "#FFFFFF"] },
+          { background: ["#F07027", "#000000", "#FFFFFF"] },
+        ],
+        [{ list: "ordered" }, { list: "bullet" }],
+        ["link", "image"],
+        ["clean"],
+      ],
+      handlers: {
+        image: () => handleQuillImageUpload(editorRef),
+      },
+    },
+  });
 
   const quillFormats = [
     "header",
@@ -68,9 +120,7 @@ const SubServiceBuilder = () => {
     section_title: "",
   });
 
-  // SECTION 2 — SUB HEADING
-
-  // SECTION 3 — Why Choose US
+  // SECTION 2 — Why Choose US
   const [whyChooseSection, setWhyChooseSection] = useState({
     section_image: "",
     section_title: "",
@@ -87,10 +137,9 @@ const SubServiceBuilder = () => {
     card_3_description: "",
   });
 
-  const [subImagePreview, setSubImagePreview] = useState("");
   const [whyChooseImagePreview, setWhyChooseImagePreview] = useState("");
 
-  // SECTION 4 — Full-Service
+  // SECTION 3 — Full-Service
   const [servicesGridSection, setServicesGridSection] = useState({
     section_title: "",
     section_description: "",
@@ -98,14 +147,14 @@ const SubServiceBuilder = () => {
 
   const [serviceCards, setServiceCards] = useState([]);
 
-  //   Section 5 = Benefits Section
+  //   Section 4 Benefits Section
   const [benefitsSection, setBenefitsSection] = useState({
     section_title: "",
   });
 
   const [benefitCards, setBenefitCards] = useState([]);
 
-  //   Section 6 = CTA Section
+  //   Section 5 CTA Section
   const [ctaSection, setCtaSection] = useState({
     section_title: "",
     section_description: "",
@@ -125,6 +174,52 @@ const SubServiceBuilder = () => {
     metaDescription: "",
   });
 
+  // <---- EDITOR IMAGE HANDLING ---->
+  const whyChooseDescriptionRef = useRef(null);
+  const whyChooseCard1DescriptionRef = useRef(null);
+  const whyChooseCard2DescriptionRef = useRef(null);
+  const whyChooseCard3DescriptionRef = useRef(null);
+  const servicesGridDescriptionRef = useRef(null);
+  const ctaDescriptionRef = useRef(null);
+
+  const serviceCardDescriptionRefs = useRef([]);
+  const benefitCardDescriptionRefs = useRef([]);
+  const manualSectionDescriptionRefs = useRef([]);
+  // <---- EDITOR IMAGE HANDLING END HERE---->
+
+  // <---- HELPER FOR IMAGE UPLOAD ---->
+  const whyChooseDescriptionModules = useMemo(
+    () => getQuillModules(whyChooseDescriptionRef),
+    [],
+  );
+
+  const whyChooseCard1DescriptionModules = useMemo(
+    () => getQuillModules(whyChooseCard1DescriptionRef),
+    [],
+  );
+
+  const whyChooseCard2DescriptionModules = useMemo(
+    () => getQuillModules(whyChooseCard2DescriptionRef),
+    [],
+  );
+
+  const whyChooseCard3DescriptionModules = useMemo(
+    () => getQuillModules(whyChooseCard3DescriptionRef),
+    [],
+  );
+
+  const servicesGridDescriptionModules = useMemo(
+    () => getQuillModules(servicesGridDescriptionRef),
+    [],
+  );
+
+  const ctaDescriptionModules = useMemo(
+    () => getQuillModules(ctaDescriptionRef),
+    [],
+  );
+
+  // <---- HELPER FOR IMAGE UPLOAD END HERE ---->
+
   const [pageId, setPageId] = useState(null);
 
   const { slug } = useParams();
@@ -135,10 +230,6 @@ const SubServiceBuilder = () => {
       ?.split("-")
       .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
       .join(" ") || "";
-
-  // useEffect(() => {
-  //   fetchSubServiceChildPage();
-  // }, []);
 
   useEffect(() => {
     if (slug) {
@@ -316,6 +407,20 @@ const SubServiceBuilder = () => {
     }
   };
 
+  // HELPER FOR IMAGE
+  const stripApiBaseFromHtml = (html) => {
+    if (!html || typeof html !== "string") return html;
+    return html.replaceAll(`${API_BASE}/uploads/`, "/uploads/");
+  };
+
+  const addApiBaseToHtmlImages = (html) => {
+    if (!html || typeof html !== "string") return html;
+
+    return html.replaceAll('src="/uploads/', `src="${API_BASE}/uploads/`);
+  };
+
+  // <--- HELPER FOR IMAGE END HERE  ---->
+
   const handleSubmit = async () => {
     try {
       setLoading(true);
@@ -324,7 +429,9 @@ const SubServiceBuilder = () => {
       serviceCards.forEach((card, i) => {
         const index = i + 1;
         serviceCardsData[`card_${index}_title`] = card.title || "";
-        serviceCardsData[`card_${index}_description`] = card.description || "";
+        serviceCardsData[`card_${index}_description`] = stripApiBaseFromHtml(
+          card.description || "",
+        );
       });
 
       // MANUAL SECTION
@@ -339,10 +446,16 @@ const SubServiceBuilder = () => {
           left_image: section.left_image || "",
           right_image: section.right_image || "",
           left_title: section.left_title || "",
-          left_description: section.left_description || "",
+          left_description: stripApiBaseFromHtml(
+            section.left_description || "",
+          ),
           right_title: section.right_title || "",
-          right_description: section.right_description || "",
-          bottom_description: section.bottom_description || "",
+          right_description: stripApiBaseFromHtml(
+            section.right_description || "",
+          ),
+          bottom_description: stripApiBaseFromHtml(
+            section.bottom_description || "",
+          ),
         };
       });
 
@@ -351,7 +464,9 @@ const SubServiceBuilder = () => {
       benefitCards.forEach((card, i) => {
         const index = i + 1;
         benefitCardsData[`card_${index}_title`] = card.title || "";
-        benefitCardsData[`card_${index}_description`] = card.description || "";
+        benefitCardsData[`card_${index}_description`] = stripApiBaseFromHtml(
+          card.description || "",
+        );
       });
 
       const payload = {
@@ -366,16 +481,22 @@ const SubServiceBuilder = () => {
         why_choose_section: {
           section_image: whyChooseSection.section_image || "",
           section_title: whyChooseSection.section_title || "",
-          section_description: whyChooseSection.section_description || "",
+          section_description: stripApiBaseFromHtml(
+            whyChooseSection.section_description || "",
+          ),
 
           card_1_title: whyChooseSection.card_1_title || "",
-          card_1_description: whyChooseSection.card_1_description || "",
-
+          card_1_description: stripApiBaseFromHtml(
+            whyChooseSection.card_1_description || "",
+          ),
           card_2_title: whyChooseSection.card_2_title || "",
-          card_2_description: whyChooseSection.card_2_description || "",
-
+          card_2_description: stripApiBaseFromHtml(
+            whyChooseSection.card_2_description || "",
+          ),
           card_3_title: whyChooseSection.card_3_title || "",
-          card_3_description: whyChooseSection.card_3_description || "",
+          card_3_description: stripApiBaseFromHtml(
+            whyChooseSection.card_3_description || "",
+          ),
         },
 
         services_grid_section: {
@@ -394,7 +515,9 @@ const SubServiceBuilder = () => {
 
         cta_section: {
           section_title: ctaSection.section_title || "",
-          section_description: ctaSection.section_description || "",
+          section_description: stripApiBaseFromHtml(
+            ctaSection.section_description || "",
+          ),
           button_text: ctaSection.button_text || "",
           button_url: ctaSection.button_url || "",
         },
@@ -659,15 +782,19 @@ const SubServiceBuilder = () => {
                 <div className={styles.formGroup}>
                   <label>Main Description</label>
                   <ReactQuill
+                    ref={whyChooseDescriptionRef}
                     theme="snow"
-                    value={whyChooseSection.section_description}
+                    value={addApiBaseToHtmlImages(
+                      whyChooseSection.section_description,
+                    )}
                     onChange={(value) =>
                       setWhyChooseSection((prev) => ({
                         ...prev,
-                        section_description: value,
+                        section_description: stripApiBaseFromHtml(value),
                       }))
                     }
-                    modules={quillModules}
+                    modules={whyChooseDescriptionModules}
+                    formats={quillFormats}
                   />
                 </div>
               </div>
@@ -697,15 +824,19 @@ const SubServiceBuilder = () => {
               <div className={styles.formGroup}>
                 <label>Card 1 Description</label>
                 <ReactQuill
+                  ref={whyChooseCard1DescriptionRef}
                   theme="snow"
-                  value={whyChooseSection.card_1_description}
+                  value={addApiBaseToHtmlImages(
+                    whyChooseSection.card_1_description,
+                  )}
                   onChange={(value) =>
                     setWhyChooseSection((prev) => ({
                       ...prev,
-                      card_1_description: value,
+                      card_1_description: stripApiBaseFromHtml(value),
                     }))
                   }
-                  modules={quillModules}
+                  modules={whyChooseCard1DescriptionModules}
+                  formats={quillFormats}
                 />
               </div>
             </div>
@@ -734,15 +865,19 @@ const SubServiceBuilder = () => {
               <div className={styles.formGroup}>
                 <label>Card 2 Description</label>
                 <ReactQuill
+                  ref={whyChooseCard2DescriptionRef}
                   theme="snow"
-                  value={whyChooseSection.card_2_description}
+                  value={addApiBaseToHtmlImages(
+                    whyChooseSection.card_2_description,
+                  )}
                   onChange={(value) =>
                     setWhyChooseSection((prev) => ({
                       ...prev,
-                      card_2_description: value,
+                      card_2_description: stripApiBaseFromHtml(value),
                     }))
                   }
-                  modules={quillModules}
+                  modules={whyChooseCard2DescriptionModules}
+                  formats={quillFormats}
                 />
               </div>
 
@@ -786,15 +921,19 @@ const SubServiceBuilder = () => {
               <div className={styles.formGroup}>
                 <label>Card 3 Description</label>
                 <ReactQuill
+                  ref={whyChooseCard3DescriptionRef}
                   theme="snow"
-                  value={whyChooseSection.card_3_description}
+                  value={addApiBaseToHtmlImages(
+                    whyChooseSection.card_3_description,
+                  )}
                   onChange={(value) =>
                     setWhyChooseSection((prev) => ({
                       ...prev,
-                      card_3_description: value,
+                      card_3_description: stripApiBaseFromHtml(value),
                     }))
                   }
-                  modules={quillModules}
+                  modules={whyChooseCard3DescriptionModules}
+                  formats={quillFormats}
                 />
               </div>
             </div>
@@ -826,15 +965,19 @@ const SubServiceBuilder = () => {
             <div className={styles.formGroup}>
               <label>Section Description</label>
               <ReactQuill
+                ref={servicesGridDescriptionRef}
                 theme="snow"
-                value={servicesGridSection.section_description}
+                value={addApiBaseToHtmlImages(
+                  servicesGridSection.section_description,
+                )}
                 onChange={(value) =>
                   setServicesGridSection((prev) => ({
                     ...prev,
-                    section_description: value,
+                    section_description: stripApiBaseFromHtml(value),
                   }))
                 }
-                modules={quillModules}
+                modules={servicesGridDescriptionModules}
+                formats={quillFormats}
               />
             </div>
 
@@ -846,46 +989,61 @@ const SubServiceBuilder = () => {
               + Add Card
             </button>
 
-            {serviceCards.map((card, index) => (
-              <div key={index} className={styles.serviceCard}>
-                <div className={`${styles.formGroup} ${styles.titleEditor}`}>
-                  <label>Card Title</label>
-                  <ReactQuill
-                    theme="snow"
-                    value={card.title || ""}
-                    onChange={(value) =>
-                      updateServiceCard(index, "title", value)
-                    }
-                    formats={quillFormats}
-                    modules={quillTitleModules}
-                    placeholder="Responsive Design"
-                  />
-                </div>
+            {serviceCards.map((card, index) => {
+              if (!serviceCardDescriptionRefs.current[index]) {
+                serviceCardDescriptionRefs.current[index] = React.createRef();
+              }
 
-                <div className={styles.formGroup}>
-                  <label>Card Description</label>
-                  <ReactQuill
-                    theme="snow"
-                    value={card.description || ""}
-                    onChange={(value) =>
-                      updateServiceCard(index, "description", value)
-                    }
-                    modules={quillModules}
-                  />
-                </div>
+              const serviceCardDescriptionModules = getQuillModules(
+                serviceCardDescriptionRefs.current[index],
+              );
 
-                <button
-                  type="button"
-                  className={styles.deleteBtn}
-                  onClick={() => deleteServiceCard(index)}
-                >
-                  Delete Card
-                </button>
-              </div>
-            ))}
+              return (
+                <div key={index} className={styles.serviceCard}>
+                  <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+                    <label>Card Title</label>
+                    <ReactQuill
+                      theme="snow"
+                      value={card.title || ""}
+                      onChange={(value) =>
+                        updateServiceCard(index, "title", value)
+                      }
+                      formats={quillFormats}
+                      modules={quillTitleModules}
+                      placeholder="Responsive Design"
+                    />
+                  </div>
+
+                  <div className={styles.formGroup}>
+                    <label>Card Description</label>
+                    <ReactQuill
+                      ref={serviceCardDescriptionRefs.current[index]}
+                      theme="snow"
+                      value={addApiBaseToHtmlImages(card.description || "")}
+                      onChange={(value) =>
+                        updateServiceCard(
+                          index,
+                          "description",
+                          stripApiBaseFromHtml(value),
+                        )
+                      }
+                      modules={serviceCardDescriptionModules}
+                      formats={quillFormats}
+                    />
+                  </div>
+
+                  <button
+                    type="button"
+                    className={styles.deleteBtn}
+                    onClick={() => deleteServiceCard(index)}
+                  >
+                    Delete Card
+                  </button>
+                </div>
+              );
+            })}
           </div>
 
-          {/* MANUAL SECTION */}
           {/* MANUAL CUSTOM SECTIONS */}
           <div className={styles.sectionCard}>
             <div className={styles.headerRow}>
@@ -901,6 +1059,26 @@ const SubServiceBuilder = () => {
             </button>
 
             {manualSections.map((section, index) => {
+              if (!manualSectionDescriptionRefs.current[index]) {
+                manualSectionDescriptionRefs.current[index] = {
+                  left: React.createRef(),
+                  right: React.createRef(),
+                  bottom: React.createRef(),
+                };
+              }
+
+              const leftDescriptionModules = getQuillModules(
+                manualSectionDescriptionRefs.current[index].left,
+              );
+
+              const rightDescriptionModules = getQuillModules(
+                manualSectionDescriptionRefs.current[index].right,
+              );
+
+              const bottomDescriptionModules = getQuillModules(
+                manualSectionDescriptionRefs.current[index].bottom,
+              );
+
               const leftPreviewKey = `left_${index}`;
               const rightPreviewKey = `right_${index}`;
 
@@ -1012,16 +1190,20 @@ const SubServiceBuilder = () => {
                       <div className={styles.formGroup}>
                         <label>Left Description</label>
                         <ReactQuill
+                          ref={manualSectionDescriptionRefs.current[index].left}
                           theme="snow"
-                          value={section.left_description || ""}
+                          value={addApiBaseToHtmlImages(
+                            section.left_description || "",
+                          )}
                           onChange={(value) =>
                             updateManualSection(
                               index,
                               "left_description",
-                              value,
+                              stripApiBaseFromHtml(value),
                             )
                           }
-                          modules={quillModules}
+                          modules={leftDescriptionModules}
+                          formats={quillFormats}
                         />
                       </div>
                     </div>
@@ -1045,16 +1227,22 @@ const SubServiceBuilder = () => {
                       <div className={styles.formGroup}>
                         <label>Right Description</label>
                         <ReactQuill
+                          ref={
+                            manualSectionDescriptionRefs.current[index].right
+                          }
                           theme="snow"
-                          value={section.right_description || ""}
+                          value={addApiBaseToHtmlImages(
+                            section.right_description || "",
+                          )}
                           onChange={(value) =>
                             updateManualSection(
                               index,
                               "right_description",
-                              value,
+                              stripApiBaseFromHtml(value),
                             )
                           }
-                          modules={quillModules}
+                          modules={rightDescriptionModules}
+                          formats={quillFormats}
                         />
                       </div>
                     </div>
@@ -1063,12 +1251,20 @@ const SubServiceBuilder = () => {
                   <div className={styles.formGroup}>
                     <label>Bottom Description</label>
                     <ReactQuill
+                      ref={manualSectionDescriptionRefs.current[index].bottom}
                       theme="snow"
-                      value={section.bottom_description || ""}
+                      value={addApiBaseToHtmlImages(
+                        section.bottom_description || "",
+                      )}
                       onChange={(value) =>
-                        updateManualSection(index, "bottom_description", value)
+                        updateManualSection(
+                          index,
+                          "bottom_description",
+                          stripApiBaseFromHtml(value),
+                        )
                       }
-                      modules={quillModules}
+                      modules={bottomDescriptionModules}
+                      formats={quillFormats}
                     />
                   </div>
 
@@ -1116,41 +1312,57 @@ const SubServiceBuilder = () => {
               + Add Benefit Card
             </button>
 
-            {benefitCards.map((card, index) => (
-              <div key={index} className={styles.serviceCard}>
-                <div className={styles.formGroup}>
-                  <label>Card Title</label>
-                  <input
-                    type="text"
-                    value={card.title || ""}
-                    onChange={(e) =>
-                      updateBenefitCard(index, "title", e.target.value)
-                    }
-                    placeholder="Increase Conversions With User-Friendly Design"
-                  />
-                </div>
+            {benefitCards.map((card, index) => {
+              if (!benefitCardDescriptionRefs.current[index]) {
+                benefitCardDescriptionRefs.current[index] = React.createRef();
+              }
 
-                <div className={styles.formGroup}>
-                  <label>Card Description</label>
-                  <ReactQuill
-                    theme="snow"
-                    value={card.description || ""}
-                    onChange={(value) =>
-                      updateBenefitCard(index, "description", value)
-                    }
-                    modules={quillModules}
-                  />
-                </div>
+              const benefitCardDescriptionModules = getQuillModules(
+                benefitCardDescriptionRefs.current[index],
+              );
 
-                <button
-                  type="button"
-                  className={styles.deleteBtn}
-                  onClick={() => deleteBenefitCard(index)}
-                >
-                  Delete Card
-                </button>
-              </div>
-            ))}
+              return (
+                <div key={index} className={styles.serviceCard}>
+                  <div className={styles.formGroup}>
+                    <label>Card Title</label>
+                    <input
+                      type="text"
+                      value={card.title || ""}
+                      onChange={(e) =>
+                        updateBenefitCard(index, "title", e.target.value)
+                      }
+                      placeholder="Increase Conversions With User-Friendly Design"
+                    />
+                  </div>
+
+                  <div className={styles.formGroup}>
+                    <label>Card Description</label>
+                    <ReactQuill
+                      ref={benefitCardDescriptionRefs.current[index]}
+                      theme="snow"
+                      value={addApiBaseToHtmlImages(card.description || "")}
+                      onChange={(value) =>
+                        updateBenefitCard(
+                          index,
+                          "description",
+                          stripApiBaseFromHtml(value),
+                        )
+                      }
+                      modules={benefitCardDescriptionModules}
+                      formats={quillFormats}
+                    />
+                  </div>
+
+                  <button
+                    type="button"
+                    className={styles.deleteBtn}
+                    onClick={() => deleteBenefitCard(index)}
+                  >
+                    Delete Card
+                  </button>
+                </div>
+              );
+            })}
           </div>
 
           {/* SECTION 5 */}
@@ -1178,15 +1390,17 @@ const SubServiceBuilder = () => {
             <div className={styles.formGroup}>
               <label>Section Description</label>
               <ReactQuill
+                ref={ctaDescriptionRef}
                 theme="snow"
-                value={ctaSection.section_description}
+                value={addApiBaseToHtmlImages(ctaSection.section_description)}
                 onChange={(value) =>
                   setCtaSection((prev) => ({
                     ...prev,
-                    section_description: value,
+                    section_description: stripApiBaseFromHtml(value),
                   }))
                 }
-                modules={quillModules}
+                modules={ctaDescriptionModules}
+                formats={quillFormats}
               />
             </div>
 
