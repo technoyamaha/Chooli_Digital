@@ -129,3 +129,15 @@
 .deleteBtn:hover{
   background:#dc2626;
 }
+
+/* 11-03-2026 */
+.uploadBtn {
+    margin-bottom: 0;
+}
+
+/* Responsive start */
+@media(max-width:1024px){
+.list .row{
+    grid-template-columns: 1fr;
+}
+}
