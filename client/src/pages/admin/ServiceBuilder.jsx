@@ -45,20 +45,6 @@ const SubServiceBuilder = () => {
     };
   };
 
-  const quillModules = {
-    toolbar: [
-      [{ header: [1, 2, 3, false] }],
-      ["bold", "italic", "underline", "strike"],
-      [
-        { color: ["#F07027", "#000000", "#FFFFFF"] },
-        { background: ["#F07027", "#000000", "#FFFFFF"] },
-      ],
-      [{ list: "ordered" }, { list: "bullet" }],
-      ["link", "image"],
-      ["clean"],
-    ],
-  };
-
   const quillTitleModules = {
     toolbar: [
       [{ header: [1, 2, false] }],
@@ -188,6 +174,8 @@ const SubServiceBuilder = () => {
   // <---- EDITOR IMAGE HANDLING END HERE---->
 
   // <---- HELPER FOR IMAGE UPLOAD ---->
+
+  
   const whyChooseDescriptionModules = useMemo(
     () => getQuillModules(whyChooseDescriptionRef),
     [],
