@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import homepageService from "../../services/homepageService";
 import uploadService from "../../services/uploadService";
 import styles from "./Homepage.module.css";
@@ -11,18 +11,65 @@ import Alert from "../../components/common/Alert";
 const API_BASE = import.meta.env.VITE_API_URL.replace("/api", "");
 
 const Homepage = () => {
-  const quillModules = {
-    toolbar: [
-      [{ header: [1, 2, 3, false] }],
-      ["bold", "italic", "underline", "strike"],
-      [
-        { color: ["#F07027", "#000000", "#FFFFFF"] },
-        { background: ["#F07027", "#000000", "#FFFFFF"] },
+  const handleQuillImageUpload = async (editorRef) => {
+    const input = document.createElement("input");
+    input.setAttribute("type", "file");
+    input.setAttribute("accept", "image/*");
+    input.click();
+
+    input.onchange = async () => {
+      const file = input.files?.[0];
+      if (!file) return;
+
+      try {
+        const uploadedPath = await uploadService.uploadImage(file);
+        const quill = editorRef?.current?.getEditor();
+
+        if (!quill) return;
+
+        const range = quill.getSelection(true);
+        const imageUrl = uploadedPath.replace(API_BASE, "");
+
+        quill.insertEmbed(range?.index || 0, "image", imageUrl, "user");
+        quill.setSelection((range?.index || 0) + 1, 0);
+      } catch (error) {
+        console.error("Quill image upload failed:", error);
+        setAlert({
+          show: true,
+          type: "error",
+          message: "Image upload failed",
+        });
+      }
+    };
+  };
+
+  const getQuillModules = (editorRef) => ({
+    toolbar: {
+      container: [
+        [{ header: [1, 2, 3, false] }],
+        ["bold", "italic", "underline", "strike"],
+        [
+          { color: ["#F07027", "#000000", "#FFFFFF"] },
+          { background: ["#F07027", "#000000", "#FFFFFF"] },
+        ],
+        [{ list: "ordered" }, { list: "bullet" }],
+        ["link", "image"],
+        ["clean"],
       ],
-      [{ list: "ordered" }, { list: "bullet" }],
-      ["link", "image"],
-      ["clean"],
-    ],
+      handlers: {
+        image: () => handleQuillImageUpload(editorRef),
+      },
+    },
+  });
+
+  const stripApiBaseFromHtml = (html) => {
+    if (!html || typeof html !== "string") return html;
+    return html.replaceAll(`${API_BASE}/uploads/`, "/uploads/");
+  };
+
+  const addApiBaseToHtmlImages = (html) => {
+    if (!html || typeof html !== "string") return html;
+    return html.replaceAll('src="/uploads/', `src="${API_BASE}/uploads/`);
   };
 
   const quillTitleModules = {
@@ -47,6 +94,44 @@ const Homepage = () => {
     "link",
     "image",
   ];
+
+  // <---- EDITOR IMAGE HANDLING ---->
+  const bannerSubheadingRef = useRef(null);
+  const aboutDescriptionRef = useRef(null);
+  const whyusDescriptionRef = useRef(null);
+  const startusDescriptionRef = useRef(null);
+  const contactDescriptionRef = useRef(null);
+  const serviceDescriptionRefs = useRef([]);
+  const serviceDescriptionModulesRef = useRef([]);
+  // <---- EDITOR IMAGE HANDLING END HERE---->
+
+  // <---- HELPER FOR IMAGE UPLOAD ---->
+  const bannerSubheadingModules = useMemo(
+    () => getQuillModules(bannerSubheadingRef),
+    [],
+  );
+
+  const aboutDescriptionModules = useMemo(
+    () => getQuillModules(aboutDescriptionRef),
+    [],
+  );
+
+  const whyusDescriptionModules = useMemo(
+    () => getQuillModules(whyusDescriptionRef),
+    [],
+  );
+
+  const startusDescriptionModules = useMemo(
+    () => getQuillModules(startusDescriptionRef),
+    [],
+  );
+
+  const contactDescriptionModules = useMemo(
+    () => getQuillModules(contactDescriptionRef),
+    [],
+  );
+
+  // <---- HELPER FOR IMAGE UPLOAD END HERE ---->
 
   // For the Alert
   const [alert, setAlert] = useState({
@@ -225,19 +310,46 @@ const Homepage = () => {
         const index = i + 1;
 
         servicesData[`service_${index}_title`] = service.title;
-        servicesData[`service_${index}_description`] = service.description;
+        servicesData[`service_${index}_description`] = stripApiBaseFromHtml(
+          service.description || "",
+        );
         servicesData[`service_${index}_keywords`] = service.keywords;
         servicesData[`service_${index}_image`] = service.image;
         servicesData[`service_${index}_read_more_url`] = service.read_more_url;
       });
 
       await homepageService.saveHomepage({
-        banner,
-        about_section: about,
-        whyus_section: whyus,
+        banner: {
+          ...banner,
+          banner_subheading: stripApiBaseFromHtml(
+            banner.banner_subheading || "",
+          ),
+        },
+        about_section: {
+          ...about,
+          about_description: stripApiBaseFromHtml(
+            about.about_description || "",
+          ),
+        },
+        whyus_section: {
+          ...whyus,
+          whyus_description: stripApiBaseFromHtml(
+            whyus.whyus_description || "",
+          ),
+        },
         services_section: servicesData,
-        startus_section: startus,
-        contact_section: contactInfo,
+        startus_section: {
+          ...startus,
+          startus_description: stripApiBaseFromHtml(
+            startus.startus_description || "",
+          ),
+        },
+        contact_section: {
+          ...contactInfo,
+          contact_description: stripApiBaseFromHtml(
+            contactInfo.contact_description || "",
+          ),
+        },
       });
 
       setAlert({
@@ -274,6 +386,8 @@ const Homepage = () => {
     const updated = [...services];
     updated.splice(index, 1);
     setServices(updated);
+    serviceDescriptionRefs.current.splice(index, 1);
+    serviceDescriptionModulesRef.current.splice(index, 1);
   };
 
   const updateService = (index, key, value) => {
@@ -355,10 +469,14 @@ const Homepage = () => {
               <label>Banner SubHeading</label>
 
               <ReactQuill
+                ref={bannerSubheadingRef}
                 theme="snow"
-                value={banner.banner_subheading}
-                onChange={(value) => handleChange("banner_subheading", value)}
-                modules={quillModules}
+                value={addApiBaseToHtmlImages(banner.banner_subheading)}
+                onChange={(value) =>
+                  handleChange("banner_subheading", stripApiBaseFromHtml(value))
+                }
+                modules={bannerSubheadingModules}
+                formats={quillFormats}
               />
             </div>
           </div>
@@ -458,15 +576,17 @@ const Homepage = () => {
               <label>Description</label>
 
               <ReactQuill
+                ref={aboutDescriptionRef}
                 theme="snow"
-                value={about.about_description}
+                value={addApiBaseToHtmlImages(about.about_description)}
                 onChange={(value) =>
                   setAbout((prev) => ({
                     ...prev,
-                    about_description: value,
+                    about_description: stripApiBaseFromHtml(value),
                   }))
                 }
-                modules={quillModules}
+                modules={aboutDescriptionModules}
+                formats={quillFormats}
               />
             </div>
           </div>
@@ -501,15 +621,17 @@ const Homepage = () => {
               <label>Description</label>
 
               <ReactQuill
+                ref={whyusDescriptionRef}
                 theme="snow"
-                value={whyus.whyus_description}
+                value={addApiBaseToHtmlImages(whyus.whyus_description)}
                 onChange={(value) =>
                   setWhyus((prev) => ({
                     ...prev,
-                    whyus_description: value,
+                    whyus_description: stripApiBaseFromHtml(value),
                   }))
                 }
-                modules={quillModules}
+                modules={whyusDescriptionModules}
+                formats={quillFormats}
               />
             </div>
           </div>
@@ -585,94 +707,114 @@ const Homepage = () => {
           </button>
         </div>
 
-        {services.map((service, index) => (
-          <div key={index} className={styles.serviceCard}>
-            <div className={styles.formGroup}>
-              <label>Service Image</label>
-              <input
-                type="file"
-                accept="image/*"
-                onChange={(e) => {
-                  const file = e.target.files[0];
-                  if (!file) return;
+        {services.map((service, index) => {
+          if (!serviceDescriptionRefs.current[index]) {
+            serviceDescriptionRefs.current[index] = React.createRef();
+          }
 
-                  const preview = URL.createObjectURL(file);
-                  updateService(index, "image", preview);
+          if (!serviceDescriptionModulesRef.current[index]) {
+            serviceDescriptionModulesRef.current[index] = getQuillModules(
+              serviceDescriptionRefs.current[index],
+            );
+          }
 
-                  uploadService.uploadImage(file).then((uploadedPath) => {
-                    updateService(index, "image", uploadedPath);
-                  });
-                }}
-              />
+          return (
+            <div key={index} className={styles.serviceCard}>
+              <div className={styles.formGroup}>
+                <label>Service Image</label>
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={(e) => {
+                    const file = e.target.files[0];
+                    if (!file) return;
 
-              {service.image && (
-                <div className={styles.preview}>
-                  <img
-                    src={
-                      service.image.startsWith("/uploads")
-                        ? `${API_BASE}${service.image}`
-                        : service.image
-                    }
-                    alt="service preview"
-                  />
-                </div>
-              )}
+                    const preview = URL.createObjectURL(file);
+                    updateService(index, "image", preview);
+
+                    uploadService.uploadImage(file).then((uploadedPath) => {
+                      updateService(index, "image", uploadedPath);
+                    });
+                  }}
+                />
+
+                {service.image && (
+                  <div className={styles.preview}>
+                    <img
+                      src={
+                        service.image.startsWith("/uploads")
+                          ? `${API_BASE}${service.image}`
+                          : service.image
+                      }
+                      alt="service preview"
+                    />
+                  </div>
+                )}
+              </div>
+
+              <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+                <label>Service Title</label>
+
+                <ReactQuill
+                  theme="snow"
+                  value={service.title}
+                  onChange={(value) => updateService(index, "title", value)}
+                  formats={quillFormats}
+                  modules={quillTitleModules}
+                />
+              </div>
+
+              <div className={styles.formGroup}>
+                <label>Description</label>
+
+                <ReactQuill
+                  ref={serviceDescriptionRefs.current[index]}
+                  theme="snow"
+                  value={addApiBaseToHtmlImages(service.description || "")}
+                  onChange={(value) =>
+                    updateService(
+                      index,
+                      "description",
+                      stripApiBaseFromHtml(value),
+                    )
+                  }
+                  modules={serviceDescriptionModulesRef.current[index]}
+                  formats={quillFormats}
+                />
+              </div>
+
+              <div className={styles.formGroup}>
+                <label>Keywords</label>
+                <input
+                  value={service.keywords}
+                  placeholder="Keyword1, Keyword2, Keyword3"
+                  onChange={(e) =>
+                    updateService(index, "keywords", e.target.value)
+                  }
+                />
+              </div>
+
+              <div className={styles.formGroup}>
+                <label>Read More URL</label>
+                <input
+                  type="text"
+                  value={service.read_more_url || ""}
+                  placeholder="/services/ppc or https://example.com"
+                  onChange={(e) =>
+                    updateService(index, "read_more_url", e.target.value)
+                  }
+                />
+              </div>
+
+              <button
+                className={styles.deleteBtn}
+                onClick={() => deleteService(index)}
+              >
+                Delete Service
+              </button>
             </div>
-
-            <div className={`${styles.formGroup} ${styles.titleEditor}`}>
-              <label>Service Title</label>
-
-              <ReactQuill
-                theme="snow"
-                value={service.title}
-                onChange={(value) => updateService(index, "title", value)}
-                formats={quillFormats}
-                modules={quillTitleModules}
-              />
-            </div>
-
-            <div className={styles.formGroup}>
-              <label>Description</label>
-
-              <ReactQuill
-                theme="snow"
-                value={service.description}
-                onChange={(value) => updateService(index, "description", value)}
-                modules={quillModules}
-              />
-            </div>
-
-            <div className={styles.formGroup}>
-              <label>Keywords</label>
-              <input
-                value={service.keywords}
-                placeholder="Keyword1, Keyword2, Keyword3"
-                onChange={(e) =>
-                  updateService(index, "keywords", e.target.value)
-                }
-              />
-            </div>
-
-            <div className={styles.formGroup}>
-              <label>Read More URL</label>
-              <input
-                type="text"
-                value={service.read_more_url || ""}
-                placeholder="/services/ppc or https://example.com"
-                onChange={(e) =>
-                  updateService(index, "read_more_url", e.target.value)
-                }
-              />
-            </div>
-
-            <button
-              className={styles.deleteBtn}
-              onClick={() => deleteService(index)}
-            >
-              Delete Service
-            </button>
-          </div>
-        ))}
+          );
+        })}
       </div>
 
       {/* 5th Start With Us Section */}
@@ -733,15 +875,17 @@ const Homepage = () => {
               <label>Description</label>
 
               <ReactQuill
+                ref={startusDescriptionRef}
                 theme="snow"
-                value={startus.startus_description}
+                value={addApiBaseToHtmlImages(startus.startus_description)}
                 onChange={(value) =>
                   setStartus((prev) => ({
                     ...prev,
-                    startus_description: value,
+                    startus_description: stripApiBaseFromHtml(value),
                   }))
                 }
-                modules={quillModules}
+                modules={startusDescriptionModules}
+                formats={quillFormats}
               />
             </div>
           </div>
@@ -805,15 +949,17 @@ const Homepage = () => {
               <label>Contact Description</label>
 
               <ReactQuill
+                ref={contactDescriptionRef}
                 theme="snow"
-                value={contactInfo.contact_description}
+                value={addApiBaseToHtmlImages(contactInfo.contact_description)}
                 onChange={(value) =>
                   setContactInfo((prev) => ({
                     ...prev,
-                    contact_description: value,
+                    contact_description: stripApiBaseFromHtml(value),
                   }))
                 }
-                modules={quillModules}
+                modules={contactDescriptionModules}
+                formats={quillFormats}
               />
             </div>
           </div>
