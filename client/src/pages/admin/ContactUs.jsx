@@ -1,22 +1,68 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import styles from "./Services.module.css";
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
 import contactPageService from "../../services/contactPageService";
+import uploadService from "../../services/uploadService";
+import Alert from "../../components/common/Alert";
+
+const API_BASE = import.meta.env.VITE_API_URL.replace("/api", "");
 
 const ContactUs = () => {
-  const quillModules = {
-    toolbar: [
-      [{ header: [1, 2, 3, false] }],
-      ["bold", "italic", "underline", "strike"],
-      [
-        { color: ["#F07027", "#000000", "#FFFFFF"] },
-        { background: ["#F07027", "#000000", "#FFFFFF"] },
+  const handleQuillImageUpload = async (editorRef) => {
+    const input = document.createElement("input");
+    input.setAttribute("type", "file");
+    input.setAttribute("accept", "image/*");
+    input.click();
+
+    input.onchange = async () => {
+      const file = input.files?.[0];
+      if (!file) return;
+
+      try {
+        const uploadedPath = await uploadService.uploadImage(file);
+        const quill = editorRef?.current?.getEditor();
+
+        if (!quill) return;
+
+        const range = quill.getSelection(true);
+        const imageUrl = uploadedPath.replace(API_BASE, "");
+
+        quill.insertEmbed(range?.index || 0, "image", imageUrl, "user");
+        quill.setSelection((range?.index || 0) + 1, 0);
+      } catch (error) {
+        console.error("Quill image upload failed:", error);
+      }
+    };
+  };
+
+  const getQuillModules = (editorRef) => ({
+    toolbar: {
+      container: [
+        [{ header: [1, 2, 3, false] }],
+        ["bold", "italic", "underline", "strike"],
+        [
+          { color: ["#F07027", "#000000", "#FFFFFF"] },
+          { background: ["#F07027", "#000000", "#FFFFFF"] },
+        ],
+        [{ list: "ordered" }, { list: "bullet" }],
+        ["link", "image"],
+        ["clean"],
       ],
-      [{ list: "ordered" }, { list: "bullet" }],
-      ["link", "image"],
-      ["clean"],
-    ],
+      handlers: {
+        image: () => handleQuillImageUpload(editorRef),
+      },
+    },
+  });
+
+  const stripApiBaseFromHtml = (html) => {
+    if (!html || typeof html !== "string") return html;
+    return html.replaceAll(`${API_BASE}/uploads/`, "/uploads/");
+  };
+
+  const addApiBaseToHtmlImages = (html) => {
+    if (!html || typeof html !== "string") return html;
+    return html.replaceAll('src="/uploads/', `src="${API_BASE}/uploads/`);
   };
 
   const quillTitleModules = {
@@ -42,6 +88,13 @@ const ContactUs = () => {
     "image",
   ];
 
+  // For the Alert
+  const [alert, setAlert] = useState({
+    show: false,
+    type: "success",
+    message: "",
+  });
+
   // Section - 1st Main Page Banner
   const [pageBanner, setPageBanner] = useState({
     page_title: "",
@@ -61,6 +114,15 @@ const ContactUs = () => {
   });
 
   const [loading, setLoading] = useState(false);
+
+  // <---- HELPER FOR IMAGE UPLOAD ---->
+  const messageDescriptionRef = useRef(null);
+  const messageDescriptionModules = useMemo(
+    () => getQuillModules(messageDescriptionRef),
+    [],
+  );
+
+  // <---- HELPER FOR IMAGE UPLOAD END HERE ---->
 
   useEffect(() => {
     fetchContactPage();
@@ -128,7 +190,9 @@ const ContactUs = () => {
         },
         contact_message_section: {
           section_title: messageSection.section_title || "",
-          section_description: messageSection.section_description || "",
+          section_description: stripApiBaseFromHtml(
+            messageSection.section_description || "",
+          ),
         },
         contact_info_section: {
           phone_number: contactInfoSection.phone_number || "",
@@ -139,10 +203,18 @@ const ContactUs = () => {
 
       await contactPageService.saveContactPage(payload);
 
-      alert("Contact Page Saved!");
+      setAlert({
+        show: true,
+        type: "success",
+        message: "Contact Page Saved!",
+      });
     } catch (error) {
       console.error("Save failed:", error);
-      alert("Failed to save Contact Page");
+      setAlert({
+        show: true,
+        type: "error",
+        message: "Failed to save Contact Page",
+      });
     } finally {
       setLoading(false);
     }
@@ -150,6 +222,16 @@ const ContactUs = () => {
 
   return (
     <div className={styles.container}>
+      {alert.show && (
+        <Alert
+          type={alert.type}
+          message={alert.message}
+          autoClose={true}
+          duration={4000}
+          onClose={() => setAlert({ ...alert, show: false })}
+        />
+      )}
+
       <div className={styles.header}>
         <h2>Contact Page Builder</h2>
 
@@ -205,16 +287,17 @@ const ContactUs = () => {
           <label>Section Description</label>
 
           <ReactQuill
+            ref={messageDescriptionRef}
             theme="snow"
-            value={messageSection.section_description}
+            value={addApiBaseToHtmlImages(messageSection.section_description)}
             onChange={(value) =>
               setMessageSection((prev) => ({
                 ...prev,
-                section_description: value,
+                section_description: stripApiBaseFromHtml(value),
               }))
             }
             formats={quillFormats}
-            modules={quillModules}
+            modules={messageDescriptionModules}
           />
         </div>
       </div>
