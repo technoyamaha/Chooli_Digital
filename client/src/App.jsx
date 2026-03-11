@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
+import ScrollToTop from './components/common/ScrollToTop';
 import { Login, Register } from './pages/auth';
 import { Home, BlogList, SinglePost, SinglePage, CategoryPosts } from './pages/public';
 import Services from './pages/public/Services';
@@ -64,6 +65,7 @@ function App() {
   return (
     <Router basename="/chooli">
       <AuthProvider>
+        <ScrollToTop />
         <Routes>
           {/* Public routes with PublicLayout */}
           <Route element={<PublicLayout />}>
