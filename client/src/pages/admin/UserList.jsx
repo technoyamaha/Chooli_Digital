@@ -159,6 +159,7 @@ const UserList = () => {
                   <td className={styles.actions}>
                     <Button
                       variant="secondary"
+                      className='editBtnCustom'
                       size="small"
                       onClick={() => handleEdit(userItem.id)}
                     >
@@ -166,6 +167,7 @@ const UserList = () => {
                     </Button>
                     <Button
                       variant="danger"
+                      className='deleteBtnCustom'
                       size="small"
                       onClick={() => handleDeleteClick(userItem)}
                       disabled={userItem.id === user?.id}
