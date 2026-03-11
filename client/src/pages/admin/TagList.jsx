@@ -114,6 +114,7 @@ const TagList = () => {
                   <td className={styles.actions}>
                     <Button
                       variant="secondary"
+                      className='editBtnCustom'
                       size="small"
                       onClick={() => handleEdit(tag.id)}
                     >
@@ -121,6 +122,7 @@ const TagList = () => {
                     </Button>
                     <Button
                       variant="danger"
+                      className='DeleteBtnCustom'
                       size="small"
                       onClick={() => handleDeleteClick(tag)}
                     >
