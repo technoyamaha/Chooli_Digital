@@ -120,14 +120,13 @@ const PageList = () => {
     navigate(`/admin/pages/edit/${page.id}`);
   };
 
-    const handleDeleteClick = (page) => {
+  const handleDeleteClick = (page) => {
     setDeleteModal({
       isOpen: true,
       pageId: page.id,
       pageTitle: page.title,
     });
   };
-
 
   // helper's Method
   const handleDeleteConfirm = async () => {
@@ -181,7 +180,7 @@ const PageList = () => {
     );
   };
 
-  const handleCreatePage = async () => {
+  const handleCreatePageOLD = async () => {
     if (!createModal.title.trim()) {
       setError("Please enter a page title");
       return;
@@ -210,13 +209,6 @@ const PageList = () => {
         } else {
           console.log(2);
           const servicesParent = await getServicesParentPage();
-
-          // if (!servicesParent) {
-          //   setError("Please create the Services parent page first");
-          //   setCreateModal((prev) => ({ ...prev, creating: false }));
-          //   return;
-          // }
-
           pageType = "Parent";
           parentId = null;
         }
@@ -237,6 +229,91 @@ const PageList = () => {
 
       handleCreateModalClose();
       fetchPages();
+      navigate("/admin/pages");
+    } catch (err) {
+      setError(err.response?.data?.message || "Failed to create page");
+      console.log("ERORR HEREEE----- ", err.message);
+      setCreateModal((prev) => ({ ...prev, creating: false }));
+    }
+  };
+
+  const handleCreatePage = async () => {
+    if (!createModal.title.trim()) {
+      setError("Please enter a page title");
+      return;
+    }
+
+    try {
+      setCreateModal((prev) => ({ ...prev, creating: true }));
+      setError("");
+      setSuccess("");
+
+      let slug = generateSlug(createModal.title);
+      let template = "normal";
+      let pageType = "none";
+      let parentId = null;
+
+      if (createModal.layout === "service") {
+        template = "service";
+
+        if (createModal.pageSlug) {
+          pageType = "Child";
+          parentId = createModal.pageSlug;
+        } else {
+          pageType = "Parent";
+          parentId = null;
+        }
+      }
+
+      const createdPage = await pageService.createPage({
+        title: createModal.title.trim(),
+        slug,
+        content: "",
+        status: "draft",
+        menuLocation: "none",
+        metaTitle: null,
+        metaDescription: null,
+        template,
+        pageType,
+        parentId,
+      });
+
+      handleCreateModalClose();
+      fetchPages();
+
+      // Open respective editor/builder route immediately after create
+      const newPage =
+        createdPage?.page || createdPage?.data?.page || createdPage;
+
+      if (template === "service") {
+        navigate(`/admin/services/${slug}`);
+        return;
+      }
+
+      if (newPage?.id) {
+        navigate(`/admin/pages/edit/${newPage.id}`);
+        return;
+      }
+
+      // fallback if API doesn't return created page id
+      const pageListRes = await pageService.getAllPages({
+        page: 1,
+        limit: 1,
+        slug,
+      });
+
+      const matchedPage = pageListRes.pages?.[0];
+
+      if (matchedPage?.template === "service") {
+        navigate(`/admin/services/${matchedPage.slug}`);
+        return;
+      }
+
+      if (matchedPage?.id) {
+        navigate(`/admin/pages/edit/${matchedPage.id}`);
+        return;
+      }
+
       navigate("/admin/pages");
     } catch (err) {
       setError(err.response?.data?.message || "Failed to create page");
@@ -419,8 +496,6 @@ const PageList = () => {
         title="Create New Page"
       >
         <div className={styles.createPageModal}>
-          {/* <div className={styles.createPageIcon}>＋</div> */}
-
           <p className={styles.createPageText}>
             Choose what kind of page you want to create.
           </p>
