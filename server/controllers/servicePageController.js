@@ -178,8 +178,81 @@ const getServicePage = async (req, res, next) => {
   }
 };
 
+const saveServicePage = async (req, res, next) => {
+  try {
+    const { slug } = req.params;
+    const content = req.body.content;
+
+    if (!content) {
+      return res.status(400).json({
+        success: false,
+        message: "Service page content missing",
+      });
+    }
+
+    let sortOrder = 1;
+
+    for (const sectionKey of Object.keys(content)) {
+      const sectionData = content[sectionKey];
+
+      let section = await ServicePageSection.findOne({
+        where: {
+          section_key: sectionKey,
+          page_slug: slug,
+        },
+      });
+
+      if (!section) {
+        section = await ServicePageSection.create({
+          page_slug: slug,
+          section_key: sectionKey,
+          title: sectionKey.replace(/_/g, " ").toUpperCase(),
+          sort_order: sortOrder,
+        });
+      } else {
+        section.sort_order = sortOrder;
+        await section.save();
+      }
+
+      for (const fieldKey of Object.keys(sectionData)) {
+        if (fieldKey.endsWith("_preview") || fieldKey === "preview") continue;
+
+        const value = sectionData[fieldKey];
+
+        if (typeof value === "string" && value.startsWith("blob:")) continue;
+
+        const [field, created] =
+          await ServicePageSectionField.findOrCreate({
+            where: {
+              section_id: section.id,
+              field_key: fieldKey,
+            },
+            defaults: {
+              field_value: value,
+              field_type: fieldKey.includes("image") ? "image" : "text",
+            },
+          });
+
+        if (!created) {
+          field.field_value = value;
+          field.field_type = fieldKey.includes("image") ? "image" : "text";
+          await field.save();
+        }
+      }
+
+      sortOrder++;
+    }
+
+    res.json({
+      success: true,
+      message: `${slug} page saved successfully`,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
 
 module.exports = {
   getServicePage,
-  // saveServicePage,
+  saveServicePage,
 };

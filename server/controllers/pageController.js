@@ -925,16 +925,16 @@ const updatePage = async (req, res, next) => {
       });
     }
 
-    if (
-      finalTemplate === "service" &&
-      finalPageType === "child" &&
-      !finalparentId
-    ) {
-      return res.status(400).json({
-        error: "Validation Error",
-        message: "Child service pages must have a parentId",
-      });
-    }
+    // if (
+    //   finalTemplate === "service" &&
+    //   finalPageType === "child" &&
+    //   !finalparentId
+    // ) {
+    //   return res.status(400).json({
+    //     error: "Validation Error",
+    //     message: "Child service pages must have a parentId",
+    //   });
+    // }
 
     if (finalparentId) {
       if (parseInt(finalparentId) === parseInt(id)) {
