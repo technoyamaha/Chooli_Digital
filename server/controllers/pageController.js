@@ -641,15 +641,16 @@ const createPageOLD = async (req, res, next) => {
   });
 }
 
-if (
-  parentPage.template !== "service" ||
-  parentPage.pageType !== "parent"
-) {
-  return res.status(400).json({
-    error: "Validation Error",
-    message: "parentId must point to a parent service page",
-  });
-}
+// if (
+//   parentPage.template !== "service" ||
+//   parentPage.pageType !== "parent"
+// ) {
+//   return res.status(400).json({
+//     error: "Validation Error",
+//     message: "parentId must point to a parent service page",
+//   });
+// }
+
     const page = await Page.create({
       title,
       slug: finalSlug,
@@ -658,7 +659,7 @@ if (
       menuLocation,
       template,
       pageType,
-   parentId: resolvedParentId,
+      parentId: resolvedParentId,
       metaTitle,
       metaDescription,
     });
