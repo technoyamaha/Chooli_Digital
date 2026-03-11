@@ -120,6 +120,15 @@ const PageList = () => {
     navigate(`/admin/pages/edit/${page.id}`);
   };
 
+    const handleDeleteClick = (page) => {
+    setDeleteModal({
+      isOpen: true,
+      pageId: page.id,
+      pageTitle: page.title,
+    });
+  };
+
+
   // helper's Method
   const handleDeleteConfirm = async () => {
     try {
@@ -358,6 +367,7 @@ const PageList = () => {
                       <Button
                         variant="secondary"
                         size="small"
+                        className="editBtnCustom"
                         onClick={() => handleEdit(page)}
                       >
                         Edit
@@ -365,6 +375,7 @@ const PageList = () => {
                       {/* <Button
                         variant="danger"
                         size="small"
+                        className="deleteBtnCustom"
                         onClick={() => handleDeleteClick(page)}
                       >
                         Delete
