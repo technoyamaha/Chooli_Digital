@@ -1,7 +1,7 @@
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
 import styles from "./Services.module.css";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import servicesPageService from "../../services/servicesPageService";
 import uploadService from "../../services/uploadService";
 import pageService from "../../services/pageService";
@@ -10,21 +10,68 @@ const API_BASE = import.meta.env.VITE_API_URL.replace("/api", "");
 import Alert from "../../components/common/Alert";
 
 const Services = () => {
-  const quillModules = {
-    toolbar: [
-      [{ header: [1, 2, 3, false] }],
-      ["bold", "italic", "underline", "strike"],
-      [
-        { color: ["#F07027", "#000000", "#FFFFFF"] },
-        { background: ["#F07027", "#000000", "#FFFFFF"] },
-      ],
-      [{ list: "ordered" }, { list: "bullet" }],
-      ["link", "image"],
-      ["clean"],
-    ],
+  const handleQuillImageUpload = async (editorRef) => {
+    const input = document.createElement("input");
+    input.setAttribute("type", "file");
+    input.setAttribute("accept", "image/*");
+    input.click();
+
+    input.onchange = async () => {
+      const file = input.files?.[0];
+      if (!file) return;
+
+      try {
+        const uploadedPath = await uploadService.uploadImage(file);
+        const quill = editorRef?.current?.getEditor();
+
+        if (!quill) return;
+
+        const range = quill.getSelection(true);
+        const imageUrl = uploadedPath.replace(API_BASE, "");
+
+        quill.insertEmbed(range?.index || 0, "image", imageUrl, "user");
+        quill.setSelection((range?.index || 0) + 1, 0);
+      } catch (error) {
+        console.error("Quill image upload failed:", error);
+        setAlert({
+          show: true,
+          type: "error",
+          message: "Image upload failed",
+        });
+      }
+    };
   };
 
-  const quillTitleModules = {
+  const getQuillModules = (editorRef) => ({
+    toolbar: {
+      container: [
+        [{ header: [1, 2, 3, false] }],
+        ["bold", "italic", "underline", "strike"],
+        [
+          { color: ["#F07027", "#000000", "#FFFFFF"] },
+          { background: ["#F07027", "#000000", "#FFFFFF"] },
+        ],
+        [{ list: "ordered" }, { list: "bullet" }],
+        ["link", "image"],
+        ["clean"],
+      ],
+      handlers: {
+        image: () => handleQuillImageUpload(editorRef),
+      },
+    },
+  });
+
+  const stripApiBaseFromHtml = (html) => {
+    if (!html || typeof html !== "string") return html;
+    return html.replaceAll(`${API_BASE}/uploads/`, "/uploads/");
+  };
+
+  const addApiBaseToHtmlImages = (html) => {
+    if (!html || typeof html !== "string") return html;
+    return html.replaceAll('src="/uploads/', `src="${API_BASE}/uploads/`);
+  };
+
+    const quillTitleModules = {
     toolbar: [
       [{ header: [1, 2, false] }],
       ["bold", "italic", "underline"],
@@ -126,8 +173,63 @@ const Services = () => {
     metaTitle: "",
     metaDescription: "",
   });
-
   const [pageId, setPageId] = useState(null);
+
+  // <---- EDITOR IMAGE HANDLING ---->
+  const subDescriptionRef = useRef(null);
+  const seoSectionDescriptionRef = useRef(null);
+  const seoLeftDescriptionRef = useRef(null);
+  const tabsSectionDescriptionRef = useRef(null);
+  const reviewsLeftDescriptionRef = useRef(null);
+  const reviewsRightDescriptionRef = useRef(null);
+  const whyChooseDescriptionRef = useRef(null);
+  const ctaDescriptionRef = useRef(null);
+  const tabDescriptionRefs = useRef([]);
+  const tabDescriptionModulesRef = useRef([]);
+  // <---- EDITOR IMAGE HANDLING END HERE---->
+
+  // <---- HELPER FOR IMAGE UPLOAD ---->
+  const subDescriptionModules = useMemo(
+    () => getQuillModules(subDescriptionRef),
+    [],
+  );
+
+  const seoSectionDescriptionModules = useMemo(
+    () => getQuillModules(seoSectionDescriptionRef),
+    [],
+  );
+
+  const seoLeftDescriptionModules = useMemo(
+    () => getQuillModules(seoLeftDescriptionRef),
+    [],
+  );
+
+  const tabsSectionDescriptionModules = useMemo(
+    () => getQuillModules(tabsSectionDescriptionRef),
+    [],
+  );
+
+  const reviewsLeftDescriptionModules = useMemo(
+    () => getQuillModules(reviewsLeftDescriptionRef),
+    [],
+  );
+
+  const reviewsRightDescriptionModules = useMemo(
+    () => getQuillModules(reviewsRightDescriptionRef),
+    [],
+  );
+
+  const whyChooseDescriptionModules = useMemo(
+    () => getQuillModules(whyChooseDescriptionRef),
+    [],
+  );
+
+  const ctaDescriptionModules = useMemo(
+    () => getQuillModules(ctaDescriptionRef),
+    [],
+  );
+
+  // <---- HELPER FOR IMAGE UPLOAD END HERE ---->
 
   const [loading, setLoading] = useState(false);
   useEffect(() => {
@@ -288,7 +390,9 @@ const Services = () => {
         const index = i + 1;
 
         tabsData[`tab_${index}_title`] = tab.title || "";
-        tabsData[`tab_${index}_description`] = tab.description || "";
+        tabsData[`tab_${index}_description`] = stripApiBaseFromHtml(
+          tab.description || "",
+        );
         tabsData[`tab_${index}_points`] = tab.points || "";
         tabsData[`tab_${index}_image`] = tab.image || "";
       });
@@ -302,14 +406,20 @@ const Services = () => {
         },
         services_sub_heading: {
           sub_title: subHeading.sub_title || "",
-          sub_description: subHeading.sub_description || "",
+          sub_description: stripApiBaseFromHtml(
+            subHeading.sub_description || "",
+          ),
           sub_image: subHeading.sub_image || "",
         },
         seo_strategy_section: {
           section_title: seoStrategy.section_title || "",
-          section_description: seoStrategy.section_description || "",
+          section_description: stripApiBaseFromHtml(
+            seoStrategy.section_description || "",
+          ),
           left_title: seoStrategy.left_title || "",
-          left_description: seoStrategy.left_description || "",
+          left_description: stripApiBaseFromHtml(
+            seoStrategy.left_description || "",
+          ),
           benefits_title: seoStrategy.benefits_title || "",
           benefit_1: seoStrategy.benefit_1 || "",
           benefit_2: seoStrategy.benefit_2 || "",
@@ -317,29 +427,38 @@ const Services = () => {
         },
         services_tabs_section: {
           services_tabs_title: tabsSection.services_tabs_title || "",
-          services_tabs_description:
+          services_tabs_description: stripApiBaseFromHtml(
             tabsSection.services_tabs_description || "",
+          ),
           ...tabsData,
         },
         reviews_content_section: {
           section_title: reviewsSection.section_title || "",
           left_title: reviewsSection.left_title || "",
-          left_description: reviewsSection.left_description || "",
+          left_description: stripApiBaseFromHtml(
+            reviewsSection.left_description || "",
+          ),
           left_points: reviewsSection.left_points || "",
           right_title: reviewsSection.right_title || "",
           right_points: reviewsSection.right_points || "",
-          right_description: reviewsSection.right_description || "",
+          right_description: stripApiBaseFromHtml(
+            reviewsSection.right_description || "",
+          ),
         },
         why_choose_section: {
           section_title: whyChoose.section_title || "",
-          section_description: whyChoose.section_description || "",
+          section_description: stripApiBaseFromHtml(
+            whyChoose.section_description || "",
+          ),
           left_image: whyChoose.left_image || "",
           right_image: whyChoose.right_image || "",
           points: whyChoose.points || "",
         },
         cta_section: {
           cta_title: ctaSection.cta_title || "",
-          cta_description: ctaSection.cta_description || "",
+          cta_description: stripApiBaseFromHtml(
+            ctaSection.cta_description || "",
+          ),
           cta_button_text: ctaSection.cta_button_text || "",
           cta_button_url: ctaSection.cta_button_url || "",
         },
@@ -382,10 +501,13 @@ const Services = () => {
   };
 
   const deleteTab = (index) => {
-    const updated = [...tabs];
-    updated.splice(index, 1);
-    setTabs(updated);
-  };
+  const updated = [...tabs];
+  updated.splice(index, 1);
+  setTabs(updated);
+
+  tabDescriptionRefs.current.splice(index, 1);
+  tabDescriptionModulesRef.current.splice(index, 1);
+};
 
   const updateTab = (index, key, value) => {
     const updated = [...tabs];
@@ -531,15 +653,17 @@ const Services = () => {
                   <label>Description</label>
 
                   <ReactQuill
+                    ref={subDescriptionRef}
                     theme="snow"
-                    value={subHeading.sub_description}
+                    value={addApiBaseToHtmlImages(subHeading.sub_description)}
                     onChange={(value) =>
                       setSubHeading((prev) => ({
                         ...prev,
-                        sub_description: value,
+                        sub_description: stripApiBaseFromHtml(value),
                       }))
                     }
-                    modules={quillModules}
+                    modules={subDescriptionModules}
+                    formats={quillFormats}
                   />
                 </div>
               </div>
@@ -570,15 +694,17 @@ const Services = () => {
               <label>Section Description</label>
 
               <ReactQuill
+                ref={seoSectionDescriptionRef}
                 theme="snow"
-                value={seoStrategy.section_description}
+                value={addApiBaseToHtmlImages(seoStrategy.section_description)}
                 onChange={(value) =>
                   setSeoStrategy((prev) => ({
                     ...prev,
-                    section_description: value,
+                    section_description: stripApiBaseFromHtml(value),
                   }))
                 }
-                modules={quillModules}
+                modules={seoSectionDescriptionModules}
+                formats={quillFormats}
               />
             </div>
 
@@ -605,15 +731,17 @@ const Services = () => {
                   <label>Left Description</label>
 
                   <ReactQuill
+                    ref={seoLeftDescriptionRef}
                     theme="snow"
-                    value={seoStrategy.left_description}
+                    value={addApiBaseToHtmlImages(seoStrategy.left_description)}
                     onChange={(value) =>
                       setSeoStrategy((prev) => ({
                         ...prev,
-                        left_description: value,
+                        left_description: stripApiBaseFromHtml(value),
                       }))
                     }
-                    modules={quillModules}
+                    modules={seoLeftDescriptionModules}
+                    formats={quillFormats}
                   />
                 </div>
               </div>
@@ -632,7 +760,7 @@ const Services = () => {
                       }))
                     }
                     formats={quillFormats}
-                    modules={quillModules}
+                    modules={quillTitleModules}
                   />
                 </div>
 
@@ -700,7 +828,7 @@ const Services = () => {
                   }))
                 }
                 formats={quillFormats}
-                modules={quillModules}
+                modules={quillTitleModules}
               />
             </div>
 
@@ -708,15 +836,19 @@ const Services = () => {
               <label>Section Description</label>
 
               <ReactQuill
+                ref={tabsSectionDescriptionRef}
                 theme="snow"
-                value={tabsSection.services_tabs_description}
+                value={addApiBaseToHtmlImages(
+                  tabsSection.services_tabs_description,
+                )}
                 onChange={(value) =>
                   setTabsSection((prev) => ({
                     ...prev,
-                    services_tabs_description: value,
+                    services_tabs_description: stripApiBaseFromHtml(value),
                   }))
                 }
-                modules={quillModules}
+                modules={tabsSectionDescriptionModules}
+                formats={quillFormats}
               />
             </div>
 
@@ -724,95 +856,107 @@ const Services = () => {
               + Add Tab
             </button>
 
-            {tabs.map((tab, index) => (
-              <div key={index} className={styles.serviceCard}>
-                <div className={styles.formGroup}>
-                  <label>Tab Name</label>
+            {tabs.map((tab, index) => {
+              if (!tabDescriptionRefs.current[index]) {
+                tabDescriptionRefs.current[index] = React.createRef();
+              }
 
-                  <input
-                    value={tab.title}
-                    onChange={(e) => updateTab(index, "title", e.target.value)}
-                  />
-                </div>
+              if (!tabDescriptionModulesRef.current[index]) {
+                tabDescriptionModulesRef.current[index] = getQuillModules(
+                  tabDescriptionRefs.current[index],
+                );
+              }
 
-                <div className={styles.formGroup}>
-                  <label>Description</label>
+              return (
+                <div key={index} className={styles.serviceCard}>
+                  <div className={styles.formGroup}>
+                    <label>Tab Name</label>
 
-                  <ReactQuill
-                    theme="snow"
-                    value={tab.description}
-                    onChange={(value) => updateTab(index, "description", value)}
-                    modules={quillModules}
-                  />
-                </div>
-
-                {/* <div className={styles.formGroup}>
-                  <label>Bullet Points</label>
-
-                  <textarea
-                    value={tab.points}
-                    placeholder="One point per line"
-                    onChange={(e) => updateTab(index, "points", e.target.value)}
-                  />
-                </div> */}
-
-                <div className={styles.formGroup}>
-                  <label>Image</label>
-
-                  <input
-                    type="file"
-                    onChange={async (e) => {
-                      const file = e.target.files[0];
-                      if (!file) return;
-
-                      const preview = URL.createObjectURL(file);
-
-                      const updated = [...tabs];
-                      updated[index] = {
-                        ...updated[index],
-                        preview,
-                      };
-                      setTabs(updated);
-
-                      try {
-                        const uploadedPath =
-                          await uploadService.uploadImage(file);
-
-                        const uploadedTabs = [...tabs];
-                        uploadedTabs[index] = {
-                          ...uploadedTabs[index],
-                          image: uploadedPath,
-                        };
-                        setTabs(uploadedTabs);
-                      } catch (error) {
-                        console.error("Tab image upload failed:", error);
+                    <input
+                      value={tab.title}
+                      onChange={(e) =>
+                        updateTab(index, "title", e.target.value)
                       }
-                    }}
-                  />
-
-                  {tab.image && (
-                    <img
-                      className={styles.preview}
-                      src={
-                        tab.preview
-                          ? tab.preview
-                          : tab.image
-                            ? `${API_BASE}${tab.image}`
-                            : ""
-                      }
-                      alt="tab preview"
                     />
-                  )}
-                </div>
+                  </div>
 
-                <button
-                  className={styles.deleteBtn}
-                  onClick={() => deleteTab(index)}
-                >
-                  Delete Tab
-                </button>
-              </div>
-            ))}
+                  <div className={styles.formGroup}>
+                    <label>Description</label>
+
+                    <ReactQuill
+                      ref={tabDescriptionRefs.current[index]}
+                      theme="snow"
+                      value={addApiBaseToHtmlImages(tab.description || "")}
+                      onChange={(value) =>
+                        updateTab(
+                          index,
+                          "description",
+                          stripApiBaseFromHtml(value),
+                        )
+                      }
+                      modules={tabDescriptionModulesRef.current[index]}
+                      formats={quillFormats}
+                    />
+                  </div>
+
+                  <div className={styles.formGroup}>
+                    <label>Image</label>
+
+                    <input
+                      type="file"
+                      onChange={async (e) => {
+                        const file = e.target.files[0];
+                        if (!file) return;
+
+                        const preview = URL.createObjectURL(file);
+
+                        const updated = [...tabs];
+                        updated[index] = {
+                          ...updated[index],
+                          preview,
+                        };
+                        setTabs(updated);
+
+                        try {
+                          const uploadedPath =
+                            await uploadService.uploadImage(file);
+
+                          const uploadedTabs = [...tabs];
+                          uploadedTabs[index] = {
+                            ...uploadedTabs[index],
+                            image: uploadedPath,
+                          };
+                          setTabs(uploadedTabs);
+                        } catch (error) {
+                          console.error("Tab image upload failed:", error);
+                        }
+                      }}
+                    />
+
+                    {tab.image && (
+                      <img
+                        className={styles.preview}
+                        src={
+                          tab.preview
+                            ? tab.preview
+                            : tab.image
+                              ? `${API_BASE}${tab.image}`
+                              : ""
+                        }
+                        alt="tab preview"
+                      />
+                    )}
+                  </div>
+
+                  <button
+                    className={styles.deleteBtn}
+                    onClick={() => deleteTab(index)}
+                  >
+                    Delete Tab
+                  </button>
+                </div>
+              );
+            })}
           </div>
 
           {/* SECTION 5 — REVIEWS & CONTENT */}
@@ -832,7 +976,7 @@ const Services = () => {
                   }))
                 }
                 formats={quillFormats}
-                modules={quillModules}
+                modules={quillTitleModules}
               />
             </div>
 
@@ -859,15 +1003,19 @@ const Services = () => {
                   <label>Left Description</label>
 
                   <ReactQuill
+                    ref={reviewsLeftDescriptionRef}
                     theme="snow"
-                    value={reviewsSection.left_description}
+                    value={addApiBaseToHtmlImages(
+                      reviewsSection.left_description,
+                    )}
                     onChange={(value) =>
                       setReviewsSection((prev) => ({
                         ...prev,
-                        left_description: value,
+                        left_description: stripApiBaseFromHtml(value),
                       }))
                     }
-                    modules={quillModules}
+                    modules={reviewsLeftDescriptionModules}
+                    formats={quillFormats}
                   />
                 </div>
 
@@ -924,15 +1072,19 @@ const Services = () => {
                   <label>Right Description</label>
 
                   <ReactQuill
+                    ref={reviewsRightDescriptionRef}
                     theme="snow"
-                    value={reviewsSection.right_description}
+                    value={addApiBaseToHtmlImages(
+                      reviewsSection.right_description,
+                    )}
                     onChange={(value) =>
                       setReviewsSection((prev) => ({
                         ...prev,
-                        right_description: value,
+                        right_description: stripApiBaseFromHtml(value),
                       }))
                     }
-                    modules={quillModules}
+                    modules={reviewsRightDescriptionModules}
+                    formats={quillFormats}
                   />
                 </div>
               </div>
@@ -964,15 +1116,17 @@ const Services = () => {
               <label>Description</label>
 
               <ReactQuill
+                ref={whyChooseDescriptionRef}
                 theme="snow"
-                value={whyChoose.section_description}
+                value={addApiBaseToHtmlImages(whyChoose.section_description)}
                 onChange={(value) =>
                   setWhyChoose((prev) => ({
                     ...prev,
-                    section_description: value,
+                    section_description: stripApiBaseFromHtml(value),
                   }))
                 }
-                modules={quillModules}
+                modules={whyChooseDescriptionModules}
+                formats={quillFormats}
               />
             </div>
 
@@ -1140,15 +1294,17 @@ const Services = () => {
                   <label>Description</label>
 
                   <ReactQuill
+                    ref={ctaDescriptionRef}
                     theme="snow"
-                    value={ctaSection.cta_description}
+                    value={addApiBaseToHtmlImages(ctaSection.cta_description)}
                     onChange={(value) =>
                       setCtaSection((prev) => ({
                         ...prev,
-                        cta_description: value,
+                        cta_description: stripApiBaseFromHtml(value),
                       }))
                     }
-                    modules={quillModules}
+                    modules={ctaDescriptionModules}
+                    formats={quillFormats}
                   />
                 </div>
               </div>
