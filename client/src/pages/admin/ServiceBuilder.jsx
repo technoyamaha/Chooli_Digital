@@ -138,7 +138,7 @@ const WebDevelopment = () => {
       const sections = res.data.data;
 
       const bannerSection = sections.find(
-        (s) => s.section_key === "web_development_page_banner",
+        (s) => s.section_key === "page_banner",
       );
 
       if (bannerSection) {
@@ -149,9 +149,7 @@ const WebDevelopment = () => {
         setPageBanner((prev) => ({ ...prev, ...fields }));
       }
 
-      const hero = sections.find(
-        (s) => s.section_key === "web_development_hero_section",
-      );
+      const hero = sections.find((s) => s.section_key === "hero_section");
 
       if (hero) {
         const fields = {};
@@ -177,7 +175,7 @@ const WebDevelopment = () => {
 
       // SECTION 3 — Why Choose US
       const whyChoose = sections.find(
-        (s) => s.section_key === "web_development_why_choose_section",
+        (s) => s.section_key === "why_choose_section",
       );
 
       if (whyChoose) {
@@ -190,7 +188,7 @@ const WebDevelopment = () => {
 
       // SECTION 4 — Full-Service
       const servicesGrid = sections.find(
-        (s) => s.section_key === "web_development_services_grid_section",
+        (s) => s.section_key === "services_grid_section",
       );
 
       if (servicesGrid) {
@@ -219,7 +217,7 @@ const WebDevelopment = () => {
 
       //   Section 5 = Benefits Section
       const benefits = sections.find(
-        (s) => s.section_key === "web_development_benefits_section",
+        (s) => s.section_key === "benefits_section",
       );
 
       if (benefits) {
@@ -248,9 +246,7 @@ const WebDevelopment = () => {
 
       //   Section 6 = CTA Section
 
-      const cta = sections.find(
-        (s) => s.section_key === "web_development_cta_section",
-      );
+      const cta = sections.find((s) => s.section_key === "cta_section");
 
       if (cta) {
         const fields = {};
@@ -303,15 +299,15 @@ const WebDevelopment = () => {
       });
 
       const payload = {
-        web_development_page_banner: {
+        page_banner: {
           page_title: pageBanner.page_title || "",
         },
-        web_development_hero_section: {
+
+        hero_section: {
           section_title: heroSection.section_title || "",
         },
 
-        // Section 3 = Why Choose US
-        web_development_why_choose_section: {
+        why_choose_section: {
           section_image: whyChooseSection.section_image || "",
           section_title: whyChooseSection.section_title || "",
           section_description: whyChooseSection.section_description || "",
@@ -321,26 +317,23 @@ const WebDevelopment = () => {
 
           card_2_title: whyChooseSection.card_2_title || "",
           card_2_description: whyChooseSection.card_2_description || "",
-          card_2_points: whyChooseSection.card_2_points || "",
 
           card_3_title: whyChooseSection.card_3_title || "",
           card_3_description: whyChooseSection.card_3_description || "",
         },
-        // Section 4 = Full-Service
-        web_development_services_grid_section: {
+
+        services_grid_section: {
           section_title: servicesGridSection.section_title || "",
           section_description: servicesGridSection.section_description || "",
           ...serviceCardsData,
         },
 
-        //   Section 5 = Benefits Section
-        web_development_benefits_section: {
+        benefits_section: {
           section_title: benefitsSection.section_title || "",
           ...benefitCardsData,
         },
 
-        //   Section 6 = CTA Section
-        web_development_cta_section: {
+        cta_section: {
           section_title: ctaSection.section_title || "",
           section_description: ctaSection.section_description || "",
           button_text: ctaSection.button_text || "",
@@ -412,12 +405,11 @@ const WebDevelopment = () => {
     setBenefitCards(updated);
   };
 
-
-  // page Ttile 
+  // page Ttile
   const pageTitle = slug
-  .split("-")
-  .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-  .join(" ");
+    .split("-")
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ");
 
   return (
     <div className={styles.pageLayout}>
@@ -434,7 +426,7 @@ const WebDevelopment = () => {
           )}
 
           <div className={styles.header}>
-            <h2>{pageTitle}  Page Builder</h2>
+            <h2>{pageTitle} Page Builder</h2>
 
             <button onClick={handleSubmit} className={styles.saveBtn}>
               {loading ? "Saving..." : "Save Page"}
