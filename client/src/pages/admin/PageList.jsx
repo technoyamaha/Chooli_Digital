@@ -332,7 +332,7 @@ const PageList = () => {
   }
 
   return (
-    <div className={styles.pageList}>
+    <div className="main-create-page">
       <div className={styles.header}>
         <h1>Pages</h1>
         <Button
@@ -567,10 +567,10 @@ const PageList = () => {
           </div>
 
           <div className={styles.createModalActions}>
-            <Button variant="secondary" onClick={handleCreateModalClose}>
+            <Button variant="secondary" className= "cancelBtnCustom" onClick={handleCreateModalClose}>
               Cancel
             </Button>
-            <Button onClick={handleCreatePage} disabled={createModal.creating}>
+            <Button  className= "continueBtnCustom" onClick={handleCreatePage} disabled={createModal.creating}>
               {createModal.creating ? "Creating..." : "Continue"}
             </Button>
           </div>
