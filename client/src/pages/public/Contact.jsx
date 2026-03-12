@@ -1,9 +1,12 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useOutletContext } from 'react-router-dom';
 import api from '../../services/api';
+import Loading from '../../components/common/Loading';
 
 function Contact() {
-  const { setPageTitle, settings } = useOutletContext();
+  const { setBannerTitle } = useOutletContext();
+  const [contactPageData, setContactPageData] = useState(null);
+  const [loading, setLoading] = useState(true);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -12,10 +15,39 @@ function Contact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitMessage, setSubmitMessage] = useState('');
 
-  // Set banner title
-  if (setPageTitle) {
-    setPageTitle('Contact Us');
-  }
+  useEffect(() => {
+    fetchContactPageData();
+  }, []);
+
+  const fetchContactPageData = async () => {
+    try {
+      setLoading(true);
+      const response = await api.get('/contact-page');
+      setContactPageData(response.data.data);
+      
+      // Set banner title from API
+      const bannerSection = response.data.data?.find(s => s.section_key === 'contact_page_banner');
+      const pageTitle = bannerSection?.fields?.find(f => f.field_key === 'page_title')?.field_value;
+      if (setBannerTitle && pageTitle) {
+        setBannerTitle(pageTitle);
+      }
+    } catch (err) {
+      console.error('Error fetching contact page data:', err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Helper to get section by key
+  const getSection = (sectionKey) => {
+    return contactPageData?.find(section => section.section_key === sectionKey);
+  };
+
+  // Helper to get field value
+  const getFieldValue = (section, fieldKey) => {
+    const field = section?.fields?.find(f => f.field_key === fieldKey);
+    return field?.field_value || '';
+  };
 
   const handleChange = (e) => {
     setFormData({
@@ -46,15 +78,23 @@ function Contact() {
     }
   };
 
-  const contactPhone = settings?.contactPhone || '812-987-7007';
-  const contactEmail = settings?.contactEmail || 'support@choolidigitalmarketing.com';
-  const contactDescription = settings?.contactDescription || '<p>Have a question or ready to start your digital marketing journey? We\'re here to help!</p>';
+  if (loading) return <Loading />;
+
+  // Get sections - using actual API section keys
+  const messageSection = getSection('contact_message_section');
+  const infoSection = getSection('contact_info_section');
+
+  const contactTitle = getFieldValue(messageSection, 'section_title') || '<span class="orange">Send</span> Us a <span class="orange">Message</span>';
+  const contactDescription = getFieldValue(messageSection, 'section_description') || '<p>Have a question or ready to start your digital marketing journey? We\'re here to help!</p>';
+  const contactPhone = getFieldValue(infoSection, 'phone_number') || '812-987-7007';
+  const contactEmail = getFieldValue(infoSection, 'email_address') || 'support@choolidigitalmarketing.com';
+  const contactHours = getFieldValue(infoSection, 'working_hours') || '9.00am – 5.00pm';
 
   return (
     <section className="bussiness-block define_float contact-section">
       <div className="container">
         <div className="heading-wrapper">
-          <h2 className="sub-h2"><span className="orange"> Send</span> Us a <span className="orange">Message</span></h2>
+          <h2 className="sub-h2" dangerouslySetInnerHTML={{ __html: contactTitle }} />
           <div className="disc" dangerouslySetInnerHTML={{ __html: contactDescription }} />
         </div>
         <div className="contact-wrapper cal-to-action-blk-inner define_float">
@@ -87,7 +127,7 @@ function Contact() {
                     <path d="M16 7.66663V16L21 21" stroke="#17376A" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </span>
-                9.00am – 5.00pm
+                {contactHours}
               </li>
             </ul>
           </div>

@@ -1,6 +1,5 @@
 import PropTypes from 'prop-types'
-import { Link } from 'react-router-dom'
-import { getAssetPath } from '../../utils/assetPath'
+import { Link, useLocation } from 'react-router-dom'
 
 const Banner = ({ 
   title = 'Chooli Digital Marketing',
@@ -10,6 +9,16 @@ const Banner = ({
   backgroundImage = 'images/main-banner.png',
   showCta = true
 }) => {
+  const location = useLocation();
+  
+  // Check if it's homepage (only /chooli or /chooli/ or /)
+  const isHomepage = location.pathname === '/chooli' || location.pathname === '/chooli/' || location.pathname === '/';
+  
+  // Helper function to strip HTML tags
+  const stripHtmlTags = (html) => {
+    if (!html) return '';
+    return html.replace(/<[^>]*>/g, '');
+  };
   
   return (
     <section className="site-main-banner define_float">
@@ -17,9 +26,8 @@ const Banner = ({
         <img src={backgroundImage} alt="banner" />
       </div>
       <div className="container">
-        {/* <div className="banner-content"> */}
-        <div className={`banner-content ${!location.pathname.includes("chooli") ? "about-banner-content" : ""}`}>
-          {title && <h1 dangerouslySetInnerHTML={{ __html: title }} />}
+        <div className={`banner-content ${!isHomepage ? "about-banner-content" : ""}`}>
+          {title && <h1>{stripHtmlTags(title)}</h1>}
           {showCta && (
             <div className="main-btn">
               <Link to={ctaLink} className="awesome-btn">
