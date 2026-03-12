@@ -18,7 +18,7 @@ const Banner = ({
       </div>
       <div className="container">
         {/* <div className="banner-content"> */}
-        <div className={`banner-content ${location.pathname !== "/chooli" ? "about-banner-content" : ""}`}>
+        <div className={`banner-content ${!location.pathname.includes("chooli") ? "about-banner-content" : ""}`}>
           {title && <h1 dangerouslySetInnerHTML={{ __html: title }} />}
           {showCta && (
             <div className="main-btn">
