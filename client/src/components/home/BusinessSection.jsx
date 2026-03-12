@@ -35,7 +35,7 @@ const BusinessSection = ({
           </div>
           <div className="ryt-content-td">
             {title && (
-              <h2
+              <div
                 className="sub-h2"
                 dangerouslySetInnerHTML={{ __html: title }}
               />
