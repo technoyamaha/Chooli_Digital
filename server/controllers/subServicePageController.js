@@ -3,14 +3,10 @@
 //   WebDevelopmentPageSectionField,
 // } = require("../models");
 
-
 // const {
 //   PageSection,
 //   PageSectionField,
 // } = require("../models");
-
-
-
 
 // const getServicePageOLD = async (req, res, next) => {
 //   try {
@@ -148,13 +144,14 @@
 //   saveServicePage,
 // };
 
-
-
-
 // NEW
-const { SubServicePageSection, SubServicePageSectionField } = require("../models");
+const {
+  SubServicePageSection,
+  SubServicePageSectionField,
+  Page,
+} = require("../models");
 
-const getServicePage = async (req, res, next) => {
+const getServicePageOLD = async (req, res, next) => {
   try {
     const { slug } = req.params;
 
@@ -171,6 +168,44 @@ const getServicePage = async (req, res, next) => {
 
     res.json({
       success: true,
+      data: sections,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+const getServicePage = async (req, res, next) => {
+  try {
+    const { slug } = req.params;
+
+    // Get page builder sections
+    const sections = await SubServicePageSection.findAll({
+      where: { page_slug: slug },
+      include: [
+        {
+          model: SubServicePageSectionField,
+          as: "fields",
+        },
+      ],
+      order: [["sort_order", "ASC"]],
+    });
+
+    // Get SEO data from pages table
+    const page = await Page.findOne({
+      where: { slug },
+      attributes: ["meta_title", "meta_description"],
+      raw: true,
+    });
+
+    res.json({
+      success: true,
+
+      meta: {
+        meta_title: page?.meta_title || "",
+        meta_description: page?.meta_description || "",
+      },
+
       data: sections,
     });
   } catch (error) {
@@ -221,17 +256,16 @@ const saveServicePage = async (req, res, next) => {
 
         if (typeof value === "string" && value.startsWith("blob:")) continue;
 
-        const [field, created] =
-          await SubServicePageSectionField.findOrCreate({
-            where: {
-              section_id: section.id,
-              field_key: fieldKey,
-            },
-            defaults: {
-              field_value: value,
-              field_type: fieldKey.includes("image") ? "image" : "text",
-            },
-          });
+        const [field, created] = await SubServicePageSectionField.findOrCreate({
+          where: {
+            section_id: section.id,
+            field_key: fieldKey,
+          },
+          defaults: {
+            field_value: value,
+            field_type: fieldKey.includes("image") ? "image" : "text",
+          },
+        });
 
         if (!created) {
           field.field_value = value;

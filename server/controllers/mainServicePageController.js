@@ -1,10 +1,11 @@
 const {
   MainServicePageSection,
   MainServicePageSectionField,
+  Page,
 } = require("../models");
 
 // GET SERVICES PAGE CONTENT
-const getServicesPage = async (req, res, next) => {
+const getServicesPageOLD = async (req, res, next) => {
   try {
     const sections = await MainServicePageSection.findAll({
       include: [
@@ -25,6 +26,41 @@ const getServicesPage = async (req, res, next) => {
   }
 };
 
+// GET SERVICES PAGE CONTENT
+const getServicesPage = async (req, res, next) => {
+  try {
+    // Get builder sections
+    const sections = await MainServicePageSection.findAll({
+      include: [
+        {
+          model: MainServicePageSectionField,
+          as: "fields",
+        },
+      ],
+      order: [["sort_order", "ASC"]],
+    });
+
+    // Get SEO fields from pages table
+    const page = await Page.findOne({
+      where: { slug: "services" },
+      attributes: ["meta_title", "meta_description"],
+      raw: true,
+    });
+
+    console.log("page data: ", page);
+
+    res.json({
+      success: true,
+      meta: {
+        meta_title: page?.meta_title || "",
+        meta_description: page?.meta_description || "",
+      },
+      data: sections,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
 
 // SAVE SERVICES PAGE CONTENT
 const saveServicesPage = async (req, res, next) => {
@@ -54,30 +90,31 @@ const saveServicesPage = async (req, res, next) => {
       }
 
       for (const fieldKey of Object.keys(sectionData)) {
-  if (fieldKey.endsWith("_preview") || fieldKey === "preview") continue;
+        if (fieldKey.endsWith("_preview") || fieldKey === "preview") continue;
 
-  const value = sectionData[fieldKey];
+        const value = sectionData[fieldKey];
 
-  if (typeof value === "string" && value.startsWith("blob:")) continue;
+        if (typeof value === "string" && value.startsWith("blob:")) continue;
 
-  const [field, created] =
-    await MainServicePageSectionField.findOrCreate({
-      where: {
-        section_id: section.id,
-        field_key: fieldKey,
-      },
-      defaults: {
-        field_value: value,
-        field_type: fieldKey.includes("image") ? "image" : "text",
-      },
-    });
+        const [field, created] = await MainServicePageSectionField.findOrCreate(
+          {
+            where: {
+              section_id: section.id,
+              field_key: fieldKey,
+            },
+            defaults: {
+              field_value: value,
+              field_type: fieldKey.includes("image") ? "image" : "text",
+            },
+          },
+        );
 
-  if (!created) {
-    field.field_value = value;
-    field.field_type = fieldKey.includes("image") ? "image" : "text";
-    await field.save();
-  }
-}
+        if (!created) {
+          field.field_value = value;
+          field.field_type = fieldKey.includes("image") ? "image" : "text";
+          await field.save();
+        }
+      }
     }
 
     res.json({
