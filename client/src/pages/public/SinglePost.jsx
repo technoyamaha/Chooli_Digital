@@ -144,180 +144,94 @@ const SinglePost = () => {
       />
 
       {/* Main Content Section */}
-      <section className="bussiness-block define_float seo-service-section single-post">
+
+      <section className="main-blog-details-section">
         <div className="container">
-          <div className="heading-wrapper text-center">
-            <h2 className="sub-h2">{post.title}</h2>
-            <div style={{ display: 'flex', gap: '20px', justifyContent: 'center', marginTop: '15px', flexWrap: 'wrap' }}>
-              <span style={{ color: '#17376A', fontWeight: '500' }}>
-                By {post.author?.name || 'Unknown'}
-              </span>
-              <span style={{ color: '#F07027', fontWeight: '500' }}>
-                {formatDate(post.createdAt || post.created_at)}
-              </span>
+          <div className="innerblog-detail">
+            <div className="blog-detail-img">
+             <img src="https://purposeful-yellow-python.147-79-68-79.cpanel.site/backend/uploads/news-img-1772705220320-113019784.png" alt="banner"></img>
             </div>
-            {post.categories && post.categories.length > 0 && (
-              <div style={{ display: 'flex', gap: '10px', justifyContent: 'center', marginTop: '15px', flexWrap: 'wrap' }}>
-                {post.categories.map((category) => (
-                  <Link
-                    key={category.id}
-                    to={`/category/${category.slug}`}
-                    style={{
-                      background: '#F07027',
-                      color: 'white',
-                      padding: '5px 15px',
-                      borderRadius: '20px',
-                      textDecoration: 'none',
-                      fontSize: '14px'
-                    }}
-                  >
-                    {category.name}
-                  </Link>
-                ))}
+            <div className="blog-content">
+              <div className="author-date">
+                  <span className="date">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M4.15 0V3.32H5.81V0H4.15ZM14.11 0V3.32H15.77V0H14.11ZM0.83 2.49C0.372852 2.49 0 2.86285 0 3.32V5.81C0 6.26715 0.372852 6.64 0.83 6.64V19.92H19.09V6.64C19.5471 6.64 19.92 6.26715 19.92 5.81V3.32C19.92 2.86285 19.5471 2.49 19.09 2.49H16.6V4.15H13.28V2.49H6.64V4.15H3.32V2.49H0.83ZM2.49 6.64H17.43V18.26H2.49V6.64ZM4.15 8.3V9.96H5.81V8.3H4.15ZM7.47 8.3V9.96H9.13V8.3H7.47ZM10.79 8.3V9.96H12.45V8.3H10.79ZM14.11 8.3V9.96H15.77V8.3H14.11ZM4.15 11.62V13.28H5.81V11.62H4.15ZM7.47 11.62V13.28H9.13V11.62H7.47ZM10.79 11.62V13.28H12.45V11.62H10.79ZM14.11 11.62V13.28H15.77V11.62H14.11ZM4.15 14.94V16.6H5.81V14.94H4.15ZM7.47 14.94V16.6H9.13V14.94H7.47ZM10.79 14.94V16.6H12.45V14.94H10.79ZM14.11 14.94V16.6H15.77V14.94H14.11Z" fill="#F07027"/>
+                    </svg>
+                  June 1, 2025 </span> <span className="client-name"> 
+                    <svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M10.01 0C4.49066 0 0 4.49066 0 10.01C0 15.5293 4.49066 20.02 10.01 20.02C15.5293 20.02 20.02 15.5293 20.02 10.01C20.02 4.49066 15.5293 0 10.01 0ZM10.01 1.54C14.6962 1.54 18.48 5.32383 18.48 10.01C18.48 14.6962 14.6962 18.48 10.01 18.48C5.32383 18.48 1.54 14.6962 1.54 10.01C1.54 5.32383 5.32383 1.54 10.01 1.54ZM10.01 3.85C7.8925 3.85 6.16 5.5825 6.16 7.7C6.16 8.86703 6.70441 9.90473 7.53156 10.6116C5.79906 11.5109 4.62 13.3216 4.62 15.4H6.16C6.16 13.2645 7.87445 11.55 10.01 11.55C12.1455 11.55 13.86 13.2645 13.86 15.4H15.4C15.4 13.3216 14.2209 11.5109 12.4884 10.6116C13.3156 9.90473 13.86 8.86703 13.86 7.7C13.86 5.5825 12.1275 3.85 10.01 3.85ZM10.01 5.39C11.2943 5.39 12.32 6.41566 12.32 7.7C12.32 8.98434 11.2943 10.01 10.01 10.01C8.72566 10.01 7.7 8.98434 7.7 7.7C7.7 6.41566 8.72566 5.39 10.01 5.39Z" fill="#F07027"/>
+                    </svg>
+                  John deo</span> 
+                  <span className="comment"> 
+                    <svg width="21" height="18" viewBox="0 0 21 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M3.08 0C1.38961 0 0 1.3866 0 3.08V10.78C0 12.4704 1.38961 13.86 3.08 13.86H4.86063L6.20813 17.2288C6.31941 17.5295 6.60816 17.7311 6.93 17.7311C7.25184 17.7311 7.54059 17.5295 7.65188 17.2288L8.99938 13.86H16.94C18.6304 13.86 20.02 12.4704 20.02 10.78V3.08C20.02 1.3866 18.6304 0 16.94 0H3.08ZM3.08 1.54H16.94C17.8002 1.54 18.48 2.21977 18.48 3.08V10.78C18.48 11.6372 17.7972 12.32 16.94 12.32H8.47C8.15418 12.317 7.86543 12.5065 7.74813 12.8012L6.93 14.8466L6.11188 12.8012C5.99457 12.5065 5.70582 12.317 5.39 12.32H3.08C2.22277 12.32 1.54 11.6372 1.54 10.78V3.08C1.54 2.21977 2.21977 1.54 3.08 1.54Z" fill="#F07027"/>
+                    </svg>
+                  0 Comment</span>
               </div>
-            )}
-          </div>
-        </div>
-
-        <div className="container">
-          <div className="business-inner-grid">
-            <div className="ryt-content-td" style={{ width: '100%' }}>
-              <div className="disp-blk">
-                <div
-                  className="disc"
-                  dangerouslySetInnerHTML={{ __html: post.content }}
-                  style={{ lineHeight: '1.8' }}
-                />
-              </div>
-
-              {post.tags && post.tags.length > 0 && (
-                <div style={{ marginTop: '30px', display: 'flex', gap: '10px', flexWrap: 'wrap', alignItems: 'center' }}>
-                  <strong style={{ color: '#17376A' }}>Tags:</strong>
-                  {post.tags.map((tag) => (
-                    <span
-                      key={tag.id}
-                      style={{
-                        background: '#f5f5f5',
-                        color: '#17376A',
-                        padding: '5px 12px',
-                        borderRadius: '15px',
-                        fontSize: '14px'
-                      }}
-                    >
-                      #{tag.name}
-                    </span>
-                  ))}
+              <div className="blog-description">
+                <h2>Marketing With Purpose: Helping Local Businesses Grow</h2>
+                <div className="bottom-blog-content">
+                  <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged.</p>
                 </div>
-              )}
+                <div className="main-quote-content">
+                  <div className="left-qoute-img">
+                    <img src={getAssetPath('/images/commas.svg')} alt="icon" />
+                  </div>
+                  <div className="quote-content">
+                    <p>Pellentesque sollicitudin congue dolor non aliquam, reflecting a system where structure and intention are carefully aligned to avoid unnecessary complexity. In any dynamic environment—whether industrial, academic, or organizational—the ability to maintain a steady flow of communication.</p>
+                    <p>It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</p>
+                  </div>
+                </div>    
+              </div>
+            </div>
+            <div className="bottom-blog-form">
+              <div className="main-tags-col">
+                <h4>Tags:</h4>
+                <div className="tags-name">
+                  <ul>
+                    <li>SEO strategy</li>
+                    <li>Google ranking</li>
+                    <li>business growth</li>
+                    <li>digital marketing</li>
+                    <li>social media</li>
+                  </ul>
+                </div>
+              </div>
+              <div className="leave-a-reply-form">
+                <div className="form-top-heading">
+                  <h3>Leave a Reply</h3>
+                  <p>Your email address will not be published. Required fields are marked *</p>
+                </div>
+                <div class="form-main-blog">
+                  <form class="blog-detl-from-main">
+                    <div class="form-field">
+                      <input type="text" name="name" placeholder="Name *" aria-label="Name" aria-invalid="false" value=""></input>
+                    </div>
+                    <div class="form-field">
+                      <input type="text" name="email" placeholder="Email *" aria-label="Email address" aria-invalid="false" value=""></input>
+                    </div>
+                    <div class="form-field">
+                      <textarea name="message" placeholder="Comment *" aria-label="Message" aria-invalid="false"></textarea>
+                    </div>
+                    <div class="form-group-btn">
+                      <button type="submit" class="awesome-btn">
+                        <span class="btn-text">Post Comment</span>
+                        <span class="btn-icon">
+                          <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0.74932 11.6217L11.3559 1.0151M11.3559 1.0151L3.13581 0.749937M11.3559 1.0151L11.6211 9.23522" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                          </svg>
+                        </span>
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* Comments Section */}
-      <section className="bussiness-block define_float bg-grey">
-        <div className="container">
-          <div className="heading-wrapper text-center">
-            <h2 className="sub-h2">
-              <span className="orange">Comments</span> ({approvedComments.length})
-            </h2>
-          </div>
 
-          <div className="container" style={{ maxWidth: '800px', margin: '0 auto' }}>
-            {user ? (
-              <form onSubmit={handleCommentSubmit} style={{ marginBottom: '40px' }}>
-                <div className="form-group">
-                  <textarea
-                    value={commentContent}
-                    onChange={(e) => setCommentContent(e.target.value)}
-                    placeholder="Write your comment..."
-                    rows="4"
-                    style={{
-                      width: '100%',
-                      padding: '15px',
-                      border: '1px solid #ddd',
-                      borderRadius: '5px',
-                      fontSize: '16px',
-                      fontFamily: 'inherit'
-                    }}
-                  />
-                </div>
-                {commentError && (
-                  <Alert 
-                    type="error" 
-                    message={commentError} 
-                    onClose={() => setCommentError(null)} 
-                  />
-                )}
-                {commentSuccess && (
-                  <Alert 
-                    type="success" 
-                    message="Comment submitted! It will appear after approval." 
-                    autoClose={true}
-                    duration={3000}
-                  />
-                )}
-                <div className="main-btn-all more-news-btn" style={{ marginTop: '20px' }}>
-                  <button
-                    type="submit"
-                    disabled={submitting}
-                    className="awesome-btn"
-                  >
-                    <span className="btn-text">
-                      {submitting ? 'Submitting...' : 'Submit Comment'}
-                    </span>
-                    <span class="btn-icon"><svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0.74932 11.6218L11.3559 1.01522M11.3559 1.01522L3.13581 0.750059M11.3559 1.01522L11.6211 9.23534" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
-                  </button>
-                </div>
-              </form>
-            ) : (
-              <p style={{ textAlign: 'center', marginBottom: '40px', fontSize: '16px' }}>
-                <Link to="/login" style={{ color: '#F07027', fontWeight: 'bold' }}>Log in</Link> to leave a comment
-              </p>
-            )}
-
-            <div>
-              {approvedComments.length === 0 ? (
-                <p style={{ textAlign: 'center', color: '#666' }}>
-                  No comments yet. Be the first to comment!
-                </p>
-              ) : (
-                approvedComments.map((comment) => (
-                  <div
-                    key={comment.id}
-                    style={{
-                      background: 'white',
-                      padding: '20px',
-                      borderRadius: '10px',
-                      marginBottom: '20px',
-                      boxShadow: '0 2px 5px rgba(0,0,0,0.05)'
-                    }}
-                  >
-                    <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '10px' }}>
-                      <strong style={{ color: '#17376A' }}>
-                        {comment.author?.name || 'Anonymous'}
-                      </strong>
-                      <span style={{ color: '#999', fontSize: '14px' }}>
-                        {formatDate(comment.createdAt || comment.created_at)}
-                      </span>
-                    </div>
-                    <p style={{ color: '#333', lineHeight: '1.6', margin: 0 }}>
-                      {comment.content}
-                    </p>
-                  </div>
-                ))
-              )}
-            </div>
-          </div>
-
-          <div className="main-btn-all more-news-btn" style={{ marginTop: '40px', textAlign: 'center' }}>
-            <Link to="/blog" className="awesome-btn">
-              <span className="btn-text">Back to Blog</span>
-              <span class="btn-icon"><svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0.74932 11.6217L11.3559 1.0151M11.3559 1.0151L3.13581 0.749937M11.3559 1.0151L11.6211 9.23522" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
-            </Link>
-          </div>
-        </div>
-      </section>
     </>
   );
 };
