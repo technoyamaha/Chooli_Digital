@@ -15,7 +15,7 @@ const WhyChooseSection = ({
         <div className="why-choose-blk-grid">
           <div className="top-content">
             {title && (
-              <h2
+              <div
                 className="sub-h2"
                 dangerouslySetInnerHTML={{ __html: title }}
               />

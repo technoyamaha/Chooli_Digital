@@ -24,14 +24,14 @@ const ServiceCard = ({ service, isActive, stepNumber, onReadMore }) => {
           )}
         </div>
         <div className="icon-content">
-          <h2 className="title" dangerouslySetInnerHTML={{ __html: service.title }} />
+          <div className="title" dangerouslySetInnerHTML={{ __html: service.title }} />
           <p className="text" dangerouslySetInnerHTML={{ __html: service.description }} />
         </div>
       </div>
       <div className="icon-footer">
         <div className="icon-tags">
           {service.tags && service.tags.map((tag, index) => (
-            <span key={index} href="#" className="" dangerouslySetInnerHTML={{ __html: tag }} />
+            <span key={index} className="" dangerouslySetInnerHTML={{ __html: tag }} />
           ))}
           <a 
             href={readMoreUrl}

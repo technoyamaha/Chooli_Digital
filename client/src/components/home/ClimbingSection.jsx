@@ -17,7 +17,7 @@ const ClimbingSection = ({
       <div className="container">
         <div className="lets-start-blk-content">
           <div className="left-col">
-            <h2 className="sub-h2" dangerouslySetInnerHTML={{ __html: title }} />
+            <div className="sub-h2" dangerouslySetInnerHTML={{ __html: title }} />
             <div className="main-btn-all">
               <Link to={ctaLink} className="awesome-btn">
                 <span className="btn-text">{ctaText}</span>

@@ -47,7 +47,7 @@ const SubServiceBuilder = () => {
 
   const quillTitleModules = {
     toolbar: [
-      [{ header: [1, 2, false] }],
+      [{ header: [1, 2, 3, 4, 5, 6, false] }],
       ["bold", "italic", "underline"],
       [{ color: ["#F07027", "#000000", "#FFFFFF"] }],
       ["clean"],
