@@ -171,7 +171,9 @@
     color: #2271b1;
     border-color: #2271b1;
 }
-
+.filterGroup label {
+    margin-bottom: 0;
+}
 /* Responsive Design */
 @media(max-width:1299px){
 

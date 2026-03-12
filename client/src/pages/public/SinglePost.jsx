@@ -144,7 +144,7 @@ const SinglePost = () => {
       />
 
       {/* Main Content Section */}
-      <section className="bussiness-block define_float seo-service-section">
+      <section className="bussiness-block define_float seo-service-section single-post">
         <div className="container">
           <div className="heading-wrapper text-center">
             <h2 className="sub-h2">{post.title}</h2>

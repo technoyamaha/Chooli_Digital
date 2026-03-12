@@ -338,17 +338,19 @@ section.content-inner-1 .icon-bx-wraper.style-6 .icon-footer .icon-tags a.read-m
 ._sectionCard_b4dyf_23 { margin-bottom: 20px; }
 .editBtnCustom { padding: 10px 30px!important; background: #fff!important; border-radius: 4px!important; color: #28a745!important; border: 1px solid #28a745!important; }
 .editBtnCustom:hover { color: #fff!important; background: #28a745!important; border: 1px solid #28a745!important; }
-.DeleteBtnCustom{ padding: 10px 30px!important; background: #fff!important; border-radius: 4px!important; color:    #dc2626!important; border: 1px solid #dc2626!important; }
-.DeleteBtnCustom:hover{ background:  #dc2626!important; color:    #fff!important; }
+.DeleteBtnCustom,
+.deleteBtnCustom{ padding: 10px 30px!important; background: #fff!important; border-radius: 4px!important; color:    #dc2626!important; border: 1px solid #dc2626!important; }
+.DeleteBtnCustom:hover,
+.deleteBtnCustom:hover{ background:  #dc2626!important; color:    #fff!important; }
 .rejectBtnCustom {
     padding: 10px 30px !important;
     background: #fff !important;
     border-radius: 4px !important;
-    border: 1px solid #6c6c6c !important;
-    color: #6c6c6c !important;
+    border: 1px solid #6c757d !important;
+    color: #6c757d !important;
 }
 .rejectBtnCustom:hover {
-    background: #6c6c6c !important;
+    background: #6c757d !important;
     color: #fff !important;
 }
 
@@ -366,7 +368,10 @@ section.content-inner-1 .icon-bx-wraper.style-6 .icon-footer .icon-tags a.read-m
     .banner-content h1 { font-size: 120px; line-height: 148px; }
     h2.sub-h2 { font-size: 50px; line-height: 68px; }
     .site-main-banner:before, .why-choose-blk:before, section.lets-start-blk:before { height: 250px; }
-  
+  .single-post .container{
+    max-width: 80%;
+    margin: 0 auto;
+} 
 }
 @media (max-width:1480px){
     .footer-botom-grid .container { padding-left: 15px; }
@@ -624,6 +629,9 @@ section.content-inner-1 .icon-bx-wraper.style-6 .icon-footer .icon-tags a.read-m
     .business-inner-grid.commitment-inner-grid.seo-strategy-grid  .ryt-content-td .disp-blk ul { gap: 10px;  align-items: flex-start; }
     .contact-strip-blk-grid .ryt-content .contact-btn { width: 90%; }
     .new-grid-main .news-item .news-img { border-radius: 15px; }
+    .single-post .container {
+    max-width: 100%;
+}
 }
 
 @media (max-width:575px){

@@ -184,6 +184,9 @@
 .table .postCell {
     max-width: 280px;
 }
+.emptyState p {
+    margin: 0;
+}
 
 /* Responsive design */
 
