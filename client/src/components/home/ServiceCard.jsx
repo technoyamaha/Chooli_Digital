@@ -31,7 +31,7 @@ const ServiceCard = ({ service, isActive, stepNumber, onReadMore }) => {
       <div className="icon-footer">
         <div className="icon-tags">
           {service.tags && service.tags.map((tag, index) => (
-            <a key={index} href="#" className="" dangerouslySetInnerHTML={{ __html: tag }} />
+            <span key={index} href="#" className="" dangerouslySetInnerHTML={{ __html: tag }} />
           ))}
           <a 
             href={readMoreUrl}
