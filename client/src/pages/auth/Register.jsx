@@ -106,9 +106,9 @@ const Register = () => {
   };
 
   return (
-    <div className={styles.authContainer}>
-      <div className={styles.authCard}>
-        <div className={styles.authHeader}>
+    <div className="register-form-main">
+      <div className="inner-register-form">
+        <div className="top-register-heading">
           <h1 className={styles.authTitle}>Create Account</h1>
           <p className={styles.authSubtitle}>Sign up to get started</p>
         </div>
@@ -121,11 +121,12 @@ const Register = () => {
           />
         )}
         
-        <form onSubmit={handleSubmit} className={styles.authForm}>
+        <form onSubmit={handleSubmit} className="main-form-register">
           <Input
             label="Name"
             type="text"
             name="name"
+            className="input-field-custm"
             value={formData.name}
             onChange={handleChange}
             placeholder="Enter your name"
@@ -138,6 +139,7 @@ const Register = () => {
             label="Email"
             type="email"
             name="email"
+            className="input-field-custm"
             value={formData.email}
             onChange={handleChange}
             placeholder="Enter your email"
@@ -150,6 +152,7 @@ const Register = () => {
             label="Password"
             type="password"
             name="password"
+            className="input-field-custm"
             value={formData.password}
             onChange={handleChange}
             placeholder="Enter your password (min. 8 characters)"
@@ -168,7 +171,7 @@ const Register = () => {
           </Button>
         </form>
         
-        <div className={styles.authFooter}>
+        <div className="register-form-btn">
           <p>
             Already have an account?{' '}
             <Link to="/login" className={styles.authLink}>

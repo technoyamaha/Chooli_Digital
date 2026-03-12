@@ -116,6 +116,7 @@ const Login = () => {
             label="Email"
             type="email"
             name="email"
+            className="input-field-custm"
             value={formData.email}
             onChange={handleChange}
             placeholder="Enter your email"
@@ -128,6 +129,7 @@ const Login = () => {
             label="Password"
             type="password"
             name="password"
+            className="input-field-custm"
             value={formData.password}
             onChange={handleChange}
             placeholder="Enter your password"
