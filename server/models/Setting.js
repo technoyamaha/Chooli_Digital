@@ -34,7 +34,7 @@ module.exports = (sequelize) => {
         defaultValue: "default",
         field: "active_theme",
       },
-      
+
       contactPhone: {
         type: DataTypes.STRING(50),
         allowNull: true,
@@ -54,6 +54,26 @@ module.exports = (sequelize) => {
         type: DataTypes.STRING,
         allowNull: true,
         field: "logo_image",
+      },
+      footerLogo: {
+        type: DataTypes.STRING,
+        allowNull: true,
+        field: "footer_logo",
+      },
+      preFooterCtaText: {
+        type: DataTypes.TEXT,
+        allowNull: true,
+        field: "pre_footer_cta_text",
+      },
+      preFooterCtaButtonText: {
+        type: DataTypes.STRING(255),
+        allowNull: true,
+        field: "pre_footer_cta_button_text",
+      },
+      preFooterCtaButtonUrl: {
+        type: DataTypes.STRING(255),
+        allowNull: true,
+        field: "pre_footer_cta_button_url",
       },
     },
     {

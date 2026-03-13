@@ -122,12 +122,11 @@ const PageList = () => {
     }
 
     // If web-development page → go to fixed Web Development builder
-    // if (page.slug === "web-development") {
-    //   navigate("/admin/web-development");
-    //   return;
-    // }
+    if (page.slug === "web-development") {
+      navigate("/admin/services/web-development");
+      return;
+    }
 
-    console.log("page-------------", page);
     // Otherwise normal page edit
     navigate(`/admin/pages/edit/${page.id}`);
   };
@@ -308,7 +307,7 @@ const PageList = () => {
       }
 
       if (slug === "web-development") {
-        navigate("/admin/web-development");
+        navigate("/admin/services/web-development");
         return;
       }
 
@@ -337,7 +336,7 @@ const PageList = () => {
       }
 
       if (matchedPage?.slug === "web-development") {
-        navigate("/admin/web-development");
+        navigate("/admin/services/web-development");
         return;
       }
 
@@ -347,7 +346,6 @@ const PageList = () => {
       }
 
       navigate("/admin/pages");
-      
     } catch (err) {
       setError(err.response?.data?.message || "Failed to create page");
       console.log("ERORR HEREEE----- ", err.message);

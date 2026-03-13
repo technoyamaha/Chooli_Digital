@@ -1,4 +1,4 @@
-const nodemailer = require("nodemailer");
+const { Resend } = require('resend');
 
 const sendContactEmail = async (req, res, next) => {
   try {
@@ -34,21 +34,30 @@ const sendContactEmail = async (req, res, next) => {
       });
     }
 
-    const transporter = nodemailer.createTransport({
-      host: process.env.EMAIL_HOST || "smtp.gmail.com",
-      port: Number(process.env.EMAIL_PORT) || 587,
-      secure: false,
-      auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASS,
-      },
-    });
-
-    await transporter.verify();
-
-    await transporter.sendMail({
-      from: `"Website Contact Form" <${process.env.EMAIL_USER}>`,
-      to: process.env.ADMIN_EMAIL,
+    // Send email using Resend API (no SMTP needed)
+    console.log("Sending email via Resend API...");
+    
+    // Check if API key is configured
+    if (!process.env.RESEND_API_KEY || process.env.RESEND_API_KEY === 're_123456789_your_api_key_here') {
+      console.warn("⚠️  RESEND_API_KEY not configured. Email will not be sent.");
+      console.log("📧 Email Preview:");
+      console.log("From: Contact Form <onboarding@resend.dev>");
+      console.log("To:", process.env.ADMIN_EMAIL);
+      console.log("Reply-To:", email);
+      console.log("Subject: New Contact Form Message from", name);
+      console.log("Message:", message);
+      
+      return res.status(200).json({
+        success: true,
+        message: "Your message has been received (Demo mode - configure RESEND_API_KEY to send real emails)",
+      });
+    }
+    
+    const resend = new Resend(process.env.RESEND_API_KEY);
+    
+    const { data, error } = await resend.emails.send({
+      from: 'Contact Form <onboarding@resend.dev>',
+      to: [process.env.ADMIN_EMAIL || 'delivered@resend.dev'],
       replyTo: email,
       subject: `New Contact Form Message from ${name}`,
       html: `
@@ -62,23 +71,30 @@ const sendContactEmail = async (req, res, next) => {
           </div>
         </div>
       `,
-      text: `
-New Contact Form Submission
-
-Name: ${name}
-Email: ${email}
-
-Message:
-${message}
-      `,
     });
+
+    if (error) {
+      console.error("Resend API error:", error);
+      return res.status(500).json({
+        success: false,
+        message: "Failed to send email. Please try again later.",
+        error: process.env.NODE_ENV === 'development' ? error.message : undefined
+      });
+    }
+
+    console.log("Email sent successfully via Resend! ID:", data.id);
 
     res.status(200).json({
       success: true,
-      message: "Your message has been sent successfully",
+      message: "Your message has been sent successfully. We'll get back to you soon!",
     });
   } catch (error) {
-    next(error);
+    console.error("Contact form submission error:", error);
+    res.status(500).json({
+      success: false,
+      message: "Failed to process your request. Please try again later.",
+      error: process.env.NODE_ENV === 'development' ? error.message : undefined
+    });
   }
 };
 
