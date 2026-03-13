@@ -135,6 +135,42 @@
 }
 
 
+.sectionThreeContent {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.descriptionEditor {
+  width: 100%;
+}
+
+.descriptionEditor :global(.ql-toolbar) {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.descriptionEditor :global(.ql-container) {
+  display: block;
+  min-height: 220px;
+  height: 220px;
+}
+
+.descriptionEditor :global(.ql-editor) {
+  min-height: 180px;
+}
+
+.titleEditor :global(.ql-container) {
+  min-height: 140px;
+}
+
+.titleEditor :global(.ql-editor) {
+  min-height: 100px;
+}
+
+
+
 
 @media (max-width: 1499px) {
   .sectionCard .grid {

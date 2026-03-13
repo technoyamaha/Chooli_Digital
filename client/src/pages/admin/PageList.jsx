@@ -93,7 +93,7 @@ const PageList = () => {
       navigate("/admin/home");
       return;
     }
-    // If service page → go to services builder
+    // If service page → go to service builder
     if (page.slug === "services") {
       navigate("/admin/services");
       return;
@@ -104,17 +104,29 @@ const PageList = () => {
       return;
     }
 
-    // If service child page → go to its builder
-    if (page.template === "service") {
-      navigate(`/admin/services/${page.slug}`);
-      return;
-    }
+    // If service child page → go to its builder using slug dynamically
+    // if (page.template === "service") {
+    //   navigate(`/admin/services/${page.slug}`);
+    //   return;
+    // }
 
-    // If about-us page → go to About-Us builder
+    // If contact-us page → go to Contact-Us builder
     if (page.slug === "contact-us") {
       navigate("/admin/contact-us");
       return;
     }
+
+    if (page.slug === "pay-per-click") {
+      navigate("/admin/pay-per-click");
+      return;
+    }
+
+    // If web-development page → go to fixed Web Development builder
+    // if (page.slug === "web-development") {
+    //   navigate("/admin/web-development");
+    //   return;
+    // }
+
     console.log("page-------------", page);
     // Otherwise normal page edit
     navigate(`/admin/pages/edit/${page.id}`);
@@ -285,8 +297,18 @@ const PageList = () => {
       const newPage =
         createdPage?.page || createdPage?.data?.page || createdPage;
 
-      if (template === "service") {
-        navigate(`/admin/services/${slug}`);
+      // if (template === "service") {
+      //   navigate(`/admin/services/${slug}`);
+      //   return;
+      // }
+
+      if (slug === "pay-per-click") {
+        navigate("/admin/pay-per-click");
+        return;
+      }
+
+      if (slug === "web-development") {
+        navigate("/admin/web-development");
         return;
       }
 
@@ -304,8 +326,18 @@ const PageList = () => {
 
       const matchedPage = pageListRes.pages?.[0];
 
-      if (matchedPage?.template === "service") {
-        navigate(`/admin/services/${matchedPage.slug}`);
+      // if (matchedPage?.template === "service") {
+      //   navigate(`/admin/services/${matchedPage.slug}`);
+      //   return;
+      // }
+
+      if (matchedPage?.slug === "pay-per-click") {
+        navigate("/admin/pay-per-click");
+        return;
+      }
+
+      if (matchedPage?.slug === "web-development") {
+        navigate("/admin/web-development");
         return;
       }
 
@@ -315,6 +347,7 @@ const PageList = () => {
       }
 
       navigate("/admin/pages");
+      
     } catch (err) {
       setError(err.response?.data?.message || "Failed to create page");
       console.log("ERORR HEREEE----- ", err.message);
@@ -567,10 +600,18 @@ const PageList = () => {
           </div>
 
           <div className={styles.createModalActions}>
-            <Button variant="secondary" className= "cancelBtnCustom" onClick={handleCreateModalClose}>
+            <Button
+              variant="secondary"
+              className="cancelBtnCustom"
+              onClick={handleCreateModalClose}
+            >
               Cancel
             </Button>
-            <Button  className= "continueBtnCustom" onClick={handleCreatePage} disabled={createModal.creating}>
+            <Button
+              className="continueBtnCustom"
+              onClick={handleCreatePage}
+              disabled={createModal.creating}
+            >
               {createModal.creating ? "Creating..." : "Continue"}
             </Button>
           </div>
