@@ -30,8 +30,12 @@ const getSettings = async (req, res, next) => {
         contactDescription: settings.contactDescription,
         bannerImage: settings.bannerImage,
         logoImage: settings.logoImage,
+        footerLogo: settings.footerLogo,
         contactPhone: settings.contactPhone,
         contactEmail: settings.contactEmail,
+        preFooterCtaText: settings.preFooterCtaText,
+        preFooterCtaButtonText: settings.preFooterCtaButtonText,
+        preFooterCtaButtonUrl: settings.preFooterCtaButtonUrl,
       },
     });
   } catch (error) {
@@ -58,6 +62,10 @@ const updateSettings = async (req, res, next) => {
       contactDescription,
       bannerImage,
       logoImage,
+      footerLogo,
+      preFooterCtaText,
+      preFooterCtaButtonText,
+      preFooterCtaButtonUrl,
     } = req.body;
 
     // Get existing settings or create if not exists
@@ -83,11 +91,18 @@ const updateSettings = async (req, res, next) => {
     if (contactEmail !== undefined) updateData.contactEmail = contactEmail;
     if (bannerImage !== undefined) updateData.bannerImage = bannerImage;
     if (logoImage !== undefined) updateData.logoImage = logoImage;
+    if (footerLogo !== undefined) updateData.footerLogo = footerLogo;
     if (contactDescription !== undefined)
       updateData.contactDescription = contactDescription;
     if (siteButtonText !== undefined)
       updateData.siteButtonText = siteButtonText;
     if (siteButtonUrl !== undefined) updateData.siteButtonUrl = siteButtonUrl;
+    if (preFooterCtaText !== undefined)
+      updateData.preFooterCtaText = preFooterCtaText;
+    if (preFooterCtaButtonText !== undefined)
+      updateData.preFooterCtaButtonText = preFooterCtaButtonText;
+    if (preFooterCtaButtonUrl !== undefined)
+      updateData.preFooterCtaButtonUrl = preFooterCtaButtonUrl;
 
     // Update settings
     await settings.update(updateData);
@@ -100,8 +115,12 @@ const updateSettings = async (req, res, next) => {
         activeTheme: settings.activeTheme,
         bannerImage: settings.bannerImage,
         logoImage: settings.logoImage,
+        footerLogo: settings.footerLogo,
         contactPhone: settings.contactPhone,
         contactEmail: settings.contactEmail,
+        preFooterCtaText: settings.preFooterCtaText,
+        preFooterCtaButtonText: settings.preFooterCtaButtonText,
+        preFooterCtaButtonUrl: settings.preFooterCtaButtonUrl,
       },
     });
   } catch (error) {
