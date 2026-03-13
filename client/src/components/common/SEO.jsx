@@ -8,7 +8,7 @@ import PropTypes from 'prop-types';
  * Requirements: 17.5-17.8
  */
 const SEO = ({ 
-  title = 'ReactPress CMS', 
+  title = 'SEO Digital', 
   description = '', 
   image = '', 
   url = '' 

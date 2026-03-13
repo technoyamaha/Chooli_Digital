@@ -2,10 +2,12 @@ import { useState, useEffect } from 'react'
 import { useOutletContext } from 'react-router-dom'
 import api from '../../services/api'
 import Loading from '../../components/common/Loading'
+import SEO from '../../components/common/SEO'
 
 const Services = () => {
   const { setBannerTitle } = useOutletContext() || {}
   const [servicesData, setServicesData] = useState(null)
+  const [metaData, setMetaData] = useState({ meta_title: '', meta_description: '' })
   const [loading, setLoading] = useState(true)
   const [activeTab, setActiveTab] = useState('tab-content-1')
 
@@ -18,6 +20,14 @@ const Services = () => {
       setLoading(true)
       const response = await api.get('/services-page')
       setServicesData(response.data.data)
+      
+      // Set meta data from API response
+      if (response.data.meta) {
+        setMetaData({
+          meta_title: response.data.meta.meta_title || 'SEO Services | Chooli Digital Marketing',
+          meta_description: response.data.meta.meta_description || 'Expert SEO services to boost your business'
+        })
+      }
       
       // Set banner title to just "SEO Service" (short title for banner)
       if (setBannerTitle) {
@@ -76,6 +86,12 @@ const Services = () => {
 
   return (
     <>
+      <SEO 
+        title={metaData.meta_title}
+        description={metaData.meta_description}
+        url={window.location.href}
+      />
+      
       {/* SEO Service Section */}
       <section className="bussiness-block define_float seo-service-section">
         <div className="container">
@@ -344,7 +360,7 @@ const Services = () => {
               </div>
             </div>
             <div className="ryt-content-td">
-              <div className="disp-blk"><p className="disc">{getFieldValue(reviewsSection, 'right_title')}</p></div>
+              <div className="disp-blk"><p className="disc" dangerouslySetInnerHTML={{ __html: getFieldValue(reviewsSection, 'right_title') }} /></div>
               <div className="disp-blk disc">
                 <div className="white-box">
                   <ul className="seo-benefits-list">
