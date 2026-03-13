@@ -1,4 +1,11 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, {
+  memo,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { useParams } from "react-router-dom";
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
@@ -11,8 +18,108 @@ import Alert from "../../components/common/Alert";
 
 const API_BASE = import.meta.env.VITE_API_URL.replace("/api", "");
 
+const DynamicCardEditorRow = React.memo(function DynamicCardEditorRow({
+  card,
+  index,
+  label = "Card",
+  titlePlaceholder = "",
+  onTitleChange,
+  onDescriptionChange,
+  onDelete,
+  handleQuillImageUpload,
+  quillFormats,
+  quillTitleModules,
+  addApiBaseToHtmlImages,
+  stripApiBaseFromHtml,
+  styles,
+  titleAsQuill = true,
+}) {
+  const descriptionRef = useRef(null);
+
+  const descriptionModules = useMemo(
+    () => ({
+      toolbar: {
+        container: [
+          [{ header: [1, 2, 3, false] }],
+          ["bold", "italic", "underline", "strike"],
+          [
+            { color: ["#F07027", "#000000", "#FFFFFF"] },
+            { background: ["#F07027", "#000000", "#FFFFFF"] },
+          ],
+          [{ list: "ordered" }, { list: "bullet" }],
+          ["link", "image"],
+          ["clean"],
+        ],
+        handlers: {
+          image: () => handleQuillImageUpload(descriptionRef),
+        },
+      },
+    }),
+    [handleQuillImageUpload],
+  );
+
+  return (
+    <div className={styles.serviceCard}>
+      <div
+        className={`${styles.formGroup} ${titleAsQuill ? styles.titleEditor : ""}`}
+      >
+        <label>{label} Title</label>
+
+        {titleAsQuill ? (
+          <ReactQuill
+            theme="snow"
+            value={card.title || ""}
+            onChange={(value) => onTitleChange(index, value)}
+            formats={quillFormats}
+            modules={quillTitleModules}
+            placeholder={titlePlaceholder}
+          />
+        ) : (
+          <input
+            type="text"
+            value={card.title || ""}
+            onChange={(e) => onTitleChange(index, e.target.value)}
+            placeholder={titlePlaceholder}
+          />
+        )}
+      </div>
+
+      <div className={styles.formGroup}>
+        <label>{label} Description</label>
+        <ReactQuill
+          ref={descriptionRef}
+          theme="snow"
+          value={addApiBaseToHtmlImages(card.description || "")}
+          onChange={(value) =>
+            onDescriptionChange(index, stripApiBaseFromHtml(value))
+          }
+          modules={descriptionModules}
+          formats={quillFormats}
+        />
+      </div>
+
+      <button
+        type="button"
+        className={styles.deleteBtn}
+        onClick={() => onDelete(index)}
+      >
+        Delete Card
+      </button>
+    </div>
+  );
+});
+
 const SubServiceBuilder = () => {
-  const handleQuillImageUpload = async (editorRef) => {
+  const createCardItem = () => ({
+    id:
+      typeof crypto !== "undefined" && crypto.randomUUID
+        ? crypto.randomUUID()
+        : `${Date.now()}-${Math.random()}`,
+    title: "",
+    description: "",
+  });
+
+  const handleQuillImageUpload = useCallback(async (editorRef) => {
     const input = document.createElement("input");
     input.setAttribute("type", "file");
     input.setAttribute("accept", "image/*");
@@ -43,7 +150,7 @@ const SubServiceBuilder = () => {
         });
       }
     };
-  };
+  }, []);
 
   const quillTitleModules = {
     toolbar: [
@@ -168,13 +275,10 @@ const SubServiceBuilder = () => {
   const servicesGridDescriptionRef = useRef(null);
   const ctaDescriptionRef = useRef(null);
 
-  const serviceCardDescriptionRefs = useRef([]);
-  const benefitCardDescriptionRefs = useRef([]);
   const manualSectionDescriptionRefs = useRef([]);
   // <---- EDITOR IMAGE HANDLING END HERE---->
 
   // <---- HELPER FOR IMAGE UPLOAD ---->
-
 
   const whyChooseDescriptionModules = useMemo(
     () => getQuillModules(whyChooseDescriptionRef),
@@ -291,7 +395,16 @@ const SubServiceBuilder = () => {
         });
 
         setServicesGridSection((prev) => ({ ...prev, ...fields }));
-        setServiceCards(Object.values(tempCards));
+        setServiceCards(
+          Object.values(tempCards).map((card) => ({
+            id:
+              typeof crypto !== "undefined" && crypto.randomUUID
+                ? crypto.randomUUID()
+                : `${Date.now()}-${Math.random()}`,
+            title: card.title || "",
+            description: card.description || "",
+          })),
+        );
       }
 
       // MANUAL SECTION
@@ -352,7 +465,16 @@ const SubServiceBuilder = () => {
         });
 
         setBenefitsSection((prev) => ({ ...prev, ...fields }));
-        setBenefitCards(Object.values(tempCards));
+        setBenefitCards(
+          Object.values(tempCards).map((card) => ({
+            id:
+              typeof crypto !== "undefined" && crypto.randomUUID
+                ? crypto.randomUUID()
+                : `${Date.now()}-${Math.random()}`,
+            title: card.title || "",
+            description: card.description || "",
+          })),
+        );
       }
 
       //   Section 6 = CTA Section
@@ -540,7 +662,7 @@ const SubServiceBuilder = () => {
 
   //   Helper Methods
   const addServiceCard = () => {
-    setServiceCards((prev) => [...prev, { title: "", description: "" }]);
+    setServiceCards((prev) => [...prev, createCardItem()]);
   };
 
   const deleteServiceCard = (index) => {
@@ -556,7 +678,7 @@ const SubServiceBuilder = () => {
   };
 
   const addBenefitCard = () => {
-    setBenefitCards((prev) => [...prev, { title: "", description: "" }]);
+    setBenefitCards((prev) => [...prev, createCardItem()]);
   };
 
   const deleteBenefitCard = (index) => {
@@ -977,63 +1099,33 @@ const SubServiceBuilder = () => {
               + Add Card
             </button>
 
-            {serviceCards.map((card, index) => {
-              if (!serviceCardDescriptionRefs.current[index]) {
-                serviceCardDescriptionRefs.current[index] = React.createRef();
-              }
-
-              const serviceCardDescriptionModules = getQuillModules(
-                serviceCardDescriptionRefs.current[index],
-              );
-
-              return (
-                <div key={index} className={styles.serviceCard}>
-                  <div className={`${styles.formGroup} ${styles.titleEditor}`}>
-                    <label>Card Title</label>
-                    <ReactQuill
-                      theme="snow"
-                      value={card.title || ""}
-                      onChange={(value) =>
-                        updateServiceCard(index, "title", value)
-                      }
-                      formats={quillFormats}
-                      modules={quillTitleModules}
-                      placeholder="Responsive Design"
-                    />
-                  </div>
-
-                  <div className={styles.formGroup}>
-                    <label>Card Description</label>
-                    <ReactQuill
-                      ref={serviceCardDescriptionRefs.current[index]}
-                      theme="snow"
-                      value={addApiBaseToHtmlImages(card.description || "")}
-                      onChange={(value) =>
-                        updateServiceCard(
-                          index,
-                          "description",
-                          stripApiBaseFromHtml(value),
-                        )
-                      }
-                      modules={serviceCardDescriptionModules}
-                      formats={quillFormats}
-                    />
-                  </div>
-
-                  <button
-                    type="button"
-                    className={styles.deleteBtn}
-                    onClick={() => deleteServiceCard(index)}
-                  >
-                    Delete Card
-                  </button>
-                </div>
-              );
-            })}
+            {serviceCards.map((card, index) => (
+              <DynamicCardEditorRow
+                key={card.id}
+                card={card}
+                index={index}
+                label="Card"
+                titlePlaceholder="Responsive Design"
+                onTitleChange={(i, value) =>
+                  updateServiceCard(i, "title", value)
+                }
+                onDescriptionChange={(i, value) =>
+                  updateServiceCard(i, "description", value)
+                }
+                onDelete={deleteServiceCard}
+                handleQuillImageUpload={handleQuillImageUpload}
+                quillFormats={quillFormats}
+                quillTitleModules={quillTitleModules}
+                addApiBaseToHtmlImages={addApiBaseToHtmlImages}
+                stripApiBaseFromHtml={stripApiBaseFromHtml}
+                styles={styles}
+                titleAsQuill={true}
+              />
+            ))}
           </div>
 
           {/* MANUAL CUSTOM SECTIONS */}
-          
+
           {/* <div className={styles.sectionCard}>
             <div className={styles.headerRow}>
               <h3>Custom Manual Sections</h3>
@@ -1301,57 +1393,29 @@ const SubServiceBuilder = () => {
               + Add Benefit Card
             </button>
 
-            {benefitCards.map((card, index) => {
-              if (!benefitCardDescriptionRefs.current[index]) {
-                benefitCardDescriptionRefs.current[index] = React.createRef();
-              }
-
-              const benefitCardDescriptionModules = getQuillModules(
-                benefitCardDescriptionRefs.current[index],
-              );
-
-              return (
-                <div key={index} className={styles.serviceCard}>
-                  <div className={styles.formGroup}>
-                    <label>Card Title</label>
-                    <input
-                      type="text"
-                      value={card.title || ""}
-                      onChange={(e) =>
-                        updateBenefitCard(index, "title", e.target.value)
-                      }
-                      placeholder="Increase Conversions With User-Friendly Design"
-                    />
-                  </div>
-
-                  <div className={styles.formGroup}>
-                    <label>Card Description</label>
-                    <ReactQuill
-                      ref={benefitCardDescriptionRefs.current[index]}
-                      theme="snow"
-                      value={addApiBaseToHtmlImages(card.description || "")}
-                      onChange={(value) =>
-                        updateBenefitCard(
-                          index,
-                          "description",
-                          stripApiBaseFromHtml(value),
-                        )
-                      }
-                      modules={benefitCardDescriptionModules}
-                      formats={quillFormats}
-                    />
-                  </div>
-
-                  <button
-                    type="button"
-                    className={styles.deleteBtn}
-                    onClick={() => deleteBenefitCard(index)}
-                  >
-                    Delete Card
-                  </button>
-                </div>
-              );
-            })}
+            {benefitCards.map((card, index) => (
+              <DynamicCardEditorRow
+                key={card.id}
+                card={card}
+                index={index}
+                label="Card"
+                titlePlaceholder="Increase Conversions With User-Friendly Design"
+                onTitleChange={(i, value) =>
+                  updateBenefitCard(i, "title", value)
+                }
+                onDescriptionChange={(i, value) =>
+                  updateBenefitCard(i, "description", value)
+                }
+                onDelete={deleteBenefitCard}
+                handleQuillImageUpload={handleQuillImageUpload}
+                quillFormats={quillFormats}
+                quillTitleModules={quillTitleModules}
+                addApiBaseToHtmlImages={addApiBaseToHtmlImages}
+                stripApiBaseFromHtml={stripApiBaseFromHtml}
+                styles={styles}
+                titleAsQuill={false}
+              />
+            ))}
           </div>
 
           {/* SECTION 5 */}
