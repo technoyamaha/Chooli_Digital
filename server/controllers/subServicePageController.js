@@ -171,82 +171,10 @@ const getPageBySlug = async (slug, res) => {
   }
 };
 
-const savePageBySlugOLD = async (slug, content, res) => {
-  const transaction = await SubServicePageSection.sequelize.transaction();
-
-  try {
-    // remove old data for this page slug
-    const existingSections = await SubServicePageSection.findAll({
-      where: { page_slug: slug },
-      transaction,
-    });
-
-    const sectionIds = existingSections.map((section) => section.id);
-
-    if (sectionIds.length > 0) {
-      await SubServicePageSectionField.destroy({
-        where: { section_id: sectionIds },
-        transaction,
-      });
-
-      await SubServicePageSection.destroy({
-        where: { page_slug: slug },
-        transaction,
-      });
-    }
-
-    const entries = Object.entries(content || {});
-    let sortOrder = 0;
-
-    for (const [sectionKey, fieldsObj] of entries) {
-      const section = await SubServicePageSection.create(
-        {
-          page_slug: slug,
-          section_key: sectionKey,
-          title: sectionKey,
-          is_active: true,
-          sort_order: sortOrder++,
-        },
-        { transaction },
-      );
-
-      const fieldEntries = Object.entries(fieldsObj || {}).map(
-        ([fieldKey, fieldValue]) => ({
-          section_id: section.id,
-          field_key: fieldKey,
-          field_value: fieldValue ?? "",
-          field_type: "text",
-        }),
-      );
-
-      if (fieldEntries.length > 0) {
-        await SubServicePageSectionField.bulkCreate(fieldEntries, {
-          transaction,
-        });
-      }
-    }
-
-    await transaction.commit();
-
-    return res.status(200).json({
-      success: true,
-      message: `${slug} page saved successfully`,
-    });
-  } catch (error) {
-    await transaction.rollback();
-    console.error(`Failed to save page "${slug}":`, error);
-    return res.status(500).json({
-      success: false,
-      message: "Failed to save page data",
-    });
-  }
-};
-
 const savePageBySlug = async (slug, content, pageMeta, res) => {
   const transaction = await SubServicePageSection.sequelize.transaction();
 
   try {
-    // remove old data for this page slug
     const existingSections = await SubServicePageSection.findAll({
       where: { page_slug: slug },
       transaction,
@@ -266,7 +194,6 @@ const savePageBySlug = async (slug, content, pageMeta, res) => {
       });
     }
 
-    // const entries = Object.entries(content || {});
     const entries = Object.entries(content || {}).filter(
       ([, value]) =>
         value && typeof value === "object" && !Array.isArray(value),
@@ -306,7 +233,6 @@ const savePageBySlug = async (slug, content, pageMeta, res) => {
       }
     }
 
-    // update pages table also
     await Page.update(
       {
         status: pageMeta?.status || "draft",

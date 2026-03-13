@@ -4,29 +4,7 @@ const {
   Page,
 } = require("../models");
 
-// GET SERVICES PAGE CONTENT
-const getServicesPageOLD = async (req, res, next) => {
-  try {
-    const sections = await MainServicePageSection.findAll({
-      include: [
-        {
-          model: MainServicePageSectionField,
-          as: "fields",
-        },
-      ],
-      order: [["sort_order", "ASC"]],
-    });
-
-    res.json({
-      success: true,
-      data: sections,
-    });
-  } catch (error) {
-    next(error);
-  }
-};
-
-// GET SERVICES PAGE CONTENT
+// GET SERVICE PAGE CONTENT
 const getServicesPage = async (req, res, next) => {
   try {
     // Get builder sections
@@ -62,7 +40,7 @@ const getServicesPage = async (req, res, next) => {
   }
 };
 
-// SAVE SERVICES PAGE CONTENT
+// SAVE SERVICE PAGE CONTENT
 const saveServicesPage = async (req, res, next) => {
   try {
     const content = req.body.content;
