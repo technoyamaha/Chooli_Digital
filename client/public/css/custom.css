@@ -199,7 +199,7 @@ section.lets-start-blk { position: relative; z-index: 99; padding-top: 360px; ma
 span.bold { font-weight: 700; }
 .lets-start-blk-content .left-col a.awesome-btn { border: 0; background: #fff; }
 .lets-start-blk-content .left-col a.awesome-btn:hover { background: #F07027; }
-section.latest-news-blk { padding: 120px 0; position: relative;top:-1px; }
+section.latest-news-blk { padding: 120px 0 0; position: relative;top:-1px; }
 .latest-news-blk-inner { display: flex; flex-direction: column; gap: 60px; }
 .latest-news-blk-inner .top-heading { text-align: center; }
 .latest-news-blk-inner .new-grid-main { display: flex; flex-wrap: wrap; gap: 50px; }
@@ -592,11 +592,21 @@ form.blog-detl-from-main .form-group-btn {
 section.commitment-section .heading-wrapper {
     margin-bottom: 30px;
 }
-
-
-
-
-
+.commitment-inner-grid .bottom-content-td .disp-blk.disc > div:first-child p {
+    margin-bottom: 20px;
+}
+section.contact-section .heading-wrapper {
+    margin-bottom: 60px;
+}
+.contact-block li:hover a {
+    color: #f07027;
+}
+section.bussiness-block.define_float.seo-strategy-section .heading-wrapper.text-center.heading-container-sm {
+    margin-bottom: 50px !important;
+}
+section.seo-strategy-section .heading-wrapper .disc {
+    max-width: 920px;
+}
 
 
 /*==================----------------Resposnive-start-here---------------------=====================*/
@@ -647,7 +657,7 @@ section.commitment-section .heading-wrapper {
     .lets-start-blk .lets-start-blk-content { border-radius: 50px; padding: 50px; }
     .new-grid-main .main-news-grid .news-item .news-img { width: 280px; }
     .new-grid-main .main-news-grid .news-item .news-content { width: calc(100% - 310px); }
-    section.latest-news-blk { padding: 100px 0 50px; }
+    section.latest-news-blk { padding: 100px 0 0px; }
     section.cal-to-action-blk { padding-top: 100px; }
     .cal-to-action-blk-inner { gap: 60px; }
     .cal-to-action-blk-inner .form-content-left { width: calc(50% - 30px); gap: 25px; }
@@ -687,6 +697,9 @@ section.commitment-section .heading-wrapper {
 .form-bog-top-heading p {
     font-size: 18px;
     line-height: 28px;
+}
+section.bussiness-block.define_float.seo-strategy-section .heading-wrapper.text-center.heading-container-sm {
+    margin-bottom: 30px !important;
 }
 
 }
@@ -760,7 +773,7 @@ section.commitment-section .heading-wrapper {
     .latest-news-blk-inner { gap: 50px; }
     .new-grid-main .main-news { width: 100%; }
     .new-grid-main .main-news-grid { width: 100%; gap: 30px; }
-    section.latest-news-blk { padding: 80px 0 30px; }
+    section.latest-news-blk { padding: 80px 0 0px; }
     section.cal-to-action-blk { padding-top: 80px; }
     .cal-to-action-blk-inner .form-main-ryt { padding: 30px; }
     .site-footer .top-grid-main { padding: 80px 0; }
@@ -863,7 +876,7 @@ section.commitment-section .heading-wrapper {
     section.lets-start-blk { padding-top: 280px; margin-top: -90px; }
     .lets-start-blk-content .left-col { gap: 30px; }
     .lets-start-blk-content .ryt-col .disp-blk { gap: 15px; }
-    section.latest-news-blk { padding: 60px 0 30px; }
+    section.latest-news-blk { padding: 60px 0 0px; }
     section.content-inner-1 { padding: 70px 0; }
     .latest-news-blk-inner { gap: 40px; }
     .new-grid-main .main-news-grid .news-item .news-img img { height: 200px; }
@@ -1030,6 +1043,10 @@ form.blog-detl-from-main .form-textarea {
     font-size: 24px;
     line-height: 34px;
 }
+section.bussiness-block.define_float.seo-strategy-section .heading-wrapper.text-center.heading-container-sm {
+    margin-bottom: 20px !important;
+}
+
 }
 
 @media (max-width:575px){
@@ -1054,7 +1071,7 @@ form.blog-detl-from-main .form-textarea {
     section.content-inner-1 .icon-bx-wraper.style-6 .icon-footer { padding: 15px; }
     section.content-inner-1 .icon-bx-wraper.style-6 .icon-footer .icon-tags span, section.content-inner-1 .icon-bx-wraper.style-6 .icon-footer .icon-tags a.read-more-tbn { padding: 6px 10px; line-height: 25px; border-radius: 10px; }
     section.lets-start-blk { padding-top: 220px; margin-top: -60px; }
-    section.latest-news-blk { padding: 50px 0 20px; }
+    section.latest-news-blk { padding: 50px 0 0px; }
     .new-grid-main .main-news-grid .news-item { flex-direction: column; }
     .new-grid-main .main-news-grid .news-item .news-img { width: 100%; }
     .new-grid-main .main-news-grid .news-item .news-content { width: 100%; }
