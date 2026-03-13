@@ -164,7 +164,7 @@ const ServiceDetail = () => {
       <section className="bussiness-block define_float ppc-digital-section web-developement-digital-section">
         <div className="container">
           <div className="heading-wrapper text-center">
-            <h2 className="sub-h2" dangerouslySetInnerHTML={{ __html: serviceData.intro.heading }} />
+            <div className="sub-h2" dangerouslySetInnerHTML={{ __html: serviceData.intro.heading }} />
           </div>
         </div>
 
@@ -174,7 +174,7 @@ const ServiceDetail = () => {
               <img src={serviceData.intro.image} alt="service" />
             </div>
             <div className="ryt-content-td">
-              <h2 className="sub-h2" dangerouslySetInnerHTML={{ __html: serviceData.intro.subheading }} />
+              <div className="sub-h2" dangerouslySetInnerHTML={{ __html: serviceData.intro.subheading }} />
               <div className="disc" dangerouslySetInnerHTML={{ __html: serviceData.intro.description }} />
             </div>
           </div>
@@ -207,7 +207,7 @@ const ServiceDetail = () => {
       <section className="bussiness-block define_float ppc-strategy-section why-choose-ppc-section web-development-services-section bg-grey">
         <div className="container">
           <div className="heading-wrapper text-center heading-container-sm">
-            <h2 className="sub-h2" dangerouslySetInnerHTML={{ __html: serviceData.services.heading }} />
+            <div className="sub-h2" dangerouslySetInnerHTML={{ __html: serviceData.services.heading }} />
             <div className="disc" dangerouslySetInnerHTML={{ __html: serviceData.services.description }} />
           </div>
           <div className="why-choose-ppc-box-wrapper web-development-services-box-wrapper">
@@ -225,7 +225,7 @@ const ServiceDetail = () => {
       <section className="bussiness-block define_float ppc-digital-section web-developement-digital-section web-developement-benefits-section">
         <div className="container">
           <div className="heading-wrapper text-center">
-            <h2 className="sub-h2" dangerouslySetInnerHTML={{ __html: serviceData.benefits.heading }} />
+            <div className="sub-h2" dangerouslySetInnerHTML={{ __html: serviceData.benefits.heading }} />
           </div>
         </div>
 
@@ -247,7 +247,7 @@ const ServiceDetail = () => {
           <div className="rank-higher-wrapper">
             <div className="rank-higher-inner-content">
               <div className="rank-higher-heading-blk rank-block">
-                <h2 className="sub-h2" dangerouslySetInnerHTML={{ __html: serviceData.cta.heading }} />
+                <div className="sub-h2" dangerouslySetInnerHTML={{ __html: serviceData.cta.heading }} />
               </div>
               <div className="rank-higher-content rank-block disc">
                 <div className="disc" dangerouslySetInnerHTML={{ __html: serviceData.cta.description }} />
