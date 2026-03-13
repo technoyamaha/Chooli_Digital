@@ -225,7 +225,7 @@ const PublicLayout = () => {
           </main>
 
           <Footer
-            logo={settings?.logoImage || getAssetPath('/images/chooli/footer-logo.svg')}
+            logo={settings?.footerLogo || getAssetPath('/images/chooli/footer-logo.svg')}
             contactInfo={contactInfo}
             socialLinks={transformedSocialLinks}
             footerNavigation={footerNavigation}
