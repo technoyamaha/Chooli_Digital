@@ -1,5 +1,4 @@
-// import { useEffect, useState } from "react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import styles from "./ServiceBuilder.module.css";
 
 import ReactQuill from "react-quill";
@@ -11,7 +10,12 @@ import uploadService from "../../services/uploadService";
 
 const API_BASE = import.meta.env.VITE_API_URL.replace("/api", "");
 
+
+
+
 const PayPerClick = () => {
+ 
+
   const handleQuillImageUpload = async (editorRef) => {
     const input = document.createElement("input");
     input.setAttribute("type", "file");
@@ -113,13 +117,81 @@ const PayPerClick = () => {
 
   const [sectionThreeImagePreview, setSectionThreeImagePreview] = useState("");
 
+  // Section 4
+  const [sectionFour, setSectionFour] = useState({
+    section_title: "",
+    section_description: "",
+  });
+  const [sectionFourCards, setSectionFourCards] = useState([]);
+
+  // Section 5
+  const [sectionFive, setSectionFive] = useState({
+    section_title: "",
+    section_description: "",
+    section_image: "",
+    point_1: "",
+    point_2: "",
+    point_3: "",
+  });
+
+  const [sectionFiveImagePreview, setSectionFiveImagePreview] = useState("");
+
+  // Section 6
+  const [sectionSix, setSectionSix] = useState({
+    section_title: "",
+    section_description: "",
+  });
+  const [sectionSixCards, setSectionSixCards] = useState([]);
+
   // <---- EDITOR IMAGE HANDLING ---->
   const sectionThreeDescriptionRef = useRef(null);
+  const sectionFourDescriptionRef = useRef(null);
+  
+  const sectionFiveDescriptionRef = useRef(null);
+  const sectionFivePoint1Ref = useRef(null);
+  const sectionFivePoint2Ref = useRef(null);
+  const sectionFivePoint3Ref = useRef(null);
+
+  const sectionSixDescriptionRef = useRef(null);
+
+
+    const sectionFourCardDescriptionRefs = useRef([]);
+  const sectionSixCardDescriptionRefs = useRef([]);
+
+ 
 
   const sectionThreeDescriptionModules = useMemo(
     () => getQuillModules(sectionThreeDescriptionRef),
     [],
   );
+  const sectionFourDescriptionModules = useMemo(
+    () => getQuillModules(sectionFourDescriptionRef),
+    [],
+  );
+  const sectionFiveDescriptionModules = useMemo(
+    () => getQuillModules(sectionFiveDescriptionRef),
+    [],
+  );
+
+  const sectionSixDescriptionModules = useMemo(
+    () => getQuillModules(sectionSixDescriptionRef),
+    [],
+  );
+
+  //   const sectionFivePoint1Modules = useMemo(
+  //     () => getQuillModules(sectionFivePoint1Ref),
+  //     [],
+  //   );
+
+  //   const sectionFivePoint2Modules = useMemo(
+  //     () => getQuillModules(sectionFivePoint2Ref),
+  //     [],
+  //   );
+
+  //   const sectionFivePoint3Modules = useMemo(
+  //     () => getQuillModules(sectionFivePoint3Ref),
+  //     [],
+  //   );
 
   // <---- EDITOR IMAGE HANDLING END HERE---->
 
@@ -196,6 +268,90 @@ const PayPerClick = () => {
           ...fields,
         }));
       }
+
+      //   section 4th
+      const sectionFourData = sections.find(
+        (section) => section.section_key === "section_4",
+      );
+
+      if (sectionFourData) {
+        const fields = {};
+        const tempCards = {};
+
+        sectionFourData.fields.forEach((field) => {
+          if (field.field_key.startsWith("card_")) {
+            const match = field.field_key.match(/card_(\d+)_(.+)/);
+
+            if (!match) return;
+
+            const index = match[1];
+            const key = match[2];
+
+            if (!tempCards[index]) tempCards[index] = {};
+            tempCards[index][key] = field.field_value;
+          } else {
+            fields[field.field_key] = field.field_value;
+          }
+        });
+
+        setSectionFour((prev) => ({
+          ...prev,
+          ...fields,
+        }));
+
+                setSectionFourCards(Object.values(tempCards));
+      }
+
+      //   Section 5th
+      const sectionFiveData = sections.find(
+        (section) => section.section_key === "section_5",
+      );
+
+      if (sectionFiveData) {
+        const fields = {};
+
+        sectionFiveData.fields.forEach((field) => {
+          fields[field.field_key] = field.field_value;
+        });
+
+        setSectionFive((prev) => ({
+          ...prev,
+          ...fields,
+        }));
+      }
+
+      //   section 6th
+      const sectionSixData = sections.find(
+        (section) => section.section_key === "section_6",
+      );
+
+      if (sectionSixData) {
+        const fields = {};
+        const tempCards = {};
+
+        sectionSixData.fields.forEach((field) => {
+          if (field.field_key.startsWith("card_")) {
+            const match = field.field_key.match(/card_(\d+)_(.+)/);
+
+            if (!match) return;
+
+            const index = match[1];
+            const key = match[2];
+
+            if (!tempCards[index]) tempCards[index] = {};
+            tempCards[index][key] = field.field_value;
+          } else {
+            fields[field.field_key] = field.field_value;
+          }
+        });
+
+        setSectionSix((prev) => ({
+          ...prev,
+          ...fields,
+        }));
+
+              setSectionSixCards(Object.values(tempCards));
+      }
     } catch (error) {
       console.error("Failed to fetch Pay Per Click page:", error);
       setAlert({
@@ -210,6 +366,26 @@ const PayPerClick = () => {
     try {
       setLoading(true);
 
+      const sectionFourCardsData = {};
+
+      sectionFourCards.forEach((card, index) => {
+        const i = index + 1;
+        sectionFourCardsData[`card_${i}_title`] = card.title || "";
+        sectionFourCardsData[`card_${i}_description`] = stripApiBaseFromHtml(
+          card.description || "",
+        );
+      });
+
+      // section 6th
+      const sectionSixCardsData = {};
+      sectionSixCards.forEach((card, index) => {
+        const i = index + 1;
+        sectionSixCardsData[`card_${i}_title`] = card.title || "";
+        sectionSixCardsData[`card_${i}_description`] = stripApiBaseFromHtml(
+          card.description || "",
+        );
+      });
+
       const payload = {
         page_banner: {
           page_title: pageBanner.page_title || "",
@@ -223,6 +399,30 @@ const PayPerClick = () => {
           section_description: stripApiBaseFromHtml(
             sectionThree.section_description || "",
           ),
+        },
+        section_4: {
+          section_title: sectionFour.section_title || "",
+          section_description: stripApiBaseFromHtml(
+            sectionFour.section_description || "",
+          ),
+          ...sectionFourCardsData,
+        },
+        section_5: {
+          section_title: sectionFive.section_title || "",
+          section_description: stripApiBaseFromHtml(
+            sectionFive.section_description || "",
+          ),
+          section_image: sectionFive.section_image || "",
+          point_1: stripApiBaseFromHtml(sectionFive.point_1 || ""),
+          point_2: stripApiBaseFromHtml(sectionFive.point_2 || ""),
+          point_3: stripApiBaseFromHtml(sectionFive.point_3 || ""),
+        },
+        section_6: {
+          section_title: sectionSix.section_title || "",
+          section_description: stripApiBaseFromHtml(
+            sectionSix.section_description || "",
+          ),
+          ...sectionSixCardsData,
         },
       };
 
@@ -243,6 +443,37 @@ const PayPerClick = () => {
     } finally {
       setLoading(false);
     }
+  };
+
+  //   Helper's
+    const addSectionFourCard = () => {
+    setSectionFourCards((prev) => [...prev, { title: "", description: "" }]);
+  };
+
+
+  const deleteSectionFourCard = (index) => {
+    setSectionFourCards((prev) => prev.filter((_, i) => i !== index));
+  };
+
+  const updateSectionFourCard = (index, key, value) => {
+    setSectionFourCards((prev) =>
+      prev.map((card, i) => (i === index ? { ...card, [key]: value } : card)),
+    );
+  };
+
+  //   helper's for the 6th section
+   const addSectionSixCard = () => {
+    setSectionSixCards((prev) => [...prev, { title: "", description: "" }]);
+  };
+
+  const deleteSectionSixCard = (index) => {
+    setSectionSixCards((prev) => prev.filter((_, i) => i !== index));
+  };
+
+  const updateSectionSixCard = (index, key, value) => {
+    setSectionSixCards((prev) =>
+      prev.map((card, i) => (i === index ? { ...card, [key]: value } : card)),
+    );
   };
 
   return (
@@ -407,6 +638,302 @@ const PayPerClick = () => {
                 </div>
               </div>
             </div>
+          </div>
+
+          {/* SECTION 4 */}
+          <div className={styles.sectionCard}>
+            <div className={styles.headerRow}>
+              <h3>Section 4</h3>
+            </div>
+
+            <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+              <label>Section Title</label>
+              <ReactQuill
+                theme="snow"
+                value={sectionFour.section_title}
+                onChange={(value) =>
+                  setSectionFour((prev) => ({
+                    ...prev,
+                    section_title: value,
+                  }))
+                }
+                modules={quillTitleModules}
+                formats={["header", "bold", "italic", "underline", "color"]}
+                placeholder="How Our PPC Strategies Drive Consistent Results"
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Section Description</label>
+              <ReactQuill
+                ref={sectionFourDescriptionRef}
+                theme="snow"
+                value={addApiBaseToHtmlImages(sectionFour.section_description)}
+                onChange={(value) =>
+                  setSectionFour((prev) => ({
+                    ...prev,
+                    section_description: stripApiBaseFromHtml(value),
+                  }))
+                }
+                modules={sectionFourDescriptionModules}
+                formats={quillFormats}
+                placeholder="Pay-per-click (PPC) advertising is one of the most effective ways to reach your target audience quickly..."
+              />
+            </div>
+
+            <button
+              type="button"
+              onClick={addSectionFourCard}
+              className={styles.addBtn}
+            >
+              + Add Card
+            </button>
+
+                        {sectionFourCards.map((card, index) => (
+              <DynamicCardEditor
+                key={card.id}
+                card={card}
+                index={index}
+                titleLabel="Card Title"
+                descriptionLabel="Card Description"
+                titlePlaceholder="Comprehensive Keyword Research"
+                onTitleChange={(i, value) =>
+                  updateSectionFourCard(i, "title", value)
+                }
+                onDescriptionChange={(i, value) =>
+                  updateSectionFourCard(i, "description", value)
+                }
+                onDelete={deleteSectionFourCard}
+                getQuillModules={getQuillModules}
+                quillFormats={quillFormats}
+                stripApiBaseFromHtml={stripApiBaseFromHtml}
+                addApiBaseToHtmlImages={addApiBaseToHtmlImages}
+                styles={styles}
+              />
+            ))}
+          </div>
+
+          {/* SECTION 5 */}
+          <div className={styles.sectionCard}>
+            <h3>Section 5</h3>
+
+            <div className={styles.grid}>
+              {/* LEFT CONTENT */}
+              <div>
+                <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+                  <label>Section Title</label>
+                  <ReactQuill
+                    theme="snow"
+                    value={sectionFive.section_title}
+                    onChange={(value) =>
+                      setSectionFive((prev) => ({
+                        ...prev,
+                        section_title: value,
+                      }))
+                    }
+                    modules={quillTitleModules}
+                    formats={["header", "bold", "italic", "underline", "color"]}
+                    placeholder="Affordable PPC Campaigns Focused on Clear ROI"
+                  />
+                </div>
+
+                <div className={styles.formGroup}>
+                  <label>Section Description</label>
+                  <ReactQuill
+                    ref={sectionFiveDescriptionRef}
+                    theme="snow"
+                    value={addApiBaseToHtmlImages(
+                      sectionFive.section_description,
+                    )}
+                    onChange={(value) =>
+                      setSectionFive((prev) => ({
+                        ...prev,
+                        section_description: stripApiBaseFromHtml(value),
+                      }))
+                    }
+                    modules={sectionFiveDescriptionModules}
+                    formats={quillFormats}
+                    placeholder="At Chooli Digital Marketing, we believe that effective PPC campaigns shouldn’t break the bank..."
+                  />
+                </div>
+
+                <div className={styles.serviceCard}>
+                  <div className={styles.formGroup}>
+                    <label>Point 1</label>
+                    <ReactQuill
+                      ref={sectionFivePoint1Ref}
+                      theme="snow"
+                      value={addApiBaseToHtmlImages(sectionFive.point_1)}
+                      onChange={(value) =>
+                        setSectionFive((prev) => ({
+                          ...prev,
+                          point_1: stripApiBaseFromHtml(value),
+                        }))
+                      }
+                      modules={quillTitleModules}
+                      formats={quillFormats}
+                      placeholder="Budget Optimization: We focus on minimizing wasted ad spend and maximizing your ROI."
+                    />
+                  </div>
+
+                  <div className={styles.formGroup}>
+                    <label>Point 2</label>
+                    <ReactQuill
+                      ref={sectionFivePoint2Ref}
+                      theme="snow"
+                      value={addApiBaseToHtmlImages(sectionFive.point_2)}
+                      onChange={(value) =>
+                        setSectionFive((prev) => ({
+                          ...prev,
+                          point_2: stripApiBaseFromHtml(value),
+                        }))
+                      }
+                      modules={quillTitleModules}
+                      formats={quillFormats}
+                      placeholder="Detailed Reporting: Our transparent reporting gives you clear insights into campaign performance."
+                    />
+                  </div>
+
+                  <div className={styles.formGroup}>
+                    <label>Point 3</label>
+                    <ReactQuill
+                      ref={sectionFivePoint3Ref}
+                      theme="snow"
+                      value={addApiBaseToHtmlImages(sectionFive.point_3)}
+                      onChange={(value) =>
+                        setSectionFive((prev) => ({
+                          ...prev,
+                          point_3: stripApiBaseFromHtml(value),
+                        }))
+                      }
+                      modules={quillTitleModules}
+                      formats={quillFormats}
+                      placeholder="Measurable Results: Every campaign is designed to achieve tangible outcomes."
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* RIGHT IMAGE */}
+              <div className={styles.imageBox}>
+                <label>Section Image</label>
+
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={async (e) => {
+                    const file = e.target.files[0];
+                    if (!file) return;
+
+                    const preview = URL.createObjectURL(file);
+                    setSectionFiveImagePreview(preview);
+
+                    try {
+                      const uploadedPath =
+                        await uploadService.uploadImage(file);
+
+                      setSectionFive((prev) => ({
+                        ...prev,
+                        section_image: uploadedPath,
+                      }));
+                    } catch (error) {
+                      console.error("Section 5 image upload failed:", error);
+                      setAlert({
+                        show: true,
+                        type: "error",
+                        message: "Image upload failed",
+                      });
+                    }
+                  }}
+                />
+
+                {sectionFive.section_image && (
+                  <div className={styles.preview}>
+                    <img
+                      src={
+                        sectionFiveImagePreview
+                          ? sectionFiveImagePreview
+                          : `${API_BASE}${sectionFive.section_image}`
+                      }
+                      alt="Section 5 Preview"
+                    />
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* SECTION 6 */}
+          <div className={styles.sectionCard}>
+            <div className={styles.headerRow}>
+              <h3>Section 6</h3>
+            </div>
+
+            <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+              <label>Section Title</label>
+              <ReactQuill
+                theme="snow"
+                value={sectionSix.section_title}
+                onChange={(value) =>
+                  setSectionSix((prev) => ({
+                    ...prev,
+                    section_title: value,
+                  }))
+                }
+                modules={quillTitleModules}
+                formats={["header", "bold", "italic", "underline", "color"]}
+                placeholder="Why Choose PPC?"
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Section Description</label>
+              <ReactQuill
+                ref={sectionSixDescriptionRef}
+                theme="snow"
+                value={addApiBaseToHtmlImages(sectionSix.section_description)}
+                onChange={(value) =>
+                  setSectionSix((prev) => ({
+                    ...prev,
+                    section_description: stripApiBaseFromHtml(value),
+                  }))
+                }
+                modules={sectionSixDescriptionModules}
+                formats={quillFormats}
+                placeholder="PPC advertising offers unique advantages, including:"
+              />
+            </div>
+
+            <button
+              type="button"
+              onClick={addSectionSixCard}
+              className={styles.addBtn}
+            >
+              + Add Card
+            </button>
+
+                      {sectionSixCards.map((card, index) => (
+              <DynamicCardEditor
+                key={card.id}
+                card={card}
+                index={index}
+                titleLabel="Card Title"
+                descriptionLabel="Card Description"
+                titlePlaceholder="Immediate Results"
+                onTitleChange={(i, value) =>
+                  updateSectionSixCard(i, "title", value)
+                }
+                onDescriptionChange={(i, value) =>
+                  updateSectionSixCard(i, "description", value)
+                }
+                onDelete={deleteSectionSixCard}
+                getQuillModules={getQuillModules}
+                quillFormats={quillFormats}
+                stripApiBaseFromHtml={stripApiBaseFromHtml}
+                addApiBaseToHtmlImages={addApiBaseToHtmlImages}
+                styles={styles}
+              />
+            ))}
           </div>
         </div>
       </div>
