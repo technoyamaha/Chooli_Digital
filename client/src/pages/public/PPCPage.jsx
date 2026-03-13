@@ -23,6 +23,15 @@ const PPCPage = () => {
     }
   }, [pageData, setBannerTitle]);
 
+
+  useEffect(() => {
+  document.body.classList.add('ppc-page');
+
+  return () => {
+    document.body.classList.remove('ppc-page');
+  };
+}, []);
+
   const fetchPageData = async () => {
     try {
       setLoading(true);

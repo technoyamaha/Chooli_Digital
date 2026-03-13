@@ -689,8 +689,12 @@ section.seo-digital-marketing-section .seo-digital-middle-box ul.seo-benefits-li
 .main-tags-col {
     margin-top: 40px;
 }
-
-
+.ppc-digital-section .ppc-inner-grid .ryt-content-td .sub-h2 h2 span {
+    display: inline-block;
+}
+section.content-inner-1 .icon-bx-wraper.style-6.service-card-box:last-child {
+    margin-bottom: 0;
+}
 
 /*==================----------------Resposnive-start-here---------------------=====================*/
 @media (max-width:1600px){

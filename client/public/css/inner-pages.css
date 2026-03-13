@@ -7,7 +7,7 @@
 section.bussiness-block.define_float.contact-section, section.bussiness-block.define_float.founder-section { padding-bottom: 0; }
 /* About-page-css-start */
 .heading-wrapper { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; margin-bottom: 120px; }
-.about-banner-content h1 { font-size: 70px; line-height: 84px; z-index: 8; }
+.about-banner-content h1 { font-size: 70px; line-height: 84px; z-index: 8; text-align: center;}
 .bold-text { font-weight: 500; }
 .image-wrapper { border-radius: 30px; overflow: hidden; height: 100%; }
 .image-wrapper img { width: 100%; max-width: 100%; height: 100%; object-fit: cover; }
@@ -200,6 +200,19 @@ section.bussiness-block.define_float.seo-service-section .business-inner-grid .r
 .ppc-campaigns-offer-box .disc.seo-benefits-wrapper ul li strong { font-weight: 600; }
 section.bussiness-block.define_float.seo-service-section + section.bussiness-block.define_float.bg-grey  .container .container { padding: 0; }
 
+/* 13-3-2026 */
+.business-inner-grid .ryt-content-td .disp-blk ul { flex-wrap: wrap; }
+.ppc-workflow:before { height: calc(100% - 100px); }
+.header-nav-col nav.navbar #navbarNav ul .nav-item { position: relative; }
+.header-nav-col nav.navbar #navbarNav ul .nav-item ul.submenu { position: absolute; top: 100%; left: 0; width: 200px; background: #fff; list-style: none; padding: 10px 0; display: none; box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px; border-radius: 10px; }
+.header-nav-col nav.navbar #navbarNav ul .nav-item ul.submenu li a { display: block; text-decoration: none; color: #000; font-size: 18px; padding: 10px; line-height: 20px; }
+.header-nav-col nav.navbar #navbarNav .nav-item ul.submenu li a:hover{ color:#F07027; }
+.header-nav-col nav.navbar #navbarNav ul .nav-item .menu-arrow { width: 10px; height: 10px; border-right: 2px solid #ffffff; border-bottom: 2px solid #ffffff; transform: translate(0, -50%) rotate(45deg); transition: ease all 0.5s; -webkit-transition: ease all 0.5s; -moz-transition: ease all 0.5s; -o-transition: ease all 0.5s; text-decoration: initial !important; display: inline-block; position: absolute; top: 50%; right: 0; }
+.header-nav-col nav.navbar #navbarNav ul .nav-item.active .menu-arrow { transform: translate(0, -50%) rotate(-135deg); border-color:#F07027; top: 57%; }
+.header-nav-col nav.navbar #navbarNav li.nav-item a.nav-link.service-toggle { position: relative; padding-right: 25px; }
+.header-nav-col nav.navbar #navbarNav li.nav-item a.nav-link.service-toggle:hover span.menu-arrow { border-color:#F07027; }
+
+
 
 
 /*==================----------------Resposnive-start-here---------------------=====================*/
@@ -259,6 +272,8 @@ section.bussiness-block.define_float.seo-service-section + section.bussiness-blo
     section.bussiness-block.define_float.seo-service-section + section.bussiness-block.define_float.bg-grey form { border-radius: 20px; padding: 30px; }
     .ppc-inner-grid { grid-template-columns: 1fr; }
     .contact-block { padding: 20px; }
+    .header-nav-col nav.navbar #navbarNav ul .nav-item .menu-arrow { right: 25px; }
+    .header-nav-col nav.navbar #navbarNav ul .nav-item ul.submenu {position: relative; width: calc(100% - 30px); left: 15px; }
 }
 
 @media (max-width:767px){
@@ -305,7 +320,9 @@ section.bussiness-block.define_float.seo-service-section + section.bussiness-blo
     .contact-block li, .contact-block li a { font-size: 18px; }
     .contact-block li { margin-bottom: 30px; }
     section.bussiness-block.define_float.contact-section .heading-wrapper .disc p { text-align: center; }
-
+        .ppc-workflow-section ul.seo-benefits-list.ppc-workflow { align-items: flex-start; }
+.faq-section .faq-card-box .faq-btn { font-size: 24px; padding: 20px 30px; }
+.faq-section .faq-outer-wrapper .faq-card-box .card-body { font-size: 18px; line-height: 30px; padding: 20px 30px; }
 }
 
 @media (max-width:575px){
@@ -328,24 +345,29 @@ section.bussiness-block.define_float.seo-service-section + section.bussiness-blo
     section.bussiness-block.define_float.contact-section .heading-wrapper { gap: 15px; }
     .contact-block, .contact-wrapper.cal-to-action-blk-inner .form-main-ryt { border-radius: 15px; }
     section.bussiness-block.define_float.seo-service-section + section.bussiness-block.define_float.bg-grey form ._alert_1upie_1 { width: calc(100% - 20px); max-width: calc(100% - 20px); min-width: calc(100% - 20px); right: 0; }
+      .header-nav-col nav.navbar #navbarNav ul .nav-item .menu-arrow { right: 20px; }
+        .faq-section .faq-outer-wrapper .faq-card-box { border-radius:20px; margin-bottom: 20px; }
+    .faq-section .faq-card-box .faq-btn { font-size: 20px; padding: 16px 20px; line-height: 28px; text-align: left; }
+    .faq-section .faq-outer-wrapper .faq-card-box .card-body { font-size: 18px; padding: 16px 20px; }
+    .ppc-campaigns-offer-right { grid-template-columns: 1fr; gap: 20px; }
+    span.faq-arrow-icon svg { width: 25px; height: 25px; }
 }
 @media (max-width:480px){
     .about-banner-content h1 { font-size: 36px; line-height: 44px; }
     .seo-service-tab-content { padding: 15px; }
     .seo-digital-wrapper { grid-template-columns: 1fr .5fr; gap:30px 15px; }
     .seo-digital-wrapper .image-wrapper { border: 2px solid #F07027; border-radius: 15px; }
+        .ppc-workflow li strong { font-size: 22px; line-height: 30px; margin-bottom: 10px; }
+.ppc-workflow:before { height: calc(100% - 130px); }
+.faq-section .faq-outer-wrapper .faq-card-box { border-radius: 15px; margin-bottom: 15px; }
+.faq-section .faq-card-box .faq-btn { padding: 15px; line-height: 26px; }
+.faq-section .faq-outer-wrapper .faq-card-box .card-body { font-size: 16px; line-height: 26px; padding: 15px; }
 
 }
 
 @media (max-width:370px){
     .about-banner-content h1 { font-size: 32px; line-height: 40px; }
     .seo-digital-wrapper { grid-template-columns: 1fr; gap: 15px; }
-
-
-
-
-
-
-
+.ppc-workflow:before { height: calc(100% - 160px); }
 
 }
