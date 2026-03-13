@@ -60,6 +60,11 @@ module.exports = (sequelize) => {
         allowNull: true,
         field: "footer_logo",
       },
+      innerPagesBanner: {
+        type: DataTypes.STRING,
+        allowNull: true,
+        field: "inner_pages_banner",
+      },
       preFooterCtaText: {
         type: DataTypes.TEXT,
         allowNull: true,
