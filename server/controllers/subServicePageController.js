@@ -148,15 +148,17 @@ const getPageBySlug = async (slug, res) => {
     //     // Get SEO data from pages table
     const page = await Page.findOne({
       where: { slug },
-      attributes: ["meta_title", "meta_description"],
+      attributes: ["status", "menuLocation", "metaTitle", "metaDescription"],
       raw: true,
     });
 
     return res.status(200).json({
       success: true,
       meta: {
-        meta_title: page?.meta_title || "",
-        meta_description: page?.meta_description || "",
+        status: page?.status || "draft",
+        menu_location: page?.menuLocation || "none",
+        meta_title: page?.metaTitle || "",
+        meta_description: page?.metaDescription || "",
       },
       data: sections,
     });
@@ -169,7 +171,7 @@ const getPageBySlug = async (slug, res) => {
   }
 };
 
-const savePageBySlug = async (slug, content, res) => {
+const savePageBySlugOLD = async (slug, content, res) => {
   const transaction = await SubServicePageSection.sequelize.transaction();
 
   try {
@@ -240,6 +242,100 @@ const savePageBySlug = async (slug, content, res) => {
   }
 };
 
+const savePageBySlug = async (slug, content, pageMeta, res) => {
+  const transaction = await SubServicePageSection.sequelize.transaction();
+
+  try {
+    // remove old data for this page slug
+    const existingSections = await SubServicePageSection.findAll({
+      where: { page_slug: slug },
+      transaction,
+    });
+
+    const sectionIds = existingSections.map((section) => section.id);
+
+    if (sectionIds.length > 0) {
+      await SubServicePageSectionField.destroy({
+        where: { section_id: sectionIds },
+        transaction,
+      });
+
+      await SubServicePageSection.destroy({
+        where: { page_slug: slug },
+        transaction,
+      });
+    }
+
+    // const entries = Object.entries(content || {});
+    const entries = Object.entries(content || {}).filter(
+      ([, value]) =>
+        value && typeof value === "object" && !Array.isArray(value),
+    );
+    let sortOrder = 0;
+
+    for (const [sectionKey, fieldsObj] of entries) {
+      const section = await SubServicePageSection.create(
+        {
+          page_slug: slug,
+          section_key: sectionKey,
+          title: sectionKey,
+          is_active: true,
+          sort_order: sortOrder++,
+        },
+        { transaction },
+      );
+
+      const fieldEntries = Object.entries(fieldsObj || {}).map(
+        ([fieldKey, fieldValue]) => ({
+          section_id: section.id,
+          field_key: fieldKey,
+          field_value:
+            fieldValue === null || fieldValue === undefined
+              ? ""
+              : typeof fieldValue === "object"
+                ? JSON.stringify(fieldValue)
+                : String(fieldValue),
+          field_type: "text",
+        }),
+      );
+
+      if (fieldEntries.length > 0) {
+        await SubServicePageSectionField.bulkCreate(fieldEntries, {
+          transaction,
+        });
+      }
+    }
+
+    // update pages table also
+    await Page.update(
+      {
+        status: pageMeta?.status || "draft",
+        menuLocation: pageMeta?.menu_location || "none",
+        metaTitle: pageMeta?.meta_title || "",
+        metaDescription: pageMeta?.meta_description || "",
+      },
+      {
+        where: { slug },
+        transaction,
+      },
+    );
+
+    await transaction.commit();
+
+    return res.status(200).json({
+      success: true,
+      message: `${slug} page saved successfully`,
+    });
+  } catch (error) {
+    await transaction.rollback();
+    console.error(`Failed to save page "${slug}":`, error);
+    return res.status(500).json({
+      success: false,
+      message: "Failed to save page data",
+    });
+  }
+};
+
 // ----------------------
 // fixed handlers
 // ----------------------
@@ -248,7 +344,10 @@ const getPayPerClickPage = async (req, res) => {
 };
 
 const savePayPerClickPage = async (req, res) => {
-  return savePageBySlug("pay-per-click", req.body.content, res);
+  const content = req.body?.content?.content || req.body?.content || req.body;
+  const pageMeta = req.body?.page_meta || req.body?.content?.page_meta || {};
+
+  return savePageBySlug("pay-per-click", content, pageMeta, res);
 };
 
 const getWebDevelopmentPage = async (req, res) => {
@@ -256,7 +355,10 @@ const getWebDevelopmentPage = async (req, res) => {
 };
 
 const saveWebDevelopmentPage = async (req, res) => {
-  return savePageBySlug("web-development", req.body.content, res);
+  const content = req.body?.content?.content || req.body?.content || req.body;
+  const pageMeta = req.body?.page_meta || req.body?.content?.page_meta || {};
+
+  return savePageBySlug("web-development", content, pageMeta, res);
 };
 
 module.exports = {
