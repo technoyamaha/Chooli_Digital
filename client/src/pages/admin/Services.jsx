@@ -71,7 +71,7 @@ const Services = () => {
     return html.replaceAll('src="/uploads/', `src="${API_BASE}/uploads/`);
   };
 
-    const quillTitleModules = {
+  const quillTitleModules = {
     toolbar: [
       [{ header: [1, 2, 3, 4, 5, 6, false] }],
       ["bold", "italic", "underline"],
@@ -138,14 +138,15 @@ const Services = () => {
   const [tabs, setTabs] = useState([]);
 
   // SECTION 5 — REVIEWS & CONTENT
+  // SOURAV HERE START
   const [reviewsSection, setReviewsSection] = useState({
     section_title: "",
     left_title: "",
-    left_description: "",
-    left_points: "",
-    right_title: "",
-    right_points: "",
-    right_description: "",
+    left_top_description: "",
+    left_card_points: "",
+    right_top_description: "",
+    right_card_points: "",
+    right_bottom_description: "",
   });
 
   // SECTION 6 — WHY CHOOSE US
@@ -180,8 +181,11 @@ const Services = () => {
   const seoSectionDescriptionRef = useRef(null);
   const seoLeftDescriptionRef = useRef(null);
   const tabsSectionDescriptionRef = useRef(null);
-  const reviewsLeftDescriptionRef = useRef(null);
-  const reviewsRightDescriptionRef = useRef(null);
+  const reviewsLeftTopDescriptionRef = useRef(null);
+  const reviewsLeftCardPointsRef = useRef(null);
+  const reviewsRightTopDescriptionRef = useRef(null);
+  const reviewsRightCardPointsRef = useRef(null);
+  const reviewsRightBottomDescriptionRef = useRef(null);
   const whyChooseDescriptionRef = useRef(null);
   const ctaDescriptionRef = useRef(null);
   const tabDescriptionRefs = useRef([]);
@@ -209,13 +213,28 @@ const Services = () => {
     [],
   );
 
-  const reviewsLeftDescriptionModules = useMemo(
-    () => getQuillModules(reviewsLeftDescriptionRef),
+  const reviewsLeftTopDescriptionModules = useMemo(
+    () => getQuillModules(reviewsLeftTopDescriptionRef),
+    [],
+  );
+  const reviewsLeftCardPointsModules = useMemo(
+  () => getQuillModules(reviewsLeftCardPointsRef),
+  [],
+);
+
+const reviewsRightCardPointsModules = useMemo(
+  () => getQuillModules(reviewsRightCardPointsRef),
+  [],
+);
+
+
+  const reviewsRightTopDescriptionModules = useMemo(
+    () => getQuillModules(reviewsRightTopDescriptionRef),
     [],
   );
 
-  const reviewsRightDescriptionModules = useMemo(
-    () => getQuillModules(reviewsRightDescriptionRef),
+  const reviewsRightBottomDescriptionModules = useMemo(
+    () => getQuillModules(reviewsRightBottomDescriptionRef),
     [],
   );
 
@@ -434,15 +453,19 @@ const Services = () => {
         },
         reviews_content_section: {
           section_title: reviewsSection.section_title || "",
+
           left_title: reviewsSection.left_title || "",
-          left_description: stripApiBaseFromHtml(
-            reviewsSection.left_description || "",
+          left_top_description: stripApiBaseFromHtml(
+            reviewsSection.left_top_description || "",
           ),
-          left_points: reviewsSection.left_points || "",
-          right_title: reviewsSection.right_title || "",
-          right_points: reviewsSection.right_points || "",
-          right_description: stripApiBaseFromHtml(
-            reviewsSection.right_description || "",
+          left_card_points: reviewsSection.left_card_points || "",
+
+          right_top_description: stripApiBaseFromHtml(
+            reviewsSection.right_top_description || "",
+          ),
+          right_card_points: reviewsSection.right_card_points || "",
+          right_bottom_description: stripApiBaseFromHtml(
+            reviewsSection.right_bottom_description || "",
           ),
         },
         why_choose_section: {
@@ -501,13 +524,13 @@ const Services = () => {
   };
 
   const deleteTab = (index) => {
-  const updated = [...tabs];
-  updated.splice(index, 1);
-  setTabs(updated);
+    const updated = [...tabs];
+    updated.splice(index, 1);
+    setTabs(updated);
 
-  tabDescriptionRefs.current.splice(index, 1);
-  tabDescriptionModulesRef.current.splice(index, 1);
-};
+    tabDescriptionRefs.current.splice(index, 1);
+    tabDescriptionModulesRef.current.splice(index, 1);
+  };
 
   const updateTab = (index, key, value) => {
     const updated = [...tabs];
@@ -960,6 +983,7 @@ const Services = () => {
           </div>
 
           {/* SECTION 5 — REVIEWS & CONTENT */}
+
           <div className={styles.sectionCard}>
             <h3>Section 5 — Reviews & Content</h3>
 
@@ -981,6 +1005,7 @@ const Services = () => {
             </div>
 
             <div className={styles.grid}>
+              {/* LEFT COLUMN */}
               <div>
                 <div className={`${styles.formGroup} ${styles.titleEditor}`}>
                   <label>Left Title</label>
@@ -1000,90 +1025,104 @@ const Services = () => {
                 </div>
 
                 <div className={styles.formGroup}>
-                  <label>Left Description</label>
+                  <label>Left Top Description</label>
 
                   <ReactQuill
-                    ref={reviewsLeftDescriptionRef}
+                    ref={reviewsLeftTopDescriptionRef}
                     theme="snow"
                     value={addApiBaseToHtmlImages(
-                      reviewsSection.left_description,
+                      reviewsSection.left_top_description || "",
                     )}
                     onChange={(value) =>
                       setReviewsSection((prev) => ({
                         ...prev,
-                        left_description: stripApiBaseFromHtml(value),
+                        left_top_description: stripApiBaseFromHtml(value),
                       }))
                     }
-                    modules={reviewsLeftDescriptionModules}
+                    modules={reviewsLeftTopDescriptionModules}
                     formats={quillFormats}
                   />
                 </div>
-
-                {/* <div className={styles.formGroup}>
-                  <label>Left Bullet Points</label>
-
-                  <textarea
-                    placeholder="One point per line"
-                    value={reviewsSection.left_points}
-                    onChange={(e) =>
-                      setReviewsSection((prev) => ({
-                        ...prev,
-                        left_points: e.target.value,
-                      }))
-                    }
-                  />
-                </div> */}
-              </div>
-
-              <div>
-                <div className={`${styles.formGroup} ${styles.titleEditor}`}>
-                  <label>Right Title</label>
-
-                  <ReactQuill
-                    theme="snow"
-                    value={reviewsSection.right_title}
-                    onChange={(value) =>
-                      setReviewsSection((prev) => ({
-                        ...prev,
-                        right_title: value,
-                      }))
-                    }
-                    formats={quillFormats}
-                    modules={quillTitleModules}
-                  />
-                </div>
-
-                {/* <div className={styles.formGroup}>
-                  <label>Right Bullet Points</label>
-
-                  <textarea
-                    placeholder="One point per line"
-                    value={reviewsSection.right_points}
-                    onChange={(e) =>
-                      setReviewsSection((prev) => ({
-                        ...prev,
-                        right_points: e.target.value,
-                      }))
-                    }
-                  />
-                </div> */}
 
                 <div className={styles.formGroup}>
-                  <label>Right Description</label>
+                  <label>Left Card Points</label>
 
                   <ReactQuill
-                    ref={reviewsRightDescriptionRef}
+                    ref={reviewsLeftCardPointsRef}
                     theme="snow"
                     value={addApiBaseToHtmlImages(
-                      reviewsSection.right_description,
+                      reviewsSection.left_card_points || "",
                     )}
                     onChange={(value) =>
                       setReviewsSection((prev) => ({
                         ...prev,
-                        right_description: stripApiBaseFromHtml(value),
+                        left_card_points: stripApiBaseFromHtml(value),
                       }))
                     }
-                    modules={reviewsRightDescriptionModules}
+                    modules={reviewsLeftCardPointsModules}
+                    formats={quillFormats}
+                  />
+                </div>
+              </div>
+
+              {/* RIGHT COLUMN */}
+              <div>
+                <div className={styles.formGroup}>
+                  <label>Right Top Description</label>
+
+                  <ReactQuill
+                    ref={reviewsRightTopDescriptionRef}
+                    theme="snow"
+                    value={addApiBaseToHtmlImages(
+                      reviewsSection.right_top_description || "",
+                    )}
+                    onChange={(value) =>
+                      setReviewsSection((prev) => ({
+                        ...prev,
+                        right_top_description: stripApiBaseFromHtml(value),
+                      }))
+                    }
+                    modules={reviewsRightTopDescriptionModules}
+                    formats={quillFormats}
+                  />
+                </div>
+
+                <div className={styles.formGroup}>
+                  <label>Right Card Points</label>
+
+                  <ReactQuill
+                    ref={reviewsRightCardPointsRef}
+                    theme="snow"
+                    value={addApiBaseToHtmlImages(
+                      reviewsSection.right_card_points || "",
+                    )}
+                    onChange={(value) =>
+                      setReviewsSection((prev) => ({
+                        ...prev,
+                        right_card_points: stripApiBaseFromHtml(value),
+                      }))
+                    }
+                    modules={reviewsRightCardPointsModules}
+                    formats={quillFormats}
+                  />
+                </div>
+
+                <div className={styles.formGroup}>
+                  <label>Right Bottom Description</label>
+
+                  <ReactQuill
+                    ref={reviewsRightBottomDescriptionRef}
+                    theme="snow"
+                    value={addApiBaseToHtmlImages(
+                      reviewsSection.right_bottom_description || "",
+                    )}
+                    onChange={(value) =>
+                      setReviewsSection((prev) => ({
+                        ...prev,
+                        right_bottom_description: stripApiBaseFromHtml(value),
+                      }))
+                    }
+                    modules={reviewsRightBottomDescriptionModules}
                     formats={quillFormats}
                   />
                 </div>

@@ -12,6 +12,7 @@ import styles from "./ServiceBuilder.module.css";
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
 import payPerClickService from "../../services/payPerClickService";
+import pageService from "../../services/pageService";
 
 import Alert from "../../components/common/Alert";
 import uploadService from "../../services/uploadService";
@@ -380,6 +381,14 @@ const PayPerClick = () => {
     button_url: "",
   });
 
+  // Section Sidebar
+  const [pageSettings, setPageSettings] = useState({
+    status: "draft",
+    menuLocation: "none",
+    metaTitle: "",
+    metaDescription: "",
+  });
+
   // <---- EDITOR IMAGE HANDLING ---->
   const sectionThreeDescriptionRef = useRef(null);
   const sectionFourDescriptionRef = useRef(null);
@@ -473,6 +482,14 @@ const PayPerClick = () => {
   const fetchPayPerClickPage = async () => {
     try {
       const res = await payPerClickService.getPage();
+      if (res.data.meta) {
+        setPageSettings({
+          status: res.data.meta.status || "draft",
+          menuLocation: res.data.meta.menu_location || "none",
+          metaTitle: res.data.meta.meta_title || "",
+          metaDescription: res.data.meta.meta_description || "",
+        });
+      }
       const sections = res.data.data || [];
 
       const bannerSection = sections.find(
@@ -950,7 +967,15 @@ const PayPerClick = () => {
         },
       };
 
-      await payPerClickService.savePage(payload);
+      await payPerClickService.savePage({
+        content: payload,
+        page_meta: {
+          status: pageSettings.status,
+          menu_location: pageSettings.menuLocation,
+          meta_title: pageSettings.metaTitle,
+          meta_description: pageSettings.metaDescription,
+        },
+      });
 
       setAlert({
         show: true,
@@ -2318,6 +2343,88 @@ const PayPerClick = () => {
                 />
               </div>
             </div>
+          </div>
+        </div>
+      </div>
+
+      <div className={styles.sidebar}>
+        <div className={styles.sidebarCard}>
+          <h3>Publish</h3>
+
+          <div className={styles.formGroup}>
+            <label>Status</label>
+            <select
+              value={pageSettings.status}
+              onChange={(e) =>
+                setPageSettings((prev) => ({
+                  ...prev,
+                  status: e.target.value,
+                }))
+              }
+            >
+              <option value="draft">Draft</option>
+              <option value="published">Published</option>
+            </select>
+          </div>
+
+          <div className={styles.formGroup}>
+            <label>Menu Location</label>
+            <select
+              value={pageSettings.menuLocation}
+              onChange={(e) =>
+                setPageSettings((prev) => ({
+                  ...prev,
+                  menuLocation: e.target.value,
+                }))
+              }
+            >
+              <option value="none">None</option>
+              <option value="header">Header Menu</option>
+              <option value="footer">Footer Menu</option>
+            </select>
+            <small className={styles.hint}>
+              Choose where this page link should appear
+            </small>
+          </div>
+        </div>
+
+        <div className={styles.sidebarCard}>
+          <h3>SEO</h3>
+
+          <div className={styles.formGroup}>
+            <label>Meta Title</label>
+            <input
+              type="text"
+              value={pageSettings.metaTitle}
+              onChange={(e) =>
+                setPageSettings((prev) => ({
+                  ...prev,
+                  metaTitle: e.target.value,
+                }))
+              }
+              placeholder="Custom title for search engines"
+            />
+            <small className={styles.hint}>
+              Leave empty to use the page title
+            </small>
+          </div>
+
+          <div className={styles.formGroup}>
+            <label>Meta Description</label>
+            <textarea
+              rows="4"
+              value={pageSettings.metaDescription}
+              onChange={(e) =>
+                setPageSettings((prev) => ({
+                  ...prev,
+                  metaDescription: e.target.value,
+                }))
+              }
+              placeholder="Brief description for search engines"
+            />
+            <small className={styles.hint}>
+              Recommended: 150-160 characters
+            </small>
           </div>
         </div>
       </div>
