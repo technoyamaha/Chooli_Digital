@@ -79,9 +79,9 @@ section.bussiness-block.define_float.contact-section p.disc { max-width: 940px; 
 .seo-strategy-grid h4, .why-choose-ppc-box h4 { font-family: Cal Sans; font-weight: 400; font-size: 26px; line-height: 100%; letter-spacing: 0%; vertical-align: middle; text-transform: capitalize; color: #F07027; }
 .seo-strategy-grid .disc { margin-bottom: 20px; }
 .seo-strategy-grid .disc:last-child { margin-bottom: 0; }
-.seo-benefits-list li { font-family: Golos Text; font-weight: 400; font-size: 20px; line-height: 32px; letter-spacing: 0%; color: #59585DE5; display: flex; align-items: flex-start; gap: 16px; margin-bottom: 10px; }
+.seo-benefits-list li { font-family: Golos Text; font-weight: 400; font-size: 20px; line-height: 32px; letter-spacing: 0%; color: #59585DE5; display: flex; align-items: flex-start; gap: 16px; }
 .seo-benefits-list li strong { color: #000000; font-weight: 600; }
-.seo-benefits-list li:last-child { margin-bottom: 0; }
+/* .seo-benefits-list li:last-child { margin-bottom: 0; } */
 /* seo-service-page-css-end */
 /* seo-high-quality-section-css-start */
 .seo-high-quality-section .heading-wrapper { margin-bottom: 50px; }
@@ -107,8 +107,8 @@ section.bussiness-block.define_float.contact-section p.disc { max-width: 940px; 
 .rank-higher-section { background: url('../images/ranking-banner.png') no-repeat; background-size: cover; padding: 240px 0 0; }
 .rank-higher-section:before { content: ''; position: absolute; width: 100%; height: 354px; left: 0px; bottom: 0px; background: linear-gradient(360deg, #FFFFFF 0%, rgba(255, 255, 255, 0.8) 40%, rgba(255, 255, 255, 0) 100%); z-index: 1; }
 .rank-higher-wrapper { background: #00000080; padding: 80px; border-radius: 70px; position: relative; z-index: 1; }
-.rank-higher-inner-content { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-bottom: 50px; }
-.rank-higher-wrapper .sub-h2 { color: #fff; }
+.rank-higher-inner-content { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; margin-bottom: 50px; }
+.rank-higher-wrapper .sub-h2, .rank-higher-wrapper .sub-h2 h2 { color: #fff; }
 .rank-higher-wrapper .disc { color: #FFFFFFE5; }
 /* Rank-higher-section-css-end */
 /* PPC-page-css-start */
@@ -183,7 +183,7 @@ section.bussiness-block.define_float.contact-section p.disc { max-width: 940px; 
 .seo-service-tab-inner-box-wrapper .seo-inner-tab-content-left ul li strong { color: #000000; font-weight: 600; }
 /* Web-development-benefits-section-css-end */
 .business-inner-grid .ryt-content-td .disp-blk > div{ display: flex; flex-direction: column; gap: 20px; }
-.business-inner-grid .ryt-content-td .disp-blk ul{ display: flex; align-items: center; gap: 20px; }
+.business-inner-grid .ryt-content-td .disp-blk ul{ display: flex; align-items: center; gap: 10px; }
 .business-inner-grid .ryt-content-td .disp-blk p strong { color: #000; font-weight: 500; }
 .commitment-inner-grid .bottom-content-td .disp-blk.disc { text-align: center; }
 /* section.bussiness-block.define_float.founder-section .business-inner-grid.commitment-inner-grid { margin: 0; } */
