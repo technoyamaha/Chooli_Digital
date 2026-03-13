@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import PropTypes from 'prop-types'
+import api from '../../services/api'
 
 const Header = ({ 
   logo = '/images/site-logo.svg',
@@ -12,6 +13,8 @@ const Header = ({
 }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [isSticky, setIsSticky] = useState(false)
+  const [isServicesOpen, setIsServicesOpen] = useState(false)
+  const [services, setServices] = useState([])
   const location = useLocation()
 
   // Get logo URL - handle uploaded images
@@ -38,10 +41,29 @@ const Header = ({
   // Close mobile menu when route changes
   useEffect(() => {
     setIsMobileMenuOpen(false)
+    setIsServicesOpen(false)
   }, [location])
+
+  // Fetch services for dropdown
+  useEffect(() => {
+    const fetchServices = async () => {
+      try {
+        const response = await api.get('/services')
+        setServices(response.data.services || [])
+      } catch (err) {
+        console.error('Error fetching services:', err)
+      }
+    }
+    fetchServices()
+  }, [])
 
   const toggleMobileMenu = () => {
     setIsMobileMenuOpen(prev => !prev)
+  }
+
+  const toggleServicesDropdown = (e) => {
+    e.preventDefault()
+    setIsServicesOpen(prev => !prev)
   }
 
   const isActiveRoute = (href) => {
@@ -80,13 +102,37 @@ const Header = ({
               {/* Navigation Menu */}
               <div className={`collapse navbar-collapse justify-content-center ${isMobileMenuOpen ? 'show' : ''}`} id="navbarNav">
                 <ul className="navbar-nav">
-                  {navigationItems.map((item, index) => (
-                    <li key={index} className={`nav-item ${isActiveRoute(item.href) ? 'active' : ''}`}>
-                      <Link to={item.href} className="nav-link">
-                        {item.label}
-                      </Link>
-                    </li>
-                  ))}
+                  {navigationItems.map((item, index) => {
+                    // Services menu with dropdown
+                    if (item.label === 'Services') {
+                      return (
+                        <li key={index} className={`nav-item dropdown ${isServicesOpen ? 'active' : ''} ${isActiveRoute(item.href) ? 'active' : ''}`}>
+                          <a 
+                            className="nav-link service-toggle" 
+                            href="#" 
+                            onClick={toggleServicesDropdown}
+                          >
+                            {item.label}
+                            <span className="menu-arrow"></span>
+                          </a>
+                          <ul className="submenu" style={{ display: isServicesOpen ? 'block' : 'none' }}>
+                            <li><Link to="/services">SEO</Link></li>
+                            <li><Link to="/ppc-advertising">Pay Per Click</Link></li>
+                            <li><Link to="/services/web-development">Web Dev</Link></li>
+                          </ul>
+                        </li>
+                      )
+                    }
+                    
+                    // Regular menu items
+                    return (
+                      <li key={index} className={`nav-item ${isActiveRoute(item.href) ? 'active' : ''}`}>
+                        <Link to={item.href} className="nav-link">
+                          {item.label}
+                        </Link>
+                      </li>
+                    )
+                  })}
                 </ul>
               </div>
             </nav>
