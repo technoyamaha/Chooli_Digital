@@ -8,6 +8,7 @@ import Services from './pages/public/Services';
 import ServiceDetail from './pages/public/ServiceDetail';
 import About from './pages/public/About';
 import Contact from './pages/public/Contact';
+import PPCPage from './pages/public/PPCPage';
 import {
   Dashboard,
   // sourav 
@@ -75,6 +76,8 @@ function App() {
             <Route path="/services/:slug" element={<ServiceDetail />} />
             <Route path="/about-us" element={<About />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/pay-per-click" element={<PPCPage />} />
+            <Route path="/ppc-advertising" element={<PPCPage />} />
           </Route>
 
           {/* Authentication routes (no layout) */}
