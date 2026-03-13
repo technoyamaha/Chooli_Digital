@@ -1,4 +1,12 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, {
+  memo,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+
 import styles from "./ServiceBuilder.module.css";
 
 import ReactQuill from "react-quill";
@@ -10,13 +18,91 @@ import uploadService from "../../services/uploadService";
 
 const API_BASE = import.meta.env.VITE_API_URL.replace("/api", "");
 
+const CardEditorRow = memo(function CardEditorRow({
+  card,
+  index,
+  titlePlaceholder,
+  onTitleChange,
+  onDescriptionChange,
+  onDelete,
+  handleQuillImageUpload,
+  quillFormats,
+  addApiBaseToHtmlImages,
+  stripApiBaseFromHtml,
+  styles,
+}) {
+  const descriptionRef = useRef(null);
 
+  const modules = useMemo(
+    () => ({
+      toolbar: {
+        container: [
+          [{ header: [1, 2, 3, false] }],
+          ["bold", "italic", "underline", "strike"],
+          [
+            { color: ["#F07027", "#000000", "#FFFFFF"] },
+            { background: ["#F07027", "#000000", "#FFFFFF"] },
+          ],
+          [{ list: "ordered" }, { list: "bullet" }],
+          ["link", "image"],
+          ["clean"],
+        ],
+        handlers: {
+          image: () => handleQuillImageUpload(descriptionRef),
+        },
+      },
+    }),
+    [handleQuillImageUpload],
+  );
 
+  return (
+    <div className={styles.serviceCard}>
+      <div className={styles.formGroup}>
+        <label>Card Title</label>
+        <input
+          type="text"
+          value={card.title || ""}
+          onChange={(e) => onTitleChange(index, e.target.value)}
+          placeholder={titlePlaceholder}
+        />
+      </div>
+
+      <div className={styles.formGroup}>
+        <label>Card Description</label>
+        <ReactQuill
+          ref={descriptionRef}
+          theme="snow"
+          value={addApiBaseToHtmlImages(card.description || "")}
+          onChange={(value) =>
+            onDescriptionChange(index, stripApiBaseFromHtml(value))
+          }
+          modules={modules}
+          formats={quillFormats}
+        />
+      </div>
+
+      <button
+        type="button"
+        className={styles.deleteBtn}
+        onClick={() => onDelete(index)}
+      >
+        Delete Card
+      </button>
+    </div>
+  );
+});
 
 const PayPerClick = () => {
- 
+  const createCardItem = () => ({
+    id:
+      typeof crypto !== "undefined" && crypto.randomUUID
+        ? crypto.randomUUID()
+        : `${Date.now()}-${Math.random()}`,
+    title: "",
+    description: "",
+  });
 
-  const handleQuillImageUpload = async (editorRef) => {
+  const handleQuillImageUpload = useCallback(async (editorRef) => {
     const input = document.createElement("input");
     input.setAttribute("type", "file");
     input.setAttribute("accept", "image/*");
@@ -47,7 +133,7 @@ const PayPerClick = () => {
         });
       }
     };
-  };
+  }, []);
 
   const quillTitleModules = {
     toolbar: [
@@ -146,19 +232,13 @@ const PayPerClick = () => {
   // <---- EDITOR IMAGE HANDLING ---->
   const sectionThreeDescriptionRef = useRef(null);
   const sectionFourDescriptionRef = useRef(null);
-  
+
   const sectionFiveDescriptionRef = useRef(null);
   const sectionFivePoint1Ref = useRef(null);
   const sectionFivePoint2Ref = useRef(null);
   const sectionFivePoint3Ref = useRef(null);
 
   const sectionSixDescriptionRef = useRef(null);
-
-
-    const sectionFourCardDescriptionRefs = useRef([]);
-  const sectionSixCardDescriptionRefs = useRef([]);
-
- 
 
   const sectionThreeDescriptionModules = useMemo(
     () => getQuillModules(sectionThreeDescriptionRef),
@@ -177,22 +257,6 @@ const PayPerClick = () => {
     () => getQuillModules(sectionSixDescriptionRef),
     [],
   );
-
-  //   const sectionFivePoint1Modules = useMemo(
-  //     () => getQuillModules(sectionFivePoint1Ref),
-  //     [],
-  //   );
-
-  //   const sectionFivePoint2Modules = useMemo(
-  //     () => getQuillModules(sectionFivePoint2Ref),
-  //     [],
-  //   );
-
-  //   const sectionFivePoint3Modules = useMemo(
-  //     () => getQuillModules(sectionFivePoint3Ref),
-  //     [],
-  //   );
-
   // <---- EDITOR IMAGE HANDLING END HERE---->
 
   // <---- HELPER FOR IMAGE UPLOAD ---->
@@ -205,7 +269,6 @@ const PayPerClick = () => {
     if (!html || typeof html !== "string") return html;
     return html.replaceAll('src="/uploads/', `src="${API_BASE}/uploads/`);
   };
-
   // <---- HELPER FOR IMAGE UPLOAD END HERE ---->
   useEffect(() => {
     fetchPayPerClickPage();
@@ -299,7 +362,16 @@ const PayPerClick = () => {
           ...fields,
         }));
 
-                setSectionFourCards(Object.values(tempCards));
+        setSectionFourCards(
+          Object.values(tempCards).map((card) => ({
+            id:
+              typeof crypto !== "undefined" && crypto.randomUUID
+                ? crypto.randomUUID()
+                : `${Date.now()}-${Math.random()}`,
+            title: card.title || "",
+            description: card.description || "",
+          })),
+        );
       }
 
       //   Section 5th
@@ -350,7 +422,16 @@ const PayPerClick = () => {
           ...fields,
         }));
 
-              setSectionSixCards(Object.values(tempCards));
+        setSectionSixCards(
+          Object.values(tempCards).map((card) => ({
+            id:
+              typeof crypto !== "undefined" && crypto.randomUUID
+                ? crypto.randomUUID()
+                : `${Date.now()}-${Math.random()}`,
+            title: card.title || "",
+            description: card.description || "",
+          })),
+        );
       }
     } catch (error) {
       console.error("Failed to fetch Pay Per Click page:", error);
@@ -446,10 +527,9 @@ const PayPerClick = () => {
   };
 
   //   Helper's
-    const addSectionFourCard = () => {
-    setSectionFourCards((prev) => [...prev, { title: "", description: "" }]);
+  const addSectionFourCard = () => {
+    setSectionFourCards((prev) => [...prev, createCardItem()]);
   };
-
 
   const deleteSectionFourCard = (index) => {
     setSectionFourCards((prev) => prev.filter((_, i) => i !== index));
@@ -462,8 +542,8 @@ const PayPerClick = () => {
   };
 
   //   helper's for the 6th section
-   const addSectionSixCard = () => {
-    setSectionSixCards((prev) => [...prev, { title: "", description: "" }]);
+  const addSectionSixCard = () => {
+    setSectionSixCards((prev) => [...prev, createCardItem()]);
   };
 
   const deleteSectionSixCard = (index) => {
@@ -689,13 +769,11 @@ const PayPerClick = () => {
               + Add Card
             </button>
 
-                        {sectionFourCards.map((card, index) => (
-              <DynamicCardEditor
+            {sectionFourCards.map((card, index) => (
+              <CardEditorRow
                 key={card.id}
                 card={card}
                 index={index}
-                titleLabel="Card Title"
-                descriptionLabel="Card Description"
                 titlePlaceholder="Comprehensive Keyword Research"
                 onTitleChange={(i, value) =>
                   updateSectionFourCard(i, "title", value)
@@ -704,10 +782,10 @@ const PayPerClick = () => {
                   updateSectionFourCard(i, "description", value)
                 }
                 onDelete={deleteSectionFourCard}
-                getQuillModules={getQuillModules}
+                handleQuillImageUpload={handleQuillImageUpload}
                 quillFormats={quillFormats}
-                stripApiBaseFromHtml={stripApiBaseFromHtml}
                 addApiBaseToHtmlImages={addApiBaseToHtmlImages}
+                stripApiBaseFromHtml={stripApiBaseFromHtml}
                 styles={styles}
               />
             ))}
@@ -912,13 +990,11 @@ const PayPerClick = () => {
               + Add Card
             </button>
 
-                      {sectionSixCards.map((card, index) => (
-              <DynamicCardEditor
+            {sectionSixCards.map((card, index) => (
+              <CardEditorRow
                 key={card.id}
                 card={card}
                 index={index}
-                titleLabel="Card Title"
-                descriptionLabel="Card Description"
                 titlePlaceholder="Immediate Results"
                 onTitleChange={(i, value) =>
                   updateSectionSixCard(i, "title", value)
@@ -927,10 +1003,10 @@ const PayPerClick = () => {
                   updateSectionSixCard(i, "description", value)
                 }
                 onDelete={deleteSectionSixCard}
-                getQuillModules={getQuillModules}
+                handleQuillImageUpload={handleQuillImageUpload}
                 quillFormats={quillFormats}
-                stripApiBaseFromHtml={stripApiBaseFromHtml}
                 addApiBaseToHtmlImages={addApiBaseToHtmlImages}
+                stripApiBaseFromHtml={stripApiBaseFromHtml}
                 styles={styles}
               />
             ))}
