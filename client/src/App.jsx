@@ -25,11 +25,13 @@ import {
 import ServicesBuilder from './pages/admin/Services';
 import AboutUsBuilder from './pages/admin/AboutUs';
 
+import PayPerClick from "./pages/admin/PayPerClick";
+
 // 09-03-2026
 import ContactUsBuilder from './pages/admin/ContactUs';
 // import WebDevelopmentBuilder from "./pages/admin/WebDevelopment";
 // NEW
-import ServiceBuilder from "./pages/admin/ServiceBuilder";
+import WebDevelopment from "./pages/admin/ServiceBuilder";
 import PostForm from './pages/admin/PostForm';
 import PageForm from './pages/admin/PageForm';
 import CategoryForm from './pages/admin/CategoryForm';
@@ -42,15 +44,11 @@ import { loadTheme } from './utils/themeLoader';
 import settingService from './services/settingService';
 
 function App() {
-  // Load active theme from settings on app initialization
   useEffect(() => {
     const initializeTheme = async () => {
-      try {
-        // Fetch settings from API
+      try {       
         const response = await settingService.getSettings();
         const activeTheme = response.settings?.activeTheme || 'default';
-        
-        // Load the active theme
         await loadTheme(activeTheme);
       } catch (error) {
         // If settings fetch fails, fall back to default theme
@@ -120,9 +118,12 @@ function App() {
 
             <Route path="services" element={<ServicesBuilder />} />
             <Route path="about-us" element={<AboutUsBuilder />} /> 
-            {/* <Route path="web-development" element={<WebDevelopmentBuilder />} />    */}
-            <Route path="services/:slug" element={<ServiceBuilder />} />
-            <Route path="contact-us" element={<ContactUsBuilder />} />          
+
+            {/* <Route path="services/:slug" element={<ServiceBuilder />} /> */}
+            <Route path="contact-us" element={<ContactUsBuilder />} />
+
+            <Route path="pay-per-click" element={<PayPerClick />} />      
+             <Route path="web-development" element={<WebDevelopment />} />        
 
           </Route>
 
