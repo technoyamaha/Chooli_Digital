@@ -9,32 +9,53 @@ import { getAssetPath } from '../../utils/assetPath';
 const BlogList = () => {
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadingMore, setLoadingMore] = useState(false);
   const [error, setError] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
+  const [hasMore, setHasMore] = useState(true);
   const postsPerPage = 9; // 3 posts per row, multiple rows
 
   useEffect(() => {
     fetchPosts();
-  }, [currentPage]);
+  }, []);
 
-  const fetchPosts = async () => {
+  const fetchPosts = async (page = 1) => {
     try {
-      setLoading(true);
+      if (page === 1) {
+        setLoading(true);
+      } else {
+        setLoadingMore(true);
+      }
+      
       const response = await api.get('/public/posts', {
         params: {
-          page: currentPage,
+          page: page,
           limit: postsPerPage
         }
       });
-      setPosts(response.data.posts || []);
-      setTotalPages(response.data.totalPages || 1);
+      
+      const newPosts = response.data.posts || [];
+      const totalPages = response.data.totalPages || 1;
+      
+      if (page === 1) {
+        setPosts(newPosts);
+      } else {
+        setPosts(prev => [...prev, ...newPosts]);
+      }
+      
+      setHasMore(page < totalPages);
+      setCurrentPage(page);
     } catch (err) {
       console.error('Error fetching posts:', err);
       setError('Failed to load posts');
     } finally {
       setLoading(false);
+      setLoadingMore(false);
     }
+  };
+
+  const handleLoadMore = () => {
+    fetchPosts(currentPage + 1);
   };
 
   const formatDate = (dateString) => {
@@ -68,18 +89,13 @@ const BlogList = () => {
     return getAssetPath('/images/news-img.png');
   };
 
-  const handlePageChange = (page) => {
-    setCurrentPage(page);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
   // Group posts into rows of 3 (1 large + 2 small)
   const groupedPosts = [];
   for (let i = 0; i < posts.length; i += 3) {
     groupedPosts.push(posts.slice(i, i + 3));
   }
 
-  if (loading && currentPage === 1) return <Loading />;
+  if (loading) return <Loading />;
 
   return (
     <>
@@ -186,29 +202,21 @@ const BlogList = () => {
                   );
                 })}
 
-                {/* Pagination */}
-                {totalPages > 1 && (
-                  <div className="main-btn-all more-news-btn" style={{ display: 'flex', gap: '20px', justifyContent: 'center', marginTop: '40px' }}>
-                    {currentPage > 1 && (
-                      <button
-                        onClick={() => handlePageChange(currentPage - 1)}
-                        className="awesome-btn"
-                        style={{ background: '#17376A' }}
-                      >
-                        <span className="btn-text">← Previous</span>
-                      </button>
-                    )}
-                    <span style={{ display: 'flex', alignItems: 'center', color: '#17376A', fontWeight: 'bold' }}>
-                      Page {currentPage} of {totalPages}
-                    </span>
-                    {currentPage < totalPages && (
-                      <button
-                        onClick={() => handlePageChange(currentPage + 1)}
-                        className="awesome-btn"
-                      >
-                        <span className="btn-text">Next →</span>
-                      </button>
-                    )}
+                {/* Load More Button */}
+                {hasMore && (
+                  <div className="main-btn-all more-news-btn">
+                    <button 
+                      onClick={handleLoadMore} 
+                      className="awesome-btn"
+                      disabled={loadingMore}
+                    >
+                      <span className="btn-text">{loadingMore ? 'Loading...' : 'Load More'}</span>
+                      <span className="btn-icon">
+                        <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M0.74932 11.6218L11.3559 1.01522M11.3559 1.01522L3.13581 0.750059M11.3559 1.01522L11.6211 9.23534" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                        </svg>
+                      </span>
+                    </button>
                   </div>
                 )}
               </>
