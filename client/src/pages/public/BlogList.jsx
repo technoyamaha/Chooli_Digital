@@ -101,7 +101,7 @@ const BlogList = () => {
         <div className="container">
           <div className="latest-news-blk-inner">
             <div className="top-heading">
-              <div className="sub-h2">Latest <span className="orange">News & Marketing</span> Tips</h2>
+              <h2 className="sub-h2">Latest <span className="orange">News & Marketing</span> Tips</h2>
             </div>
 
             {loading ? (
