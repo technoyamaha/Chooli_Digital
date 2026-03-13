@@ -69,7 +69,7 @@ function About() {
       <section className="bussiness-block define_float about-really-section">
         <div className="container">
           <div className="heading-wrapper">
-            <h2 className="sub-h2" dangerouslySetInnerHTML={{ 
+            <div className="sub-h2" dangerouslySetInnerHTML={{ 
               __html: getFieldValue(heroSection, 'about_title') || '<span class="orange"> We</span> Really <span class="orange">Are</span>' 
             }} />
             <div className="disc" dangerouslySetInnerHTML={{ 
@@ -86,7 +86,7 @@ function About() {
               <img src={getImageUrl(getFieldValue(introSection, 'section_image'), '/images/chooli/really-sec-img.png')} alt="img" />
             </div>
             <div className="ryt-content-td">
-              <h2 className="sub-h2" dangerouslySetInnerHTML={{ 
+              <div className="sub-h2" dangerouslySetInnerHTML={{ 
                 __html: getFieldValue(introSection, 'section_title') || '<span class="orange"> Shout It</span> From The Mountain <span class="orange">Top</span>' 
               }} />
               <div className="disp-blk disc" dangerouslySetInnerHTML={{ 
@@ -101,7 +101,7 @@ function About() {
       <section className="bussiness-block define_float commitment-section bg-grey">
         <div className="container">
           <div className="heading-wrapper">
-            <h2 className="sub-h2" dangerouslySetInnerHTML={{ 
+            <div className="sub-h2" dangerouslySetInnerHTML={{ 
               __html: getFieldValue(commitmentSection, 'section_title') || '<span class="orange"> Our Focus</span> & Commitment to You' 
             }} />
           </div>
@@ -156,7 +156,7 @@ function About() {
               <img src={getImageUrl(getFieldValue(founderSection, 'section_image'), '/images/chooli/founder-img.png')} alt="img" />
             </div>
             <div className="ryt-content-td">
-              <h2 className="sub-h2" dangerouslySetInnerHTML={{ 
+              <div className="sub-h2" dangerouslySetInnerHTML={{ 
                 __html: getFieldValue(founderSection, 'section_title') || 'A little about our <span class="orange">Founder, Kie</span>' 
               }} />
               <div className="disp-blk disc">

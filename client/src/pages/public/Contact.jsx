@@ -94,7 +94,7 @@ function Contact() {
     <section className="bussiness-block define_float contact-section">
       <div className="container">
         <div className="heading-wrapper">
-          <h2 className="sub-h2" dangerouslySetInnerHTML={{ __html: contactTitle }} />
+          <div className="sub-h2" dangerouslySetInnerHTML={{ __html: contactTitle }} />
           <div className="disc" dangerouslySetInnerHTML={{ __html: contactDescription }} />
         </div>
         <div className="contact-wrapper cal-to-action-blk-inner define_float">
