@@ -31,6 +31,7 @@ const getSettings = async (req, res, next) => {
         bannerImage: settings.bannerImage,
         logoImage: settings.logoImage,
         footerLogo: settings.footerLogo,
+        innerPagesBanner: settings.innerPagesBanner,
         contactPhone: settings.contactPhone,
         contactEmail: settings.contactEmail,
         preFooterCtaText: settings.preFooterCtaText,
@@ -62,6 +63,7 @@ const updateSettings = async (req, res, next) => {
       contactDescription,
       bannerImage,
       logoImage,
+      innerPagesBanner,
       footerLogo,
       preFooterCtaText,
       preFooterCtaButtonText,
@@ -92,6 +94,8 @@ const updateSettings = async (req, res, next) => {
     if (bannerImage !== undefined) updateData.bannerImage = bannerImage;
     if (logoImage !== undefined) updateData.logoImage = logoImage;
     if (footerLogo !== undefined) updateData.footerLogo = footerLogo;
+    if (innerPagesBanner !== undefined)
+      updateData.innerPagesBanner = innerPagesBanner;
     if (contactDescription !== undefined)
       updateData.contactDescription = contactDescription;
     if (siteButtonText !== undefined)
@@ -116,6 +120,7 @@ const updateSettings = async (req, res, next) => {
         bannerImage: settings.bannerImage,
         logoImage: settings.logoImage,
         footerLogo: settings.footerLogo,
+        innerPagesBanner: settings.innerPagesBanner,
         contactPhone: settings.contactPhone,
         contactEmail: settings.contactEmail,
         preFooterCtaText: settings.preFooterCtaText,

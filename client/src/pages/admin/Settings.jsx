@@ -102,6 +102,7 @@ const Settings = () => {
     bannerImage: "",
     logoImage: "",
     footerLogo: "",
+    innerPagesBanner: "",
     preFooterCtaText: "",
     preFooterCtaButtonText: "",
     preFooterCtaButtonUrl: "",
@@ -110,6 +111,7 @@ const Settings = () => {
   const [bannerPreview, setBannerPreview] = useState("");
   const [logoPreview, setLogoPreview] = useState("");
   const [footerLogoPreview, setFooterLogoPreview] = useState("");
+  const [innerPagesBannerPreview, setInnerPagesBannerPreview] = useState("");
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
   const [fetchLoading, setFetchLoading] = useState(true);
@@ -162,6 +164,7 @@ const Settings = () => {
           bannerImage: data.settings.bannerImage || "",
           logoImage: data.settings.logoImage || "",
           footerLogo: data.settings.footerLogo || "",
+          innerPagesBanner: data.settings.innerPagesBanner || "",
           contactPhone: data.settings.contactPhone || "",
           contactEmail: data.settings.contactEmail || "",
           preFooterCtaText: data.settings.preFooterCtaText || "",
@@ -252,6 +255,21 @@ const Settings = () => {
     }));
   };
 
+  // Helper for the Inner pages logo
+  const handleInnerPagesBannerUpload = async (file) => {
+    if (!file) return;
+
+    const preview = URL.createObjectURL(file);
+    setInnerPagesBannerPreview(preview);
+
+    const uploadedPath = await uploadService.uploadImage(file);
+
+    setFormData((prev) => ({
+      ...prev,
+      innerPagesBanner: uploadedPath,
+    }));
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -273,6 +291,7 @@ const Settings = () => {
         bannerImage: formData.bannerImage,
         logoImage: formData.logoImage,
         footerLogo: formData.footerLogo,
+        innerPagesBanner: formData.innerPagesBanner,
         contactPhone: formData.contactPhone.trim(),
         contactEmail: formData.contactEmail.trim(),
         preFooterCtaText: formData.preFooterCtaText.trim(),
@@ -368,7 +387,7 @@ const Settings = () => {
                 </div>
               )}
             </div>
-            
+
             {/* FOOTER LOGO */}
             <div className={styles.formGroup}>
               <label>Footer Logo</label>
@@ -412,6 +431,31 @@ const Settings = () => {
                         : `${import.meta.env.VITE_API_URL.replace("/api", "")}${formData.bannerImage}`
                     }
                     alt="banner preview"
+                  />
+                </div>
+              )}
+            </div>
+            {/* INNER PAGES BANNER */}
+            <div className={styles.formGroup}>
+              <label>Inner Pages Banner</label>
+
+              <input
+                type="file"
+                accept="image/*"
+                onChange={(e) =>
+                  handleInnerPagesBannerUpload(e.target.files[0])
+                }
+              />
+
+              {(innerPagesBannerPreview || formData.innerPagesBanner) && (
+                <div className={styles.preview}>
+                  <img
+                    src={
+                      innerPagesBannerPreview
+                        ? innerPagesBannerPreview
+                        : `${import.meta.env.VITE_API_URL.replace("/api", "")}${formData.innerPagesBanner}`
+                    }
+                    alt="inner pages banner preview"
                   />
                 </div>
               )}
