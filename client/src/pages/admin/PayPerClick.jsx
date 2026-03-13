@@ -228,6 +228,11 @@ const PayPerClick = () => {
     section_description: "",
   });
   const [sectionSixCards, setSectionSixCards] = useState([]);
+  // Section 7
+  const [sectionSeven, setSectionSeven] = useState({
+    section_title: "",
+  });
+  const [sectionSevenCards, setSectionSevenCards] = useState([]);
 
   // <---- EDITOR IMAGE HANDLING ---->
   const sectionThreeDescriptionRef = useRef(null);
@@ -433,6 +438,48 @@ const PayPerClick = () => {
           })),
         );
       }
+
+      // Section 7
+      const sectionSevenData = sections.find(
+        (section) => section.section_key === "section_7",
+      );
+
+      if (sectionSevenData) {
+        const fields = {};
+        const tempCards = {};
+
+        sectionSevenData.fields.forEach((field) => {
+          if (field.field_key.startsWith("card_")) {
+            const match = field.field_key.match(/card_(\d+)_(.+)/);
+
+            if (!match) return;
+
+            const index = match[1];
+            const key = match[2];
+
+            if (!tempCards[index]) tempCards[index] = {};
+            tempCards[index][key] = field.field_value;
+          } else {
+            fields[field.field_key] = field.field_value;
+          }
+        });
+
+        setSectionSeven((prev) => ({
+          ...prev,
+          ...fields,
+        }));
+
+        setSectionSevenCards(
+          Object.values(tempCards).map((card) => ({
+            id:
+              typeof crypto !== "undefined" && crypto.randomUUID
+                ? crypto.randomUUID()
+                : `${Date.now()}-${Math.random()}`,
+            title: card.title || "",
+            description: card.description || "",
+          })),
+        );
+      }
     } catch (error) {
       console.error("Failed to fetch Pay Per Click page:", error);
       setAlert({
@@ -463,6 +510,16 @@ const PayPerClick = () => {
         const i = index + 1;
         sectionSixCardsData[`card_${i}_title`] = card.title || "";
         sectionSixCardsData[`card_${i}_description`] = stripApiBaseFromHtml(
+          card.description || "",
+        );
+      });
+
+      //   section 7th
+      const sectionSevenCardsData = {};
+      sectionSevenCards.forEach((card, index) => {
+        const i = index + 1;
+        sectionSevenCardsData[`card_${i}_title`] = card.title || "";
+        sectionSevenCardsData[`card_${i}_description`] = stripApiBaseFromHtml(
           card.description || "",
         );
       });
@@ -504,6 +561,10 @@ const PayPerClick = () => {
             sectionSix.section_description || "",
           ),
           ...sectionSixCardsData,
+        },
+        section_7: {
+          section_title: sectionSeven.section_title || "",
+          ...sectionSevenCardsData,
         },
       };
 
@@ -552,6 +613,20 @@ const PayPerClick = () => {
 
   const updateSectionSixCard = (index, key, value) => {
     setSectionSixCards((prev) =>
+      prev.map((card, i) => (i === index ? { ...card, [key]: value } : card)),
+    );
+  };
+  //   helper's for the section 7th
+  const addSectionSevenCard = () => {
+    setSectionSevenCards((prev) => [...prev, createCardItem()]);
+  };
+
+  const deleteSectionSevenCard = (index) => {
+    setSectionSevenCards((prev) => prev.filter((_, i) => i !== index));
+  };
+
+  const updateSectionSevenCard = (index, key, value) => {
+    setSectionSevenCards((prev) =>
       prev.map((card, i) => (i === index ? { ...card, [key]: value } : card)),
     );
   };
@@ -1011,6 +1086,61 @@ const PayPerClick = () => {
               />
             ))}
           </div>
+
+          {/* SECTION 7 */}
+          <div className={styles.sectionCard}>
+            <div className={styles.headerRow}>
+              <h3>Section 7</h3>
+            </div>
+
+            <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+              <label>Section Title</label>
+              <ReactQuill
+                theme="snow"
+                value={sectionSeven.section_title}
+                onChange={(value) =>
+                  setSectionSeven((prev) => ({
+                    ...prev,
+                    section_title: value,
+                  }))
+                }
+                modules={quillTitleModules}
+                formats={["header", "bold", "italic", "underline", "color"]}
+                placeholder="Types of PPC Campaigns We Offer"
+              />
+            </div>
+
+            <button
+              type="button"
+              onClick={addSectionSevenCard}
+              className={styles.addBtn}
+            >
+              + Add Card
+            </button>
+
+            {sectionSevenCards.map((card, index) => (
+              <CardEditorRow
+                key={card.id}
+                card={card}
+                index={index}
+                titlePlaceholder="Google Ads Services"
+                onTitleChange={(i, value) =>
+                  updateSectionSevenCard(i, "title", value)
+                }
+                onDescriptionChange={(i, value) =>
+                  updateSectionSevenCard(i, "description", value)
+                }
+                onDelete={deleteSectionSevenCard}
+                handleQuillImageUpload={handleQuillImageUpload}
+                quillFormats={quillFormats}
+                addApiBaseToHtmlImages={addApiBaseToHtmlImages}
+                stripApiBaseFromHtml={stripApiBaseFromHtml}
+                styles={styles}
+              />
+            ))}
+          </div>
+
+          
         </div>
       </div>
     </div>
