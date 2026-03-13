@@ -78,6 +78,7 @@ function App() {
             <Route path="/about-us" element={<About />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/pay-per-click" element={<PPCPage />} />
+            <Route path="/ppc-advertising" element={<PPCPage />} />
           </Route>
 
           {/* Authentication routes (no layout) */}
