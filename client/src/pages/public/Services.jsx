@@ -80,7 +80,7 @@ const Services = () => {
       <section className="bussiness-block define_float seo-service-section">
         <div className="container">
           <div className="heading-wrapper text-center">
-            <h2 className="sub-h2" dangerouslySetInnerHTML={{ 
+            <div className="sub-h2" dangerouslySetInnerHTML={{ 
               __html: getFieldValue(heroSection, 'service_title') || 'SEO Services in Louisville' 
             }} />
           </div>
@@ -97,7 +97,7 @@ const Services = () => {
               />
             </div>
             <div className="ryt-content-td">
-              <h2 className="sub-h2" dangerouslySetInnerHTML={{ 
+              <div className="sub-h2" dangerouslySetInnerHTML={{ 
                 __html: getFieldValue(subHeadingSection, 'sub_title') || 'Expert SEO Marketing Services' 
               }} />
               <div className="disp-blk disc" dangerouslySetInnerHTML={{ 
@@ -112,7 +112,7 @@ const Services = () => {
       <section className="bussiness-block define_float seo-strategy-section bg-grey">
         <div className="container">
           <div className="heading-wrapper text-center heading-container-sm">
-            <h2 className="sub-h2" dangerouslySetInnerHTML={{ 
+            <div className="sub-h2" dangerouslySetInnerHTML={{ 
               __html: getFieldValue(strategySection, 'section_title') || 'How Our SEO Strategies Drive Results' 
             }} />
             <div className="disc" dangerouslySetInnerHTML={{ 
@@ -164,7 +164,7 @@ const Services = () => {
       <section className="bussiness-block define_float seo-comprehensive-section">
         <div className="container">
           <div className="heading-wrapper text-center">
-            <h2 className="sub-h2" dangerouslySetInnerHTML={{ 
+            <div className="sub-h2" dangerouslySetInnerHTML={{ 
               __html: getFieldValue(tabsSection, 'services_tabs_title') || 'Our Comprehensive SEO Services' 
             }} />
             <div className="disc" dangerouslySetInnerHTML={{ 
@@ -311,7 +311,7 @@ const Services = () => {
       <section className="bussiness-block define_float seo-high-quality-section bg-grey">
         <div className="container">
           <div className="heading-wrapper text-center heading-container-sm">
-            <h2 className="sub-h2" dangerouslySetInnerHTML={{ __html: getFieldValue(reviewsSection, 'section_title') }} />
+            <div className="sub-h2" dangerouslySetInnerHTML={{ __html: getFieldValue(reviewsSection, 'section_title') }} />
           </div>
         </div>
         <div className="container">
@@ -372,7 +372,7 @@ const Services = () => {
       <section className="bussiness-block define_float seo-comprehensive-section seo-digital-marketing-section">
         <div className="container">
           <div className="heading-wrapper text-center">
-            <h2 className="sub-h2" dangerouslySetInnerHTML={{ __html: getFieldValue(whyChooseSection, 'section_title') }} />
+            <div className="sub-h2" dangerouslySetInnerHTML={{ __html: getFieldValue(whyChooseSection, 'section_title') }} />
             <div className="disc" dangerouslySetInnerHTML={{ __html: getFieldValue(whyChooseSection, 'section_description') }} />
           </div>
           <div className="seo-digital-wrapper">
@@ -417,7 +417,7 @@ const Services = () => {
           <div className="rank-higher-wrapper">
             <div className="rank-higher-inner-content">
               <div className="rank-higher-heading-blk rank-block">
-                <h2 className="sub-h2" dangerouslySetInnerHTML={{ __html: getFieldValue(ctaSection, 'cta_title') || 'Ready to Rank Higher?' }} />
+                <div className="sub-h2" dangerouslySetInnerHTML={{ __html: getFieldValue(ctaSection, 'cta_title') || 'Ready to Rank Higher?' }} />
               </div>
               <div className="rank-higher-content rank-block disc">
                 <div dangerouslySetInnerHTML={{ __html: getFieldValue(ctaSection, 'cta_description') }} />
