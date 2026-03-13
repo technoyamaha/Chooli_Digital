@@ -118,7 +118,7 @@ function Contact() {
                     <path d="M5.5 15.9998V6.99993C5.5 4.17096 5.5 2.75798 6.37899 1.87899C7.25798 1 8.67096 1 11.4999 1H20.4998C23.3288 1 24.7418 1 25.6208 1.87899C26.4998 2.75798 26.4998 4.17096 26.4998 6.99993V15.9998M12.9999 12.9999H18.9998M12.9999 6.99993H18.9998" stroke="#17376A" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </span>
-                {contactEmail}
+                <a href={contactEmail}>{contactEmail}</a>
               </li>
               <li>
                 <span className="icon-wrap">
