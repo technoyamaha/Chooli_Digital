@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useAuth } from "../../context/AuthContext";
 import { useNavigate } from "react-router-dom";
 import settingService from "../../services/settingService";
@@ -6,7 +6,7 @@ import uploadService from "../../services/uploadService";
 import { loadTheme } from "../../utils/themeLoader";
 import Button from "../../components/common/Button";
 import Input from "../../components/common/Input";
-import Textarea from "../../components/common/Textarea";
+// import Textarea from "../../components/common/Textarea";
 import Alert from "../../components/common/Alert";
 import Loading from "../../components/common/Loading";
 
@@ -15,7 +15,79 @@ import "react-quill/dist/quill.snow.css";
 
 import styles from "./Settings.module.css";
 
+const API_BASE = import.meta.env.VITE_API_URL.replace("/api", "");
+
 const Settings = () => {
+  const handleQuillImageUpload = async (editorRef) => {
+    const input = document.createElement("input");
+    input.setAttribute("type", "file");
+    input.setAttribute("accept", "image/*");
+    input.click();
+
+    input.onchange = async () => {
+      const file = input.files?.[0];
+      if (!file) return;
+
+      try {
+        const uploadedPath = await uploadService.uploadImage(file);
+        const quill = editorRef?.current?.getEditor();
+
+        if (!quill) return;
+
+        const range = quill.getSelection(true);
+        const imageUrl = uploadedPath.replace(API_BASE, "");
+
+        quill.insertEmbed(range?.index || 0, "image", imageUrl, "user");
+        quill.setSelection((range?.index || 0) + 1, 0);
+      } catch (error) {
+        console.error("Quill image upload failed:", error);
+        setError("Image upload failed");
+      }
+    };
+  };
+
+  const quillTitleModules = {
+    toolbar: [
+      [{ header: [1, 2, 3, 4, 5, 6, false] }],
+      ["bold", "italic", "underline"],
+      [{ color: ["#F07027", "#000000", "#FFFFFF"] }],
+      ["clean"],
+    ],
+  };
+
+  const getQuillModules = (editorRef) => ({
+    toolbar: {
+      container: [
+        [{ header: [1, 2, 3, false] }],
+        ["bold", "italic", "underline", "strike"],
+        [
+          { color: ["#F07027", "#000000", "#FFFFFF"] },
+          { background: ["#F07027", "#000000", "#FFFFFF"] },
+        ],
+        [{ list: "ordered" }, { list: "bullet" }],
+        ["link", "image"],
+        ["clean"],
+      ],
+      handlers: {
+        image: () => handleQuillImageUpload(editorRef),
+      },
+    },
+  });
+
+  const quillFormats = [
+    "header",
+    "bold",
+    "italic",
+    "underline",
+    "strike",
+    "color",
+    "background",
+    "list",
+    "bullet",
+    "link",
+    "image",
+  ];
+
   const { user } = useAuth();
   const navigate = useNavigate();
 
@@ -29,11 +101,15 @@ const Settings = () => {
     contactEmail: "",
     bannerImage: "",
     logoImage: "",
+    footerLogo: "",
+    preFooterCtaText: "",
+    preFooterCtaButtonText: "",
+    preFooterCtaButtonUrl: "",
   });
 
   const [bannerPreview, setBannerPreview] = useState("");
   const [logoPreview, setLogoPreview] = useState("");
-
+  const [footerLogoPreview, setFooterLogoPreview] = useState("");
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
   const [fetchLoading, setFetchLoading] = useState(true);
@@ -49,6 +125,16 @@ const Settings = () => {
       ["clean"],
     ],
   };
+
+  // <---- EDITOR IMAGE HANDLING ---->
+  const preFooterCtaTextRef = useRef(null);
+
+  // <---- EDITOR IMAGE HANDLING END HERE---->
+
+  const preFooterCtaTextModules = useMemo(
+    () => getQuillModules(preFooterCtaTextRef),
+    [],
+  );
 
   // Check if user is Admin
   useEffect(() => {
@@ -75,8 +161,12 @@ const Settings = () => {
           activeTheme: data.settings.activeTheme || "default",
           bannerImage: data.settings.bannerImage || "",
           logoImage: data.settings.logoImage || "",
+          footerLogo: data.settings.footerLogo || "",
           contactPhone: data.settings.contactPhone || "",
           contactEmail: data.settings.contactEmail || "",
+          preFooterCtaText: data.settings.preFooterCtaText || "",
+          preFooterCtaButtonText: data.settings.preFooterCtaButtonText || "",
+          preFooterCtaButtonUrl: data.settings.preFooterCtaButtonUrl || "",
         });
       }
     } catch (err) {
@@ -92,7 +182,6 @@ const Settings = () => {
       [field]: value,
     }));
 
-    // Clear error for this field
     if (errors[field]) {
       setErrors((prev) => ({
         ...prev,
@@ -148,6 +237,21 @@ const Settings = () => {
     }));
   };
 
+  // Helper for the Footer Logo Upload
+  const handleFooterLogoUpload = async (file) => {
+    if (!file) return;
+
+    const preview = URL.createObjectURL(file);
+    setFooterLogoPreview(preview);
+
+    const uploadedPath = await uploadService.uploadImage(file);
+
+    setFormData((prev) => ({
+      ...prev,
+      footerLogo: uploadedPath,
+    }));
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -168,8 +272,12 @@ const Settings = () => {
         activeTheme: formData.activeTheme.trim(),
         bannerImage: formData.bannerImage,
         logoImage: formData.logoImage,
+        footerLogo: formData.footerLogo,
         contactPhone: formData.contactPhone.trim(),
         contactEmail: formData.contactEmail.trim(),
+        preFooterCtaText: formData.preFooterCtaText.trim(),
+        preFooterCtaButtonText: formData.preFooterCtaButtonText.trim(),
+        preFooterCtaButtonUrl: formData.preFooterCtaButtonUrl.trim(),
       };
 
       await settingService.updateSettings(settingsData);
@@ -198,6 +306,20 @@ const Settings = () => {
       </div>
     );
   }
+
+  // HELPER FOR IMAGE
+  const stripApiBaseFromHtml = (html) => {
+    if (!html || typeof html !== "string") return html;
+    return html.replaceAll(`${API_BASE}/uploads/`, "/uploads/");
+  };
+
+  const addApiBaseToHtmlImages = (html) => {
+    if (!html || typeof html !== "string") return html;
+
+    return html.replaceAll('src="/uploads/', `src="${API_BASE}/uploads/`);
+  };
+
+  // <--- HELPER FOR IMAGE END HERE  ---->
 
   return (
     <div className={styles.settings}>
@@ -246,10 +368,34 @@ const Settings = () => {
                 </div>
               )}
             </div>
+            
+            {/* FOOTER LOGO */}
+            <div className={styles.formGroup}>
+              <label>Footer Logo</label>
+
+              <input
+                type="file"
+                accept="image/*"
+                onChange={(e) => handleFooterLogoUpload(e.target.files[0])}
+              />
+
+              {(footerLogoPreview || formData.footerLogo) && (
+                <div className={styles.preview}>
+                  <img
+                    src={
+                      footerLogoPreview
+                        ? footerLogoPreview
+                        : `${import.meta.env.VITE_API_URL.replace("/api", "")}${formData.footerLogo}`
+                    }
+                    alt="footer logo preview"
+                  />
+                </div>
+              )}
+            </div>
 
             {/* HOMEPAGE BANNER */}
             <div className={styles.formGroup}>
-              <label>Banner</label>
+              <label> Banner</label>
 
               <input
                 type="file"
@@ -273,6 +419,48 @@ const Settings = () => {
           </div>
 
           <hr />
+
+          <h2>Pre Footer CTA Section</h2>
+          <div className={styles.formGroup}>
+            <label>CTA Text</label>
+            <ReactQuill
+              ref={preFooterCtaTextRef}
+              theme="snow"
+              value={addApiBaseToHtmlImages(formData.preFooterCtaText || "")}
+              onChange={(value) =>
+                handleChange("preFooterCtaText", stripApiBaseFromHtml(value))
+              }
+              modules={preFooterCtaTextModules}
+              formats={quillFormats}
+              placeholder="Let's Start Driving More Leads And Growing Your Business—Together!"
+            />
+          </div>
+
+          <div className={styles.rowGrid}>
+            <div className={styles.formGroup}>
+              <label>Button Text</label>
+              <Input
+                type="text"
+                value={formData.preFooterCtaButtonText}
+                onChange={(e) =>
+                  handleChange("preFooterCtaButtonText", e.target.value)
+                }
+                placeholder="Let's Get Started!"
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Button URL</label>
+              <Input
+                type="text"
+                value={formData.preFooterCtaButtonUrl}
+                onChange={(e) =>
+                  handleChange("preFooterCtaButtonUrl", e.target.value)
+                }
+                placeholder="/contact"
+              />
+            </div>
+          </div>
 
           <h2>Contact Section</h2>
 
