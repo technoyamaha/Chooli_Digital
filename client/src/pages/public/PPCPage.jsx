@@ -24,13 +24,18 @@ const PPCPage = () => {
   }, [pageData, setBannerTitle]);
 
 
+const useBodyClass = (className) => {
   useEffect(() => {
-  document.body.classList.add('ppc-page');
+    document.body.classList.add(className);
 
-  return () => {
-    document.body.classList.remove('ppc-page');
-  };
-}, []);
+    return () => {
+      document.body.classList.remove(className);
+    };
+  }, [className]);
+};
+
+useBodyClass("ppc-page");
+
 
   const fetchPageData = async () => {
     try {
