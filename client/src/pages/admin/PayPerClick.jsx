@@ -372,6 +372,14 @@ const PayPerClick = () => {
 
   const [sectionElevenCards, setSectionElevenCards] = useState([]);
 
+  // Section 12
+  const [sectionTwelve, setSectionTwelve] = useState({
+    section_title: "",
+    section_description: "",
+    button_text: "",
+    button_url: "",
+  });
+
   // <---- EDITOR IMAGE HANDLING ---->
   const sectionThreeDescriptionRef = useRef(null);
   const sectionFourDescriptionRef = useRef(null);
@@ -400,6 +408,13 @@ const PayPerClick = () => {
   const sectionTenBottomDescriptionRef = useRef(null);
 
   const sectionElevenTitleRef = useRef(null);
+
+  const sectionTwelveDescriptionRef = useRef(null);
+
+  const sectionTwelveDescriptionModules = useMemo(
+    () => getQuillModules(sectionTwelveDescriptionRef),
+    [],
+  );
 
   const sectionThreeDescriptionModules = useMemo(
     () => getQuillModules(sectionThreeDescriptionRef),
@@ -752,6 +767,24 @@ const PayPerClick = () => {
           })),
         );
       }
+
+      // Section 12
+      const sectionTwelveData = sections.find(
+        (section) => section.section_key === "section_12",
+      );
+
+      if (sectionTwelveData) {
+        const fields = {};
+
+        sectionTwelveData.fields.forEach((field) => {
+          fields[field.field_key] = field.field_value;
+        });
+
+        setSectionTwelve((prev) => ({
+          ...prev,
+          ...fields,
+        }));
+      }
     } catch (error) {
       console.error("Failed to fetch Pay Per Click page:", error);
       setAlert({
@@ -906,6 +939,14 @@ const PayPerClick = () => {
         section_11: {
           section_title: sectionEleven.section_title || "",
           ...sectionElevenCardsData,
+        },
+        section_12: {
+          section_title: sectionTwelve.section_title || "",
+          section_description: stripApiBaseFromHtml(
+            sectionTwelve.section_description || "",
+          ),
+          button_text: sectionTwelve.button_text || "",
+          button_url: sectionTwelve.button_url || "",
         },
       };
 
@@ -2201,6 +2242,82 @@ const PayPerClick = () => {
                 styles={styles}
               />
             ))}
+          </div>
+
+          {/* SECTION 12 */}
+          <div className={styles.sectionCard}>
+            <div className={styles.headerRow}>
+              <h3>Section 12</h3>
+            </div>
+
+            <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+              <label>Section Title</label>
+              <ReactQuill
+                theme="snow"
+                value={sectionTwelve.section_title}
+                onChange={(value) =>
+                  setSectionTwelve((prev) => ({
+                    ...prev,
+                    section_title: value,
+                  }))
+                }
+                modules={quillTitleModules}
+                formats={["header", "bold", "italic", "underline", "color"]}
+                placeholder="Ready to Drive Results with PPC in Louisville?"
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Section Description</label>
+              <ReactQuill
+                ref={sectionTwelveDescriptionRef}
+                theme="snow"
+                value={addApiBaseToHtmlImages(
+                  sectionTwelve.section_description,
+                )}
+                onChange={(value) =>
+                  setSectionTwelve((prev) => ({
+                    ...prev,
+                    section_description: stripApiBaseFromHtml(value),
+                  }))
+                }
+                modules={sectionTwelveDescriptionModules}
+                formats={quillFormats}
+                placeholder="Contact Chooli Digital Marketing today and discover how our PPC campaign management can help your business achieve its goals."
+              />
+            </div>
+
+            <div className={styles.grid}>
+              <div className={styles.formGroup}>
+                <label>Button Text</label>
+                <input
+                  type="text"
+                  value={sectionTwelve.button_text}
+                  onChange={(e) =>
+                    setSectionTwelve((prev) => ({
+                      ...prev,
+                      button_text: e.target.value,
+                    }))
+                  }
+                  placeholder="Get Started"
+                />
+              </div>
+
+              <div className={styles.formGroup}>
+                <label>Button URL</label>
+                <input
+                  type="text"
+                  value={sectionTwelve.button_url}
+                  onChange={(e) =>
+                    setSectionTwelve((prev) => ({
+                      ...prev,
+                      button_url: e.target.value,
+                    }))
+                  }
+                  placeholder="/contact or https://example.com"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </div>
