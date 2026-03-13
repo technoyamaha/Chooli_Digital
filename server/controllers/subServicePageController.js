@@ -120,11 +120,10 @@
 //   saveServicePage,
 // };
 
-
-
 const {
   SubServicePageSection,
   SubServicePageSectionField,
+  Page,
 } = require("../models");
 
 // ----------------------
@@ -146,8 +145,19 @@ const getPageBySlug = async (slug, res) => {
       ],
     });
 
+    //     // Get SEO data from pages table
+    const page = await Page.findOne({
+      where: { slug },
+      attributes: ["meta_title", "meta_description"],
+      raw: true,
+    });
+
     return res.status(200).json({
       success: true,
+      meta: {
+        meta_title: page?.meta_title || "",
+        meta_description: page?.meta_description || "",
+      },
       data: sections,
     });
   } catch (error) {
@@ -195,7 +205,7 @@ const savePageBySlug = async (slug, content, res) => {
           is_active: true,
           sort_order: sortOrder++,
         },
-        { transaction }
+        { transaction },
       );
 
       const fieldEntries = Object.entries(fieldsObj || {}).map(
@@ -204,7 +214,7 @@ const savePageBySlug = async (slug, content, res) => {
           field_key: fieldKey,
           field_value: fieldValue ?? "",
           field_type: "text",
-        })
+        }),
       );
 
       if (fieldEntries.length > 0) {
@@ -255,4 +265,3 @@ module.exports = {
   getWebDevelopmentPage,
   saveWebDevelopmentPage,
 };
-

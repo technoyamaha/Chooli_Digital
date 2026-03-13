@@ -8,7 +8,6 @@ import Services from './pages/public/Services';
 import ServiceDetail from './pages/public/ServiceDetail';
 import About from './pages/public/About';
 import Contact from './pages/public/Contact';
-import PPCPage from './pages/public/PPCPage';
 import {
   Dashboard,
   // sourav 
@@ -30,9 +29,8 @@ import PayPerClick from "./pages/admin/PayPerClick";
 
 // 09-03-2026
 import ContactUsBuilder from './pages/admin/ContactUs';
-// import WebDevelopmentBuilder from "./pages/admin/WebDevelopment";
-// NEW
-import WebDevelopment from "./pages/admin/ServiceBuilder";
+
+import ServiceBuilder from "./pages/admin/ServiceBuilder";
 import PostForm from './pages/admin/PostForm';
 import PageForm from './pages/admin/PageForm';
 import CategoryForm from './pages/admin/CategoryForm';
@@ -77,8 +75,6 @@ function App() {
             <Route path="/services/:slug" element={<ServiceDetail />} />
             <Route path="/about-us" element={<About />} />
             <Route path="/contact" element={<Contact />} />
-            <Route path="/pay-per-click" element={<PPCPage />} />
-            <Route path="/ppc-advertising" element={<PPCPage />} />
           </Route>
 
           {/* Authentication routes (no layout) */}
@@ -121,12 +117,11 @@ function App() {
 
             <Route path="services" element={<ServicesBuilder />} />
             <Route path="about-us" element={<AboutUsBuilder />} /> 
-
-            {/* <Route path="services/:slug" element={<ServiceBuilder />} /> */}
+           
+            <Route path="services/:slug" element={<ServiceBuilder />} />
             <Route path="contact-us" element={<ContactUsBuilder />} />
 
-            <Route path="pay-per-click" element={<PayPerClick />} />      
-             <Route path="web-development" element={<WebDevelopment />} />        
+            <Route path="pay-per-click" element={<PayPerClick />} />          
 
           </Route>
 
