@@ -149,7 +149,8 @@ const SinglePost = () => {
         <div className="container">
           <div className="innerblog-detail">
             <div className="blog-detail-img">
-             <img src="https://purposeful-yellow-python.147-79-68-79.cpanel.site/backend/uploads/news-img-1772705220320-113019784.png" alt="banner"></img>
+             <img src={getAssetPath('/images/single-post.png')} alt="icon" />
+             
             </div>
             <div className="blog-content">
               <div className="author-date">
@@ -172,6 +173,7 @@ const SinglePost = () => {
                 <h2>Marketing With Purpose: Helping Local Businesses Grow</h2>
                 <div className="bottom-blog-content">
                   <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged.</p>
+                  <p>It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</p>
                 </div>
                 <div className="main-quote-content">
                   <div className="left-qoute-img">
@@ -179,7 +181,7 @@ const SinglePost = () => {
                   </div>
                   <div className="quote-content">
                     <p>Pellentesque sollicitudin congue dolor non aliquam, reflecting a system where structure and intention are carefully aligned to avoid unnecessary complexity. In any dynamic environment—whether industrial, academic, or organizational—the ability to maintain a steady flow of communication.</p>
-                    <p>It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.</p>
+                   
                   </div>
                 </div>    
               </div>
@@ -198,7 +200,7 @@ const SinglePost = () => {
                 </div>
               </div>
               <div className="leave-a-reply-form">
-                <div className="form-top-heading">
+                <div className="form-bog-top-heading">
                   <h3>Leave a Reply</h3>
                   <p>Your email address will not be published. Required fields are marked *</p>
                 </div>
@@ -210,7 +212,7 @@ const SinglePost = () => {
                     <div class="form-field">
                       <input type="text" name="email" placeholder="Email *" aria-label="Email address" aria-invalid="false" value=""></input>
                     </div>
-                    <div class="form-field">
+                    <div class="form-field form-textarea">
                       <textarea name="message" placeholder="Comment *" aria-label="Message" aria-invalid="false"></textarea>
                     </div>
                     <div class="form-group-btn">
