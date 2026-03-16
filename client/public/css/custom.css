@@ -303,8 +303,8 @@ section.content-inner-1 .icon-bx-wraper.style-6.service-card-box.active:before {
 section.content-inner-1 .icon-bx-wraper.style-6 .icon-footer .icon-tags a.read-more-tbn:hover { background: #17376a; }
 .lets-start-blk-content .ryt-col .disp-blk p { font-style: normal; font-weight: 400; font-size: 20px; line-height: 32px; color: rgba(255, 255, 255, 0.9); }
 .main-logo a img, .footer-logo a img { max-width: 168px; }
-.new-grid-main .main-news-grid .news-item .news-img img { height: 240px; object-fit: cover; }
-.new-grid-main .main-news .news-img img { height: 368px; object-fit: cover; }
+.new-grid-main .main-news-grid .news-item .news-img img {object-fit: cover; }
+.new-grid-main .main-news .news-img img { object-fit: cover; }
 .float-btn .contact-btn a span.icon { display: flex; }
 section.content-inner-1 .icon-bx-wraper.style-6 .icon-footer .icon-tags a.read-more-tbn {
     background: #F07027;
@@ -455,7 +455,7 @@ p.disc p:nth-child(even) {
 
 .blog-detail-img img {
     width: 100%;
-    aspect-ratio: 16/8;
+    /* aspect-ratio: 16/8; */
     object-fit: cover;
     border-radius: 20px;
 }
@@ -820,6 +820,12 @@ section.what-be-belive-section .disp-blk.disc {
 .faq-outer-wrapper .accordion .card-header.faq-head:has(+ .collapse.show) button.btn span.faq-arrow-icon svg{
     transform: rotate(90deg);
 }
+.seo-strategy-grid {
+    align-items: normal;
+}
+
+
+
 
 
 /*==================----------------Resposnive-start-here---------------------=====================*/
@@ -1166,7 +1172,7 @@ section.how-itworks-section .how-itworks-box {
     section.latest-news-blk { padding: 60px 0 0px; }
     section.content-inner-1 { padding: 70px 0; }
     .latest-news-blk-inner { gap: 40px; }
-    .new-grid-main .main-news-grid .news-item .news-img img { height: 200px; }
+    /* .new-grid-main .main-news-grid .news-item .news-img img { height: 200px; } */
     .cal-to-action-blk-inner { gap: 40px; }
     .cal-to-action-blk-inner .form-content-left { width: calc(50% - 20px); gap: 20px; }
     .cal-to-action-blk-inner .form-main-ryt { padding: 20px; border-radius: 20px; width: calc(50% - 20px); }
@@ -1335,7 +1341,7 @@ section.how-itworks-section .heading-wrapper {
     .ryt-col-footer .footer-links li a { padding: 15px 0; font-size: 18px; }
     .footer-contact-details .contact-list .call-btn span.icon { width: 25px; height: 25px; }
     .call-btn a { gap: 15px; }
-    .new-grid-main .main-news .news-img img { height: 300px; }
+    /* .new-grid-main .main-news .news-img img { height: 300px; } */
     .business-inner-grid.commitment-inner-grid.seo-strategy-grid  .ryt-content-td .disp-blk ul { gap: 10px;  align-items: flex-start; }
     .contact-strip-blk-grid .ryt-content .contact-btn { width: 90%; }
     .new-grid-main .news-item .news-img { border-radius: 15px; }
@@ -1438,7 +1444,7 @@ section.how-itworks-section .heading-wrapper {
     .new-grid-main .main-news-grid .news-item { flex-direction: column; }
     .new-grid-main .main-news-grid .news-item .news-img { width: 100%; }
     .new-grid-main .main-news-grid .news-item .news-content { width: 100%; }
-    .new-grid-main .main-news-grid .news-item .news-img img { height: 300px; }
+    /* .new-grid-main .main-news-grid .news-item .news-img img { height: 300px; } */
     section.cal-to-action-blk { padding-top: 40px; }
     .site-footer .top-grid-main { padding: 60px 0 50px; }
     .awesome-btn { gap: 12px; padding: 6px 6px 6px 18px; }
@@ -1584,7 +1590,7 @@ form.main-form-register, .admin-main-form-login form.main-login-form {
     .contact-strip-blk-grid .left-content h4 { font-size: 20px; line-height: 26px; }
     .bottom-list-box .zigzag-wrapper .zig-card { min-width: 280px; }
     section.lets-start-blk { padding-top: 170px; margin-top: -70px; }
-    .new-grid-main .main-news .news-img img, .new-grid-main .main-news-grid .news-item .news-img img { height: 220px; }
+    /* .new-grid-main .main-news .news-img img, .new-grid-main .main-news-grid .news-item .news-img img { height: 220px; } */
     .news-content .news-heading h3 { font-size: 18px; line-height: 26px; }
     .news-content .news-btm-blk { flex-wrap: wrap; }
     .latest-news-blk-inner .new-grid-main { gap: 30px; }
