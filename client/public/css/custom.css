@@ -1418,6 +1418,7 @@ section.how-itworks-section .how-itworks-box {
 section.how-itworks-section .heading-wrapper {
     margin-bottom: 30px;
 }
+
 }
 
 @media (max-width:575px){
@@ -1496,7 +1497,9 @@ form.blog-detl-from-main .form-textarea textarea {
 form.contact-from-main .form-group span.error-message {
     font-size: 12px;
 }
-
+.author-date {
+    gap: 20px;
+}
 }
 
 @media (max-width:480px){
@@ -1580,6 +1583,13 @@ form.main-form-register, .admin-main-form-login form.main-login-form {
     line-height: 28px;
     margin-bottom: 10px;
 }
+.author-date {
+    flex-wrap: wrap;
+    gap: 20px;
+}
+.author-date span {
+    width: calc(50% - 7.5px);
+}
 }
 
 @media (max-width:370px){
@@ -1610,10 +1620,7 @@ form.main-form-register, .admin-main-form-login form.main-login-form {
     .float-btn .contact-btn a svg { width: 18px; height: 18px; }
 .author-date {
     gap: 15px;
-    flex-wrap: wrap;
 }
-.author-date span {
-    width: calc(50% - 7.5px);
-}
+
 }
 
