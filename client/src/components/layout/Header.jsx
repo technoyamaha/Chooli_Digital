@@ -68,7 +68,7 @@ const Header = ({
 
   const isActiveRoute = (href) => {
     if (href === '/') return location.pathname === '/'
-    return location.pathname.startsWith(href)
+    return location.pathname === href
   }
 
   return (
@@ -106,21 +106,19 @@ const Header = ({
                     // Services menu with dropdown
                     if (item.label === 'Services') {
                       return (
-                        <li key={index} className={`nav-item dropdown ${isServicesOpen ? 'active' : ''} ${isActiveRoute(item.href) ? 'active' : ''}`}>
+                        <li key={index} className={`nav-item dropdown ${isServicesOpen ? 'active' : ''}`}>
                           <a 
                             className="nav-link service-toggle" 
                             href="#" 
-                           onClick={toggleServicesDropdown}
+                            onClick={toggleServicesDropdown}
                           >
                             {item.label}
-                             <span className="menu-arrow"></span>
-                             </a>
-                           
-                         
+                            <span className="menu-arrow"></span>
+                          </a>
                           <ul className="submenu" style={{ display: isServicesOpen ? 'block' : 'none' }}>
-                            <li><Link to="/services">SEO</Link></li>
-                            <li><Link to="/ppc-advertising">Pay Per Click</Link></li>
-                            <li><Link to="/services/web-development">Web Dev</Link></li>
+                            <li className={isActiveRoute('/services') ? 'active' : ''}><Link to="/services">SEO</Link></li>
+                            <li className={isActiveRoute('/ppc-advertising') || isActiveRoute('/pay-per-click') ? 'active' : ''}><Link to="/ppc-advertising">Pay Per Click</Link></li>
+                            <li className={isActiveRoute('/services/web-development') ? 'active' : ''}><Link to="/services/web-development">Web Dev</Link></li>
                           </ul>
                         </li>
                       )
