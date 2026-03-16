@@ -657,7 +657,7 @@ section.seo-digital-marketing-section .seo-digital-middle-box ul.seo-benefits-li
 }
 .bottom-blog-content ul li {
     position: relative;
-    padding-left: 30px;
+    padding-left: 35px;
     margin-bottom: 12px;
     font-weight: 400;
     font-size: 20px;
@@ -754,7 +754,7 @@ font-weight: 400;
 }
 .blog-description ul li {
     position: relative;
-    padding-left: 30px;
+    padding-left: 35px;
     margin-bottom: 12px;
     font-weight: 400;
     font-size: 20px;
@@ -826,6 +826,46 @@ section.what-be-belive-section .disp-blk.disc {
 .footer-logo a img {
     max-width: 100%;
 }
+section.seo-digital-marketing-section .seo-digital-middle-box .disc ul li strong, section.seo-high-quality-section .white-box ul li strong {
+    color: #000;
+    font-weight: 600;
+}
+section.seo-digital-marketing-section .seo-digital-middle-box .disc ul li {
+    margin-bottom: 10px;
+    padding-left: 35px;
+    position: relative;
+}
+section.seo-digital-marketing-section .seo-digital-middle-box .disc ul li:last-child {
+    margin-bottom: 0;
+}
+section.seo-digital-marketing-section .seo-digital-middle-box .disc ul li::before, section.seo-high-quality-section .white-box ul li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 5px;
+    width: 24px;
+    height: 24px;
+    background-color: #31A347;
+    border-radius: 50%;
+    background-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M7.47656 12.0468L10.3325 14.9027C10.3749 14.9451 10.4324 14.9689 10.4923 14.9689C10.5523 14.9689 10.6098 14.9451 10.6522 14.9027L16.5239 9.03101' stroke='white' stroke-width='1.2'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+}
+.bottom-blog-form.faq-section {
+    margin-top: 30px;
+}
+section.seo-high-quality-section .white-box ul li {
+    position: relative;
+    padding-left: 35px;
+}
+.seo-high-quality-grid .disp-blk.disc h3 {
+    font-weight: 600;
+    color: #000;
+}
+
+
+
+
 
 
 
@@ -1418,6 +1458,14 @@ section.how-itworks-section .how-itworks-box {
 section.how-itworks-section .heading-wrapper {
     margin-bottom: 30px;
 }
+section.seo-digital-marketing-section .seo-digital-middle-box .disc ul li::before, section.seo-high-quality-section .white-box ul li::before {
+    width: 20px;
+    height: 20px;
+}
+.bottom-blog-form.faq-section {
+    margin-top: 20px;
+}
+
 
 }
 
