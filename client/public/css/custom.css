@@ -681,7 +681,7 @@ section.seo-digital-marketing-section .seo-digital-middle-box ul.seo-benefits-li
     margin-bottom: 20px;
 }
 .bottom-blog-content ul li:last-child {
-    margin-bottom: 0;
+margin-bottom: 0;
 }
 .bottom-blog-content ul li span {
     font-weight: 600;
@@ -695,6 +695,73 @@ section.seo-digital-marketing-section .seo-digital-middle-box ul.seo-benefits-li
 section.content-inner-1 .icon-bx-wraper.style-6.service-card-box:last-child {
     margin-bottom: 0;
 }
+
+/* 16-03-2026 */
+
+.about-banner-content h1 {
+    display: none;
+}
+
+/* Blog page */
+
+.blog-description h2 {
+    color: #000;
+}
+.blog-description h3 {
+    font-family: Cal Sans;
+    font-weight: 400;
+    font-size: 40px;
+    line-height: 54px;
+    text-transform: capitalize;
+    margin-bottom: 20px;
+    color: #000;
+}
+.blog-description h4 {
+    font-family: Cal Sans;
+    font-weight: 400;
+    font-size: 36px;
+    line-height: 50px;
+    text-transform: capitalize;
+    margin-bottom: 20px;
+    color: #000;
+}
+.blog-description h5{
+    font-family: Cal Sans;
+    font-weight: 400;
+    font-size: 34px;
+    line-height: 46px;
+    text-transform: capitalize;
+    margin-bottom: 20px;
+    color: #000;
+}
+.blog-description h6{
+    font-family: Cal Sans;
+    font-weight: 400;
+    font-size: 32px;
+    line-height: 44px;
+    text-transform: capitalize;
+    margin-bottom: 20px;
+    color: #000;
+}
+.blog-description ol li {
+font-weight: 400;
+    font-size: 20px;
+    line-height: 30px;
+    color: #6B6B6B;
+    margin-bottom: 12px;
+    list-style: auto;
+    margin-left: 40px;
+}
+.blog-description ul li {
+    position: relative;
+    padding-left: 40px;
+    margin-bottom: 12px;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 30px;
+    color: #6B6B6B;
+}
+
 
 /*==================----------------Resposnive-start-here---------------------=====================*/
 @media (max-width:1600px){
@@ -803,7 +870,28 @@ section.bussiness-block.define_float.seo-strategy-section .heading-wrapper.text-
 .main-tags-col {
     margin-top: 30px;
 }
+.blog-description h3 {
+    font-size: 36px;
+    line-height: 46px;
 
+}
+.blog-description h4 {
+    font-size: 34px;
+    line-height: 44px;
+}
+.blog-description h5{
+    font-size: 32px;
+    line-height: 40px;
+}
+.blog-description h6{
+    font-size: 30px;
+    line-height: 38px;
+}
+.blog-description ol li ,
+.blog-description ul li {
+    font-size: 18px;
+    line-height: 28px;
+}
 
 }
 
@@ -941,6 +1029,24 @@ section.bussiness-block.define_float.seo-strategy-section .heading-wrapper.text-
 .bottom-blog-content p {
     margin-bottom: 15px;
 }
+.blog-description h3 {
+    font-size: 32px;
+    line-height: 42px;
+}
+.blog-description h4 {
+    font-size: 30px;
+    line-height: 40px;
+}
+.blog-description h5{
+   font-size: 28px;
+    line-height:38px;
+}
+.blog-description h6{
+   font-size: 26px;
+    line-height:36px;
+}
+
+
 }
 
 @media (max-width:991px){
@@ -1095,6 +1201,27 @@ form.blog-detl-from-main .form-textarea {
 .main-tags-col {
     margin-top: 20px;
 }
+.blog-description h3 {
+    font-size: 28px;
+    line-height: 36px;
+}
+.blog-description h4 {
+ font-size: 26px;
+    line-height: 30px;
+}
+.blog-description h5{
+   font-size: 24px;
+    line-height:36px;
+}
+.blog-description h6{
+   font-size: 22px;
+    line-height:34px;
+}
+.blog-description ol li ,
+.blog-description ul li {
+    font-size: 16px;
+    line-height: 26px;
+}
 }
 
 @media (max-width:767px){
@@ -1173,7 +1300,26 @@ form.blog-detl-from-main .form-textarea {
 section.bussiness-block.define_float.seo-strategy-section .heading-wrapper.text-center.heading-container-sm {
     margin-bottom: 20px !important;
 }
-
+.blog-description h3 {
+    font-size: 24px;
+    line-height: 32px;
+    margin-bottom: 15px;
+}
+.blog-description h4 {
+  font-size: 22px;
+    line-height: 30px;
+    margin-bottom: 15px;
+}
+.blog-description h5{
+   font-size: 20px;
+    line-height:28px;
+      margin-bottom: 15px;
+}
+.blog-description h6{
+   font-size: 18px;
+    line-height: 26px;
+      margin-bottom: 15px;
+}
 }
 
 @media (max-width:575px){
@@ -1304,7 +1450,30 @@ form.main-form-register, .admin-main-form-login form.main-login-form {
     line-height: 31px;
     margin-bottom: 10px;
 }
-
+.blog-description h3 {
+    font-size: 20px;
+    line-height: 28px;
+    margin-bottom: 10px;
+}
+.blog-description h4 {
+   font-size: 18px;
+    line-height:26px;
+    margin-bottom: 10px;
+}
+.blog-description h5{
+  font-size: 18px;
+    line-height:26px;
+    margin-bottom: 10px;
+}
+.blog-description h6{
+   font-size: 16px;
+    line-height:24px;
+      margin-bottom: 10px;
+}
+.blog-description ol li ,
+.blog-description ul li {
+  margin-bottom: 10px;
+}
 
 }
 

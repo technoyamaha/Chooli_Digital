@@ -110,11 +110,12 @@ const Header = ({
                           <a 
                             className="nav-link service-toggle" 
                             href="#" 
-                            onClick={toggleServicesDropdown}
+                           
                           >
                             {item.label}
-                            <span className="menu-arrow"></span>
-                          </a>
+                             </a>
+                            <span  onClick={toggleServicesDropdown}  className="menu-arrow"></span>
+                         
                           <ul className="submenu" style={{ display: isServicesOpen ? 'block' : 'none' }}>
                             <li><Link to="/services">SEO</Link></li>
                             <li><Link to="/ppc-advertising">Pay Per Click</Link></li>
