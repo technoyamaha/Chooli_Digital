@@ -657,7 +657,7 @@ section.seo-digital-marketing-section .seo-digital-middle-box ul.seo-benefits-li
 }
 .bottom-blog-content ul li {
     position: relative;
-    padding-left: 40px;
+    padding-left: 30px;
     margin-bottom: 12px;
     font-weight: 400;
     font-size: 20px;
@@ -754,7 +754,7 @@ font-weight: 400;
 }
 .blog-description ul li {
     position: relative;
-    padding-left: 40px;
+    padding-left: 30px;
     margin-bottom: 12px;
     font-weight: 400;
     font-size: 20px;
@@ -823,7 +823,9 @@ section.what-be-belive-section .disp-blk.disc {
 .seo-strategy-grid {
     align-items: normal;
 }
-
+.footer-logo a img {
+    max-width: 100%;
+}
 
 
 

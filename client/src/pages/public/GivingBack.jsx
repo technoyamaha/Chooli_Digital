@@ -121,9 +121,7 @@ const GivingBack = () => {
         <div className="container">
             <div className="heading-wrapper">
                 <div className="sub-h2">
-                  <h2>
-                  <span style={{ color: "rgb(240, 112, 39)" }}>
-                    What We </span> Believe
+                  <h2>What We <span style={{ color: "rgb(240, 112, 39)" }}> Believe </span> 
                 </h2>
                 </div>
             </div>
