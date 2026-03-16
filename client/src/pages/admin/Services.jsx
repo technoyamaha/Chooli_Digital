@@ -190,6 +190,7 @@ const Services = () => {
   const ctaDescriptionRef = useRef(null);
   const tabDescriptionRefs = useRef([]);
   const tabDescriptionModulesRef = useRef([]);
+  const whyChoosePointsRef = useRef(null);
   // <---- EDITOR IMAGE HANDLING END HERE---->
 
   // <---- HELPER FOR IMAGE UPLOAD ---->
@@ -218,15 +219,14 @@ const Services = () => {
     [],
   );
   const reviewsLeftCardPointsModules = useMemo(
-  () => getQuillModules(reviewsLeftCardPointsRef),
-  [],
-);
+    () => getQuillModules(reviewsLeftCardPointsRef),
+    [],
+  );
 
-const reviewsRightCardPointsModules = useMemo(
-  () => getQuillModules(reviewsRightCardPointsRef),
-  [],
-);
-
+  const reviewsRightCardPointsModules = useMemo(
+    () => getQuillModules(reviewsRightCardPointsRef),
+    [],
+  );
 
   const reviewsRightTopDescriptionModules = useMemo(
     () => getQuillModules(reviewsRightTopDescriptionRef),
@@ -245,6 +245,11 @@ const reviewsRightCardPointsModules = useMemo(
 
   const ctaDescriptionModules = useMemo(
     () => getQuillModules(ctaDescriptionRef),
+    [],
+  );
+
+  const whyChoosePointsModules = useMemo(
+    () => getQuillModules(whyChoosePointsRef),
     [],
   );
 
@@ -1165,6 +1170,24 @@ const reviewsRightCardPointsModules = useMemo(
                   }))
                 }
                 modules={whyChooseDescriptionModules}
+                formats={quillFormats}
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Section Bullet Points</label>
+
+              <ReactQuill
+                ref={whyChoosePointsRef}
+                theme="snow"
+                value={whyChoose.points || ""}
+                onChange={(value) =>
+                  setWhyChoose((prev) => ({
+                    ...prev,
+                    points: stripApiBaseFromHtml(value),
+                  }))
+                }
+                modules={quillTitleModules}
                 formats={quillFormats}
               />
             </div>
