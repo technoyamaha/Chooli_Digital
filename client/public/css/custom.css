@@ -696,23 +696,6 @@ section.content-inner-1 .icon-bx-wraper.style-6.service-card-box:last-child {
     margin-bottom: 0;
 }
 
-
-
-/* ppc page */
-
-.ppc-page .ppc-strategy-section .why-choose-ppc-box-wrapper {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 30px;
-}
-.ppc-page  .ppc-strategy-section .why-choose-ppc-box-wrapper .disc p strong {
-    font-weight: 600;
-    color: #000000;
-}
-
-
-
-
-
 /*==================----------------Resposnive-start-here---------------------=====================*/
 @media (max-width:1600px){
     .bottom-list-box .zigzag-wrapper { left: 45%; }
