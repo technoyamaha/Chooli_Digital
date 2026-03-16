@@ -789,7 +789,37 @@ section.what-be-belive-section .disp-blk.disc {
     margin: 0 auto;
     text-align: center;
 }
+.faq-outer-wrapper h3 {
+    font-family: Cal Sans;
+    font-weight: 400;
+    font-size: 40px;
+    line-height: 54px;
+    text-transform: capitalize;
+    margin-bottom: 20px;
+    color: #000;
+}
 
+
+.bottom-blog-form.faq-section .faq-outer-wrapper {
+    max-width: 100%;
+}
+.faq-outer-wrapper .accordion .card-header.faq-head:has(+ .collapse.show),
+.bottom-blog-form.faq-section .faq-outer-wrapper .collapse.show {
+    background: #F07027;
+}
+.faq-outer-wrapper .accordion .card-header.faq-head:has(+ .collapse.show) button.btn,
+.bottom-blog-form.faq-section .faq-outer-wrapper .collapse.show .card-body {
+    color: #fff;
+}
+.bottom-blog-form.faq-section .faq-outer-wrapper .collapse.show {
+    border-top: 1px solid #FFFFFF7D !important;
+}
+.faq-outer-wrapper .accordion .card-header.faq-head:has(+ .collapse.show) button.btn span.faq-arrow-icon svg path {
+    fill: #fff;
+}
+.faq-outer-wrapper .accordion .card-header.faq-head:has(+ .collapse.show) button.btn span.faq-arrow-icon svg{
+    transform: rotate(90deg);
+}
 
 
 /*==================----------------Resposnive-start-here---------------------=====================*/
@@ -921,7 +951,11 @@ section.bussiness-block.define_float.seo-strategy-section .heading-wrapper.text-
     font-size: 18px;
     line-height: 28px;
 }
-
+.faq-outer-wrapper h3{
+    font-size: 36px;
+    line-height: 46px;
+ 
+}
 }
 
 @media (max-width:1300px){
@@ -1074,8 +1108,13 @@ section.bussiness-block.define_float.seo-strategy-section .heading-wrapper.text-
    font-size: 26px;
     line-height:36px;
 }
-
-
+.faq-outer-wrapper h3 {
+    font-size: 32px;
+    line-height: 42px;
+}
+section.how-itworks-section .how-itworks-box {
+    grid-template-columns: 1fr;
+}
 }
 
 @media (max-width:991px){
@@ -1251,6 +1290,13 @@ form.blog-detl-from-main .form-textarea {
     font-size: 16px;
     line-height: 26px;
 }
+.faq-outer-wrapper h3{
+    font-size: 28px;
+    line-height: 36px;
+}
+section.how-itworks-section .heading-wrapper {
+    margin-bottom: 40px;
+}
 }
 
 @media (max-width:767px){
@@ -1349,6 +1395,21 @@ section.bussiness-block.define_float.seo-strategy-section .heading-wrapper.text-
     line-height: 26px;
       margin-bottom: 15px;
 }
+.faq-outer-wrapper h3 {
+    font-size: 24px;
+    line-height: 32px;
+    margin-bottom: 15px;
+}
+section.how-itworks-section .how-itworks-box .ppc-campaigns-offer-right {
+    grid-template-columns: 1fr;
+    gap: 20px 20px;
+}
+section.how-itworks-section .how-itworks-box {
+    gap: 20px;
+}
+section.how-itworks-section .heading-wrapper {
+    margin-bottom: 30px;
+}
 }
 
 @media (max-width:575px){
@@ -1423,6 +1484,9 @@ form.blog-detl-from-main .form-textarea textarea {
 }
 .left-qoute-img img {
     max-width: 50px;
+}
+form.contact-from-main .form-group span.error-message {
+    font-size: 12px;
 }
 
 }
@@ -1503,7 +1567,11 @@ form.main-form-register, .admin-main-form-login form.main-login-form {
 .blog-description ul li {
   margin-bottom: 10px;
 }
-
+.faq-outer-wrapper h3{
+    font-size: 20px;
+    line-height: 28px;
+    margin-bottom: 10px;
+}
 }
 
 @media (max-width:370px){
