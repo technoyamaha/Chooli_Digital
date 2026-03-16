@@ -124,8 +124,17 @@ const PublicLayout = () => {
     const bannerButtonText = getFieldValue('banner', 'banner_button_text') || "Let's Get Started!";
     const bannerButtonUrl = getFieldValue('banner', 'banner_button_url') || '/contact';
     
-    // Get banner image from homepage API first, then fallback to settings
-    let bannerImage = getFieldValue('banner', 'banner_image') || settings?.bannerImage || getAssetPath('/images/chooli/main-banner.png');
+    // Get banner image - homepage uses bannerImage, other pages use innerPagesBanner
+    const isHomepage = location.pathname === '/';
+    let bannerImage;
+    
+    if (isHomepage) {
+      // Homepage: use bannerImage from homepage API or settings
+      bannerImage = getFieldValue('banner', 'banner_image') || settings?.bannerImage || getAssetPath('/images/chooli/main-banner.png');
+    } else {
+      // Other pages: use innerPagesBanner from settings
+      bannerImage = settings?.innerPagesBanner || settings?.bannerImage || getAssetPath('/images/chooli/main-banner.png');
+    }
     
     // If bannerImage is from uploads, prepend API URL
     if (bannerImage && bannerImage.startsWith('/uploads')) {
@@ -225,7 +234,7 @@ const PublicLayout = () => {
           </main>
 
           <Footer
-            logo={settings?.logoImage || getAssetPath('/images/chooli/footer-logo.svg')}
+            logo={settings?.footerLogo || getAssetPath('/images/chooli/footer-logo.svg')}
             contactInfo={contactInfo}
             socialLinks={transformedSocialLinks}
             footerNavigation={footerNavigation}
