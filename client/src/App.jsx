@@ -71,6 +71,7 @@ function App() {
             <Route path="/" element={<Home />} />
             <Route path="/blog" element={<BlogList />} />
             <Route path="/post/:slug" element={<SinglePost />} />
+            <Route path="/page/giving-back" element={<GivingBack />} />
             <Route path="/page/:slug" element={<SinglePage />} />
             <Route path="/category/:slug" element={<CategoryPosts />} />
             <Route path="/services" element={<Services />} />
