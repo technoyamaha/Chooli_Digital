@@ -862,7 +862,12 @@ section.seo-high-quality-section .white-box ul li {
     font-weight: 600;
     color: #000;
 }
-
+body.ppc-page section.seo-high-quality-section .white-box ul li {
+    padding-left: 0;
+}
+body.ppc-page section.seo-high-quality-section .white-box ul li::before {
+display: none;
+}
 
 
 
