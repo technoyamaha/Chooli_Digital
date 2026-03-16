@@ -236,7 +236,6 @@ const ServiceDetail = () => {
                   </div>
                 )}
                 <div className="seo-digital-middle-box">
-                  {(() => { console.log('points value:', getField(whyChoose, 'points')); return null; })()}
                   <div className="disc" dangerouslySetInnerHTML={{ __html: getField(whyChoose, 'points') }} />
                 </div>
                 {getField(whyChoose, 'right_image') && (
