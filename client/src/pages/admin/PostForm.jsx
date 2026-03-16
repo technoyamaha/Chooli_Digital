@@ -50,6 +50,18 @@ const PostForm = () => {
   // sourav
   const [keywordInput, setKeywordInput] = useState("");
 
+  // FAQ STATE
+  const createFaqItem = () => ({
+    id:
+      typeof crypto !== "undefined" && crypto.randomUUID
+        ? crypto.randomUUID()
+        : `${Date.now()}-${Math.random()}`,
+    question: "",
+    answer: "",
+  });
+
+  const [faqItems, setFaqItems] = useState([]);
+
   // Validation errors
   const [errors, setErrors] = useState({});
 
@@ -81,6 +93,21 @@ const PostForm = () => {
       ...prev,
       keywords: prev.keywords.filter((k) => k !== keyword),
     }));
+  };
+
+  // FAQ HELPERS
+  const addFaq = () => {
+    setFaqItems((prev) => [...prev, createFaqItem()]);
+  };
+
+  const deleteFaq = (index) => {
+    setFaqItems((prev) => prev.filter((_, i) => i !== index));
+  };
+
+  const updateFaq = (index, key, value) => {
+    setFaqItems((prev) =>
+      prev.map((faq, i) => (i === index ? { ...faq, [key]: value } : faq)),
+    );
   };
 
   const fetchCategoriesAndTags = async () => {
@@ -118,7 +145,27 @@ const PostForm = () => {
         categoryIds: post.categories?.map((cat) => cat.id) || [],
         tagIds: post.tags?.map((tag) => tag.id) || [],
         keywords: post.keywords ? post.keywords.split(",") : [],
+        faqTitle: post.faqTitle || "",
       });
+      // setFaqItems(post.faq || []);
+
+      let parsedFaq = [];
+
+      if (post.faq) {
+        try {
+          parsedFaq =
+            typeof post.faq === "string" ? JSON.parse(post.faq) : post.faq;
+
+          // Handle double encoded JSON
+          if (typeof parsedFaq === "string") {
+            parsedFaq = JSON.parse(parsedFaq);
+          }
+        } catch (err) {
+          parsedFaq = [];
+        }
+      }
+
+      setFaqItems(Array.isArray(parsedFaq) ? parsedFaq : []);
 
       if (post.featuredImage) {
         setImagePreview(post.featuredImage);
@@ -279,6 +326,7 @@ const PostForm = () => {
         categoryIds: formData.categoryIds,
         tagIds: formData.tagIds,
         keywords: formData.keywords.join(","),
+        faq: faqItems,
       };
 
       // Only include featuredImage if it has a real value
@@ -457,6 +505,63 @@ const PostForm = () => {
             <small className={styles.hint}>
               Press Add to include keywords for SEO.
             </small>
+          </div>
+
+          {/* FAQ SECTION */}
+          <div className={styles.formGroup}>
+            <button
+              type="button"
+              onClick={addFaq}
+              className={styles.addKeywordBtn}
+              style={{ marginBottom: "15px" }}
+            >
+              + Add FAQ
+            </button>
+
+            {(Array.isArray(faqItems) ? faqItems : []).map((faq, index) => (
+              <div
+                key={faq.id}
+                style={{
+                  border: "1px solid #eee",
+                  padding: "15px",
+                  marginBottom: "15px",
+                  borderRadius: "6px",
+                }}
+              >
+                <div className={styles.formGroup}>
+                  <label>Question</label>
+                  <input
+                    type="text"
+                    value={faq.question}
+                    onChange={(e) =>
+                      updateFaq(index, "question", e.target.value)
+                    }
+                    placeholder="Enter question..."
+                    className={styles.input}
+                  />
+                </div>
+
+                <div className={styles.formGroup}>
+                  <label>Answer</label>
+
+                  <textarea
+                    rows="4"
+                    value={faq.answer}
+                    onChange={(e) => updateFaq(index, "answer", e.target.value)}
+                    placeholder="Enter answer..."
+                    className={styles.textarea}
+                  />
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => deleteFaq(index)}
+                  className={styles.removeBtn}
+                >
+                  Delete FAQ
+                </button>
+              </div>
+            ))}
           </div>
         </div>
 
