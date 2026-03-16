@@ -235,7 +235,7 @@ section.cal-to-action-blk { position: relative; z-index: 1; padding-top: 120px; 
 .call-btn a:hover { color: #ff6a00; }
 .call-btn a:hover span.icon svg path { stroke: #ff6a00; }
 form.contact-from-main { display: flex; flex-direction: column; gap: 42px; }
-form.contact-from-main .form-group { margin: 0; padding-bottom: 20px; border-bottom: 1px solid #C5C5C5; display: flex; gap: 25px; align-items: flex-start; }
+form.contact-from-main .form-group { margin: 0; padding-bottom: 20px; border-bottom: 1px solid #C5C5C5; display: flex; gap: 25px; align-items: flex-start; position: relative;}
 form.contact-from-main .form-group input, form.contact-from-main .form-group textarea { border: 0; width: 100%; background: transparent; font-style: normal; font-weight: 400; font-size: 18px; line-height: 22px; color: #696969; resize: none; }
 form.contact-from-main .form-group input:focus-visible, form.contact-from-main .form-group textarea:focus-visible { outline: none; }
 button.awesome-btn { padding: 5px 5px 5px 32px; border: 1px solid rgba(0, 0, 0, 0.3); background-color: #fff; }
@@ -761,6 +761,35 @@ font-weight: 400;
     line-height: 30px;
     color: #6B6B6B;
 }
+
+/* Giving Back Page */
+
+section.how-itworks-section {
+    padding-bottom: 0;
+}
+section.what-be-belive-section .disp-blk.disc p {
+    margin-bottom: 20px;
+}
+section.what-be-belive-section .disp-blk.disc p:last-child {
+    margin-bottom: 0;
+}
+form.contact-from-main .form-group span.error-message {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    background: #cb3837;
+    color: #fff;
+    padding: 3px 7px;
+    border-radius: 3px;
+    font-size: 13px;
+    line-height: normal;
+}
+section.what-be-belive-section .disp-blk.disc {
+    max-width: 1040px;
+    margin: 0 auto;
+    text-align: center;
+}
+
 
 
 /*==================----------------Resposnive-start-here---------------------=====================*/

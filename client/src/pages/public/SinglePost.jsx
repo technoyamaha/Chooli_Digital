@@ -174,7 +174,7 @@ const SinglePost = () => {
                 <div className="bottom-blog-content disc" dangerouslySetInnerHTML={{ __html: post.content }} />
               </div>
             </div>
-            <div className="bottom-blog-form">
+            <div className="bottom-blog-form faq-section">
               {post.tags && post.tags.length > 0 && (
                 <div className="main-tags-col">
                   <h4>Tags:</h4>
