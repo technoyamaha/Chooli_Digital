@@ -9,6 +9,7 @@ import ServiceDetail from './pages/public/ServiceDetail';
 import About from './pages/public/About';
 import Contact from './pages/public/Contact';
 import PPCPage from './pages/public/PPCPage';
+import GivingBack from './pages/public/GivingBack';
 import {
   Dashboard,
   // sourav 
@@ -78,6 +79,7 @@ function App() {
             <Route path="/contact" element={<Contact />} />
             <Route path="/pay-per-click" element={<PPCPage />} />
             <Route path="/ppc-advertising" element={<PPCPage />} />
+            <Route path="/giving-back" element={<GivingBack />} />
           </Route>
 
           {/* Authentication routes (no layout) */}
