@@ -696,6 +696,17 @@ section.content-inner-1 .icon-bx-wraper.style-6.service-card-box:last-child {
     margin-bottom: 0;
 }
 
+/* 16-03-2026 */
+
+.about-banner-content h1 {
+    display: none;
+}
+
+
+
+
+
+
 /*==================----------------Resposnive-start-here---------------------=====================*/
 @media (max-width:1600px){
     .bottom-list-box .zigzag-wrapper { left: 45%; }
