@@ -401,19 +401,7 @@ const Services = () => {
               </div>
             </div>
             <div className="seo-digital-middle-box">
-              <ul className="seo-benefits-list">
-                {parsePoints(getFieldValue(whyChooseSection, 'points')).map((point, idx) => {
-                  const [title, ...desc] = point.split(':')
-                  return (
-                    <li key={idx}>
-                      <span className="tick-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="12" fill="#31A347" /><path d="M7.47656 12.0468L10.3325 14.9027C10.3749 14.9451 10.4324 14.9689 10.4923 14.9689C10.5523 14.9689 10.6098 14.9451 10.6522 14.9027L16.5239 9.03101" stroke="white" strokeWidth="1.2" /></svg>
-                      </span>
-                      <span className="list-text"><strong>{title}:</strong>{desc.join(':')}</span>
-                    </li>
-                  )
-                })}
-              </ul>
+              <div className="disc" dangerouslySetInnerHTML={{ __html: getFieldValue(whyChooseSection, 'points') }} />
             </div>
             <div className="seo-digital-right-box">
               <div className="image-wrapper">
