@@ -75,6 +75,7 @@ function App() {
             <Route path="/page/:slug" element={<SinglePage />} />
             <Route path="/category/:slug" element={<CategoryPosts />} />
             <Route path="/services" element={<Services />} />
+            <Route path="/services/ppc-advertising" element={<PPCPage />} />
             <Route path="/services/:slug" element={<ServiceDetail />} />
             <Route path="/about-us" element={<About />} />
             <Route path="/contact" element={<Contact />} />
