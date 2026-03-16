@@ -113,6 +113,75 @@ const getPostBySlug = async (req, res, next) => {
       });
     }
 
+    // sourav
+    const rawPost = post.toJSON();
+
+    let parsedFaq = [];
+
+    if (rawPost.faq) {
+      try {
+        parsedFaq = JSON.parse(rawPost.faq);
+
+        if (typeof parsedFaq === "string") {
+          parsedFaq = JSON.parse(parsedFaq);
+        }
+      } catch (err) {
+        parsedFaq = [];
+      }
+    }
+
+    delete rawPost.faq;
+
+    res.json({
+      success: true,
+      // post
+      post: {
+        ...post.toJSON(),
+
+        keywords: post.keywords || "",
+        faq: parsedFaq,
+      },
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+/**
+ * Get post by ID
+ */
+const getPostByIdOLD = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+
+    const post = await Post.findByPk(id, {
+      include: [
+        {
+          model: User,
+          as: "author",
+          attributes: ["id", "name", "email"],
+        },
+        {
+          model: Category,
+          as: "categories",
+          attributes: ["id", "name", "slug"],
+          through: { attributes: [] },
+        },
+        {
+          model: Tag,
+          as: "tags",
+          attributes: ["id", "name", "slug"],
+          through: { attributes: [] },
+        },
+      ],
+    });
+
+    if (!post) {
+      return res.status(404).json({
+        error: "Not Found",
+        message: "Post not found",
+      });
+    }
 
     // sourav
     const rawPost = post.toJSON();
@@ -134,9 +203,9 @@ const getPostBySlug = async (req, res, next) => {
     res.json({
       success: true,
       // post
+      // sourav
       post: {
         ...post.toJSON(),
-
         keywords: post.keywords || "",
         faq: parsedFaq,
       },
@@ -146,9 +215,6 @@ const getPostBySlug = async (req, res, next) => {
   }
 };
 
-/**
- * Get post by ID
- */
 const getPostById = async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -182,9 +248,6 @@ const getPostById = async (req, res, next) => {
       });
     }
 
-
-
-      // sourav
     const rawPost = post.toJSON();
 
     let parsedFaq = [];
@@ -201,15 +264,14 @@ const getPostById = async (req, res, next) => {
       }
     }
 
+    delete rawPost.faq; // ⭐ VERY IMPORTANT
+
     res.json({
       success: true,
-      // post
-      // sourav
       post: {
-        ...post.toJSON(),
-        keywords: post.keywords || "",
-           faq: parsedFaq
-
+        ...rawPost,
+        keywords: rawPost.keywords || "",
+        faq: parsedFaq,
       },
     });
   } catch (error) {
