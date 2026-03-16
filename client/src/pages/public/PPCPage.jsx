@@ -104,12 +104,6 @@ useBodyClass("ppc-page");
           <div className="botm-aset-col">
             <img src={getAssetPath('/images/graphic-ast-ryt.png')} alt="img" />
           </div>
-        </section>
-      )}
-
-      {/* Section 3 - Content with Image */}
-      {section3 && (
-        <section className="bussiness-block define_float ppc-digital-section">
           <div className="container">
             <div className="business-inner-grid ppc-inner-grid">
               <div className="left-img-col-td image-wrapper">
@@ -125,6 +119,9 @@ useBodyClass("ppc-page");
           </div>
         </section>
       )}
+
+      {/* Section 3 - Content with Image */}
+
 
       {/* Section 4 - Strategy Section with 4 Cards */}
       {section4 && (
