@@ -146,6 +146,7 @@ const ContactForm = ({ title, description, phone, onSubmit }) => {
                   placeholder="Name"
                   aria-label="Name"
                   aria-invalid={!!errors.name}
+                  required 
                 />
                 {errors.name && <span className="error-message">{errors.name}</span>}
               </div>
@@ -160,6 +161,7 @@ const ContactForm = ({ title, description, phone, onSubmit }) => {
                   placeholder="Email address"
                   aria-label="Email address"
                   aria-invalid={!!errors.email}
+                  required
                 />
                 {errors.email && <span className="error-message">{errors.email}</span>}
               </div>
@@ -173,6 +175,7 @@ const ContactForm = ({ title, description, phone, onSubmit }) => {
                   placeholder="How can we help you?"
                   aria-label="Message"
                   aria-invalid={!!errors.message}
+                  required
                 />
                 {errors.message && <span className="error-message">{errors.message}</span>}
               </div>
