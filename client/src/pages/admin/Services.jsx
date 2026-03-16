@@ -1187,7 +1187,7 @@ const Services = () => {
                     points: stripApiBaseFromHtml(value),
                   }))
                 }
-                modules={quillTitleModules}
+                modules={whyChooseDescriptionModules}
                 formats={quillFormats}
               />
             </div>
