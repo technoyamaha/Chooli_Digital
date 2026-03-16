@@ -137,8 +137,8 @@ body.fixed-header-active .main-site-header .header-nav-col .contact-btn a { box-
 .banner-dis { background: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 100%); backdrop-filter: blur(32px); border-radius: 40px 0px 0px 0px; padding: 40px 193px 40px 80px; position: absolute; right: 0; z-index: 9; bottom: 0; }
 .site-main-banner:before, .why-choose-blk:before, section.lets-start-blk:before { content: ''; position: absolute; width: 100%; height: 296px; left: 0px; bottom: 0px; background: linear-gradient(360deg, #FFFFFF 0%, rgba(255, 255, 255, 0.8) 40%, rgba(255, 255, 255, 0) 100%); z-index: 7; }
 .banner-content .main-btn { position: relative; z-index: 9; }
-.float-btn { position: fixed; right: 52px; background: rgba(0, 0, 0, 0.2); backdrop-filter: blur(12px); border-radius: 220px; padding: 20px; display: flex; flex-direction: column; gap: 15px; z-index: 99; bottom: 5%; }
-.float-btn .contact-btn a { width: 79px; height: 79px; display: flex; align-items: center; justify-content: center; background: #17376A; border-radius: 100px; }
+.float-btn { position: fixed; right: 52px; background: rgba(0, 0, 0, 0.2); backdrop-filter: blur(12px); border-radius: 220px; padding: 15px; display: flex; flex-direction: column; gap: 10px; z-index: 99; bottom: 3%; }
+.float-btn .contact-btn a { width: 65px; height: 65px; display: flex; align-items: center; justify-content: center; background: #17376A; border-radius: 100px; }
 .float-btn .contact-btn a:hover { background: #F07027; }
 .bussiness-block { padding: 120px 0; background: #fff; position: relative; }
 .bussiness-block .botm-aset-col { position: absolute; bottom: 0; right: 0; z-index: 1; }
@@ -868,11 +868,18 @@ body.ppc-page section.seo-high-quality-section .white-box ul li {
 body.ppc-page section.seo-high-quality-section .white-box ul li::before {
 display: none;
 }
-
-
-
-
-
+.bottom-blog-content img {
+    width: 100%;
+    margin-bottom: 20px;
+}
+section.site-map-col {
+    padding-top: 100px;
+}
+.site-main-banner  .big-foot-logo {
+    position: absolute;
+    bottom: 30%;
+    left: 60px;
+}
 
 
 /*==================----------------Resposnive-start-here---------------------=====================*/
@@ -1054,7 +1061,7 @@ section.bussiness-block.define_float.seo-strategy-section .heading-wrapper.text-
     .contact-strip-blk-grid .left-content h4 { font-size: 24px; line-height: 30px; }
     .why-choose-blk-grid .top-content { gap: 40px; }
     .why-choose-blk-grid .top-content h2.sub-h2, .why-choose-blk-grid .top-content .sub-h2, .why-choose-blk-grid .top-content .disp-blk { width: calc(50% - 20px); }
-    .float-btn { right: 20px; padding: 15px; gap: 10px; }
+    .float-btn { right: 20px; padding: 12px;}
     .float-btn .contact-btn a { width: 59px; height: 59px; }
     .main-btn-all .awesome-btn span.btn-text { font-size: 18px; line-height: 24px;        width: max-content; }
     .why-choose-blk-grid { gap: 50px; }
@@ -1168,6 +1175,10 @@ section.bussiness-block.define_float.seo-strategy-section .heading-wrapper.text-
 section.how-itworks-section .how-itworks-box {
     grid-template-columns: 1fr;
 }
+section.site-map-col {
+    padding-top: 80px;
+}
+
 }
 
 @media (max-width:991px){
@@ -1470,6 +1481,9 @@ section.seo-digital-marketing-section .seo-digital-middle-box .disc ul li::befor
 .bottom-blog-form.faq-section {
     margin-top: 20px;
 }
+section.site-map-col {
+    padding-top: 60px;
+}
 
 
 }
@@ -1553,6 +1567,13 @@ form.contact-from-main .form-group span.error-message {
 .author-date {
     gap: 20px;
 }
+section.site-map-col {
+    padding-top:50px;
+}
+section.site-map-col iframe {
+    height: 300px;
+}
+
 }
 
 @media (max-width:480px){
