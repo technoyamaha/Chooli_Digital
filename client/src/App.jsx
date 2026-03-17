@@ -62,7 +62,7 @@ function App() {
   }, []);
 
   return (
-    <Router basename="/chooli">
+    <Router basename="/">
       <AuthProvider>
         <ScrollToTop />
         <Routes>
