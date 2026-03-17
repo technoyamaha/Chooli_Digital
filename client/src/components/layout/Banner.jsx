@@ -1,5 +1,7 @@
 import PropTypes from 'prop-types'
 import { Link, useLocation } from 'react-router-dom'
+import { getAssetPath } from '../../utils/assetPath'
+
 
 const Banner = ({ 
   title = 'Chooli Digital Marketing',
@@ -24,8 +26,13 @@ const Banner = ({
     <section className="site-main-banner define_float">
       <div className="banner-mina-img">
         <img src={backgroundImage} alt="banner" />
+        {/* <img src="https://purposeful-yellow-python.147-79-68-79.cpanel.site/backend/uploads/home-banner-1773671072306-489486409.png" alt="banner" /> */}
+      </div>
+       <div className="big-foot-logo">
+        <img src={getAssetPath('/images/Bigfoot.png')} alt="banner" />
       </div>
       <div className="container">
+       
         <div className={`banner-content ${!isHomepage ? "about-banner-content" : ""}`}>
           {title && <h1>{stripHtmlTags(title)}</h1>}
           {showCta && (
