@@ -23,7 +23,7 @@ const Banner = ({
   };
   
   return (
-    <section className="site-main-banner define_float">
+    <section className={`site-main-banner define_float${!isHomepage ? ' inner-page-banner-title' : ''}`}>
       <div className="banner-mina-img">
         <img src={backgroundImage} alt="banner" />
         {/* <img src="https://purposeful-yellow-python.147-79-68-79.cpanel.site/backend/uploads/home-banner-1773671072306-489486409.png" alt="banner" /> */}

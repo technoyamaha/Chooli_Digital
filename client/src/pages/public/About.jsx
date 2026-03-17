@@ -72,9 +72,9 @@ function About() {
             <div className="sub-h2" dangerouslySetInnerHTML={{ 
               __html: getFieldValue(heroSection, 'about_title') || '<span class="orange"> We</span> Really <span class="orange">Are</span>' 
             }} />
-            <div className="disc" dangerouslySetInnerHTML={{ 
+            {/* <div className="disc" dangerouslySetInnerHTML={{ 
               __html: getFieldValue(heroSection, 'about_description') || '<p>Chooli is a Native American word for Mountain.</p>' 
-            }} />
+            }} /> */}
           </div>
         </div>
         <div className="botm-aset-col">
@@ -97,118 +97,328 @@ function About() {
         </div>
       </section>
 
-      {/* Our Focus & Commitment Section */}
-      <section className="bussiness-block define_float commitment-section bg-grey">
-        <div className="container">
-          <div className="heading-wrapper">
-            <div className="sub-h2" dangerouslySetInnerHTML={{ 
-              __html: getFieldValue(commitmentSection, 'section_title') || '<span class="orange"> Our Focus</span> & Commitment to You' 
-            }} />
+      {/* Why Chooli Exists Section */}
+
+    <section className="bussiness-block define_float seo-high-quality-section ppc-marketing-section bg-grey why-chooli-exists">
+      <div className="container">
+        <div class="heading-wrapper text-center heading-container-sm">
+          <div className="sub-h2">
+            <h2>The Nerds Behind <span style={{ color: "rgb(240, 112, 39)" }}> the Legend</span></h2>
+          </div>
+          <div className="disp-blk disc">
+            <p>Even a legend needs a good team.</p>
+            <p>While I handle the big picture, Chooli runs on a crew of highly analytical marketing nerds who spend their days deep in data, algorithms, and performance metrics.</p>
           </div>
         </div>
-
-        <div className="container">
-          <div className="business-inner-grid commitment-inner-grid">
-            <div className="left-content-td">
-              <div className="disp-blk disc" dangerouslySetInnerHTML={{ 
-                __html: getFieldValue(commitmentSection, 'left_description') || '<p>We specialize in the core digital marketing services.</p>' 
-              }} />
-            </div>
-            <div className="ryt-content-td">
-              <div className="disp-blk disc" dangerouslySetInnerHTML={{ 
-                __html: getFieldValue(commitmentSection, 'right_description') || '<p>Transparency is at the heart of everything we do.</p>' 
-              }} />
-            </div>
-            <div className="bottom-content-td">
-              <div className="disp-blk disc" dangerouslySetInnerHTML={{ 
-                __html: getFieldValue(commitmentSection, 'bottom_description') || '<p class="text-center">And we don\'t just work for you—we work with you.</p>' 
-              }} />
-            </div>
-          </div>
-          <div className="commitment-box-wrapper">
-            <div className="commitment-box">
-              <h3 className="orange" dangerouslySetInnerHTML={{ __html: getFieldValue(commitmentSection, 'card_1_title') || 'Personalized Expertise' }} />
-              <div className="disp-blk disc" dangerouslySetInnerHTML={{ 
-                __html: getFieldValue(commitmentSection, 'card_1_description') || '<p class="disc">We take the time to understand your unique business needs.</p>' 
-              }} />
-            </div>
-            <div className="commitment-box">
-              <h3 className="orange" dangerouslySetInnerHTML={{ __html: getFieldValue(commitmentSection, 'card_2_title') || 'Global Knowledge, Local Impact' }} />
-              <div className="disp-blk disc" dangerouslySetInnerHTML={{ 
-                __html: getFieldValue(commitmentSection, 'card_2_description') || '<p class="disc">With every member of our team having global SEO experience.</p>' 
-              }} />
-            </div>
-            <div className="commitment-box">
-              <h3 className="orange" dangerouslySetInnerHTML={{ __html: getFieldValue(commitmentSection, 'card_3_title') || 'Giving Back' }} />
-              <div className="disp-blk disc" dangerouslySetInnerHTML={{ 
-                __html: getFieldValue(commitmentSection, 'card_3_description') || '<p class="disc">10% of every monthly retainer is donated.</p>' 
-              }} />
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Founder Section */}
-      <section className="bussiness-block define_float founder-section">
-        <div className="container">
-          <div className="business-inner-grid reverse-grid">
-            <div className="left-img-col-td image-wrapper">
-              <img src={getImageUrl(getFieldValue(founderSection, 'section_image'), '/images/chooli/founder-img.png')} alt="img" />
-            </div>
-            <div className="ryt-content-td">
-              <div className="sub-h2" dangerouslySetInnerHTML={{ 
-                __html: getFieldValue(founderSection, 'section_title') || 'A little about our <span class="orange">Founder, Kie</span>' 
-              }} />
-              <div className="disp-blk disc">
-                <p className="disc"><span className="black bold-text">{getFieldValue(founderSection, 'section_subtitle') || 'The wizard behind the curtain'}</span></p>
-                <div dangerouslySetInnerHTML={{ 
-                  __html: getFieldValue(founderSection, 'intro_description') || '<p class="disc">To keep things short and sweet, hi I\'m Kie (like pie but with a K).</p>' 
-                }} />
-              </div>
-              <ul className="disp-list-blk">
-                <li className="disc" dangerouslySetInnerHTML={{ 
-                  __html: getFieldValue(founderSection, 'point_left') || '<span class="black">1)</span> spending money on digital marketing without understanding what was actually being done, or' 
-                }} />
-                <li className="disc" dangerouslySetInnerHTML={{ 
-                  __html: getFieldValue(founderSection, 'point_right') || '<span class="black">2)</span> paying far too much for the quality, or amount of services, they were receiving.' 
-                }} />
-              </ul>
-            </div>
-          </div>
-          <div className="business-inner-grid commitment-inner-grid">
-            <div className="left-content-td">
-              <div className="disp-blk disc" dangerouslySetInnerHTML={{ 
-                __html: getFieldValue(founderSection, 'left_bottom_description') || '<p class="disc">This frustration, combined with my desire to make a real difference in local communities, led to the creation of Chooli.</p>' 
-              }} />
-            </div>
-            <div className="ryt-content-td">
-              <div className="disp-blk disc" dangerouslySetInnerHTML={{ 
-                __html: getFieldValue(founderSection, 'right_bottom_description') || '<p class="disc">While my time is largely dedicated to work, family, and coaching cross country for local youth.</p>' 
-              }} />
-            </div>
-            <div className="bottom-content-td text-center">
-              <div className="disp-blk disc">
-                <div dangerouslySetInnerHTML={{ 
-                  __html: getFieldValue(founderSection, 'bottom_center_description') || '<p class="disc text-center">That\'s why at Chooli, our first priority is giving back and helping others.</p>' 
-                }} />
-                <div dangerouslySetInnerHTML={{ 
-                  __html: getFieldValue(founderSection, 'final_description') || '<p class="disc text-center">That already got more wordy than I wanted so let\'s connect!</p>' 
-                }} />
-                <div className="main-btn-all more-news-btn">
-                  <a className="awesome-btn grey-border" href={getFieldValue(founderSection, 'button_url') || '/contact'}>
-                    <span className="btn-text">{getFieldValue(founderSection, 'button_text') || "Let's Connect!"}</span>
-                    <span className="btn-icon">
-                      <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M0.74932 11.6218L11.3559 1.01522M11.3559 1.01522L3.13581 0.750059M11.3559 1.01522L11.6211 9.23534" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"></path>
-                      </svg>
-                    </span>
-                  </a>
+        <div className="business-inner-grid commitment-inner-grid seo-strategy-grid seo-high-quality-grid">
+              <div className="ryt-content-td">
+                <div className="disp-blk">
+                    <div className="white-box">
+                      <p className="disc">
+                       They’re the people who:   </p>
+                        <ul className="seo-benefits-list">
+                            <li>
+                                <span
+                                    className="list-text">Analyze search trends and keyword data.</span>
+                            </li>
+                            <li>
+                                <span
+                                    className="list-text">Build high-performing ad campaigns.</span>
+                            </li>
+                            <li>
+                                <span
+                                    className="list-text">Track conversion rates and user behavior.</span>
+                            </li>
+                            <li>
+                                <span
+                                    className="list-text">Optimize websites for search and usability.</span>
+                            </li>
+                            <li>
+                                <span
+                                    className="list-text">Continuously test and improve marketing strategies.</span>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
-              </div>
+                <div className="disp-blk disc">
+                    <p>
+                       They’re the reason our clients see real progress instead of confusing reports.
+                    </p>
+                    <p>Think of me as the one pointing the way through the forest.</p> 
+                    <p>They’re the ones making sure every step gets you closer to your goal.</p>
+                </div>
             </div>
+            <div className="left-content-td">
+                <div className="image-wrapper">
+                  <img src={getImageUrl(getFieldValue(founderSection, 'section_image'), '/images/ppc-marketing-img.png')} alt="img" />
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>      
+
+
+
+{/* The Nerds Behind the Legend Section */}
+
+<section className="bussiness-block define_float seo-high-quality-section ppc-marketing-section nerds-behind-the-legend">
+      <div className="container">
+        <div class="heading-wrapper text-center heading-container-sm">
+               <div className="sub-h2">
+              <h2>Why Chooli <span style={{ color: "rgb(240, 112, 39)" }}> Exists</span></h2>
+          </div>
+          <div className="disp-blk disc">
+          <p>The marketing industry has a serious problem. </p>
+          <p>Too many agencies rely on smoke and mirrors. They talk about branding, impressions, engagement, and reach… but when you ask about leads, traffic, or real revenue, things suddenly get vague.</p>
+          <p>At Chooli, we believe marketing should be measurable, transparent, and accountable.</p>
           </div>
         </div>
-      </section>
+        <div className="business-inner-grid commitment-inner-grid seo-strategy-grid seo-high-quality-grid nerds-behide-the-inner">
+            <div className="left-content-td">
+                <div className="image-wrapper">
+                  <img src={getImageUrl(getFieldValue(founderSection, 'section_image'), '/images/ppc-marketing-img.png')} alt="img" />
+                </div>
+            </div>
+            <div className="ryt-content-td">
+                <div className="disp-blk disc">
+                    
+                    <p>If something isn’t driving traffic, generating leads, or growing your business, then it’s not working.</p>
+                    <p>It’s that simple.</p>
+                </div>
+                <div className="disp-blk">
+                    <div className="white-box">
+                      <p className="disc">
+                       That’s why we focus on strategies that can actually be tracked and improved over time:    </p>
+                        <ul className="seo-benefits-list">
+                            <li>
+                                <span
+                                    className="list-text">Search engine optimization that gets businesses found.</span>
+                            </li>
+                            <li>
+                                <span
+                                    className="list-text">Paid advertising that targets real customers.</span>
+                            </li>
+                            <li>
+                                <span
+                                    className="list-text">Websites designed to convert visitors into leads.</span>
+                            </li>
+                            <li>
+                                <span
+                                    className="list-text">Data-driven marketing strategies that eliminate guesswork.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div className="disp-blk disc">
+                    <p>
+                        No fluff. No vanity metrics. No pretending results will magically appear.
+                    </p>
+                    <p>Just real work that produces real outcomes.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>      
+
+
+{/* What We Actually Do */}
+
+<section class="bussiness-block define_float ppc-strategy-section why-choose-ppc-section web-development-services-section bg-grey what-we-do-actully-section">
+    <div class="container">
+        <div class="heading-wrapper text-center heading-container-sm">
+            <div class="sub-h2">
+                <h2>What We <span style={{ color: "rgb(240, 112, 39)" }}> Actually Do</span></h2>
+            </div>
+            <div class="disc">
+                <p>Chooli specializes in the parts of marketing that directly impact business growth.</p>
+            </div>
+        </div>
+        <div class="why-choose-ppc-box-wrapper web-development-services-box-wrapper what-we-do-inner">
+            <div class="why-choose-ppc-box white-box">
+                <h4>
+                    Search Engine Optimization (SEO)
+                </h4>
+                <div class="disc">
+                    <p>Helping businesses appear where customers are actually searching. From technical optimization to keyword strategy and content development, we focus on ranking where it matters.</p>
+                </div>
+            </div>
+            <div class="why-choose-ppc-box white-box">
+                <h4>
+                    Paid Advertising (Google & Social Ads)
+                </h4>
+                <div class="disc">
+                    <p>Running targeted ad campaigns designed to bring in leads, not just clicks. Every campaign is built around performance data and ongoing optimization.</p>
+                </div>
+            </div>
+            <div class="why-choose-ppc-box white-box">
+                <h4>
+                    Website Development
+                </h4>
+                <div class="disc">
+                    <p>Designing and building websites that are fast, search-friendly, and built to convert visitors into customers.</p>
+                </div>
+            </div>
+            <div class="why-choose-ppc-box white-box">
+                <h4>
+                    Local Search Optimization
+                </h4>
+                <div class="disc">
+                    <p>Helping local businesses dominate search results in their communities through Google Business Profile optimization, local SEO strategy, and reputation management.</p>
+                </div>
+            </div>
+        </div>
+        <div className="disp-blk disc buttom-what-we-do-content">
+            <p>Everything we do starts with a strategy, so our clients know exactly what we’re working toward and how success will be measured.</p>
+        </div>
+    </div>
+</section>
+
+{/* Why Businesses Work With Chooli */}
+
+<section className="bussiness-block define_float ppc-campaigns-section why-work-with-chooli-section">
+  <div className="container">
+        <div className="business-inner-grid ppc-campaigns-grid reverse-grid inner-chooli-with-work">
+            <div className="left-img-col-td image-wrapper">
+              <img src={getImageUrl(getFieldValue(founderSection, 'section_image'), '/images/ppc-marketing-img.png')} alt="img" />
+            </div>
+            <div className="ryt-content-td">
+                 <div className="sub-h2">
+                    <h2>Why Businesses <span style={{ color: "rgb(240, 112, 39)" }}> Work With Chooli</span></h2>
+                </div>
+                <div className="disp-blk disc">
+                    <p>There are thousands of marketing agencies out there.</p>
+                     <p>Most of them promise the same thing.</p>
+                      <p>We do things differently.</p>
+                </div>
+                <div className="disp-blk disc">
+                  <div className="white-box">
+                    <p className="disc">Businesses choose Chooli because they want:</p>
+                    <ul className="seo-benefits-list">
+                      <li className="benefit-item">
+                        <span className="tick-icon">
+                          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <rect width="24" height="24" rx="12" fill="#31A347" />
+                            <path
+                              d="M7.47656 12.0468L10.3325 14.9027C10.3749 14.9451 10.4324 14.9689 10.4923 14.9689C10.5523 14.9689 10.6098 14.9451 10.6522 14.9027L16.5239 9.03101"
+                              stroke="white"
+                              strokeWidth="1.2"
+                            />
+                          </svg>
+                        </span>
+                        <span className="list-text">
+                          Clear strategies instead of vague promises.
+                        </span>
+                      </li>
+
+                      <li className="benefit-item">
+                        <span className="tick-icon">
+                          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <rect width="24" height="24" rx="12" fill="#31A347" />
+                            <path
+                              d="M7.47656 12.0468L10.3325 14.9027C10.3749 14.9451 10.4324 14.9689 10.4923 14.9689C10.5523 14.9689 10.6098 14.9451 10.6522 14.9027L16.5239 9.03101"
+                              stroke="white"
+                              strokeWidth="1.2"
+                            />
+                          </svg>
+                        </span>
+                        <span className="list-text">
+                        Real data instead of vanity metrics.
+                        </span>
+                      </li>
+
+                      <li className="benefit-item">
+                        <span className="tick-icon">
+                          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <rect width="24" height="24" rx="12" fill="#31A347" />
+                            <path
+                              d="M7.47656 12.0468L10.3325 14.9027C10.3749 14.9451 10.4324 14.9689 10.4923 14.9689C10.5523 14.9689 10.6098 14.9451 10.6522 14.9027L16.5239 9.03101"
+                              stroke="white"
+                              strokeWidth="1.2"
+                            />
+                          </svg>
+                        </span>
+                        <span className="list-text">
+                          Marketing that drives leads instead of just traffic.
+                        </span>
+                      </li>
+
+                      <li className="benefit-item">
+                        <span className="tick-icon">
+                          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <rect width="24" height="24" rx="12" fill="#31A347" />
+                            <path
+                              d="M7.47656 12.0468L10.3325 14.9027C10.3749 14.9451 10.4324 14.9689 10.4923 14.9689C10.5523 14.9689 10.6098 14.9451 10.6522 14.9027L16.5239 9.03101"
+                              stroke="white"
+                              strokeWidth="1.2"
+                            />
+                          </svg>
+                        </span>
+                        <span className="list-text">
+                          A team that explains what’s happening and why.
+                        </span>
+                      </li>
+
+                    </ul>
+                    </div>
+                </div>
+                <div class="disp-blk disc">
+                  <p>We believe business owners deserve to understand their marketing, not be confused by it.</p></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+{/* A Different Kind of Agency */}
+
+      
+  <section class="bussiness-block define_float commitment-section bg-grey what-be-belive-section diffrent-kind-agency-section ">
+    <div class="container">
+        <div class="heading-wrapper">
+            <div class="sub-h2">
+                <h2>A Different Kind of <span style={{ color: "rgb(240, 112, 39)" }}> Agency </span></h2>
+            </div>
+        </div>
+        <div class="bottom-content-td">
+            <div class="disp-blk disc">
+                <p>Chooli was built around a simple idea.</p>
+                <p>Marketing should help businesses grow, not drain their budget.</p>
+                <p>That’s why we focus on transparency, measurable results, and strategies that can be improved over time.</p>
+                <p>And it’s why every client we bring on helps support something bigger.</p>
+                <p>For every monthly client we work with, a portion of that relationship goes back into the community through donations to nonprofit organizations chosen by our clients.</p>
+                <p>Because success should be shared.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{/* Ready to Work With a Legend? */}
+
+<section class="bussiness-block define_float ppc-digital-section giving-back-section ">
+    <div class="container">
+        <div class="business-inner-grid ppc-inner-grid giving-bck-inner-grid">
+            <div class="left-img-col-td image-wrapper">
+              <img src={getImageUrl(getFieldValue(founderSection, 'section_image'), '/images/ppc-marketing-img.png')} alt="img" />
+            </div>
+            <div class="ryt-content-td">
+                <div class="sub-h2">
+                    <h2> Ready to Work  <span style={{ color: "rgb(240, 112, 39)" }}> With a Legend?</span></h2>
+                </div>
+                <div class="disp-blk disc">
+                    <p>If your marketing feels confusing, expensive, or ineffective… you’re not alone.</p>
+                    <p>But it doesn’t have to stay that way.</p>
+                    <p>Chooli was built to help businesses cut through the noise and focus on what actually works.</p>
+                    <p>If you’re ready to bring clarity, strategy, and real results to your marketing, let’s talk.</p>
+                    <p>Just follow the footprints.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+      
     </>
   );
 }

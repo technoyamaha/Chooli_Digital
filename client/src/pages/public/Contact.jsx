@@ -136,7 +136,7 @@ function Contact() {
           <div className="form-main-ryt">
             <form className="contact-from-main" onSubmit={handleSubmit}>
               <div className="form-group">
-                <img src="/chooli/images/user.svg" alt="icon" />
+                <img src="/images/user.svg" alt="icon" />
                 <input 
                   type="text" 
                   name="name"
@@ -148,7 +148,7 @@ function Contact() {
               </div>
 
               <div className="form-group">
-                <img src="/chooli/images/email.svg" alt="icon" />
+                <img src="/images/email.svg" alt="icon" />
                 <input 
                   type="email" 
                   name="email"
@@ -160,7 +160,7 @@ function Contact() {
               </div>
 
               <div className="form-group">
-                <img src="/chooli/images/edit.svg" alt="icon" />
+                <img src="/images/edit.svg" alt="icon" />
                 <textarea 
                   name="message"
                   placeholder="How can we help you?" 
@@ -191,8 +191,8 @@ function Contact() {
         </div>
       </div>
     </section>
-    <section class="site-map-col define_float">
-      <div class="map-col">
+    <section className="site-map-col define_float">
+      <div className="map-col">
     
         <iframe
           src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d106934.33699765484!2d-85.7821470093425!3d38.244377329082674!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88690b1ab35bd511%3A0xd4d3b4282071fd32!2sLouisville%2C%20KY%2C%20USA!5e0!3m2!1sen!2sin!4v1773668915737!5m2!1sen!2sin"
