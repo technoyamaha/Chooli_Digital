@@ -84,11 +84,12 @@ const PublicLayout = () => {
     { label: 'Services', href: '/services' },
     { label: 'About', href: '/about-us' },
     { label: 'Blog', href: '/blog' },
-    { label: 'Contact', href: '/contact' },
     ...headerPages.map(page => ({
       label: page.title,
       href: `/page/${page.slug}`
-    }))
+    })),
+    { label: 'Contact', href: '/contact' },
+    
   ]
 
   // Transform data for Footer component
