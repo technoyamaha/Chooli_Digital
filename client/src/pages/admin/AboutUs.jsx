@@ -58,6 +58,37 @@ const AboutUs = () => {
     section_image_preview: "",
   });
 
+  // Section 4 — Why Chooli Exists
+  const [whyChooliExistsSection, setWhyChooliExistsSection] = useState({
+    section_title: "",
+    section_subtitle: "",
+    intro_description_1: "",
+    intro_description_2: "",
+    right_description_1: "",
+    right_description_2: "",
+    bullet_box_title: "",
+    bullet_points: "",
+    bottom_description_1: "",
+    bottom_description_2: "",
+    section_image: "",
+    section_image_preview: "",
+  });
+
+  // Section 5 — What We Actually Do
+  const [whatWeActuallyDoSection, setWhatWeActuallyDoSection] = useState({
+    section_title: "",
+    section_subtitle: "",
+    card_1_title: "",
+    card_1_description: "",
+    card_2_title: "",
+    card_2_description: "",
+    card_3_title: "",
+    card_3_description: "",
+    card_4_title: "",
+    card_4_description: "",
+    bottom_description: "",
+  });
+
   // Refs for editors
   const aboutHeroDescriptionRef = useRef(null);
   const bigfootDescription1Ref = useRef(null);
@@ -73,6 +104,21 @@ const AboutUs = () => {
   const nerdsBottomDescription1Ref = useRef(null);
   const nerdsBottomDescription2Ref = useRef(null);
   const nerdsBottomDescription3Ref = useRef(null);
+
+  const whyChooliIntroDescription1Ref = useRef(null);
+  const whyChooliIntroDescription2Ref = useRef(null);
+  const whyChooliRightDescription1Ref = useRef(null);
+  const whyChooliRightDescription2Ref = useRef(null);
+  const whyChooliBulletPointsRef = useRef(null);
+  const whyChooliBottomDescription1Ref = useRef(null);
+  const whyChooliBottomDescription2Ref = useRef(null);
+
+  const whatWeActuallyDoSubtitleRef = useRef(null);
+  const whatWeActuallyDoCard1DescriptionRef = useRef(null);
+  const whatWeActuallyDoCard2DescriptionRef = useRef(null);
+  const whatWeActuallyDoCard3DescriptionRef = useRef(null);
+  const whatWeActuallyDoCard4DescriptionRef = useRef(null);
+  const whatWeActuallyDoBottomDescriptionRef = useRef(null);
 
   const handleQuillImageUpload = async (editorRef) => {
     const input = document.createElement("input");
@@ -223,6 +269,71 @@ const AboutUs = () => {
     [],
   );
 
+  const whyChooliIntroDescription1Modules = useMemo(
+    () => getQuillModules(whyChooliIntroDescription1Ref),
+    [],
+  );
+
+  const whyChooliIntroDescription2Modules = useMemo(
+    () => getQuillModules(whyChooliIntroDescription2Ref),
+    [],
+  );
+
+  const whyChooliRightDescription1Modules = useMemo(
+    () => getQuillModules(whyChooliRightDescription1Ref),
+    [],
+  );
+
+  const whyChooliRightDescription2Modules = useMemo(
+    () => getQuillModules(whyChooliRightDescription2Ref),
+    [],
+  );
+
+  const whyChooliBulletPointsModules = useMemo(
+    () => getQuillModules(whyChooliBulletPointsRef),
+    [],
+  );
+
+  const whyChooliBottomDescription1Modules = useMemo(
+    () => getQuillModules(whyChooliBottomDescription1Ref),
+    [],
+  );
+
+  const whyChooliBottomDescription2Modules = useMemo(
+    () => getQuillModules(whyChooliBottomDescription2Ref),
+    [],
+  );
+
+  const whatWeActuallyDoSubtitleModules = useMemo(
+    () => getQuillModules(whatWeActuallyDoSubtitleRef),
+    [],
+  );
+
+  const whatWeActuallyDoCard1DescriptionModules = useMemo(
+    () => getQuillModules(whatWeActuallyDoCard1DescriptionRef),
+    [],
+  );
+
+  const whatWeActuallyDoCard2DescriptionModules = useMemo(
+    () => getQuillModules(whatWeActuallyDoCard2DescriptionRef),
+    [],
+  );
+
+  const whatWeActuallyDoCard3DescriptionModules = useMemo(
+    () => getQuillModules(whatWeActuallyDoCard3DescriptionRef),
+    [],
+  );
+
+  const whatWeActuallyDoCard4DescriptionModules = useMemo(
+    () => getQuillModules(whatWeActuallyDoCard4DescriptionRef),
+    [],
+  );
+
+  const whatWeActuallyDoBottomDescriptionModules = useMemo(
+    () => getQuillModules(whatWeActuallyDoBottomDescriptionRef),
+    [],
+  );
+
   useEffect(() => {
     fetchAboutPage();
   }, []);
@@ -305,6 +416,42 @@ const AboutUs = () => {
           section_image_preview: fields.section_image || "",
         }));
       }
+      // Section 4 — Why Chooli Exists
+      const whyChooliSection = sections.find(
+        (s) => s.section_key === "about_why_chooli_exists_section",
+      );
+
+      if (whyChooliSection) {
+        const fields = {};
+
+        whyChooliSection.fields.forEach((f) => {
+          fields[f.field_key] = f.field_value;
+        });
+
+        setWhyChooliExistsSection((prev) => ({
+          ...prev,
+          ...fields,
+          section_image_preview: fields.section_image || "",
+        }));
+      }
+
+      // Section 5 — What We Actually Do
+      const whatWeActuallyDo = sections.find(
+        (s) => s.section_key === "about_what_we_actually_do_section",
+      );
+
+      if (whatWeActuallyDo) {
+        const fields = {};
+
+        whatWeActuallyDo.fields.forEach((f) => {
+          fields[f.field_key] = f.field_value;
+        });
+
+        setWhatWeActuallyDoSection((prev) => ({
+          ...prev,
+          ...fields,
+        }));
+      }
     } catch (error) {
       console.error("Error fetching about page:", error);
     }
@@ -375,6 +522,74 @@ const AboutUs = () => {
             nerdsBehindLegendSection.bottom_description_3 || "",
           ),
           section_image: nerdsBehindLegendSection.section_image,
+        },
+        about_why_chooli_exists_section: {
+          section_title: stripApiBaseFromHtml(
+            whyChooliExistsSection.section_title || "",
+          ),
+          section_subtitle: stripApiBaseFromHtml(
+            whyChooliExistsSection.section_subtitle || "",
+          ),
+          intro_description_1: stripApiBaseFromHtml(
+            whyChooliExistsSection.intro_description_1 || "",
+          ),
+          intro_description_2: stripApiBaseFromHtml(
+            whyChooliExistsSection.intro_description_2 || "",
+          ),
+          right_description_1: stripApiBaseFromHtml(
+            whyChooliExistsSection.right_description_1 || "",
+          ),
+          right_description_2: stripApiBaseFromHtml(
+            whyChooliExistsSection.right_description_2 || "",
+          ),
+          bullet_box_title: stripApiBaseFromHtml(
+            whyChooliExistsSection.bullet_box_title || "",
+          ),
+          bullet_points: stripApiBaseFromHtml(
+            whyChooliExistsSection.bullet_points || "",
+          ),
+          bottom_description_1: stripApiBaseFromHtml(
+            whyChooliExistsSection.bottom_description_1 || "",
+          ),
+          bottom_description_2: stripApiBaseFromHtml(
+            whyChooliExistsSection.bottom_description_2 || "",
+          ),
+          section_image: whyChooliExistsSection.section_image,
+        },
+        about_what_we_actually_do_section: {
+          section_title: stripApiBaseFromHtml(
+            whatWeActuallyDoSection.section_title || "",
+          ),
+          section_subtitle: stripApiBaseFromHtml(
+            whatWeActuallyDoSection.section_subtitle || "",
+          ),
+          card_1_title: stripApiBaseFromHtml(
+            whatWeActuallyDoSection.card_1_title || "",
+          ),
+          card_1_description: stripApiBaseFromHtml(
+            whatWeActuallyDoSection.card_1_description || "",
+          ),
+          card_2_title: stripApiBaseFromHtml(
+            whatWeActuallyDoSection.card_2_title || "",
+          ),
+          card_2_description: stripApiBaseFromHtml(
+            whatWeActuallyDoSection.card_2_description || "",
+          ),
+          card_3_title: stripApiBaseFromHtml(
+            whatWeActuallyDoSection.card_3_title || "",
+          ),
+          card_3_description: stripApiBaseFromHtml(
+            whatWeActuallyDoSection.card_3_description || "",
+          ),
+          card_4_title: stripApiBaseFromHtml(
+            whatWeActuallyDoSection.card_4_title || "",
+          ),
+          card_4_description: stripApiBaseFromHtml(
+            whatWeActuallyDoSection.card_4_description || "",
+          ),
+          bottom_description: stripApiBaseFromHtml(
+            whatWeActuallyDoSection.bottom_description || "",
+          ),
         },
       });
 
@@ -902,6 +1117,482 @@ const AboutUs = () => {
               </div>
             )}
           </div>
+        </div>
+      </div>
+
+      {/* SECTION 4 — WHY CHOOLI EXISTS */}
+      <div className={styles.sectionCard}>
+        <h3>Section 4 — Why Chooli Exists</h3>
+
+        <div className={styles.formGroup}>
+          <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+            <label>Section Title</label>
+
+            <ReactQuill
+              theme="snow"
+              value={whyChooliExistsSection.section_title}
+              onChange={(value) =>
+                setWhyChooliExistsSection((prev) => ({
+                  ...prev,
+                  section_title: value,
+                }))
+              }
+              formats={quillFormats}
+              modules={quillTitleModules}
+            />
+          </div>
+        </div>
+
+        <div className={styles.formGroup}>
+          <label>Section Subtitle</label>
+
+          <input
+            type="text"
+            placeholder="The marketing industry has a serious problem."
+            value={whyChooliExistsSection.section_subtitle}
+            onChange={(e) =>
+              setWhyChooliExistsSection((prev) => ({
+                ...prev,
+                section_subtitle: e.target.value,
+              }))
+            }
+          />
+        </div>
+
+        <div className={styles.formGroup}>
+          <label>Intro Description 1</label>
+
+          <ReactQuill
+            ref={whyChooliIntroDescription1Ref}
+            theme="snow"
+            value={addApiBaseToHtmlImages(
+              whyChooliExistsSection.intro_description_1,
+            )}
+            onChange={(value) =>
+              setWhyChooliExistsSection((prev) => ({
+                ...prev,
+                intro_description_1: stripApiBaseFromHtml(value),
+              }))
+            }
+            formats={quillFormats}
+            modules={whyChooliIntroDescription1Modules}
+          />
+        </div>
+
+        <div className={styles.formGroup}>
+          <label>Intro Description 2</label>
+
+          <ReactQuill
+            ref={whyChooliIntroDescription2Ref}
+            theme="snow"
+            value={addApiBaseToHtmlImages(
+              whyChooliExistsSection.intro_description_2,
+            )}
+            onChange={(value) =>
+              setWhyChooliExistsSection((prev) => ({
+                ...prev,
+                intro_description_2: stripApiBaseFromHtml(value),
+              }))
+            }
+            formats={quillFormats}
+            modules={whyChooliIntroDescription2Modules}
+          />
+        </div>
+
+        <div className={styles.grid}>
+          {/* LEFT IMAGE */}
+          <div className={styles.imageBox}>
+            <label>Section Image</label>
+
+            <input
+              type="file"
+              accept="image/*"
+              onChange={async (e) => {
+                const file = e.target.files?.[0];
+                if (!file) return;
+
+                const preview = URL.createObjectURL(file);
+
+                setWhyChooliExistsSection((prev) => ({
+                  ...prev,
+                  section_image_preview: preview,
+                }));
+
+                try {
+                  const uploadedPath = await uploadService.uploadImage(file);
+
+                  setWhyChooliExistsSection((prev) => ({
+                    ...prev,
+                    section_image: uploadedPath,
+                    section_image_preview: uploadedPath,
+                  }));
+                } catch (error) {
+                  console.error("Image upload failed:", error);
+                  setAlert({
+                    show: true,
+                    type: "error",
+                    message: "Failed to upload image",
+                  });
+                }
+              }}
+            />
+
+            {whyChooliExistsSection.section_image_preview && (
+              <div className={styles.preview}>
+                <img
+                  src={
+                    whyChooliExistsSection.section_image_preview.startsWith(
+                      "/uploads",
+                    )
+                      ? `${API_BASE}${whyChooliExistsSection.section_image_preview}`
+                      : whyChooliExistsSection.section_image_preview
+                  }
+                  alt="Why Chooli Exists preview"
+                />
+              </div>
+            )}
+          </div>
+
+          {/* RIGHT CONTENT */}
+          <div>
+            <div className={styles.formGroup}>
+              <label>Right Description 1</label>
+
+              <ReactQuill
+                ref={whyChooliRightDescription1Ref}
+                theme="snow"
+                value={addApiBaseToHtmlImages(
+                  whyChooliExistsSection.right_description_1,
+                )}
+                onChange={(value) =>
+                  setWhyChooliExistsSection((prev) => ({
+                    ...prev,
+                    right_description_1: stripApiBaseFromHtml(value),
+                  }))
+                }
+                formats={quillFormats}
+                modules={whyChooliRightDescription1Modules}
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Right Description 2</label>
+
+              <ReactQuill
+                ref={whyChooliRightDescription2Ref}
+                theme="snow"
+                value={addApiBaseToHtmlImages(
+                  whyChooliExistsSection.right_description_2,
+                )}
+                onChange={(value) =>
+                  setWhyChooliExistsSection((prev) => ({
+                    ...prev,
+                    right_description_2: stripApiBaseFromHtml(value),
+                  }))
+                }
+                formats={quillFormats}
+                modules={whyChooliRightDescription2Modules}
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Bullet Box Title</label>
+
+              <input
+                type="text"
+                placeholder="That's why we focus on strategies that can actually be tracked and improved over time:"
+                value={whyChooliExistsSection.bullet_box_title}
+                onChange={(e) =>
+                  setWhyChooliExistsSection((prev) => ({
+                    ...prev,
+                    bullet_box_title: e.target.value,
+                  }))
+                }
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Bullet Points</label>
+
+              <ReactQuill
+                ref={whyChooliBulletPointsRef}
+                theme="snow"
+                value={addApiBaseToHtmlImages(
+                  whyChooliExistsSection.bullet_points,
+                )}
+                onChange={(value) =>
+                  setWhyChooliExistsSection((prev) => ({
+                    ...prev,
+                    bullet_points: stripApiBaseFromHtml(value),
+                  }))
+                }
+                formats={quillFormats}
+                modules={whyChooliBulletPointsModules}
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Bottom Description 1</label>
+
+              <ReactQuill
+                ref={whyChooliBottomDescription1Ref}
+                theme="snow"
+                value={addApiBaseToHtmlImages(
+                  whyChooliExistsSection.bottom_description_1,
+                )}
+                onChange={(value) =>
+                  setWhyChooliExistsSection((prev) => ({
+                    ...prev,
+                    bottom_description_1: stripApiBaseFromHtml(value),
+                  }))
+                }
+                formats={quillFormats}
+                modules={whyChooliBottomDescription1Modules}
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Bottom Description 2</label>
+
+              <ReactQuill
+                ref={whyChooliBottomDescription2Ref}
+                theme="snow"
+                value={addApiBaseToHtmlImages(
+                  whyChooliExistsSection.bottom_description_2,
+                )}
+                onChange={(value) =>
+                  setWhyChooliExistsSection((prev) => ({
+                    ...prev,
+                    bottom_description_2: stripApiBaseFromHtml(value),
+                  }))
+                }
+                formats={quillFormats}
+                modules={whyChooliBottomDescription2Modules}
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* SECTION 5 — WHAT WE ACTUALLY DO */}
+      <div className={styles.sectionCard}>
+        <h3>Section 5 — What We Actually Do</h3>
+
+        <div className={styles.formGroup}>
+          <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+            <label>Section Title</label>
+
+            <ReactQuill
+              theme="snow"
+              value={whatWeActuallyDoSection.section_title}
+              onChange={(value) =>
+                setWhatWeActuallyDoSection((prev) => ({
+                  ...prev,
+                  section_title: value,
+                }))
+              }
+              formats={quillFormats}
+              modules={quillTitleModules}
+            />
+          </div>
+        </div>
+
+        <div className={styles.formGroup}>
+          <label>Section Subtitle</label>
+
+          <ReactQuill
+            ref={whatWeActuallyDoSubtitleRef}
+            theme="snow"
+            value={addApiBaseToHtmlImages(
+              whatWeActuallyDoSection.section_subtitle,
+            )}
+            onChange={(value) =>
+              setWhatWeActuallyDoSection((prev) => ({
+                ...prev,
+                section_subtitle: stripApiBaseFromHtml(value),
+              }))
+            }
+            formats={quillFormats}
+            modules={whatWeActuallyDoSubtitleModules}
+          />
+        </div>
+
+        <div className={styles.cardsGrid}>
+          <div className={styles.miniCard}>
+            <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+              <label>Card 1 Title</label>
+
+              <ReactQuill
+                theme="snow"
+                value={whatWeActuallyDoSection.card_1_title}
+                onChange={(value) =>
+                  setWhatWeActuallyDoSection((prev) => ({
+                    ...prev,
+                    card_1_title: value,
+                  }))
+                }
+                formats={quillFormats}
+                modules={quillTitleModules}
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Card 1 Description</label>
+
+              <ReactQuill
+                ref={whatWeActuallyDoCard1DescriptionRef}
+                theme="snow"
+                value={addApiBaseToHtmlImages(
+                  whatWeActuallyDoSection.card_1_description,
+                )}
+                onChange={(value) =>
+                  setWhatWeActuallyDoSection((prev) => ({
+                    ...prev,
+                    card_1_description: stripApiBaseFromHtml(value),
+                  }))
+                }
+                formats={quillFormats}
+                modules={whatWeActuallyDoCard1DescriptionModules}
+              />
+            </div>
+          </div>
+
+          <div className={styles.miniCard}>
+            <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+              <label>Card 2 Title</label>
+
+              <ReactQuill
+                theme="snow"
+                value={whatWeActuallyDoSection.card_2_title}
+                onChange={(value) =>
+                  setWhatWeActuallyDoSection((prev) => ({
+                    ...prev,
+                    card_2_title: value,
+                  }))
+                }
+                formats={quillFormats}
+                modules={quillTitleModules}
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Card 2 Description</label>
+
+              <ReactQuill
+                ref={whatWeActuallyDoCard2DescriptionRef}
+                theme="snow"
+                value={addApiBaseToHtmlImages(
+                  whatWeActuallyDoSection.card_2_description,
+                )}
+                onChange={(value) =>
+                  setWhatWeActuallyDoSection((prev) => ({
+                    ...prev,
+                    card_2_description: stripApiBaseFromHtml(value),
+                  }))
+                }
+                formats={quillFormats}
+                modules={whatWeActuallyDoCard2DescriptionModules}
+              />
+            </div>
+          </div>
+
+          <div className={styles.miniCard}>
+            <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+              <label>Card 3 Title</label>
+
+              <ReactQuill
+                theme="snow"
+                value={whatWeActuallyDoSection.card_3_title}
+                onChange={(value) =>
+                  setWhatWeActuallyDoSection((prev) => ({
+                    ...prev,
+                    card_3_title: value,
+                  }))
+                }
+                formats={quillFormats}
+                modules={quillTitleModules}
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Card 3 Description</label>
+
+              <ReactQuill
+                ref={whatWeActuallyDoCard3DescriptionRef}
+                theme="snow"
+                value={addApiBaseToHtmlImages(
+                  whatWeActuallyDoSection.card_3_description,
+                )}
+                onChange={(value) =>
+                  setWhatWeActuallyDoSection((prev) => ({
+                    ...prev,
+                    card_3_description: stripApiBaseFromHtml(value),
+                  }))
+                }
+                formats={quillFormats}
+                modules={whatWeActuallyDoCard3DescriptionModules}
+              />
+            </div>
+          </div>
+
+          <div className={styles.miniCard}>
+            <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+              <label>Card 4 Title</label>
+
+              <ReactQuill
+                theme="snow"
+                value={whatWeActuallyDoSection.card_4_title}
+                onChange={(value) =>
+                  setWhatWeActuallyDoSection((prev) => ({
+                    ...prev,
+                    card_4_title: value,
+                  }))
+                }
+                formats={quillFormats}
+                modules={quillTitleModules}
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Card 4 Description</label>
+
+              <ReactQuill
+                ref={whatWeActuallyDoCard4DescriptionRef}
+                theme="snow"
+                value={addApiBaseToHtmlImages(
+                  whatWeActuallyDoSection.card_4_description,
+                )}
+                onChange={(value) =>
+                  setWhatWeActuallyDoSection((prev) => ({
+                    ...prev,
+                    card_4_description: stripApiBaseFromHtml(value),
+                  }))
+                }
+                formats={quillFormats}
+                modules={whatWeActuallyDoCard4DescriptionModules}
+              />
+            </div>
+          </div>
+        </div>
+
+        <div className={styles.formGroup}>
+          <label>Bottom Description</label>
+
+          <ReactQuill
+            ref={whatWeActuallyDoBottomDescriptionRef}
+            theme="snow"
+            value={addApiBaseToHtmlImages(
+              whatWeActuallyDoSection.bottom_description,
+            )}
+            onChange={(value) =>
+              setWhatWeActuallyDoSection((prev) => ({
+                ...prev,
+                bottom_description: stripApiBaseFromHtml(value),
+              }))
+            }
+            formats={quillFormats}
+            modules={whatWeActuallyDoBottomDescriptionModules}
+          />
         </div>
       </div>
     </div>
