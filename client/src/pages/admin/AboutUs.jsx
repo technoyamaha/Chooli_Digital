@@ -11,6 +11,50 @@ import Alert from "../../components/common/Alert";
 const API_BASE = import.meta.env.VITE_API_URL.replace("/api", "");
 
 const AboutUs = () => {
+  const [alert, setAlert] = useState({
+    show: false,
+    type: "success",
+    message: "",
+  });
+
+  const [loading, setLoading] = useState(false);
+
+  // Main Page Banner
+  const [pageBanner, setPageBanner] = useState({
+    page_title: "",
+  });
+
+  // Section 1 — About Us Hero
+  const [aboutHero, setAboutHero] = useState({
+    about_title: "",
+    about_description: "",
+  });
+
+  // Section 2 — Message From Bigfoot
+  const [messageFromBigfootSection, setMessageFromBigfootSection] = useState({
+    section_image: "",
+    section_image_preview: "",
+    section_title: "",
+    description_1: "",
+    description_2: "",
+    description_3: "",
+    description_4: "",
+    description_5: "",
+    description_6: "",
+    description_7: "",
+  });
+
+  // Refs for editors
+  const aboutHeroDescriptionRef = useRef(null);
+
+  const bigfootDescription1Ref = useRef(null);
+  const bigfootDescription2Ref = useRef(null);
+  const bigfootDescription3Ref = useRef(null);
+  const bigfootDescription4Ref = useRef(null);
+  const bigfootDescription5Ref = useRef(null);
+  const bigfootDescription6Ref = useRef(null);
+  const bigfootDescription7Ref = useRef(null);
+
   const handleQuillImageUpload = async (editorRef) => {
     const input = document.createElement("input");
     input.setAttribute("type", "file");
@@ -95,165 +139,46 @@ const AboutUs = () => {
     "image",
   ];
 
-  // For the Alert
-  const [alert, setAlert] = useState({
-    show: false,
-    type: "success",
-    message: "",
-  });
-
-  //   Main Page Title
-  const [pageBanner, setPageBanner] = useState({
-    page_title: "",
-  });
-
-  //  1st About_us Title Section
-  const [aboutHero, setAboutHero] = useState({
-    about_title: "",
-    about_description: "",
-  });
-
-  //  2nd about-Intro Title Section
-  const [aboutIntro, setAboutIntro] = useState({
-    section_image: "",
-    section_image_preview: "",
-    section_title: "",
-    section_description: "",
-  });
-
-  // 3rd about_commitment_section
-  const [commitmentSection, setCommitmentSection] = useState({
-    section_title: "",
-    left_description: "",
-    right_description: "",
-    bottom_description: "",
-    card_1_title: "",
-    card_1_description: "",
-    card_2_title: "",
-    card_2_description: "",
-    card_3_title: "",
-    card_3_description: "",
-  });
-
-  // 4th about_founder_section
-  const [founderSection, setFounderSection] = useState({
-    section_title: "",
-    section_subtitle: "",
-    intro_description: "",
-    point_left: "",
-    point_right: "",
-    left_bottom_description: "",
-    right_bottom_description: "",
-    bottom_center_description: "",
-    final_description: "",
-    section_image: "",
-    section_image_preview: "",
-    button_text: "",
-    button_url: "",
-  });
-
-  // <---- EDITOR IMAGE HANDLING ---->
-  const aboutHeroDescriptionRef = useRef(null);
-  const aboutIntroTitleRef = useRef(null);
-  const aboutIntroDescriptionRef = useRef(null);
-  const commitmentLeftDescriptionRef = useRef(null);
-  const commitmentRightDescriptionRef = useRef(null);
-  const commitmentBottomDescriptionRef = useRef(null);
-  const commitmentCard1DescriptionRef = useRef(null);
-  const commitmentCard2DescriptionRef = useRef(null);
-  const commitmentCard3DescriptionRef = useRef(null);
-  const founderIntroDescriptionRef = useRef(null);
-  const founderPointLeftRef = useRef(null);
-  const founderPointRightRef = useRef(null);
-  const founderLeftBottomDescriptionRef = useRef(null);
-  const founderRightBottomDescriptionRef = useRef(null);
-  const founderBottomCenterDescriptionRef = useRef(null);
-  const founderFinalDescriptionRef = useRef(null);
-  // <---- EDITOR IMAGE HANDLING END HERE---->
-
-  // <---- HELPER FOR IMAGE UPLOAD ---->
   const aboutHeroDescriptionModules = useMemo(
     () => getQuillModules(aboutHeroDescriptionRef),
     [],
   );
 
-  const aboutIntroTitleModules = useMemo(
-    () => getQuillModules(aboutIntroTitleRef),
+  const bigfootDescription1Modules = useMemo(
+    () => getQuillModules(bigfootDescription1Ref),
     [],
   );
 
-  const aboutIntroDescriptionModules = useMemo(
-    () => getQuillModules(aboutIntroDescriptionRef),
+  const bigfootDescription2Modules = useMemo(
+    () => getQuillModules(bigfootDescription2Ref),
     [],
   );
 
-  const commitmentLeftDescriptionModules = useMemo(
-    () => getQuillModules(commitmentLeftDescriptionRef),
+  const bigfootDescription3Modules = useMemo(
+    () => getQuillModules(bigfootDescription3Ref),
     [],
   );
 
-  const commitmentRightDescriptionModules = useMemo(
-    () => getQuillModules(commitmentRightDescriptionRef),
+  const bigfootDescription4Modules = useMemo(
+    () => getQuillModules(bigfootDescription4Ref),
     [],
   );
 
-  const commitmentBottomDescriptionModules = useMemo(
-    () => getQuillModules(commitmentBottomDescriptionRef),
+  const bigfootDescription5Modules = useMemo(
+    () => getQuillModules(bigfootDescription5Ref),
     [],
   );
 
-  const commitmentCard1DescriptionModules = useMemo(
-    () => getQuillModules(commitmentCard1DescriptionRef),
+  const bigfootDescription6Modules = useMemo(
+    () => getQuillModules(bigfootDescription6Ref),
     [],
   );
 
-  const commitmentCard2DescriptionModules = useMemo(
-    () => getQuillModules(commitmentCard2DescriptionRef),
+  const bigfootDescription7Modules = useMemo(
+    () => getQuillModules(bigfootDescription7Ref),
     [],
   );
 
-  const commitmentCard3DescriptionModules = useMemo(
-    () => getQuillModules(commitmentCard3DescriptionRef),
-    [],
-  );
-
-  const founderIntroDescriptionModules = useMemo(
-    () => getQuillModules(founderIntroDescriptionRef),
-    [],
-  );
-
-  const founderPointLeftModules = useMemo(
-    () => getQuillModules(founderPointLeftRef),
-    [],
-  );
-
-  const founderPointRightModules = useMemo(
-    () => getQuillModules(founderPointRightRef),
-    [],
-  );
-
-  const founderLeftBottomDescriptionModules = useMemo(
-    () => getQuillModules(founderLeftBottomDescriptionRef),
-    [],
-  );
-
-  const founderRightBottomDescriptionModules = useMemo(
-    () => getQuillModules(founderRightBottomDescriptionRef),
-    [],
-  );
-
-  const founderBottomCenterDescriptionModules = useMemo(
-    () => getQuillModules(founderBottomCenterDescriptionRef),
-    [],
-  );
-
-  const founderFinalDescriptionModules = useMemo(
-    () => getQuillModules(founderFinalDescriptionRef),
-    [],
-  );
-  // <---- HELPER FOR IMAGE UPLOAD END HERE ---->
-
-  const [loading, setLoading] = useState(false);
   useEffect(() => {
     fetchAboutPage();
   }, []);
@@ -263,7 +188,7 @@ const AboutUs = () => {
       const res = await aboutPageService.getAboutPage();
       const sections = res.data.data;
 
-      //   Main Page Banner Title
+      // Main Page Banner
       const bannerSection = sections.find(
         (s) => s.section_key === "about_page_banner",
       );
@@ -281,7 +206,7 @@ const AboutUs = () => {
         }));
       }
 
-      //   1st About-Us Title section
+      // Section 1 — About Us Hero
       const heroSection = sections.find(
         (s) => s.section_key === "about_hero_section",
       );
@@ -299,56 +224,19 @@ const AboutUs = () => {
         }));
       }
 
-      //   2nd About-Us Intro section
-      const introSection = sections.find(
-        (s) => s.section_key === "about_intro_section",
+      // Section 2 — Message From Bigfoot
+      const bigfootSection = sections.find(
+        (s) => s.section_key === "about_message_bigfoot_section",
       );
 
-      if (introSection) {
+      if (bigfootSection) {
         const fields = {};
 
-        introSection.fields.forEach((f) => {
+        bigfootSection.fields.forEach((f) => {
           fields[f.field_key] = f.field_value;
         });
 
-        setAboutIntro((prev) => ({
-          ...prev,
-          ...fields,
-          section_image_preview: fields.section_image || "",
-        }));
-      }
-
-      //   3rd about_commitment_section
-      const commitmentData = sections.find(
-        (s) => s.section_key === "about_commitment_section",
-      );
-
-      if (commitmentData) {
-        const fields = {};
-
-        commitmentData.fields.forEach((f) => {
-          fields[f.field_key] = f.field_value;
-        });
-
-        setCommitmentSection((prev) => ({
-          ...prev,
-          ...fields,
-        }));
-      }
-
-      // 4th about_founder_section
-      const founderData = sections.find(
-        (s) => s.section_key === "about_founder_section",
-      );
-
-      if (founderData) {
-        const fields = {};
-
-        founderData.fields.forEach((f) => {
-          fields[f.field_key] = f.field_value;
-        });
-
-        setFounderSection((prev) => ({
+        setMessageFromBigfootSection((prev) => ({
           ...prev,
           ...fields,
           section_image_preview: fields.section_image || "",
@@ -363,39 +251,6 @@ const AboutUs = () => {
     try {
       setLoading(true);
 
-      const cleanedAboutIntro = {
-        section_image: aboutIntro.section_image,
-        section_title: stripApiBaseFromHtml(aboutIntro.section_title || ""),
-        section_description: stripApiBaseFromHtml(
-          aboutIntro.section_description || "",
-        ),
-      };
-
-      const cleanedFounderSection = {
-        section_title: founderSection.section_title,
-        section_subtitle: founderSection.section_subtitle,
-        intro_description: stripApiBaseFromHtml(
-          founderSection.intro_description || "",
-        ),
-        point_left: stripApiBaseFromHtml(founderSection.point_left || ""),
-        point_right: stripApiBaseFromHtml(founderSection.point_right || ""),
-        left_bottom_description: stripApiBaseFromHtml(
-          founderSection.left_bottom_description || "",
-        ),
-        right_bottom_description: stripApiBaseFromHtml(
-          founderSection.right_bottom_description || "",
-        ),
-        bottom_center_description: stripApiBaseFromHtml(
-          founderSection.bottom_center_description || "",
-        ),
-        final_description: stripApiBaseFromHtml(
-          founderSection.final_description || "",
-        ),
-        section_image: founderSection.section_image,
-        button_text: founderSection.button_text,
-        button_url: founderSection.button_url,
-      };
-
       await aboutPageService.saveAboutPage({
         about_page_banner: pageBanner,
         about_hero_section: {
@@ -404,30 +259,35 @@ const AboutUs = () => {
             aboutHero.about_description || "",
           ),
         },
-        about_intro_section: cleanedAboutIntro,
-        about_commitment_section: {
-          ...commitmentSection,
-          left_description: stripApiBaseFromHtml(
-            commitmentSection.left_description || "",
+        about_message_bigfoot_section: {
+          section_image: messageFromBigfootSection.section_image,
+          section_title: stripApiBaseFromHtml(
+            messageFromBigfootSection.section_title || "",
           ),
-          right_description: stripApiBaseFromHtml(
-            commitmentSection.right_description || "",
+          description_1: stripApiBaseFromHtml(
+            messageFromBigfootSection.description_1 || "",
           ),
-          bottom_description: stripApiBaseFromHtml(
-            commitmentSection.bottom_description || "",
+          description_2: stripApiBaseFromHtml(
+            messageFromBigfootSection.description_2 || "",
           ),
-          card_1_description: stripApiBaseFromHtml(
-            commitmentSection.card_1_description || "",
+          description_3: stripApiBaseFromHtml(
+            messageFromBigfootSection.description_3 || "",
           ),
-          card_2_description: stripApiBaseFromHtml(
-            commitmentSection.card_2_description || "",
+          description_4: stripApiBaseFromHtml(
+            messageFromBigfootSection.description_4 || "",
           ),
-          card_3_description: stripApiBaseFromHtml(
-            commitmentSection.card_3_description || "",
+          description_5: stripApiBaseFromHtml(
+            messageFromBigfootSection.description_5 || "",
+          ),
+          description_6: stripApiBaseFromHtml(
+            messageFromBigfootSection.description_6 || "",
+          ),
+          description_7: stripApiBaseFromHtml(
+            messageFromBigfootSection.description_7 || "",
           ),
         },
-        about_founder_section: cleanedFounderSection,
       });
+
       setAlert({
         show: true,
         type: "success",
@@ -528,9 +388,9 @@ const AboutUs = () => {
         </div>
       </div>
 
-      {/* SECTION 2 — ABOUT INTRO SECTION */}
+      {/* SECTION 2 — MESSAGE FROM BIGFOOT */}
       <div className={styles.sectionCard}>
-        <h3>Section 2 — About Intro</h3>
+        <h3>Section 2 — Message From Bigfoot</h3>
 
         <div className={styles.grid}>
           {/* LEFT IMAGE */}
@@ -541,12 +401,12 @@ const AboutUs = () => {
               type="file"
               accept="image/*"
               onChange={async (e) => {
-                const file = e.target.files[0];
+                const file = e.target.files?.[0];
                 if (!file) return;
 
                 const preview = URL.createObjectURL(file);
 
-                setAboutIntro((prev) => ({
+                setMessageFromBigfootSection((prev) => ({
                   ...prev,
                   section_image_preview: preview,
                 }));
@@ -554,7 +414,7 @@ const AboutUs = () => {
                 try {
                   const uploadedPath = await uploadService.uploadImage(file);
 
-                  setAboutIntro((prev) => ({
+                  setMessageFromBigfootSection((prev) => ({
                     ...prev,
                     section_image: uploadedPath,
                     section_image_preview: uploadedPath,
@@ -570,15 +430,17 @@ const AboutUs = () => {
               }}
             />
 
-            {aboutIntro.section_image_preview && (
+            {messageFromBigfootSection.section_image_preview && (
               <div className={styles.preview}>
                 <img
                   src={
-                    aboutIntro.section_image_preview.startsWith("/uploads")
-                      ? `${API_BASE}${aboutIntro.section_image_preview}`
-                      : aboutIntro.section_image_preview
+                    messageFromBigfootSection.section_image_preview.startsWith(
+                      "/uploads",
+                    )
+                      ? `${API_BASE}${messageFromBigfootSection.section_image_preview}`
+                      : messageFromBigfootSection.section_image_preview
                   }
-                  alt="About intro preview"
+                  alt="Message from Bigfoot preview"
                 />
               </div>
             )}
@@ -591,9 +453,9 @@ const AboutUs = () => {
 
               <ReactQuill
                 theme="snow"
-                value={aboutIntro.section_title}
+                value={messageFromBigfootSection.section_title}
                 onChange={(value) =>
-                  setAboutIntro((prev) => ({
+                  setMessageFromBigfootSection((prev) => ({
                     ...prev,
                     section_title: value,
                   }))
@@ -604,475 +466,137 @@ const AboutUs = () => {
             </div>
 
             <div className={styles.formGroup}>
-              <label>Section Description</label>
-
+              <label>Description 1</label>
               <ReactQuill
-                ref={aboutIntroDescriptionRef}
-                theme="snow"
-                value={addApiBaseToHtmlImages(aboutIntro.section_description)}
-                onChange={(value) =>
-                  setAboutIntro((prev) => ({
-                    ...prev,
-                    section_description: stripApiBaseFromHtml(value),
-                  }))
-                }
-                formats={quillFormats}
-                modules={aboutIntroDescriptionModules}
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* SECTION 3 — OUR FOCUS & COMMITMENT */}
-      <div className={styles.sectionCard}>
-        <h3>Section 3 — Our Focus & Commitment</h3>
-
-        <div className={`${styles.formGroup} ${styles.titleEditor}`}>
-          <label>Section Title</label>
-
-          <ReactQuill
-            theme="snow"
-            value={commitmentSection.section_title}
-            onChange={(value) =>
-              setCommitmentSection((prev) => ({
-                ...prev,
-                section_title: value,
-              }))
-            }
-            formats={quillFormats}
-            modules={quillTitleModules}
-          />
-        </div>
-
-        <div className={styles.grid}>
-          <div>
-            <div className={styles.formGroup}>
-              <label>Left Description</label>
-              <ReactQuill
-                ref={commitmentLeftDescriptionRef}
+                ref={bigfootDescription1Ref}
                 theme="snow"
                 value={addApiBaseToHtmlImages(
-                  commitmentSection.left_description,
+                  messageFromBigfootSection.description_1,
                 )}
                 onChange={(value) =>
-                  setCommitmentSection((prev) => ({
+                  setMessageFromBigfootSection((prev) => ({
                     ...prev,
-                    left_description: stripApiBaseFromHtml(value),
+                    description_1: stripApiBaseFromHtml(value),
                   }))
                 }
                 formats={quillFormats}
-                modules={commitmentLeftDescriptionModules}
+                modules={bigfootDescription1Modules}
               />
             </div>
-          </div>
 
-          <div>
             <div className={styles.formGroup}>
-              <label>Right Description</label>
+              <label>Description 2</label>
               <ReactQuill
-                ref={commitmentRightDescriptionRef}
+                ref={bigfootDescription2Ref}
                 theme="snow"
                 value={addApiBaseToHtmlImages(
-                  commitmentSection.right_description,
+                  messageFromBigfootSection.description_2,
                 )}
                 onChange={(value) =>
-                  setCommitmentSection((prev) => ({
+                  setMessageFromBigfootSection((prev) => ({
                     ...prev,
-                    right_description: stripApiBaseFromHtml(value),
+                    description_2: stripApiBaseFromHtml(value),
                   }))
                 }
                 formats={quillFormats}
-                modules={commitmentRightDescriptionModules}
-              />
-            </div>
-          </div>
-        </div>
-
-        <div className={styles.formGroup}>
-          <label>Bottom Description</label>
-          <ReactQuill
-            ref={commitmentBottomDescriptionRef}
-            theme="snow"
-            value={addApiBaseToHtmlImages(commitmentSection.bottom_description)}
-            onChange={(value) =>
-              setCommitmentSection((prev) => ({
-                ...prev,
-                bottom_description: stripApiBaseFromHtml(value),
-              }))
-            }
-            formats={quillFormats}
-            modules={commitmentBottomDescriptionModules}
-          />
-        </div>
-
-        <div className={styles.cardsGrid}>
-          <div className={styles.miniCard}>
-            <div className={`${styles.formGroup} ${styles.titleEditor}`}>
-              <label>Card 1 Title</label>
-
-              <ReactQuill
-                theme="snow"
-                value={commitmentSection.card_1_title}
-                onChange={(value) =>
-                  setCommitmentSection((prev) => ({
-                    ...prev,
-                    card_1_title: value,
-                  }))
-                }
-                formats={quillFormats}
-                modules={quillTitleModules}
+                modules={bigfootDescription2Modules}
               />
             </div>
 
             <div className={styles.formGroup}>
-              <label>Card 1 Description</label>
+              <label>Description 3</label>
               <ReactQuill
-                ref={commitmentCard1DescriptionRef}
+                ref={bigfootDescription3Ref}
                 theme="snow"
                 value={addApiBaseToHtmlImages(
-                  commitmentSection.card_1_description,
+                  messageFromBigfootSection.description_3,
                 )}
                 onChange={(value) =>
-                  setCommitmentSection((prev) => ({
+                  setMessageFromBigfootSection((prev) => ({
                     ...prev,
-                    card_1_description: stripApiBaseFromHtml(value),
+                    description_3: stripApiBaseFromHtml(value),
                   }))
                 }
                 formats={quillFormats}
-                modules={commitmentCard1DescriptionModules}
-              />
-            </div>
-          </div>
-
-          <div className={styles.miniCard}>
-            <div className={`${styles.formGroup} ${styles.titleEditor}`}>
-              <label>Card 2 Title</label>
-
-              <ReactQuill
-                theme="snow"
-                value={commitmentSection.card_2_title}
-                onChange={(value) =>
-                  setCommitmentSection((prev) => ({
-                    ...prev,
-                    card_2_title: value,
-                  }))
-                }
-                formats={quillFormats}
-                modules={quillTitleModules}
+                modules={bigfootDescription3Modules}
               />
             </div>
 
             <div className={styles.formGroup}>
-              <label>Card 2 Description</label>
+              <label>Description 4</label>
               <ReactQuill
-                ref={commitmentCard2DescriptionRef}
+                ref={bigfootDescription4Ref}
                 theme="snow"
                 value={addApiBaseToHtmlImages(
-                  commitmentSection.card_2_description,
+                  messageFromBigfootSection.description_4,
                 )}
                 onChange={(value) =>
-                  setCommitmentSection((prev) => ({
+                  setMessageFromBigfootSection((prev) => ({
                     ...prev,
-                    card_2_description: stripApiBaseFromHtml(value),
+                    description_4: stripApiBaseFromHtml(value),
                   }))
                 }
                 formats={quillFormats}
-                modules={commitmentCard2DescriptionModules}
-              />
-            </div>
-          </div>
-
-          <div className={styles.miniCard}>
-            <div className={`${styles.formGroup} ${styles.titleEditor}`}>
-              <label>Card 3 Title</label>
-
-              <ReactQuill
-                theme="snow"
-                value={commitmentSection.card_3_title}
-                onChange={(value) =>
-                  setCommitmentSection((prev) => ({
-                    ...prev,
-                    card_3_title: value,
-                  }))
-                }
-                formats={quillFormats}
-                modules={quillTitleModules}
+                modules={bigfootDescription4Modules}
               />
             </div>
 
             <div className={styles.formGroup}>
-              <label>Card 3 Description</label>
+              <label>Description 5</label>
               <ReactQuill
-                ref={commitmentCard3DescriptionRef}
+                ref={bigfootDescription5Ref}
                 theme="snow"
                 value={addApiBaseToHtmlImages(
-                  commitmentSection.card_3_description,
+                  messageFromBigfootSection.description_5,
                 )}
                 onChange={(value) =>
-                  setCommitmentSection((prev) => ({
+                  setMessageFromBigfootSection((prev) => ({
                     ...prev,
-                    card_3_description: stripApiBaseFromHtml(value),
+                    description_5: stripApiBaseFromHtml(value),
                   }))
                 }
                 formats={quillFormats}
-                modules={commitmentCard3DescriptionModules}
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* SECTION 4 — ABOUT FOUNDER */}
-      <div className={styles.sectionCard}>
-        <h3>Section 4 — About Founder</h3>
-
-        <div className={styles.grid}>
-          {/* LEFT CONTENT */}
-          <div>
-            <div className={`${styles.formGroup} ${styles.titleEditor}`}>
-              <label>Section Title</label>
-
-              <ReactQuill
-                theme="snow"
-                value={founderSection.section_title}
-                onChange={(value) =>
-                  setFounderSection((prev) => ({
-                    ...prev,
-                    section_title: value,
-                  }))
-                }
-                formats={quillFormats}
-                modules={quillTitleModules}
+                modules={bigfootDescription5Modules}
               />
             </div>
 
             <div className={styles.formGroup}>
-              <label>Subtitle</label>
-              <input
-                type="text"
-                placeholder="The wizard behind the curtain"
-                value={founderSection.section_subtitle}
-                onChange={(e) =>
-                  setFounderSection((prev) => ({
-                    ...prev,
-                    section_subtitle: e.target.value,
-                  }))
-                }
-              />
-            </div>
-
-            <div className={styles.formGroup}>
-              <label>Intro Description</label>
+              <label>Description 6</label>
               <ReactQuill
-                ref={founderIntroDescriptionRef}
-                theme="snow"
-                value={addApiBaseToHtmlImages(founderSection.intro_description)}
-                onChange={(value) =>
-                  setFounderSection((prev) => ({
-                    ...prev,
-                    intro_description: stripApiBaseFromHtml(value),
-                  }))
-                }
-                formats={quillFormats}
-                modules={founderIntroDescriptionModules}
-              />
-            </div>
-
-            <div className={styles.gridTwo}>
-              <div className={styles.formGroup}>
-                <label>Point Left</label>
-                <ReactQuill
-                  ref={founderPointLeftRef}
-                  theme="snow"
-                  value={addApiBaseToHtmlImages(founderSection.point_left)}
-                  onChange={(value) =>
-                    setFounderSection((prev) => ({
-                      ...prev,
-                      point_left: stripApiBaseFromHtml(value),
-                    }))
-                  }
-                  formats={quillFormats}
-                  modules={founderPointLeftModules}
-                />
-              </div>
-
-              <div className={styles.formGroup}>
-                <label>Point Right</label>
-                <ReactQuill
-                  ref={founderPointRightRef}
-                  theme="snow"
-                  value={addApiBaseToHtmlImages(founderSection.point_right)}
-                  onChange={(value) =>
-                    setFounderSection((prev) => ({
-                      ...prev,
-                      point_right: stripApiBaseFromHtml(value),
-                    }))
-                  }
-                  formats={quillFormats}
-                  modules={founderPointRightModules}
-                />
-              </div>
-            </div>
-
-            <div className={styles.gridTwo}>
-              <div className={styles.formGroup}>
-                <label>Left Bottom Description</label>
-                <ReactQuill
-                  ref={founderLeftBottomDescriptionRef}
-                  theme="snow"
-                  value={addApiBaseToHtmlImages(
-                    founderSection.left_bottom_description,
-                  )}
-                  onChange={(value) =>
-                    setFounderSection((prev) => ({
-                      ...prev,
-                      left_bottom_description: stripApiBaseFromHtml(value),
-                    }))
-                  }
-                  formats={quillFormats}
-                  modules={founderLeftBottomDescriptionModules}
-                />
-              </div>
-
-              <div className={styles.formGroup}>
-                <label>Right Bottom Description</label>
-                <ReactQuill
-                  ref={founderRightBottomDescriptionRef}
-                  theme="snow"
-                  value={addApiBaseToHtmlImages(
-                    founderSection.right_bottom_description,
-                  )}
-                  onChange={(value) =>
-                    setFounderSection((prev) => ({
-                      ...prev,
-                      right_bottom_description: stripApiBaseFromHtml(value),
-                    }))
-                  }
-                  formats={quillFormats}
-                  modules={founderRightBottomDescriptionModules}
-                />
-              </div>
-            </div>
-
-            <div className={styles.formGroup}>
-              <label>Bottom Center Description</label>
-              <ReactQuill
-                ref={founderBottomCenterDescriptionRef}
+                ref={bigfootDescription6Ref}
                 theme="snow"
                 value={addApiBaseToHtmlImages(
-                  founderSection.bottom_center_description,
+                  messageFromBigfootSection.description_6,
                 )}
                 onChange={(value) =>
-                  setFounderSection((prev) => ({
+                  setMessageFromBigfootSection((prev) => ({
                     ...prev,
-                    bottom_center_description: stripApiBaseFromHtml(value),
+                    description_6: stripApiBaseFromHtml(value),
                   }))
                 }
                 formats={quillFormats}
-                modules={founderBottomCenterDescriptionModules}
+                modules={bigfootDescription6Modules}
               />
             </div>
 
             <div className={styles.formGroup}>
-              <label>Final Description</label>
+              <label>Description 7</label>
               <ReactQuill
-                ref={founderFinalDescriptionRef}
+                ref={bigfootDescription7Ref}
                 theme="snow"
-                value={addApiBaseToHtmlImages(founderSection.final_description)}
+                value={addApiBaseToHtmlImages(
+                  messageFromBigfootSection.description_7,
+                )}
                 onChange={(value) =>
-                  setFounderSection((prev) => ({
+                  setMessageFromBigfootSection((prev) => ({
                     ...prev,
-                    final_description: stripApiBaseFromHtml(value),
+                    description_7: stripApiBaseFromHtml(value),
                   }))
                 }
                 formats={quillFormats}
-                modules={founderFinalDescriptionModules}
+                modules={bigfootDescription7Modules}
               />
             </div>
-
-            <div className={styles.gridTwo}>
-              <div className={styles.formGroup}>
-                <label>Button Text</label>
-                <input
-                  type="text"
-                  placeholder="Let's Connect!"
-                  value={founderSection.button_text}
-                  onChange={(e) =>
-                    setFounderSection((prev) => ({
-                      ...prev,
-                      button_text: e.target.value,
-                    }))
-                  }
-                />
-              </div>
-
-              <div className={styles.formGroup}>
-                <label>Button URL</label>
-                <input
-                  type="text"
-                  placeholder="/contact or https://example.com"
-                  value={founderSection.button_url}
-                  onChange={(e) =>
-                    setFounderSection((prev) => ({
-                      ...prev,
-                      button_url: e.target.value,
-                    }))
-                  }
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* RIGHT IMAGE */}
-          <div className={styles.imageBox}>
-            <label>Founder Image</label>
-
-            <input
-              type="file"
-              accept="image/*"
-              onChange={async (e) => {
-                const file = e.target.files[0];
-                if (!file) return;
-
-                const preview = URL.createObjectURL(file);
-
-                setFounderSection((prev) => ({
-                  ...prev,
-                  section_image_preview: preview,
-                }));
-
-                try {
-                  const uploadedPath = await uploadService.uploadImage(file);
-
-                  setFounderSection((prev) => ({
-                    ...prev,
-                    section_image: uploadedPath,
-                    section_image_preview: uploadedPath,
-                  }));
-                } catch (error) {
-                  console.error("Founder image upload failed:", error);
-                  setAlert({
-                    show: true,
-                    type: "error",
-                    message: "Failed to upload founder image",
-                  });
-                }
-              }}
-            />
-
-            {founderSection.section_image_preview && (
-              <div className={styles.preview}>
-                <img
-                  src={
-                    founderSection.section_image_preview.startsWith("/uploads")
-                      ? `${API_BASE}${founderSection.section_image_preview}`
-                      : founderSection.section_image_preview
-                  }
-                  alt="Founder preview"
-                />
-              </div>
-            )}
           </div>
         </div>
       </div>
