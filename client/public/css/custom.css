@@ -887,10 +887,9 @@ section.about-really-section .heading-wrapper {
 }
 .nerds-behind-the-legend .ryt-content-td .disp-blk .white-box {
     background: #F1F1F1;
-    gap: 0;
 }
-.why-chooli-exists .ryt-content-td .disp-blk .white-box {
-    gap: 0;
+.why-chooli-exists .ryt-content-td .disp-blk .white-box p.disc, .nerds-behind-the-legend .ryt-content-td .disp-blk .white-box p.disc {
+        margin-bottom: 0;
 }
 section.nerds-behind-the-legend .heading-wrapper .disp-blk.disc p, section.why-chooli-exists .heading-wrapper .disp-blk.disc p {
     margin-bottom: 20px;
@@ -916,6 +915,25 @@ section.nerds-behind-the-legend .heading-wrapper .disp-blk.disc, section.why-cho
 section.giving-back-section {
     padding-bottom: 0;
 }
+section.inner-page-banner-title::before {
+    height: 150px;
+    background: linear-gradient(360deg, #FFFFFF 0%, rgba(255, 255, 255, 0.2) 40%, rgba(255, 255, 255, 0) 100%);
+}
+.inner-page-banner-title + main section:first-child {
+    background: transparent;
+    margin-top: -200px;
+    z-index: 9;
+    padding-top: 0;
+}
+.inner-page-banner-title .big-foot-logo {
+    bottom: 15%;
+}
+
+
+
+
+
+
 
 /*==================----------------Resposnive-start-here---------------------=====================*/
 
@@ -1440,10 +1458,19 @@ section.how-itworks-section .heading-wrapper {
 section.about-really-section .heading-wrapper {
     margin: 0 auto 40px;
 }
-
-
-
-
+.inner-page-banner-title .big-foot-logo img {
+    max-width: 60px;
+}
+.inner-page-banner-title + main section:first-child .heading-wrapper {
+    padding: 0 80px;
+}
+.inner-page-banner-title .big-foot-logo {
+    bottom: 25%;
+    left: 2%;
+}
+.inner-page-banner-title + main section:first-child {
+    margin-top: -160px;
+}
 }
 
 @media (max-width:767px){
@@ -1578,8 +1605,13 @@ section.site-map-col {
     left: 3%;
 }
 .site-main-banner .big-foot-logo img {
-    max-width: 70px;
+    max-width: 60px;
 }
+.left-content-td {
+    width: 100%;
+}
+
+
 }
 
 @media (max-width:575px){
@@ -1670,6 +1702,15 @@ section.site-map-col iframe {
 .site-main-banner .banner-content {
     padding: 0 40px;
 }
+.inner-page-banner-title .big-foot-logo {
+    bottom: 25%;
+}
+.site-main-banner .big-foot-logo img {
+    max-width: 50px;
+}
+.inner-page-banner-title + main section:first-child {
+    margin-top: -200px;
+}
 }
 
 @media (max-width:480px){
@@ -1680,7 +1721,7 @@ section.site-map-col iframe {
     .banner-dis { width: 90%; padding: 15px; }
     .site-main-banner { padding: 180px 0 190px; }
     .banner-content .banner-dis p { font-size: 16px; line-height: 26px; }
-    h2.sub-h2, .sub-h2 h2 { font-size: 30px; line-height: 36px; }
+    h2.sub-h2, .sub-h2 h2 { font-size: 28px; line-height: 34px; }
     .contact-strip-blk-grid .left-content h4 { font-size: 22px; line-height: 26px; }
     .contact-strip-blk-grid .ryt-content .contact-btn { width: 100%; }
     .contact-btn span.btn-text span.call-text { font-size: 16px; width: auto !important; word-break: break-all; }
@@ -1766,7 +1807,18 @@ form.main-form-register, .admin-main-form-login form.main-login-form {
 .site-main-banner .banner-content {
     padding: 0px 20px;
 }
+.inner-page-banner-title + main section:first-child .heading-wrapper {
+    padding: 0 60px;
 }
+.inner-page-banner-title + main section:first-child {
+    margin-top: -170px;
+}
+.inner-page-banner-title .big-foot-logo {
+    bottom: 20%;
+}
+}
+
+
 
 @media (max-width:370px){
     .banner-content h1 { font-size: 30px; line-height: 38px; }
