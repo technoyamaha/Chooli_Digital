@@ -912,16 +912,13 @@ section.nerds-behind-the-legend .heading-wrapper .disp-blk.disc, section.why-cho
 .what-we-do-actully-section .what-we-do-inner {
     gap: 30px;
 }
-section.giving-back-section {
-    padding-bottom: 0;
-}
 section.inner-page-banner-title::before {
     height: 150px;
     background: linear-gradient(360deg, #FFFFFF 0%, rgba(255, 255, 255, 0.2) 40%, rgba(255, 255, 255, 0) 100%);
 }
 .inner-page-banner-title + main section:first-child {
     background: transparent;
-    margin-top: -200px;
+    margin-top: -100px;
     z-index: 9;
     padding-top: 0;
 }
@@ -1461,7 +1458,7 @@ section.about-really-section .heading-wrapper {
 .inner-page-banner-title .big-foot-logo img {
     max-width: 60px;
 }
-.inner-page-banner-title + main section:first-child .heading-wrapper {
+.inner-page-banner-title + main section:first-child .heading-wrapper, .inner-page-banner-title + main section:first-child .top-heading {
     padding: 0 80px;
 }
 .inner-page-banner-title .big-foot-logo {
@@ -1469,7 +1466,7 @@ section.about-really-section .heading-wrapper {
     left: 2%;
 }
 .inner-page-banner-title + main section:first-child {
-    margin-top: -160px;
+    margin-top: -100px;
 }
 }
 
@@ -1708,9 +1705,6 @@ section.site-map-col iframe {
 .site-main-banner .big-foot-logo img {
     max-width: 50px;
 }
-.inner-page-banner-title + main section:first-child {
-    margin-top: -200px;
-}
 }
 
 @media (max-width:480px){
@@ -1807,11 +1801,8 @@ form.main-form-register, .admin-main-form-login form.main-login-form {
 .site-main-banner .banner-content {
     padding: 0px 20px;
 }
-.inner-page-banner-title + main section:first-child .heading-wrapper {
+.inner-page-banner-title + main section:first-child .heading-wrapper, .inner-page-banner-title + main section:first-child .top-heading {
     padding: 0 60px;
-}
-.inner-page-banner-title + main section:first-child {
-    margin-top: -170px;
 }
 .inner-page-banner-title .big-foot-logo {
     bottom: 20%;
