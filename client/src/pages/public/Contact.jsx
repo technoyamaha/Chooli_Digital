@@ -136,7 +136,7 @@ function Contact() {
           <div className="form-main-ryt">
             <form className="contact-from-main" onSubmit={handleSubmit}>
               <div className="form-group">
-                <img src="/chooli/images/user.svg" alt="icon" />
+                <img src="/images/user.svg" alt="icon" />
                 <input 
                   type="text" 
                   name="name"
@@ -148,7 +148,7 @@ function Contact() {
               </div>
 
               <div className="form-group">
-                <img src="/chooli/images/email.svg" alt="icon" />
+                <img src="/images/email.svg" alt="icon" />
                 <input 
                   type="email" 
                   name="email"
@@ -160,7 +160,7 @@ function Contact() {
               </div>
 
               <div className="form-group">
-                <img src="/chooli/images/edit.svg" alt="icon" />
+                <img src="/images/edit.svg" alt="icon" />
                 <textarea 
                   name="message"
                   placeholder="How can we help you?" 
