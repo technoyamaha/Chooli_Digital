@@ -89,6 +89,47 @@ const AboutUs = () => {
     bottom_description: "",
   });
 
+  // Section 6 — Why Businesses Work With Chooli
+  const [
+    whyBusinessesWorkWithChooliSection,
+    setWhyBusinessesWorkWithChooliSection,
+  ] = useState({
+    section_title: "",
+    description_1: "",
+    description_2: "",
+    description_3: "",
+    bullet_box_title: "",
+    bullet_points: "",
+    bottom_description: "",
+    section_image: "",
+    section_image_preview: "",
+  });
+
+  // Section 7 — A Different Kind of Agency
+  const [differentKindOfAgencySection, setDifferentKindOfAgencySection] =
+    useState({
+      section_title: "",
+      description_1: "",
+      description_2: "",
+      description_3: "",
+      description_4: "",
+      description_5: "",
+      description_6: "",
+    });
+
+  // Section 8 — Ready to Work With a Legend
+  const [readyToWorkWithLegendSection, setReadyToWorkWithLegendSection] =
+    useState({
+      section_image: "",
+      section_image_preview: "",
+      section_title: "",
+      description_1: "",
+      description_2: "",
+      description_3: "",
+      description_4: "",
+      description_5: "",
+    });
+
   // Refs for editors
   const aboutHeroDescriptionRef = useRef(null);
   const bigfootDescription1Ref = useRef(null);
@@ -119,6 +160,25 @@ const AboutUs = () => {
   const whatWeActuallyDoCard3DescriptionRef = useRef(null);
   const whatWeActuallyDoCard4DescriptionRef = useRef(null);
   const whatWeActuallyDoBottomDescriptionRef = useRef(null);
+
+  const whyBusinessesDescription1Ref = useRef(null);
+  const whyBusinessesDescription2Ref = useRef(null);
+  const whyBusinessesDescription3Ref = useRef(null);
+  const whyBusinessesBulletPointsRef = useRef(null);
+  const whyBusinessesBottomDescriptionRef = useRef(null);
+
+  const differentKindDescription1Ref = useRef(null);
+  const differentKindDescription2Ref = useRef(null);
+  const differentKindDescription3Ref = useRef(null);
+  const differentKindDescription4Ref = useRef(null);
+  const differentKindDescription5Ref = useRef(null);
+  const differentKindDescription6Ref = useRef(null);
+
+  const readyLegendDescription1Ref = useRef(null);
+  const readyLegendDescription2Ref = useRef(null);
+  const readyLegendDescription3Ref = useRef(null);
+  const readyLegendDescription4Ref = useRef(null);
+  const readyLegendDescription5Ref = useRef(null);
 
   const handleQuillImageUpload = async (editorRef) => {
     const input = document.createElement("input");
@@ -334,6 +394,86 @@ const AboutUs = () => {
     [],
   );
 
+  const whyBusinessesDescription1Modules = useMemo(
+    () => getQuillModules(whyBusinessesDescription1Ref),
+    [],
+  );
+
+  const whyBusinessesDescription2Modules = useMemo(
+    () => getQuillModules(whyBusinessesDescription2Ref),
+    [],
+  );
+
+  const whyBusinessesDescription3Modules = useMemo(
+    () => getQuillModules(whyBusinessesDescription3Ref),
+    [],
+  );
+
+  const whyBusinessesBulletPointsModules = useMemo(
+    () => getQuillModules(whyBusinessesBulletPointsRef),
+    [],
+  );
+
+  const whyBusinessesBottomDescriptionModules = useMemo(
+    () => getQuillModules(whyBusinessesBottomDescriptionRef),
+    [],
+  );
+
+  const differentKindDescription1Modules = useMemo(
+    () => getQuillModules(differentKindDescription1Ref),
+    [],
+  );
+
+  const differentKindDescription2Modules = useMemo(
+    () => getQuillModules(differentKindDescription2Ref),
+    [],
+  );
+
+  const differentKindDescription3Modules = useMemo(
+    () => getQuillModules(differentKindDescription3Ref),
+    [],
+  );
+
+  const differentKindDescription4Modules = useMemo(
+    () => getQuillModules(differentKindDescription4Ref),
+    [],
+  );
+
+  const differentKindDescription5Modules = useMemo(
+    () => getQuillModules(differentKindDescription5Ref),
+    [],
+  );
+
+  const differentKindDescription6Modules = useMemo(
+    () => getQuillModules(differentKindDescription6Ref),
+    [],
+  );
+
+  const readyLegendDescription1Modules = useMemo(
+    () => getQuillModules(readyLegendDescription1Ref),
+    [],
+  );
+
+  const readyLegendDescription2Modules = useMemo(
+    () => getQuillModules(readyLegendDescription2Ref),
+    [],
+  );
+
+  const readyLegendDescription3Modules = useMemo(
+    () => getQuillModules(readyLegendDescription3Ref),
+    [],
+  );
+
+  const readyLegendDescription4Modules = useMemo(
+    () => getQuillModules(readyLegendDescription4Ref),
+    [],
+  );
+
+  const readyLegendDescription5Modules = useMemo(
+    () => getQuillModules(readyLegendDescription5Ref),
+    [],
+  );
+
   useEffect(() => {
     fetchAboutPage();
   }, []);
@@ -450,6 +590,63 @@ const AboutUs = () => {
         setWhatWeActuallyDoSection((prev) => ({
           ...prev,
           ...fields,
+        }));
+      }
+
+      // Section 6 — Why Businesses Work With Chooli
+      const whyBusinessesWorkWithChooli = sections.find(
+        (s) =>
+          s.section_key === "about_why_businesses_work_with_chooli_section",
+      );
+
+      if (whyBusinessesWorkWithChooli) {
+        const fields = {};
+
+        whyBusinessesWorkWithChooli.fields.forEach((f) => {
+          fields[f.field_key] = f.field_value;
+        });
+
+        setWhyBusinessesWorkWithChooliSection((prev) => ({
+          ...prev,
+          ...fields,
+          section_image_preview: fields.section_image || "",
+        }));
+      }
+
+      // Section 7 — A Different Kind of Agency
+      const differentKindOfAgency = sections.find(
+        (s) => s.section_key === "about_different_kind_of_agency_section",
+      );
+
+      if (differentKindOfAgency) {
+        const fields = {};
+
+        differentKindOfAgency.fields.forEach((f) => {
+          fields[f.field_key] = f.field_value;
+        });
+
+        setDifferentKindOfAgencySection((prev) => ({
+          ...prev,
+          ...fields,
+        }));
+      }
+
+      // Section 8 — Ready to Work With a Legend
+      const readyToWorkWithLegend = sections.find(
+        (s) => s.section_key === "about_ready_to_work_with_legend_section",
+      );
+
+      if (readyToWorkWithLegend) {
+        const fields = {};
+
+        readyToWorkWithLegend.fields.forEach((f) => {
+          fields[f.field_key] = f.field_value;
+        });
+
+        setReadyToWorkWithLegendSection((prev) => ({
+          ...prev,
+          ...fields,
+          section_image_preview: fields.section_image || "",
         }));
       }
     } catch (error) {
@@ -589,6 +786,74 @@ const AboutUs = () => {
           ),
           bottom_description: stripApiBaseFromHtml(
             whatWeActuallyDoSection.bottom_description || "",
+          ),
+        },
+        about_why_businesses_work_with_chooli_section: {
+          section_title: stripApiBaseFromHtml(
+            whyBusinessesWorkWithChooliSection.section_title || "",
+          ),
+          description_1: stripApiBaseFromHtml(
+            whyBusinessesWorkWithChooliSection.description_1 || "",
+          ),
+          description_2: stripApiBaseFromHtml(
+            whyBusinessesWorkWithChooliSection.description_2 || "",
+          ),
+          description_3: stripApiBaseFromHtml(
+            whyBusinessesWorkWithChooliSection.description_3 || "",
+          ),
+          bullet_box_title: stripApiBaseFromHtml(
+            whyBusinessesWorkWithChooliSection.bullet_box_title || "",
+          ),
+          bullet_points: stripApiBaseFromHtml(
+            whyBusinessesWorkWithChooliSection.bullet_points || "",
+          ),
+          bottom_description: stripApiBaseFromHtml(
+            whyBusinessesWorkWithChooliSection.bottom_description || "",
+          ),
+          section_image: whyBusinessesWorkWithChooliSection.section_image,
+        },
+        about_different_kind_of_agency_section: {
+          section_title: stripApiBaseFromHtml(
+            differentKindOfAgencySection.section_title || "",
+          ),
+          description_1: stripApiBaseFromHtml(
+            differentKindOfAgencySection.description_1 || "",
+          ),
+          description_2: stripApiBaseFromHtml(
+            differentKindOfAgencySection.description_2 || "",
+          ),
+          description_3: stripApiBaseFromHtml(
+            differentKindOfAgencySection.description_3 || "",
+          ),
+          description_4: stripApiBaseFromHtml(
+            differentKindOfAgencySection.description_4 || "",
+          ),
+          description_5: stripApiBaseFromHtml(
+            differentKindOfAgencySection.description_5 || "",
+          ),
+          description_6: stripApiBaseFromHtml(
+            differentKindOfAgencySection.description_6 || "",
+          ),
+        },
+        about_ready_to_work_with_legend_section: {
+          section_image: readyToWorkWithLegendSection.section_image,
+          section_title: stripApiBaseFromHtml(
+            readyToWorkWithLegendSection.section_title || "",
+          ),
+          description_1: stripApiBaseFromHtml(
+            readyToWorkWithLegendSection.description_1 || "",
+          ),
+          description_2: stripApiBaseFromHtml(
+            readyToWorkWithLegendSection.description_2 || "",
+          ),
+          description_3: stripApiBaseFromHtml(
+            readyToWorkWithLegendSection.description_3 || "",
+          ),
+          description_4: stripApiBaseFromHtml(
+            readyToWorkWithLegendSection.description_4 || "",
+          ),
+          description_5: stripApiBaseFromHtml(
+            readyToWorkWithLegendSection.description_5 || "",
           ),
         },
       });
@@ -1593,6 +1858,526 @@ const AboutUs = () => {
             formats={quillFormats}
             modules={whatWeActuallyDoBottomDescriptionModules}
           />
+        </div>
+      </div>
+
+      {/* SECTION 6 — WHY BUSINESSES WORK WITH CHOOLI */}
+      <div className={styles.sectionCard}>
+        <h3>Section 6 — Why Businesses Work With Chooli</h3>
+
+        <div className={styles.grid}>
+          {/* LEFT CONTENT */}
+          <div>
+            <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+              <label>Section Title</label>
+
+              <ReactQuill
+                theme="snow"
+                value={whyBusinessesWorkWithChooliSection.section_title}
+                onChange={(value) =>
+                  setWhyBusinessesWorkWithChooliSection((prev) => ({
+                    ...prev,
+                    section_title: value,
+                  }))
+                }
+                formats={quillFormats}
+                modules={quillTitleModules}
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Description 1</label>
+
+              <ReactQuill
+                ref={whyBusinessesDescription1Ref}
+                theme="snow"
+                value={addApiBaseToHtmlImages(
+                  whyBusinessesWorkWithChooliSection.description_1,
+                )}
+                onChange={(value) =>
+                  setWhyBusinessesWorkWithChooliSection((prev) => ({
+                    ...prev,
+                    description_1: stripApiBaseFromHtml(value),
+                  }))
+                }
+                formats={quillFormats}
+                modules={whyBusinessesDescription1Modules}
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Description 2</label>
+
+              <ReactQuill
+                ref={whyBusinessesDescription2Ref}
+                theme="snow"
+                value={addApiBaseToHtmlImages(
+                  whyBusinessesWorkWithChooliSection.description_2,
+                )}
+                onChange={(value) =>
+                  setWhyBusinessesWorkWithChooliSection((prev) => ({
+                    ...prev,
+                    description_2: stripApiBaseFromHtml(value),
+                  }))
+                }
+                formats={quillFormats}
+                modules={whyBusinessesDescription2Modules}
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Description 3</label>
+
+              <ReactQuill
+                ref={whyBusinessesDescription3Ref}
+                theme="snow"
+                value={addApiBaseToHtmlImages(
+                  whyBusinessesWorkWithChooliSection.description_3,
+                )}
+                onChange={(value) =>
+                  setWhyBusinessesWorkWithChooliSection((prev) => ({
+                    ...prev,
+                    description_3: stripApiBaseFromHtml(value),
+                  }))
+                }
+                formats={quillFormats}
+                modules={whyBusinessesDescription3Modules}
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Bullet Box Title</label>
+
+              <input
+                type="text"
+                placeholder="Businesses choose Chooli because they want:"
+                value={whyBusinessesWorkWithChooliSection.bullet_box_title}
+                onChange={(e) =>
+                  setWhyBusinessesWorkWithChooliSection((prev) => ({
+                    ...prev,
+                    bullet_box_title: e.target.value,
+                  }))
+                }
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Bullet Points</label>
+
+              <ReactQuill
+                ref={whyBusinessesBulletPointsRef}
+                theme="snow"
+                value={addApiBaseToHtmlImages(
+                  whyBusinessesWorkWithChooliSection.bullet_points,
+                )}
+                onChange={(value) =>
+                  setWhyBusinessesWorkWithChooliSection((prev) => ({
+                    ...prev,
+                    bullet_points: stripApiBaseFromHtml(value),
+                  }))
+                }
+                formats={quillFormats}
+                modules={whyBusinessesBulletPointsModules}
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Bottom Description</label>
+
+              <ReactQuill
+                ref={whyBusinessesBottomDescriptionRef}
+                theme="snow"
+                value={addApiBaseToHtmlImages(
+                  whyBusinessesWorkWithChooliSection.bottom_description,
+                )}
+                onChange={(value) =>
+                  setWhyBusinessesWorkWithChooliSection((prev) => ({
+                    ...prev,
+                    bottom_description: stripApiBaseFromHtml(value),
+                  }))
+                }
+                formats={quillFormats}
+                modules={whyBusinessesBottomDescriptionModules}
+              />
+            </div>
+          </div>
+
+          {/* RIGHT IMAGE */}
+          <div className={styles.imageBox}>
+            <label>Section Image</label>
+
+            <input
+              type="file"
+              accept="image/*"
+              onChange={async (e) => {
+                const file = e.target.files?.[0];
+                if (!file) return;
+
+                const preview = URL.createObjectURL(file);
+
+                setWhyBusinessesWorkWithChooliSection((prev) => ({
+                  ...prev,
+                  section_image_preview: preview,
+                }));
+
+                try {
+                  const uploadedPath = await uploadService.uploadImage(file);
+
+                  setWhyBusinessesWorkWithChooliSection((prev) => ({
+                    ...prev,
+                    section_image: uploadedPath,
+                    section_image_preview: uploadedPath,
+                  }));
+                } catch (error) {
+                  console.error("Image upload failed:", error);
+                  setAlert({
+                    show: true,
+                    type: "error",
+                    message: "Failed to upload image",
+                  });
+                }
+              }}
+            />
+
+            {whyBusinessesWorkWithChooliSection.section_image_preview && (
+              <div className={styles.preview}>
+                <img
+                  src={
+                    whyBusinessesWorkWithChooliSection.section_image_preview.startsWith(
+                      "/uploads",
+                    )
+                      ? `${API_BASE}${whyBusinessesWorkWithChooliSection.section_image_preview}`
+                      : whyBusinessesWorkWithChooliSection.section_image_preview
+                  }
+                  alt="Why Businesses Work With Chooli preview"
+                />
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* SECTION 7 — A DIFFERENT KIND OF AGENCY */}
+      <div className={styles.sectionCard}>
+        <h3>Section 7 — A Different Kind of Agency</h3>
+
+        <div className={styles.formGroup}>
+          <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+            <label>Section Title</label>
+
+            <ReactQuill
+              theme="snow"
+              value={differentKindOfAgencySection.section_title}
+              onChange={(value) =>
+                setDifferentKindOfAgencySection((prev) => ({
+                  ...prev,
+                  section_title: value,
+                }))
+              }
+              formats={quillFormats}
+              modules={quillTitleModules}
+            />
+          </div>
+        </div>
+
+        <div className={styles.formGroup}>
+          <label>Description 1</label>
+
+          <ReactQuill
+            ref={differentKindDescription1Ref}
+            theme="snow"
+            value={addApiBaseToHtmlImages(
+              differentKindOfAgencySection.description_1,
+            )}
+            onChange={(value) =>
+              setDifferentKindOfAgencySection((prev) => ({
+                ...prev,
+                description_1: stripApiBaseFromHtml(value),
+              }))
+            }
+            formats={quillFormats}
+            modules={differentKindDescription1Modules}
+          />
+        </div>
+
+        <div className={styles.formGroup}>
+          <label>Description 2</label>
+
+          <ReactQuill
+            ref={differentKindDescription2Ref}
+            theme="snow"
+            value={addApiBaseToHtmlImages(
+              differentKindOfAgencySection.description_2,
+            )}
+            onChange={(value) =>
+              setDifferentKindOfAgencySection((prev) => ({
+                ...prev,
+                description_2: stripApiBaseFromHtml(value),
+              }))
+            }
+            formats={quillFormats}
+            modules={differentKindDescription2Modules}
+          />
+        </div>
+
+        <div className={styles.formGroup}>
+          <label>Description 3</label>
+
+          <ReactQuill
+            ref={differentKindDescription3Ref}
+            theme="snow"
+            value={addApiBaseToHtmlImages(
+              differentKindOfAgencySection.description_3,
+            )}
+            onChange={(value) =>
+              setDifferentKindOfAgencySection((prev) => ({
+                ...prev,
+                description_3: stripApiBaseFromHtml(value),
+              }))
+            }
+            formats={quillFormats}
+            modules={differentKindDescription3Modules}
+          />
+        </div>
+
+        <div className={styles.formGroup}>
+          <label>Description 4</label>
+
+          <ReactQuill
+            ref={differentKindDescription4Ref}
+            theme="snow"
+            value={addApiBaseToHtmlImages(
+              differentKindOfAgencySection.description_4,
+            )}
+            onChange={(value) =>
+              setDifferentKindOfAgencySection((prev) => ({
+                ...prev,
+                description_4: stripApiBaseFromHtml(value),
+              }))
+            }
+            formats={quillFormats}
+            modules={differentKindDescription4Modules}
+          />
+        </div>
+
+        <div className={styles.formGroup}>
+          <label>Description 5</label>
+
+          <ReactQuill
+            ref={differentKindDescription5Ref}
+            theme="snow"
+            value={addApiBaseToHtmlImages(
+              differentKindOfAgencySection.description_5,
+            )}
+            onChange={(value) =>
+              setDifferentKindOfAgencySection((prev) => ({
+                ...prev,
+                description_5: stripApiBaseFromHtml(value),
+              }))
+            }
+            formats={quillFormats}
+            modules={differentKindDescription5Modules}
+          />
+        </div>
+
+        <div className={styles.formGroup}>
+          <label>Description 6</label>
+
+          <ReactQuill
+            ref={differentKindDescription6Ref}
+            theme="snow"
+            value={addApiBaseToHtmlImages(
+              differentKindOfAgencySection.description_6,
+            )}
+            onChange={(value) =>
+              setDifferentKindOfAgencySection((prev) => ({
+                ...prev,
+                description_6: stripApiBaseFromHtml(value),
+              }))
+            }
+            formats={quillFormats}
+            modules={differentKindDescription6Modules}
+          />
+        </div>
+      </div>
+
+      {/* SECTION 8 — READY TO WORK WITH A LEGEND */}
+      <div className={styles.sectionCard}>
+        <h3>Section 8 — Ready to Work With a Legend</h3>
+
+        <div className={styles.grid}>
+          {/* LEFT IMAGE */}
+          <div className={styles.imageBox}>
+            <label>Section Image</label>
+
+            <input
+              type="file"
+              accept="image/*"
+              onChange={async (e) => {
+                const file = e.target.files?.[0];
+                if (!file) return;
+
+                const preview = URL.createObjectURL(file);
+
+                setReadyToWorkWithLegendSection((prev) => ({
+                  ...prev,
+                  section_image_preview: preview,
+                }));
+
+                try {
+                  const uploadedPath = await uploadService.uploadImage(file);
+
+                  setReadyToWorkWithLegendSection((prev) => ({
+                    ...prev,
+                    section_image: uploadedPath,
+                    section_image_preview: uploadedPath,
+                  }));
+                } catch (error) {
+                  console.error("Image upload failed:", error);
+                  setAlert({
+                    show: true,
+                    type: "error",
+                    message: "Failed to upload image",
+                  });
+                }
+              }}
+            />
+
+            {readyToWorkWithLegendSection.section_image_preview && (
+              <div className={styles.preview}>
+                <img
+                  src={
+                    readyToWorkWithLegendSection.section_image_preview.startsWith(
+                      "/uploads",
+                    )
+                      ? `${API_BASE}${readyToWorkWithLegendSection.section_image_preview}`
+                      : readyToWorkWithLegendSection.section_image_preview
+                  }
+                  alt="Ready to Work With a Legend preview"
+                />
+              </div>
+            )}
+          </div>
+
+          {/* RIGHT CONTENT */}
+          <div>
+            <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+              <label>Section Title</label>
+
+              <ReactQuill
+                theme="snow"
+                value={readyToWorkWithLegendSection.section_title}
+                onChange={(value) =>
+                  setReadyToWorkWithLegendSection((prev) => ({
+                    ...prev,
+                    section_title: value,
+                  }))
+                }
+                formats={quillFormats}
+                modules={quillTitleModules}
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Description 1</label>
+
+              <ReactQuill
+                ref={readyLegendDescription1Ref}
+                theme="snow"
+                value={addApiBaseToHtmlImages(
+                  readyToWorkWithLegendSection.description_1,
+                )}
+                onChange={(value) =>
+                  setReadyToWorkWithLegendSection((prev) => ({
+                    ...prev,
+                    description_1: stripApiBaseFromHtml(value),
+                  }))
+                }
+                formats={quillFormats}
+                modules={readyLegendDescription1Modules}
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Description 2</label>
+
+              <ReactQuill
+                ref={readyLegendDescription2Ref}
+                theme="snow"
+                value={addApiBaseToHtmlImages(
+                  readyToWorkWithLegendSection.description_2,
+                )}
+                onChange={(value) =>
+                  setReadyToWorkWithLegendSection((prev) => ({
+                    ...prev,
+                    description_2: stripApiBaseFromHtml(value),
+                  }))
+                }
+                formats={quillFormats}
+                modules={readyLegendDescription2Modules}
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Description 3</label>
+
+              <ReactQuill
+                ref={readyLegendDescription3Ref}
+                theme="snow"
+                value={addApiBaseToHtmlImages(
+                  readyToWorkWithLegendSection.description_3,
+                )}
+                onChange={(value) =>
+                  setReadyToWorkWithLegendSection((prev) => ({
+                    ...prev,
+                    description_3: stripApiBaseFromHtml(value),
+                  }))
+                }
+                formats={quillFormats}
+                modules={readyLegendDescription3Modules}
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Description 4</label>
+
+              <ReactQuill
+                ref={readyLegendDescription4Ref}
+                theme="snow"
+                value={addApiBaseToHtmlImages(
+                  readyToWorkWithLegendSection.description_4,
+                )}
+                onChange={(value) =>
+                  setReadyToWorkWithLegendSection((prev) => ({
+                    ...prev,
+                    description_4: stripApiBaseFromHtml(value),
+                  }))
+                }
+                formats={quillFormats}
+                modules={readyLegendDescription4Modules}
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Description 5</label>
+
+              <ReactQuill
+                ref={readyLegendDescription5Ref}
+                theme="snow"
+                value={addApiBaseToHtmlImages(
+                  readyToWorkWithLegendSection.description_5,
+                )}
+                onChange={(value) =>
+                  setReadyToWorkWithLegendSection((prev) => ({
+                    ...prev,
+                    description_5: stripApiBaseFromHtml(value),
+                  }))
+                }
+                formats={quillFormats}
+                modules={readyLegendDescription5Modules}
+              />
+            </div>
+          </div>
         </div>
       </div>
     </div>
