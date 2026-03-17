@@ -44,9 +44,22 @@ const AboutUs = () => {
     description_7: "",
   });
 
+  // Section 3 — The Nerds Behind the Legend
+  const [nerdsBehindLegendSection, setNerdsBehindLegendSection] = useState({
+    section_title: "",
+    section_subtitle: "",
+    intro_description: "",
+    bullet_box_title: "",
+    bullet_points: "",
+    bottom_description_1: "",
+    bottom_description_2: "",
+    bottom_description_3: "",
+    section_image: "",
+    section_image_preview: "",
+  });
+
   // Refs for editors
   const aboutHeroDescriptionRef = useRef(null);
-
   const bigfootDescription1Ref = useRef(null);
   const bigfootDescription2Ref = useRef(null);
   const bigfootDescription3Ref = useRef(null);
@@ -54,6 +67,12 @@ const AboutUs = () => {
   const bigfootDescription5Ref = useRef(null);
   const bigfootDescription6Ref = useRef(null);
   const bigfootDescription7Ref = useRef(null);
+
+  const nerdsIntroDescriptionRef = useRef(null);
+  const nerdsBulletPointsRef = useRef(null);
+  const nerdsBottomDescription1Ref = useRef(null);
+  const nerdsBottomDescription2Ref = useRef(null);
+  const nerdsBottomDescription3Ref = useRef(null);
 
   const handleQuillImageUpload = async (editorRef) => {
     const input = document.createElement("input");
@@ -179,6 +198,31 @@ const AboutUs = () => {
     [],
   );
 
+  const nerdsIntroDescriptionModules = useMemo(
+    () => getQuillModules(nerdsIntroDescriptionRef),
+    [],
+  );
+
+  const nerdsBulletPointsModules = useMemo(
+    () => getQuillModules(nerdsBulletPointsRef),
+    [],
+  );
+
+  const nerdsBottomDescription1Modules = useMemo(
+    () => getQuillModules(nerdsBottomDescription1Ref),
+    [],
+  );
+
+  const nerdsBottomDescription2Modules = useMemo(
+    () => getQuillModules(nerdsBottomDescription2Ref),
+    [],
+  );
+
+  const nerdsBottomDescription3Modules = useMemo(
+    () => getQuillModules(nerdsBottomDescription3Ref),
+    [],
+  );
+
   useEffect(() => {
     fetchAboutPage();
   }, []);
@@ -242,6 +286,25 @@ const AboutUs = () => {
           section_image_preview: fields.section_image || "",
         }));
       }
+
+      // Section 3 — The Nerds Behind the Legend
+      const nerdsSection = sections.find(
+        (s) => s.section_key === "about_nerds_behind_legend_section",
+      );
+
+      if (nerdsSection) {
+        const fields = {};
+
+        nerdsSection.fields.forEach((f) => {
+          fields[f.field_key] = f.field_value;
+        });
+
+        setNerdsBehindLegendSection((prev) => ({
+          ...prev,
+          ...fields,
+          section_image_preview: fields.section_image || "",
+        }));
+      }
     } catch (error) {
       console.error("Error fetching about page:", error);
     }
@@ -285,6 +348,33 @@ const AboutUs = () => {
           description_7: stripApiBaseFromHtml(
             messageFromBigfootSection.description_7 || "",
           ),
+        },
+        about_nerds_behind_legend_section: {
+          section_title: stripApiBaseFromHtml(
+            nerdsBehindLegendSection.section_title || "",
+          ),
+          section_subtitle: stripApiBaseFromHtml(
+            nerdsBehindLegendSection.section_subtitle || "",
+          ),
+          intro_description: stripApiBaseFromHtml(
+            nerdsBehindLegendSection.intro_description || "",
+          ),
+          bullet_box_title: stripApiBaseFromHtml(
+            nerdsBehindLegendSection.bullet_box_title || "",
+          ),
+          bullet_points: stripApiBaseFromHtml(
+            nerdsBehindLegendSection.bullet_points || "",
+          ),
+          bottom_description_1: stripApiBaseFromHtml(
+            nerdsBehindLegendSection.bottom_description_1 || "",
+          ),
+          bottom_description_2: stripApiBaseFromHtml(
+            nerdsBehindLegendSection.bottom_description_2 || "",
+          ),
+          bottom_description_3: stripApiBaseFromHtml(
+            nerdsBehindLegendSection.bottom_description_3 || "",
+          ),
+          section_image: nerdsBehindLegendSection.section_image,
         },
       });
 
@@ -597,6 +687,220 @@ const AboutUs = () => {
                 modules={bigfootDescription7Modules}
               />
             </div>
+          </div>
+        </div>
+      </div>
+
+      {/* SECTION 3 — THE NERDS BEHIND THE LEGEND */}
+      <div className={styles.sectionCard}>
+        <h3>Section 3 — The Nerds Behind the Legend</h3>
+
+        <div className={styles.formGroup}>
+          <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+            <label>Section Title</label>
+
+            <ReactQuill
+              theme="snow"
+              value={nerdsBehindLegendSection.section_title}
+              onChange={(value) =>
+                setNerdsBehindLegendSection((prev) => ({
+                  ...prev,
+                  section_title: value,
+                }))
+              }
+              formats={quillFormats}
+              modules={quillTitleModules}
+            />
+          </div>
+        </div>
+
+        <div className={styles.formGroup}>
+          <label>Section Subtitle</label>
+
+          <input
+            type="text"
+            placeholder="Even a legend needs a good team."
+            value={nerdsBehindLegendSection.section_subtitle}
+            onChange={(e) =>
+              setNerdsBehindLegendSection((prev) => ({
+                ...prev,
+                section_subtitle: e.target.value,
+              }))
+            }
+          />
+        </div>
+
+        <div className={styles.formGroup}>
+          <label>Intro Description</label>
+
+          <ReactQuill
+            ref={nerdsIntroDescriptionRef}
+            theme="snow"
+            value={addApiBaseToHtmlImages(
+              nerdsBehindLegendSection.intro_description,
+            )}
+            onChange={(value) =>
+              setNerdsBehindLegendSection((prev) => ({
+                ...prev,
+                intro_description: stripApiBaseFromHtml(value),
+              }))
+            }
+            formats={quillFormats}
+            modules={nerdsIntroDescriptionModules}
+          />
+        </div>
+
+        <div className={styles.grid}>
+          {/* LEFT CONTENT */}
+          <div>
+            <div className={styles.formGroup}>
+              <label>Bullet Box Title</label>
+
+              <input
+                type="text"
+                placeholder="They're the people who:"
+                value={nerdsBehindLegendSection.bullet_box_title}
+                onChange={(e) =>
+                  setNerdsBehindLegendSection((prev) => ({
+                    ...prev,
+                    bullet_box_title: e.target.value,
+                  }))
+                }
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Bullet Points</label>
+
+              <ReactQuill
+                ref={nerdsBulletPointsRef}
+                theme="snow"
+                value={addApiBaseToHtmlImages(
+                  nerdsBehindLegendSection.bullet_points,
+                )}
+                onChange={(value) =>
+                  setNerdsBehindLegendSection((prev) => ({
+                    ...prev,
+                    bullet_points: stripApiBaseFromHtml(value),
+                  }))
+                }
+                formats={quillFormats}
+                modules={nerdsBulletPointsModules}
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Bottom Description 1</label>
+
+              <ReactQuill
+                ref={nerdsBottomDescription1Ref}
+                theme="snow"
+                value={addApiBaseToHtmlImages(
+                  nerdsBehindLegendSection.bottom_description_1,
+                )}
+                onChange={(value) =>
+                  setNerdsBehindLegendSection((prev) => ({
+                    ...prev,
+                    bottom_description_1: stripApiBaseFromHtml(value),
+                  }))
+                }
+                formats={quillFormats}
+                modules={nerdsBottomDescription1Modules}
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Bottom Description 2</label>
+
+              <ReactQuill
+                ref={nerdsBottomDescription2Ref}
+                theme="snow"
+                value={addApiBaseToHtmlImages(
+                  nerdsBehindLegendSection.bottom_description_2,
+                )}
+                onChange={(value) =>
+                  setNerdsBehindLegendSection((prev) => ({
+                    ...prev,
+                    bottom_description_2: stripApiBaseFromHtml(value),
+                  }))
+                }
+                formats={quillFormats}
+                modules={nerdsBottomDescription2Modules}
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Bottom Description 3</label>
+
+              <ReactQuill
+                ref={nerdsBottomDescription3Ref}
+                theme="snow"
+                value={addApiBaseToHtmlImages(
+                  nerdsBehindLegendSection.bottom_description_3,
+                )}
+                onChange={(value) =>
+                  setNerdsBehindLegendSection((prev) => ({
+                    ...prev,
+                    bottom_description_3: stripApiBaseFromHtml(value),
+                  }))
+                }
+                formats={quillFormats}
+                modules={nerdsBottomDescription3Modules}
+              />
+            </div>
+          </div>
+
+          {/* RIGHT IMAGE */}
+          <div className={styles.imageBox}>
+            <label>Section Image</label>
+
+            <input
+              type="file"
+              accept="image/*"
+              onChange={async (e) => {
+                const file = e.target.files?.[0];
+                if (!file) return;
+
+                const preview = URL.createObjectURL(file);
+
+                setNerdsBehindLegendSection((prev) => ({
+                  ...prev,
+                  section_image_preview: preview,
+                }));
+
+                try {
+                  const uploadedPath = await uploadService.uploadImage(file);
+
+                  setNerdsBehindLegendSection((prev) => ({
+                    ...prev,
+                    section_image: uploadedPath,
+                    section_image_preview: uploadedPath,
+                  }));
+                } catch (error) {
+                  console.error("Image upload failed:", error);
+                  setAlert({
+                    show: true,
+                    type: "error",
+                    message: "Failed to upload image",
+                  });
+                }
+              }}
+            />
+
+            {nerdsBehindLegendSection.section_image_preview && (
+              <div className={styles.preview}>
+                <img
+                  src={
+                    nerdsBehindLegendSection.section_image_preview.startsWith(
+                      "/uploads",
+                    )
+                      ? `${API_BASE}${nerdsBehindLegendSection.section_image_preview}`
+                      : nerdsBehindLegendSection.section_image_preview
+                  }
+                  alt="The nerds behind the legend preview"
+                />
+              </div>
+            )}
           </div>
         </div>
       </div>
