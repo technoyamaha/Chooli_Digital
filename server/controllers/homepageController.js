@@ -1,6 +1,6 @@
 const { HomepageSection, HomepageSectionField } = require("../models");
 
-const getHomepage = async (req, res, next) => {
+const getHomepageOLD = async (req, res, next) => {
   try {
     const sections = await HomepageSection.findAll({
       include: [{ model: HomepageSectionField, as: "fields" }],
@@ -8,6 +8,29 @@ const getHomepage = async (req, res, next) => {
     });
 
     res.json({ success: true, data: sections });
+  } catch (error) {
+    next(error);
+  }
+};
+
+const getHomepage = async (req, res, next) => {
+  try {
+    const sections = await HomepageSection.findAll({
+      include: [{ model: HomepageSectionField, as: "fields" }],
+      order: [["sort_order", "ASC"]],
+    });
+
+    const filteredSections = sections.map((section) => {
+      const sectionJSON = section.toJSON();
+
+      sectionJSON.fields = sectionJSON.fields.filter(
+        (field) => field.field_key !== "banner_image",
+      );
+
+      return sectionJSON;
+    });
+
+    res.json({ success: true, data: filteredSections });
   } catch (error) {
     next(error);
   }
