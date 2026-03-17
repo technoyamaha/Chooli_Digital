@@ -1,7 +1,4 @@
-const {
-  AboutPageSection,
-  AboutPageSectionField,
-} = require("../models");
+const { AboutPageSection, AboutPageSectionField } = require("../models");
 
 // GET ABOUT PAGE CONTENT
 const getAboutPage = async (req, res, next) => {
@@ -57,36 +54,54 @@ const saveAboutPage = async (req, res, next) => {
         await section.save();
       }
 
-     for (const fieldKey of Object.keys(sectionData)) {
-  const value = sectionData[fieldKey];
+      for (const fieldKey of Object.keys(sectionData)) {
+        const value = sectionData[fieldKey];
 
-  let finalValue = value;
+        // let finalValue = value;
 
-  if (
-    typeof finalValue === "string" &&
-    finalValue.startsWith("blob:") &&
-    fieldKey.includes("image")
-  ) {
-    finalValue = "";
-  }
+        // if (
+        //   typeof finalValue === "string" &&
+        //   finalValue.startsWith("blob:") &&
+        //   fieldKey.includes("image")
+        // ) {
+        //   finalValue = "";
+        // }
 
-  const [field, created] = await AboutPageSectionField.findOrCreate({
-    where: {
-      section_id: section.id,
-      field_key: fieldKey,
-    },
-    defaults: {
-      field_value: finalValue,
-      field_type: fieldKey.includes("image") ? "image" : "text",
-    },
-  });
+        let finalValue = value;
 
-  if (!created) {
-    field.field_value = finalValue;
-    field.field_type = fieldKey.includes("image") ? "image" : "text";
-    await field.save();
-  }
-}
+        if (
+          typeof finalValue === "string" &&
+          finalValue.startsWith("blob:") &&
+          fieldKey.includes("image")
+        ) {
+          finalValue = "";
+        }
+
+        if (typeof finalValue === "string") {
+          finalValue = finalValue
+            .replace(/&nbsp;/g, " ")
+            .replace(/\u00A0/g, " ")
+            .replace(/>\s+</g, "><")
+            .trim();
+        }
+
+        const [field, created] = await AboutPageSectionField.findOrCreate({
+          where: {
+            section_id: section.id,
+            field_key: fieldKey,
+          },
+          defaults: {
+            field_value: finalValue,
+            field_type: fieldKey.includes("image") ? "image" : "text",
+          },
+        });
+
+        if (!created) {
+          field.field_value = finalValue;
+          field.field_type = fieldKey.includes("image") ? "image" : "text";
+          await field.save();
+        }
+      }
 
       sortOrder++;
     }
