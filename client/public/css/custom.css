@@ -877,12 +877,67 @@ section.site-map-col {
 }
 .site-main-banner  .big-foot-logo {
     position: absolute;
-    bottom: 30%;
+    bottom: 31%;
     left: 60px;
+}
+section.about-really-section .heading-wrapper {
+    max-width: 800px;
+    text-align: center;
+    margin: 0 auto 120px;
+}
+.nerds-behind-the-legend .ryt-content-td .disp-blk .white-box {
+    background: #F1F1F1;
+    gap: 0;
+}
+.why-chooli-exists .ryt-content-td .disp-blk .white-box {
+    gap: 0;
+}
+section.nerds-behind-the-legend .heading-wrapper .disp-blk.disc p, section.why-chooli-exists .heading-wrapper .disp-blk.disc p {
+    margin-bottom: 20px;
+}
+section.nerds-behind-the-legend .heading-wrapper .disp-blk.disc p:last-child, section.why-chooli-exists .heading-wrapper .disp-blk.disc p:last-child {
+    margin-bottom: 0;
+}
+section.nerds-behind-the-legend .heading-wrapper .disp-blk.disc, section.why-chooli-exists .heading-wrapper .disp-blk.disc {
+    max-width: 1000px;
+}
+.nerds-behind-the-legend .ryt-content-td .disp-blk .white-box p.disc, section.why-chooli-exists .ryt-content-td .disp-blk .white-box p.disc, .why-work-with-chooli-section .inner-chooli-with-work .white-box p.disc {
+    color: #000;
+    font-weight: 500;
+}
+.what-we-do-actully-section .buttom-what-we-do-content {
+    text-align: center;
+    max-width: 900px;
+    margin: 40px auto 0;
+}
+.what-we-do-actully-section .what-we-do-inner {
+    gap: 30px;
+}
+section.giving-back-section {
+    padding-bottom: 0;
+}
+
+/*==================----------------Resposnive-start-here---------------------=====================*/
+
+@media (max-width: 1800px) and (min-width: 1441px){
+    .site-main-banner  .big-foot-logo {
+    left: 1%;
+}
+}
+
+@media (max-width: 1700px) and (min-width: 1601px) {
+    .site-main-banner .banner-content {
+    padding-left: 60px;
+}
+}
+
+@media (max-width: 1600px) and (min-width: 1441px) {
+    .site-main-banner .banner-content {
+    padding-left: 120px;
+}
 }
 
 
-/*==================----------------Resposnive-start-here---------------------=====================*/
 @media (max-width:1600px){
     .bottom-list-box .zigzag-wrapper { left: 45%; }
     .footer-inner-btm-col { gap: 70px; }
@@ -1014,9 +1069,27 @@ section.bussiness-block.define_float.seo-strategy-section .heading-wrapper.text-
 .faq-outer-wrapper h3{
     font-size: 36px;
     line-height: 46px;
- 
+}
+section.about-really-section .heading-wrapper {
+    margin: 0 auto 90px;
+}
+
+
+
+
+}
+
+
+@media (max-width: 1440px) {
+.site-main-banner .banner-content {
+    padding-left: 120px;
+}
+.site-main-banner  .big-foot-logo {
+    left: 1%;
 }
 }
+
+
 
 @media (max-width:1300px){
     .footer-inner-btm-col .ryt-col-footer { width: 370px; }
@@ -1177,6 +1250,9 @@ section.how-itworks-section .how-itworks-box {
 }
 section.site-map-col {
     padding-top: 80px;
+}
+section.about-really-section .heading-wrapper {
+    margin: 0 auto 70px;
 }
 
 }
@@ -1361,6 +1437,13 @@ form.blog-detl-from-main .form-textarea {
 section.how-itworks-section .heading-wrapper {
     margin-bottom: 40px;
 }
+section.about-really-section .heading-wrapper {
+    margin: 0 auto 40px;
+}
+
+
+
+
 }
 
 @media (max-width:767px){
@@ -1370,7 +1453,7 @@ section.how-itworks-section .heading-wrapper {
     .site-main-banner:before, .why-choose-blk:before, section.lets-start-blk:before { height: 200px; }
     .business-inner-grid { gap: 30px; }
     .business-inner-grid .left-img-col-td, .business-inner-grid .ryt-content-td { width: 100%; }
-    .contact-strip-blk-grid { padding: 20px 20px; flex-direction: column; gap: 15px; }
+    .contact-strip-blk-grid { padding: 20px 15px; flex-direction: column; gap: 15px; }
     .contact-strip-blk-grid .devider { display: none; }
     .contact-strip-blk-grid .left-content { width: 100%; }
     .contact-strip-blk-grid .left-content h4 { font-size: 26px; line-height: 30px; text-align: center; display: block; width: 100%; }
@@ -1484,8 +1567,19 @@ section.seo-digital-marketing-section .seo-digital-middle-box .disc ul li::befor
 section.site-map-col {
     padding-top: 60px;
 }
-
-
+.site-main-banner .banner-content {
+    padding: 0 60px;
+    align-items: center;
+}
+.site-main-banner .banner-content h1 {
+    text-align: center;
+}
+.site-main-banner  .big-foot-logo {
+    left: 3%;
+}
+.site-main-banner .big-foot-logo img {
+    max-width: 70px;
+}
 }
 
 @media (max-width:575px){
@@ -1573,7 +1667,9 @@ section.site-map-col {
 section.site-map-col iframe {
     height: 300px;
 }
-
+.site-main-banner .banner-content {
+    padding: 0 40px;
+}
 }
 
 @media (max-width:480px){
@@ -1664,10 +1760,16 @@ form.main-form-register, .admin-main-form-login form.main-login-form {
 .author-date span {
     width: calc(50% - 7.5px);
 }
+.site-main-banner .big-foot-logo img {
+    max-width: 60px;
+}
+.site-main-banner .banner-content {
+    padding: 0px 20px;
+}
 }
 
 @media (max-width:370px){
-    .banner-content h1 { font-size: 32px; line-height: 40px; }
+    .banner-content h1 { font-size: 30px; line-height: 38px; }
     .header-nav-col .contact-btn a, .header-nav-col nav.navbar.navbar-expand-lg.custom-navbar { padding: 6px; width: 45px; height: 45px; }
     .header-nav-col { gap: 10px; }
     .main-logo a img, .footer-logo a img { max-width: 100px; }
@@ -1695,6 +1797,45 @@ form.main-form-register, .admin-main-form-login form.main-login-form {
 .author-date {
     gap: 15px;
 }
+.site-main-banner .big-foot-logo img {
+    max-width: 50px;
+}
+.site-main-banner .banner-content {
+    gap: 20px;
+}
+.awesome-btn .btn-text {
+    font-size: 15px;
+}
+.site-main-banner {
+    padding: 160px 0 170px;
+}
+.contact-strip-blk-grid {
+    padding: 20px 15px;
+}
+.contact-btn span.btn-text span.call-text {
+    font-size: 15px;
+}
+.contact-strip-blk-grid .ryt-content .contact-btn {
+    flex-wrap: wrap;
+    text-align: center;
+}
+.contact-strip-blk-grid .ryt-content .contact-btn span.btn-icon {
+    width: 100%;
+}
+.contact-strip-blk-grid .contact-btn span.btn-text {
+    width: 100%;
+}
+.contact-strip-blk-grid .contact-btn span.btn-text a {
+    width: 100%;
+}
+.contact-strip-blk-grid .left-content {
+    margin-bottom: 10px;
+}
+.contact-btn span.btn-text span.call-text {
+    font-size: 14.4px;
+    font-weight: 600;
+}
+
 
 }
 

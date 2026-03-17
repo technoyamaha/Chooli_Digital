@@ -247,6 +247,9 @@ section.bussiness-block.define_float.seo-service-section + section.bussiness-blo
     .contact-block li, .contact-block li a { font-size: 20px;word-break: break-all; }
     .contact-block .icon-wrap svg { width: 22px; height: 22px; }
     .contact-block li { gap: 15px; }
+        .seo-high-quality-grid {
+    gap: 40px;
+}
 }
 
 @media (max-width:991px){
@@ -275,6 +278,7 @@ section.bussiness-block.define_float.seo-service-section + section.bussiness-blo
     .contact-block { padding: 20px; }
     .header-nav-col nav.navbar #navbarNav ul .nav-item .menu-arrow { right: 25px; }
     .header-nav-col nav.navbar #navbarNav ul .nav-item ul.submenu {position: relative; width: calc(100% - 30px); left: 15px; }
+
 }
 
 @media (max-width:767px){
