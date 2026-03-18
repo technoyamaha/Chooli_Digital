@@ -141,7 +141,7 @@ const AboutUs = () => {
 
 
   const whyChooliIntroDescription1Ref = useRef(null);
-  const whyChooliIntroDescription2Ref = useRef(null);
+  // const whyChooliIntroDescription2Ref = useRef(null);
   const whyChooliRightDescription1Ref = useRef(null);
   const whyChooliRightDescription2Ref = useRef(null);
   const whyChooliBulletPointsRef = useRef(null);
@@ -277,10 +277,10 @@ const AboutUs = () => {
     [],
   );
 
-  const whyChooliIntroDescription2Modules = useMemo(
-    () => getQuillModules(whyChooliIntroDescription2Ref),
-    [],
-  );
+  // const whyChooliIntroDescription2Modules = useMemo(
+  //   () => getQuillModules(whyChooliIntroDescription2Ref),
+  //   [],
+  // );
 
   const whyChooliRightDescription1Modules = useMemo(
     () => getQuillModules(whyChooliRightDescription1Ref),
@@ -928,9 +928,248 @@ const AboutUs = () => {
         </div>
       </div>
 
-      {/* SECTION 3 — THE NERDS BEHIND THE LEGEND */}
+     
+
+      {/* SECTION 3 — WHY CHOOLI EXISTS */}
       <div className={styles.sectionCard}>
-        <h3>Section 3 — The Nerds Behind the Legend</h3>
+        <h3>Section 3 — Why Chooli Exists</h3>
+
+        <div className={styles.formGroup}>
+          <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+            <label>Section Title</label>
+
+            <ReactQuill
+              theme="snow"
+              value={whyChooliExistsSection.section_title}
+              onChange={(value) =>
+                setWhyChooliExistsSection((prev) => ({
+                  ...prev,
+                  section_title: value,
+                }))
+              }
+              formats={quillFormats}
+              modules={quillTitleModules}
+            />
+          </div>
+        </div>
+
+        {/* <div className={styles.formGroup}>
+          <label>Section Subtitle</label>
+
+          <input
+            type="text"
+            placeholder="The marketing industry has a serious problem."
+            value={whyChooliExistsSection.section_subtitle}
+            onChange={(e) =>
+              setWhyChooliExistsSection((prev) => ({
+                ...prev,
+                section_subtitle: e.target.value,
+              }))
+            }
+          />
+        </div> */}
+
+        <div className={styles.formGroup}>
+          <label>Intro Description 1</label>
+
+          <ReactQuill
+            ref={whyChooliIntroDescription1Ref}
+            theme="snow"
+            value={addApiBaseToHtmlImages(
+              whyChooliExistsSection.intro_description_1,
+            )}
+            onChange={(value) =>
+              setWhyChooliExistsSection((prev) => ({
+                ...prev,
+                intro_description_1: stripApiBaseFromHtml(value),
+              }))
+            }
+            formats={quillFormats}
+            modules={whyChooliIntroDescription1Modules}
+          />
+        </div>
+
+        {/* <div className={styles.formGroup}>
+          <label>Intro Description 2</label>
+
+          <ReactQuill
+            ref={whyChooliIntroDescription2Ref}
+            theme="snow"
+            value={addApiBaseToHtmlImages(
+              whyChooliExistsSection.intro_description_2,
+            )}
+            onChange={(value) =>
+              setWhyChooliExistsSection((prev) => ({
+                ...prev,
+                intro_description_2: stripApiBaseFromHtml(value),
+              }))
+            }
+            formats={quillFormats}
+            modules={whyChooliIntroDescription2Modules}
+          />
+        </div> */}
+
+        <div className={styles.grid}>
+          {/* LEFT IMAGE */}
+          <div className={styles.imageBox}>
+            <label>Section Image</label>
+
+            <input
+              type="file"
+              accept="image/*"
+              onChange={async (e) => {
+                const file = e.target.files?.[0];
+                if (!file) return;
+
+                const preview = URL.createObjectURL(file);
+
+                setWhyChooliExistsSection((prev) => ({
+                  ...prev,
+                  section_image_preview: preview,
+                }));
+
+                try {
+                  const uploadedPath = await uploadService.uploadImage(file);
+
+                  setWhyChooliExistsSection((prev) => ({
+                    ...prev,
+                    section_image: uploadedPath,
+                    section_image_preview: uploadedPath,
+                  }));
+                } catch (error) {
+                  console.error("Image upload failed:", error);
+                  setAlert({
+                    show: true,
+                    type: "error",
+                    message: "Failed to upload image",
+                  });
+                }
+              }}
+            />
+
+            {whyChooliExistsSection.section_image_preview && (
+              <div className={styles.preview}>
+                <img
+                  src={
+                    whyChooliExistsSection.section_image_preview.startsWith(
+                      "/uploads",
+                    )
+                      ? `${API_BASE}${whyChooliExistsSection.section_image_preview}`
+                      : whyChooliExistsSection.section_image_preview
+                  }
+                  alt="Why Chooli Exists preview"
+                />
+              </div>
+            )}
+          </div>
+
+          {/* RIGHT CONTENT */}
+          <div>
+            <div className={styles.formGroup}>
+              <label>Right Description 1</label>
+
+              <ReactQuill
+                ref={whyChooliRightDescription1Ref}
+                theme="snow"
+                value={addApiBaseToHtmlImages(
+                  whyChooliExistsSection.right_description_1,
+                )}
+                onChange={(value) =>
+                  setWhyChooliExistsSection((prev) => ({
+                    ...prev,
+                    right_description_1: stripApiBaseFromHtml(value),
+                  }))
+                }
+                formats={quillFormats}
+                modules={whyChooliRightDescription1Modules}
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Right Description 2</label>
+
+              <ReactQuill
+                ref={whyChooliRightDescription2Ref}
+                theme="snow"
+                value={addApiBaseToHtmlImages(
+                  whyChooliExistsSection.right_description_2,
+                )}
+                onChange={(value) =>
+                  setWhyChooliExistsSection((prev) => ({
+                    ...prev,
+                    right_description_2: stripApiBaseFromHtml(value),
+                  }))
+                }
+                formats={quillFormats}
+                modules={whyChooliRightDescription2Modules}
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Bullet Box Title</label>
+
+              <input
+                type="text"
+                placeholder="That's why we focus on strategies that can actually be tracked and improved over time:"
+                value={whyChooliExistsSection.bullet_box_title}
+                onChange={(e) =>
+                  setWhyChooliExistsSection((prev) => ({
+                    ...prev,
+                    bullet_box_title: e.target.value,
+                  }))
+                }
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Bullet Points</label>
+
+              <ReactQuill
+                ref={whyChooliBulletPointsRef}
+                theme="snow"
+                value={addApiBaseToHtmlImages(
+                  whyChooliExistsSection.bullet_points,
+                )}
+                onChange={(value) =>
+                  setWhyChooliExistsSection((prev) => ({
+                    ...prev,
+                    bullet_points: stripApiBaseFromHtml(value),
+                  }))
+                }
+                formats={quillFormats}
+                modules={whyChooliBulletPointsModules}
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Bottom Description 1</label>
+
+              <ReactQuill
+                ref={whyChooliBottomDescription1Ref}
+                theme="snow"
+                value={addApiBaseToHtmlImages(
+                  whyChooliExistsSection.bottom_description_1,
+                )}
+                onChange={(value) =>
+                  setWhyChooliExistsSection((prev) => ({
+                    ...prev,
+                    bottom_description_1: stripApiBaseFromHtml(value),
+                  }))
+                }
+                formats={quillFormats}
+                modules={whyChooliBottomDescription1Modules}
+              />
+            </div>
+
+           
+
+          </div>
+        </div>
+      </div>
+
+       {/* SECTION 4 — THE NERDS BEHIND THE LEGEND */}
+      <div className={styles.sectionCard}>
+        <h3>Section 4 — The Nerds Behind the Legend</h3>
 
         <div className={styles.formGroup}>
           <div className={`${styles.formGroup} ${styles.titleEditor}`}>
@@ -1106,242 +1345,6 @@ const AboutUs = () => {
         </div>
       </div>
 
-      {/* SECTION 4 — WHY CHOOLI EXISTS */}
-      <div className={styles.sectionCard}>
-        <h3>Section 4 — Why Chooli Exists</h3>
-
-        <div className={styles.formGroup}>
-          <div className={`${styles.formGroup} ${styles.titleEditor}`}>
-            <label>Section Title</label>
-
-            <ReactQuill
-              theme="snow"
-              value={whyChooliExistsSection.section_title}
-              onChange={(value) =>
-                setWhyChooliExistsSection((prev) => ({
-                  ...prev,
-                  section_title: value,
-                }))
-              }
-              formats={quillFormats}
-              modules={quillTitleModules}
-            />
-          </div>
-        </div>
-
-        <div className={styles.formGroup}>
-          <label>Section Subtitle</label>
-
-          <input
-            type="text"
-            placeholder="The marketing industry has a serious problem."
-            value={whyChooliExistsSection.section_subtitle}
-            onChange={(e) =>
-              setWhyChooliExistsSection((prev) => ({
-                ...prev,
-                section_subtitle: e.target.value,
-              }))
-            }
-          />
-        </div>
-
-        <div className={styles.formGroup}>
-          <label>Intro Description 1</label>
-
-          <ReactQuill
-            ref={whyChooliIntroDescription1Ref}
-            theme="snow"
-            value={addApiBaseToHtmlImages(
-              whyChooliExistsSection.intro_description_1,
-            )}
-            onChange={(value) =>
-              setWhyChooliExistsSection((prev) => ({
-                ...prev,
-                intro_description_1: stripApiBaseFromHtml(value),
-              }))
-            }
-            formats={quillFormats}
-            modules={whyChooliIntroDescription1Modules}
-          />
-        </div>
-
-        <div className={styles.formGroup}>
-          <label>Intro Description 2</label>
-
-          <ReactQuill
-            ref={whyChooliIntroDescription2Ref}
-            theme="snow"
-            value={addApiBaseToHtmlImages(
-              whyChooliExistsSection.intro_description_2,
-            )}
-            onChange={(value) =>
-              setWhyChooliExistsSection((prev) => ({
-                ...prev,
-                intro_description_2: stripApiBaseFromHtml(value),
-              }))
-            }
-            formats={quillFormats}
-            modules={whyChooliIntroDescription2Modules}
-          />
-        </div>
-
-        <div className={styles.grid}>
-          {/* LEFT IMAGE */}
-          <div className={styles.imageBox}>
-            <label>Section Image</label>
-
-            <input
-              type="file"
-              accept="image/*"
-              onChange={async (e) => {
-                const file = e.target.files?.[0];
-                if (!file) return;
-
-                const preview = URL.createObjectURL(file);
-
-                setWhyChooliExistsSection((prev) => ({
-                  ...prev,
-                  section_image_preview: preview,
-                }));
-
-                try {
-                  const uploadedPath = await uploadService.uploadImage(file);
-
-                  setWhyChooliExistsSection((prev) => ({
-                    ...prev,
-                    section_image: uploadedPath,
-                    section_image_preview: uploadedPath,
-                  }));
-                } catch (error) {
-                  console.error("Image upload failed:", error);
-                  setAlert({
-                    show: true,
-                    type: "error",
-                    message: "Failed to upload image",
-                  });
-                }
-              }}
-            />
-
-            {whyChooliExistsSection.section_image_preview && (
-              <div className={styles.preview}>
-                <img
-                  src={
-                    whyChooliExistsSection.section_image_preview.startsWith(
-                      "/uploads",
-                    )
-                      ? `${API_BASE}${whyChooliExistsSection.section_image_preview}`
-                      : whyChooliExistsSection.section_image_preview
-                  }
-                  alt="Why Chooli Exists preview"
-                />
-              </div>
-            )}
-          </div>
-
-          {/* RIGHT CONTENT */}
-          <div>
-            <div className={styles.formGroup}>
-              <label>Right Description 1</label>
-
-              <ReactQuill
-                ref={whyChooliRightDescription1Ref}
-                theme="snow"
-                value={addApiBaseToHtmlImages(
-                  whyChooliExistsSection.right_description_1,
-                )}
-                onChange={(value) =>
-                  setWhyChooliExistsSection((prev) => ({
-                    ...prev,
-                    right_description_1: stripApiBaseFromHtml(value),
-                  }))
-                }
-                formats={quillFormats}
-                modules={whyChooliRightDescription1Modules}
-              />
-            </div>
-
-            <div className={styles.formGroup}>
-              <label>Right Description 2</label>
-
-              <ReactQuill
-                ref={whyChooliRightDescription2Ref}
-                theme="snow"
-                value={addApiBaseToHtmlImages(
-                  whyChooliExistsSection.right_description_2,
-                )}
-                onChange={(value) =>
-                  setWhyChooliExistsSection((prev) => ({
-                    ...prev,
-                    right_description_2: stripApiBaseFromHtml(value),
-                  }))
-                }
-                formats={quillFormats}
-                modules={whyChooliRightDescription2Modules}
-              />
-            </div>
-
-            <div className={styles.formGroup}>
-              <label>Bullet Box Title</label>
-
-              <input
-                type="text"
-                placeholder="That's why we focus on strategies that can actually be tracked and improved over time:"
-                value={whyChooliExistsSection.bullet_box_title}
-                onChange={(e) =>
-                  setWhyChooliExistsSection((prev) => ({
-                    ...prev,
-                    bullet_box_title: e.target.value,
-                  }))
-                }
-              />
-            </div>
-
-            <div className={styles.formGroup}>
-              <label>Bullet Points</label>
-
-              <ReactQuill
-                ref={whyChooliBulletPointsRef}
-                theme="snow"
-                value={addApiBaseToHtmlImages(
-                  whyChooliExistsSection.bullet_points,
-                )}
-                onChange={(value) =>
-                  setWhyChooliExistsSection((prev) => ({
-                    ...prev,
-                    bullet_points: stripApiBaseFromHtml(value),
-                  }))
-                }
-                formats={quillFormats}
-                modules={whyChooliBulletPointsModules}
-              />
-            </div>
-
-            <div className={styles.formGroup}>
-              <label>Bottom Description 1</label>
-
-              <ReactQuill
-                ref={whyChooliBottomDescription1Ref}
-                theme="snow"
-                value={addApiBaseToHtmlImages(
-                  whyChooliExistsSection.bottom_description_1,
-                )}
-                onChange={(value) =>
-                  setWhyChooliExistsSection((prev) => ({
-                    ...prev,
-                    bottom_description_1: stripApiBaseFromHtml(value),
-                  }))
-                }
-                formats={quillFormats}
-                modules={whyChooliBottomDescription1Modules}
-              />
-            </div>
-
-           
-
-          </div>
-        </div>
-      </div>
 
       {/* SECTION 5 — WHAT WE ACTUALLY DO */}
       <div className={styles.sectionCard}>
