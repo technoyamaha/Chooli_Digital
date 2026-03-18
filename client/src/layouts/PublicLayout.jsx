@@ -34,8 +34,13 @@ const PublicLayout = () => {
     try {
       const response = await api.get('/public/pages')
       const allPages = response.data.pages || []
-      setHeaderPages(allPages.filter(page => page.menuLocation === 'header'))
-      setFooterPages(allPages.filter(page => page.menuLocation === 'footer'))
+      const headerOnly = allPages.filter(page => page.menuLocation === 'header')
+      setHeaderPages(headerOnly)
+      const parentIds = new Set(headerOnly.filter(p => !p.parentId).flatMap(p => {
+        const hasChildren = headerOnly.some(c => c.parentId === p.id)
+        return hasChildren ? [p.id] : []
+      }))
+      setFooterPages(headerOnly.filter(page => !page.parentId && !parentIds.has(page.id)))
     } catch (err) {
       console.error('Error fetching pages:', err)
     }
@@ -76,31 +81,24 @@ const PublicLayout = () => {
     return field?.field_value || ''
   }
 
-  // Transform data for Header component
-  const navigationItems = [
-    { label: 'Home', href: '/' },
-    { label: 'Services', href: '/services' },
-    { label: 'Blog', href: '/blog' },
-    ...headerPages.map(page => ({
+  // Transform data for Header component — fully dynamic from API
+  const headerParents = headerPages.filter(p => !p.parentId)
+  const navigationItems = headerParents.map(page => {
+    const children = headerPages.filter(p => p.parentId === page.id)
+    return {
       label: page.title,
-      href: `/${page.slug}`
-    })),
-    { label: 'Contact', href: '/contact' },
-    
-  ]
+      href: `/${page.slug}`,
+      ...(children.length > 0 && {
+        children: children.map(c => ({ label: c.title, href: `/${c.slug}` }))
+      })
+    }
+  })
 
-  // Transform data for Footer component
-  const footerNavigation = [
-    { label: 'Home', href: '/' },
-    { label: 'Blog', href: '/blog' },
-    { label: 'Services', href: '/services' },
-    { label: 'About', href: '/about-us' },
-    { label: 'Contact', href: '/contact' },
-    ...footerPages.map(page => ({
-      label: page.title,
-      href: `/page/${page.slug}`
-    }))
-  ]
+  // Transform data for Footer component — fully dynamic from API
+  const footerNavigation = footerPages.map(page => ({
+    label: page.title,
+    href: `/${page.slug}`
+  }))
 
   const contactInfo = {
     address: settings?.address || '',
