@@ -91,7 +91,7 @@ describe('Dashboard', () => {
     render(<Dashboard />);
 
     await waitFor(() => {
-      expect(screen.getByText('Welcome to the ReactPress admin dashboard.')).toBeInTheDocument();
+      expect(screen.getByText('Welcome to the Chooli Digital admin dashboard.')).toBeInTheDocument();
     });
   });
 });

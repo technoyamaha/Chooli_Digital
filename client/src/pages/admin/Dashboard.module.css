@@ -66,6 +66,14 @@
   letter-spacing: 0.05em;
 }
 
+.statContent {
+  transition: 0.2s;
+}
+
+.statContent:hover {
+  transform: scale(1.03);
+}
+
 /* Responsive design */
 @media (max-width: 768px) {
   .container {

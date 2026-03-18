@@ -26,7 +26,7 @@ vi.mock('../../../context/AuthContext', () => ({
 }));
 
 const mockSettings = {
-  siteTitle: 'ReactPress',
+  siteTitle: 'Chooli Digital',
   siteDescription: 'A modern CMS built with React',
   activeTheme: 'default',
 };
@@ -65,7 +65,7 @@ describe('Settings', () => {
 
     await waitFor(() => {
       expect(settingService.getSettings).toHaveBeenCalled();
-      expect(screen.getByDisplayValue('ReactPress')).toBeInTheDocument();
+      expect(screen.getByDisplayValue('Chooli Digital')).toBeInTheDocument();
       expect(screen.getByDisplayValue('A modern CMS built with React')).toBeInTheDocument();
     });
 
@@ -87,7 +87,7 @@ describe('Settings', () => {
     renderWithAuth(<Settings />);
 
     await waitFor(() => {
-      expect(screen.getByDisplayValue('ReactPress')).toBeInTheDocument();
+      expect(screen.getByDisplayValue('Chooli Digital')).toBeInTheDocument();
     });
 
     // Clear the site title
@@ -112,7 +112,7 @@ describe('Settings', () => {
     renderWithAuth(<Settings />);
 
     await waitFor(() => {
-      expect(screen.getByDisplayValue('ReactPress')).toBeInTheDocument();
+      expect(screen.getByDisplayValue('Chooli Digital')).toBeInTheDocument();
     });
 
     fireEvent.change(screen.getByLabelText(/site title/i), { 
@@ -147,7 +147,7 @@ describe('Settings', () => {
     renderWithAuth(<Settings />);
 
     await waitFor(() => {
-      expect(screen.getByDisplayValue('ReactPress')).toBeInTheDocument();
+      expect(screen.getByDisplayValue('Chooli Digital')).toBeInTheDocument();
     });
 
     const submitButton = screen.getByRole('button', { name: /save settings/i });
@@ -185,7 +185,7 @@ describe('Settings', () => {
     renderWithAuth(<Settings />);
 
     await waitFor(() => {
-      expect(screen.getByDisplayValue('ReactPress')).toBeInTheDocument();
+      expect(screen.getByDisplayValue('Chooli Digital')).toBeInTheDocument();
     });
 
     const submitButton = screen.getByRole('button', { name: /save settings/i });
@@ -202,7 +202,7 @@ describe('Settings', () => {
     renderWithAuth(<Settings />);
 
     await waitFor(() => {
-      expect(screen.getByDisplayValue('ReactPress')).toBeInTheDocument();
+      expect(screen.getByDisplayValue('Chooli Digital')).toBeInTheDocument();
     });
 
     // Clear the site title to trigger validation error
@@ -235,7 +235,7 @@ describe('Settings', () => {
     renderWithAuth(<Settings />);
 
     await waitFor(() => {
-      expect(screen.getByDisplayValue('ReactPress')).toBeInTheDocument();
+      expect(screen.getByDisplayValue('Chooli Digital')).toBeInTheDocument();
     });
 
     fireEvent.change(screen.getByLabelText(/site title/i), { 
@@ -268,7 +268,7 @@ describe('Settings', () => {
     renderWithAuth(<Settings />);
 
     await waitFor(() => {
-      expect(screen.getByDisplayValue('ReactPress')).toBeInTheDocument();
+      expect(screen.getByDisplayValue('Chooli Digital')).toBeInTheDocument();
     });
 
     // Change theme to dark
@@ -281,7 +281,7 @@ describe('Settings', () => {
 
     await waitFor(() => {
       expect(settingService.updateSettings).toHaveBeenCalledWith({
-        siteTitle: 'ReactPress',
+        siteTitle: 'Chooli Digital',
         siteDescription: 'A modern CMS built with React',
         activeTheme: 'dark',
       });
@@ -301,7 +301,7 @@ describe('Settings', () => {
     renderWithAuth(<Settings />);
 
     await waitFor(() => {
-      expect(screen.getByDisplayValue('ReactPress')).toBeInTheDocument();
+      expect(screen.getByDisplayValue('Chooli Digital')).toBeInTheDocument();
     });
 
     // Change theme to dark

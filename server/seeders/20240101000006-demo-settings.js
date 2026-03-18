@@ -4,7 +4,7 @@ module.exports = {
   up: async (queryInterface, Sequelize) => {
     await queryInterface.bulkInsert('settings', [
       {
-        site_title: 'ReactPress',
+        site_title: 'Chooli Digital',
         site_description: 'A modern content management system built with React and Node.js',
         active_theme: 'default',
         created_at: new Date(),

@@ -85,7 +85,7 @@ describe('App - Theme Loading', () => {
     // Mock settings response with custom theme
     settingService.getSettings.mockResolvedValue({
       settings: {
-        siteTitle: 'ReactPress',
+        siteTitle: 'Chooli Digital',
         siteDescription: 'A modern CMS',
         activeTheme: 'custom-theme',
       },
@@ -106,7 +106,7 @@ describe('App - Theme Loading', () => {
     // Mock settings response without activeTheme
     settingService.getSettings.mockResolvedValue({
       settings: {
-        siteTitle: 'ReactPress',
+        siteTitle: 'Chooli Digital',
         siteDescription: 'A modern CMS',
       },
     });

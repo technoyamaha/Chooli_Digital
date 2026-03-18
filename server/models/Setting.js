@@ -11,7 +11,7 @@ module.exports = (sequelize) => {
       },
       siteTitle: {
         type: DataTypes.STRING(255),
-        defaultValue: "ReactPress",
+        defaultValue: "Chooli Digital",
         field: "site_title",
       },
       siteDescription: {
