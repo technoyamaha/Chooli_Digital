@@ -225,10 +225,18 @@ const createPage = async (req, res, next) => {
         parentPage = await Page.findOne({ where: { slug: parentId } });
       }
 
+      // OLD==========================
+      // if (!parentPage) {
+      //   return res.status(400).json({
+      //     error: "Validation Error",
+      //     message: "Selected parent service page does not exist",
+      //   });
+      // }
+      // NEW=====================
       if (!parentPage) {
         return res.status(400).json({
           error: "Validation Error",
-          message: "Selected parent service page does not exist",
+          message: "Selected parent page does not exist",
         });
       }
       resolvedParentId = parentPage.id;
@@ -248,7 +256,6 @@ const createPage = async (req, res, next) => {
       priority: maxPriority + 1,
       metaTitle,
       metaDescription,
-     
     });
 
     const createdPage = await Page.findByPk(page.id, {
@@ -387,7 +394,7 @@ const updatePage = async (req, res, next) => {
       if (!parentPage) {
         return res.status(400).json({
           error: "Validation Error",
-          message: "Selected parent service page does not exist",
+          message: "Selected parent page does not exist",
         });
       }
 
@@ -549,11 +556,8 @@ const reorderPages = async (req, res, next) => {
 
     await Promise.all(
       pages.map((item) =>
-        Page.update(
-          { priority: item.priority },
-          { where: { id: item.id } }
-        )
-      )
+        Page.update({ priority: item.priority }, { where: { id: item.id } }),
+      ),
     );
 
     res.json({
@@ -572,5 +576,5 @@ module.exports = {
   createPage,
   updatePage,
   deletePage,
-  reorderPages
+  reorderPages,
 };

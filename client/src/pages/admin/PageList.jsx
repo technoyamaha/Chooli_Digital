@@ -239,19 +239,37 @@ const PageList = () => {
         slug = "web-dev";
       }
 
-      let template = "normal";
+      //   OLD   =========================================================
+      // let template = "normal";
+      // let pageType = "none";
+      // let parentId = null;
+
+      // if (createModal.layout === "service") {
+      //   template = "service";
+
+      //   if (createModal.pageSlug) {
+      //     pageType = "Child";
+      //     parentId = createModal.pageSlug;
+      //   } else {
+      //     pageType = "Parent";
+      //     parentId = null;
+      //   }
+      // }
+
+      // NEW LOGIC  ===============================
+      let template = createModal.layout === "service" ? "service" : "normal";
       let pageType = "none";
       let parentId = null;
 
-      if (createModal.layout === "service") {
-        template = "service";
+      if (createModal.pageSlug) {
+        parentId = createModal.pageSlug;
 
-        if (createModal.pageSlug) {
-          pageType = "Child";
-          parentId = createModal.pageSlug;
-        } else {
-          pageType = "Parent";
-          parentId = null;
+        if (template === "service") {
+          pageType = "child";
+        }
+      } else {
+        if (template === "service") {
+          pageType = "parent";
         }
       }
 
@@ -597,7 +615,7 @@ const PageList = () => {
             </select>
           </div>
 
-          {createModal.layout === "service" && (
+          {/* {createModal.layout === "service" && (
             <div className={styles.createField}>
               <label htmlFor="pageSlug">Pages</label>
               <select
@@ -619,7 +637,29 @@ const PageList = () => {
                 ))}
               </select>
             </div>
-          )}
+          )} */}
+
+          <div className={styles.createField}>
+            <label htmlFor="pageSlug">Parent Page</label>
+            <select
+              id="pageSlug"
+              value={createModal.pageSlug}
+              onChange={(e) =>
+                setCreateModal((prev) => ({
+                  ...prev,
+                  pageSlug: e.target.value,
+                }))
+              }
+              className={styles.createSelect}
+            >
+              <option value="">No Parent</option>
+              {pageOptions.map((page) => (
+                <option key={page.id} value={page.slug}>
+                  {page.title}
+                </option>
+              ))}
+            </select>
+          </div>
 
           <div className={styles.createField}>
             <label htmlFor="pageTitle">Page Title</label>
@@ -638,10 +678,20 @@ const PageList = () => {
             />
           </div>
 
-          <div className={styles.createHintBox}>
+          {/* OLD============ */}
+          {/* <div className={styles.createHintBox}>
             {createModal.layout === "default"
               ? "This will create a normal page."
               : "Select a page if you want to link it under Services, otherwise it will be created as a parent service page."}
+          </div> */}
+          {/* ===================== */}
+
+          {/* NEW ================= */}
+
+          <div className={styles.createHintBox}>
+            {createModal.layout === "default"
+              ? "This will create a normal page. You can also optionally assign a parent page."
+              : "This will create a service page. You can optionally select a parent page, otherwise it will be created as a parent service page."}
           </div>
 
           <div className={styles.createModalActions}>
