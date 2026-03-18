@@ -22,7 +22,7 @@ const ServiceDetail = () => {
     try {
       setLoading(true);
       setError(null);
-      const response = await api.get(`/services/${slug}`);
+      const response = await api.get(`/services/web-development`);
       setApiData(response.data.data);
       setMetaData(response.data.meta || {});
     } catch (err) {

@@ -838,7 +838,7 @@ section.seo-digital-marketing-section .seo-digital-middle-box .disc ul li {
 section.seo-digital-marketing-section .seo-digital-middle-box .disc ul li:last-child {
     margin-bottom: 0;
 }
-section.seo-digital-marketing-section .seo-digital-middle-box .disc ul li::before, section.seo-high-quality-section .white-box ul li::before {
+section.seo-digital-marketing-section .seo-digital-middle-box .disc ul li::before, section.seo-high-quality-section .white-box ul li::before, .inner-chooli-with-work .disp-blk.disc .white-box ul li::before {
     content: '';
     position: absolute;
     left: 0;
@@ -854,7 +854,7 @@ section.seo-digital-marketing-section .seo-digital-middle-box .disc ul li::befor
 .bottom-blog-form.faq-section {
     margin-top: 30px;
 }
-section.seo-high-quality-section .white-box ul li {
+section.seo-high-quality-section .white-box ul li, .inner-chooli-with-work .disp-blk.disc .white-box ul li {
     position: relative;
     padding-left: 35px;
 }
@@ -916,14 +916,8 @@ section.inner-page-banner-title::before {
     height: 150px;
     background: linear-gradient(360deg, #FFFFFF 0%, rgba(255, 255, 255, 0.2) 40%, rgba(255, 255, 255, 0) 100%);
 }
-.inner-page-banner-title + main section:first-child {
-    background: transparent;
-    margin-top: -100px;
-    z-index: 9;
-    padding-top: 0;
-}
 .inner-page-banner-title .big-foot-logo {
-    bottom: 15%;
+    bottom: 10%;
 }
 
 
@@ -1269,9 +1263,6 @@ section.site-map-col {
 section.about-really-section .heading-wrapper {
     margin: 0 auto 70px;
 }
-.inner-page-banner-title + main section:first-child {
-    margin-top: -80px;
-}
 }
 
 @media (max-width:991px){
@@ -1460,15 +1451,9 @@ section.about-really-section .heading-wrapper {
 .inner-page-banner-title .big-foot-logo img {
     max-width: 60px;
 }
-.inner-page-banner-title + main section:first-child .heading-wrapper, .inner-page-banner-title + main section:first-child .top-heading {
-    padding: 0 80px;
-}
 .inner-page-banner-title .big-foot-logo {
-    bottom: 25%;
+    bottom: 28%;
     left: 2%;
-}
-.inner-page-banner-title + main section:first-child {
-    margin-top: -70px;
 }
 }
 
@@ -1583,7 +1568,7 @@ section.how-itworks-section .how-itworks-box {
 section.how-itworks-section .heading-wrapper {
     margin-bottom: 30px;
 }
-section.seo-digital-marketing-section .seo-digital-middle-box .disc ul li::before, section.seo-high-quality-section .white-box ul li::before {
+section.seo-digital-marketing-section .seo-digital-middle-box .disc ul li::before, section.seo-high-quality-section .white-box ul li::before, .inner-chooli-with-work .disp-blk.disc .white-box ul li::before {
     width: 20px;
     height: 20px;
 }
@@ -1803,9 +1788,6 @@ form.main-form-register, .admin-main-form-login form.main-login-form {
 .site-main-banner .banner-content {
     padding: 0px 20px;
 }
-.inner-page-banner-title + main section:first-child .heading-wrapper, .inner-page-banner-title + main section:first-child .top-heading {
-    padding: 0 60px;
-}
 .inner-page-banner-title .big-foot-logo {
     bottom: 20%;
 }
@@ -1884,3 +1866,19 @@ form.main-form-register, .admin-main-form-login form.main-login-form {
 
 }
 
+
+/* Page transition fade-in */
+.page-transition {
+  animation: pageFadeIn 0.4s ease forwards;
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

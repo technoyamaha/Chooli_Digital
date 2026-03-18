@@ -8,11 +8,11 @@ const ServiceCard = ({ service, isActive, stepNumber, onReadMore }) => {
     if (onReadMore) {
       onReadMore(service.id)
     } else if (service.slug) {
-      navigate(`/services/${service.slug}`)
+      navigate(`${service.slug}`)
     }
   }
 
-  const readMoreUrl = service.slug ? `/services/${service.slug}` : '#'
+  const readMoreUrl = service.slug ? `${service.slug}` : '#'
 
   return (
     <>

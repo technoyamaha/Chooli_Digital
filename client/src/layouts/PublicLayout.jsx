@@ -5,7 +5,7 @@ import socialService from '../services/socialService'
 import Header from '../components/layout/Header'
 import Banner from '../components/layout/Banner'
 import Footer from '../components/layout/Footer'
-// import { getAssetPath } from '../../utils/assetPath'
+import Loading from '../components/common/Loading'
 import { getAssetPath } from '../utils/assetPath'
 
 const PublicLayout = () => {
@@ -16,13 +16,12 @@ const PublicLayout = () => {
   const [homepageData, setHomepageData] = useState(null)
   const [dynamicBannerTitle, setDynamicBannerTitle] = useState(null)
   const [dynamicBannerImage, setDynamicBannerImage] = useState(null)
+  const [layoutReady, setLayoutReady] = useState(false)
   const location = useLocation()
 
   useEffect(() => {
-    fetchPages()
-    fetchSettings()
-    fetchSocialLinks()
-    fetchHomepageData()
+    Promise.all([fetchPages(), fetchSettings(), fetchSocialLinks(), fetchHomepageData()])
+      .finally(() => setLayoutReady(true))
   }, [])
 
   // Reset dynamic banner title and image when route changes
@@ -35,7 +34,6 @@ const PublicLayout = () => {
     try {
       const response = await api.get('/public/pages')
       const allPages = response.data.pages || []
-      
       setHeaderPages(allPages.filter(page => page.menuLocation === 'header'))
       setFooterPages(allPages.filter(page => page.menuLocation === 'footer'))
     } catch (err) {
@@ -86,7 +84,7 @@ const PublicLayout = () => {
     { label: 'Blog', href: '/blog' },
     ...headerPages.map(page => ({
       label: page.title,
-      href: `/page/${page.slug}`
+      href: `/${page.slug}`
     })),
     { label: 'Contact', href: '/contact' },
     
@@ -210,6 +208,14 @@ const PublicLayout = () => {
 
   const bannerContent = getBannerContent()
 
+  if (!layoutReady) {
+    return (
+      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#0a0a0a' }}>
+        <Loading />
+      </div>
+    )
+  }
+
   return (
     <div id="smooth-wrapper" className="define_float">
       <div id="smooth-content" className="define_float">
@@ -225,7 +231,7 @@ const PublicLayout = () => {
 
           <Banner {...bannerContent} />
 
-          <main>
+          <main key={location.pathname} className="page-transition">
             <Outlet context={{ 
               setBannerTitle: setDynamicBannerTitle,
               setBannerImage: setDynamicBannerImage,

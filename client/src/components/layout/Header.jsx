@@ -116,9 +116,9 @@ const Header = ({
                             <span className="menu-arrow"></span>
                           </a>
                           <ul className="submenu" style={{ display: isServicesOpen ? 'block' : 'none' }}>
-                            <li className={isActiveRoute('/services') ? 'active' : ''}><Link to="/services">SEO</Link></li>
-                            <li className={isActiveRoute('/ppc-advertising') || isActiveRoute('/pay-per-click') ? 'active' : ''}><Link to="/ppc-advertising">Pay Per Click</Link></li>
-                            <li className={isActiveRoute('/services/web-development') ? 'active' : ''}><Link to="/services/web-development">Web Dev</Link></li>
+                            <li className={isActiveRoute('/seo') ? 'active' : ''}><Link to="/seo">SEO</Link></li>
+                            <li className={isActiveRoute('/pay-per-click') || isActiveRoute('/pay-per-click') ? 'active' : ''}><Link to="/pay-per-click">Pay Per Click</Link></li>
+                            <li className={isActiveRoute('/web-dev') ? 'active' : ''}><Link to="/web-dev">Web Dev</Link></li>
                           </ul>
                         </li>
                       )
