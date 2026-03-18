@@ -1,7 +1,7 @@
 {
   "name": "reactpress-client",
   "version": "1.0.0",
-  "description": "ReactPress CMS Frontend - React + Vite",
+  "description": "ChooliDigital CMS Frontend - React + Vite",
   "type": "module",
   "scripts": {
     "dev": "vite",

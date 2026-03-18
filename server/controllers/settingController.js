@@ -12,7 +12,7 @@ const getSettings = async (req, res, next) => {
     // If no settings exist, create default settings
     if (!settings) {
       settings = await Setting.create({
-        siteTitle: "ReactPress",
+        siteTitle: "Chooli Digital",
         siteDescription: "A modern CMS built with React and Node.js",
         activeTheme: "default",
       });
@@ -75,7 +75,7 @@ const updateSettings = async (req, res, next) => {
 
     if (!settings) {
       settings = await Setting.create({
-        siteTitle: "ReactPress",
+        siteTitle: "Chooli Digital",
         siteDescription: "",
         activeTheme: "default",
       });

@@ -6,7 +6,7 @@ describe('SEO Component', () => {
   beforeEach(() => {
     // Clear all meta tags before each test
     document.head.querySelectorAll('meta').forEach(tag => tag.remove());
-    document.title = 'ReactPress CMS';
+    document.title = 'Chooli Digital CMS';
   });
 
   afterEach(() => {
@@ -125,7 +125,7 @@ describe('SEO Component', () => {
 
   it('should use default title when no title provided', () => {
     render(<SEO />);
-    expect(document.title).toBe('ReactPress CMS');
+    expect(document.title).toBe('Chooli Digital CMS');
   });
 
   it('should reset title on unmount', () => {
@@ -133,7 +133,7 @@ describe('SEO Component', () => {
     expect(document.title).toBe('Temporary Title');
     
     unmount();
-    expect(document.title).toBe('ReactPress CMS');
+    expect(document.title).toBe('Chooli Digital CMS');
   });
 
   it('should not create meta tags for undefined props', () => {

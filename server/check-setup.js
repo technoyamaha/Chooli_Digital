@@ -9,7 +9,7 @@
 const fs = require('fs');
 const path = require('path');
 
-console.log('🔍 ReactPress Backend Setup Checker\n');
+console.log('🔍 Chooli Digital Backend Setup Checker\n');
 
 const checks = [];
 

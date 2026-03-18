@@ -81,14 +81,14 @@ describe('Settings Management - Unit Tests', () => {
 
     expect(response.status).toBe(200);
     expect(response.body.success).toBe(true);
-    expect(response.body.settings.siteTitle).toBe('ReactPress');
+    expect(response.body.settings.siteTitle).toBe('Chooli Digital');
     expect(response.body.settings.siteDescription).toBeTruthy();
     expect(response.body.settings.activeTheme).toBe('default');
 
     // Verify settings were created in database
     const settings = await Setting.findOne();
     expect(settings).not.toBeNull();
-    expect(settings.siteTitle).toBe('ReactPress');
+    expect(settings.siteTitle).toBe('Chooli Digital');
   });
 
   test('should allow public access to get settings', async () => {

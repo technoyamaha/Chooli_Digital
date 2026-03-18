@@ -1,4 +1,4 @@
--- ReactPress Database Schema
+-- Chooli Digital Database Schema
 -- Run this in phpMyAdmin if you don't have access to Sequelize CLI
 
 -- Create tables
@@ -75,7 +75,7 @@ CREATE TABLE IF NOT EXISTS `comments` (
 
 CREATE TABLE IF NOT EXISTS `settings` (
   `id` INT NOT NULL AUTO_INCREMENT,
-  `site_title` VARCHAR(255) DEFAULT 'ReactPress',
+  `site_title` VARCHAR(255) DEFAULT 'Chooli Digital',
   `site_description` TEXT,
   `active_theme` VARCHAR(255) DEFAULT 'default',
   `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -115,7 +115,7 @@ INSERT INTO `users` (`name`, `email`, `password`, `role`) VALUES
 
 -- Insert default settings
 INSERT INTO `settings` (`site_title`, `site_description`, `active_theme`) VALUES
-('ReactPress', 'A modern CMS built with React and Node.js', 'default');
+('Chooli Digital', 'A modern CMS built with React and Node.js', 'default');
 
 -- Insert sample categories
 INSERT INTO `categories` (`name`, `slug`) VALUES

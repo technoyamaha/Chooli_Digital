@@ -26,7 +26,7 @@ describe('AdminLayout', () => {
 
     renderWithRouter(<AdminLayout />);
 
-    expect(screen.getByText('ReactPress Admin')).toBeInTheDocument();
+    expect(screen.getByText('Chooli Digital Admin')).toBeInTheDocument();
   });
 
   it('should render user name and role in header', () => {

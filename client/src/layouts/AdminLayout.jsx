@@ -108,7 +108,7 @@ const AdminLayout = () => {
           >
             ☰
           </button>
-          <h1 className={styles.siteTitle}>ReactPress Admin</h1>
+          <h1 className={styles.siteTitle}>Chooli Digital Admin</h1>
         </div>
 
         <div className={styles.headerRight}>

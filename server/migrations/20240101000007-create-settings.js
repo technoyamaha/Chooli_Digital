@@ -11,7 +11,7 @@ module.exports = {
       },
       site_title: {
         type: Sequelize.STRING(255),
-        defaultValue: 'ReactPress'
+        defaultValue: 'Chooli Digital'
       },
       site_description: {
         type: Sequelize.TEXT,
