@@ -80,7 +80,6 @@ const PublicLayout = () => {
   const navigationItems = [
     { label: 'Home', href: '/' },
     { label: 'Services', href: '/services' },
-    { label: 'About', href: '/about-us' },
     { label: 'Blog', href: '/blog' },
     ...headerPages.map(page => ({
       label: page.title,
