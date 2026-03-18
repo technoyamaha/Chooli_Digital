@@ -379,7 +379,7 @@ const MediaManager = ({ selectionMode = false, onSelect = null }) => {
               />
             </div>
             <div className={styles.previewActions}>
-              <Button
+              {/* <Button
                 variant="danger"
                 onClick={() => {
                   setShowPreview(false);
@@ -387,7 +387,7 @@ const MediaManager = ({ selectionMode = false, onSelect = null }) => {
                 }}
               >
                 Delete File
-              </Button>
+              </Button> */}
               <Button
                 variant="secondary"
                 onClick={() => {
