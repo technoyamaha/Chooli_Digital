@@ -169,19 +169,19 @@ function About() {
             }} />
           </div>
           <div className="why-choose-ppc-box-wrapper web-development-services-box-wrapper what-we-do-inner">
-            <div className="why-choose-ppc-box white-box">
+            <div className="why-choose-ppc-box white-box disc">
               <div dangerouslySetInnerHTML={{ __html: getFieldValue(whatWeDoSection, 'card_1_title') || '<h4>Search Engine Optimization (SEO)</h4>' }} />
               <div className="disc" dangerouslySetInnerHTML={{ __html: getFieldValue(whatWeDoSection, 'card_1_description') || '' }} />
             </div>
-            <div className="why-choose-ppc-box white-box">
+            <div className="why-choose-ppc-box white-box disc">
               <div dangerouslySetInnerHTML={{ __html: getFieldValue(whatWeDoSection, 'card_2_title') || '<h4>Paid Advertising (Google &amp; Social Ads)</h4>' }} />
               <div className="disc" dangerouslySetInnerHTML={{ __html: getFieldValue(whatWeDoSection, 'card_2_description') || '' }} />
             </div>
-            <div className="why-choose-ppc-box white-box">
+            <div className="why-choose-ppc-box white-box disc">
               <div dangerouslySetInnerHTML={{ __html: getFieldValue(whatWeDoSection, 'card_3_title') || '<h4>Website Development</h4>' }} />
               <div className="disc" dangerouslySetInnerHTML={{ __html: getFieldValue(whatWeDoSection, 'card_3_description') || '' }} />
             </div>
-            <div className="why-choose-ppc-box white-box">
+            <div className="why-choose-ppc-box white-box disc">
               <div dangerouslySetInnerHTML={{ __html: getFieldValue(whatWeDoSection, 'card_4_title') || '<h4>Local Search Optimization</h4>' }} />
               <div className="disc" dangerouslySetInnerHTML={{ __html: getFieldValue(whatWeDoSection, 'card_4_description') || '' }} />
             </div>
@@ -207,9 +207,9 @@ function About() {
                 __html: getFieldValue(whyBusinessesSection, 'description_1') || ''
               }} />
               <div className="disp-blk disc">
-                <div className="white-box">
+                <div className="white-box disc">
                   <p className="disc">{getFieldValue(whyBusinessesSection, 'bullet_box_title') || ''}</p>
-                  <div dangerouslySetInnerHTML={{ __html: getFieldValue(whyBusinessesSection, 'bullet_points') || '' }} />
+                  <div class="disc" dangerouslySetInnerHTML={{ __html: getFieldValue(whyBusinessesSection, 'bullet_points') || '' }} />
                 </div>
               </div>
               <div className="disp-blk disc" dangerouslySetInnerHTML={{
