@@ -159,11 +159,11 @@ function App() {
             {/* sourav 27-02-2026 */}
             <Route path="home" element={<Homepage />} />
 
-            <Route path="services" element={<ServicesBuilder />} />
+            <Route path="seo" element={<ServicesBuilder />} />
             <Route path="about-us" element={<AboutUsBuilder />} /> 
            
-            <Route path="services/:slug" element={<ServiceBuilder />} />
-            <Route path="contact-us" element={<ContactUsBuilder />} />
+            <Route path="seo/:slug" element={<ServiceBuilder />} />
+            <Route path="contact" element={<ContactUsBuilder />} />
 
             <Route path="pay-per-click" element={<PayPerClick />} />          
 

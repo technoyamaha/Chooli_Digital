@@ -34,6 +34,10 @@ const PageList = () => {
 
   const [pageOptions, setPageOptions] = useState([]);
 
+  // Drag & drop States
+  const [draggedPageId, setDraggedPageId] = useState(null);
+  const [reordering, setReordering] = useState(false);
+
   useEffect(() => {
     fetchPages();
   }, [currentPage, statusFilter]);
@@ -94,8 +98,8 @@ const PageList = () => {
       return;
     }
     // If service page → go to service builder
-    if (page.slug === "services") {
-      navigate("/admin/services");
+    if (page.slug === "seo") {
+      navigate("/admin/seo");
       return;
     }
     // If about-us page → go to About-Us builder
@@ -111,8 +115,8 @@ const PageList = () => {
     // }
 
     // If contact-us page → go to Contact-Us builder
-    if (page.slug === "contact-us") {
-      navigate("/admin/contact-us");
+    if (page.slug === "contact") {
+      navigate("/admin/contact");
       return;
     }
 
@@ -122,8 +126,8 @@ const PageList = () => {
     }
 
     // If web-development page → go to fixed Web Development builder
-    if (page.slug === "web-development") {
-      navigate("/admin/services/web-development");
+    if (page.slug === "web-dev") {
+      navigate("/admin/seo/web-dev");
       return;
     }
 
@@ -181,7 +185,7 @@ const PageList = () => {
     const data = await pageService.getAllPages({
       page: 1,
       limit: 100,
-      slug: "services",
+      slug: "seo",
     });
 
     return (
@@ -191,60 +195,23 @@ const PageList = () => {
     );
   };
 
-  const handleCreatePageOLD = async () => {
-    if (!createModal.title.trim()) {
-      setError("Please enter a page title");
-      return;
-    }
+  const savePagePriorities = async (updatedPages) => {
     try {
-      setCreateModal((prev) => ({ ...prev, creating: true }));
-      setError("");
-      setSuccess("");
-      const select = document.getElementById("pageSlug");
-      const pageSlug = select ? select.value : null;
-      console.log("pageSlug", pageSlug);
-      let slug = generateSlug(createModal.title);
-      let template = "normal";
-      let pageType = "none";
+      setReordering(true);
 
-      let parentId = null;
-      console.log("createModal.layout------------", createModal.layout);
-      console.log("pageSlug------------", pageSlug);
-      if (createModal.layout === "service") {
-        template = "service";
-        if (pageSlug != null) {
-          pageType = "Child";
-          console.log(1);
+      const payload = updatedPages.map((page, index) => ({
+        id: page.id,
+        priority: index + 1,
+      }));
 
-          parentId = pageSlug;
-        } else {
-          console.log(2);
-          const servicesParent = await getServicesParentPage();
-          pageType = "Parent";
-          parentId = null;
-        }
-      }
-
-      await pageService.createPage({
-        title: createModal.title.trim(),
-        slug,
-        content: "",
-        status: "draft",
-        menuLocation: "none",
-        metaTitle: null,
-        metaDescription: null,
-        template,
-        pageType,
-        parentId,
-      });
-
-      handleCreateModalClose();
+      await pageService.reorderPages(payload);
+      setSuccess("Page order updated successfully");
       fetchPages();
-      navigate("/admin/pages");
     } catch (err) {
-      setError(err.response?.data?.message || "Failed to create page");
-      console.log("ERORR HEREEE----- ", err.message);
-      setCreateModal((prev) => ({ ...prev, creating: false }));
+      setError(err.response?.data?.message || "Failed to update page order");
+      fetchPages();
+    } finally {
+      setReordering(false);
     }
   };
 
@@ -259,7 +226,19 @@ const PageList = () => {
       setError("");
       setSuccess("");
 
+      // let slug = generateSlug(createModal.title);
+
       let slug = generateSlug(createModal.title);
+
+      if (slug === "contact-us") {
+        slug = "contact";
+      }
+
+      // For the  web-development
+      if (slug === "web-development") {
+        slug = "web-dev";
+      }
+
       let template = "normal";
       let pageType = "none";
       let parentId = null;
@@ -301,13 +280,23 @@ const PageList = () => {
       //   return;
       // }
 
+      if (slug === "seo") {
+        navigate("/admin/seo");
+        return;
+      }
+
+      if (slug === "contact") {
+        navigate("/admin/contact");
+        return;
+      }
+
       if (slug === "pay-per-click") {
         navigate("/admin/pay-per-click");
         return;
       }
 
-      if (slug === "web-development") {
-        navigate("/admin/services/web-development");
+      if (slug === "web-dev") {
+        navigate("/admin/seo/web-dev");
         return;
       }
 
@@ -330,13 +319,18 @@ const PageList = () => {
       //   return;
       // }
 
+      if (matchedPage?.slug === "contact") {
+        navigate("/admin/contact");
+        return;
+      }
+
       if (matchedPage?.slug === "pay-per-click") {
         navigate("/admin/pay-per-click");
         return;
       }
 
-      if (matchedPage?.slug === "web-development") {
-        navigate("/admin/services/web-development");
+      if (matchedPage?.slug === "web-dev") {
+        navigate("/admin/seo/web-dev");
         return;
       }
 
@@ -361,6 +355,37 @@ const PageList = () => {
       </div>
     );
   }
+
+  // Drah & Drop Helper Method's :
+  const handleDragStart = (pageId) => {
+    setDraggedPageId(pageId);
+  };
+
+  const handleDragOver = (e) => {
+    e.preventDefault();
+  };
+
+  const handleDrop = async (targetPageId) => {
+    if (!draggedPageId || draggedPageId === targetPageId) return;
+
+    const updatedPages = [...pages];
+    const draggedIndex = updatedPages.findIndex((p) => p.id === draggedPageId);
+    const targetIndex = updatedPages.findIndex((p) => p.id === targetPageId);
+
+    if (draggedIndex === -1 || targetIndex === -1) return;
+
+    const [draggedItem] = updatedPages.splice(draggedIndex, 1);
+    updatedPages.splice(targetIndex, 0, draggedItem);
+
+    setPages(updatedPages);
+    setDraggedPageId(null);
+
+    await savePagePriorities(updatedPages);
+  };
+
+  const handleDragEnd = () => {
+    setDraggedPageId(null);
+  };
 
   return (
     <div className="main-create-page">
@@ -432,10 +457,15 @@ const PageList = () => {
         </div>
       ) : (
         <>
+          {reordering && (
+            <div className={styles.reorderingText}>Updating page order...</div>
+          )}
+
           <div className={styles.tableContainer}>
             <table className={styles.table}>
               <thead>
                 <tr>
+                  <th>Priority</th>
                   <th>Title</th>
                   <th>Status</th>
                   <th>Menu Location</th>
@@ -445,8 +475,25 @@ const PageList = () => {
                 </tr>
               </thead>
               <tbody>
-                {pages.map((page) => (
-                  <tr key={page.id}>
+                {pages.map((page, index) => (
+                  <tr
+                    key={page.id}
+                    draggable
+                    onDragStart={() => handleDragStart(page.id)}
+                    onDragOver={handleDragOver}
+                    onDrop={() => handleDrop(page.id)}
+                    onDragEnd={handleDragEnd}
+                    className={
+                      draggedPageId === page.id ? styles.draggingRow : ""
+                    }
+                  >
+                    <td>
+                      <div className={styles.priorityCell}>
+                        <span className={styles.dragHandle}>⋮⋮</span>
+                        <span>{(currentPage - 1) * 10 + index + 1}</span>
+                      </div>
+                    </td>
+
                     <td className={styles.titleCell}>
                       <div className={styles.title}>{page.title}</div>
                       <div className={styles.slug}>/{page.slug}</div>

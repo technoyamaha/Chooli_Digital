@@ -61,6 +61,12 @@ const pageService = {
     const response = await api.delete(`/pages/${id}`);
     return response.data;
   },
+
+  reorderPages: async (pages) => {
+  const response = await api.put("/pages/reorder", { pages });
+  return response.data;
+},
+
 };
 
 export default pageService;

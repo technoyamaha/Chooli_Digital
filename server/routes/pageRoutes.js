@@ -1,39 +1,3 @@
-// const express = require('express');
-// const router = express.Router();
-// const {
-//   getAllPages,
-//   getPageById,
-//   getPageBySlug,
-//   createPage,
-//   updatePage,
-//   deletePage
-// } = require('../controllers/pageController');
-// const { verifyToken } = require('../middleware/authMiddleware');
-// const { checkRole } = require('../middleware/roleMiddleware');
-
-// router.get('/', getAllPages);
-// router.get('/:id', verifyToken, checkRole(['Editor', 'Admin']), getPageById);
-// router.get('/slug/:slug', getPageBySlug);
-// router.post(
-//   '/',
-//   verifyToken,
-//   checkRole(['Editor', 'Admin']),
-//   createPage
-// );
-// router.put(
-//   '/:id',
-//   verifyToken,
-//   checkRole(['Editor', 'Admin']),
-//   updatePage
-// );
-// router.delete(
-//   '/:id',
-//   verifyToken,
-//   checkRole(['Editor', 'Admin']),
-//   deletePage
-// );
-
-// module.exports = router;
 
 
 const express = require('express');
@@ -44,7 +8,8 @@ const {
   getPageBySlug,
   createPage,
   updatePage,
-  deletePage
+  deletePage,
+  reorderPages,
 } = require('../controllers/pageController');
 const { verifyToken } = require('../middleware/authMiddleware');
 const { checkRole } = require('../middleware/roleMiddleware');
@@ -55,6 +20,8 @@ const { checkRole } = require('../middleware/roleMiddleware');
  * @access  Public
  */
 router.get('/', getAllPages);
+
+router.put("/reorder", verifyToken, checkRole(['Editor', 'Admin']), reorderPages);
 
 /**
  * @route   GET /api/pages/slug/:slug
@@ -105,5 +72,7 @@ router.delete(
   checkRole(['Editor', 'Admin']),
   deletePage
 );
+
+
 
 module.exports = router;

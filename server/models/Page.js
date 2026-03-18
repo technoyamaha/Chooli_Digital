@@ -54,11 +54,16 @@ module.exports = (sequelize) => {
         allowNull: false,
         defaultValue: "none",
         field: "page_type",
-      },     
+      },
       parentId: {
         type: DataTypes.INTEGER,
         allowNull: true,
         field: "parent_id",
+      },
+      priority: {
+        type: DataTypes.INTEGER,
+        allowNull: false,
+        defaultValue: 0,
       },
     },
     {
