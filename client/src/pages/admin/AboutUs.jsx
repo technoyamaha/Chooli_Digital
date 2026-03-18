@@ -131,20 +131,14 @@ const AboutUs = () => {
     });
 
   // Refs for editors
-  const aboutHeroDescriptionRef = useRef(null);
+ 
   const bigfootDescription1Ref = useRef(null);
-  const bigfootDescription2Ref = useRef(null);
-  const bigfootDescription3Ref = useRef(null);
-  const bigfootDescription4Ref = useRef(null);
-  const bigfootDescription5Ref = useRef(null);
-  const bigfootDescription6Ref = useRef(null);
-  const bigfootDescription7Ref = useRef(null);
+
 
   const nerdsIntroDescriptionRef = useRef(null);
   const nerdsBulletPointsRef = useRef(null);
   const nerdsBottomDescription1Ref = useRef(null);
-  const nerdsBottomDescription2Ref = useRef(null);
-  const nerdsBottomDescription3Ref = useRef(null);
+
 
   const whyChooliIntroDescription1Ref = useRef(null);
   const whyChooliIntroDescription2Ref = useRef(null);
@@ -152,7 +146,7 @@ const AboutUs = () => {
   const whyChooliRightDescription2Ref = useRef(null);
   const whyChooliBulletPointsRef = useRef(null);
   const whyChooliBottomDescription1Ref = useRef(null);
-  const whyChooliBottomDescription2Ref = useRef(null);
+
 
   const whatWeActuallyDoSubtitleRef = useRef(null);
   const whatWeActuallyDoCard1DescriptionRef = useRef(null);
@@ -162,23 +156,14 @@ const AboutUs = () => {
   const whatWeActuallyDoBottomDescriptionRef = useRef(null);
 
   const whyBusinessesDescription1Ref = useRef(null);
-  const whyBusinessesDescription2Ref = useRef(null);
-  const whyBusinessesDescription3Ref = useRef(null);
   const whyBusinessesBulletPointsRef = useRef(null);
   const whyBusinessesBottomDescriptionRef = useRef(null);
 
   const differentKindDescription1Ref = useRef(null);
-  const differentKindDescription2Ref = useRef(null);
-  const differentKindDescription3Ref = useRef(null);
-  const differentKindDescription4Ref = useRef(null);
-  const differentKindDescription5Ref = useRef(null);
-  const differentKindDescription6Ref = useRef(null);
+
 
   const readyLegendDescription1Ref = useRef(null);
-  const readyLegendDescription2Ref = useRef(null);
-  const readyLegendDescription3Ref = useRef(null);
-  const readyLegendDescription4Ref = useRef(null);
-  const readyLegendDescription5Ref = useRef(null);
+
 
   const handleQuillImageUpload = async (editorRef) => {
     const input = document.createElement("input");
@@ -264,45 +249,13 @@ const AboutUs = () => {
     "image",
   ];
 
-  const aboutHeroDescriptionModules = useMemo(
-    () => getQuillModules(aboutHeroDescriptionRef),
-    [],
-  );
 
   const bigfootDescription1Modules = useMemo(
     () => getQuillModules(bigfootDescription1Ref),
     [],
   );
 
-  const bigfootDescription2Modules = useMemo(
-    () => getQuillModules(bigfootDescription2Ref),
-    [],
-  );
 
-  const bigfootDescription3Modules = useMemo(
-    () => getQuillModules(bigfootDescription3Ref),
-    [],
-  );
-
-  const bigfootDescription4Modules = useMemo(
-    () => getQuillModules(bigfootDescription4Ref),
-    [],
-  );
-
-  const bigfootDescription5Modules = useMemo(
-    () => getQuillModules(bigfootDescription5Ref),
-    [],
-  );
-
-  const bigfootDescription6Modules = useMemo(
-    () => getQuillModules(bigfootDescription6Ref),
-    [],
-  );
-
-  const bigfootDescription7Modules = useMemo(
-    () => getQuillModules(bigfootDescription7Ref),
-    [],
-  );
 
   const nerdsIntroDescriptionModules = useMemo(
     () => getQuillModules(nerdsIntroDescriptionRef),
@@ -316,16 +269,6 @@ const AboutUs = () => {
 
   const nerdsBottomDescription1Modules = useMemo(
     () => getQuillModules(nerdsBottomDescription1Ref),
-    [],
-  );
-
-  const nerdsBottomDescription2Modules = useMemo(
-    () => getQuillModules(nerdsBottomDescription2Ref),
-    [],
-  );
-
-  const nerdsBottomDescription3Modules = useMemo(
-    () => getQuillModules(nerdsBottomDescription3Ref),
     [],
   );
 
@@ -356,11 +299,6 @@ const AboutUs = () => {
 
   const whyChooliBottomDescription1Modules = useMemo(
     () => getQuillModules(whyChooliBottomDescription1Ref),
-    [],
-  );
-
-  const whyChooliBottomDescription2Modules = useMemo(
-    () => getQuillModules(whyChooliBottomDescription2Ref),
     [],
   );
 
@@ -399,16 +337,6 @@ const AboutUs = () => {
     [],
   );
 
-  const whyBusinessesDescription2Modules = useMemo(
-    () => getQuillModules(whyBusinessesDescription2Ref),
-    [],
-  );
-
-  const whyBusinessesDescription3Modules = useMemo(
-    () => getQuillModules(whyBusinessesDescription3Ref),
-    [],
-  );
-
   const whyBusinessesBulletPointsModules = useMemo(
     () => getQuillModules(whyBusinessesBulletPointsRef),
     [],
@@ -424,56 +352,14 @@ const AboutUs = () => {
     [],
   );
 
-  const differentKindDescription2Modules = useMemo(
-    () => getQuillModules(differentKindDescription2Ref),
-    [],
-  );
-
-  const differentKindDescription3Modules = useMemo(
-    () => getQuillModules(differentKindDescription3Ref),
-    [],
-  );
-
-  const differentKindDescription4Modules = useMemo(
-    () => getQuillModules(differentKindDescription4Ref),
-    [],
-  );
-
-  const differentKindDescription5Modules = useMemo(
-    () => getQuillModules(differentKindDescription5Ref),
-    [],
-  );
-
-  const differentKindDescription6Modules = useMemo(
-    () => getQuillModules(differentKindDescription6Ref),
-    [],
-  );
+ 
 
   const readyLegendDescription1Modules = useMemo(
     () => getQuillModules(readyLegendDescription1Ref),
     [],
   );
 
-  const readyLegendDescription2Modules = useMemo(
-    () => getQuillModules(readyLegendDescription2Ref),
-    [],
-  );
-
-  const readyLegendDescription3Modules = useMemo(
-    () => getQuillModules(readyLegendDescription3Ref),
-    [],
-  );
-
-  const readyLegendDescription4Modules = useMemo(
-    () => getQuillModules(readyLegendDescription4Ref),
-    [],
-  );
-
-  const readyLegendDescription5Modules = useMemo(
-    () => getQuillModules(readyLegendDescription5Ref),
-    [],
-  );
-
+ 
   useEffect(() => {
     fetchAboutPage();
   }, []);
@@ -939,23 +825,7 @@ const AboutUs = () => {
           </div>
         </div>
 
-        <div className={styles.formGroup}>
-          <label>About Description</label>
-
-          <ReactQuill
-            ref={aboutHeroDescriptionRef}
-            theme="snow"
-            value={addApiBaseToHtmlImages(aboutHero.about_description)}
-            onChange={(value) =>
-              setAboutHero((prev) => ({
-                ...prev,
-                about_description: stripApiBaseFromHtml(value),
-              }))
-            }
-            formats={quillFormats}
-            modules={aboutHeroDescriptionModules}
-          />
-        </div>
+       
       </div>
 
       {/* SECTION 2 — MESSAGE FROM BIGFOOT */}
@@ -1053,120 +923,7 @@ const AboutUs = () => {
                 modules={bigfootDescription1Modules}
               />
             </div>
-
-            <div className={styles.formGroup}>
-              <label>Description 2</label>
-              <ReactQuill
-                ref={bigfootDescription2Ref}
-                theme="snow"
-                value={addApiBaseToHtmlImages(
-                  messageFromBigfootSection.description_2,
-                )}
-                onChange={(value) =>
-                  setMessageFromBigfootSection((prev) => ({
-                    ...prev,
-                    description_2: stripApiBaseFromHtml(value),
-                  }))
-                }
-                formats={quillFormats}
-                modules={bigfootDescription2Modules}
-              />
-            </div>
-
-            <div className={styles.formGroup}>
-              <label>Description 3</label>
-              <ReactQuill
-                ref={bigfootDescription3Ref}
-                theme="snow"
-                value={addApiBaseToHtmlImages(
-                  messageFromBigfootSection.description_3,
-                )}
-                onChange={(value) =>
-                  setMessageFromBigfootSection((prev) => ({
-                    ...prev,
-                    description_3: stripApiBaseFromHtml(value),
-                  }))
-                }
-                formats={quillFormats}
-                modules={bigfootDescription3Modules}
-              />
-            </div>
-
-            <div className={styles.formGroup}>
-              <label>Description 4</label>
-              <ReactQuill
-                ref={bigfootDescription4Ref}
-                theme="snow"
-                value={addApiBaseToHtmlImages(
-                  messageFromBigfootSection.description_4,
-                )}
-                onChange={(value) =>
-                  setMessageFromBigfootSection((prev) => ({
-                    ...prev,
-                    description_4: stripApiBaseFromHtml(value),
-                  }))
-                }
-                formats={quillFormats}
-                modules={bigfootDescription4Modules}
-              />
-            </div>
-
-            <div className={styles.formGroup}>
-              <label>Description 5</label>
-              <ReactQuill
-                ref={bigfootDescription5Ref}
-                theme="snow"
-                value={addApiBaseToHtmlImages(
-                  messageFromBigfootSection.description_5,
-                )}
-                onChange={(value) =>
-                  setMessageFromBigfootSection((prev) => ({
-                    ...prev,
-                    description_5: stripApiBaseFromHtml(value),
-                  }))
-                }
-                formats={quillFormats}
-                modules={bigfootDescription5Modules}
-              />
-            </div>
-
-            <div className={styles.formGroup}>
-              <label>Description 6</label>
-              <ReactQuill
-                ref={bigfootDescription6Ref}
-                theme="snow"
-                value={addApiBaseToHtmlImages(
-                  messageFromBigfootSection.description_6,
-                )}
-                onChange={(value) =>
-                  setMessageFromBigfootSection((prev) => ({
-                    ...prev,
-                    description_6: stripApiBaseFromHtml(value),
-                  }))
-                }
-                formats={quillFormats}
-                modules={bigfootDescription6Modules}
-              />
-            </div>
-
-            <div className={styles.formGroup}>
-              <label>Description 7</label>
-              <ReactQuill
-                ref={bigfootDescription7Ref}
-                theme="snow"
-                value={addApiBaseToHtmlImages(
-                  messageFromBigfootSection.description_7,
-                )}
-                onChange={(value) =>
-                  setMessageFromBigfootSection((prev) => ({
-                    ...prev,
-                    description_7: stripApiBaseFromHtml(value),
-                  }))
-                }
-                formats={quillFormats}
-                modules={bigfootDescription7Modules}
-              />
-            </div>
+           
           </div>
         </div>
       </div>
@@ -1289,45 +1046,9 @@ const AboutUs = () => {
               />
             </div>
 
-            <div className={styles.formGroup}>
-              <label>Bottom Description 2</label>
+           
+            
 
-              <ReactQuill
-                ref={nerdsBottomDescription2Ref}
-                theme="snow"
-                value={addApiBaseToHtmlImages(
-                  nerdsBehindLegendSection.bottom_description_2,
-                )}
-                onChange={(value) =>
-                  setNerdsBehindLegendSection((prev) => ({
-                    ...prev,
-                    bottom_description_2: stripApiBaseFromHtml(value),
-                  }))
-                }
-                formats={quillFormats}
-                modules={nerdsBottomDescription2Modules}
-              />
-            </div>
-
-            <div className={styles.formGroup}>
-              <label>Bottom Description 3</label>
-
-              <ReactQuill
-                ref={nerdsBottomDescription3Ref}
-                theme="snow"
-                value={addApiBaseToHtmlImages(
-                  nerdsBehindLegendSection.bottom_description_3,
-                )}
-                onChange={(value) =>
-                  setNerdsBehindLegendSection((prev) => ({
-                    ...prev,
-                    bottom_description_3: stripApiBaseFromHtml(value),
-                  }))
-                }
-                formats={quillFormats}
-                modules={nerdsBottomDescription3Modules}
-              />
-            </div>
           </div>
 
           {/* RIGHT IMAGE */}
@@ -1616,25 +1337,8 @@ const AboutUs = () => {
               />
             </div>
 
-            <div className={styles.formGroup}>
-              <label>Bottom Description 2</label>
+           
 
-              <ReactQuill
-                ref={whyChooliBottomDescription2Ref}
-                theme="snow"
-                value={addApiBaseToHtmlImages(
-                  whyChooliExistsSection.bottom_description_2,
-                )}
-                onChange={(value) =>
-                  setWhyChooliExistsSection((prev) => ({
-                    ...prev,
-                    bottom_description_2: stripApiBaseFromHtml(value),
-                  }))
-                }
-                formats={quillFormats}
-                modules={whyChooliBottomDescription2Modules}
-              />
-            </div>
           </div>
         </div>
       </div>
@@ -1905,45 +1609,7 @@ const AboutUs = () => {
               />
             </div>
 
-            <div className={styles.formGroup}>
-              <label>Description 2</label>
-
-              <ReactQuill
-                ref={whyBusinessesDescription2Ref}
-                theme="snow"
-                value={addApiBaseToHtmlImages(
-                  whyBusinessesWorkWithChooliSection.description_2,
-                )}
-                onChange={(value) =>
-                  setWhyBusinessesWorkWithChooliSection((prev) => ({
-                    ...prev,
-                    description_2: stripApiBaseFromHtml(value),
-                  }))
-                }
-                formats={quillFormats}
-                modules={whyBusinessesDescription2Modules}
-              />
-            </div>
-
-            <div className={styles.formGroup}>
-              <label>Description 3</label>
-
-              <ReactQuill
-                ref={whyBusinessesDescription3Ref}
-                theme="snow"
-                value={addApiBaseToHtmlImages(
-                  whyBusinessesWorkWithChooliSection.description_3,
-                )}
-                onChange={(value) =>
-                  setWhyBusinessesWorkWithChooliSection((prev) => ({
-                    ...prev,
-                    description_3: stripApiBaseFromHtml(value),
-                  }))
-                }
-                formats={quillFormats}
-                modules={whyBusinessesDescription3Modules}
-              />
-            </div>
+            
 
             <div className={styles.formGroup}>
               <label>Bullet Box Title</label>
@@ -2100,105 +1766,7 @@ const AboutUs = () => {
           />
         </div>
 
-        <div className={styles.formGroup}>
-          <label>Description 2</label>
-
-          <ReactQuill
-            ref={differentKindDescription2Ref}
-            theme="snow"
-            value={addApiBaseToHtmlImages(
-              differentKindOfAgencySection.description_2,
-            )}
-            onChange={(value) =>
-              setDifferentKindOfAgencySection((prev) => ({
-                ...prev,
-                description_2: stripApiBaseFromHtml(value),
-              }))
-            }
-            formats={quillFormats}
-            modules={differentKindDescription2Modules}
-          />
-        </div>
-
-        <div className={styles.formGroup}>
-          <label>Description 3</label>
-
-          <ReactQuill
-            ref={differentKindDescription3Ref}
-            theme="snow"
-            value={addApiBaseToHtmlImages(
-              differentKindOfAgencySection.description_3,
-            )}
-            onChange={(value) =>
-              setDifferentKindOfAgencySection((prev) => ({
-                ...prev,
-                description_3: stripApiBaseFromHtml(value),
-              }))
-            }
-            formats={quillFormats}
-            modules={differentKindDescription3Modules}
-          />
-        </div>
-
-        <div className={styles.formGroup}>
-          <label>Description 4</label>
-
-          <ReactQuill
-            ref={differentKindDescription4Ref}
-            theme="snow"
-            value={addApiBaseToHtmlImages(
-              differentKindOfAgencySection.description_4,
-            )}
-            onChange={(value) =>
-              setDifferentKindOfAgencySection((prev) => ({
-                ...prev,
-                description_4: stripApiBaseFromHtml(value),
-              }))
-            }
-            formats={quillFormats}
-            modules={differentKindDescription4Modules}
-          />
-        </div>
-
-        <div className={styles.formGroup}>
-          <label>Description 5</label>
-
-          <ReactQuill
-            ref={differentKindDescription5Ref}
-            theme="snow"
-            value={addApiBaseToHtmlImages(
-              differentKindOfAgencySection.description_5,
-            )}
-            onChange={(value) =>
-              setDifferentKindOfAgencySection((prev) => ({
-                ...prev,
-                description_5: stripApiBaseFromHtml(value),
-              }))
-            }
-            formats={quillFormats}
-            modules={differentKindDescription5Modules}
-          />
-        </div>
-
-        <div className={styles.formGroup}>
-          <label>Description 6</label>
-
-          <ReactQuill
-            ref={differentKindDescription6Ref}
-            theme="snow"
-            value={addApiBaseToHtmlImages(
-              differentKindOfAgencySection.description_6,
-            )}
-            onChange={(value) =>
-              setDifferentKindOfAgencySection((prev) => ({
-                ...prev,
-                description_6: stripApiBaseFromHtml(value),
-              }))
-            }
-            formats={quillFormats}
-            modules={differentKindDescription6Modules}
-          />
-        </div>
+      
       </div>
 
       {/* SECTION 8 — READY TO WORK WITH A LEGEND */}
@@ -2298,85 +1866,7 @@ const AboutUs = () => {
               />
             </div>
 
-            <div className={styles.formGroup}>
-              <label>Description 2</label>
-
-              <ReactQuill
-                ref={readyLegendDescription2Ref}
-                theme="snow"
-                value={addApiBaseToHtmlImages(
-                  readyToWorkWithLegendSection.description_2,
-                )}
-                onChange={(value) =>
-                  setReadyToWorkWithLegendSection((prev) => ({
-                    ...prev,
-                    description_2: stripApiBaseFromHtml(value),
-                  }))
-                }
-                formats={quillFormats}
-                modules={readyLegendDescription2Modules}
-              />
-            </div>
-
-            <div className={styles.formGroup}>
-              <label>Description 3</label>
-
-              <ReactQuill
-                ref={readyLegendDescription3Ref}
-                theme="snow"
-                value={addApiBaseToHtmlImages(
-                  readyToWorkWithLegendSection.description_3,
-                )}
-                onChange={(value) =>
-                  setReadyToWorkWithLegendSection((prev) => ({
-                    ...prev,
-                    description_3: stripApiBaseFromHtml(value),
-                  }))
-                }
-                formats={quillFormats}
-                modules={readyLegendDescription3Modules}
-              />
-            </div>
-
-            <div className={styles.formGroup}>
-              <label>Description 4</label>
-
-              <ReactQuill
-                ref={readyLegendDescription4Ref}
-                theme="snow"
-                value={addApiBaseToHtmlImages(
-                  readyToWorkWithLegendSection.description_4,
-                )}
-                onChange={(value) =>
-                  setReadyToWorkWithLegendSection((prev) => ({
-                    ...prev,
-                    description_4: stripApiBaseFromHtml(value),
-                  }))
-                }
-                formats={quillFormats}
-                modules={readyLegendDescription4Modules}
-              />
-            </div>
-
-            <div className={styles.formGroup}>
-              <label>Description 5</label>
-
-              <ReactQuill
-                ref={readyLegendDescription5Ref}
-                theme="snow"
-                value={addApiBaseToHtmlImages(
-                  readyToWorkWithLegendSection.description_5,
-                )}
-                onChange={(value) =>
-                  setReadyToWorkWithLegendSection((prev) => ({
-                    ...prev,
-                    description_5: stripApiBaseFromHtml(value),
-                  }))
-                }
-                formats={quillFormats}
-                modules={readyLegendDescription5Modules}
-              />
-            </div>
+             
           </div>
         </div>
       </div>
