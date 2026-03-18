@@ -78,60 +78,45 @@ const getCommentsByPost = async (req, res, next) => {
 };
 
 /**
- * Create a new comment (authenticated users only)
+/**
+ * Create a new comment (guests and authenticated users)
  */
 const createComment = async (req, res, next) => {
   try {
-    const { postId, content } = req.body;
+    const { postId, content, guestName, guestEmail } = req.body;
 
-    // Validate required content
     if (!isRequired(content)) {
-      return res.status(400).json({
-        error: 'Validation Error',
-        message: 'Comment content is required'
-      });
+      return res.status(400).json({ error: 'Validation Error', message: 'Comment content is required' });
     }
 
-    // Validate postId is provided
     if (!postId) {
-      return res.status(400).json({
-        error: 'Validation Error',
-        message: 'Post ID is required'
-      });
+      return res.status(400).json({ error: 'Validation Error', message: 'Post ID is required' });
     }
 
-    // Verify post exists
+    // Guest must provide name
+    if (!req.user && !isRequired(guestName)) {
+      return res.status(400).json({ error: 'Validation Error', message: 'Name is required' });
+    }
+
     const post = await Post.findByPk(postId);
     if (!post) {
-      return res.status(404).json({
-        error: 'Not Found',
-        message: 'Post not found'
-      });
+      return res.status(404).json({ error: 'Not Found', message: 'Post not found' });
     }
 
-    // Create comment with pending status
     const comment = await Comment.create({
       postId,
-      userId: req.user.id,
+      userId: req.user ? req.user.id : null,
+      guestName: req.user ? null : guestName,
+      guestEmail: req.user ? null : (guestEmail || null),
       content,
       status: 'pending'
     });
 
-    // Fetch comment with user info
     const createdComment = await Comment.findByPk(comment.id, {
-      include: [
-        {
-          model: User,
-          as: 'author',
-          attributes: ['id', 'name', 'email']
-        }
-      ]
+      include: [{ model: User, as: 'author', attributes: ['id', 'name', 'email'] }]
     });
 
-    res.status(201).json({
-      success: true,
-      comment: createdComment
-    });
+    res.status(201).json({ success: true, comment: createdComment });
   } catch (error) {
     next(error);
   }

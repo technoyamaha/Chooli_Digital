@@ -1,0 +1,31 @@
+'use strict';
+
+module.exports = {
+  up: async (queryInterface, Sequelize) => {
+    await queryInterface.addColumn('comments', 'guest_name', {
+      type: Sequelize.STRING,
+      allowNull: true,
+      after: 'user_id'
+    });
+    await queryInterface.addColumn('comments', 'guest_email', {
+      type: Sequelize.STRING,
+      allowNull: true,
+      after: 'guest_name'
+    });
+    await queryInterface.changeColumn('comments', 'user_id', {
+      type: Sequelize.INTEGER,
+      allowNull: true,
+      references: { model: 'users', key: 'id' }
+    });
+  },
+
+  down: async (queryInterface, Sequelize) => {
+    await queryInterface.removeColumn('comments', 'guest_name');
+    await queryInterface.removeColumn('comments', 'guest_email');
+    await queryInterface.changeColumn('comments', 'user_id', {
+      type: Sequelize.INTEGER,
+      allowNull: false,
+      references: { model: 'users', key: 'id' }
+    });
+  }
+};
