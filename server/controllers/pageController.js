@@ -16,7 +16,6 @@ const getAllPages = async (req, res, next) => {
       pageType,
       slug,
     } = req.query;
-    const offset = (parseInt(page) - 1) * parseInt(limit);
 
     const where = {};
     if (status) where.status = status;
@@ -42,9 +41,6 @@ const getAllPages = async (req, res, next) => {
         },
       ],
       distinct: true,
-      limit: parseInt(limit),
-      offset: parseInt(offset),
-      // order: [["createdAt", "DESC"]],
       order: [
         ["priority", "ASC"],
         ["createdAt", "DESC"],
