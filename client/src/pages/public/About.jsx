@@ -109,15 +109,15 @@ function About() {
                <div className="sub-h2" dangerouslySetInnerHTML={{ 
                 __html: getFieldValue(about_why_chooli_exists_section, 'section_title') || ' <h2>Why Chooli <span style={{ color: "rgb(240, 112, 39)" }}> Exists</span></h2>' 
               }} />
-          <div className="disp-blk disc" dangerouslySetInnerHTML={{ 
+          {/* <div className="disp-blk disc" dangerouslySetInnerHTML={{ 
                 __html: getFieldValue(about_why_chooli_exists_section, 'section_subtitle') || '<p>The marketing industry has a serious problem. </p><p>Too many agencies rely on smoke and mirrors. They talk about branding, impressions, engagement, and reach… but when you ask about leads, traffic, or real revenue, things suddenly get vague.</p><p>At Chooli, we believe marketing should be measurable, transparent, and accountable.</p>' 
-              }} />
+              }} /> */}
               <div className="disp-blk disc" dangerouslySetInnerHTML={{ 
                 __html: getFieldValue(about_why_chooli_exists_section, 'intro_description_1') || '<p>The marketing industry has a serious problem. </p><p>Too many agencies rely on smoke and mirrors. They talk about branding, impressions, engagement, and reach… but when you ask about leads, traffic, or real revenue, things suddenly get vague.</p><p>At Chooli, we believe marketing should be measurable, transparent, and accountable.</p>' 
               }} />
-              <div className="disp-blk disc" dangerouslySetInnerHTML={{ 
+              {/* <div className="disp-blk disc" dangerouslySetInnerHTML={{ 
                 __html: getFieldValue(about_why_chooli_exists_section, 'intro_description_2') || '<p>The marketing industry has a serious problem. </p><p>Too many agencies rely on smoke and mirrors. They talk about branding, impressions, engagement, and reach… but when you ask about leads, traffic, or real revenue, things suddenly get vague.</p><p>At Chooli, we believe marketing should be measurable, transparent, and accountable.</p>' 
-              }} />
+              }} /> */}
         </div>
         <div className="business-inner-grid commitment-inner-grid seo-strategy-grid seo-high-quality-grid nerds-behide-the-inner">
             <div className="left-content-td">
@@ -129,14 +129,16 @@ function About() {
                 <div className="disp-blk disc" dangerouslySetInnerHTML={{ 
                 __html: getFieldValue(about_why_chooli_exists_section, 'right_description_1') || '<p>If something isn’t driving traffic, generating leads, or growing your business, then it’s not working.</p>' 
               }} />
-                  <div className="disp-blk disc" dangerouslySetInnerHTML={{ 
+                  {/* <div className="disp-blk disc" dangerouslySetInnerHTML={{ 
                 __html: getFieldValue(about_why_chooli_exists_section, 'right_description_2') || '<p>It’s that simple.</p>' 
-              }} />
+              }} /> */}
                 <div className="disp-blk">
                     <div className="white-box">
-                      <div class="disc" dangerouslySetInnerHTML={{ 
+                      <div class="disc"  >
+                <p dangerouslySetInnerHTML={{ 
                 __html: getFieldValue(about_why_chooli_exists_section, 'bullet_box_title') || '<p className="disc">That’s why we focus on strategies that can actually be tracked and improved over time:    </p>' 
-              }} />
+              }}></p>
+              </div>
                     <div class="disc" dangerouslySetInnerHTML={{ 
                 __html: getFieldValue(about_why_chooli_exists_section, 'bullet_points') 
               }}/>
@@ -174,9 +176,11 @@ function About() {
               <div className="ryt-content-td">
                 <div className="disp-blk">
                     <div className="white-box">
-                      <div className="disc" dangerouslySetInnerHTML={{ 
-                        __html: getFieldValue(about_nerds_behind_legend_section, 'bullet_box_title') 
-                      }}/>
+                      <div className="disc">
+                        <p dangerouslySetInnerHTML={{ 
+                __html: getFieldValue(about_nerds_behind_legend_section, 'bullet_box_title') || '<p className="disc">That’s why we focus on strategies that can actually be tracked and improved over time:    </p>' 
+              }}></p>
+                        </div>
                      <div className="disc" dangerouslySetInnerHTML={{ 
                         __html: getFieldValue(about_nerds_behind_legend_section, 'bullet_points') 
                       }}/>
@@ -267,9 +271,11 @@ function About() {
                       }}/>
                 <div className="disp-blk disc">
                   <div className="white-box">
-                    <div className="disc" dangerouslySetInnerHTML={{ 
-                        __html: getFieldValue(about_why_businesses_work_with_chooli_section, 'bullet_box_title') 
-                      }}/>
+                    <div className="disc" >
+                         <p dangerouslySetInnerHTML={{ 
+                __html: getFieldValue(about_why_businesses_work_with_chooli_section, 'bullet_box_title') || '<p className="disc">That’s why we focus on strategies that can actually be tracked and improved over time:    </p>' 
+              }}></p>
+                        </div>
                        <div className="disc" dangerouslySetInnerHTML={{ 
                         __html: getFieldValue(about_why_businesses_work_with_chooli_section, 'bullet_points') 
                       }}/>

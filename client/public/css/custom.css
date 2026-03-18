@@ -247,8 +247,8 @@ button.awesome-btn:hover { border-color: #ff6a00; }
 .site-footer .top-inner-col .center-img img { margin-top: -14px; }
 footer.site-footer { position: relative; background-image: url(../images/footer-img.png); background-repeat: no-repeat; background-size: cover; background-position: center; }
 .footer-inner-btm-col { display: flex; flex-wrap: wrap; gap: 120px; }
-.footer-inner-btm-col .left-col-footer { width: calc(100% - 597px); }
-.footer-inner-btm-col .ryt-col-footer { width: 477px; border-left: 1px solid rgba(0, 0, 0, 0.2); }
+.footer-inner-btm-col .left-col-footer { width: calc(100% - 587px); }
+.footer-inner-btm-col .ryt-col-footer { width: 467px; border-left: 1px solid rgba(0, 0, 0, 0.2); }
 .ryt-col-footer .footer-links li a { padding: 45px 60px; display: block; width: 100%; border-bottom: 1px solid rgba(0, 0, 0, 0.2); font-style: normal; font-weight: 400; font-size: 22px; line-height: 26px; text-transform: capitalize; color: #000000; }
 .ryt-col-footer .footer-links li a:hover { color: #F07027; }
 .footer-botom-grid .container { position: relative; padding-left: calc((100% - 1460px)/2); max-width: 100%; padding-right: 0; }
@@ -900,7 +900,7 @@ section.nerds-behind-the-legend .heading-wrapper .disp-blk.disc p:last-child, se
 section.nerds-behind-the-legend .heading-wrapper .disp-blk.disc, section.why-chooli-exists .heading-wrapper .disp-blk.disc {
     max-width: 1000px;
 }
-.nerds-behind-the-legend .ryt-content-td .disp-blk .white-box p.disc, section.why-chooli-exists .ryt-content-td .disp-blk .white-box p.disc, .why-work-with-chooli-section .inner-chooli-with-work .white-box p.disc {
+.nerds-behind-the-legend .ryt-content-td .disp-blk .white-box .disc p, section.why-chooli-exists .ryt-content-td .disp-blk .white-box .disc p, .why-work-with-chooli-section .inner-chooli-with-work .white-box .disc p {
     color: #000;
     font-weight: 500;
 }
