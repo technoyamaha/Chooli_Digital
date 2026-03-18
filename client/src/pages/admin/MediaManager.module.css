@@ -294,6 +294,32 @@
   margin-top: 20px;
 }
 
+
+.deleteActions button {
+    padding: 4px 10px;
+    color: #fff;
+    border-radius: 7px;
+    border: 2px solid transparent;
+    transition: 0.5s all;
+}
+.deleteActions button.delButton {
+    background: #dc2626;
+}
+.deleteActions button.delButton:hover {
+    color: #dc2626;
+    border-color: #dc2626;
+    background: transparent;
+}
+.deleteActions button.cancelBtn {
+    background: #28a745;
+}
+.deleteActions button.cancelBtn:hover {
+    color: #28a745;
+    border-color: #28a745;
+    background: transparent;
+}
+
+
 /* Responsive Design */
 @media (max-width: 768px) {
   .container {
