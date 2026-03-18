@@ -28,9 +28,9 @@ const Banner = ({
         <img src={backgroundImage} alt="banner" />
         {/* <img src="https://purposeful-yellow-python.147-79-68-79.cpanel.site/backend/uploads/home-banner-1773671072306-489486409.png" alt="banner" /> */}
       </div>
-       <div className="big-foot-logo">
+       {/* <div className="big-foot-logo">
         <img src={getAssetPath('/images/Bigfoot.png')} alt="banner" />
-      </div>
+      </div> */}
       <div className="container">
        
         <div className={`banner-content ${!isHomepage ? "about-banner-content" : ""}`}>

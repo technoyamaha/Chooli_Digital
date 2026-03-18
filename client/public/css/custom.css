@@ -919,7 +919,9 @@ section.inner-page-banner-title::before {
 .inner-page-banner-title .big-foot-logo {
     bottom: 10%;
 }
-
+section.inner-page-banner-title .banner-mina-img img {
+    object-position: unset;
+}
 
 
 
