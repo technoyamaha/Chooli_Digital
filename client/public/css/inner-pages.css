@@ -1,4 +1,4 @@
-.banner-mina-img img { object-fit: cover; }
+.banner-mina-img img { object-fit: cover; object-position: left; }
 .bg-grey { background: #F1F1F1; }
 .text-center { text-align: center; }
 .orange { color: #F07027; }
