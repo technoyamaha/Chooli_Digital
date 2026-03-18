@@ -134,9 +134,11 @@ function About() {
               }} /> */}
                 <div className="disp-blk">
                     <div className="white-box">
-                      <div class="disc" dangerouslySetInnerHTML={{ 
+                      <div class="disc"  >
+                <p dangerouslySetInnerHTML={{ 
                 __html: getFieldValue(about_why_chooli_exists_section, 'bullet_box_title') || '<p className="disc">That’s why we focus on strategies that can actually be tracked and improved over time:    </p>' 
-              }} />
+              }}></p>
+              </div>
                     <div class="disc" dangerouslySetInnerHTML={{ 
                 __html: getFieldValue(about_why_chooli_exists_section, 'bullet_points') 
               }}/>
@@ -174,9 +176,11 @@ function About() {
               <div className="ryt-content-td">
                 <div className="disp-blk">
                     <div className="white-box">
-                      <div className="disc" dangerouslySetInnerHTML={{ 
-                        __html: getFieldValue(about_nerds_behind_legend_section, 'bullet_box_title') 
-                      }}/>
+                      <div className="disc">
+                        <p dangerouslySetInnerHTML={{ 
+                __html: getFieldValue(about_nerds_behind_legend_section, 'bullet_box_title') || '<p className="disc">That’s why we focus on strategies that can actually be tracked and improved over time:    </p>' 
+              }}></p>
+                        </div>
                      <div className="disc" dangerouslySetInnerHTML={{ 
                         __html: getFieldValue(about_nerds_behind_legend_section, 'bullet_points') 
                       }}/>
@@ -267,9 +271,11 @@ function About() {
                       }}/>
                 <div className="disp-blk disc">
                   <div className="white-box">
-                    <div className="disc" dangerouslySetInnerHTML={{ 
-                        __html: getFieldValue(about_why_businesses_work_with_chooli_section, 'bullet_box_title') 
-                      }}/>
+                    <div className="disc" >
+                         <p dangerouslySetInnerHTML={{ 
+                __html: getFieldValue(about_why_businesses_work_with_chooli_section, 'bullet_box_title') || '<p className="disc">That’s why we focus on strategies that can actually be tracked and improved over time:    </p>' 
+              }}></p>
+                        </div>
                        <div className="disc" dangerouslySetInnerHTML={{ 
                         __html: getFieldValue(about_why_businesses_work_with_chooli_section, 'bullet_points') 
                       }}/>
