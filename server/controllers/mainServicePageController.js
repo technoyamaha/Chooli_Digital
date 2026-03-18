@@ -20,7 +20,7 @@ const getServicesPage = async (req, res, next) => {
 
     // Get SEO fields from pages table
     const page = await Page.findOne({
-      where: { slug: "services" },
+      where: { slug: "seo" },
       attributes: ["meta_title", "meta_description"],
       raw: true,
     });

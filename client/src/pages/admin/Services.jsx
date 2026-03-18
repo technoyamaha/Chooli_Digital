@@ -546,7 +546,7 @@ const Services = () => {
   return (
     <div className={styles.container}>
       <div className={styles.header}>
-        <h2>Services Page Builder</h2>
+        <h2>SEO Page Builder</h2>
 
         <button onClick={handleSubmit} className={styles.saveBtn}>
           {loading ? "Saving..." : "Save Page"}
@@ -593,7 +593,7 @@ const Services = () => {
             <h3>Section 1 — Hero Title</h3>
             <div className={styles.grid}>
               <div className={`${styles.formGroup} ${styles.titleEditor}`}>
-                <label>Service Title</label>
+                <label>SEO Title</label>
 
                 <ReactQuill
                   theme="snow"
