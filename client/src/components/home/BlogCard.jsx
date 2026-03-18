@@ -57,7 +57,7 @@ const BlogCard = ({ post, featured }) => {
           <span className="date-time-col">
             {formatDate(post.createdAt || post.created_at)}
           </span>
-          <Link to={`post/${post.slug}`} className="read-more">
+          <Link to={`/${post.slug}`} className="read-more">
             Read more
             <img src={getAssetPath('/images/orng-arrow.svg')} alt="icon" />
           </Link>
