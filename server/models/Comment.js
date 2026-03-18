@@ -18,12 +18,22 @@ module.exports = (sequelize) => {
     },
     userId: {
       type: DataTypes.INTEGER,
-      allowNull: false,
+      allowNull: true,
       field: 'user_id',
       references: {
         model: 'users',
         key: 'id'
       }
+    },
+    guestName: {
+      type: DataTypes.STRING,
+      allowNull: true,
+      field: 'guest_name'
+    },
+    guestEmail: {
+      type: DataTypes.STRING,
+      allowNull: true,
+      field: 'guest_email'
     },
     content: {
       type: DataTypes.TEXT,

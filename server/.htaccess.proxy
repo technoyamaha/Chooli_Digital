@@ -1,7 +1,7 @@
 RewriteEngine On
 
 # Enable CORS
-Header set Access-Control-Allow-Origin "https://purposeful-yellow-python.147-79-68-79.cpanel.site"
+Header set Access-Control-Allow-Origin "https://choolidigitalmarketing.com"
 Header set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
 Header set Access-Control-Allow-Headers "Content-Type, Authorization"
 Header set Access-Control-Allow-Credentials "true"
