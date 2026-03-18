@@ -281,7 +281,7 @@ const MediaManager = ({ selectionMode = false, onSelect = null }) => {
                 </div>
                 {!selectionMode && (
                   <div className={styles.fileActions}>
-                    <Button
+                    {/* <Button
                       variant="danger"
                       size="small"
                       onClick={(e) => {
@@ -290,7 +290,7 @@ const MediaManager = ({ selectionMode = false, onSelect = null }) => {
                       }}
                     >
                       Delete
-                    </Button>
+                    </Button> */}
                   </div>
                 )}
               </div>

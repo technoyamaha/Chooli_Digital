@@ -12,6 +12,7 @@ const uploadsDir = path.join(__dirname, '../uploads');
  * Upload media file (handled by Multer middleware)
  * Requirements: 5.2, 5.3
  */
+
 const uploadMedia = async (req, res, next) => {
   try {
     if (!req.file) {
@@ -20,7 +21,6 @@ const uploadMedia = async (req, res, next) => {
       throw error;
     }
 
-    // Return file metadata
     res.status(201).json({
       success: true,
       file: {
@@ -37,10 +37,7 @@ const uploadMedia = async (req, res, next) => {
   }
 };
 
-/**
- * Get all media files with pagination
- * Requirements: 31.1-31.4
- */
+
 const getAllMedia = async (req, res, next) => {
   try {
     const page = parseInt(req.query.page) || 1;
@@ -91,10 +88,7 @@ const getAllMedia = async (req, res, next) => {
   }
 };
 
-/**
- * Delete media file (Editor+ only)
- * Requirements: 31.3
- */
+
 const deleteMedia = async (req, res, next) => {
   try {
     const { filename } = req.params;
