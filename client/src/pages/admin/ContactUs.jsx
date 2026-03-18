@@ -267,21 +267,21 @@ const ContactUs = () => {
       <div className={styles.sectionCard}>
         <h3>Section 1 — Send Us a Message</h3>
 
-        <div className={styles.formGroup}>
-          <label>Section Title</label>
+       <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+  <label>Section Title</label>
 
-          <ReactQuill
-            theme="snow"
-            value={messageSection.section_title}
-            onChange={(value) =>
-              setMessageSection((prev) => ({
-                ...prev,
-                section_title: value,
-              }))
-            }
-            modules={quillTitleModules}
-          />
-        </div>
+  <ReactQuill
+    theme="snow"
+    value={messageSection.section_title}
+    onChange={(value) =>
+      setMessageSection((prev) => ({
+        ...prev,
+        section_title: value,
+      }))
+    }
+    modules={quillTitleModules}
+  />
+</div>
 
         <div className={styles.formGroup}>
           <label>Section Description</label>

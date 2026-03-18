@@ -1,11 +1,9 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
-
 import aboutPageService from "../../services/aboutPageService";
 import styles from "./AboutUs.module.css";
 import uploadService from "../../services/uploadService";
-
 import Alert from "../../components/common/Alert";
 
 const API_BASE = import.meta.env.VITE_API_URL.replace("/api", "");
@@ -130,40 +128,26 @@ const AboutUs = () => {
       description_5: "",
     });
 
-  // Refs for editors
- 
+  // Refs for editors 
   const bigfootDescription1Ref = useRef(null);
-
-
   const nerdsIntroDescriptionRef = useRef(null);
   const nerdsBulletPointsRef = useRef(null);
   const nerdsBottomDescription1Ref = useRef(null);
-
-
   const whyChooliIntroDescription1Ref = useRef(null);
-
-  const whyChooliRightDescription1Ref = useRef(null);
- 
+  const whyChooliRightDescription1Ref = useRef(null); 
   const whyChooliBulletPointsRef = useRef(null);
   const whyChooliBottomDescription1Ref = useRef(null);
-
-
   const whatWeActuallyDoSubtitleRef = useRef(null);
   const whatWeActuallyDoCard1DescriptionRef = useRef(null);
   const whatWeActuallyDoCard2DescriptionRef = useRef(null);
   const whatWeActuallyDoCard3DescriptionRef = useRef(null);
   const whatWeActuallyDoCard4DescriptionRef = useRef(null);
   const whatWeActuallyDoBottomDescriptionRef = useRef(null);
-
   const whyBusinessesDescription1Ref = useRef(null);
   const whyBusinessesBulletPointsRef = useRef(null);
   const whyBusinessesBottomDescriptionRef = useRef(null);
-
   const differentKindDescription1Ref = useRef(null);
-
-
   const readyLegendDescription1Ref = useRef(null);
-
 
   const handleQuillImageUpload = async (editorRef) => {
     const input = document.createElement("input");
@@ -249,13 +233,10 @@ const AboutUs = () => {
     "image",
   ];
 
-
   const bigfootDescription1Modules = useMemo(
     () => getQuillModules(bigfootDescription1Ref),
     [],
   );
-
-
 
   const nerdsIntroDescriptionModules = useMemo(
     () => getQuillModules(nerdsIntroDescriptionRef),
@@ -275,16 +256,12 @@ const AboutUs = () => {
   const whyChooliIntroDescription1Modules = useMemo(
     () => getQuillModules(whyChooliIntroDescription1Ref),
     [],
-  );
-
-  
+  );  
 
   const whyChooliRightDescription1Modules = useMemo(
     () => getQuillModules(whyChooliRightDescription1Ref),
     [],
-  );
-
- 
+  ); 
 
   const whyChooliBulletPointsModules = useMemo(
     () => getQuillModules(whyChooliBulletPointsRef),
@@ -346,13 +323,10 @@ const AboutUs = () => {
     [],
   );
 
- 
-
   const readyLegendDescription1Modules = useMemo(
     () => getQuillModules(readyLegendDescription1Ref),
     [],
   );
-
  
   useEffect(() => {
     fetchAboutPage();
@@ -362,8 +336,7 @@ const AboutUs = () => {
     try {
       const res = await aboutPageService.getAboutPage();
       const sections = res.data.data;
-
-      // Main Page Banner
+  
       const bannerSection = sections.find(
         (s) => s.section_key === "about_page_banner",
       );
