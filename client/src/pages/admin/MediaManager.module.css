@@ -242,12 +242,56 @@
   border-color: #007bff;
 }
 
+
+/* sourav */
 .previewActions {
   display: flex;
   justify-content: flex-end;
   gap: 1rem;
   padding-top: 1rem;
   border-top: 1px solid #dee2e6;
+}
+
+.bulkActions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.selectAll {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.fileCard {
+  position: relative;
+}
+
+.checkboxWrapper {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  background: #fff;
+  border-radius: 6px;
+  padding: 4px;
+}
+
+.deleteModal {
+  text-align: center;
+  padding: 10px 0;
+}
+
+.deleteActions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
 }
 
 /* Responsive Design */

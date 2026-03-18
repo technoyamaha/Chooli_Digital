@@ -17,6 +17,11 @@ const MediaManager = ({ selectionMode = false, onSelect = null }) => {
   const [selectedFile, setSelectedFile] = useState(null);
   const [showPreview, setShowPreview] = useState(false);
 
+  // sourav
+  const [selectedFiles, setSelectedFiles] = useState([]);
+  const [bulkDeleting, setBulkDeleting] = useState(false);
+  const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+
   // Pagination
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
@@ -40,6 +45,13 @@ const MediaManager = ({ selectionMode = false, onSelect = null }) => {
       });
 
       setFiles(data.files || []);
+
+      setSelectedFiles((prev) =>
+        prev.filter((filename) =>
+          (data.files || []).some((file) => file.filename === filename),
+        ),
+      );
+
       setTotalPages(data.pagination?.totalPages || 1);
       setTotalFiles(data.pagination?.totalFiles || 0);
     } catch (err) {
@@ -165,6 +177,86 @@ const MediaManager = ({ selectionMode = false, onSelect = null }) => {
     }
   };
 
+  const handleSelectFile = (filename) => {
+    setSelectedFiles((prev) =>
+      prev.includes(filename)
+        ? prev.filter((item) => item !== filename)
+        : [...prev, filename],
+    );
+  };
+
+  const handleSelectAllCurrentPage = () => {
+    const currentPageFilenames = files.map((file) => file.filename);
+
+    const allSelected = currentPageFilenames.every((filename) =>
+      selectedFiles.includes(filename),
+    );
+
+    if (allSelected) {
+      setSelectedFiles((prev) =>
+        prev.filter((filename) => !currentPageFilenames.includes(filename)),
+      );
+    } else {
+      setSelectedFiles((prev) => [
+        ...new Set([...prev, ...currentPageFilenames]),
+      ]);
+    }
+  };
+
+  const handleBulkDelete = async () => {
+    if (selectedFiles.length === 0) {
+      setError("Please select at least one file.");
+      return;
+    }
+
+    setShowDeleteConfirm(true);
+    return;
+
+    try {
+      setBulkDeleting(true);
+      setError(null);
+
+      await Promise.all(
+        selectedFiles.map((filename) => mediaService.deleteMedia(filename)),
+      );
+
+      setSuccess(`${selectedFiles.length} file(s) deleted successfully`);
+      setSelectedFiles([]);
+      fetchMedia();
+    } catch (err) {
+      console.error("Error deleting selected files:", err);
+      setError(
+        err.response?.data?.message || "Failed to delete selected files",
+      );
+    } finally {
+      setBulkDeleting(false);
+    }
+  };
+
+  const confirmBulkDelete = async () => {
+    try {
+      setBulkDeleting(true);
+      setError(null);
+
+      await Promise.all(
+        selectedFiles.map((filename) => mediaService.deleteMedia(filename)),
+      );
+
+      setSuccess(`${selectedFiles.length} file(s) deleted successfully`);
+      setSelectedFiles([]);
+      setShowDeleteConfirm(false);
+
+      fetchMedia();
+    } catch (err) {
+      console.error("Error deleting selected files:", err);
+      setError(
+        err.response?.data?.message || "Failed to delete selected files",
+      );
+    } finally {
+      setBulkDeleting(false);
+    }
+  };
+
   const handleFileClick = (file) => {
     if (selectionMode && onSelect) {
       onSelect(file);
@@ -263,6 +355,32 @@ const MediaManager = ({ selectionMode = false, onSelect = null }) => {
         )}
       </div>
 
+      {!loading && files.length > 0 && !selectionMode && (
+        <div className={styles.bulkActions}>
+          <label className={styles.selectAll}>
+            <input
+              type="checkbox"
+              checked={
+                files.length > 0 &&
+                files.every((file) => selectedFiles.includes(file.filename))
+              }
+              onChange={handleSelectAllCurrentPage}
+            />
+            Select All
+          </label>
+
+          <Button
+            variant="danger"
+            onClick={handleBulkDelete}
+            disabled={selectedFiles.length === 0 || bulkDeleting}
+          >
+            {bulkDeleting
+              ? "Deleting..."
+              : `Delete Selected (${selectedFiles.length})`}
+          </Button>
+        </div>
+      )}
+
       {/* Media Grid */}
       {loading ? (
         <Loading text="Loading media files..." />
@@ -279,6 +397,19 @@ const MediaManager = ({ selectionMode = false, onSelect = null }) => {
                 className={styles.fileCard}
                 onClick={() => handleFileClick(file)}
               >
+                {!selectionMode && (
+                  <div
+                    className={styles.checkboxWrapper}
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <input
+                      type="checkbox"
+                      checked={selectedFiles.includes(file.filename)}
+                      onChange={() => handleSelectFile(file.filename)}
+                    />
+                  </div>
+                )}
+
                 <div className={styles.thumbnail}>
                   <img
                     src={getFileUrl(file.path)}
@@ -396,6 +527,38 @@ const MediaManager = ({ selectionMode = false, onSelect = null }) => {
                 }}
               >
                 Close
+              </Button>
+            </div>
+          </div>
+        </Modal>
+      )}
+
+      {showDeleteConfirm && (
+        <Modal
+          isOpen={showDeleteConfirm}
+          onClose={() => setShowDeleteConfirm(false)}
+          title="Delete Confirmation"
+        >
+          <div className={styles.deleteModal}>
+            <p>
+              Are you sure you want to delete{" "}
+              <strong>{selectedFiles.length}</strong> file(s)?
+            </p>
+
+            <div className={styles.deleteActions}>
+              <Button
+                variant="danger"
+                onClick={confirmBulkDelete}
+                disabled={bulkDeleting}
+              >
+                {bulkDeleting ? "Deleting..." : "Yes, Delete"}
+              </Button>
+
+              <Button
+                variant="secondary"
+                onClick={() => setShowDeleteConfirm(false)}
+              >
+                Cancel
               </Button>
             </div>
           </div>
