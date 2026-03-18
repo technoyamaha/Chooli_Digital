@@ -141,9 +141,9 @@ const AboutUs = () => {
 
 
   const whyChooliIntroDescription1Ref = useRef(null);
-  // const whyChooliIntroDescription2Ref = useRef(null);
+
   const whyChooliRightDescription1Ref = useRef(null);
-  const whyChooliRightDescription2Ref = useRef(null);
+ 
   const whyChooliBulletPointsRef = useRef(null);
   const whyChooliBottomDescription1Ref = useRef(null);
 
@@ -277,20 +277,14 @@ const AboutUs = () => {
     [],
   );
 
-  // const whyChooliIntroDescription2Modules = useMemo(
-  //   () => getQuillModules(whyChooliIntroDescription2Ref),
-  //   [],
-  // );
+  
 
   const whyChooliRightDescription1Modules = useMemo(
     () => getQuillModules(whyChooliRightDescription1Ref),
     [],
   );
 
-  const whyChooliRightDescription2Modules = useMemo(
-    () => getQuillModules(whyChooliRightDescription2Ref),
-    [],
-  );
+ 
 
   const whyChooliBulletPointsModules = useMemo(
     () => getQuillModules(whyChooliBulletPointsRef),
@@ -1085,25 +1079,7 @@ const AboutUs = () => {
               />
             </div>
 
-            <div className={styles.formGroup}>
-              <label>Right Description 2</label>
-
-              <ReactQuill
-                ref={whyChooliRightDescription2Ref}
-                theme="snow"
-                value={addApiBaseToHtmlImages(
-                  whyChooliExistsSection.right_description_2,
-                )}
-                onChange={(value) =>
-                  setWhyChooliExistsSection((prev) => ({
-                    ...prev,
-                    right_description_2: stripApiBaseFromHtml(value),
-                  }))
-                }
-                formats={quillFormats}
-                modules={whyChooliRightDescription2Modules}
-              />
-            </div>
+            
 
             <div className={styles.formGroup}>
               <label>Bullet Box Title</label>
