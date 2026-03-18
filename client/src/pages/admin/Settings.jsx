@@ -6,7 +6,7 @@ import uploadService from "../../services/uploadService";
 import { loadTheme } from "../../utils/themeLoader";
 import Button from "../../components/common/Button";
 import Input from "../../components/common/Input";
-// import Textarea from "../../components/common/Textarea";
+import Textarea from "../../components/common/Textarea";
 import Alert from "../../components/common/Alert";
 import Loading from "../../components/common/Loading";
 
@@ -103,6 +103,7 @@ const Settings = () => {
     logoImage: "",
     footerLogo: "",
     innerPagesBanner: "",
+    headerScripts: [""],
     preFooterCtaText: "",
     preFooterCtaButtonText: "",
     preFooterCtaButtonUrl: "",
@@ -167,6 +168,11 @@ const Settings = () => {
           innerPagesBanner: data.settings.innerPagesBanner || "",
           contactPhone: data.settings.contactPhone || "",
           contactEmail: data.settings.contactEmail || "",
+          headerScripts:
+            Array.isArray(data.settings.headerScripts) &&
+            data.settings.headerScripts.length > 0
+              ? data.settings.headerScripts
+              : [""],
           preFooterCtaText: data.settings.preFooterCtaText || "",
           preFooterCtaButtonText: data.settings.preFooterCtaButtonText || "",
           preFooterCtaButtonUrl: data.settings.preFooterCtaButtonUrl || "",
@@ -270,6 +276,37 @@ const Settings = () => {
     }));
   };
 
+  // Helper for the Script Cards
+  const handleHeaderScriptChange = (index, value) => {
+    setFormData((prev) => {
+      const updatedScripts = [...prev.headerScripts];
+      updatedScripts[index] = value;
+
+      return {
+        ...prev,
+        headerScripts: updatedScripts,
+      };
+    });
+  };
+
+  const handleAddHeaderScript = () => {
+    setFormData((prev) => ({
+      ...prev,
+      headerScripts: [...prev.headerScripts, ""],
+    }));
+  };
+
+  const handleRemoveHeaderScript = (index) => {
+    setFormData((prev) => {
+      const updatedScripts = prev.headerScripts.filter((_, i) => i !== index);
+
+      return {
+        ...prev,
+        headerScripts: updatedScripts.length ? updatedScripts : [""],
+      };
+    });
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -294,19 +331,19 @@ const Settings = () => {
         innerPagesBanner: formData.innerPagesBanner,
         contactPhone: formData.contactPhone.trim(),
         contactEmail: formData.contactEmail.trim(),
+        headerScripts: formData.headerScripts
+          .map((script) => script.trim())
+          .filter(Boolean),
         preFooterCtaText: formData.preFooterCtaText.trim(),
         preFooterCtaButtonText: formData.preFooterCtaButtonText.trim(),
         preFooterCtaButtonUrl: formData.preFooterCtaButtonUrl.trim(),
       };
 
       await settingService.updateSettings(settingsData);
-
-      // Apply the new theme immediately (don't fail if theme loading fails)
       try {
         await loadTheme(settingsData.activeTheme);
       } catch (themeError) {
         console.error("Failed to load theme:", themeError);
-        // Continue - settings were saved successfully even if theme loading failed
       }
 
       setSuccess("Settings updated successfully");
@@ -464,6 +501,45 @@ const Settings = () => {
 
           <hr />
 
+          <h2>Add Header Script's Here</h2>
+
+          {formData.headerScripts.map((script, index) => (
+            <div key={index} className={styles.scriptBlock}>
+              <div className={styles.scriptHeader}>
+                <label>Header Script {index + 1}</label>
+
+                <button
+                  type="button"
+                  className={styles.removeScriptBtn}
+                  onClick={() => handleRemoveHeaderScript(index)}
+                >
+                  Delete
+                </button>
+              </div>
+
+              <Textarea
+                value={script}
+                onChange={(e) =>
+                  handleHeaderScriptChange(index, e.target.value)
+                }
+                placeholder={`Paste header script ${index + 1} here`}
+                rows={6}
+              />
+            </div>
+          ))}
+
+          <div className={styles.scriptActions}>
+            <Button
+              type="button"
+              variant="secondary"
+              onClick={handleAddHeaderScript}
+            >
+              Add New Script
+            </Button>
+          </div>
+
+          <hr />
+
           <h2>Pre Footer CTA Section</h2>
           <div className={styles.formGroup}>
             <label>CTA Text</label>
@@ -507,30 +583,6 @@ const Settings = () => {
           </div>
 
           <h2>Contact Section</h2>
-
-          {/* <div className={styles.formGroup}>
-            <label>Contact Title</label>
-            <Input
-              type="text"
-              value={formData.footerDescription}
-              onChange={(e) =>
-                handleChange("footerDescription", e.target.value)
-              }
-              placeholder="We'd Love To Hear From You"
-            />
-          </div>
-
-          <div className={styles.formGroup}>
-            <label>Contact Description</label>
-
-            <ReactQuill
-              theme="snow"
-              value={formData.contactDescription}
-              onChange={(value) => handleChange("contactDescription", value)}
-              modules={quillModules}
-            />
-          </div> */}
-
           <div className={styles.formGroup}>
             <label>Contact Phone Number</label>
             <Input

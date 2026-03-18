@@ -65,6 +65,11 @@ module.exports = (sequelize) => {
         allowNull: true,
         field: "inner_pages_banner",
       },
+      headerScripts: {
+        type: DataTypes.TEXT("long"),
+        allowNull: true,
+        field: "header_scripts",
+      },
       preFooterCtaText: {
         type: DataTypes.TEXT,
         allowNull: true,

@@ -1,15 +1,10 @@
 const { Setting } = require("../models");
 const { isRequired } = require("../utils/validators");
 
-/**
- * Get settings (returns site configuration)
- */
 const getSettings = async (req, res, next) => {
   try {
-    // Settings table should have only one row (singleton pattern)
     let settings = await Setting.findOne();
 
-    // If no settings exist, create default settings
     if (!settings) {
       settings = await Setting.create({
         siteTitle: "Chooli Digital",
@@ -34,6 +29,9 @@ const getSettings = async (req, res, next) => {
         innerPagesBanner: settings.innerPagesBanner,
         contactPhone: settings.contactPhone,
         contactEmail: settings.contactEmail,
+        headerScripts: settings.headerScripts
+          ? JSON.parse(settings.headerScripts)
+          : [],
         preFooterCtaText: settings.preFooterCtaText,
         preFooterCtaButtonText: settings.preFooterCtaButtonText,
         preFooterCtaButtonUrl: settings.preFooterCtaButtonUrl,
@@ -43,10 +41,6 @@ const getSettings = async (req, res, next) => {
     next(error);
   }
 };
-
-/**
- * Update settings (Admin only)
- */
 
 // sourav
 const updateSettings = async (req, res, next) => {
@@ -65,6 +59,7 @@ const updateSettings = async (req, res, next) => {
       logoImage,
       innerPagesBanner,
       footerLogo,
+      headerScripts,
       preFooterCtaText,
       preFooterCtaButtonText,
       preFooterCtaButtonUrl,
@@ -94,6 +89,11 @@ const updateSettings = async (req, res, next) => {
     if (bannerImage !== undefined) updateData.bannerImage = bannerImage;
     if (logoImage !== undefined) updateData.logoImage = logoImage;
     if (footerLogo !== undefined) updateData.footerLogo = footerLogo;
+    if (headerScripts !== undefined) {
+      updateData.headerScripts = JSON.stringify(
+        Array.isArray(headerScripts) ? headerScripts : [],
+      );
+    }
     if (innerPagesBanner !== undefined)
       updateData.innerPagesBanner = innerPagesBanner;
     if (contactDescription !== undefined)
@@ -122,6 +122,9 @@ const updateSettings = async (req, res, next) => {
         footerLogo: settings.footerLogo,
         innerPagesBanner: settings.innerPagesBanner,
         contactPhone: settings.contactPhone,
+        headerScripts: settings.headerScripts
+          ? JSON.parse(settings.headerScripts)
+          : [],
         contactEmail: settings.contactEmail,
         preFooterCtaText: settings.preFooterCtaText,
         preFooterCtaButtonText: settings.preFooterCtaButtonText,
