@@ -210,27 +210,7 @@ const MediaManager = ({ selectionMode = false, onSelect = null }) => {
     }
 
     setShowDeleteConfirm(true);
-    return;
-
-    try {
-      setBulkDeleting(true);
-      setError(null);
-
-      await Promise.all(
-        selectedFiles.map((filename) => mediaService.deleteMedia(filename)),
-      );
-
-      setSuccess(`${selectedFiles.length} file(s) deleted successfully`);
-      setSelectedFiles([]);
-      fetchMedia();
-    } catch (err) {
-      console.error("Error deleting selected files:", err);
-      setError(
-        err.response?.data?.message || "Failed to delete selected files",
-      );
-    } finally {
-      setBulkDeleting(false);
-    }
+    return;   
   };
 
   const confirmBulkDelete = async () => {
