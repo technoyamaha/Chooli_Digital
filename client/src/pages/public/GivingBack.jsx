@@ -92,11 +92,11 @@ const GivingBack = () => {
         </div>
     </div>
     <div className="botm-aset-col">
-      <img src="/chooli/images/graphic-ast-ryt.png" alt="img" /></div>
+      <img src="/images/graphic-ast-ryt.png" alt="img" /></div>
       <div className="container">
         <div className="business-inner-grid ppc-inner-grid giving-bck-inner-grid">
             <div className="left-img-col-td image-wrapper">
-             <img src="https://purposeful-yellow-python.147-79-68-79.cpanel.site/backend/uploads/seo-service-img-1773413946302-531649044.png" alt="icon" />
+             <img src="https://choolidigitalmarketing.com/backend/uploads/seo-service-img-1773413946302-531649044.png" alt="icon" />
               
             </div>
             <div className="ryt-content-td">
@@ -191,7 +191,7 @@ const GivingBack = () => {
                 </div>
             </div>
             <div class="main-btn-all more-news-btn">
-              <a class="awesome-btn grey-border" href="/contact">
+              <a class="awesome-btn grey-border" href="contact">
                 <span class="btn-text">Get Started</span>
                 <span class="btn-icon">
                   <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0.74932 11.6218L11.3559 1.01522M11.3559 1.01522L3.13581 0.750059M11.3559 1.01522L11.6211 9.23534" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
