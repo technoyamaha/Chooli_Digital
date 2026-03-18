@@ -32,11 +32,18 @@ router.get('/post/:postId', getCommentsByPost);
 /**
  * @route   POST /api/comments
  * @desc    Create a new comment
- * @access  Protected (authenticated users)
+ * @access  Public (guests allowed)
  */
 router.post(
   '/',
-  verifyToken,
+  (req, res, next) => {
+    // Try to verify token but don't block if not present
+    const authHeader = req.headers['authorization'];
+    if (authHeader) {
+      return verifyToken(req, res, next);
+    }
+    next();
+  },
   createComment
 );
 

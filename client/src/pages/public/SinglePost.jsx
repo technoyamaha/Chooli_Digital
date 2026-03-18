@@ -16,6 +16,8 @@ const SinglePost = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [commentContent, setCommentContent] = useState('');
+  const [guestName, setGuestName] = useState('');
+  const [guestEmail, setGuestEmail] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [commentError, setCommentError] = useState(null);
   const [commentSuccess, setCommentSuccess] = useState(false);
@@ -89,18 +91,26 @@ const SinglePost = () => {
       setCommentError('Comment cannot be empty');
       return;
     }
+    if (!user && !guestName.trim()) {
+      setCommentError('Name is required');
+      return;
+    }
 
     try {
       setSubmitting(true);
       setCommentError(null);
-      await api.post('/comments', {
-        postId: post.id,
-        content: commentContent
-      });
+      const payload = { postId: post.id, content: commentContent };
+      if (!user) {
+        payload.guestName = guestName;
+        payload.guestEmail = guestEmail;
+      }
+      await api.post('/comments', payload);
       setCommentContent('');
+      setGuestName('');
+      setGuestEmail('');
       setCommentSuccess(true);
       setTimeout(() => setCommentSuccess(false), 3000);
-      fetchPost(); // Refresh to show new comment if auto-approved
+      fetchPost();
     } catch (err) {
       console.error('Error submitting comment:', err);
       setCommentError(err.response?.data?.message || 'Failed to submit comment');
@@ -246,7 +256,7 @@ const SinglePost = () => {
                           <svg width="21" height="21" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M10.01 0C4.49066 0 0 4.49066 0 10.01C0 15.5293 4.49066 20.02 10.01 20.02C15.5293 20.02 20.02 15.5293 20.02 10.01C20.02 4.49066 15.5293 0 10.01 0ZM10.01 1.54C14.6962 1.54 18.48 5.32383 18.48 10.01C18.48 14.6962 14.6962 18.48 10.01 18.48C5.32383 18.48 1.54 14.6962 1.54 10.01C1.54 5.32383 5.32383 1.54 10.01 1.54ZM10.01 3.85C7.8925 3.85 6.16 5.5825 6.16 7.7C6.16 8.86703 6.70441 9.90473 7.53156 10.6116C5.79906 11.5109 4.62 13.3216 4.62 15.4H6.16C6.16 13.2645 7.87445 11.55 10.01 11.55C12.1455 11.55 13.86 13.2645 13.86 15.4H15.4C15.4 13.3216 14.2209 11.5109 12.4884 10.6116C13.3156 9.90473 13.86 8.86703 13.86 7.7C13.86 5.5825 12.1275 3.85 10.01 3.85ZM10.01 5.39C11.2943 5.39 12.32 6.41566 12.32 7.7C12.32 8.98434 11.2943 10.01 10.01 10.01C8.72566 10.01 7.7 8.98434 7.7 7.7C7.7 6.41566 8.72566 5.39 10.01 5.39Z" fill="#F07027"/>
                           </svg>
-                          <strong style={{ color: '#F07027' }}>{comment.author?.name || 'Anonymous'}</strong>
+                          <strong style={{ color: '#F07027' }}>{comment.author?.name || comment.guestName || 'Anonymous'}</strong>
                           <span style={{ color: '#666', fontSize: '14px' }}>
                             • {formatDate(comment.createdAt)}
                           </span>
@@ -268,33 +278,43 @@ const SinglePost = () => {
                 <div className="form-main-blog">
                   <form className="blog-detl-from-main" onSubmit={handleCommentSubmit}>
                     {commentSuccess && (
-                      <Alert type="success" message="Comment submitted successfully!" />
+                      <Alert type="success" message="Comment submitted! It will appear after approval." />
                     )}
                     {commentError && (
                       <Alert type="error" message={commentError} />
                     )}
-                    {!user && (
-                      <Alert type="info" message="Please login to leave a comment" />
-                    )}
                     <div className="form-field">
-                      <input type="text" name="name" placeholder="Name *" aria-label="Name" aria-invalid="false" disabled={!user} />
+                      <input
+                        type="text"
+                        placeholder="Name *"
+                        aria-label="Name"
+                        value={user ? (user.name || '') : guestName}
+                        onChange={user ? undefined : (e) => setGuestName(e.target.value)}
+                        disabled={!!user}
+                        required={!user}
+                      />
                     </div>
                     <div className="form-field">
-                      <input type="text" name="email" placeholder="Email *" aria-label="Email address" aria-invalid="false" disabled={!user} />
+                      <input
+                        type="email"
+                        placeholder="Email"
+                        aria-label="Email address"
+                        value={user ? (user.email || '') : guestEmail}
+                        onChange={user ? undefined : (e) => setGuestEmail(e.target.value)}
+                        disabled={!!user}
+                      />
                     </div>
                     <div className="form-field form-textarea">
-                      <textarea 
-                        name="message" 
-                        placeholder="Comment *" 
-                        aria-label="Message" 
-                        aria-invalid="false"
+                      <textarea
+                        placeholder="Comment *"
+                        aria-label="Message"
                         value={commentContent}
                         onChange={(e) => setCommentContent(e.target.value)}
-                        disabled={!user}
+                        required
                       />
                     </div>
                     <div className="form-group-btn">
-                      <button type="submit" className="awesome-btn" disabled={!user || submitting}>
+                      <button type="submit" className="awesome-btn" disabled={submitting}>
                         <span className="btn-text">{submitting ? 'Posting...' : 'Post Comment'}</span>
                         <span className="btn-icon">
                           <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0.74932 11.6217L11.3559 1.0151M11.3559 1.0151L3.13581 0.749937M11.3559 1.0151L11.6211 9.23522" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"></path>
