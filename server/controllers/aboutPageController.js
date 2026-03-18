@@ -57,16 +57,6 @@ const saveAboutPage = async (req, res, next) => {
       for (const fieldKey of Object.keys(sectionData)) {
         const value = sectionData[fieldKey];
 
-        // let finalValue = value;
-
-        // if (
-        //   typeof finalValue === "string" &&
-        //   finalValue.startsWith("blob:") &&
-        //   fieldKey.includes("image")
-        // ) {
-        //   finalValue = "";
-        // }
-
         let finalValue = value;
 
         if (
