@@ -1,10 +1,10 @@
-import { useState, useEffect, useRef } from 'react';
-import mediaService from '../../services/mediaService';
-import Button from '../../components/common/Button';
-import Alert from '../../components/common/Alert';
-import Modal from '../../components/common/Modal';
-import Loading from '../../components/common/Loading';
-import styles from './MediaManager.module.css';
+import { useState, useEffect, useRef } from "react";
+import mediaService from "../../services/mediaService";
+import Button from "../../components/common/Button";
+import Alert from "../../components/common/Alert";
+import Modal from "../../components/common/Modal";
+import Loading from "../../components/common/Loading";
+import styles from "./MediaManager.module.css";
 
 const MediaManager = ({ selectionMode = false, onSelect = null }) => {
   const [files, setFiles] = useState([]);
@@ -16,7 +16,7 @@ const MediaManager = ({ selectionMode = false, onSelect = null }) => {
   const [dragActive, setDragActive] = useState(false);
   const [selectedFile, setSelectedFile] = useState(null);
   const [showPreview, setShowPreview] = useState(false);
-  
+
   // Pagination
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
@@ -33,18 +33,18 @@ const MediaManager = ({ selectionMode = false, onSelect = null }) => {
     try {
       setLoading(true);
       setError(null);
-      
+
       const data = await mediaService.getAllMedia({
         page: currentPage,
         limit,
       });
-      
+
       setFiles(data.files || []);
       setTotalPages(data.pagination?.totalPages || 1);
       setTotalFiles(data.pagination?.totalFiles || 0);
     } catch (err) {
-      console.error('Error fetching media:', err);
-      setError(err.response?.data?.message || 'Failed to fetch media files');
+      console.error("Error fetching media:", err);
+      setError(err.response?.data?.message || "Failed to fetch media files");
     } finally {
       setLoading(false);
     }
@@ -86,17 +86,24 @@ const MediaManager = ({ selectionMode = false, onSelect = null }) => {
   };
 
   const uploadFile = async (file) => {
-    // Validate file type
-    const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp'];
+    const allowedTypes = [
+      "image/jpeg",
+      "image/jpg",
+      "image/png",
+      "image/gif",
+      "image/webp",
+    ];
     if (!allowedTypes.includes(file.type)) {
-      setError('Invalid file type. Only images (JPG, PNG, GIF, WEBP) are allowed.');
+      setError(
+        "Invalid file type. Only images (JPG, PNG, GIF, WEBP) are allowed.",
+      );
       return;
     }
 
     // Validate file size (5MB)
     const maxSize = 5 * 1024 * 1024;
     if (file.size > maxSize) {
-      setError('File size exceeds 5MB limit.');
+      setError("File size exceeds 5MB limit.");
       return;
     }
 
@@ -106,7 +113,7 @@ const MediaManager = ({ selectionMode = false, onSelect = null }) => {
       setError(null);
 
       const formData = new FormData();
-      formData.append('file', file);
+      formData.append("file", file);
 
       // Simulate progress (since we don't have real progress tracking)
       const progressInterval = setInterval(() => {
@@ -123,8 +130,8 @@ const MediaManager = ({ selectionMode = false, onSelect = null }) => {
 
       clearInterval(progressInterval);
       setUploadProgress(100);
-      setSuccess('File uploaded successfully');
-      
+      setSuccess("File uploaded successfully");
+
       // Reset upload progress after a delay
       setTimeout(() => {
         setUploadProgress(0);
@@ -133,28 +140,28 @@ const MediaManager = ({ selectionMode = false, onSelect = null }) => {
       // Refresh media list
       fetchMedia();
     } catch (err) {
-      console.error('Error uploading file:', err);
-      setError(err.response?.data?.message || 'Failed to upload file');
+      console.error("Error uploading file:", err);
+      setError(err.response?.data?.message || "Failed to upload file");
     } finally {
       setUploading(false);
       if (fileInputRef.current) {
-        fileInputRef.current.value = '';
+        fileInputRef.current.value = "";
       }
     }
   };
 
   const handleDelete = async (filename) => {
-    if (!window.confirm('Are you sure you want to delete this file?')) {
+    if (!window.confirm("Are you sure you want to delete this file?")) {
       return;
     }
 
     try {
       await mediaService.deleteMedia(filename);
-      setSuccess('File deleted successfully');
+      setSuccess("File deleted successfully");
       fetchMedia();
     } catch (err) {
-      console.error('Error deleting file:', err);
-      setError(err.response?.data?.message || 'Failed to delete file');
+      console.error("Error deleting file:", err);
+      setError(err.response?.data?.message || "Failed to delete file");
     }
   };
 
@@ -168,27 +175,27 @@ const MediaManager = ({ selectionMode = false, onSelect = null }) => {
   };
 
   const formatDate = (dateString) => {
-    return new Date(dateString).toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit',
+    return new Date(dateString).toLocaleDateString("en-US", {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
     });
   };
 
   const formatFileSize = (bytes) => {
-    if (bytes === 0) return '0 Bytes';
+    if (bytes === 0) return "0 Bytes";
     const k = 1024;
-    const sizes = ['Bytes', 'KB', 'MB'];
+    const sizes = ["Bytes", "KB", "MB"];
     const i = Math.floor(Math.log(bytes) / Math.log(k));
-    return Math.round(bytes / Math.pow(k, i) * 100) / 100 + ' ' + sizes[i];
+    return Math.round((bytes / Math.pow(k, i)) * 100) / 100 + " " + sizes[i];
   };
 
-  const getFileUrl = (path) => {
-    // Construct full URL for the file
-    const baseUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000';
-    return `${baseUrl}${path}`;
+  const getFileUrl = (filePath) => {
+    const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+    const baseUrl = apiUrl.replace("/api", "");
+    return `${baseUrl}${filePath}`;
   };
 
   return (
@@ -197,17 +204,27 @@ const MediaManager = ({ selectionMode = false, onSelect = null }) => {
         <div className={styles.header}>
           <h1>Media Manager</h1>
           <div className={styles.stats}>
-            {totalFiles} {totalFiles === 1 ? 'file' : 'files'}
+            {totalFiles} {totalFiles === 1 ? "file" : "files"}
           </div>
         </div>
       )}
 
-      {error && <Alert type="error" message={error} onClose={() => setError(null)} />}
-      {success && <Alert type="success" message={success} onClose={() => setSuccess(null)} autoClose={true} duration={3000} />}
+      {error && (
+        <Alert type="error" message={error} onClose={() => setError(null)} />
+      )}
+      {success && (
+        <Alert
+          type="success"
+          message={success}
+          onClose={() => setSuccess(null)}
+          autoClose={true}
+          duration={3000}
+        />
+      )}
 
       {/* Upload Area */}
       <div
-        className={`${styles.uploadArea} ${dragActive ? styles.dragActive : ''} ${uploading ? styles.uploading : ''}`}
+        className={`${styles.uploadArea} ${dragActive ? styles.dragActive : ""} ${uploading ? styles.uploading : ""}`}
         onDragEnter={handleDragEnter}
         onDragLeave={handleDragLeave}
         onDragOver={handleDragOver}
@@ -219,10 +236,10 @@ const MediaManager = ({ selectionMode = false, onSelect = null }) => {
           type="file"
           accept="image/*"
           onChange={handleFileSelect}
-          style={{ display: 'none' }}
+          style={{ display: "none" }}
           disabled={uploading}
         />
-        
+
         {uploading ? (
           <div className={styles.uploadProgress}>
             <div className={styles.progressBar}>
@@ -338,11 +355,21 @@ const MediaManager = ({ selectionMode = false, onSelect = null }) => {
               className={styles.previewImage}
             />
             <div className={styles.previewInfo}>
-              <p><strong>Filename:</strong> {selectedFile.filename}</p>
-              <p><strong>Size:</strong> {formatFileSize(selectedFile.size)}</p>
-              <p><strong>Type:</strong> {selectedFile.mimetype}</p>
-              <p><strong>Uploaded:</strong> {formatDate(selectedFile.uploadedAt)}</p>
-              <p><strong>URL:</strong></p>
+              <p>
+                <strong>Filename:</strong> {selectedFile.filename}
+              </p>
+              <p>
+                <strong>Size:</strong> {formatFileSize(selectedFile.size)}
+              </p>
+              <p>
+                <strong>Type:</strong> {selectedFile.mimetype}
+              </p>
+              <p>
+                <strong>Uploaded:</strong> {formatDate(selectedFile.uploadedAt)}
+              </p>
+              <p>
+                <strong>URL:</strong>
+              </p>
               <input
                 type="text"
                 value={getFileUrl(selectedFile.path)}
