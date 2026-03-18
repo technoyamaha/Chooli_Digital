@@ -179,10 +179,20 @@ const createPage = async (req, res, next) => {
       });
     }
 
-    if (template === "normal" && pageType !== "none") {
+    if (
+      template === "normal" &&
+      !["parent", "child", "none"].includes(pageType)
+    ) {
       return res.status(400).json({
         error: "Validation Error",
-        message: "Normal pages must have page type as none",
+        message: "Invalid page type for normal page",
+      });
+    }
+
+    if (!["none", "parent", "child"].includes(pageType)) {
+      return res.status(400).json({
+        error: "Validation Error",
+        message: "Invalid page type selected",
       });
     }
 
