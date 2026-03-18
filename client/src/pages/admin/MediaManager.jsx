@@ -526,7 +526,7 @@ const MediaManager = ({ selectionMode = false, onSelect = null }) => {
             </p>
 
             <div className={styles.deleteActions}>
-              <Button
+              <Button className={styles.delButton}
                 variant="danger"
                 onClick={confirmBulkDelete}
                 disabled={bulkDeleting}
@@ -535,6 +535,7 @@ const MediaManager = ({ selectionMode = false, onSelect = null }) => {
               </Button>
 
               <Button
+              className={styles.cancelBtn}
                 variant="secondary"
                 onClick={() => setShowDeleteConfirm(false)}
               >

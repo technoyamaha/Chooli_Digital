@@ -312,9 +312,9 @@ function About() {
 
 {/* Ready to Work With a Legend? */}
 
-<section class="bussiness-block define_float ppc-digital-section giving-back-section ">
+<section class="bussiness-block define_float ppc-digital-section giving-back-section ready-to-work-section ">
     <div class="container">
-        <div class="business-inner-grid ppc-inner-grid giving-bck-inner-grid">
+        <div class="business-inner-grid ppc-inner-grid giving-bck-inner-grid inner-ready-to-work-grid">
             <div class="left-img-col-td image-wrapper">
               <img src={getImageUrl(getFieldValue(about_ready_to_work_with_legend_section, 'section_image'), '/images/ppc-marketing-img.png')} alt="img" />
             </div>

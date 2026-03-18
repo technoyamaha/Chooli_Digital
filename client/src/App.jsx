@@ -101,6 +101,7 @@ function App() {
           {/* Public routes with PublicLayout */}
           <Route element={<PublicLayout />}>
             <Route path="/" element={<Home />} />
+            <Route path="/homepage" element={<Home />} />
             <Route path="/blog" element={<BlogList />} />
             <Route path="/post/:slug" element={<SinglePost />} />
             <Route path="/giving-back" element={<GivingBack />} />
