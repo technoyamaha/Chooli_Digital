@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate, useParams } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import ScrollToTop from './components/common/ScrollToTop';
 import { Login, Register } from './pages/auth';
@@ -10,6 +10,38 @@ import About from './pages/public/About';
 import Contact from './pages/public/Contact';
 import PPCPage from './pages/public/PPCPage';
 import GivingBack from './pages/public/GivingBack';
+import api from './services/api';
+import Loading from './components/common/Loading';
+
+// Auto-detects if slug is a post or a page
+const SlugRouter = () => {
+  const { slug } = useParams();
+  const [type, setType] = useState(null);
+
+  useEffect(() => {
+    setType(null);
+    api.get(`/public/posts/slug/${slug}`)
+      .then(() => setType('post'))
+      .catch(() =>
+        api.get(`/public/pages/slug/${slug}`)
+          .then(() => setType('page'))
+          .catch(() => setType('notfound'))
+      );
+  }, [slug]);
+
+  if (type === null) return <Loading />;
+  if (type === 'post') return <SinglePost />;
+  if (type === 'page') return <SinglePage />;
+  return (
+    <section className="bussiness-block define_float">
+      <div className="container">
+        <div className="heading-wrapper text-center">
+          <h2 className="sub-h2">Page not found</h2>
+        </div>
+      </div>
+    </section>
+  );
+};
 import {
   Dashboard,
   // sourav 
@@ -74,6 +106,8 @@ function App() {
             <Route path="/giving-back" element={<GivingBack />} />
             <Route path="/page/:slug" element={<SinglePage />} />
             <Route path="/category/:slug" element={<CategoryPosts />} />
+            {/* Clean slug route — auto-detects post or page */}
+            <Route path="/:slug" element={<SlugRouter />} />
             {/* <Route path="/services" element={<Services />} /> */}
             <Route path="/seo" element={<Services />} />
             {/* <Route path="/services/ppc-advertising" element={<PPCPage />} /> */}
