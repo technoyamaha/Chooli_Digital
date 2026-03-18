@@ -922,9 +922,15 @@ section.inner-page-banner-title::before {
 section.inner-page-banner-title .banner-mina-img img {
     object-position: unset;
 }
-
-
-
+.nerds-behind-the-legend .ryt-content-td .disp-blk .white-box .disc, section.why-chooli-exists .ryt-content-td .disp-blk .white-box .disc, .why-work-with-chooli-section .inner-chooli-with-work .white-box .disc {
+    margin-bottom: 0;
+}
+section.nerds-behind-the-legend .heading-wrapper {
+    gap: 15px;
+}
+section.ready-to-work-section {
+    padding-bottom: 0;
+}
 
 
 
