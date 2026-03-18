@@ -23,9 +23,7 @@ const getServicesPage = async (req, res, next) => {
       where: { slug: "seo" },
       attributes: ["meta_title", "meta_description"],
       raw: true,
-    });
-
-    console.log("page data: ", page);
+    });    
 
     res.json({
       success: true,
