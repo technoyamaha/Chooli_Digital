@@ -928,187 +928,11 @@ const AboutUs = () => {
         </div>
       </div>
 
-      {/* SECTION 3 — THE NERDS BEHIND THE LEGEND */}
+     
+
+      {/* SECTION 3 — WHY CHOOLI EXISTS */}
       <div className={styles.sectionCard}>
-        <h3>Section 3 — The Nerds Behind the Legend</h3>
-
-        <div className={styles.formGroup}>
-          <div className={`${styles.formGroup} ${styles.titleEditor}`}>
-            <label>Section Title</label>
-
-            <ReactQuill
-              theme="snow"
-              value={nerdsBehindLegendSection.section_title}
-              onChange={(value) =>
-                setNerdsBehindLegendSection((prev) => ({
-                  ...prev,
-                  section_title: value,
-                }))
-              }
-              formats={quillFormats}
-              modules={quillTitleModules}
-            />
-          </div>
-        </div>
-
-        <div className={styles.formGroup}>
-          <label>Section Subtitle</label>
-
-          <input
-            type="text"
-            placeholder="Even a legend needs a good team."
-            value={nerdsBehindLegendSection.section_subtitle}
-            onChange={(e) =>
-              setNerdsBehindLegendSection((prev) => ({
-                ...prev,
-                section_subtitle: e.target.value,
-              }))
-            }
-          />
-        </div>
-
-        <div className={styles.formGroup}>
-          <label>Intro Description</label>
-
-          <ReactQuill
-            ref={nerdsIntroDescriptionRef}
-            theme="snow"
-            value={addApiBaseToHtmlImages(
-              nerdsBehindLegendSection.intro_description,
-            )}
-            onChange={(value) =>
-              setNerdsBehindLegendSection((prev) => ({
-                ...prev,
-                intro_description: stripApiBaseFromHtml(value),
-              }))
-            }
-            formats={quillFormats}
-            modules={nerdsIntroDescriptionModules}
-          />
-        </div>
-
-        <div className={styles.grid}>
-          {/* LEFT CONTENT */}
-          <div>
-            <div className={styles.formGroup}>
-              <label>Bullet Box Title</label>
-
-              <input
-                type="text"
-                placeholder="They're the people who:"
-                value={nerdsBehindLegendSection.bullet_box_title}
-                onChange={(e) =>
-                  setNerdsBehindLegendSection((prev) => ({
-                    ...prev,
-                    bullet_box_title: e.target.value,
-                  }))
-                }
-              />
-            </div>
-
-            <div className={styles.formGroup}>
-              <label>Bullet Points</label>
-
-              <ReactQuill
-                ref={nerdsBulletPointsRef}
-                theme="snow"
-                value={addApiBaseToHtmlImages(
-                  nerdsBehindLegendSection.bullet_points,
-                )}
-                onChange={(value) =>
-                  setNerdsBehindLegendSection((prev) => ({
-                    ...prev,
-                    bullet_points: stripApiBaseFromHtml(value),
-                  }))
-                }
-                formats={quillFormats}
-                modules={nerdsBulletPointsModules}
-              />
-            </div>
-
-            <div className={styles.formGroup}>
-              <label>Bottom Description 1</label>
-
-              <ReactQuill
-                ref={nerdsBottomDescription1Ref}
-                theme="snow"
-                value={addApiBaseToHtmlImages(
-                  nerdsBehindLegendSection.bottom_description_1,
-                )}
-                onChange={(value) =>
-                  setNerdsBehindLegendSection((prev) => ({
-                    ...prev,
-                    bottom_description_1: stripApiBaseFromHtml(value),
-                  }))
-                }
-                formats={quillFormats}
-                modules={nerdsBottomDescription1Modules}
-              />
-            </div>
-
-           
-            
-
-          </div>
-
-          {/* RIGHT IMAGE */}
-          <div className={styles.imageBox}>
-            <label>Section Image</label>
-
-            <input
-              type="file"
-              accept="image/*"
-              onChange={async (e) => {
-                const file = e.target.files?.[0];
-                if (!file) return;
-
-                const preview = URL.createObjectURL(file);
-
-                setNerdsBehindLegendSection((prev) => ({
-                  ...prev,
-                  section_image_preview: preview,
-                }));
-
-                try {
-                  const uploadedPath = await uploadService.uploadImage(file);
-
-                  setNerdsBehindLegendSection((prev) => ({
-                    ...prev,
-                    section_image: uploadedPath,
-                    section_image_preview: uploadedPath,
-                  }));
-                } catch (error) {
-                  console.error("Image upload failed:", error);
-                  setAlert({
-                    show: true,
-                    type: "error",
-                    message: "Failed to upload image",
-                  });
-                }
-              }}
-            />
-
-            {nerdsBehindLegendSection.section_image_preview && (
-              <div className={styles.preview}>
-                <img
-                  src={
-                    nerdsBehindLegendSection.section_image_preview.startsWith(
-                      "/uploads",
-                    )
-                      ? `${API_BASE}${nerdsBehindLegendSection.section_image_preview}`
-                      : nerdsBehindLegendSection.section_image_preview
-                  }
-                  alt="The nerds behind the legend preview"
-                />
-              </div>
-            )}
-          </div>
-        </div>
-      </div>
-
-      {/* SECTION 4 — WHY CHOOLI EXISTS */}
-      <div className={styles.sectionCard}>
-        <h3>Section 4 — Why Chooli Exists</h3>
+        <h3>Section 3 — Why Chooli Exists</h3>
 
         <div className={styles.formGroup}>
           <div className={`${styles.formGroup} ${styles.titleEditor}`}>
@@ -1342,6 +1166,185 @@ const AboutUs = () => {
           </div>
         </div>
       </div>
+
+       {/* SECTION 4 — THE NERDS BEHIND THE LEGEND */}
+      <div className={styles.sectionCard}>
+        <h3>Section 4 — The Nerds Behind the Legend</h3>
+
+        <div className={styles.formGroup}>
+          <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+            <label>Section Title</label>
+
+            <ReactQuill
+              theme="snow"
+              value={nerdsBehindLegendSection.section_title}
+              onChange={(value) =>
+                setNerdsBehindLegendSection((prev) => ({
+                  ...prev,
+                  section_title: value,
+                }))
+              }
+              formats={quillFormats}
+              modules={quillTitleModules}
+            />
+          </div>
+        </div>
+
+        <div className={styles.formGroup}>
+          <label>Section Subtitle</label>
+
+          <input
+            type="text"
+            placeholder="Even a legend needs a good team."
+            value={nerdsBehindLegendSection.section_subtitle}
+            onChange={(e) =>
+              setNerdsBehindLegendSection((prev) => ({
+                ...prev,
+                section_subtitle: e.target.value,
+              }))
+            }
+          />
+        </div>
+
+        <div className={styles.formGroup}>
+          <label>Intro Description</label>
+
+          <ReactQuill
+            ref={nerdsIntroDescriptionRef}
+            theme="snow"
+            value={addApiBaseToHtmlImages(
+              nerdsBehindLegendSection.intro_description,
+            )}
+            onChange={(value) =>
+              setNerdsBehindLegendSection((prev) => ({
+                ...prev,
+                intro_description: stripApiBaseFromHtml(value),
+              }))
+            }
+            formats={quillFormats}
+            modules={nerdsIntroDescriptionModules}
+          />
+        </div>
+
+        <div className={styles.grid}>
+          {/* LEFT CONTENT */}
+          <div>
+            <div className={styles.formGroup}>
+              <label>Bullet Box Title</label>
+
+              <input
+                type="text"
+                placeholder="They're the people who:"
+                value={nerdsBehindLegendSection.bullet_box_title}
+                onChange={(e) =>
+                  setNerdsBehindLegendSection((prev) => ({
+                    ...prev,
+                    bullet_box_title: e.target.value,
+                  }))
+                }
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Bullet Points</label>
+
+              <ReactQuill
+                ref={nerdsBulletPointsRef}
+                theme="snow"
+                value={addApiBaseToHtmlImages(
+                  nerdsBehindLegendSection.bullet_points,
+                )}
+                onChange={(value) =>
+                  setNerdsBehindLegendSection((prev) => ({
+                    ...prev,
+                    bullet_points: stripApiBaseFromHtml(value),
+                  }))
+                }
+                formats={quillFormats}
+                modules={nerdsBulletPointsModules}
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Bottom Description 1</label>
+
+              <ReactQuill
+                ref={nerdsBottomDescription1Ref}
+                theme="snow"
+                value={addApiBaseToHtmlImages(
+                  nerdsBehindLegendSection.bottom_description_1,
+                )}
+                onChange={(value) =>
+                  setNerdsBehindLegendSection((prev) => ({
+                    ...prev,
+                    bottom_description_1: stripApiBaseFromHtml(value),
+                  }))
+                }
+                formats={quillFormats}
+                modules={nerdsBottomDescription1Modules}
+              />
+            </div>
+
+           
+            
+
+          </div>
+
+          {/* RIGHT IMAGE */}
+          <div className={styles.imageBox}>
+            <label>Section Image</label>
+
+            <input
+              type="file"
+              accept="image/*"
+              onChange={async (e) => {
+                const file = e.target.files?.[0];
+                if (!file) return;
+
+                const preview = URL.createObjectURL(file);
+
+                setNerdsBehindLegendSection((prev) => ({
+                  ...prev,
+                  section_image_preview: preview,
+                }));
+
+                try {
+                  const uploadedPath = await uploadService.uploadImage(file);
+
+                  setNerdsBehindLegendSection((prev) => ({
+                    ...prev,
+                    section_image: uploadedPath,
+                    section_image_preview: uploadedPath,
+                  }));
+                } catch (error) {
+                  console.error("Image upload failed:", error);
+                  setAlert({
+                    show: true,
+                    type: "error",
+                    message: "Failed to upload image",
+                  });
+                }
+              }}
+            />
+
+            {nerdsBehindLegendSection.section_image_preview && (
+              <div className={styles.preview}>
+                <img
+                  src={
+                    nerdsBehindLegendSection.section_image_preview.startsWith(
+                      "/uploads",
+                    )
+                      ? `${API_BASE}${nerdsBehindLegendSection.section_image_preview}`
+                      : nerdsBehindLegendSection.section_image_preview
+                  }
+                  alt="The nerds behind the legend preview"
+                />
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
 
       {/* SECTION 5 — WHAT WE ACTUALLY DO */}
       <div className={styles.sectionCard}>
