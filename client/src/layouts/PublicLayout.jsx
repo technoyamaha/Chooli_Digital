@@ -24,6 +24,24 @@ const PublicLayout = () => {
       .finally(() => setLayoutReady(true))
   }, [])
 
+  // Inject headerScripts into document head
+  useEffect(() => {
+    if (!settings?.headerScripts?.length) return
+    const injected = []
+    settings.headerScripts.forEach((scriptStr) => {
+      const div = document.createElement('div')
+      div.innerHTML = scriptStr
+      div.querySelectorAll('script').forEach((oldScript) => {
+        const newScript = document.createElement('script')
+        Array.from(oldScript.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
+        newScript.textContent = oldScript.textContent
+        document.head.appendChild(newScript)
+        injected.push(newScript)
+      })
+    })
+    return () => injected.forEach(s => s.remove())
+  }, [settings?.headerScripts])
+
   // Reset dynamic banner title and image when route changes
   useEffect(() => {
     setDynamicBannerTitle(null)
