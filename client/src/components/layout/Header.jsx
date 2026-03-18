@@ -103,28 +103,30 @@ const Header = ({
               <div className={`collapse navbar-collapse justify-content-center ${isMobileMenuOpen ? 'show' : ''}`} id="navbarNav">
                 <ul className="navbar-nav">
                   {navigationItems.map((item, index) => {
-                    // Services menu with dropdown
-                    if (item.label === 'Services') {
+                    // If item has children — show as dropdown
+                    if (item.children && item.children.length > 0) {
                       return (
-                        <li key={index} className={`nav-item dropdown ${isServicesOpen ? 'active' : ''}`}>
-                          <a 
-                            className="nav-link service-toggle" 
-                            href="#" 
+                        <li key={index} className={`nav-item dropdown ${isServicesOpen ? 'open' : ''}`}>
+                          <a
+                            className="nav-link service-toggle"
+                            href="#"
                             onClick={toggleServicesDropdown}
                           >
                             {item.label}
                             <span className="menu-arrow"></span>
                           </a>
                           <ul className="submenu" style={{ display: isServicesOpen ? 'block' : 'none' }}>
-                            <li className={isActiveRoute('/seo') ? 'active' : ''}><Link to="/seo">SEO</Link></li>
-                            <li className={isActiveRoute('/pay-per-click') || isActiveRoute('/pay-per-click') ? 'active' : ''}><Link to="/pay-per-click">Pay Per Click</Link></li>
-                            <li className={isActiveRoute('/web-dev') ? 'active' : ''}><Link to="/web-dev">Web Dev</Link></li>
+                            {item.children.map((child, ci) => (
+                              <li key={ci} className={isActiveRoute(child.href) ? 'active' : ''}>
+                                <Link to={child.href}>{child.label}</Link>
+                              </li>
+                            ))}
                           </ul>
                         </li>
                       )
                     }
-                    
-                    // Regular menu items
+
+                    // Regular menu item
                     return (
                       <li key={index} className={`nav-item ${isActiveRoute(item.href) ? 'active' : ''}`}>
                         <Link to={item.href} className="nav-link">
