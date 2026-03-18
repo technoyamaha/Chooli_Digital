@@ -263,14 +263,9 @@ const PageList = () => {
 
       if (createModal.pageSlug) {
         parentId = createModal.pageSlug;
-
-        if (template === "service") {
-          pageType = "child";
-        }
+        pageType = "child";
       } else {
-        if (template === "service") {
-          pageType = "parent";
-        }
+        pageType = "parent";
       }
 
       const createdPage = await pageService.createPage({
@@ -653,11 +648,19 @@ const PageList = () => {
               className={styles.createSelect}
             >
               <option value="">No Parent</option>
-              {pageOptions.map((page) => (
+              {/* {pageOptions.map((page) => (
                 <option key={page.id} value={page.slug}>
                   {page.title}
                 </option>
-              ))}
+              ))} */}
+              {/* NEW=============== */}
+              {pageOptions
+                .filter((page) => !page.parentId)
+                .map((page) => (
+                  <option key={page.id} value={page.slug}>
+                    {page.title}
+                  </option>
+                ))}
             </select>
           </div>
 
