@@ -141,7 +141,7 @@ const AboutUs = () => {
 
 
   const whyChooliIntroDescription1Ref = useRef(null);
-  const whyChooliIntroDescription2Ref = useRef(null);
+  // const whyChooliIntroDescription2Ref = useRef(null);
   const whyChooliRightDescription1Ref = useRef(null);
   const whyChooliRightDescription2Ref = useRef(null);
   const whyChooliBulletPointsRef = useRef(null);
@@ -277,10 +277,10 @@ const AboutUs = () => {
     [],
   );
 
-  const whyChooliIntroDescription2Modules = useMemo(
-    () => getQuillModules(whyChooliIntroDescription2Ref),
-    [],
-  );
+  // const whyChooliIntroDescription2Modules = useMemo(
+  //   () => getQuillModules(whyChooliIntroDescription2Ref),
+  //   [],
+  // );
 
   const whyChooliRightDescription1Modules = useMemo(
     () => getQuillModules(whyChooliRightDescription1Ref),
@@ -953,7 +953,7 @@ const AboutUs = () => {
           </div>
         </div>
 
-        <div className={styles.formGroup}>
+        {/* <div className={styles.formGroup}>
           <label>Section Subtitle</label>
 
           <input
@@ -967,7 +967,7 @@ const AboutUs = () => {
               }))
             }
           />
-        </div>
+        </div> */}
 
         <div className={styles.formGroup}>
           <label>Intro Description 1</label>
@@ -989,7 +989,7 @@ const AboutUs = () => {
           />
         </div>
 
-        <div className={styles.formGroup}>
+        {/* <div className={styles.formGroup}>
           <label>Intro Description 2</label>
 
           <ReactQuill
@@ -1007,7 +1007,7 @@ const AboutUs = () => {
             formats={quillFormats}
             modules={whyChooliIntroDescription2Modules}
           />
-        </div>
+        </div> */}
 
         <div className={styles.grid}>
           {/* LEFT IMAGE */}
