@@ -269,7 +269,10 @@ footer.site-footer { position: relative; background-image: url(../images/footer-
 .footer-inner-btm-col .left-col-footer .footer-copyright-blok span:last-child { font-size: 22px; line-height: 26px; }
 section.content-inner-1 { z-index: 99; position: relative; padding: 120px 0; }
 section.content-inner-1 .grid { display: flex; gap: 100px;     justify-content: space-between;}
-section.content-inner-1 .circle-sticky-content { margin-top: -100px; top: 100px; display: block; }
+section.content-inner-1 .circle-sticky-content { margin-top: -100px; top: 100px; display: block; position: sticky !important;
+    top: 100px !important;
+    transform: none !important;
+    z-index: 22222; }
 section.content-inner-1 .service-info-area { width: 40vw; float: right; }
 section.content-inner-1 .service-info-detail { width:717px; height:717px; position: relative;    transform: scale(0.8); }
 section.content-inner-1 .animated-circle-bx { height: 100%; width: 100%; position: relative; z-index: 2; pointer-events: none; }
@@ -295,7 +298,7 @@ section.content-inner-1 .icon-bx-wraper.style-6 .icon-box .icon-content  p.text 
 section.content-inner-1 .icon-bx-wraper.style-6 .icon-footer { display: flex; justify-content: flex-start; padding: 30px; flex-wrap: wrap; gap: 10px; }
 section.content-inner-1 .icon-bx-wraper.style-6 .icon-footer .icon-tags { display: flex; gap: 10px; width: 100%; flex-wrap: wrap; }
 section.content-inner-1 .icon-bx-wraper.style-6 .icon-footer .icon-tags span { border-radius: 20px; padding: 10px 20px; background: #fff; border: 1px solid #FFFFFF; font-style: normal; font-weight: 400; font-size: 20px; line-height: 32px; color: rgba(89, 88, 93, 0.9); }
-section.content-inner-1 .grid .pin-spacer { width: calc(40% - 50px)!important; }
+section.content-inner-1 .grid .pin-spacer { width: calc(40% - 50px)!important; position: sticky !important; }
 section.content-inner-1 .grid .g-col-xl-6 { width: calc(55% - 50px) !important; }
 section.content-inner-1 .counter-reset .counter-increment .icon-box .icon.service-icon:after{ content:none; } 
 section.content-inner-1 .counter-reset .counter-increment:before { content: ''; position: absolute; width: 100%; height: 296px; left: 0px; bottom: 0px; background: linear-gradient(360deg, #FFFFFF 0%, rgba(255, 255, 255, 0.8) 40%, rgba(255, 255, 255, 0) 100%); z-index: 7; }
@@ -1271,6 +1274,11 @@ section.site-map-col {
 section.about-really-section .heading-wrapper {
     margin: 0 auto 70px;
 }
+
+/* section.content-inner-1 .grid .pin-spacer {
+    display: flex !important;
+    justify-content: flex-end;
+} */
 }
 
 @media (max-width:991px){
