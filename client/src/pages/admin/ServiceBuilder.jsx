@@ -196,11 +196,6 @@ const SubServiceBuilder = () => {
 
   const [loading, setLoading] = useState(false);
 
-  // MAIN PAGE BANNER
-  const [pageBanner, setPageBanner] = useState({
-    page_title: "",
-  });
-
   // For the Alert
   const [alert, setAlert] = useState({
     show: false,
@@ -333,19 +328,6 @@ const SubServiceBuilder = () => {
     try {
       const res = await serviceChildPageService.getServicePage(slug);
       const sections = res.data.data;
-
-      // SECTION 1 — Banner Section
-      const bannerSection = sections.find(
-        (s) => s.section_key === "page_banner",
-      );
-
-      if (bannerSection) {
-        const fields = {};
-        bannerSection.fields.forEach((f) => {
-          fields[f.field_key] = f.field_value;
-        });
-        setPageBanner((prev) => ({ ...prev, ...fields }));
-      }
 
       const hero = sections.find((s) => s.section_key === "hero_section");
 
@@ -488,12 +470,7 @@ const SubServiceBuilder = () => {
         setCtaSection((prev) => ({ ...prev, ...fields }));
       }
 
-      // NEW
-      // const pageRes = await pageService.getAllPages({
-      //   page: 1,
-      //   limit: 1,
-      //   slug: "web-development",
-      // });
+     
 
       const pageRes = await pageService.getAllPages({
         page: 1,
@@ -530,7 +507,6 @@ const SubServiceBuilder = () => {
   };
 
   // <--- HELPER FOR IMAGE END HERE  ---->
-
   const handleSubmit = async () => {
     try {
       setLoading(true);
@@ -579,11 +555,7 @@ const SubServiceBuilder = () => {
         );
       });
 
-      const payload = {
-        page_banner: {
-          page_title: pageBanner.page_title || "",
-        },
-
+      const payload = {    
         hero_section: {
           section_title: heroSection.section_title || "",
         },
@@ -775,28 +747,6 @@ const SubServiceBuilder = () => {
             <button onClick={handleSubmit} className={styles.saveBtn}>
               {loading ? "Saving..." : "Save Page"}
             </button>
-          </div>
-
-          {/* MAIN PAGE BANNER */}
-          <div className={styles.sectionCard}>
-            <h3>Main Page Banner</h3>
-
-            <div className={styles.grid}>
-              <div className={styles.formGroup}>
-                <label>Page Title</label>
-                <input
-                  type="text"
-                  placeholder={`${pageTitle}`}
-                  value={pageBanner.page_title}
-                  onChange={(e) =>
-                    setPageBanner((prev) => ({
-                      ...prev,
-                      page_title: e.target.value,
-                    }))
-                  }
-                />
-              </div>
-            </div>
           </div>
 
           {/* SECTION 1 */}
@@ -1534,7 +1484,7 @@ const SubServiceBuilder = () => {
         </div>
 
         <div className={styles.sidebarCard}>
-          <h3>SEO</h3>
+          <h3>Web-Devlopment</h3>
 
           <div className={styles.formGroup}>
             <label>Meta Title</label>

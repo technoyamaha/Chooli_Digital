@@ -1,4 +1,4 @@
-import api from './api';
+import api from "./api";
 
 const pageService = {
   /**
@@ -7,7 +7,7 @@ const pageService = {
    * @returns {Promise} Response with pages array and pagination info
    */
   getAllPages: async (params = {}) => {
-    const response = await api.get('/pages', { params });
+    const response = await api.get("/pages", { params });
     return response.data;
   },
 
@@ -37,7 +37,7 @@ const pageService = {
    * @returns {Promise} Response with created page
    */
   createPage: async (pageData) => {
-    const response = await api.post('/pages', pageData);
+    const response = await api.post("/pages", pageData);
     return response.data;
   },
 
@@ -63,10 +63,14 @@ const pageService = {
   },
 
   reorderPages: async (pages) => {
-  const response = await api.put("/pages/reorder", { pages });
-  return response.data;
-},
+    const response = await api.put("/pages/reorder", { pages });
+    return response.data;
+  },
 
+  getAllPagesPublic: async (params = {}) => {
+    const response = await api.get("/pages/public", { params });
+    return response.data;
+  },
 };
 
 export default pageService;

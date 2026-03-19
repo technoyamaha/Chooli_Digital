@@ -8,14 +8,7 @@ const ALLOWED_PAGE_TYPES = ["none", "parent", "child"];
 
 const getAllPages = async (req, res, next) => {
   try {
-    const {
-      page = 1,
-      limit = 20,
-      status,
-      template,
-      pageType,
-      slug,
-    } = req.query;
+    const { status, template, pageType, slug } = req.query;
 
     const where = {};
     if (status) where.status = status;
@@ -23,24 +16,18 @@ const getAllPages = async (req, res, next) => {
     if (pageType) where.pageType = pageType;
     if (slug) where.slug = slug;
 
-    const { count, rows: pages } = await Page.findAndCountAll({
+    const pages = await Page.findAll({
       where,
-      include: [
-        {
-          model: Page,
-          as: "parent",
-          attributes: [
-            "id",
-            "title",
-            "slug",
-            "template",
-            "pageType",
-            "parentId",
-          ],
-          required: false,
-        },
+      attributes: [
+        "id",
+        "title",
+        "slug",
+        "status",
+        "menuLocation",
+        "template",
+        "parentId",
+        "priority",
       ],
-      distinct: true,
       order: [
         ["priority", "ASC"],
         ["createdAt", "DESC"],
@@ -50,9 +37,7 @@ const getAllPages = async (req, res, next) => {
     res.json({
       success: true,
       pages,
-      totalPages: Math.ceil(count / parseInt(limit)),
-      currentPage: parseInt(page),
-      totalCount: count,
+      totalCount: pages.length,
     });
   } catch (error) {
     next(error);
@@ -351,26 +336,26 @@ const updatePage = async (req, res, next) => {
       });
     }
 
-    const finalTemplate = template !== undefined ? template : page.template;
+    // const finalTemplate = template !== undefined ? template : page.template;
     const finalPageType = pageType !== undefined ? pageType : page.pageType;
     const finalparentId = parentId !== undefined ? parentId : page.parentId;
 
-    if (finalTemplate === "normal" && finalPageType !== "none") {
-      return res.status(400).json({
-        error: "Validation Error",
-        message: "Normal pages must have page type as none",
-      });
-    }
+    // if (finalTemplate === "normal" && finalPageType !== "none") {
+    //   return res.status(400).json({
+    //     error: "Validation Error",
+    //     message: "Normal pages must have page type as none",
+    //   });
+    // }
 
-    if (finalTemplate === "service" && finalPageType === "none") {
-      return res.status(400).json({
-        error: "Validation Error",
-        message: "Service pages must have page type as parent or child",
-      });
-    }
+    // if (finalTemplate === "service" && finalPageType === "none") {
+    //   return res.status(400).json({
+    //     error: "Validation Error",
+    //     message: "Service pages must have page type as parent or child",
+    //   });
+    // }
 
     if (
-      finalTemplate === "service" &&
+      // finalTemplate === "service" &&
       finalPageType === "parent" &&
       finalparentId
     ) {
@@ -579,6 +564,64 @@ const reorderPages = async (req, res, next) => {
   }
 };
 
+// Admin- Side 
+const getAllPagesPublic = async (req, res, next) => {
+  try {
+    const {
+      page = 1,
+      limit = 10,
+      status,
+      template,
+      pageType,
+      slug,
+    } = req.query;
+
+    const parsedPage = parseInt(page, 10) || 1;
+    const parsedLimit = parseInt(limit, 10) || 10;
+    const offset = (parsedPage - 1) * parsedLimit;
+
+    const where = {};
+    if (status) where.status = status;
+    if (template) where.template = template;
+    if (pageType) where.pageType = pageType;
+    if (slug) where.slug = slug;
+
+    const { count, rows: pages } = await Page.findAndCountAll({
+      where,
+      attributes: [
+        "id",
+        "title",
+        "slug",
+        "status",
+        "menuLocation",
+        "template",
+        "parentId",
+        "priority",
+        "metaTitle",
+        "metaDescription",
+        "createdAt",
+        "updatedAt",
+      ],
+      order: [
+        ["priority", "ASC"],
+        ["createdAt", "DESC"],
+      ],
+      limit: parsedLimit,
+      offset,
+    });
+
+    res.json({
+      success: true,
+      pages,
+      totalPages: Math.ceil(count / parsedLimit),
+      currentPage: parsedPage,
+      totalCount: count,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
 module.exports = {
   getAllPages,
   getPageById,
@@ -587,4 +630,5 @@ module.exports = {
   updatePage,
   deletePage,
   reorderPages,
+  getAllPagesPublic,
 };
