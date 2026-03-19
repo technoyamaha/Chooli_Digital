@@ -142,7 +142,7 @@ const ContactUs = () => {
     try {
       const [res, pageRes] = await Promise.all([
         contactPageService.getContactPage(),
-        pageService.getAllPagesPublic({
+        pageService.getAllPagesAdmin({
           slug: "contact",
           limit: 1,
         }),

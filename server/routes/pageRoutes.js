@@ -8,7 +8,7 @@ const {
   updatePage,
   deletePage,
   reorderPages,
-  getAllPagesPublic,
+  getAllPagesAdmin,
 } = require("../controllers/pageController");
 const { verifyToken } = require("../middleware/authMiddleware");
 const { checkRole } = require("../middleware/roleMiddleware");
@@ -28,7 +28,7 @@ router.get(
   "/public",
   verifyToken,
   checkRole(["Editor", "Admin"]),
-  getAllPagesPublic,
+  getAllPagesAdmin,
 );
 
 router.put(

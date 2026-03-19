@@ -306,7 +306,7 @@ const Homepage = () => {
     try {
       const [res, pageRes] = await Promise.all([
         homepageService.getHomepage(),
-        pageService.getAllPagesPublic({
+        pageService.getAllPagesAdmin({
           slug: "homepage",
           limit: 1,
         }),
