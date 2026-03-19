@@ -341,7 +341,7 @@ const AboutUs = () => {
     try {
       const [res, pageRes] = await Promise.all([
         aboutPageService.getAboutPage(),
-        pageService.getAllPagesPublic({
+        pageService.getAllPagesAdmin({
           slug: "about-us",
           limit: 1,
         }),

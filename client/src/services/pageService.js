@@ -67,7 +67,7 @@ const pageService = {
     return response.data;
   },
 
-  getAllPagesPublic: async (params = {}) => {
+  getAllPagesAdmin: async (params = {}) => {
     const response = await api.get("/pages/public", { params });
     return response.data;
   },

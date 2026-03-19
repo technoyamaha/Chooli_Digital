@@ -565,7 +565,7 @@ const reorderPages = async (req, res, next) => {
 };
 
 // Admin- Side 
-const getAllPagesPublic = async (req, res, next) => {
+const getAllPagesAdmin = async (req, res, next) => {
   try {
     const {
       page = 1,
@@ -630,5 +630,5 @@ module.exports = {
   updatePage,
   deletePage,
   reorderPages,
-  getAllPagesPublic,
+  getAllPagesAdmin,
 };

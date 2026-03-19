@@ -69,7 +69,7 @@ const PageList = () => {
         params.status = statusFilter;
       }
 
-      const data = await pageService.getAllPagesPublic(params);
+      const data = await pageService.getAllPagesAdmin(params);
       setPages(data.pages || []);
       setTotalPages(data.totalPages || 1);
     } catch (err) {
