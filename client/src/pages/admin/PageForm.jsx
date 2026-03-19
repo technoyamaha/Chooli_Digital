@@ -310,7 +310,7 @@ const PageForm = () => {
             </div>
           </div>
 
-          <div className={styles.sidebarSection}>
+          {/* <div className={styles.sidebarSection}>
             <h3>Template</h3>
 
             <div className={styles.formGroup}>
@@ -330,7 +330,7 @@ const PageForm = () => {
                 correctly.
               </small>
             </div>
-          </div>
+          </div> */}
 
           <div className={styles.sidebarSection}>
             <h3>SEO</h3>

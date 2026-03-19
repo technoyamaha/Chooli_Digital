@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import homepageService from "../../services/homepageService";
 import uploadService from "../../services/uploadService";
 import styles from "./Homepage.module.css";
-
+import pageService from "../../services/pageService";
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
 
@@ -140,6 +140,15 @@ const Homepage = () => {
     message: "",
   });
 
+  // SideBar States's
+  const [pageSettings, setPageSettings] = useState({
+    status: "draft",
+    menuLocation: "none",
+    metaTitle: "",
+    metaDescription: "",
+  });
+  const [pageId, setPageId] = useState(null);
+
   //  1st Banner Homepage Section
   const [banner, setBanner] = useState({
     banner_title: "",
@@ -191,7 +200,7 @@ const Homepage = () => {
     fetchHomepage();
   }, []);
 
-  const fetchHomepage = async () => {
+  const fetchHomepageOLD = async () => {
     const res = await homepageService.getHomepage();
     const sections = res.data.data;
 
@@ -293,6 +302,119 @@ const Homepage = () => {
     }
   };
 
+  const fetchHomepage = async () => {
+    try {
+      const [res, pageRes] = await Promise.all([
+        homepageService.getHomepage(),
+        pageService.getAllPagesPublic({
+          slug: "homepage",
+          limit: 1,
+        }),
+      ]);
+
+      const sections = res.data.data;
+      const page = pageRes.pages?.[0];
+
+      if (page) {
+        setPageId(page.id);
+        setPageSettings({
+          status: page.status || "draft",
+          menuLocation: page.menuLocation || "none",
+          metaTitle: page.metaTitle || "",
+          metaDescription: page.metaDescription || "",
+        });
+      }
+
+      const bannerSection = sections.find((s) => s.section_key === "banner");
+      if (bannerSection) {
+        const fields = {};
+        bannerSection.fields.forEach((f) => {
+          fields[f.field_key] = f.field_value;
+        });
+        setBanner((prev) => ({ ...prev, ...fields }));
+      }
+
+      const aboutSection = sections.find(
+        (s) => s.section_key === "about_section",
+      );
+      if (aboutSection) {
+        const fields = {};
+        aboutSection.fields.forEach((f) => {
+          fields[f.field_key] = f.field_value;
+        });
+        setAbout((prev) => ({ ...prev, ...fields }));
+      }
+
+      const whyusSection = sections.find(
+        (s) => s.section_key === "whyus_section",
+      );
+      if (whyusSection) {
+        const fields = {};
+        whyusSection.fields.forEach((f) => {
+          fields[f.field_key] = f.field_value;
+        });
+        setWhyus((prev) => ({ ...prev, ...fields }));
+      }
+
+      const servicesSection = sections.find(
+        (s) => s.section_key === "services_section",
+      );
+      if (servicesSection) {
+        const temp = {};
+
+        servicesSection.fields.forEach((f) => {
+          const match = f.field_key.match(/service_(\d+)_(.+)/);
+          if (!match) return;
+
+          const index = match[1];
+          const key = match[2];
+
+          if (!temp[index]) temp[index] = {};
+          temp[index][key] = f.field_value;
+        });
+
+        setServices(
+          Object.values(temp).map((item) => ({
+            title: item.title || "",
+            description: item.description || "",
+            keywords: item.keywords || "",
+            image: item.image || "",
+            read_more_url: item.read_more_url || "",
+          })),
+        );
+      }
+
+      const startusSection = sections.find(
+        (s) => s.section_key === "startus_section",
+      );
+      if (startusSection) {
+        const fields = {};
+        startusSection.fields.forEach((f) => {
+          fields[f.field_key] = f.field_value;
+        });
+        setStartus((prev) => ({ ...prev, ...fields }));
+      }
+
+      const contactSection = sections.find(
+        (s) => s.section_key === "contact_section",
+      );
+      if (contactSection) {
+        const fields = {};
+        contactSection.fields.forEach((f) => {
+          fields[f.field_key] = f.field_value;
+        });
+        setContactInfo((prev) => ({ ...prev, ...fields }));
+      }
+    } catch (error) {
+      console.error("Failed to fetch homepage:", error);
+      setAlert({
+        show: true,
+        type: "error",
+        message: "Failed to load homepage data.",
+      });
+    }
+  };
+
   const handleChange = (key, value) => {
     setBanner((prev) => ({
       ...prev,
@@ -351,6 +473,15 @@ const Homepage = () => {
           ),
         },
       });
+
+      if (pageId) {
+        await pageService.updatePage(pageId, {
+          status: pageSettings.status,
+          menuLocation: pageSettings.menuLocation,
+          metaTitle: pageSettings.metaTitle,
+          metaDescription: pageSettings.metaDescription,
+        });
+      }
 
       setAlert({
         show: true,
@@ -416,312 +547,86 @@ const Homepage = () => {
         </button>
       </div>
 
-      {/* 1st Banner Section */}
-      <div className={styles.sectionCard}>
-        <h3>Section 1 — Banner</h3>
+      <div className={styles.pageLayout}>
+        <div className={styles.mainContent}>
+          {/* 1st Banner Section */}
+          <div className={styles.sectionCard}>
+            <h3>Section 1 — Banner</h3>
 
-        <div className={styles.grid}>
-          {/* LEFT SIDE */}
+            <div className={styles.grid}>
+              {/* LEFT SIDE */}
 
-          <div>
-            <div className={`${styles.formGroup} ${styles.titleEditor}`}>
-              <label>Banner Title</label>
+              <div>
+                <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+                  <label>Banner Title</label>
 
-              <ReactQuill
-                theme="snow"
-                value={banner.banner_title}
-                onChange={(value) => handleChange("banner_title", value)}
-                formats={quillFormats}
-                modules={quillTitleModules}
-              />
-            </div>
+                  <ReactQuill
+                    theme="snow"
+                    value={banner.banner_title}
+                    onChange={(value) => handleChange("banner_title", value)}
+                    formats={quillFormats}
+                    modules={quillTitleModules}
+                  />
+                </div>
 
-            <div className={styles.formGroup}>
-              <label>Banner Button Text</label>
+                <div className={styles.formGroup}>
+                  <label>Banner Button Text</label>
 
-              <input
-                type="text"
-                value={banner.banner_button_text}
-                onChange={(e) =>
-                  handleChange("banner_button_text", e.target.value)
-                }
-              />
-            </div>
+                  <input
+                    type="text"
+                    value={banner.banner_button_text}
+                    onChange={(e) =>
+                      handleChange("banner_button_text", e.target.value)
+                    }
+                  />
+                </div>
 
-            <div className={styles.formGroup}>
-              <label>Banner Button URL</label>
+                <div className={styles.formGroup}>
+                  <label>Banner Button URL</label>
 
-              <input
-                type="text"
-                placeholder="/contact or https://example.com"
-                value={banner.banner_button_url || ""}
-                onChange={(e) =>
-                  handleChange("banner_button_url", e.target.value)
-                }
-              />
-            </div>
-          </div>
-
-          {/* RIGHT SIDE */}
-
-          <div>
-            <div className={styles.formGroup}>
-              <label>Banner SubHeading</label>
-
-              <ReactQuill
-                ref={bannerSubheadingRef}
-                theme="snow"
-                value={addApiBaseToHtmlImages(banner.banner_subheading)}
-                onChange={(value) =>
-                  handleChange("banner_subheading", stripApiBaseFromHtml(value))
-                }
-                modules={bannerSubheadingModules}
-                formats={quillFormats}
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* 2nd About Section */}
-      <div className={styles.sectionCard}>
-        <h3>Section 2 — About / SEO Section</h3>
-
-        <div className={styles.grid}>
-          {/* LEFT IMAGE */}
-          <div className={styles.imageBox}>
-            <label>Section Image</label>
-            <input
-              type="file"
-              accept="image/*"
-              onChange={(e) => {
-                const file = e.target.files[0];
-                if (!file) return;
-
-                const preview = URL.createObjectURL(file);
-                setAbout((prev) => ({ ...prev, about_image: preview }));
-
-                uploadService.uploadImage(file).then((uploadedPath) => {
-                  setAbout((prev) => ({
-                    ...prev,
-                    about_image: uploadedPath,
-                  }));
-                });
-              }}
-            />
-
-            {about.about_image && (
-              <div className={styles.preview}>
-                <img
-                  src={
-                    about.about_image.startsWith("/uploads")
-                      ? `${API_BASE}${about.about_image}`
-                      : about.about_image
-                  }
-                  alt="preview"
-                />
+                  <input
+                    type="text"
+                    placeholder="/contact or https://example.com"
+                    value={banner.banner_button_url || ""}
+                    onChange={(e) =>
+                      handleChange("banner_button_url", e.target.value)
+                    }
+                  />
+                </div>
               </div>
-            )}
-          </div>
 
-          {/* RIGHT CONTENT */}
-          <div>
-            <div className={`${styles.formGroup} ${styles.titleEditor}`}>
-              <label>Section Title</label>
+              {/* RIGHT SIDE */}
 
-              <ReactQuill
-                theme="snow"
-                value={about.about_title}
-                onChange={(value) =>
-                  setAbout((prev) => ({
-                    ...prev,
-                    about_title: value,
-                  }))
-                }
-                formats={quillFormats}
-                modules={quillTitleModules}
-              />
-            </div>
+              <div>
+                <div className={styles.formGroup}>
+                  <label>Banner SubHeading</label>
 
-            <div className={styles.formGroup}>
-              <label>Button Text</label>
-              <input
-                type="text"
-                value={about.about_button_text}
-                onChange={(e) =>
-                  setAbout((prev) => ({
-                    ...prev,
-                    about_button_text: e.target.value,
-                  }))
-                }
-              />
-            </div>
-
-            <div className={styles.formGroup}>
-              <label>Button URL</label>
-              <input
-                type="text"
-                placeholder="/services or https://example.com"
-                value={about.about_button_url || ""}
-                onChange={(e) =>
-                  setAbout((prev) => ({
-                    ...prev,
-                    about_button_url: e.target.value,
-                  }))
-                }
-              />
-            </div>
-
-            <div className={styles.formGroup}>
-              <label>Description</label>
-
-              <ReactQuill
-                ref={aboutDescriptionRef}
-                theme="snow"
-                value={addApiBaseToHtmlImages(about.about_description)}
-                onChange={(value) =>
-                  setAbout((prev) => ({
-                    ...prev,
-                    about_description: stripApiBaseFromHtml(value),
-                  }))
-                }
-                modules={aboutDescriptionModules}
-                formats={quillFormats}
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* 3rd Why Us Section */}
-      <div className={styles.sectionCard}>
-        <h3>Section 3 — Why Us</h3>
-
-        <div className={styles.grid}>
-          {/* LEFT CONTENT */}
-          <div>
-            <div className={`${styles.formGroup} ${styles.titleEditor}`}>
-              <label>Section Title</label>
-
-              <ReactQuill
-                theme="snow"
-                value={whyus.whyus_title}
-                onChange={(value) =>
-                  setWhyus((prev) => ({
-                    ...prev,
-                    whyus_title: value,
-                  }))
-                }
-                formats={quillFormats}
-                modules={quillTitleModules}
-              />
-            </div>
-
-            <div className={styles.formGroup}>
-              <label>Description</label>
-
-              <ReactQuill
-                ref={whyusDescriptionRef}
-                theme="snow"
-                value={addApiBaseToHtmlImages(whyus.whyus_description)}
-                onChange={(value) =>
-                  setWhyus((prev) => ({
-                    ...prev,
-                    whyus_description: stripApiBaseFromHtml(value),
-                  }))
-                }
-                modules={whyusDescriptionModules}
-                formats={quillFormats}
-              />
+                  <ReactQuill
+                    ref={bannerSubheadingRef}
+                    theme="snow"
+                    value={addApiBaseToHtmlImages(banner.banner_subheading)}
+                    onChange={(value) =>
+                      handleChange(
+                        "banner_subheading",
+                        stripApiBaseFromHtml(value),
+                      )
+                    }
+                    modules={bannerSubheadingModules}
+                    formats={quillFormats}
+                  />
+                </div>
+              </div>
             </div>
           </div>
 
-          {/* RIGHT SIDE STRIPS */}
-          <div>
-            <div className={styles.formGroup}>
-              <label>Strip 1 Text</label>
-              <input
-                type="text"
-                value={whyus.whyus_strip1}
-                onChange={(e) =>
-                  setWhyus((prev) => ({
-                    ...prev,
-                    whyus_strip1: e.target.value,
-                  }))
-                }
-              />
-            </div>
+          {/* 2nd About Section */}
+          <div className={styles.sectionCard}>
+            <h3>Section 2 — About / SEO Section</h3>
 
-            <div className={styles.formGroup}>
-              <label>Strip 2 Text</label>
-              <input
-                type="text"
-                value={whyus.whyus_strip2}
-                onChange={(e) =>
-                  setWhyus((prev) => ({
-                    ...prev,
-                    whyus_strip2: e.target.value,
-                  }))
-                }
-              />
-            </div>
-
-            <div className={styles.formGroup}>
-              <label>Strip 3 Text</label>
-              <input
-                type="text"
-                value={whyus.whyus_strip3}
-                onChange={(e) =>
-                  setWhyus((prev) => ({
-                    ...prev,
-                    whyus_strip3: e.target.value,
-                  }))
-                }
-              />
-            </div>
-
-            <div className={styles.formGroup}>
-              <label>Strip 4 Text</label>
-              <input
-                type="text"
-                value={whyus.whyus_strip4}
-                onChange={(e) =>
-                  setWhyus((prev) => ({
-                    ...prev,
-                    whyus_strip4: e.target.value,
-                  }))
-                }
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* 4th Services Section */}
-      <div className={styles.sectionCard}>
-        <div className={styles.headerRow}>
-          <h3>Section 4 — Services</h3>
-
-          <button onClick={addService} className={styles.addBtn}>
-            + Add Service
-          </button>
-        </div>
-
-        {services.map((service, index) => {
-          if (!serviceDescriptionRefs.current[index]) {
-            serviceDescriptionRefs.current[index] = React.createRef();
-          }
-
-          if (!serviceDescriptionModulesRef.current[index]) {
-            serviceDescriptionModulesRef.current[index] = getQuillModules(
-              serviceDescriptionRefs.current[index],
-            );
-          }
-
-          return (
-            <div key={index} className={styles.serviceCard}>
-              <div className={styles.formGroup}>
-                <label>Service Image</label>
+            <div className={styles.grid}>
+              {/* LEFT IMAGE */}
+              <div className={styles.imageBox}>
+                <label>Section Image</label>
                 <input
                   type="file"
                   accept="image/*"
@@ -730,192 +635,423 @@ const Homepage = () => {
                     if (!file) return;
 
                     const preview = URL.createObjectURL(file);
-                    updateService(index, "image", preview);
+                    setAbout((prev) => ({ ...prev, about_image: preview }));
 
                     uploadService.uploadImage(file).then((uploadedPath) => {
-                      updateService(index, "image", uploadedPath);
+                      setAbout((prev) => ({
+                        ...prev,
+                        about_image: uploadedPath,
+                      }));
                     });
                   }}
                 />
 
-                {service.image && (
+                {about.about_image && (
                   <div className={styles.preview}>
                     <img
                       src={
-                        service.image.startsWith("/uploads")
-                          ? `${API_BASE}${service.image}`
-                          : service.image
+                        about.about_image.startsWith("/uploads")
+                          ? `${API_BASE}${about.about_image}`
+                          : about.about_image
                       }
-                      alt="service preview"
+                      alt="preview"
                     />
                   </div>
                 )}
               </div>
 
-              <div className={`${styles.formGroup} ${styles.titleEditor}`}>
-                <label>Service Title</label>
+              {/* RIGHT CONTENT */}
+              <div>
+                <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+                  <label>Section Title</label>
 
-                <ReactQuill
-                  theme="snow"
-                  value={service.title}
-                  onChange={(value) => updateService(index, "title", value)}
-                  formats={quillFormats}
-                  modules={quillTitleModules}
-                />
+                  <ReactQuill
+                    theme="snow"
+                    value={about.about_title}
+                    onChange={(value) =>
+                      setAbout((prev) => ({
+                        ...prev,
+                        about_title: value,
+                      }))
+                    }
+                    formats={quillFormats}
+                    modules={quillTitleModules}
+                  />
+                </div>
+
+                <div className={styles.formGroup}>
+                  <label>Button Text</label>
+                  <input
+                    type="text"
+                    value={about.about_button_text}
+                    onChange={(e) =>
+                      setAbout((prev) => ({
+                        ...prev,
+                        about_button_text: e.target.value,
+                      }))
+                    }
+                  />
+                </div>
+
+                <div className={styles.formGroup}>
+                  <label>Button URL</label>
+                  <input
+                    type="text"
+                    placeholder="/services or https://example.com"
+                    value={about.about_button_url || ""}
+                    onChange={(e) =>
+                      setAbout((prev) => ({
+                        ...prev,
+                        about_button_url: e.target.value,
+                      }))
+                    }
+                  />
+                </div>
+
+                <div className={styles.formGroup}>
+                  <label>Description</label>
+
+                  <ReactQuill
+                    ref={aboutDescriptionRef}
+                    theme="snow"
+                    value={addApiBaseToHtmlImages(about.about_description)}
+                    onChange={(value) =>
+                      setAbout((prev) => ({
+                        ...prev,
+                        about_description: stripApiBaseFromHtml(value),
+                      }))
+                    }
+                    modules={aboutDescriptionModules}
+                    formats={quillFormats}
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* 3rd Why Us Section */}
+          <div className={styles.sectionCard}>
+            <h3>Section 3 — Why Us</h3>
+
+            <div className={styles.grid}>
+              {/* LEFT CONTENT */}
+              <div>
+                <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+                  <label>Section Title</label>
+
+                  <ReactQuill
+                    theme="snow"
+                    value={whyus.whyus_title}
+                    onChange={(value) =>
+                      setWhyus((prev) => ({
+                        ...prev,
+                        whyus_title: value,
+                      }))
+                    }
+                    formats={quillFormats}
+                    modules={quillTitleModules}
+                  />
+                </div>
+
+                <div className={styles.formGroup}>
+                  <label>Description</label>
+
+                  <ReactQuill
+                    ref={whyusDescriptionRef}
+                    theme="snow"
+                    value={addApiBaseToHtmlImages(whyus.whyus_description)}
+                    onChange={(value) =>
+                      setWhyus((prev) => ({
+                        ...prev,
+                        whyus_description: stripApiBaseFromHtml(value),
+                      }))
+                    }
+                    modules={whyusDescriptionModules}
+                    formats={quillFormats}
+                  />
+                </div>
               </div>
 
-              <div className={styles.formGroup}>
-                <label>Description</label>
+              {/* RIGHT SIDE STRIPS */}
+              <div>
+                <div className={styles.formGroup}>
+                  <label>Strip 1 Text</label>
+                  <input
+                    type="text"
+                    value={whyus.whyus_strip1}
+                    onChange={(e) =>
+                      setWhyus((prev) => ({
+                        ...prev,
+                        whyus_strip1: e.target.value,
+                      }))
+                    }
+                  />
+                </div>
 
-                <ReactQuill
-                  ref={serviceDescriptionRefs.current[index]}
-                  theme="snow"
-                  value={addApiBaseToHtmlImages(service.description || "")}
-                  onChange={(value) =>
-                    updateService(
-                      index,
-                      "description",
-                      stripApiBaseFromHtml(value),
-                    )
-                  }
-                  modules={serviceDescriptionModulesRef.current[index]}
-                  formats={quillFormats}
-                />
+                <div className={styles.formGroup}>
+                  <label>Strip 2 Text</label>
+                  <input
+                    type="text"
+                    value={whyus.whyus_strip2}
+                    onChange={(e) =>
+                      setWhyus((prev) => ({
+                        ...prev,
+                        whyus_strip2: e.target.value,
+                      }))
+                    }
+                  />
+                </div>
+
+                <div className={styles.formGroup}>
+                  <label>Strip 3 Text</label>
+                  <input
+                    type="text"
+                    value={whyus.whyus_strip3}
+                    onChange={(e) =>
+                      setWhyus((prev) => ({
+                        ...prev,
+                        whyus_strip3: e.target.value,
+                      }))
+                    }
+                  />
+                </div>
+
+                <div className={styles.formGroup}>
+                  <label>Strip 4 Text</label>
+                  <input
+                    type="text"
+                    value={whyus.whyus_strip4}
+                    onChange={(e) =>
+                      setWhyus((prev) => ({
+                        ...prev,
+                        whyus_strip4: e.target.value,
+                      }))
+                    }
+                  />
+                </div>
               </div>
+            </div>
+          </div>
 
-              <div className={styles.formGroup}>
-                <label>Keywords</label>
-                <input
-                  value={service.keywords}
-                  placeholder="Keyword1, Keyword2, Keyword3"
-                  onChange={(e) =>
-                    updateService(index, "keywords", e.target.value)
-                  }
-                />
-              </div>
+          {/* 4th Services Section */}
+          <div className={styles.sectionCard}>
+            <div className={styles.headerRow}>
+              <h3>Section 4 — Services</h3>
 
-              <div className={styles.formGroup}>
-                <label>Read More URL</label>
-                <input
-                  type="text"
-                  value={service.read_more_url || ""}
-                  placeholder="/services/ppc or https://example.com"
-                  onChange={(e) =>
-                    updateService(index, "read_more_url", e.target.value)
-                  }
-                />
-              </div>
-
-              <button
-                className={styles.deleteBtn}
-                onClick={() => deleteService(index)}
-              >
-                Delete Service
+              <button onClick={addService} className={styles.addBtn}>
+                + Add Service
               </button>
             </div>
-          );
-        })}
-      </div>
 
-      {/* 5th Start With Us Section */}
-      <div className={styles.sectionCard}>
-        <h3>Section 5 — Let's Start With Us</h3>
+            {services.map((service, index) => {
+              if (!serviceDescriptionRefs.current[index]) {
+                serviceDescriptionRefs.current[index] = React.createRef();
+              }
 
-        <div className={styles.grid}>
-          <div>
-            <div className={`${styles.formGroup} ${styles.titleEditor}`}>
-              <label>Title</label>
+              if (!serviceDescriptionModulesRef.current[index]) {
+                serviceDescriptionModulesRef.current[index] = getQuillModules(
+                  serviceDescriptionRefs.current[index],
+                );
+              }
 
-              <ReactQuill
-                theme="snow"
-                value={startus.startus_title}
-                onChange={(value) =>
-                  setStartus((prev) => ({
-                    ...prev,
-                    startus_title: value,
-                  }))
-                }
-                formats={quillFormats}
-                modules={quillTitleModules}
-              />
-            </div>
+              return (
+                <div key={index} className={styles.serviceCard}>
+                  <div className={styles.formGroup}>
+                    <label>Service Image</label>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={(e) => {
+                        const file = e.target.files[0];
+                        if (!file) return;
 
-            <div className={styles.formGroup}>
-              <label>Button Text</label>
-              <input
-                type="text"
-                value={startus.startus_button_text}
-                onChange={(e) =>
-                  setStartus((prev) => ({
-                    ...prev,
-                    startus_button_text: e.target.value,
-                  }))
-                }
-              />
-            </div>
+                        const preview = URL.createObjectURL(file);
+                        updateService(index, "image", preview);
 
-            <div className={styles.formGroup}>
-              <label>Button URL</label>
-              <input
-                type="text"
-                placeholder="/contact or https://example.com"
-                value={startus.startus_button_url || ""}
-                onChange={(e) =>
-                  setStartus((prev) => ({
-                    ...prev,
-                    startus_button_url: e.target.value,
-                  }))
-                }
-              />
+                        uploadService.uploadImage(file).then((uploadedPath) => {
+                          updateService(index, "image", uploadedPath);
+                        });
+                      }}
+                    />
+
+                    {service.image && (
+                      <div className={styles.preview}>
+                        <img
+                          src={
+                            service.image.startsWith("/uploads")
+                              ? `${API_BASE}${service.image}`
+                              : service.image
+                          }
+                          alt="service preview"
+                        />
+                      </div>
+                    )}
+                  </div>
+
+                  <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+                    <label>Service Title</label>
+
+                    <ReactQuill
+                      theme="snow"
+                      value={service.title}
+                      onChange={(value) => updateService(index, "title", value)}
+                      formats={quillFormats}
+                      modules={quillTitleModules}
+                    />
+                  </div>
+
+                  <div className={styles.formGroup}>
+                    <label>Description</label>
+
+                    <ReactQuill
+                      ref={serviceDescriptionRefs.current[index]}
+                      theme="snow"
+                      value={addApiBaseToHtmlImages(service.description || "")}
+                      onChange={(value) =>
+                        updateService(
+                          index,
+                          "description",
+                          stripApiBaseFromHtml(value),
+                        )
+                      }
+                      modules={serviceDescriptionModulesRef.current[index]}
+                      formats={quillFormats}
+                    />
+                  </div>
+
+                  <div className={styles.formGroup}>
+                    <label>Keywords</label>
+                    <input
+                      value={service.keywords}
+                      placeholder="Keyword1, Keyword2, Keyword3"
+                      onChange={(e) =>
+                        updateService(index, "keywords", e.target.value)
+                      }
+                    />
+                  </div>
+
+                  <div className={styles.formGroup}>
+                    <label>Read More URL</label>
+                    <input
+                      type="text"
+                      value={service.read_more_url || ""}
+                      placeholder="/services/ppc or https://example.com"
+                      onChange={(e) =>
+                        updateService(index, "read_more_url", e.target.value)
+                      }
+                    />
+                  </div>
+
+                  <button
+                    className={styles.deleteBtn}
+                    onClick={() => deleteService(index)}
+                  >
+                    Delete Service
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* 5th Start With Us Section */}
+          <div className={styles.sectionCard}>
+            <h3>Section 5 — Let's Start With Us</h3>
+
+            <div className={styles.grid}>
+              <div>
+                <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+                  <label>Title</label>
+
+                  <ReactQuill
+                    theme="snow"
+                    value={startus.startus_title}
+                    onChange={(value) =>
+                      setStartus((prev) => ({
+                        ...prev,
+                        startus_title: value,
+                      }))
+                    }
+                    formats={quillFormats}
+                    modules={quillTitleModules}
+                  />
+                </div>
+
+                <div className={styles.formGroup}>
+                  <label>Button Text</label>
+                  <input
+                    type="text"
+                    value={startus.startus_button_text}
+                    onChange={(e) =>
+                      setStartus((prev) => ({
+                        ...prev,
+                        startus_button_text: e.target.value,
+                      }))
+                    }
+                  />
+                </div>
+
+                <div className={styles.formGroup}>
+                  <label>Button URL</label>
+                  <input
+                    type="text"
+                    placeholder="/contact or https://example.com"
+                    value={startus.startus_button_url || ""}
+                    onChange={(e) =>
+                      setStartus((prev) => ({
+                        ...prev,
+                        startus_button_url: e.target.value,
+                      }))
+                    }
+                  />
+                </div>
+              </div>
+
+              <div>
+                <div className={styles.formGroup}>
+                  <label>Description</label>
+
+                  <ReactQuill
+                    ref={startusDescriptionRef}
+                    theme="snow"
+                    value={addApiBaseToHtmlImages(startus.startus_description)}
+                    onChange={(value) =>
+                      setStartus((prev) => ({
+                        ...prev,
+                        startus_description: stripApiBaseFromHtml(value),
+                      }))
+                    }
+                    modules={startusDescriptionModules}
+                    formats={quillFormats}
+                  />
+                </div>
+              </div>
             </div>
           </div>
 
-          <div>
-            <div className={styles.formGroup}>
-              <label>Description</label>
+          {/* 6th Contact Info Section */}
+          <div className={styles.sectionCard}>
+            <h3>Section 6 — Contact Info</h3>
 
-              <ReactQuill
-                ref={startusDescriptionRef}
-                theme="snow"
-                value={addApiBaseToHtmlImages(startus.startus_description)}
-                onChange={(value) =>
-                  setStartus((prev) => ({
-                    ...prev,
-                    startus_description: stripApiBaseFromHtml(value),
-                  }))
-                }
-                modules={startusDescriptionModules}
-                formats={quillFormats}
-              />
-            </div>
-          </div>
-        </div>
-      </div>
+            <div className={styles.grid}>
+              <div>
+                <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+                  <label>Contact Title</label>
 
-      {/* 6th Contact Info Section */}
-      <div className={styles.sectionCard}>
-        <h3>Section 6 — Contact Info</h3>
+                  <ReactQuill
+                    theme="snow"
+                    value={contactInfo.contact_title}
+                    onChange={(value) =>
+                      setContactInfo((prev) => ({
+                        ...prev,
+                        contact_title: value,
+                      }))
+                    }
+                    formats={quillFormats}
+                    modules={quillTitleModules}
+                  />
+                </div>
 
-        <div className={styles.grid}>
-          <div>
-            <div className={`${styles.formGroup} ${styles.titleEditor}`}>
-              <label>Contact Title</label>
-
-              <ReactQuill
-                theme="snow"
-                value={contactInfo.contact_title}
-                onChange={(value) =>
-                  setContactInfo((prev) => ({
-                    ...prev,
-                    contact_title: value,
-                  }))
-                }
-                formats={quillFormats}
-                modules={quillTitleModules}
-              />
-            </div>
-
-            {/* <div className={styles.formGroup}>
+                {/* <div className={styles.formGroup}>
               <label>Contact Phone Number</label>
               <input
                 type="text"
@@ -942,25 +1078,111 @@ const Homepage = () => {
                 }
               />
             </div> */}
+              </div>
+
+              <div>
+                <div className={styles.formGroup}>
+                  <label>Contact Description</label>
+
+                  <ReactQuill
+                    ref={contactDescriptionRef}
+                    theme="snow"
+                    value={addApiBaseToHtmlImages(
+                      contactInfo.contact_description,
+                    )}
+                    onChange={(value) =>
+                      setContactInfo((prev) => ({
+                        ...prev,
+                        contact_description: stripApiBaseFromHtml(value),
+                      }))
+                    }
+                    modules={contactDescriptionModules}
+                    formats={quillFormats}
+                  />
+                </div>
+              </div>
+            </div>
           </div>
+        </div>
 
-          <div>
+        <div className={styles.sidebar}>
+          <div className={styles.sidebarCard}>
+            <h4>Publish</h4>
+
             <div className={styles.formGroup}>
-              <label>Contact Description</label>
-
-              <ReactQuill
-                ref={contactDescriptionRef}
-                theme="snow"
-                value={addApiBaseToHtmlImages(contactInfo.contact_description)}
-                onChange={(value) =>
-                  setContactInfo((prev) => ({
+              <label>Status</label>
+              <select
+                value={pageSettings.status}
+                onChange={(e) =>
+                  setPageSettings((prev) => ({
                     ...prev,
-                    contact_description: stripApiBaseFromHtml(value),
+                    status: e.target.value,
                   }))
                 }
-                modules={contactDescriptionModules}
-                formats={quillFormats}
+              >
+                <option value="draft">Draft</option>
+                <option value="published">Published</option>
+              </select>
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Menu Location</label>
+              <select
+                value={pageSettings.menuLocation}
+                onChange={(e) =>
+                  setPageSettings((prev) => ({
+                    ...prev,
+                    menuLocation: e.target.value,
+                  }))
+                }
+              >
+                <option value="none">None</option>
+                <option value="header">Header Menu</option>
+                <option value="footer">Footer Menu</option>
+              </select>
+              <small className={styles.hint}>
+                Choose where this page link should appear
+              </small>
+            </div>
+          </div>
+
+          <div className={styles.sidebarCard}>
+            <h4>Home</h4>
+
+            <div className={styles.formGroup}>
+              <label>Meta Title</label>
+              <input
+                type="text"
+                value={pageSettings.metaTitle}
+                onChange={(e) =>
+                  setPageSettings((prev) => ({
+                    ...prev,
+                    metaTitle: e.target.value,
+                  }))
+                }
+                placeholder="Custom title for search engines"
               />
+              <small className={styles.hint}>
+                Leave empty to use the page title
+              </small>
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Meta Description</label>
+              <textarea
+                rows="4"
+                value={pageSettings.metaDescription}
+                onChange={(e) =>
+                  setPageSettings((prev) => ({
+                    ...prev,
+                    metaDescription: e.target.value,
+                  }))
+                }
+                placeholder="Brief description for search engines"
+              />
+              <small className={styles.hint}>
+                Recommended: 150-160 characters
+              </small>
             </div>
           </div>
         </div>

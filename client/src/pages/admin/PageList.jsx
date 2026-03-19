@@ -48,10 +48,7 @@ const PageList = () => {
 
   const fetchPageOptions = async () => {
     try {
-      const data = await pageService.getAllPages({
-        page: 1,
-        limit: 100,
-      });
+      const data = await pageService.getAllPages({});
 
       setPageOptions(data.pages || []);
     } catch (err) {
@@ -72,7 +69,7 @@ const PageList = () => {
         params.status = statusFilter;
       }
 
-      const data = await pageService.getAllPages(params);
+      const data = await pageService.getAllPagesPublic(params);
       setPages(data.pages || []);
       setTotalPages(data.totalPages || 1);
     } catch (err) {
@@ -400,6 +397,12 @@ const PageList = () => {
     setDraggedPageId(null);
   };
 
+  // Helper for not to add the delete button for the custom slug's
+  const nonDeletableSlugs = ["homepage", "about-us", "contact", "seo"];
+  const canDeletePage = (page) => {
+    return page.template === "normal" && !nonDeletableSlugs.includes(page.slug);
+  };
+
   return (
     <div className="main-create-page">
       <div className={styles.header}>
@@ -540,14 +543,17 @@ const PageList = () => {
                       >
                         Edit
                       </Button>
-                      {/* <Button
-                        variant="danger"
-                        size="small"
-                        className="deleteBtnCustom"
-                        onClick={() => handleDeleteClick(page)}
-                      >
-                        Delete
-                      </Button> */}
+
+                      {canDeletePage(page) && (
+                        <Button
+                          variant="danger"
+                          size="small"
+                          className="deleteBtnCustom"
+                          onClick={() => handleDeleteClick(page)}
+                        >
+                          Delete
+                        </Button>
+                      )}
                     </td>
                   </tr>
                 ))}

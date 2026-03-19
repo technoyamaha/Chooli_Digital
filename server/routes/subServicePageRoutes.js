@@ -30,7 +30,9 @@ const { verifyToken } = require("../middleware/authMiddleware");
 router.get("/pay-per-click", getPayPerClickPage);
 router.post("/pay-per-click", verifyToken, savePayPerClickPage);
 
-router.get("/web-development", getWebDevelopmentPage);
-router.post("/web-development", verifyToken, saveWebDevelopmentPage);
+// router.get("/web-development", getWebDevelopmentPage);
+// router.post("/web-development", verifyToken, saveWebDevelopmentPage);
+router.get("/web-dev", getWebDevelopmentPage);
+router.post("/web-dev", verifyToken, saveWebDevelopmentPage);
 
 module.exports = router;

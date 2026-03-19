@@ -260,9 +260,9 @@ const PayPerClick = () => {
   });
 
   // Section 1st Main Banner
-  const [pageBanner, setPageBanner] = useState({
-    page_title: "",
-  });
+  // const [pageBanner, setPageBanner] = useState({
+  //   page_title: "",
+  // });
   //   Section 2nd Page Title
   const [sectionTwo, setSectionTwo] = useState({
     page_title: "",
@@ -492,24 +492,25 @@ const PayPerClick = () => {
       }
       const sections = res.data.data || [];
 
-      const bannerSection = sections.find(
-        (section) => section.section_key === "page_banner",
-      );
+      // const bannerSection = sections.find(
+      //   (section) => section.section_key === "page_banner",
+      // );
 
-      if (bannerSection) {
-        const fields = {};
+      // if (bannerSection) {
+      //   const fields = {};
 
-        bannerSection.fields.forEach((field) => {
-          fields[field.field_key] = field.field_value;
-        });
+      //   bannerSection.fields.forEach((field) => {
+      //     fields[field.field_key] = field.field_value;
+      //   });
 
-        setPageBanner((prev) => ({
-          ...prev,
-          ...fields,
-        }));
-      }
+      //   setPageBanner((prev) => ({
+      //     ...prev,
+      //     ...fields,
+      //   }));
+      // }
 
       //   SECTION 2  PAGE TITLE
+
       const sectionTwoData = sections.find(
         (section) => section.section_key === "section_2",
       );
@@ -858,9 +859,9 @@ const PayPerClick = () => {
       });
 
       const payload = {
-        page_banner: {
-          page_title: pageBanner.page_title || "",
-        },
+        // page_banner: {
+        //   page_title: pageBanner.page_title || "",
+        // },
         section_2: {
           page_title: sectionTwo.page_title || "",
         },
@@ -1076,7 +1077,7 @@ const PayPerClick = () => {
           </div>
 
           {/* SECTION 1st MAIN PAGE BANNER */}
-          <div className={styles.sectionCard}>
+          {/* <div className={styles.sectionCard}>
             <h3>Main Page Banner</h3>
 
             <div className={styles.grid}>
@@ -1095,11 +1096,11 @@ const PayPerClick = () => {
                 />
               </div>
             </div>
-          </div>
+          </div> */}
 
-          {/* SECTION 2 */}
+          {/* SECTION 1 */}
           <div className={styles.sectionCard}>
-            <h3>Section 2</h3>
+            <h3>Section 1</h3>
 
             <div className={styles.grid}>
               <div className={`${styles.formGroup} ${styles.titleEditor}`}>
@@ -1121,9 +1122,9 @@ const PayPerClick = () => {
             </div>
           </div>
 
-          {/* SECTION 3 */}
+          {/* SECTION 2 */}
           <div className={styles.sectionCard}>
-            <h3>Section 3</h3>
+            <h3>Section 2</h3>
 
             <div className={styles.grid}>
               {/* IMAGE */}
@@ -1217,10 +1218,10 @@ const PayPerClick = () => {
             </div>
           </div>
 
-          {/* SECTION 4 */}
+          {/* SECTION 3 */}
           <div className={styles.sectionCard}>
             <div className={styles.headerRow}>
-              <h3>Section 4</h3>
+              <h3>Section 3</h3>
             </div>
 
             <div className={`${styles.formGroup} ${styles.titleEditor}`}>
@@ -1288,9 +1289,9 @@ const PayPerClick = () => {
             ))}
           </div>
 
-          {/* SECTION 5 */}
+          {/* SECTION 4 */}
           <div className={styles.sectionCard}>
-            <h3>Section 5</h3>
+            <h3>Section 4</h3>
 
             <div className={styles.grid}>
               {/* LEFT CONTENT */}
@@ -1438,10 +1439,10 @@ const PayPerClick = () => {
             </div>
           </div>
 
-          {/* SECTION 6 */}
+          {/* SECTION 5 */}
           <div className={styles.sectionCard}>
             <div className={styles.headerRow}>
-              <h3>Section 6</h3>
+              <h3>Section 5</h3>
             </div>
 
             <div className={`${styles.formGroup} ${styles.titleEditor}`}>
@@ -1509,10 +1510,10 @@ const PayPerClick = () => {
             ))}
           </div>
 
-          {/* SECTION 7 */}
+          {/* SECTION 6 */}
           <div className={styles.sectionCard}>
             <div className={styles.headerRow}>
-              <h3>Section 7</h3>
+              <h3>Section 6</h3>
             </div>
 
             <div className={`${styles.formGroup} ${styles.titleEditor}`}>
@@ -1562,9 +1563,9 @@ const PayPerClick = () => {
             ))}
           </div>
 
-          {/* SECTION 8 */}
+          {/* SECTION 7 */}
           <div className={styles.sectionCard}>
-            <h3>Section 8</h3>
+            <h3>Section 7</h3>
 
             <div className={styles.grid}>
               {/* IMAGE */}
@@ -1732,9 +1733,9 @@ const PayPerClick = () => {
             </div>
           </div>
 
-          {/* SECTION 9 */}
+          {/* SECTION 8 */}
           <div className={styles.sectionCard}>
-            <h3>Section 9</h3>
+            <h3>Section 8</h3>
 
             <div className={styles.grid}>
               {/* LEFT CONTENT */}
@@ -2003,9 +2004,9 @@ const PayPerClick = () => {
             </div>
           </div>
 
-          {/* SECTION 10 */}
+          {/* SECTION 9 */}
           <div className={styles.sectionCard}>
-            <h3>Section 10</h3>
+            <h3>Section 9</h3>
 
             <div className={`${styles.formGroup} ${styles.titleEditor}`}>
               <label>Section Title</label>
@@ -2217,10 +2218,10 @@ const PayPerClick = () => {
             </div>
           </div>
 
-          {/* SECTION 11 */}
+          {/* SECTION 10 */}
           <div className={styles.sectionCard}>
             <div className={styles.headerRow}>
-              <h3>Section 11</h3>
+              <h3>Section 10</h3>
             </div>
 
             <div className={`${styles.formGroup} ${styles.titleEditor}`}>
@@ -2269,10 +2270,10 @@ const PayPerClick = () => {
             ))}
           </div>
 
-          {/* SECTION 12 */}
+          {/* SECTION 11 */}
           <div className={styles.sectionCard}>
             <div className={styles.headerRow}>
-              <h3>Section 12</h3>
+              <h3>Section 11</h3>
             </div>
 
             <div className={`${styles.formGroup} ${styles.titleEditor}`}>
@@ -2389,7 +2390,7 @@ const PayPerClick = () => {
         </div>
 
         <div className={styles.sidebarCard}>
-          <h3>SEO</h3>
+          <h3>Pay-Per-Click</h3>
 
           <div className={styles.formGroup}>
             <label>Meta Title</label>

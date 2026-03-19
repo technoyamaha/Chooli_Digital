@@ -5,6 +5,7 @@ import aboutPageService from "../../services/aboutPageService";
 import styles from "./AboutUs.module.css";
 import uploadService from "../../services/uploadService";
 import Alert from "../../components/common/Alert";
+import pageService from "../../services/pageService";
 
 const API_BASE = import.meta.env.VITE_API_URL.replace("/api", "");
 
@@ -17,10 +18,14 @@ const AboutUs = () => {
 
   const [loading, setLoading] = useState(false);
 
-  // Main Page Banner
-  const [pageBanner, setPageBanner] = useState({
-    page_title: "",
+  // SideBar States's
+  const [pageSettings, setPageSettings] = useState({
+    status: "draft",
+    menuLocation: "none",
+    metaTitle: "",
+    metaDescription: "",
   });
+  const [pageId, setPageId] = useState(null);
 
   // Section 1 — About Us Hero
   const [aboutHero, setAboutHero] = useState({
@@ -128,13 +133,13 @@ const AboutUs = () => {
       description_5: "",
     });
 
-  // Refs for editors 
+  // Refs for editors
   const bigfootDescription1Ref = useRef(null);
   const nerdsIntroDescriptionRef = useRef(null);
   const nerdsBulletPointsRef = useRef(null);
   const nerdsBottomDescription1Ref = useRef(null);
   const whyChooliIntroDescription1Ref = useRef(null);
-  const whyChooliRightDescription1Ref = useRef(null); 
+  const whyChooliRightDescription1Ref = useRef(null);
   const whyChooliBulletPointsRef = useRef(null);
   const whyChooliBottomDescription1Ref = useRef(null);
   const whatWeActuallyDoSubtitleRef = useRef(null);
@@ -256,12 +261,12 @@ const AboutUs = () => {
   const whyChooliIntroDescription1Modules = useMemo(
     () => getQuillModules(whyChooliIntroDescription1Ref),
     [],
-  );  
+  );
 
   const whyChooliRightDescription1Modules = useMemo(
     () => getQuillModules(whyChooliRightDescription1Ref),
     [],
-  ); 
+  );
 
   const whyChooliBulletPointsModules = useMemo(
     () => getQuillModules(whyChooliBulletPointsRef),
@@ -327,16 +332,34 @@ const AboutUs = () => {
     () => getQuillModules(readyLegendDescription1Ref),
     [],
   );
- 
+
   useEffect(() => {
     fetchAboutPage();
   }, []);
 
   const fetchAboutPage = async () => {
     try {
-      const res = await aboutPageService.getAboutPage();
+      const [res, pageRes] = await Promise.all([
+        aboutPageService.getAboutPage(),
+        pageService.getAllPagesPublic({
+          slug: "about-us",
+          limit: 1,
+        }),
+      ]);
+
       const sections = res.data.data;
-  
+      const page = pageRes.pages?.[0];
+
+      if (page) {
+        setPageId(page.id);
+        setPageSettings({
+          status: page.status || "draft",
+          menuLocation: page.menuLocation || "none",
+          metaTitle: page.metaTitle || "",
+          metaDescription: page.metaDescription || "",
+        });
+      }
+
       const bannerSection = sections.find(
         (s) => s.section_key === "about_page_banner",
       );
@@ -512,7 +535,6 @@ const AboutUs = () => {
       setLoading(true);
 
       await aboutPageService.saveAboutPage({
-        about_page_banner: pageBanner,
         about_hero_section: {
           ...aboutHero,
           about_description: stripApiBaseFromHtml(
@@ -711,6 +733,15 @@ const AboutUs = () => {
         },
       });
 
+      if (pageId) {
+        await pageService.updatePage(pageId, {
+          status: pageSettings.status,
+          menuLocation: pageSettings.menuLocation,
+          metaTitle: pageSettings.metaTitle,
+          metaDescription: pageSettings.metaDescription,
+        });
+      }
+
       setAlert({
         show: true,
         type: "success",
@@ -748,179 +779,156 @@ const AboutUs = () => {
         </button>
       </div>
 
-      {/* PAGE BANNER TITLE */}
-      <div className={styles.sectionCard}>
-        <h3>Main Page Banner</h3>
-
-        <div className={styles.formGroup}>
-          <label>Page Title</label>
-
-          <input
-            type="text"
-            placeholder="ABOUT US"
-            value={pageBanner.page_title}
-            onChange={(e) =>
-              setPageBanner((prev) => ({
-                ...prev,
-                page_title: e.target.value,
-              }))
-            }
-          />
-        </div>
-      </div>
-
-      {/* SECTION 1 */}
-      <div className={styles.sectionCard}>
-        <h3>Section 1 — About Us Hero</h3>
-
-        <div className={styles.formGroup}>
-          <div className={`${styles.formGroup} ${styles.titleEditor}`}>
-            <label>About Title</label>
-
-            <ReactQuill
-              theme="snow"
-              value={aboutHero.about_title}
-              onChange={(value) =>
-                setAboutHero((prev) => ({
-                  ...prev,
-                  about_title: value,
-                }))
-              }
-              formats={quillFormats}
-              modules={quillTitleModules}
-            />
-          </div>
-        </div>
-
-       
-      </div>
-
-      {/* SECTION 2 — MESSAGE FROM BIGFOOT */}
-      <div className={styles.sectionCard}>
-        <h3>Section 2 — Message From Bigfoot</h3>
-
-        <div className={styles.grid}>
-          {/* LEFT IMAGE */}
-          <div className={styles.imageBox}>
-            <label>Section Image</label>
-
-            <input
-              type="file"
-              accept="image/*"
-              onChange={async (e) => {
-                const file = e.target.files?.[0];
-                if (!file) return;
-
-                const preview = URL.createObjectURL(file);
-
-                setMessageFromBigfootSection((prev) => ({
-                  ...prev,
-                  section_image_preview: preview,
-                }));
-
-                try {
-                  const uploadedPath = await uploadService.uploadImage(file);
-
-                  setMessageFromBigfootSection((prev) => ({
-                    ...prev,
-                    section_image: uploadedPath,
-                    section_image_preview: uploadedPath,
-                  }));
-                } catch (error) {
-                  console.error("Image upload failed:", error);
-                  setAlert({
-                    show: true,
-                    type: "error",
-                    message: "Failed to upload image",
-                  });
-                }
-              }}
-            />
-
-            {messageFromBigfootSection.section_image_preview && (
-              <div className={styles.preview}>
-                <img
-                  src={
-                    messageFromBigfootSection.section_image_preview.startsWith(
-                      "/uploads",
-                    )
-                      ? `${API_BASE}${messageFromBigfootSection.section_image_preview}`
-                      : messageFromBigfootSection.section_image_preview
-                  }
-                  alt="Message from Bigfoot preview"
-                />
-              </div>
-            )}
-          </div>
-
-          {/* RIGHT CONTENT */}
-          <div>
-            <div className={`${styles.formGroup} ${styles.titleEditor}`}>
-              <label>Section Title</label>
-
-              <ReactQuill
-                theme="snow"
-                value={messageFromBigfootSection.section_title}
-                onChange={(value) =>
-                  setMessageFromBigfootSection((prev) => ({
-                    ...prev,
-                    section_title: value,
-                  }))
-                }
-                formats={quillFormats}
-                modules={quillTitleModules}
-              />
-            </div>
+      <div className={styles.pageLayout}>
+        <div className={styles.mainContent}>
+          {/* SECTION 1 */}
+          <div className={styles.sectionCard}>
+            <h3>Section 1 — About Us Hero</h3>
 
             <div className={styles.formGroup}>
-              <label>Description 1</label>
-              <ReactQuill
-                ref={bigfootDescription1Ref}
-                theme="snow"
-                value={addApiBaseToHtmlImages(
-                  messageFromBigfootSection.description_1,
-                )}
-                onChange={(value) =>
-                  setMessageFromBigfootSection((prev) => ({
-                    ...prev,
-                    description_1: stripApiBaseFromHtml(value),
-                  }))
-                }
-                formats={quillFormats}
-                modules={bigfootDescription1Modules}
-              />
+              <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+                <label>About Title</label>
+
+                <ReactQuill
+                  theme="snow"
+                  value={aboutHero.about_title}
+                  onChange={(value) =>
+                    setAboutHero((prev) => ({
+                      ...prev,
+                      about_title: value,
+                    }))
+                  }
+                  formats={quillFormats}
+                  modules={quillTitleModules}
+                />
+              </div>
             </div>
-           
           </div>
-        </div>
-      </div>
 
-     
+          {/* SECTION 2 — MESSAGE FROM BIGFOOT */}
+          <div className={styles.sectionCard}>
+            <h3>Section 2 — Message From Bigfoot</h3>
 
-      {/* SECTION 3 — WHY CHOOLI EXISTS */}
-      <div className={styles.sectionCard}>
-        <h3>Section 3 — Why Chooli Exists</h3>
+            <div className={styles.grid}>
+              {/* LEFT IMAGE */}
+              <div className={styles.imageBox}>
+                <label>Section Image</label>
 
-        <div className={styles.formGroup}>
-          <div className={`${styles.formGroup} ${styles.titleEditor}`}>
-            <label>Section Title</label>
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={async (e) => {
+                    const file = e.target.files?.[0];
+                    if (!file) return;
 
-            <ReactQuill
-              theme="snow"
-              value={whyChooliExistsSection.section_title}
-              onChange={(value) =>
-                setWhyChooliExistsSection((prev) => ({
-                  ...prev,
-                  section_title: value,
-                }))
-              }
-              formats={quillFormats}
-              modules={quillTitleModules}
-            />
+                    const preview = URL.createObjectURL(file);
+
+                    setMessageFromBigfootSection((prev) => ({
+                      ...prev,
+                      section_image_preview: preview,
+                    }));
+
+                    try {
+                      const uploadedPath =
+                        await uploadService.uploadImage(file);
+
+                      setMessageFromBigfootSection((prev) => ({
+                        ...prev,
+                        section_image: uploadedPath,
+                        section_image_preview: uploadedPath,
+                      }));
+                    } catch (error) {
+                      console.error("Image upload failed:", error);
+                      setAlert({
+                        show: true,
+                        type: "error",
+                        message: "Failed to upload image",
+                      });
+                    }
+                  }}
+                />
+
+                {messageFromBigfootSection.section_image_preview && (
+                  <div className={styles.preview}>
+                    <img
+                      src={
+                        messageFromBigfootSection.section_image_preview.startsWith(
+                          "/uploads",
+                        )
+                          ? `${API_BASE}${messageFromBigfootSection.section_image_preview}`
+                          : messageFromBigfootSection.section_image_preview
+                      }
+                      alt="Message from Bigfoot preview"
+                    />
+                  </div>
+                )}
+              </div>
+
+              {/* RIGHT CONTENT */}
+              <div>
+                <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+                  <label>Section Title</label>
+
+                  <ReactQuill
+                    theme="snow"
+                    value={messageFromBigfootSection.section_title}
+                    onChange={(value) =>
+                      setMessageFromBigfootSection((prev) => ({
+                        ...prev,
+                        section_title: value,
+                      }))
+                    }
+                    formats={quillFormats}
+                    modules={quillTitleModules}
+                  />
+                </div>
+
+                <div className={styles.formGroup}>
+                  <label>Description 1</label>
+                  <ReactQuill
+                    ref={bigfootDescription1Ref}
+                    theme="snow"
+                    value={addApiBaseToHtmlImages(
+                      messageFromBigfootSection.description_1,
+                    )}
+                    onChange={(value) =>
+                      setMessageFromBigfootSection((prev) => ({
+                        ...prev,
+                        description_1: stripApiBaseFromHtml(value),
+                      }))
+                    }
+                    formats={quillFormats}
+                    modules={bigfootDescription1Modules}
+                  />
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
 
-        {/* <div className={styles.formGroup}>
+          {/* SECTION 3 — WHY CHOOLI EXISTS */}
+          <div className={styles.sectionCard}>
+            <h3>Section 3 — Why Chooli Exists</h3>
+
+            <div className={styles.formGroup}>
+              <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+                <label>Section Title</label>
+
+                <ReactQuill
+                  theme="snow"
+                  value={whyChooliExistsSection.section_title}
+                  onChange={(value) =>
+                    setWhyChooliExistsSection((prev) => ({
+                      ...prev,
+                      section_title: value,
+                    }))
+                  }
+                  formats={quillFormats}
+                  modules={quillTitleModules}
+                />
+              </div>
+            </div>
+
+            {/* <div className={styles.formGroup}>
           <label>Section Subtitle</label>
 
           <input
@@ -936,27 +944,27 @@ const AboutUs = () => {
           />
         </div> */}
 
-        <div className={styles.formGroup}>
-          <label>Intro Description 1</label>
+            <div className={styles.formGroup}>
+              <label>Intro Description 1</label>
 
-          <ReactQuill
-            ref={whyChooliIntroDescription1Ref}
-            theme="snow"
-            value={addApiBaseToHtmlImages(
-              whyChooliExistsSection.intro_description_1,
-            )}
-            onChange={(value) =>
-              setWhyChooliExistsSection((prev) => ({
-                ...prev,
-                intro_description_1: stripApiBaseFromHtml(value),
-              }))
-            }
-            formats={quillFormats}
-            modules={whyChooliIntroDescription1Modules}
-          />
-        </div>
+              <ReactQuill
+                ref={whyChooliIntroDescription1Ref}
+                theme="snow"
+                value={addApiBaseToHtmlImages(
+                  whyChooliExistsSection.intro_description_1,
+                )}
+                onChange={(value) =>
+                  setWhyChooliExistsSection((prev) => ({
+                    ...prev,
+                    intro_description_1: stripApiBaseFromHtml(value),
+                  }))
+                }
+                formats={quillFormats}
+                modules={whyChooliIntroDescription1Modules}
+              />
+            </div>
 
-        {/* <div className={styles.formGroup}>
+            {/* <div className={styles.formGroup}>
           <label>Intro Description 2</label>
 
           <ReactQuill
@@ -976,849 +984,921 @@ const AboutUs = () => {
           />
         </div> */}
 
-        <div className={styles.grid}>
-          {/* LEFT IMAGE */}
-          <div className={styles.imageBox}>
-            <label>Section Image</label>
+            <div className={styles.grid}>
+              {/* LEFT IMAGE */}
+              <div className={styles.imageBox}>
+                <label>Section Image</label>
 
-            <input
-              type="file"
-              accept="image/*"
-              onChange={async (e) => {
-                const file = e.target.files?.[0];
-                if (!file) return;
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={async (e) => {
+                    const file = e.target.files?.[0];
+                    if (!file) return;
 
-                const preview = URL.createObjectURL(file);
+                    const preview = URL.createObjectURL(file);
 
-                setWhyChooliExistsSection((prev) => ({
-                  ...prev,
-                  section_image_preview: preview,
-                }));
+                    setWhyChooliExistsSection((prev) => ({
+                      ...prev,
+                      section_image_preview: preview,
+                    }));
 
-                try {
-                  const uploadedPath = await uploadService.uploadImage(file);
+                    try {
+                      const uploadedPath =
+                        await uploadService.uploadImage(file);
 
-                  setWhyChooliExistsSection((prev) => ({
-                    ...prev,
-                    section_image: uploadedPath,
-                    section_image_preview: uploadedPath,
-                  }));
-                } catch (error) {
-                  console.error("Image upload failed:", error);
-                  setAlert({
-                    show: true,
-                    type: "error",
-                    message: "Failed to upload image",
-                  });
-                }
-              }}
-            />
+                      setWhyChooliExistsSection((prev) => ({
+                        ...prev,
+                        section_image: uploadedPath,
+                        section_image_preview: uploadedPath,
+                      }));
+                    } catch (error) {
+                      console.error("Image upload failed:", error);
+                      setAlert({
+                        show: true,
+                        type: "error",
+                        message: "Failed to upload image",
+                      });
+                    }
+                  }}
+                />
 
-            {whyChooliExistsSection.section_image_preview && (
-              <div className={styles.preview}>
-                <img
-                  src={
-                    whyChooliExistsSection.section_image_preview.startsWith(
-                      "/uploads",
-                    )
-                      ? `${API_BASE}${whyChooliExistsSection.section_image_preview}`
-                      : whyChooliExistsSection.section_image_preview
+                {whyChooliExistsSection.section_image_preview && (
+                  <div className={styles.preview}>
+                    <img
+                      src={
+                        whyChooliExistsSection.section_image_preview.startsWith(
+                          "/uploads",
+                        )
+                          ? `${API_BASE}${whyChooliExistsSection.section_image_preview}`
+                          : whyChooliExistsSection.section_image_preview
+                      }
+                      alt="Why Chooli Exists preview"
+                    />
+                  </div>
+                )}
+              </div>
+
+              {/* RIGHT CONTENT */}
+              <div>
+                <div className={styles.formGroup}>
+                  <label>Right Description 1</label>
+
+                  <ReactQuill
+                    ref={whyChooliRightDescription1Ref}
+                    theme="snow"
+                    value={addApiBaseToHtmlImages(
+                      whyChooliExistsSection.right_description_1,
+                    )}
+                    onChange={(value) =>
+                      setWhyChooliExistsSection((prev) => ({
+                        ...prev,
+                        right_description_1: stripApiBaseFromHtml(value),
+                      }))
+                    }
+                    formats={quillFormats}
+                    modules={whyChooliRightDescription1Modules}
+                  />
+                </div>
+
+                <div className={styles.formGroup}>
+                  <label>Bullet Box Title</label>
+
+                  <input
+                    type="text"
+                    placeholder="That's why we focus on strategies that can actually be tracked and improved over time:"
+                    value={whyChooliExistsSection.bullet_box_title}
+                    onChange={(e) =>
+                      setWhyChooliExistsSection((prev) => ({
+                        ...prev,
+                        bullet_box_title: e.target.value,
+                      }))
+                    }
+                  />
+                </div>
+
+                <div className={styles.formGroup}>
+                  <label>Bullet Points</label>
+
+                  <ReactQuill
+                    ref={whyChooliBulletPointsRef}
+                    theme="snow"
+                    value={addApiBaseToHtmlImages(
+                      whyChooliExistsSection.bullet_points,
+                    )}
+                    onChange={(value) =>
+                      setWhyChooliExistsSection((prev) => ({
+                        ...prev,
+                        bullet_points: stripApiBaseFromHtml(value),
+                      }))
+                    }
+                    formats={quillFormats}
+                    modules={whyChooliBulletPointsModules}
+                  />
+                </div>
+
+                <div className={styles.formGroup}>
+                  <label>Bottom Description 1</label>
+
+                  <ReactQuill
+                    ref={whyChooliBottomDescription1Ref}
+                    theme="snow"
+                    value={addApiBaseToHtmlImages(
+                      whyChooliExistsSection.bottom_description_1,
+                    )}
+                    onChange={(value) =>
+                      setWhyChooliExistsSection((prev) => ({
+                        ...prev,
+                        bottom_description_1: stripApiBaseFromHtml(value),
+                      }))
+                    }
+                    formats={quillFormats}
+                    modules={whyChooliBottomDescription1Modules}
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* SECTION 4 — THE NERDS BEHIND THE LEGEND */}
+          <div className={styles.sectionCard}>
+            <h3>Section 4 — The Nerds Behind the Legend</h3>
+
+            <div className={styles.formGroup}>
+              <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+                <label>Section Title</label>
+
+                <ReactQuill
+                  theme="snow"
+                  value={nerdsBehindLegendSection.section_title}
+                  onChange={(value) =>
+                    setNerdsBehindLegendSection((prev) => ({
+                      ...prev,
+                      section_title: value,
+                    }))
                   }
-                  alt="Why Chooli Exists preview"
+                  formats={quillFormats}
+                  modules={quillTitleModules}
                 />
               </div>
-            )}
-          </div>
-
-          {/* RIGHT CONTENT */}
-          <div>
-            <div className={styles.formGroup}>
-              <label>Right Description 1</label>
-
-              <ReactQuill
-                ref={whyChooliRightDescription1Ref}
-                theme="snow"
-                value={addApiBaseToHtmlImages(
-                  whyChooliExistsSection.right_description_1,
-                )}
-                onChange={(value) =>
-                  setWhyChooliExistsSection((prev) => ({
-                    ...prev,
-                    right_description_1: stripApiBaseFromHtml(value),
-                  }))
-                }
-                formats={quillFormats}
-                modules={whyChooliRightDescription1Modules}
-              />
             </div>
 
-            
-
             <div className={styles.formGroup}>
-              <label>Bullet Box Title</label>
+              <label>Section Subtitle</label>
 
               <input
                 type="text"
-                placeholder="That's why we focus on strategies that can actually be tracked and improved over time:"
-                value={whyChooliExistsSection.bullet_box_title}
-                onChange={(e) =>
-                  setWhyChooliExistsSection((prev) => ({
-                    ...prev,
-                    bullet_box_title: e.target.value,
-                  }))
-                }
-              />
-            </div>
-
-            <div className={styles.formGroup}>
-              <label>Bullet Points</label>
-
-              <ReactQuill
-                ref={whyChooliBulletPointsRef}
-                theme="snow"
-                value={addApiBaseToHtmlImages(
-                  whyChooliExistsSection.bullet_points,
-                )}
-                onChange={(value) =>
-                  setWhyChooliExistsSection((prev) => ({
-                    ...prev,
-                    bullet_points: stripApiBaseFromHtml(value),
-                  }))
-                }
-                formats={quillFormats}
-                modules={whyChooliBulletPointsModules}
-              />
-            </div>
-
-            <div className={styles.formGroup}>
-              <label>Bottom Description 1</label>
-
-              <ReactQuill
-                ref={whyChooliBottomDescription1Ref}
-                theme="snow"
-                value={addApiBaseToHtmlImages(
-                  whyChooliExistsSection.bottom_description_1,
-                )}
-                onChange={(value) =>
-                  setWhyChooliExistsSection((prev) => ({
-                    ...prev,
-                    bottom_description_1: stripApiBaseFromHtml(value),
-                  }))
-                }
-                formats={quillFormats}
-                modules={whyChooliBottomDescription1Modules}
-              />
-            </div>
-
-           
-
-          </div>
-        </div>
-      </div>
-
-       {/* SECTION 4 — THE NERDS BEHIND THE LEGEND */}
-      <div className={styles.sectionCard}>
-        <h3>Section 4 — The Nerds Behind the Legend</h3>
-
-        <div className={styles.formGroup}>
-          <div className={`${styles.formGroup} ${styles.titleEditor}`}>
-            <label>Section Title</label>
-
-            <ReactQuill
-              theme="snow"
-              value={nerdsBehindLegendSection.section_title}
-              onChange={(value) =>
-                setNerdsBehindLegendSection((prev) => ({
-                  ...prev,
-                  section_title: value,
-                }))
-              }
-              formats={quillFormats}
-              modules={quillTitleModules}
-            />
-          </div>
-        </div>
-
-        <div className={styles.formGroup}>
-          <label>Section Subtitle</label>
-
-          <input
-            type="text"
-            placeholder="Even a legend needs a good team."
-            value={nerdsBehindLegendSection.section_subtitle}
-            onChange={(e) =>
-              setNerdsBehindLegendSection((prev) => ({
-                ...prev,
-                section_subtitle: e.target.value,
-              }))
-            }
-          />
-        </div>
-
-        <div className={styles.formGroup}>
-          <label>Intro Description</label>
-
-          <ReactQuill
-            ref={nerdsIntroDescriptionRef}
-            theme="snow"
-            value={addApiBaseToHtmlImages(
-              nerdsBehindLegendSection.intro_description,
-            )}
-            onChange={(value) =>
-              setNerdsBehindLegendSection((prev) => ({
-                ...prev,
-                intro_description: stripApiBaseFromHtml(value),
-              }))
-            }
-            formats={quillFormats}
-            modules={nerdsIntroDescriptionModules}
-          />
-        </div>
-
-        <div className={styles.grid}>
-          {/* LEFT CONTENT */}
-          <div>
-            <div className={styles.formGroup}>
-              <label>Bullet Box Title</label>
-
-              <input
-                type="text"
-                placeholder="They're the people who:"
-                value={nerdsBehindLegendSection.bullet_box_title}
+                placeholder="Even a legend needs a good team."
+                value={nerdsBehindLegendSection.section_subtitle}
                 onChange={(e) =>
                   setNerdsBehindLegendSection((prev) => ({
                     ...prev,
-                    bullet_box_title: e.target.value,
+                    section_subtitle: e.target.value,
                   }))
                 }
               />
             </div>
 
             <div className={styles.formGroup}>
-              <label>Bullet Points</label>
+              <label>Intro Description</label>
 
               <ReactQuill
-                ref={nerdsBulletPointsRef}
+                ref={nerdsIntroDescriptionRef}
                 theme="snow"
                 value={addApiBaseToHtmlImages(
-                  nerdsBehindLegendSection.bullet_points,
+                  nerdsBehindLegendSection.intro_description,
                 )}
                 onChange={(value) =>
                   setNerdsBehindLegendSection((prev) => ({
                     ...prev,
-                    bullet_points: stripApiBaseFromHtml(value),
+                    intro_description: stripApiBaseFromHtml(value),
                   }))
                 }
                 formats={quillFormats}
-                modules={nerdsBulletPointsModules}
+                modules={nerdsIntroDescriptionModules}
               />
             </div>
 
-            <div className={styles.formGroup}>
-              <label>Bottom Description 1</label>
+            <div className={styles.grid}>
+              {/* LEFT CONTENT */}
+              <div>
+                <div className={styles.formGroup}>
+                  <label>Bullet Box Title</label>
 
-              <ReactQuill
-                ref={nerdsBottomDescription1Ref}
-                theme="snow"
-                value={addApiBaseToHtmlImages(
-                  nerdsBehindLegendSection.bottom_description_1,
+                  <input
+                    type="text"
+                    placeholder="They're the people who:"
+                    value={nerdsBehindLegendSection.bullet_box_title}
+                    onChange={(e) =>
+                      setNerdsBehindLegendSection((prev) => ({
+                        ...prev,
+                        bullet_box_title: e.target.value,
+                      }))
+                    }
+                  />
+                </div>
+
+                <div className={styles.formGroup}>
+                  <label>Bullet Points</label>
+
+                  <ReactQuill
+                    ref={nerdsBulletPointsRef}
+                    theme="snow"
+                    value={addApiBaseToHtmlImages(
+                      nerdsBehindLegendSection.bullet_points,
+                    )}
+                    onChange={(value) =>
+                      setNerdsBehindLegendSection((prev) => ({
+                        ...prev,
+                        bullet_points: stripApiBaseFromHtml(value),
+                      }))
+                    }
+                    formats={quillFormats}
+                    modules={nerdsBulletPointsModules}
+                  />
+                </div>
+
+                <div className={styles.formGroup}>
+                  <label>Bottom Description 1</label>
+
+                  <ReactQuill
+                    ref={nerdsBottomDescription1Ref}
+                    theme="snow"
+                    value={addApiBaseToHtmlImages(
+                      nerdsBehindLegendSection.bottom_description_1,
+                    )}
+                    onChange={(value) =>
+                      setNerdsBehindLegendSection((prev) => ({
+                        ...prev,
+                        bottom_description_1: stripApiBaseFromHtml(value),
+                      }))
+                    }
+                    formats={quillFormats}
+                    modules={nerdsBottomDescription1Modules}
+                  />
+                </div>
+              </div>
+
+              {/* RIGHT IMAGE */}
+              <div className={styles.imageBox}>
+                <label>Section Image</label>
+
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={async (e) => {
+                    const file = e.target.files?.[0];
+                    if (!file) return;
+
+                    const preview = URL.createObjectURL(file);
+
+                    setNerdsBehindLegendSection((prev) => ({
+                      ...prev,
+                      section_image_preview: preview,
+                    }));
+
+                    try {
+                      const uploadedPath =
+                        await uploadService.uploadImage(file);
+
+                      setNerdsBehindLegendSection((prev) => ({
+                        ...prev,
+                        section_image: uploadedPath,
+                        section_image_preview: uploadedPath,
+                      }));
+                    } catch (error) {
+                      console.error("Image upload failed:", error);
+                      setAlert({
+                        show: true,
+                        type: "error",
+                        message: "Failed to upload image",
+                      });
+                    }
+                  }}
+                />
+
+                {nerdsBehindLegendSection.section_image_preview && (
+                  <div className={styles.preview}>
+                    <img
+                      src={
+                        nerdsBehindLegendSection.section_image_preview.startsWith(
+                          "/uploads",
+                        )
+                          ? `${API_BASE}${nerdsBehindLegendSection.section_image_preview}`
+                          : nerdsBehindLegendSection.section_image_preview
+                      }
+                      alt="The nerds behind the legend preview"
+                    />
+                  </div>
                 )}
-                onChange={(value) =>
-                  setNerdsBehindLegendSection((prev) => ({
-                    ...prev,
-                    bottom_description_1: stripApiBaseFromHtml(value),
-                  }))
-                }
-                formats={quillFormats}
-                modules={nerdsBottomDescription1Modules}
-              />
+              </div>
             </div>
-
-           
-            
-
           </div>
 
-          {/* RIGHT IMAGE */}
-          <div className={styles.imageBox}>
-            <label>Section Image</label>
+          {/* SECTION 5 — WHAT WE ACTUALLY DO */}
+          <div className={styles.sectionCard}>
+            <h3>Section 5 — What We Actually Do</h3>
 
-            <input
-              type="file"
-              accept="image/*"
-              onChange={async (e) => {
-                const file = e.target.files?.[0];
-                if (!file) return;
+            <div className={styles.formGroup}>
+              <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+                <label>Section Title</label>
 
-                const preview = URL.createObjectURL(file);
-
-                setNerdsBehindLegendSection((prev) => ({
-                  ...prev,
-                  section_image_preview: preview,
-                }));
-
-                try {
-                  const uploadedPath = await uploadService.uploadImage(file);
-
-                  setNerdsBehindLegendSection((prev) => ({
-                    ...prev,
-                    section_image: uploadedPath,
-                    section_image_preview: uploadedPath,
-                  }));
-                } catch (error) {
-                  console.error("Image upload failed:", error);
-                  setAlert({
-                    show: true,
-                    type: "error",
-                    message: "Failed to upload image",
-                  });
-                }
-              }}
-            />
-
-            {nerdsBehindLegendSection.section_image_preview && (
-              <div className={styles.preview}>
-                <img
-                  src={
-                    nerdsBehindLegendSection.section_image_preview.startsWith(
-                      "/uploads",
-                    )
-                      ? `${API_BASE}${nerdsBehindLegendSection.section_image_preview}`
-                      : nerdsBehindLegendSection.section_image_preview
+                <ReactQuill
+                  theme="snow"
+                  value={whatWeActuallyDoSection.section_title}
+                  onChange={(value) =>
+                    setWhatWeActuallyDoSection((prev) => ({
+                      ...prev,
+                      section_title: value,
+                    }))
                   }
-                  alt="The nerds behind the legend preview"
+                  formats={quillFormats}
+                  modules={quillTitleModules}
                 />
               </div>
-            )}
-          </div>
-        </div>
-      </div>
-
-
-      {/* SECTION 5 — WHAT WE ACTUALLY DO */}
-      <div className={styles.sectionCard}>
-        <h3>Section 5 — What We Actually Do</h3>
-
-        <div className={styles.formGroup}>
-          <div className={`${styles.formGroup} ${styles.titleEditor}`}>
-            <label>Section Title</label>
-
-            <ReactQuill
-              theme="snow"
-              value={whatWeActuallyDoSection.section_title}
-              onChange={(value) =>
-                setWhatWeActuallyDoSection((prev) => ({
-                  ...prev,
-                  section_title: value,
-                }))
-              }
-              formats={quillFormats}
-              modules={quillTitleModules}
-            />
-          </div>
-        </div>
-
-        <div className={styles.formGroup}>
-          <label>Section Subtitle</label>
-
-          <ReactQuill
-            ref={whatWeActuallyDoSubtitleRef}
-            theme="snow"
-            value={addApiBaseToHtmlImages(
-              whatWeActuallyDoSection.section_subtitle,
-            )}
-            onChange={(value) =>
-              setWhatWeActuallyDoSection((prev) => ({
-                ...prev,
-                section_subtitle: stripApiBaseFromHtml(value),
-              }))
-            }
-            formats={quillFormats}
-            modules={whatWeActuallyDoSubtitleModules}
-          />
-        </div>
-
-        <div className={styles.cardsGrid}>
-          <div className={styles.miniCard}>
-            <div className={`${styles.formGroup} ${styles.titleEditor}`}>
-              <label>Card 1 Title</label>
-
-              <ReactQuill
-                theme="snow"
-                value={whatWeActuallyDoSection.card_1_title}
-                onChange={(value) =>
-                  setWhatWeActuallyDoSection((prev) => ({
-                    ...prev,
-                    card_1_title: value,
-                  }))
-                }
-                formats={quillFormats}
-                modules={quillTitleModules}
-              />
             </div>
 
             <div className={styles.formGroup}>
-              <label>Card 1 Description</label>
+              <label>Section Subtitle</label>
 
               <ReactQuill
-                ref={whatWeActuallyDoCard1DescriptionRef}
+                ref={whatWeActuallyDoSubtitleRef}
                 theme="snow"
                 value={addApiBaseToHtmlImages(
-                  whatWeActuallyDoSection.card_1_description,
+                  whatWeActuallyDoSection.section_subtitle,
                 )}
                 onChange={(value) =>
                   setWhatWeActuallyDoSection((prev) => ({
                     ...prev,
-                    card_1_description: stripApiBaseFromHtml(value),
+                    section_subtitle: stripApiBaseFromHtml(value),
                   }))
                 }
                 formats={quillFormats}
-                modules={whatWeActuallyDoCard1DescriptionModules}
-              />
-            </div>
-          </div>
-
-          <div className={styles.miniCard}>
-            <div className={`${styles.formGroup} ${styles.titleEditor}`}>
-              <label>Card 2 Title</label>
-
-              <ReactQuill
-                theme="snow"
-                value={whatWeActuallyDoSection.card_2_title}
-                onChange={(value) =>
-                  setWhatWeActuallyDoSection((prev) => ({
-                    ...prev,
-                    card_2_title: value,
-                  }))
-                }
-                formats={quillFormats}
-                modules={quillTitleModules}
+                modules={whatWeActuallyDoSubtitleModules}
               />
             </div>
 
-            <div className={styles.formGroup}>
-              <label>Card 2 Description</label>
+            <div className={styles.cardsGrid}>
+              <div className={styles.miniCard}>
+                <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+                  <label>Card 1 Title</label>
 
-              <ReactQuill
-                ref={whatWeActuallyDoCard2DescriptionRef}
-                theme="snow"
-                value={addApiBaseToHtmlImages(
-                  whatWeActuallyDoSection.card_2_description,
-                )}
-                onChange={(value) =>
-                  setWhatWeActuallyDoSection((prev) => ({
-                    ...prev,
-                    card_2_description: stripApiBaseFromHtml(value),
-                  }))
-                }
-                formats={quillFormats}
-                modules={whatWeActuallyDoCard2DescriptionModules}
-              />
-            </div>
-          </div>
+                  <ReactQuill
+                    theme="snow"
+                    value={whatWeActuallyDoSection.card_1_title}
+                    onChange={(value) =>
+                      setWhatWeActuallyDoSection((prev) => ({
+                        ...prev,
+                        card_1_title: value,
+                      }))
+                    }
+                    formats={quillFormats}
+                    modules={quillTitleModules}
+                  />
+                </div>
 
-          <div className={styles.miniCard}>
-            <div className={`${styles.formGroup} ${styles.titleEditor}`}>
-              <label>Card 3 Title</label>
+                <div className={styles.formGroup}>
+                  <label>Card 1 Description</label>
 
-              <ReactQuill
-                theme="snow"
-                value={whatWeActuallyDoSection.card_3_title}
-                onChange={(value) =>
-                  setWhatWeActuallyDoSection((prev) => ({
-                    ...prev,
-                    card_3_title: value,
-                  }))
-                }
-                formats={quillFormats}
-                modules={quillTitleModules}
-              />
-            </div>
+                  <ReactQuill
+                    ref={whatWeActuallyDoCard1DescriptionRef}
+                    theme="snow"
+                    value={addApiBaseToHtmlImages(
+                      whatWeActuallyDoSection.card_1_description,
+                    )}
+                    onChange={(value) =>
+                      setWhatWeActuallyDoSection((prev) => ({
+                        ...prev,
+                        card_1_description: stripApiBaseFromHtml(value),
+                      }))
+                    }
+                    formats={quillFormats}
+                    modules={whatWeActuallyDoCard1DescriptionModules}
+                  />
+                </div>
+              </div>
 
-            <div className={styles.formGroup}>
-              <label>Card 3 Description</label>
+              <div className={styles.miniCard}>
+                <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+                  <label>Card 2 Title</label>
 
-              <ReactQuill
-                ref={whatWeActuallyDoCard3DescriptionRef}
-                theme="snow"
-                value={addApiBaseToHtmlImages(
-                  whatWeActuallyDoSection.card_3_description,
-                )}
-                onChange={(value) =>
-                  setWhatWeActuallyDoSection((prev) => ({
-                    ...prev,
-                    card_3_description: stripApiBaseFromHtml(value),
-                  }))
-                }
-                formats={quillFormats}
-                modules={whatWeActuallyDoCard3DescriptionModules}
-              />
-            </div>
-          </div>
+                  <ReactQuill
+                    theme="snow"
+                    value={whatWeActuallyDoSection.card_2_title}
+                    onChange={(value) =>
+                      setWhatWeActuallyDoSection((prev) => ({
+                        ...prev,
+                        card_2_title: value,
+                      }))
+                    }
+                    formats={quillFormats}
+                    modules={quillTitleModules}
+                  />
+                </div>
 
-          <div className={styles.miniCard}>
-            <div className={`${styles.formGroup} ${styles.titleEditor}`}>
-              <label>Card 4 Title</label>
+                <div className={styles.formGroup}>
+                  <label>Card 2 Description</label>
 
-              <ReactQuill
-                theme="snow"
-                value={whatWeActuallyDoSection.card_4_title}
-                onChange={(value) =>
-                  setWhatWeActuallyDoSection((prev) => ({
-                    ...prev,
-                    card_4_title: value,
-                  }))
-                }
-                formats={quillFormats}
-                modules={quillTitleModules}
-              />
-            </div>
+                  <ReactQuill
+                    ref={whatWeActuallyDoCard2DescriptionRef}
+                    theme="snow"
+                    value={addApiBaseToHtmlImages(
+                      whatWeActuallyDoSection.card_2_description,
+                    )}
+                    onChange={(value) =>
+                      setWhatWeActuallyDoSection((prev) => ({
+                        ...prev,
+                        card_2_description: stripApiBaseFromHtml(value),
+                      }))
+                    }
+                    formats={quillFormats}
+                    modules={whatWeActuallyDoCard2DescriptionModules}
+                  />
+                </div>
+              </div>
 
-            <div className={styles.formGroup}>
-              <label>Card 4 Description</label>
+              <div className={styles.miniCard}>
+                <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+                  <label>Card 3 Title</label>
 
-              <ReactQuill
-                ref={whatWeActuallyDoCard4DescriptionRef}
-                theme="snow"
-                value={addApiBaseToHtmlImages(
-                  whatWeActuallyDoSection.card_4_description,
-                )}
-                onChange={(value) =>
-                  setWhatWeActuallyDoSection((prev) => ({
-                    ...prev,
-                    card_4_description: stripApiBaseFromHtml(value),
-                  }))
-                }
-                formats={quillFormats}
-                modules={whatWeActuallyDoCard4DescriptionModules}
-              />
-            </div>
-          </div>
-        </div>
+                  <ReactQuill
+                    theme="snow"
+                    value={whatWeActuallyDoSection.card_3_title}
+                    onChange={(value) =>
+                      setWhatWeActuallyDoSection((prev) => ({
+                        ...prev,
+                        card_3_title: value,
+                      }))
+                    }
+                    formats={quillFormats}
+                    modules={quillTitleModules}
+                  />
+                </div>
 
-        <div className={styles.formGroup}>
-          <label>Bottom Description</label>
+                <div className={styles.formGroup}>
+                  <label>Card 3 Description</label>
 
-          <ReactQuill
-            ref={whatWeActuallyDoBottomDescriptionRef}
-            theme="snow"
-            value={addApiBaseToHtmlImages(
-              whatWeActuallyDoSection.bottom_description,
-            )}
-            onChange={(value) =>
-              setWhatWeActuallyDoSection((prev) => ({
-                ...prev,
-                bottom_description: stripApiBaseFromHtml(value),
-              }))
-            }
-            formats={quillFormats}
-            modules={whatWeActuallyDoBottomDescriptionModules}
-          />
-        </div>
-      </div>
+                  <ReactQuill
+                    ref={whatWeActuallyDoCard3DescriptionRef}
+                    theme="snow"
+                    value={addApiBaseToHtmlImages(
+                      whatWeActuallyDoSection.card_3_description,
+                    )}
+                    onChange={(value) =>
+                      setWhatWeActuallyDoSection((prev) => ({
+                        ...prev,
+                        card_3_description: stripApiBaseFromHtml(value),
+                      }))
+                    }
+                    formats={quillFormats}
+                    modules={whatWeActuallyDoCard3DescriptionModules}
+                  />
+                </div>
+              </div>
 
-      {/* SECTION 6 — WHY BUSINESSES WORK WITH CHOOLI */}
-      <div className={styles.sectionCard}>
-        <h3>Section 6 — Why Businesses Work With Chooli</h3>
+              <div className={styles.miniCard}>
+                <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+                  <label>Card 4 Title</label>
 
-        <div className={styles.grid}>
-          {/* LEFT CONTENT */}
-          <div>
-            <div className={`${styles.formGroup} ${styles.titleEditor}`}>
-              <label>Section Title</label>
+                  <ReactQuill
+                    theme="snow"
+                    value={whatWeActuallyDoSection.card_4_title}
+                    onChange={(value) =>
+                      setWhatWeActuallyDoSection((prev) => ({
+                        ...prev,
+                        card_4_title: value,
+                      }))
+                    }
+                    formats={quillFormats}
+                    modules={quillTitleModules}
+                  />
+                </div>
 
-              <ReactQuill
-                theme="snow"
-                value={whyBusinessesWorkWithChooliSection.section_title}
-                onChange={(value) =>
-                  setWhyBusinessesWorkWithChooliSection((prev) => ({
-                    ...prev,
-                    section_title: value,
-                  }))
-                }
-                formats={quillFormats}
-                modules={quillTitleModules}
-              />
-            </div>
+                <div className={styles.formGroup}>
+                  <label>Card 4 Description</label>
 
-            <div className={styles.formGroup}>
-              <label>Description 1</label>
-
-              <ReactQuill
-                ref={whyBusinessesDescription1Ref}
-                theme="snow"
-                value={addApiBaseToHtmlImages(
-                  whyBusinessesWorkWithChooliSection.description_1,
-                )}
-                onChange={(value) =>
-                  setWhyBusinessesWorkWithChooliSection((prev) => ({
-                    ...prev,
-                    description_1: stripApiBaseFromHtml(value),
-                  }))
-                }
-                formats={quillFormats}
-                modules={whyBusinessesDescription1Modules}
-              />
-            </div>
-
-            
-
-            <div className={styles.formGroup}>
-              <label>Bullet Box Title</label>
-
-              <input
-                type="text"
-                placeholder="Businesses choose Chooli because they want:"
-                value={whyBusinessesWorkWithChooliSection.bullet_box_title}
-                onChange={(e) =>
-                  setWhyBusinessesWorkWithChooliSection((prev) => ({
-                    ...prev,
-                    bullet_box_title: e.target.value,
-                  }))
-                }
-              />
-            </div>
-
-            <div className={styles.formGroup}>
-              <label>Bullet Points</label>
-
-              <ReactQuill
-                ref={whyBusinessesBulletPointsRef}
-                theme="snow"
-                value={addApiBaseToHtmlImages(
-                  whyBusinessesWorkWithChooliSection.bullet_points,
-                )}
-                onChange={(value) =>
-                  setWhyBusinessesWorkWithChooliSection((prev) => ({
-                    ...prev,
-                    bullet_points: stripApiBaseFromHtml(value),
-                  }))
-                }
-                formats={quillFormats}
-                modules={whyBusinessesBulletPointsModules}
-              />
+                  <ReactQuill
+                    ref={whatWeActuallyDoCard4DescriptionRef}
+                    theme="snow"
+                    value={addApiBaseToHtmlImages(
+                      whatWeActuallyDoSection.card_4_description,
+                    )}
+                    onChange={(value) =>
+                      setWhatWeActuallyDoSection((prev) => ({
+                        ...prev,
+                        card_4_description: stripApiBaseFromHtml(value),
+                      }))
+                    }
+                    formats={quillFormats}
+                    modules={whatWeActuallyDoCard4DescriptionModules}
+                  />
+                </div>
+              </div>
             </div>
 
             <div className={styles.formGroup}>
               <label>Bottom Description</label>
 
               <ReactQuill
-                ref={whyBusinessesBottomDescriptionRef}
+                ref={whatWeActuallyDoBottomDescriptionRef}
                 theme="snow"
                 value={addApiBaseToHtmlImages(
-                  whyBusinessesWorkWithChooliSection.bottom_description,
+                  whatWeActuallyDoSection.bottom_description,
                 )}
                 onChange={(value) =>
-                  setWhyBusinessesWorkWithChooliSection((prev) => ({
+                  setWhatWeActuallyDoSection((prev) => ({
                     ...prev,
                     bottom_description: stripApiBaseFromHtml(value),
                   }))
                 }
                 formats={quillFormats}
-                modules={whyBusinessesBottomDescriptionModules}
+                modules={whatWeActuallyDoBottomDescriptionModules}
               />
             </div>
           </div>
 
-          {/* RIGHT IMAGE */}
-          <div className={styles.imageBox}>
-            <label>Section Image</label>
+          {/* SECTION 6 — WHY BUSINESSES WORK WITH CHOOLI */}
+          <div className={styles.sectionCard}>
+            <h3>Section 6 — Why Businesses Work With Chooli</h3>
 
-            <input
-              type="file"
-              accept="image/*"
-              onChange={async (e) => {
-                const file = e.target.files?.[0];
-                if (!file) return;
+            <div className={styles.grid}>
+              {/* LEFT CONTENT */}
+              <div>
+                <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+                  <label>Section Title</label>
 
-                const preview = URL.createObjectURL(file);
+                  <ReactQuill
+                    theme="snow"
+                    value={whyBusinessesWorkWithChooliSection.section_title}
+                    onChange={(value) =>
+                      setWhyBusinessesWorkWithChooliSection((prev) => ({
+                        ...prev,
+                        section_title: value,
+                      }))
+                    }
+                    formats={quillFormats}
+                    modules={quillTitleModules}
+                  />
+                </div>
 
-                setWhyBusinessesWorkWithChooliSection((prev) => ({
-                  ...prev,
-                  section_image_preview: preview,
-                }));
+                <div className={styles.formGroup}>
+                  <label>Description 1</label>
 
-                try {
-                  const uploadedPath = await uploadService.uploadImage(file);
+                  <ReactQuill
+                    ref={whyBusinessesDescription1Ref}
+                    theme="snow"
+                    value={addApiBaseToHtmlImages(
+                      whyBusinessesWorkWithChooliSection.description_1,
+                    )}
+                    onChange={(value) =>
+                      setWhyBusinessesWorkWithChooliSection((prev) => ({
+                        ...prev,
+                        description_1: stripApiBaseFromHtml(value),
+                      }))
+                    }
+                    formats={quillFormats}
+                    modules={whyBusinessesDescription1Modules}
+                  />
+                </div>
 
-                  setWhyBusinessesWorkWithChooliSection((prev) => ({
-                    ...prev,
-                    section_image: uploadedPath,
-                    section_image_preview: uploadedPath,
-                  }));
-                } catch (error) {
-                  console.error("Image upload failed:", error);
-                  setAlert({
-                    show: true,
-                    type: "error",
-                    message: "Failed to upload image",
-                  });
-                }
-              }}
-            />
+                <div className={styles.formGroup}>
+                  <label>Bullet Box Title</label>
 
-            {whyBusinessesWorkWithChooliSection.section_image_preview && (
-              <div className={styles.preview}>
-                <img
-                  src={
-                    whyBusinessesWorkWithChooliSection.section_image_preview.startsWith(
-                      "/uploads",
-                    )
-                      ? `${API_BASE}${whyBusinessesWorkWithChooliSection.section_image_preview}`
-                      : whyBusinessesWorkWithChooliSection.section_image_preview
+                  <input
+                    type="text"
+                    placeholder="Businesses choose Chooli because they want:"
+                    value={whyBusinessesWorkWithChooliSection.bullet_box_title}
+                    onChange={(e) =>
+                      setWhyBusinessesWorkWithChooliSection((prev) => ({
+                        ...prev,
+                        bullet_box_title: e.target.value,
+                      }))
+                    }
+                  />
+                </div>
+
+                <div className={styles.formGroup}>
+                  <label>Bullet Points</label>
+
+                  <ReactQuill
+                    ref={whyBusinessesBulletPointsRef}
+                    theme="snow"
+                    value={addApiBaseToHtmlImages(
+                      whyBusinessesWorkWithChooliSection.bullet_points,
+                    )}
+                    onChange={(value) =>
+                      setWhyBusinessesWorkWithChooliSection((prev) => ({
+                        ...prev,
+                        bullet_points: stripApiBaseFromHtml(value),
+                      }))
+                    }
+                    formats={quillFormats}
+                    modules={whyBusinessesBulletPointsModules}
+                  />
+                </div>
+
+                <div className={styles.formGroup}>
+                  <label>Bottom Description</label>
+
+                  <ReactQuill
+                    ref={whyBusinessesBottomDescriptionRef}
+                    theme="snow"
+                    value={addApiBaseToHtmlImages(
+                      whyBusinessesWorkWithChooliSection.bottom_description,
+                    )}
+                    onChange={(value) =>
+                      setWhyBusinessesWorkWithChooliSection((prev) => ({
+                        ...prev,
+                        bottom_description: stripApiBaseFromHtml(value),
+                      }))
+                    }
+                    formats={quillFormats}
+                    modules={whyBusinessesBottomDescriptionModules}
+                  />
+                </div>
+              </div>
+
+              {/* RIGHT IMAGE */}
+              <div className={styles.imageBox}>
+                <label>Section Image</label>
+
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={async (e) => {
+                    const file = e.target.files?.[0];
+                    if (!file) return;
+
+                    const preview = URL.createObjectURL(file);
+
+                    setWhyBusinessesWorkWithChooliSection((prev) => ({
+                      ...prev,
+                      section_image_preview: preview,
+                    }));
+
+                    try {
+                      const uploadedPath =
+                        await uploadService.uploadImage(file);
+
+                      setWhyBusinessesWorkWithChooliSection((prev) => ({
+                        ...prev,
+                        section_image: uploadedPath,
+                        section_image_preview: uploadedPath,
+                      }));
+                    } catch (error) {
+                      console.error("Image upload failed:", error);
+                      setAlert({
+                        show: true,
+                        type: "error",
+                        message: "Failed to upload image",
+                      });
+                    }
+                  }}
+                />
+
+                {whyBusinessesWorkWithChooliSection.section_image_preview && (
+                  <div className={styles.preview}>
+                    <img
+                      src={
+                        whyBusinessesWorkWithChooliSection.section_image_preview.startsWith(
+                          "/uploads",
+                        )
+                          ? `${API_BASE}${whyBusinessesWorkWithChooliSection.section_image_preview}`
+                          : whyBusinessesWorkWithChooliSection.section_image_preview
+                      }
+                      alt="Why Businesses Work With Chooli preview"
+                    />
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* SECTION 7 — A DIFFERENT KIND OF AGENCY */}
+          <div className={styles.sectionCard}>
+            <h3>Section 7 — A Different Kind of Agency</h3>
+
+            <div className={styles.formGroup}>
+              <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+                <label>Section Title</label>
+
+                <ReactQuill
+                  theme="snow"
+                  value={differentKindOfAgencySection.section_title}
+                  onChange={(value) =>
+                    setDifferentKindOfAgencySection((prev) => ({
+                      ...prev,
+                      section_title: value,
+                    }))
                   }
-                  alt="Why Businesses Work With Chooli preview"
+                  formats={quillFormats}
+                  modules={quillTitleModules}
                 />
               </div>
-            )}
-          </div>
-        </div>
-      </div>
-
-      {/* SECTION 7 — A DIFFERENT KIND OF AGENCY */}
-      <div className={styles.sectionCard}>
-        <h3>Section 7 — A Different Kind of Agency</h3>
-
-        <div className={styles.formGroup}>
-          <div className={`${styles.formGroup} ${styles.titleEditor}`}>
-            <label>Section Title</label>
-
-            <ReactQuill
-              theme="snow"
-              value={differentKindOfAgencySection.section_title}
-              onChange={(value) =>
-                setDifferentKindOfAgencySection((prev) => ({
-                  ...prev,
-                  section_title: value,
-                }))
-              }
-              formats={quillFormats}
-              modules={quillTitleModules}
-            />
-          </div>
-        </div>
-
-        <div className={styles.formGroup}>
-          <label>Description 1</label>
-
-          <ReactQuill
-            ref={differentKindDescription1Ref}
-            theme="snow"
-            value={addApiBaseToHtmlImages(
-              differentKindOfAgencySection.description_1,
-            )}
-            onChange={(value) =>
-              setDifferentKindOfAgencySection((prev) => ({
-                ...prev,
-                description_1: stripApiBaseFromHtml(value),
-              }))
-            }
-            formats={quillFormats}
-            modules={differentKindDescription1Modules}
-          />
-        </div>
-
-      
-      </div>
-
-      {/* SECTION 8 — READY TO WORK WITH A LEGEND */}
-      <div className={styles.sectionCard}>
-        <h3>Section 8 — Ready to Work With a Legend</h3>
-
-        <div className={styles.grid}>
-          {/* LEFT IMAGE */}
-          <div className={styles.imageBox}>
-            <label>Section Image</label>
-
-            <input
-              type="file"
-              accept="image/*"
-              onChange={async (e) => {
-                const file = e.target.files?.[0];
-                if (!file) return;
-
-                const preview = URL.createObjectURL(file);
-
-                setReadyToWorkWithLegendSection((prev) => ({
-                  ...prev,
-                  section_image_preview: preview,
-                }));
-
-                try {
-                  const uploadedPath = await uploadService.uploadImage(file);
-
-                  setReadyToWorkWithLegendSection((prev) => ({
-                    ...prev,
-                    section_image: uploadedPath,
-                    section_image_preview: uploadedPath,
-                  }));
-                } catch (error) {
-                  console.error("Image upload failed:", error);
-                  setAlert({
-                    show: true,
-                    type: "error",
-                    message: "Failed to upload image",
-                  });
-                }
-              }}
-            />
-
-            {readyToWorkWithLegendSection.section_image_preview && (
-              <div className={styles.preview}>
-                <img
-                  src={
-                    readyToWorkWithLegendSection.section_image_preview.startsWith(
-                      "/uploads",
-                    )
-                      ? `${API_BASE}${readyToWorkWithLegendSection.section_image_preview}`
-                      : readyToWorkWithLegendSection.section_image_preview
-                  }
-                  alt="Ready to Work With a Legend preview"
-                />
-              </div>
-            )}
-          </div>
-
-          {/* RIGHT CONTENT */}
-          <div>
-            <div className={`${styles.formGroup} ${styles.titleEditor}`}>
-              <label>Section Title</label>
-
-              <ReactQuill
-                theme="snow"
-                value={readyToWorkWithLegendSection.section_title}
-                onChange={(value) =>
-                  setReadyToWorkWithLegendSection((prev) => ({
-                    ...prev,
-                    section_title: value,
-                  }))
-                }
-                formats={quillFormats}
-                modules={quillTitleModules}
-              />
             </div>
 
             <div className={styles.formGroup}>
               <label>Description 1</label>
 
               <ReactQuill
-                ref={readyLegendDescription1Ref}
+                ref={differentKindDescription1Ref}
                 theme="snow"
                 value={addApiBaseToHtmlImages(
-                  readyToWorkWithLegendSection.description_1,
+                  differentKindOfAgencySection.description_1,
                 )}
                 onChange={(value) =>
-                  setReadyToWorkWithLegendSection((prev) => ({
+                  setDifferentKindOfAgencySection((prev) => ({
                     ...prev,
                     description_1: stripApiBaseFromHtml(value),
                   }))
                 }
                 formats={quillFormats}
-                modules={readyLegendDescription1Modules}
+                modules={differentKindDescription1Modules}
               />
             </div>
+          </div>
 
-             
+          {/* SECTION 8 — READY TO WORK WITH A LEGEND */}
+          <div className={styles.sectionCard}>
+            <h3>Section 8 — Ready to Work With a Legend</h3>
+
+            <div className={styles.grid}>
+              {/* LEFT IMAGE */}
+              <div className={styles.imageBox}>
+                <label>Section Image</label>
+
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={async (e) => {
+                    const file = e.target.files?.[0];
+                    if (!file) return;
+
+                    const preview = URL.createObjectURL(file);
+
+                    setReadyToWorkWithLegendSection((prev) => ({
+                      ...prev,
+                      section_image_preview: preview,
+                    }));
+
+                    try {
+                      const uploadedPath =
+                        await uploadService.uploadImage(file);
+
+                      setReadyToWorkWithLegendSection((prev) => ({
+                        ...prev,
+                        section_image: uploadedPath,
+                        section_image_preview: uploadedPath,
+                      }));
+                    } catch (error) {
+                      console.error("Image upload failed:", error);
+                      setAlert({
+                        show: true,
+                        type: "error",
+                        message: "Failed to upload image",
+                      });
+                    }
+                  }}
+                />
+
+                {readyToWorkWithLegendSection.section_image_preview && (
+                  <div className={styles.preview}>
+                    <img
+                      src={
+                        readyToWorkWithLegendSection.section_image_preview.startsWith(
+                          "/uploads",
+                        )
+                          ? `${API_BASE}${readyToWorkWithLegendSection.section_image_preview}`
+                          : readyToWorkWithLegendSection.section_image_preview
+                      }
+                      alt="Ready to Work With a Legend preview"
+                    />
+                  </div>
+                )}
+              </div>
+
+              {/* RIGHT CONTENT */}
+              <div>
+                <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+                  <label>Section Title</label>
+
+                  <ReactQuill
+                    theme="snow"
+                    value={readyToWorkWithLegendSection.section_title}
+                    onChange={(value) =>
+                      setReadyToWorkWithLegendSection((prev) => ({
+                        ...prev,
+                        section_title: value,
+                      }))
+                    }
+                    formats={quillFormats}
+                    modules={quillTitleModules}
+                  />
+                </div>
+
+                <div className={styles.formGroup}>
+                  <label>Description 1</label>
+
+                  <ReactQuill
+                    ref={readyLegendDescription1Ref}
+                    theme="snow"
+                    value={addApiBaseToHtmlImages(
+                      readyToWorkWithLegendSection.description_1,
+                    )}
+                    onChange={(value) =>
+                      setReadyToWorkWithLegendSection((prev) => ({
+                        ...prev,
+                        description_1: stripApiBaseFromHtml(value),
+                      }))
+                    }
+                    formats={quillFormats}
+                    modules={readyLegendDescription1Modules}
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className={styles.sidebar}>
+          <div className={styles.sidebarCard}>
+            <h4>Publish</h4>
+
+            <div className={styles.formGroup}>
+              <label>Status</label>
+              <select
+                value={pageSettings.status}
+                onChange={(e) =>
+                  setPageSettings((prev) => ({
+                    ...prev,
+                    status: e.target.value,
+                  }))
+                }
+              >
+                <option value="draft">Draft</option>
+                <option value="published">Published</option>
+              </select>
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Menu Location</label>
+              <select
+                value={pageSettings.menuLocation}
+                onChange={(e) =>
+                  setPageSettings((prev) => ({
+                    ...prev,
+                    menuLocation: e.target.value,
+                  }))
+                }
+              >
+                <option value="none">None</option>
+                <option value="header">Header Menu</option>
+                <option value="footer">Footer Menu</option>
+              </select>
+              <small className={styles.hint}>
+                Choose where this page link should appear
+              </small>
+            </div>
+          </div>
+
+          <div className={styles.sidebarCard}>
+            <h4>About US</h4>
+
+            <div className={styles.formGroup}>
+              <label>Meta Title</label>
+              <input
+                type="text"
+                value={pageSettings.metaTitle}
+                onChange={(e) =>
+                  setPageSettings((prev) => ({
+                    ...prev,
+                    metaTitle: e.target.value,
+                  }))
+                }
+                placeholder="Custom title for search engines"
+              />
+              <small className={styles.hint}>
+                Leave empty to use the page title
+              </small>
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Meta Description</label>
+              <textarea
+                rows="4"
+                value={pageSettings.metaDescription}
+                onChange={(e) =>
+                  setPageSettings((prev) => ({
+                    ...prev,
+                    metaDescription: e.target.value,
+                  }))
+                }
+                placeholder="Brief description for search engines"
+              />
+              <small className={styles.hint}>
+                Recommended: 150-160 characters
+              </small>
+            </div>
           </div>
         </div>
       </div>
