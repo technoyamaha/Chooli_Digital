@@ -113,6 +113,11 @@ const ContactUs = () => {
     working_hours: "",
   });
 
+  // Section 4th Google Map Section
+  const [googleMapSection, setGoogleMapSection] = useState({
+    map_iframe: "",
+  });
+
   const [loading, setLoading] = useState(false);
 
   // <---- HELPER FOR IMAGE UPLOAD ---->
@@ -175,6 +180,21 @@ const ContactUs = () => {
 
         setContactInfoSection((prev) => ({ ...prev, ...fields }));
       }
+
+      // Section 4th Google Map Section
+      const googleMapData = sections.find(
+        (s) => s.section_key === "contact_google_map_section",
+      );
+
+      if (googleMapData) {
+        const fields = {};
+
+        googleMapData.fields.forEach((f) => {
+          fields[f.field_key] = f.field_value;
+        });
+
+        setGoogleMapSection((prev) => ({ ...prev, ...fields }));
+      }
     } catch (error) {
       console.error("Error fetching contact page:", error);
     }
@@ -198,6 +218,9 @@ const ContactUs = () => {
           phone_number: contactInfoSection.phone_number || "",
           email_address: contactInfoSection.email_address || "",
           working_hours: contactInfoSection.working_hours || "",
+        },
+        contact_google_map_section: {
+          map_iframe: googleMapSection.map_iframe || "",
         },
       };
 
@@ -267,21 +290,21 @@ const ContactUs = () => {
       <div className={styles.sectionCard}>
         <h3>Section 1 — Send Us a Message</h3>
 
-       <div className={`${styles.formGroup} ${styles.titleEditor}`}>
-  <label>Section Title</label>
+        <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+          <label>Section Title</label>
 
-  <ReactQuill
-    theme="snow"
-    value={messageSection.section_title}
-    onChange={(value) =>
-      setMessageSection((prev) => ({
-        ...prev,
-        section_title: value,
-      }))
-    }
-    modules={quillTitleModules}
-  />
-</div>
+          <ReactQuill
+            theme="snow"
+            value={messageSection.section_title}
+            onChange={(value) =>
+              setMessageSection((prev) => ({
+                ...prev,
+                section_title: value,
+              }))
+            }
+            modules={quillTitleModules}
+          />
+        </div>
 
         <div className={styles.formGroup}>
           <label>Section Description</label>
@@ -354,6 +377,25 @@ const ContactUs = () => {
           />
         </div>
       </div>
+
+      {/* Section 3rd Google Map Section */}
+      <div className={styles.sectionCard}>
+        <h3>Section 3 — Google Map Iframe</h3>
+        <div className={styles.formGroup}>
+          <label>Google Map iframe</label>
+          <textarea
+            rows={10}
+            placeholder='<iframe src="https://www.google.com/maps/embed?pb=..." width="600" height="450" style="border:0;" allowFullScreen="" loading="lazy"></iframe>'
+            value={googleMapSection.map_iframe}
+            onChange={(e) =>
+              setGoogleMapSection((prev) => ({
+                ...prev,
+                map_iframe: e.target.value,
+              }))
+            }
+          />
+        </div>
+      </div>      
     </div>
   );
 };
