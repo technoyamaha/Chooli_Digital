@@ -310,6 +310,85 @@
   color: #2563eb;
 }
 
+/* sourav 23-03-2026 */
+
+.priorityCell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.priorityBadge {
+  min-width: 42px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.priorityEditor {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.priorityInput {
+  width: 72px;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid #dbe3ea;
+  border-radius: 8px;
+  outline: none;
+  background: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.priorityInput:focus {
+  border-color: #2271b1;
+  box-shadow: 0 0 0 3px rgba(34, 113, 177, 0.12);
+}
+
+.prioritySaveBtn {
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid #dbe3ea;
+  border-radius: 8px;
+  background: #fff;
+  color: #2271b1;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.prioritySaveBtn:hover {
+  background: #eff6ff;
+  border-color: #2271b1;
+}
+
+.prioritySaveBtn:active {
+  transform: translateY(1px);
+}
+
+.titleCell {
+  min-width: 220px;
+}
+
+.actions {
+  white-space: nowrap;
+}
+
 /* Responsive Design */
 
 @media (max-width: 1299px) {
