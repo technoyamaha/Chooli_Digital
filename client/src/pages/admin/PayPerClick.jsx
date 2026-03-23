@@ -382,11 +382,16 @@ const PayPerClick = () => {
   });
 
   // Section Sidebar
+  const [pageId, setPageId] = useState(null);
+  const [parentPageOptions, setParentPageOptions] = useState([]);
+  const [currentParentPage, setCurrentParentPage] = useState(null);
+
   const [pageSettings, setPageSettings] = useState({
     status: "draft",
     menuLocation: "none",
     metaTitle: "",
     metaDescription: "",
+    parentId: "",
   });
 
   // <---- EDITOR IMAGE HANDLING ---->
@@ -482,13 +487,34 @@ const PayPerClick = () => {
   const fetchPayPerClickPage = async () => {
     try {
       const res = await payPerClickService.getPage();
+
+      const pageRes = await pageService.getPageBySlug("pay-per-click");
+      const page = pageRes?.page || null;
+
+      if (page?.id) {
+        setPageId(page.id);
+
+        const parentOptionsRes = await pageService.getParentPageOptions(
+          page.id,
+        );
+
+        setParentPageOptions(parentOptionsRes?.pages || []);
+        setCurrentParentPage(parentOptionsRes?.currentParent || null);
+      } else {
+        setPageId(null);
+        setParentPageOptions([]);
+        setCurrentParentPage(null);
+      }
+
       if (res.data.meta) {
-        setPageSettings({
+        setPageSettings((prev) => ({
+          ...prev,
           status: res.data.meta.status || "draft",
           menuLocation: res.data.meta.menu_location || "none",
           metaTitle: res.data.meta.meta_title || "",
           metaDescription: res.data.meta.meta_description || "",
-        });
+          parentId: page?.parentId || "",
+        }));
       }
       const sections = res.data.data || [];
 
@@ -977,6 +1003,16 @@ const PayPerClick = () => {
           meta_description: pageSettings.metaDescription,
         },
       });
+
+      if (pageId) {
+        await pageService.updatePage(pageId, {
+          status: pageSettings.status,
+          menuLocation: pageSettings.menuLocation,
+          metaTitle: pageSettings.metaTitle,
+          metaDescription: pageSettings.metaDescription,
+          parentId: pageSettings.parentId || null,
+        });
+      }
 
       setAlert({
         show: true,
@@ -2387,6 +2423,51 @@ const PayPerClick = () => {
               Choose where this page link should appear
             </small>
           </div>
+        </div>
+
+        <div className={styles.formGroup}>
+          <label>Current Parent</label>
+          <input
+            type="text"
+            value={currentParentPage?.title || "No Parent Assigned"}
+            readOnly
+          />
+        </div>
+
+        <div className={styles.formGroup}>
+          <label>Change Parent Page</label>
+          <select
+            value=""
+            onChange={(e) => {
+              const newParentId = e.target.value ? Number(e.target.value) : "";
+
+              if (!newParentId) return;
+
+              const selectedParent = parentPageOptions.find(
+                (page) => page.id === newParentId,
+              );
+
+              setPageSettings((prev) => ({
+                ...prev,
+                parentId: newParentId,
+              }));
+
+              setCurrentParentPage(selectedParent || null);
+              setParentPageOptions((prev) =>
+                prev.filter((page) => page.id !== newParentId),
+              );
+            }}
+          >
+            <option value="">Select New Parent</option>
+            {parentPageOptions.map((page) => (
+              <option key={page.id} value={page.id}>
+                {page.title}
+              </option>
+            ))}
+          </select>
+          <small className={styles.hint}>
+            Select another parent page for this child page
+          </small>
         </div>
 
         <div className={styles.sidebarCard}>

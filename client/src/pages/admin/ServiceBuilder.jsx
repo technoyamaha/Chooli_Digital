@@ -254,12 +254,16 @@ const SubServiceBuilder = () => {
   const [manualSections, setManualSections] = useState([]);
   const [manualImagePreviews, setManualImagePreviews] = useState({});
 
+  const [parentPageOptions, setParentPageOptions] = useState([]);
+
+  const [currentParentPage, setCurrentParentPage] = useState(null);
   // Page Model Settings
   const [pageSettings, setPageSettings] = useState({
     status: "draft",
     menuLocation: "none",
     metaTitle: "",
     metaDescription: "",
+    parentId: "",
   });
 
   // <---- EDITOR IMAGE HANDLING ---->
@@ -327,7 +331,7 @@ const SubServiceBuilder = () => {
   const fetchSubServiceChildPage = async () => {
     try {
       const res = await serviceChildPageService.getServicePage(slug);
-      const sections = res.data.data;
+      const sections = res.data?.data || [];
 
       const hero = sections.find((s) => s.section_key === "hero_section");
 
@@ -388,7 +392,6 @@ const SubServiceBuilder = () => {
           })),
         );
       }
-
       // MANUAL SECTION
       const customManualSections = sections
         .filter((s) => s.section_key.startsWith("manual_section_"))
@@ -425,7 +428,6 @@ const SubServiceBuilder = () => {
       const benefits = sections.find(
         (s) => s.section_key === "benefits_section",
       );
-
       if (benefits) {
         const fields = {};
         const tempCards = {};
@@ -458,10 +460,8 @@ const SubServiceBuilder = () => {
           })),
         );
       }
-
       //   Section 6 = CTA Section
       const cta = sections.find((s) => s.section_key === "cta_section");
-
       if (cta) {
         const fields = {};
         cta.fields.forEach((f) => {
@@ -469,24 +469,29 @@ const SubServiceBuilder = () => {
         });
         setCtaSection((prev) => ({ ...prev, ...fields }));
       }
-
-     
-
       const pageRes = await pageService.getAllPages({
         page: 1,
         limit: 1,
         slug,
       });
-
       const page = pageRes.pages?.[0];
 
       if (page) {
         setPageId(page.id);
+
+        const parentOptionsRes = await pageService.getParentPageOptions(
+          page.id,
+        );
+
+        setParentPageOptions(parentOptionsRes?.pages || []);
+        setCurrentParentPage(parentOptionsRes?.currentParent || null);
+
         setPageSettings({
           status: page.status || "draft",
           menuLocation: page.menuLocation || "none",
           metaTitle: page.metaTitle || "",
           metaDescription: page.metaDescription || "",
+          parentId: page.parentId || parentOptionsRes?.currentParentId || "",
         });
       }
     } catch (error) {
@@ -555,7 +560,7 @@ const SubServiceBuilder = () => {
         );
       });
 
-      const payload = {    
+      const payload = {
         hero_section: {
           section_title: heroSection.section_title || "",
         },
@@ -613,6 +618,7 @@ const SubServiceBuilder = () => {
           menuLocation: pageSettings.menuLocation,
           metaTitle: pageSettings.metaTitle,
           metaDescription: pageSettings.metaDescription,
+          parentId: pageSettings.parentId || null,
         });
       }
       setAlert({
@@ -1481,6 +1487,52 @@ const SubServiceBuilder = () => {
               Choose where this page link should appear
             </small>
           </div>
+        </div>
+
+        <div className={styles.formGroup}>
+          <label>Current Parent</label>
+          <input
+            type="text"
+            value={currentParentPage?.title || "No Parent Assigned"}
+            readOnly
+          />
+        </div>
+
+        <div className={styles.formGroup}>
+          <label>Change Parent Page</label>
+          <select
+            value=""
+            onChange={(e) => {
+              const newParentId = e.target.value ? Number(e.target.value) : "";
+
+              if (!newParentId) return;
+
+              const selectedParent = parentPageOptions.find(
+                (page) => page.id === newParentId,
+              );
+
+              setPageSettings((prev) => ({
+                ...prev,
+                parentId: newParentId,
+              }));
+
+              setCurrentParentPage(selectedParent || null);
+              setParentPageOptions((prev) =>
+                prev.filter((page) => page.id !== newParentId),
+              );
+            }}
+          >
+            <option value="">Select New Parent</option>
+            {parentPageOptions.map((page) => (
+              <option key={page.id} value={page.id}>
+                {page.title}
+              </option>
+            ))}
+          </select>
+
+          <small className={styles.hint}>
+            Select another parent page for this child page
+          </small>
         </div>
 
         <div className={styles.sidebarCard}>

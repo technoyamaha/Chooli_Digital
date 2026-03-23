@@ -564,7 +564,7 @@ const reorderPages = async (req, res, next) => {
   }
 };
 
-// Admin- Side 
+// Admin- Side Pages List
 const getAllPagesAdmin = async (req, res, next) => {
   try {
     const {
@@ -622,6 +622,61 @@ const getAllPagesAdmin = async (req, res, next) => {
   }
 };
 
+const getAvailableParentPages = async (req, res, next) => {
+  try {
+    const { id } = req.params;
+
+    const currentPage = await Page.findByPk(id, {
+      attributes: ["id", "title", "slug", "parentId", "pageType", "template"],
+    });
+
+    if (!currentPage) {
+      return res.status(404).json({
+        error: "Not Found",
+        message: "Page not found",
+      });
+    }
+
+    const excludedIds = [currentPage.id];
+
+    if (currentPage.parentId) {
+      excludedIds.push(currentPage.parentId);
+    }
+
+    const parentPages = await Page.findAll({
+      where: {
+        id: {
+          [Op.notIn]: excludedIds,
+        },
+        [Op.or]: [
+          { pageType: "none" },
+          { pageType: null },
+          { pageType: "parent" }, // keep this only if you also want old parent pages
+        ],
+      },
+      attributes: ["id", "title", "slug", "pageType", "template", "parentId"],
+      order: [["title", "ASC"]],
+      raw: true,
+    });
+
+    const currentParent = currentPage.parentId
+      ? await Page.findByPk(currentPage.parentId, {
+          attributes: ["id", "title", "slug"],
+          raw: true,
+        })
+      : null;
+
+    return res.status(200).json({
+      success: true,
+      currentParentId: currentPage.parentId || null,
+      currentParent,
+      pages: parentPages,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
 module.exports = {
   getAllPages,
   getPageById,
@@ -631,4 +686,5 @@ module.exports = {
   deletePage,
   reorderPages,
   getAllPagesAdmin,
+  getAvailableParentPages
 };
