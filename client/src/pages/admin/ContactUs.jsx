@@ -102,9 +102,12 @@ const ContactUs = () => {
     menuLocation: "none",
     metaTitle: "",
     metaDescription: "",
+    parentId: "",
   });
 
   const [pageId, setPageId] = useState(null);
+  const [parentPageOptions, setParentPageOptions] = useState([]);
+  const [currentParentPage, setCurrentParentPage] = useState(null);
 
   // Section 1st Message Section
   const [messageSection, setMessageSection] = useState({
@@ -148,16 +151,25 @@ const ContactUs = () => {
         }),
       ]);
 
-      const sections = res.data.data;
+      const sections = res.data?.data || [];
       const page = pageRes.pages?.[0];
 
       if (page) {
         setPageId(page.id);
+
+        const parentOptionsRes = await pageService.getParentPageOptions(
+          page.id,
+        );
+
+        setParentPageOptions(parentOptionsRes?.pages || []);
+        setCurrentParentPage(parentOptionsRes?.currentParent || null);
+
         setPageSettings({
           status: page.status || "draft",
           menuLocation: page.menuLocation || "none",
           metaTitle: page.metaTitle || "",
           metaDescription: page.metaDescription || "",
+          parentId: page.parentId ?? parentOptionsRes?.currentParentId ?? "",
         });
       }
 
@@ -238,8 +250,11 @@ const ContactUs = () => {
           menuLocation: pageSettings.menuLocation,
           metaTitle: pageSettings.metaTitle,
           metaDescription: pageSettings.metaDescription,
+          parentId: pageSettings.parentId || null,
         });
       }
+
+      await fetchContactPage();
 
       setAlert({
         show: true,
@@ -257,6 +272,10 @@ const ContactUs = () => {
       setLoading(false);
     }
   };
+
+  const filteredParentOptions = parentPageOptions.filter(
+    (page) => page.id !== Number(currentParentPage?.id || 0),
+  );
 
   return (
     <div className={styles.container}>
@@ -433,6 +452,42 @@ const ContactUs = () => {
                 Choose where this page link should appear
               </small>
             </div>
+          </div>
+
+          <div className={styles.formGroup}>
+            <label>Current Parent</label>
+            <input
+              type="text"
+              value={currentParentPage?.title || "No Parent Assigned"}
+              readOnly
+            />
+          </div>
+
+          <div className={styles.formGroup}>
+            <label>Change Parent Page</label>
+            <select
+              value={pageSettings.parentId || ""}
+              onChange={(e) => {
+                const newParentId = e.target.value
+                  ? Number(e.target.value)
+                  : "";
+
+                setPageSettings((prev) => ({
+                  ...prev,
+                  parentId: newParentId,
+                }));
+              }}
+            >
+              <option value="">Select New Parent</option>
+              {filteredParentOptions.map((page) => (
+                <option key={page.id} value={page.id}>
+                  {page.title}
+                </option>
+              ))}
+            </select>
+            <small className={styles.hint}>
+              Select another parent page for this child page
+            </small>
           </div>
 
           <div className={styles.sidebarCard}>
