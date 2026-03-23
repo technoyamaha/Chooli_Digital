@@ -6,6 +6,24 @@ const { Op } = require("sequelize");
 const ALLOWED_TEMPLATES = ["normal", "service"];
 const ALLOWED_PAGE_TYPES = ["none", "parent", "child"];
 
+// Helper
+const normalizePagePriorities = async (transaction) => {
+  const pages = await Page.findAll({
+    order: [
+      ["priority", "ASC"],
+      ["createdAt", "ASC"],
+      ["id", "ASC"],
+    ],
+    transaction,
+  });
+
+  for (let i = 0; i < pages.length; i++) {
+    await pages[i].update({ priority: i + 1 }, { transaction });
+  }
+};
+
+// END OF Helper
+
 const getAllPages = async (req, res, next) => {
   try {
     const { status, template, pageType, slug } = req.query;
@@ -563,17 +581,7 @@ const deletePage = async (req, res, next) => {
 
     await page.destroy({ transaction });
 
-    const remainingPages = await Page.findAll({
-      order: [
-        ["priority", "ASC"],
-        ["createdAt", "ASC"],
-      ],
-      transaction,
-    });
-
-    for (let i = 0; i < remainingPages.length; i++) {
-      await remainingPages[i].update({ priority: i + 1 }, { transaction });
-    }
+    await normalizePagePriorities(transaction);
 
     await transaction.commit();
 
@@ -587,9 +595,8 @@ const deletePage = async (req, res, next) => {
   }
 };
 
-
 // Sourav
-const reorderPages = async (req, res, next) => {
+const reorderPagesOLD = async (req, res, next) => {
   try {
     const { pages } = req.body;
 
@@ -624,6 +631,52 @@ const reorderPages = async (req, res, next) => {
   }
 };
 
+const reorderPages = async (req, res, next) => {
+  const transaction = await Page.sequelize.transaction();
+
+  try {
+    const { pages } = req.body;
+
+    if (!Array.isArray(pages) || pages.length === 0) {
+      await transaction.rollback();
+      return res.status(400).json({
+        error: "Validation Error",
+        message: "Pages array is required",
+      });
+    }
+
+    for (const item of pages) {
+      if (!item.id || typeof item.priority !== "number") {
+        await transaction.rollback();
+        return res.status(400).json({
+          error: "Validation Error",
+          message: "Each page must include id and numeric priority",
+        });
+      }
+    }
+
+    await Promise.all(
+      pages.map((item) =>
+        Page.update(
+          { priority: item.priority },
+          { where: { id: item.id }, transaction },
+        ),
+      ),
+    );
+
+    await normalizePagePriorities(transaction);
+
+    await transaction.commit();
+
+    return res.json({
+      success: true,
+      message: "Page priorities updated successfully",
+    });
+  } catch (error) {
+    await transaction.rollback();
+    next(error);
+  }
+};
 // Admin- Side Pages List
 const getAllPagesAdmin = async (req, res, next) => {
   try {

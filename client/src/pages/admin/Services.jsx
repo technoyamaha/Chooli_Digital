@@ -99,7 +99,7 @@ const Services = () => {
     show: false,
     type: "success",
     message: "",
-  }); 
+  });
 
   // 1st section Title
   const [hero, setHero] = useState({
@@ -168,8 +168,11 @@ const Services = () => {
     menuLocation: "none",
     metaTitle: "",
     metaDescription: "",
+    parentId: "",
   });
   const [pageId, setPageId] = useState(null);
+  const [parentPageOptions, setParentPageOptions] = useState([]);
+  const [currentParentPage, setCurrentParentPage] = useState(null);
 
   // <---- EDITOR IMAGE HANDLING ---->
   const subDescriptionRef = useRef(null);
@@ -266,20 +269,29 @@ const Services = () => {
         pageService.getAllPages({
           page: 1,
           limit: 1,
-          slug: "services",
+          slug: "seo",
         }),
       ]);
 
-      const sections = builderRes.data.data;
+      const sections = builderRes.data?.data || [];
       const page = pageRes.pages?.[0];
 
       if (page) {
         setPageId(page.id);
+
+        const parentOptionsRes = await pageService.getParentPageOptions(
+          page.id,
+        );
+
+        setParentPageOptions(parentOptionsRes?.pages || []);
+        setCurrentParentPage(parentOptionsRes?.currentParent || null);
+
         setPageSettings({
           status: page.status || "draft",
           menuLocation: page.menuLocation || "none",
           metaTitle: page.metaTitle || "",
           metaDescription: page.metaDescription || "",
+          parentId: page.parentId ?? parentOptionsRes?.currentParentId ?? "",
         });
       }
 
@@ -472,22 +484,24 @@ const Services = () => {
       };
 
       await servicesPageService.saveServicesPage(payload);
+
       if (pageId) {
         await pageService.updatePage(pageId, {
           status: pageSettings.status,
           menuLocation: pageSettings.menuLocation,
           metaTitle: pageSettings.metaTitle,
           metaDescription: pageSettings.metaDescription,
+          parentId: pageSettings.parentId || null,
         });
       }
+
+      await fetchServicesPage();
 
       setAlert({
         show: true,
         type: "success",
         message: "Services Page Saved!",
       });
-
-      // alert("Services Page Saved!");
     } catch (error) {
       console.error("Save failed:", error);
 
@@ -522,6 +536,11 @@ const Services = () => {
     setTabs(updated);
   };
 
+  // derived values for setting the parent option's
+  const filteredParentOptions = parentPageOptions.filter(
+    (page) => page.id !== Number(currentParentPage?.id || 0),
+  );
+
   return (
     <div className={styles.container}>
       <div className={styles.header}>
@@ -543,7 +562,7 @@ const Services = () => {
       )}
 
       <div className={styles.pageLayout}>
-        <div className={styles.mainContent}>         
+        <div className={styles.mainContent}>
           {/* SECTION 1 */}
           <div className={styles.sectionCard}>
             <h3>Section 1 — Hero Title</h3>
@@ -1369,6 +1388,43 @@ const Services = () => {
                 Choose where this page link should appear
               </small>
             </div>
+          </div>
+
+          <div className={styles.formGroup}>
+            <label>Current Parent</label>
+            <input
+              type="text"
+              value={currentParentPage?.title || "No Parent Assigned"}
+              readOnly
+            />
+          </div>
+
+          <div className={styles.formGroup}>
+            <label>Change Parent Page</label>
+            <select
+              value={pageSettings.parentId || ""}
+              onChange={(e) => {
+                const newParentId = e.target.value
+                  ? Number(e.target.value)
+                  : "";
+
+                setPageSettings((prev) => ({
+                  ...prev,
+                  parentId: newParentId,
+                }));
+              }}
+            >
+              <option value="">Select New Parent</option>
+              {filteredParentOptions.map((page) => (
+                <option key={page.id} value={page.id}>
+                  {page.title}
+                </option>
+              ))}
+            </select>
+
+            <small className={styles.hint}>
+              Select another parent page for this child page
+            </small>
           </div>
 
           <div className={styles.sidebarCard}>

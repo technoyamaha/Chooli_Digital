@@ -166,21 +166,31 @@ const PageList = () => {
       setError("");
       setSuccess("");
 
-      const sortedPages = [...pages].sort((a, b) => a.priority - b.priority);
-      const movedPage = sortedPages.find((page) => page.id === pageId);
+      const allPagesRes = await pageService.getAllPagesAdmin({
+        page: 1,
+        limit: 1000,
+      });
+
+      const allPages = [...(allPagesRes.pages || [])].sort((a, b) => {
+        if (a.priority !== b.priority) return a.priority - b.priority;
+        return new Date(a.createdAt) - new Date(b.createdAt);
+      });
+
+      const movedPage = allPages.find((page) => page.id === pageId);
 
       if (!movedPage) {
         setError("Page not found");
         return;
       }
 
-      const remainingPages = sortedPages.filter((page) => page.id !== pageId);
+      const remainingPages = allPages.filter((page) => page.id !== pageId);
 
       let insertIndex = newPriority - 1;
 
       if (insertIndex < 0) insertIndex = 0;
-      if (insertIndex > remainingPages.length)
+      if (insertIndex > remainingPages.length) {
         insertIndex = remainingPages.length;
+      }
 
       remainingPages.splice(insertIndex, 0, movedPage);
 
@@ -192,7 +202,17 @@ const PageList = () => {
       await pageService.reorderPages(reorderedPayload);
 
       setSuccess("Page priorities updated successfully");
-      fetchPages();
+
+      const nextTotalPages = Math.max(
+        1,
+        Math.ceil(reorderedPayload.length / 10),
+      );
+
+      if (currentPage > nextTotalPages) {
+        setCurrentPage(nextTotalPages);
+      } else {
+        await fetchPages();
+      }
     } catch (err) {
       setError(err.response?.data?.message || "Failed to update priority");
     }
@@ -202,10 +222,19 @@ const PageList = () => {
   const handleDeleteConfirm = async () => {
     try {
       setDeleting(true);
+
       await pageService.deletePage(deleteModal.pageId);
+
       setSuccess("Page deleted successfully");
       setDeleteModal({ isOpen: false, pageId: null, pageTitle: "" });
-      fetchPages();
+
+      const remainingRowsOnCurrentPage = pages.length - 1;
+
+      if (remainingRowsOnCurrentPage === 0 && currentPage > 1) {
+        setCurrentPage((prev) => prev - 1);
+      } else {
+        await fetchPages();
+      }
     } catch (err) {
       setError(err.response?.data?.message || "Failed to delete page");
       setDeleteModal({ isOpen: false, pageId: null, pageTitle: "" });
