@@ -34,9 +34,8 @@ const PageList = () => {
 
   const [pageOptions, setPageOptions] = useState([]);
 
-  // Drag & drop States
-  const [draggedPageId, setDraggedPageId] = useState(null);
-  const [reordering, setReordering] = useState(false);
+  // States for the priority
+  const [priorityEdits, setPriorityEdits] = useState({});
 
   useEffect(() => {
     fetchPages();
@@ -70,8 +69,15 @@ const PageList = () => {
       }
 
       const data = await pageService.getAllPagesAdmin(params);
-      setPages(data.pages || []);
+      const fetchedPages = data.pages || [];
+      setPages(fetchedPages);
       setTotalPages(data.totalPages || 1);
+
+      const priorityMap = {};
+      fetchedPages.forEach((page) => {
+        priorityMap[page.id] = page.priority ?? "";
+      });
+      setPriorityEdits(priorityMap);
     } catch (err) {
       setError(err.response?.data?.message || "Failed to fetch pages");
     } finally {
@@ -140,6 +146,58 @@ const PageList = () => {
     });
   };
 
+  // helper's for the priority
+  const handlePriorityChange = (pageId, value) => {
+    setPriorityEdits((prev) => ({
+      ...prev,
+      [pageId]: value,
+    }));
+  };
+
+  const handlePrioritySave = async (pageId) => {
+    try {
+      const newPriority = Number(priorityEdits[pageId]);
+
+      if (!Number.isInteger(newPriority) || newPriority < 1) {
+        setError("Priority must be a positive number");
+        return;
+      }
+
+      setError("");
+      setSuccess("");
+
+      const sortedPages = [...pages].sort((a, b) => a.priority - b.priority);
+      const movedPage = sortedPages.find((page) => page.id === pageId);
+
+      if (!movedPage) {
+        setError("Page not found");
+        return;
+      }
+
+      const remainingPages = sortedPages.filter((page) => page.id !== pageId);
+
+      let insertIndex = newPriority - 1;
+
+      if (insertIndex < 0) insertIndex = 0;
+      if (insertIndex > remainingPages.length)
+        insertIndex = remainingPages.length;
+
+      remainingPages.splice(insertIndex, 0, movedPage);
+
+      const reorderedPayload = remainingPages.map((page, index) => ({
+        id: page.id,
+        priority: index + 1,
+      }));
+
+      await pageService.reorderPages(reorderedPayload);
+
+      setSuccess("Page priorities updated successfully");
+      fetchPages();
+    } catch (err) {
+      setError(err.response?.data?.message || "Failed to update priority");
+    }
+  };
+
   // helper's Method
   const handleDeleteConfirm = async () => {
     try {
@@ -178,40 +236,6 @@ const PageList = () => {
     });
   };
 
-  const getServicesParentPage = async () => {
-    const data = await pageService.getAllPages({
-      page: 1,
-      limit: 100,
-      slug: "seo",
-    });
-
-    return (
-      (data.pages || []).find(
-        (page) => page.template === "service" && page.pageType === "parent",
-      ) || null
-    );
-  };
-
-  const savePagePriorities = async (updatedPages) => {
-    try {
-      setReordering(true);
-
-      const payload = updatedPages.map((page, index) => ({
-        id: page.id,
-        priority: index + 1,
-      }));
-
-      await pageService.reorderPages(payload);
-      setSuccess("Page order updated successfully");
-      fetchPages();
-    } catch (err) {
-      setError(err.response?.data?.message || "Failed to update page order");
-      fetchPages();
-    } finally {
-      setReordering(false);
-    }
-  };
-
   const handleCreatePage = async () => {
     if (!createModal.title.trim()) {
       setError("Please enter a page title");
@@ -222,8 +246,6 @@ const PageList = () => {
       setCreateModal((prev) => ({ ...prev, creating: true }));
       setError("");
       setSuccess("");
-
-      // let slug = generateSlug(createModal.title);
 
       let slug = generateSlug(createModal.title);
 
@@ -236,33 +258,15 @@ const PageList = () => {
         slug = "web-dev";
       }
 
-      //   OLD   =========================================================
-      // let template = "normal";
-      // let pageType = "none";
-      // let parentId = null;
-
-      // if (createModal.layout === "service") {
-      //   template = "service";
-
-      //   if (createModal.pageSlug) {
-      //     pageType = "Child";
-      //     parentId = createModal.pageSlug;
-      //   } else {
-      //     pageType = "Parent";
-      //     parentId = null;
-      //   }
-      // }
-
-      // NEW LOGIC  ===============================
       let template = createModal.layout === "service" ? "service" : "normal";
       let pageType = "none";
       let parentId = null;
 
       if (createModal.pageSlug) {
-        parentId = createModal.pageSlug;
+        parentId = Number(createModal.pageSlug);
         pageType = "child";
       } else {
-        pageType = "parent";
+        pageType = "none";
       }
 
       const createdPage = await pageService.createPage({
@@ -279,16 +283,11 @@ const PageList = () => {
       });
 
       handleCreateModalClose();
-      fetchPages();
+      await fetchPages();
 
       // Open respective editor/builder route immediately after create
       const newPage =
         createdPage?.page || createdPage?.data?.page || createdPage;
-
-      // if (template === "service") {
-      //   navigate(`/admin/services/${slug}`);
-      //   return;
-      // }
 
       if (slug === "seo") {
         navigate("/admin/seo");
@@ -323,11 +322,6 @@ const PageList = () => {
       });
 
       const matchedPage = pageListRes.pages?.[0];
-
-      // if (matchedPage?.template === "service") {
-      //   navigate(`/admin/services/${matchedPage.slug}`);
-      //   return;
-      // }
 
       if (matchedPage?.slug === "contact") {
         navigate("/admin/contact");
@@ -365,37 +359,6 @@ const PageList = () => {
       </div>
     );
   }
-
-  // Drah & Drop Helper Method's :
-  const handleDragStart = (pageId) => {
-    setDraggedPageId(pageId);
-  };
-
-  const handleDragOver = (e) => {
-    e.preventDefault();
-  };
-
-  const handleDrop = async (targetPageId) => {
-    if (!draggedPageId || draggedPageId === targetPageId) return;
-
-    const updatedPages = [...pages];
-    const draggedIndex = updatedPages.findIndex((p) => p.id === draggedPageId);
-    const targetIndex = updatedPages.findIndex((p) => p.id === targetPageId);
-
-    if (draggedIndex === -1 || targetIndex === -1) return;
-
-    const [draggedItem] = updatedPages.splice(draggedIndex, 1);
-    updatedPages.splice(targetIndex, 0, draggedItem);
-
-    setPages(updatedPages);
-    setDraggedPageId(null);
-
-    await savePagePriorities(updatedPages);
-  };
-
-  const handleDragEnd = () => {
-    setDraggedPageId(null);
-  };
 
   // Helper for not to add the delete button for the custom slug's
   const nonDeletableSlugs = ["homepage", "about-us", "contact", "seo"];
@@ -473,10 +436,6 @@ const PageList = () => {
         </div>
       ) : (
         <>
-          {reordering && (
-            <div className={styles.reorderingText}>Updating page order...</div>
-          )}
-
           <div className={styles.tableContainer}>
             <table className={styles.table}>
               <thead>
@@ -492,21 +451,32 @@ const PageList = () => {
               </thead>
               <tbody>
                 {pages.map((page, index) => (
-                  <tr
-                    key={page.id}
-                    draggable
-                    onDragStart={() => handleDragStart(page.id)}
-                    onDragOver={handleDragOver}
-                    onDrop={() => handleDrop(page.id)}
-                    onDragEnd={handleDragEnd}
-                    className={
-                      draggedPageId === page.id ? styles.draggingRow : ""
-                    }
-                  >
+                  <tr key={page.id}>
                     <td>
                       <div className={styles.priorityCell}>
-                        <span className={styles.dragHandle}>⋮⋮</span>
-                        <span>{(currentPage - 1) * 10 + index + 1}</span>
+                        <span className={styles.priorityBadge}>
+                          #{page.priority}
+                        </span>
+
+                        <div className={styles.priorityEditor}>
+                          <input
+                            type="number"
+                            min="1"
+                            value={priorityEdits[page.id] ?? ""}
+                            onChange={(e) =>
+                              handlePriorityChange(page.id, e.target.value)
+                            }
+                            className={styles.priorityInput}
+                          />
+                          <button
+                            type="button"
+                            className={styles.prioritySaveBtn}
+                            onClick={() => handlePrioritySave(page.id)}
+                            title="Update priority"
+                          >
+                            Save
+                          </button>
+                        </div>
                       </div>
                     </td>
 
@@ -615,31 +585,6 @@ const PageList = () => {
               <option value="service">Service Layout</option>
             </select>
           </div>
-
-          {/* {createModal.layout === "service" && (
-            <div className={styles.createField}>
-              <label htmlFor="pageSlug">Pages</label>
-              <select
-                id="pageSlug"
-                value={createModal.pageSlug}
-                onChange={(e) =>
-                  setCreateModal((prev) => ({
-                    ...prev,
-                    pageSlug: e.target.value,
-                  }))
-                }
-                className={styles.createSelect}
-              >
-                <option value="">Select Page</option>
-                {pageOptions.map((page) => (
-                  <option key={page.id} value={page.slug}>
-                    {page.title}
-                  </option>
-                ))}
-              </select>
-            </div>
-          )} */}
-
           <div className={styles.createField}>
             <label htmlFor="pageSlug">Parent Page</label>
             <select
@@ -654,16 +599,10 @@ const PageList = () => {
               className={styles.createSelect}
             >
               <option value="">No Parent</option>
-              {/* {pageOptions.map((page) => (
-                <option key={page.id} value={page.slug}>
-                  {page.title}
-                </option>
-              ))} */}
-              {/* NEW=============== */}
               {pageOptions
                 .filter((page) => !page.parentId)
                 .map((page) => (
-                  <option key={page.id} value={page.slug}>
+                  <option key={page.id} value={page.id}>
                     {page.title}
                   </option>
                 ))}
@@ -686,17 +625,6 @@ const PageList = () => {
               placeholder="Enter page title"
             />
           </div>
-
-          {/* OLD============ */}
-          {/* <div className={styles.createHintBox}>
-            {createModal.layout === "default"
-              ? "This will create a normal page."
-              : "Select a page if you want to link it under Services, otherwise it will be created as a parent service page."}
-          </div> */}
-          {/* ===================== */}
-
-          {/* NEW ================= */}
-
           <div className={styles.createHintBox}>
             {createModal.layout === "default"
               ? "This will create a normal page. You can also optionally assign a parent page."

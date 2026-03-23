@@ -286,6 +286,7 @@ const updatePage = async (req, res, next) => {
       template,
       pageType,
       parentId,
+      priority,
       metaTitle,
       metaDescription,
     } = req.body;
@@ -333,6 +334,16 @@ const updatePage = async (req, res, next) => {
       return res.status(400).json({
         error: "Validation Error",
         message: "Invalid page type selected",
+      });
+    }
+
+    if (
+      priority !== undefined &&
+      (!Number.isInteger(Number(priority)) || Number(priority) < 1)
+    ) {
+      return res.status(400).json({
+        error: "Validation Error",
+        message: "Priority must be a positive number",
       });
     }
 
@@ -447,6 +458,11 @@ const updatePage = async (req, res, next) => {
       fieldsToUpdate.push("parentId");
     }
 
+    if (priority !== undefined && Number(priority) !== Number(page.priority)) {
+      updateData.priority = Number(priority);
+      fieldsToUpdate.push("priority");
+    }
+
     if (metaTitle !== undefined && metaTitle !== page.metaTitle) {
       updateData.metaTitle = metaTitle;
       fieldsToUpdate.push("metaTitle");
@@ -505,7 +521,7 @@ const updatePage = async (req, res, next) => {
   }
 };
 
-const deletePage = async (req, res, next) => {
+const deletePageOLD = async (req, res, next) => {
   try {
     const { id } = req.params;
 
@@ -527,6 +543,50 @@ const deletePage = async (req, res, next) => {
     next(error);
   }
 };
+
+// Sourav NEW
+const deletePage = async (req, res, next) => {
+  const transaction = await Page.sequelize.transaction();
+
+  try {
+    const { id } = req.params;
+
+    const page = await Page.findByPk(id, { transaction });
+
+    if (!page) {
+      await transaction.rollback();
+      return res.status(404).json({
+        error: "Not Found",
+        message: "Page not found",
+      });
+    }
+
+    await page.destroy({ transaction });
+
+    const remainingPages = await Page.findAll({
+      order: [
+        ["priority", "ASC"],
+        ["createdAt", "ASC"],
+      ],
+      transaction,
+    });
+
+    for (let i = 0; i < remainingPages.length; i++) {
+      await remainingPages[i].update({ priority: i + 1 }, { transaction });
+    }
+
+    await transaction.commit();
+
+    return res.json({
+      success: true,
+      message: "Page deleted successfully",
+    });
+  } catch (error) {
+    await transaction.rollback();
+    next(error);
+  }
+};
+
 
 // Sourav
 const reorderPages = async (req, res, next) => {
@@ -686,5 +746,5 @@ module.exports = {
   deletePage,
   reorderPages,
   getAllPagesAdmin,
-  getAvailableParentPages
+  getAvailableParentPages,
 };
