@@ -84,10 +84,12 @@ const ContactForm = ({ title, description, phone, onSubmit }) => {
       })
       setSubmitStatus('success')
       setSubmitMessage('Thank you for your message! We will get back to you soon.')
+      setTimeout(() => setSubmitStatus(null), 4000)
     } catch (error) {
       // Error - maintain form data and show error message
       setSubmitStatus('error')
       setSubmitMessage(error.message || 'Failed to send message. Please try again.')
+      setTimeout(() => setSubmitStatus(null), 4000)
     } finally {
       setIsSubmitting(false)
     }
@@ -127,14 +129,6 @@ const ContactForm = ({ title, description, phone, onSubmit }) => {
           </div>
 
           <div className="form-main-ryt">
-            {submitStatus && (
-              <Alert
-                type={submitStatus}
-                message={submitMessage}
-                onClose={() => setSubmitStatus(null)}
-              />
-            )}
-
             <form className="contact-from-main" onSubmit={handleSubmit}>
               <div className="form-group">
                 <img src={getAssetPath('/images/user.svg')} alt="icon" />
@@ -179,6 +173,21 @@ const ContactForm = ({ title, description, phone, onSubmit }) => {
                 />
                 {errors.message && <span className="error-message">{errors.message}</span>}
               </div>
+
+              {submitStatus && (
+                <div style={{
+                  padding: '10px 14px',
+                  borderRadius: '6px',
+                  marginBottom: '12px',
+                  fontSize: '14px',
+                  fontWeight: '500',
+                  background: submitStatus === 'success' ? '#ecfdf5' : '#fef2f2',
+                  color: submitStatus === 'success' ? '#065f46' : '#7f1d1d',
+                  borderLeft: `4px solid ${submitStatus === 'success' ? '#22c55e' : '#ef4444'}`
+                }}>
+                  {submitMessage}
+                </div>
+              )}
 
               <div className="form-group-btn">
                 <button
