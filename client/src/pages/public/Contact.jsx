@@ -67,12 +67,15 @@ function Contact() {
       if (response.data.success) {
         setSubmitMessage('Thank you for your message! We will get back to you soon.');
         setFormData({ name: '', email: '', message: '' });
+        setTimeout(() => setSubmitMessage(''), 4000);
       } else {
         setSubmitMessage('Sorry, there was an error submitting your message. Please try again.');
+        setTimeout(() => setSubmitMessage(''), 4000);
       }
     } catch (error) {
       console.error('Contact form error:', error);
       setSubmitMessage('Sorry, there was an error submitting your message. Please try again.');
+      setTimeout(() => setSubmitMessage(''), 4000);
     } finally {
       setIsSubmitting(false);
     }
@@ -171,7 +174,16 @@ function Contact() {
               </div>
               
               {submitMessage && (
-                <div className="form-message" style={{ marginBottom: '15px', color: submitMessage.includes('error') ? '#dc3545' : '#28a745' }}>
+                <div style={{
+                  padding: '10px 14px',
+                  borderRadius: '6px',
+                  marginBottom: '12px',
+                  fontSize: '14px',
+                  fontWeight: '500',
+                  background: submitMessage.includes('error') ? '#fef2f2' : '#ecfdf5',
+                  color: submitMessage.includes('error') ? '#7f1d1d' : '#065f46',
+                  borderLeft: `4px solid ${submitMessage.includes('error') ? '#ef4444' : '#22c55e'}`
+                }}>
                   {submitMessage}
                 </div>
               )}
