@@ -16,8 +16,8 @@ const GivingBack = () => {
 
   useEffect(() => {
     if (pageData) {
-      const bannerSection = pageData.find(s => s.section_key === 'page_banner');
-      const pageTitle = getFieldValue(bannerSection, 'page_title') || 'Giving Back';
+      const heroSection = pageData.find(s => s.section_key === 'giving_back_hero_section');
+      const pageTitle = getFieldValue(heroSection, 'page_title') || 'Giving Back';
       if (setBannerTitle) setBannerTitle(pageTitle);
     }
   }, [pageData, setBannerTitle]);
@@ -25,7 +25,7 @@ const GivingBack = () => {
   const fetchPageData = async () => {
     try {
       setLoading(true);
-      const response = await api.get('/services/giving-back');
+      const response = await api.get('/giving-back-page');
       setPageData(response.data.data);
     } catch (err) {
       console.error('Error fetching giving back page data:', err);
@@ -57,11 +57,13 @@ const GivingBack = () => {
 
   if (loading) return <Loading />;
 
-  // If no API data, show default content
-  const section2 = pageData?.find(s => s.section_key === 'section_2');
-  const section3 = pageData?.find(s => s.section_key === 'section_3');
-  const section4 = pageData?.find(s => s.section_key === 'section_4');
-  const section5 = pageData?.find(s => s.section_key === 'section_5');
+  const heroSection = pageData?.find(s => s.section_key === 'giving_back_hero_section');
+  const whySection = pageData?.find(s => s.section_key === 'giving_back_why_section');
+
+  const pageTitle = getFieldValue(heroSection, 'page_title') || '<h2><span style="color: rgb(240, 112, 39);">Giving Back </span>To The Community</h2>';
+  const sectionImage = getImageUrl(getFieldValue(whySection, 'section_image'));
+  const whyTitle = getFieldValue(whySection, 'section_title') || '<h2>Why We Do <span style="color: rgb(240, 112, 39);">What We Do</span></h2>';
+  const whyDesc = getFieldValue(whySection, 'section_description') || '<p>Doing Digital Marketing in Louisville Differently to Help Everyone Else To Help Create The Kind Of World We Want To Live In</p>';
 
   return (
     <>
@@ -83,12 +85,7 @@ const GivingBack = () => {
 <section className="bussiness-block define_float ppc-digital-section giving-back-section ">
     <div className="container">
         <div className="heading-wrapper text-center">
-            <div className="sub-h2">
-               <h2>
-                <span style={{ color: "rgb(240, 112, 39)" }}>
-                  Giving Back </span> To The Community
-              </h2>
-            </div>
+            <div className="sub-h2" dangerouslySetInnerHTML={{ __html: pageTitle }} />
         </div>
     </div>
     <div className="botm-aset-col">
@@ -96,19 +93,12 @@ const GivingBack = () => {
       <div className="container">
         <div className="business-inner-grid ppc-inner-grid giving-bck-inner-grid">
             <div className="left-img-col-td image-wrapper">
-             <img src="https://choolidigitalmarketing.com/backend/uploads/seo-service-img-1773413946302-531649044.png" alt="icon" />
-              
+              <img src={sectionImage} alt="icon" />
             </div>
             <div className="ryt-content-td">
-                <div className="sub-h2">
-                  <h2> Why We Do  <span style={{ color: "rgb(240, 112, 39)" }}> What We Do
-                    </span> 
-                </h2>
-                </div>
+                <div className="sub-h2" dangerouslySetInnerHTML={{ __html: whyTitle }} />
                 <div className="disp-blk">
-                    <p className="disc">
-                       Doing Digital Marketing in Louisville Differently to Help Everyone Else To Help Create The Kind Of World We Want To Live In
-                    </p>
+                    <div className="disc" dangerouslySetInnerHTML={{ __html: whyDesc }} />
                 </div>
             </div>
         </div>
