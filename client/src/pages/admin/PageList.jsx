@@ -100,6 +100,13 @@ const PageList = () => {
       navigate("/admin/home");
       return;
     }
+
+    // If giving-back → go to giving-back builder
+    if (page.slug === "giving-back") {
+      navigate("/admin/giving-back");
+      return;
+    }
+
     // If service page → go to service builder
     if (page.slug === "seo") {
       navigate("/admin/seo");
@@ -338,6 +345,11 @@ const PageList = () => {
         return;
       }
 
+      if (slug === "giving-back") {
+        navigate("/admin/giving-back");
+        return;
+      }
+
       if (newPage?.id) {
         navigate(`/admin/pages/edit/${newPage.id}`);
         return;
@@ -367,6 +379,11 @@ const PageList = () => {
         return;
       }
 
+      if (matchedPage?.slug === "giving-back") {
+        navigate("/admin/giving-back");
+        return;
+      }
+
       if (matchedPage?.id) {
         navigate(`/admin/pages/edit/${matchedPage.id}`);
         return;
@@ -390,7 +407,13 @@ const PageList = () => {
   }
 
   // Helper for not to add the delete button for the custom slug's
-  const nonDeletableSlugs = ["homepage", "about-us", "contact", "seo"];
+  const nonDeletableSlugs = [
+    "homepage",
+    "about-us",
+    "contact",
+    "seo",
+    "giving-back",
+  ];
   const canDeletePage = (page) => {
     return page.template === "normal" && !nonDeletableSlugs.includes(page.slug);
   };

@@ -44,6 +44,8 @@ const AboutUsBuilder = lazy(() => import('./pages/admin/AboutUs'));
 const PayPerClick = lazy(() => import('./pages/admin/PayPerClick'));
 const ContactUsBuilder = lazy(() => import('./pages/admin/ContactUs'));
 const ServiceBuilder = lazy(() => import('./pages/admin/ServiceBuilder'));
+// Sourav
+const GivingBackBuilder = lazy(() => import('./pages/admin/GivingBack'));
 
 const SlugRouter = () => {
   const { slug } = useParams();
@@ -150,6 +152,7 @@ function App() {
               <Route path="seo/:slug" element={<ServiceBuilder />} />
               <Route path="contact" element={<ContactUsBuilder />} />
               <Route path="pay-per-click" element={<PayPerClick />} />
+              <Route path="giving-back" element={<GivingBackBuilder />} />
             </Route>
 
             <Route path="*" element={<Navigate to="/" replace />} />
