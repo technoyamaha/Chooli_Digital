@@ -92,7 +92,7 @@ const GivingBack = () => {
         </div>
     </div>
     <div className="botm-aset-col">
-      <img src="/images/graphic-ast-ryt.png" alt="img" /></div>
+      <img src="/images/graphic-ast-ryt.webp" alt="img" /></div>
       <div className="container">
         <div className="business-inner-grid ppc-inner-grid giving-bck-inner-grid">
             <div className="left-img-col-td image-wrapper">
