@@ -23,7 +23,7 @@ const defaultProps = {
   ctaText: 'Get Started',
   ctaLink: '/contact',
   image: '/images/chooli/business-img.png',
-  decorativeImage: '/images/chooli/graphic-ast-ryt.png'
+  decorativeImage: '/images/graphic-ast-ryt.webp'
 }
 
 describe('BusinessSection', () => {

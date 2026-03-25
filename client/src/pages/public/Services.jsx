@@ -102,7 +102,7 @@ const Services = () => {
           </div>
         </div>
         <div className="botm-aset-col">
-          <img src="images/chooli/graphic-ast-ryt.png" alt="img" />
+          <img src="images/graphic-ast-ryt.webp" alt="img" />
         </div>
         <div className="container">
           <div className="business-inner-grid">

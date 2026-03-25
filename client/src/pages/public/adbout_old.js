@@ -61,14 +61,13 @@ function About() {
       {/* 1) When Marketing Got This Bad... */}
       <section className="bussiness-block define_float about-really-section">
         <div className="container">
-          <div className="heading-wrapper">
             <div className="sub-h2" dangerouslySetInnerHTML={{
               __html: getFieldValue(heroSection, 'about_title') || '<span class="orange"> We</span> Really <span class="orange">Are</span>'
             }} />
           </div>
         </div>
         <div className="botm-aset-col">
-          <img src="images/chooli/graphic-ast-ryt.png" alt="img" />
+          <img src="images/graphic-ast-ryt.webp" alt="img" />
         </div>
 
         {/* 2) A Message From Bigfoot */}
