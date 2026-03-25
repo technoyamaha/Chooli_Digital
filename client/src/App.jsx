@@ -1,19 +1,50 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useParams } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import ScrollToTop from './components/common/ScrollToTop';
-import { Login, Register } from './pages/auth';
-import { Home, BlogList, SinglePost, SinglePage, CategoryPosts } from './pages/public';
-import Services from './pages/public/Services';
-import ServiceDetail from './pages/public/ServiceDetail';
-import About from './pages/public/About';
-import Contact from './pages/public/Contact';
-import PPCPage from './pages/public/PPCPage';
-import GivingBack from './pages/public/GivingBack';
 import api from './services/api';
 import Loading from './components/common/Loading';
+import AdminLayout from './layouts/AdminLayout';
+import PublicLayout from './layouts/PublicLayout';
+import ProtectedRoute from './components/common/ProtectedRoute';
+import { loadTheme } from './utils/themeLoader';
+import settingService from './services/settingService';
 
-// Auto-detects if slug is a post or a page
+// Public pages - eager load critical ones
+import { Home, BlogList, SinglePost, SinglePage, CategoryPosts } from './pages/public';
+import { Login, Register } from './pages/auth';
+
+// Public pages - lazy load
+const Services = lazy(() => import('./pages/public/Services'));
+const ServiceDetail = lazy(() => import('./pages/public/ServiceDetail'));
+const About = lazy(() => import('./pages/public/About'));
+const Contact = lazy(() => import('./pages/public/Contact'));
+const PPCPage = lazy(() => import('./pages/public/PPCPage'));
+const GivingBack = lazy(() => import('./pages/public/GivingBack'));
+
+// Admin pages - all lazy loaded
+const Dashboard = lazy(() => import('./pages/admin/Dashboard'));
+const Homepage = lazy(() => import('./pages/admin/Homepage'));
+const PostList = lazy(() => import('./pages/admin/PostList'));
+const PostForm = lazy(() => import('./pages/admin/PostForm'));
+const PageList = lazy(() => import('./pages/admin/PageList'));
+const PageForm = lazy(() => import('./pages/admin/PageForm'));
+const CategoryList = lazy(() => import('./pages/admin/CategoryList'));
+const CategoryForm = lazy(() => import('./pages/admin/CategoryForm'));
+const TagList = lazy(() => import('./pages/admin/TagList'));
+const TagForm = lazy(() => import('./pages/admin/TagForm'));
+const CommentList = lazy(() => import('./pages/admin/CommentList'));
+const UserList = lazy(() => import('./pages/admin/UserList'));
+const UserForm = lazy(() => import('./pages/admin/UserForm'));
+const MediaManager = lazy(() => import('./pages/admin/MediaManager'));
+const Settings = lazy(() => import('./pages/admin/Settings'));
+const SocialSettings = lazy(() => import('./pages/admin/SocialSettings'));
+const ServicesBuilder = lazy(() => import('./pages/admin/Services'));
+const AboutUsBuilder = lazy(() => import('./pages/admin/AboutUs'));
+const PayPerClick = lazy(() => import('./pages/admin/PayPerClick'));
+const ContactUsBuilder = lazy(() => import('./pages/admin/ContactUs'));
+const ServiceBuilder = lazy(() => import('./pages/admin/ServiceBuilder'));
+
 const SlugRouter = () => {
   const { slug } = useParams();
   const [type, setType] = useState(null);
@@ -42,54 +73,19 @@ const SlugRouter = () => {
     </section>
   );
 };
-import {
-  Dashboard,
-  // sourav 
-  Homepage,
-  PostList,
-  PageList,
-  CategoryList,
-  TagList,
-  CommentList,
-  UserList,
-  MediaManager,
-  Settings,
-  SocialSettings,
-} from './pages/admin';
-import ServicesBuilder from './pages/admin/Services';
-import AboutUsBuilder from './pages/admin/AboutUs';
-
-import PayPerClick from "./pages/admin/PayPerClick";
-
-// 09-03-2026
-import ContactUsBuilder from './pages/admin/ContactUs';
-
-import ServiceBuilder from "./pages/admin/ServiceBuilder";
-import PostForm from './pages/admin/PostForm';
-import PageForm from './pages/admin/PageForm';
-import CategoryForm from './pages/admin/CategoryForm';
-import TagForm from './pages/admin/TagForm';
-import UserForm from './pages/admin/UserForm';
-import AdminLayout from './layouts/AdminLayout';
-import PublicLayout from './layouts/PublicLayout';
-import ProtectedRoute from './components/common/ProtectedRoute';
-import { loadTheme } from './utils/themeLoader';
-import settingService from './services/settingService';
 
 function App() {
   useEffect(() => {
     const initializeTheme = async () => {
-      try {       
+      try {
         const response = await settingService.getSettings();
         const activeTheme = response.settings?.activeTheme || 'default';
         await loadTheme(activeTheme);
       } catch (error) {
-        // If settings fetch fails, fall back to default theme
         console.error('Failed to fetch settings, using default theme:', error);
         await loadTheme('default');
       }
     };
-
     initializeTheme();
   }, []);
 
@@ -97,82 +93,68 @@ function App() {
     <Router basename="/">
       <AuthProvider>
         <ScrollToTop />
-        <Routes>
-          {/* Public routes with PublicLayout */}
-          <Route element={<PublicLayout />}>
-            <Route path="/" element={<Home />} />
-            <Route path="/homepage" element={<Navigate to="/" replace />} />
-            <Route path="/blog" element={<BlogList />} />
-            <Route path="/post/:slug" element={<SinglePost />} />
-            <Route path="/giving-back" element={<GivingBack />} />
-            <Route path="/page/:slug" element={<SinglePage />} />
-            <Route path="/category/:slug" element={<CategoryPosts />} />
-            {/* Clean slug route — auto-detects post or page */}
-            <Route path="/:slug" element={<SlugRouter />} />
-            {/* <Route path="/services" element={<Services />} /> */}
-            <Route path="/seo" element={<Services />} />
-            {/* <Route path="/services/ppc-advertising" element={<PPCPage />} /> */}
-            <Route path="/pay-per-click" element={<PPCPage />} />
-            <Route path="/web-dev" element={<ServiceDetail />} />
-            {/* <Route path="/services/:slug" element={<ServiceDetail />} /> */}
-            <Route path="/about-us" element={<About />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="/pay-per-click" element={<PPCPage />} />
-            <Route path="/ppc-advertising" element={<PPCPage />} />
-            <Route path="/giving-back" element={<GivingBack />} />
-          </Route>
+        <Suspense fallback={<Loading />}>
+          <Routes>
+            <Route element={<PublicLayout />}>
+              <Route path="/" element={<Home />} />
+              <Route path="/homepage" element={<Navigate to="/" replace />} />
+              <Route path="/blog" element={<BlogList />} />
+              <Route path="/post/:slug" element={<SinglePost />} />
+              <Route path="/page/:slug" element={<SinglePage />} />
+              <Route path="/category/:slug" element={<CategoryPosts />} />
+              <Route path="/:slug" element={<SlugRouter />} />
+              <Route path="/seo" element={<Services />} />
+              <Route path="/pay-per-click" element={<PPCPage />} />
+              <Route path="/ppc-advertising" element={<PPCPage />} />
+              <Route path="/web-dev" element={<ServiceDetail />} />
+              <Route path="/about-us" element={<About />} />
+              <Route path="/contact" element={<Contact />} />
+              <Route path="/giving-back" element={<GivingBack />} />
+            </Route>
 
-          {/* Authentication routes (no layout) */}
-          <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Register />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
 
-          {/* Admin routes - Admin only */}
-          <Route
-            path="/admin"
-            element={
-              <ProtectedRoute allowedRoles={['Admin']}>
-                <AdminLayout />
-              </ProtectedRoute>
-            }
-          >
-            <Route index element={<Navigate to="/admin/dashboard" replace />} />
-            <Route path="dashboard" element={<Dashboard />} />
-            <Route path="posts" element={<PostList />} />
-            <Route path="posts/new" element={<PostForm />} />
-            <Route path="posts/edit/:id" element={<PostForm />} />
-            <Route path="pages" element={<PageList />} />
-            <Route path="pages/new" element={<PageForm />} />
-            <Route path="pages/edit/:id" element={<PageForm />} />
-            <Route path="categories" element={<CategoryList />} />
-            <Route path="categories/new" element={<CategoryForm />} />
-            <Route path="categories/edit/:id" element={<CategoryForm />} />
-            <Route path="tags" element={<TagList />} />
-            <Route path="tags/new" element={<TagForm />} />
-            <Route path="tags/edit/:id" element={<TagForm />} />
-            <Route path="comments" element={<CommentList />} />
-            <Route path="media" element={<MediaManager />} />
-            <Route path="settings" element={<Settings />} />
-            {/* sourav 02-03-2026 */}
-            <Route path="/admin/settings/social" element={<SocialSettings />} />
-            <Route path="users" element={<UserList />} />
-            <Route path="users/new" element={<UserForm />} />
-            <Route path="users/edit/:id" element={<UserForm />} />
-            {/* sourav 27-02-2026 */}
-            <Route path="home" element={<Homepage />} />
+            <Route
+              path="/admin"
+              element={
+                <ProtectedRoute allowedRoles={['Admin']}>
+                  <AdminLayout />
+                </ProtectedRoute>
+              }
+            >
+              <Route index element={<Navigate to="/admin/dashboard" replace />} />
+              <Route path="dashboard" element={<Dashboard />} />
+              <Route path="posts" element={<PostList />} />
+              <Route path="posts/new" element={<PostForm />} />
+              <Route path="posts/edit/:id" element={<PostForm />} />
+              <Route path="pages" element={<PageList />} />
+              <Route path="pages/new" element={<PageForm />} />
+              <Route path="pages/edit/:id" element={<PageForm />} />
+              <Route path="categories" element={<CategoryList />} />
+              <Route path="categories/new" element={<CategoryForm />} />
+              <Route path="categories/edit/:id" element={<CategoryForm />} />
+              <Route path="tags" element={<TagList />} />
+              <Route path="tags/new" element={<TagForm />} />
+              <Route path="tags/edit/:id" element={<TagForm />} />
+              <Route path="comments" element={<CommentList />} />
+              <Route path="media" element={<MediaManager />} />
+              <Route path="settings" element={<Settings />} />
+              <Route path="/admin/settings/social" element={<SocialSettings />} />
+              <Route path="users" element={<UserList />} />
+              <Route path="users/new" element={<UserForm />} />
+              <Route path="users/edit/:id" element={<UserForm />} />
+              <Route path="home" element={<Homepage />} />
+              <Route path="seo" element={<ServicesBuilder />} />
+              <Route path="about-us" element={<AboutUsBuilder />} />
+              <Route path="seo/:slug" element={<ServiceBuilder />} />
+              <Route path="contact" element={<ContactUsBuilder />} />
+              <Route path="pay-per-click" element={<PayPerClick />} />
+            </Route>
 
-            <Route path="seo" element={<ServicesBuilder />} />
-            <Route path="about-us" element={<AboutUsBuilder />} /> 
-           
-            <Route path="seo/:slug" element={<ServiceBuilder />} />
-            <Route path="contact" element={<ContactUsBuilder />} />
-
-            <Route path="pay-per-click" element={<PayPerClick />} />          
-
-          </Route>
-
-          {/* Catch all - redirect to home */}
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </Suspense>
       </AuthProvider>
     </Router>
   );

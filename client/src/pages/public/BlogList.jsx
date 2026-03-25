@@ -137,10 +137,13 @@ const BlogList = () => {
                       <div className="main-news">
                         <div className="news-item">
                           <div className="news-img">
-                            <img
-                              src={getImageUrl(mainPost.featuredImage)}
-                              alt={mainPost.title}
-                            />
+                            <Link to={`/${mainPost.slug}`}>
+                              <img
+                                src={getImageUrl(mainPost.featuredImage)}
+                                alt={mainPost.title}
+                                loading="lazy"
+                              />
+                            </Link>
                           </div>
                           <div className="news-content">
                             <div className="reading-timing">
@@ -170,10 +173,13 @@ const BlogList = () => {
                           {sidePosts.map((post) => (
                             <div key={post.id} className="news-item">
                               <div className="news-img">
-                                <img
-                                  src={getImageUrl(post.featuredImage)}
-                                  alt={post.title}
-                                />
+                                <Link to={`/${post.slug}`}>
+                                  <img
+                                    src={getImageUrl(post.featuredImage)}
+                                    alt={post.title}
+                                    loading="lazy"
+                                  />
+                                </Link>
                               </div>
                               <div className="news-content">
                                 <div className="reading-timing">

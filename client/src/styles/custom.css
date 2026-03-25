@@ -230,7 +230,7 @@ section.latest-news-blk { padding: 120px 0; position: relative;top:-1px; }
 .main-btn-all.more-news-btn .awesome-btn:hover { border: 1px solid #ff6a00;  background: #ff6a00; }
 .site-footer .top-inner-col .ryt-btn .main-btn-all.more-news-btn a.awesome-btn:hover { background: #17376a; }
 
-section.cal-to-action-blk { position: relative; z-index: 1; padding-top: 120px; background-image: url(../images/form-bg.png); background-repeat: no-repeat; background-size: cover; background-position: center; }
+section.cal-to-action-blk { position: relative; z-index: 1; padding-top: 120px; background-image: url(../images/form-bg.webp); background-repeat: no-repeat; background-size: cover; background-position: center; }
 .cal-to-action-blk-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 120px; }
 .cal-to-action-blk-inner .form-content-left { width: calc(50% - 60px); display: flex; flex-direction: column; gap: 30px; }
 .cal-to-action-blk-inner .form-main-ryt { width: calc(50% - 60px); background: linear-gradient(180deg, rgba(237, 237, 237, 1) 0%, rgba(255, 255, 255, 0.8) 100%); border-radius: 30px; padding: 60px; position: relative; z-index: 1; }
@@ -249,7 +249,7 @@ button.awesome-btn:hover { border-color: #ff6a00; }
 .site-footer .top-inner-col { background: #F07027; border-radius: 30px; padding: 0 40px; display: flex; align-items: center; gap: 20px; justify-content: space-between; }
 .site-footer .top-inner-col .left-content h4 { font-style: normal; font-weight: 400; font-size: 28px; line-height: 36px; text-transform: capitalize; color: #FFFFFF; font-family: 'Cal Sans'; }
 .site-footer .top-inner-col .center-img img { margin-top: -14px; }
-footer.site-footer { position: relative; background-image: url(../images/footer-img.png); background-repeat: no-repeat; background-size: cover; background-position: center; }
+footer.site-footer { position: relative; background-image: url(../images/footer-img.webp); background-repeat: no-repeat; background-size: cover; background-position: center; }
 .footer-inner-btm-col { display: flex; flex-wrap: wrap; gap: 120px; }
 .footer-inner-btm-col .left-col-footer { width: calc(100% - 597px); }
 .footer-inner-btm-col .ryt-col-footer { width: 477px; border-left: 1px solid rgba(0, 0, 0, 0.2); }
