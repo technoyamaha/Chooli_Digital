@@ -43,6 +43,35 @@ const GivingBack = () => {
     section_description: "",
   });
 
+  // Section 3 — What We Believe
+  const [givingBackBelieveSection, setGivingBackBelieveSection] = useState({
+    section_title: "",
+    section_description: "",
+  });
+
+  // Section 4 — How It Works
+  const [givingBackHowItWorksSection, setGivingBackHowItWorksSection] =
+    useState({
+      section_title: "",
+
+      card_1_title: "",
+      card_1_description: "",
+
+      card_2_title: "",
+      card_2_description: "",
+
+      card_3_title: "",
+      card_3_description: "",
+    });
+
+  // Section 5 — CTA
+  const [givingBackCtaSection, setGivingBackCtaSection] = useState({
+    section_title: "",
+    section_description: "",
+    button_text: "",
+    button_url: "",
+  });
+
   const quillTitleModules = {
     toolbar: [
       [{ header: [1, 2, 3, 4, 5, 6, false] }],
@@ -126,6 +155,60 @@ const GivingBack = () => {
             fields.section_image_preview || fields.section_image || "",
         }));
       }
+
+      // Section - 3rd
+      const believeSection = sections.find(
+        (s) => s.section_key === "giving_back_believe_section",
+      );
+
+      if (believeSection) {
+        const fields = {};
+
+        believeSection.fields.forEach((f) => {
+          fields[f.field_key] = f.field_value;
+        });
+
+        setGivingBackBelieveSection((prev) => ({
+          ...prev,
+          ...fields,
+        }));
+      }
+
+      // Section - 4th
+      const howItWorksSection = sections.find(
+        (s) => s.section_key === "giving_back_how_it_works_section",
+      );
+
+      if (howItWorksSection) {
+        const fields = {};
+
+        howItWorksSection.fields.forEach((f) => {
+          fields[f.field_key] = f.field_value;
+        });
+
+        setGivingBackHowItWorksSection((prev) => ({
+          ...prev,
+          ...fields,
+        }));
+      }
+
+      // Section - 5th
+      const ctaSection = sections.find(
+        (s) => s.section_key === "giving_back_cta_section",
+      );
+
+      if (ctaSection) {
+        const fields = {};
+
+        ctaSection.fields.forEach((f) => {
+          fields[f.field_key] = f.field_value;
+        });
+
+        setGivingBackCtaSection((prev) => ({
+          ...prev,
+          ...fields,
+        }));
+      }
     } catch (error) {
       console.error("Error fetching giving back page:", error);
     }
@@ -151,11 +234,9 @@ const GivingBack = () => {
 
       await givingBackPageService.saveGivingBackPage({
         // section - 1st
-
         giving_back_hero_section: {
           page_title: givingBackHero.page_title || "",
         },
-
         // section - 2nd
         giving_back_why_section: {
           section_image: givingBackWhySection.section_image || "",
@@ -163,6 +244,37 @@ const GivingBack = () => {
             givingBackWhySection.section_image_preview || "",
           section_title: givingBackWhySection.section_title || "",
           section_description: givingBackWhySection.section_description || "",
+        },
+        // section - 3rd
+        giving_back_believe_section: {
+          section_title: givingBackBelieveSection.section_title || "",
+          section_description:
+            givingBackBelieveSection.section_description || "",
+        },
+
+        // section - 4th
+        giving_back_how_it_works_section: {
+          section_title: givingBackHowItWorksSection.section_title || "",
+
+          card_1_title: givingBackHowItWorksSection.card_1_title || "",
+          card_1_description:
+            givingBackHowItWorksSection.card_1_description || "",
+
+          card_2_title: givingBackHowItWorksSection.card_2_title || "",
+          card_2_description:
+            givingBackHowItWorksSection.card_2_description || "",
+
+          card_3_title: givingBackHowItWorksSection.card_3_title || "",
+          card_3_description:
+            givingBackHowItWorksSection.card_3_description || "",
+        },
+
+        // section - 5th
+        giving_back_cta_section: {
+          section_title: givingBackCtaSection.section_title || "",
+          section_description: givingBackCtaSection.section_description || "",
+          button_text: givingBackCtaSection.button_text || "",
+          button_url: givingBackCtaSection.button_url || "",
         },
       });
 
@@ -343,6 +455,289 @@ const GivingBack = () => {
                     }}
                   />
                 </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Section - 3rd */}
+          <div className={styles.sectionCard}>
+            <h3>Section 3 — What We Believe</h3>
+
+            <div className={styles.formGroup}>
+              <label>Section Title</label>
+
+              <ReactQuill
+                theme="snow"
+                value={givingBackBelieveSection.section_title}
+                onChange={(value) =>
+                  setGivingBackBelieveSection((prev) => ({
+                    ...prev,
+                    section_title: value,
+                  }))
+                }
+                formats={quillFormats}
+                modules={quillTitleModules}
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Section Description</label>
+
+              <ReactQuill
+                theme="snow"
+                value={givingBackBelieveSection.section_description}
+                onChange={(value) =>
+                  setGivingBackBelieveSection((prev) => ({
+                    ...prev,
+                    section_description: value,
+                  }))
+                }
+                formats={quillFormats}
+                modules={{
+                  toolbar: [
+                    [{ header: [1, 2, 3, 4, 5, 6, false] }],
+                    ["bold", "italic", "underline"],
+                    [{ color: ["#F07027", "#000000", "#FFFFFF"] }],
+                    [{ list: "ordered" }, { list: "bullet" }],
+                    ["clean"],
+                  ],
+                }}
+              />
+            </div>
+          </div>
+
+          {/* Section - 4th */}
+          <div className={styles.sectionCard}>
+            <h3>Section 4 — How It Works</h3>
+
+            <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+              <label>Section Title</label>
+
+              <ReactQuill
+                theme="snow"
+                value={givingBackHowItWorksSection.section_title}
+                onChange={(value) =>
+                  setGivingBackHowItWorksSection((prev) => ({
+                    ...prev,
+                    section_title: value,
+                  }))
+                }
+                formats={quillFormats}
+                modules={quillTitleModules}
+              />
+            </div>
+
+            <div className={styles.cardsGrid}>
+              <div className={styles.miniCard}>
+                <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+                  <label>Card 1 Title</label>
+
+                  <ReactQuill
+                    theme="snow"
+                    value={givingBackHowItWorksSection.card_1_title}
+                    onChange={(value) =>
+                      setGivingBackHowItWorksSection((prev) => ({
+                        ...prev,
+                        card_1_title: value,
+                      }))
+                    }
+                    formats={quillFormats}
+                    modules={quillTitleModules}
+                  />
+                </div>
+
+                <div className={styles.formGroup}>
+                  <label>Card 1 Description</label>
+
+                  <ReactQuill
+                    theme="snow"
+                    value={givingBackHowItWorksSection.card_1_description}
+                    onChange={(value) =>
+                      setGivingBackHowItWorksSection((prev) => ({
+                        ...prev,
+                        card_1_description: value,
+                      }))
+                    }
+                    formats={quillFormats}
+                    modules={{
+                      toolbar: [
+                        [{ header: [1, 2, 3, 4, 5, 6, false] }],
+                        ["bold", "italic", "underline"],
+                        [{ color: ["#F07027", "#000000", "#FFFFFF"] }],
+                        [{ list: "ordered" }, { list: "bullet" }],
+                        ["clean"],
+                      ],
+                    }}
+                  />
+                </div>
+              </div>
+
+              <div className={styles.miniCard}>
+                <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+                  <label>Card 2 Title</label>
+
+                  <ReactQuill
+                    theme="snow"
+                    value={givingBackHowItWorksSection.card_2_title}
+                    onChange={(value) =>
+                      setGivingBackHowItWorksSection((prev) => ({
+                        ...prev,
+                        card_2_title: value,
+                      }))
+                    }
+                    formats={quillFormats}
+                    modules={quillTitleModules}
+                  />
+                </div>
+
+                <div className={styles.formGroup}>
+                  <label>Card 2 Description</label>
+
+                  <ReactQuill
+                    theme="snow"
+                    value={givingBackHowItWorksSection.card_2_description}
+                    onChange={(value) =>
+                      setGivingBackHowItWorksSection((prev) => ({
+                        ...prev,
+                        card_2_description: value,
+                      }))
+                    }
+                    formats={quillFormats}
+                    modules={{
+                      toolbar: [
+                        [{ header: [1, 2, 3, 4, 5, 6, false] }],
+                        ["bold", "italic", "underline"],
+                        [{ color: ["#F07027", "#000000", "#FFFFFF"] }],
+                        [{ list: "ordered" }, { list: "bullet" }],
+                        ["clean"],
+                      ],
+                    }}
+                  />
+                </div>
+              </div>
+
+              <div className={styles.miniCard}>
+                <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+                  <label>Card 3 Title</label>
+
+                  <ReactQuill
+                    theme="snow"
+                    value={givingBackHowItWorksSection.card_3_title}
+                    onChange={(value) =>
+                      setGivingBackHowItWorksSection((prev) => ({
+                        ...prev,
+                        card_3_title: value,
+                      }))
+                    }
+                    formats={quillFormats}
+                    modules={quillTitleModules}
+                  />
+                </div>
+
+                <div className={styles.formGroup}>
+                  <label>Card 3 Description</label>
+
+                  <ReactQuill
+                    theme="snow"
+                    value={givingBackHowItWorksSection.card_3_description}
+                    onChange={(value) =>
+                      setGivingBackHowItWorksSection((prev) => ({
+                        ...prev,
+                        card_3_description: value,
+                      }))
+                    }
+                    formats={quillFormats}
+                    modules={{
+                      toolbar: [
+                        [{ header: [1, 2, 3, 4, 5, 6, false] }],
+                        ["bold", "italic", "underline"],
+                        [{ color: ["#F07027", "#000000", "#FFFFFF"] }],
+                        [{ list: "ordered" }, { list: "bullet" }],
+                        ["clean"],
+                      ],
+                    }}
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Section - 5th */}
+          {/* Section - 5th */}
+          <div className={styles.sectionCard}>
+            <h3>Section 5 — CTA Section</h3>
+
+            <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+              <label>Section Title</label>
+
+              <ReactQuill
+                theme="snow"
+                value={givingBackCtaSection.section_title}
+                onChange={(value) =>
+                  setGivingBackCtaSection((prev) => ({
+                    ...prev,
+                    section_title: value,
+                  }))
+                }
+                formats={quillFormats}
+                modules={quillTitleModules}
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Section Description</label>
+
+              <ReactQuill
+                theme="snow"
+                value={givingBackCtaSection.section_description}
+                onChange={(value) =>
+                  setGivingBackCtaSection((prev) => ({
+                    ...prev,
+                    section_description: value,
+                  }))
+                }
+                formats={quillFormats}
+                modules={{
+                  toolbar: [
+                    [{ header: [1, 2, 3, 4, 5, 6, false] }],
+                    ["bold", "italic", "underline"],
+                    [{ color: ["#F07027", "#000000", "#FFFFFF"] }],
+                    [{ list: "ordered" }, { list: "bullet" }],
+                    ["clean"],
+                  ],
+                }}
+              />
+            </div>
+
+            <div className={styles.grid}>
+              <div className={styles.formGroup}>
+                <label>Button Text</label>
+                <input
+                  type="text"
+                  value={givingBackCtaSection.button_text}
+                  onChange={(e) =>
+                    setGivingBackCtaSection((prev) => ({
+                      ...prev,
+                      button_text: e.target.value,
+                    }))
+                  }
+                  placeholder="Get Started"
+                />
+              </div>
+
+              <div className={styles.formGroup}>
+                <label>Button URL</label>
+                <input
+                  type="text"
+                  value={givingBackCtaSection.button_url}
+                  onChange={(e) =>
+                    setGivingBackCtaSection((prev) => ({
+                      ...prev,
+                      button_url: e.target.value,
+                    }))
+                  }
+                  placeholder="/contact"
+                />
               </div>
             </div>
           </div>
