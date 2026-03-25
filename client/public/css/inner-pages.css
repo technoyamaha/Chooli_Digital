@@ -104,7 +104,7 @@ section.bussiness-block.define_float.contact-section p.disc { max-width: 940px; 
 .seo-digital-wrapper { display: grid; grid-template-columns: 450px 1fr 209px; align-items: flex-end; gap: 30px; }
 /* seo-digital-marketing-section-css-end */
 /* Rank-higher-section-css-start */
-.rank-higher-section { background: url('../images/ranking-banner.png') no-repeat; background-size: cover; padding: 240px 0 0; }
+.rank-higher-section { background: url('../images/ranking-banner.webp') no-repeat; background-size: cover; padding: 240px 0 0; }
 .rank-higher-section:before { content: ''; position: absolute; width: 100%; height: 354px; left: 0px; bottom: 0px; background: linear-gradient(360deg, #FFFFFF 0%, rgba(255, 255, 255, 0.8) 40%, rgba(255, 255, 255, 0) 100%); z-index: 1; }
 .rank-higher-wrapper { background: #00000080; padding: 80px; border-radius: 70px; position: relative; z-index: 1; }
 .rank-higher-inner-content { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; margin-bottom: 50px; }

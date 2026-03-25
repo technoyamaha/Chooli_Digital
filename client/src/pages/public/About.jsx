@@ -82,7 +82,7 @@ function About() {
           </div>
         </div>
         <div className="botm-aset-col">
-          <img src="images/chooli/graphic-ast-ryt.png" alt="img" />
+          <img src="images/graphic-ast-ryt.webp" alt="img" />
         </div>
         <div className="container">
           <div className="business-inner-grid">
@@ -192,7 +192,7 @@ function About() {
             </div>
             <div className="left-content-td">
                 <div className="image-wrapper">
-                  <img src={getImageUrl(getFieldValue(founderSection, 'section_image'), '/images/ppc-marketing-img.png')} alt="img" />
+                  <img src={getImageUrl(getFieldValue(about_nerds_behind_legend_section, 'section_image'), '/images/ppc-marketing-img.png')} alt="img" />
                 </div>
             </div>
 
