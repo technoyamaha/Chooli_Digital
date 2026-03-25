@@ -15,6 +15,8 @@ const ServicesCircle = ({ services }) => {
     initAttemptedRef.current = true
 
     const timer = setTimeout(() => {
+      // Skip GSAP animation on mobile
+      if (window.innerWidth < 768) return
       requestAnimationFrame(() => initCircleSlider())
     }, 300)
 
