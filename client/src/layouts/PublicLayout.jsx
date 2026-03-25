@@ -177,7 +177,7 @@ const PublicLayout = () => {
         description: bannerSubheading,
         ctaText: bannerButtonText,
         ctaLink: bannerButtonUrl,
-        backgroundImage: bannerImage,
+        backgroundImage: bannerImage || getAssetPath('/images/main-banner.webp'),
         showCta: true
       }
     } else if (location.pathname === '/blog') {
