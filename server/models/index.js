@@ -61,7 +61,7 @@ const WebDevelopmentPageSection = require("./WebDevelopmentPageSection")(
 const WebDevelopmentPageSectionField =
   require("./WebDevelopmentPageSectionField")(sequelize, Sequelize.DataTypes);
 
-  // Contact-US Admin UI
+// Contact-US Admin UI
 const ContactPageSection = require("./ContactPageSection")(
   sequelize,
   Sequelize.DataTypes,
@@ -71,20 +71,26 @@ const ContactPageSectionField = require("./ContactPageSectionField")(
   Sequelize.DataTypes,
 );
 
+// Giving Back Admin UI
+const GivingBackPageSection = require("./GivingBackPageSection")(
+  sequelize,
+  Sequelize.DataTypes,
+);
+const GivingBackPageSectionField = require("./GivingBackPageSectionField")(
+  sequelize,
+  Sequelize.DataTypes,
+);
 
 // NEW GENERIC SERVICE BUILDER
 const SubServicePageSection = require("./ServicePageSection")(
   sequelize,
-  Sequelize.DataTypes
+  Sequelize.DataTypes,
 );
 
 const SubServicePageSectionField = require("./ServicePageSectionField")(
   sequelize,
-  Sequelize.DataTypes
+  Sequelize.DataTypes,
 );
-
-
-
 
 const SocialLink = require("./SocialLink")(sequelize, Sequelize);
 
@@ -179,7 +185,6 @@ SubServicePageSectionField.belongsTo(SubServicePageSection, {
   foreignKey: "section_id",
 });
 
-
 // HomePage  Admin UI
 HomepageSection.hasMany(HomepageSectionField, {
   foreignKey: "section_id",
@@ -213,6 +218,17 @@ AboutPageSectionField.belongsTo(AboutPageSection, {
   foreignKey: "section_id",
 });
 
+// Giving Back Page Admin UI
+GivingBackPageSection.hasMany(GivingBackPageSectionField, {
+  foreignKey: "section_id",
+  as: "fields",
+  onDelete: "CASCADE",
+});
+
+GivingBackPageSectionField.belongsTo(GivingBackPageSection, {
+  foreignKey: "section_id",
+});
+
 // Web Development Admin UI associations
 WebDevelopmentPageSection.hasMany(WebDevelopmentPageSectionField, {
   foreignKey: "section_id",
@@ -224,7 +240,6 @@ WebDevelopmentPageSectionField.belongsTo(WebDevelopmentPageSection, {
   foreignKey: "section_id",
 });
 
-
 // Contact Page Admin UI
 ContactPageSection.hasMany(ContactPageSectionField, {
   foreignKey: "section_id",
@@ -235,12 +250,6 @@ ContactPageSection.hasMany(ContactPageSectionField, {
 ContactPageSectionField.belongsTo(ContactPageSection, {
   foreignKey: "section_id",
 });
-
-
-
-
-
-
 
 // Export models and sequelize instance
 module.exports = {
@@ -260,10 +269,12 @@ module.exports = {
   AboutPageSection,
   AboutPageSectionField,
   WebDevelopmentPageSection,
-  WebDevelopmentPageSectionField,  
+  WebDevelopmentPageSectionField,
   ContactPageSection,
-  ContactPageSectionField,  
+  ContactPageSectionField,
   SubServicePageSection,
   SubServicePageSectionField,
   SocialLink,
+    GivingBackPageSection,
+  GivingBackPageSectionField,
 };
