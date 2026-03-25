@@ -24,6 +24,22 @@ const PublicLayout = () => {
       .finally(() => setLayoutReady(true))
   }, [])
 
+  // Inject banner image as preload for LCP improvement
+  useEffect(() => {
+    if (!settings?.bannerImage) return
+    const bannerUrl = settings.bannerImage.startsWith('/uploads/')
+      ? `${import.meta.env.VITE_API_URL?.replace('/api', '') || ''}${settings.bannerImage}`
+      : settings.bannerImage
+    const existing = document.querySelector('link[data-banner-preload]')
+    if (existing) existing.remove()
+    const link = document.createElement('link')
+    link.rel = 'preload'
+    link.as = 'image'
+    link.href = bannerUrl
+    link.setAttribute('data-banner-preload', 'true')
+    document.head.appendChild(link)
+  }, [settings?.bannerImage])
+
   // Inject headerScripts into document head
   useEffect(() => {
     if (!settings?.headerScripts?.length) return

@@ -39,10 +39,13 @@ const BlogCard = ({ post, featured }) => {
   return (
     <div className="news-item">
       <div className="news-img">
-        <img
-          src={getImageUrl()}
-          alt={post.title}
-        />
+        <Link to={`/${post.slug}`}>
+          <img
+            src={getImageUrl()}
+            alt={post.title}
+            loading="lazy"
+          />
+        </Link>
       </div>
       <div className="news-content">
         <div className="reading-timing">

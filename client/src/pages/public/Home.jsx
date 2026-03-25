@@ -245,7 +245,7 @@ const Home = () => {
             title: getFieldValue(whyusSection, 'whyus_strip4') || 'Results That Matter' 
           }
         ]}
-        backgroundImage={getAssetPath('/images/chooli/why-choose-bg.png')}
+        backgroundImage={getAssetPath('/images/why-choose-bg.webp')}
       />
 
     {/* Services Circle */}
@@ -266,7 +266,7 @@ const Home = () => {
       `}
       ctaText={getFieldValue(startusSection, 'startus_button_text') || "Get Started"}
       ctaLink={getFieldValue(startusSection, 'startus_button_url') || "/contact"}
-      backgroundImage="/images/chooli/everst-img.png"
+      backgroundImage="/images/everst-img.webp"
     />
 
     {/* Blog Section */}
