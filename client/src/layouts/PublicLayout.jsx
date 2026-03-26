@@ -1,250 +1,306 @@
-import { useState, useEffect } from 'react'
-import { Outlet, useLocation } from 'react-router-dom'
-import api from '../services/api'
-import socialService from '../services/socialService'
-import Header from '../components/layout/Header'
-import Banner from '../components/layout/Banner'
-import Footer from '../components/layout/Footer'
-import Loading from '../components/common/Loading'
-import { getAssetPath } from '../utils/assetPath'
+import { useState, useEffect } from "react";
+import { Outlet, useLocation } from "react-router-dom";
+import api from "../services/api";
+import socialService from "../services/socialService";
+import Header from "../components/layout/Header";
+import Banner from "../components/layout/Banner";
+import Footer from "../components/layout/Footer";
+import Loading from "../components/common/Loading";
+import { getAssetPath } from "../utils/assetPath";
 
 const PublicLayout = () => {
-  const [headerPages, setHeaderPages] = useState([])
-  const [footerPages, setFooterPages] = useState([])
-  const [settings, setSettings] = useState(null)
-  const [socialLinks, setSocialLinks] = useState([])
-  const [homepageData, setHomepageData] = useState(null)
-  const [dynamicBannerTitle, setDynamicBannerTitle] = useState(null)
-  const [dynamicBannerImage, setDynamicBannerImage] = useState(null)
-  const [layoutReady, setLayoutReady] = useState(false)
-  const location = useLocation()
+  const [headerPages, setHeaderPages] = useState([]);
+  const [footerPages, setFooterPages] = useState([]);
+  const [settings, setSettings] = useState(null);
+  const [socialLinks, setSocialLinks] = useState([]);
+  const [homepageData, setHomepageData] = useState(null);
+  const [dynamicBannerTitle, setDynamicBannerTitle] = useState(null);
+  const [dynamicBannerImage, setDynamicBannerImage] = useState(null);
+  const [layoutReady, setLayoutReady] = useState(false);
+  const location = useLocation();
 
   useEffect(() => {
-    Promise.all([fetchPages(), fetchSettings(), fetchSocialLinks(), fetchHomepageData()])
-      .finally(() => setLayoutReady(true))
-  }, [])
+    Promise.all([
+      fetchPages(),
+      fetchSettings(),
+      fetchSocialLinks(),
+      fetchHomepageData(),
+    ]).finally(() => setLayoutReady(true));
+  }, []);
 
   // Inject banner image as preload for LCP improvement
   useEffect(() => {
-    if (!settings?.bannerImage) return
-    const bannerUrl = settings.bannerImage.startsWith('/uploads/')
-      ? `${import.meta.env.VITE_API_URL?.replace('/api', '') || ''}${settings.bannerImage}`
-      : settings.bannerImage
-    const existing = document.querySelector('link[data-banner-preload]')
-    if (existing) existing.remove()
-    const link = document.createElement('link')
-    link.rel = 'preload'
-    link.as = 'image'
-    link.href = bannerUrl
-    link.setAttribute('data-banner-preload', 'true')
-    document.head.appendChild(link)
-  }, [settings?.bannerImage])
+    if (!settings?.bannerImage) return;
+    const bannerUrl = settings.bannerImage.startsWith("/uploads/")
+      ? `${import.meta.env.VITE_API_URL?.replace("/api", "") || ""}${settings.bannerImage}`
+      : settings.bannerImage;
+    const existing = document.querySelector("link[data-banner-preload]");
+    if (existing) existing.remove();
+    const link = document.createElement("link");
+    link.rel = "preload";
+    link.as = "image";
+    link.href = bannerUrl;
+    link.setAttribute("data-banner-preload", "true");
+    document.head.appendChild(link);
+  }, [settings?.bannerImage]);
 
   // Inject headerScripts into document head
   useEffect(() => {
-    if (!settings?.headerScripts?.length) return
-    const injected = []
+    if (!settings?.headerScripts?.length) return;
+    const injected = [];
     settings.headerScripts.forEach((scriptStr) => {
-      const div = document.createElement('div')
-      div.innerHTML = scriptStr
-      div.querySelectorAll('script').forEach((oldScript) => {
-        const newScript = document.createElement('script')
-        Array.from(oldScript.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value))
-        newScript.textContent = oldScript.textContent
-        document.head.appendChild(newScript)
-        injected.push(newScript)
-      })
-    })
-    return () => injected.forEach(s => s.remove())
-  }, [settings?.headerScripts])
+      const div = document.createElement("div");
+      div.innerHTML = scriptStr;
+      div.querySelectorAll("script").forEach((oldScript) => {
+        const newScript = document.createElement("script");
+        Array.from(oldScript.attributes).forEach((attr) =>
+          newScript.setAttribute(attr.name, attr.value),
+        );
+        newScript.textContent = oldScript.textContent;
+        document.head.appendChild(newScript);
+        injected.push(newScript);
+      });
+    });
+    return () => injected.forEach((s) => s.remove());
+  }, [settings?.headerScripts]);
 
   // Reset dynamic banner title and image when route changes
   useEffect(() => {
-    setDynamicBannerTitle(null)
-    setDynamicBannerImage(null)
-  }, [location.pathname])
+    setDynamicBannerTitle(null);
+    setDynamicBannerImage(null);
+  }, [location.pathname]);
 
   const fetchPages = async () => {
     try {
-      const response = await api.get('/public/pages')
-      const allPages = response.data.pages || []
-      const headerOnly = allPages.filter(page => page.menuLocation === 'header')
-      setHeaderPages(headerOnly)
-      const parentIds = new Set(headerOnly.filter(p => !p.parentId).flatMap(p => {
-        const hasChildren = headerOnly.some(c => c.parentId === p.id)
-        return hasChildren ? [p.id] : []
-      }))
-      setFooterPages(headerOnly.filter(page => !page.parentId && !parentIds.has(page.id)))
+      const response = await api.get("/public/pages");
+      const allPages = response.data.pages || [];
+      const headerOnly = allPages.filter(
+        (page) => page.menuLocation === "header",
+      );
+      setHeaderPages(headerOnly);
+      const parentIds = new Set(
+        headerOnly
+          .filter((p) => !p.parentId)
+          .flatMap((p) => {
+            const hasChildren = headerOnly.some((c) => c.parentId === p.id);
+            return hasChildren ? [p.id] : [];
+          }),
+      );
+      setFooterPages(
+        headerOnly.filter((page) => !page.parentId && !parentIds.has(page.id)),
+      );
     } catch (err) {
-      console.error('Error fetching pages:', err)
+      console.error("Error fetching pages:", err);
     }
-  }
+  };
 
   const fetchSettings = async () => {
     try {
-      const response = await api.get('/settings')
-      setSettings(response.data.settings)
+      const response = await api.get("/settings");
+      setSettings(response.data.settings);
     } catch (err) {
-      console.error('Error fetching settings:', err)
+      console.error("Error fetching settings:", err);
     }
-  }
+  };
 
   const fetchSocialLinks = async () => {
     try {
-      const response = await socialService.getLinks()
-      console.log('Social Links Response:', response)
-      setSocialLinks(response.links || response.socialLinks || [])
+      const response = await socialService.getLinks();
+      console.log("Social Links Response:", response);
+      setSocialLinks(response.links || response.socialLinks || []);
     } catch (err) {
-      console.error('Error fetching social links:', err)
+      console.error("Error fetching social links:", err);
     }
-  }
+  };
 
   const fetchHomepageData = async () => {
     try {
-      const response = await api.get('/homepage')
-      setHomepageData(response.data.data || [])
+      const response = await api.get("/homepage");
+      setHomepageData(response.data.data || []);
     } catch (err) {
-      console.error('Error fetching homepage data:', err)
+      console.error("Error fetching homepage data:", err);
     }
-  }
+  };
 
   // Helper to get field value from homepage data
   const getFieldValue = (sectionKey, fieldKey) => {
-    const section = homepageData?.find(s => s.section_key === sectionKey)
-    const field = section?.fields?.find(f => f.field_key === fieldKey)
-    return field?.field_value || ''
-  }
+    const section = homepageData?.find((s) => s.section_key === sectionKey);
+    const field = section?.fields?.find((f) => f.field_key === fieldKey);
+    return field?.field_value || "";
+  };
 
   // Transform data for Header component — fully dynamic from API
-  const headerParents = headerPages.filter(p => !p.parentId)
-  const navigationItems = headerParents.map(page => {
-    const children = headerPages.filter(p => p.parentId === page.id)
+  const headerParents = headerPages.filter((p) => !p.parentId);
+  const navigationItems = headerParents.map((page) => {
+    const children = headerPages.filter((p) => p.parentId === page.id);
     return {
       label: page.title,
       href: `/${page.slug}`,
       ...(children.length > 0 && {
-        children: children.map(c => ({ label: c.title, href: `/${c.slug}` }))
-      })
-    }
-  })
+        children: children.map((c) => ({ label: c.title, href: `/${c.slug}` })),
+      }),
+    };
+  });
 
   // Transform data for Footer component — fully dynamic from API
-  const footerNavigation = footerPages.map(page => ({
+  const footerNavigation = footerPages.map((page) => ({
     label: page.title,
-    href: `/${page.slug}`
-  }))
+    href: `/${page.slug}`,
+  }));
 
   const contactInfo = {
-    address: settings?.address || '',
-    phone: settings?.contactPhone || '812-987-7007',
-    email: settings?.contactEmail || 'support@choolidigitalmarketing.com'
-  }
+    address: settings?.address || "",
+    phone: settings?.contactPhone || "812-987-7007",
+    email: settings?.contactEmail || "support@choolidigitalmarketing.com",
+  };
 
-  const transformedSocialLinks = socialLinks.map(link => ({
-    platform: (link.name || link.platform).charAt(0).toUpperCase() + (link.name || link.platform).slice(1),
-    url: link.url
-  }))
+  const transformedSocialLinks = socialLinks.map((link) => ({
+    platform:
+      (link.name || link.platform).charAt(0).toUpperCase() +
+      (link.name || link.platform).slice(1),
+    url: link.url,
+  }));
 
   // Banner content based on route
   const getBannerContent = () => {
     // Get banner data from homepage API for home page
-    const bannerSection = homepageData?.find(section => section.section_key === 'banner');
-    const bannerTitle = getFieldValue('banner', 'banner_title') || settings?.siteTitle || 'Chooli Digital Marketing';
-    const bannerSubheading = getFieldValue('banner', 'banner_subheading') || settings?.siteDescription || 'Traversing the ups and downs of digital marketing to reach the mountain top together';
-    const bannerButtonText = getFieldValue('banner', 'banner_button_text') || "Let's Get Started!";
-    const bannerButtonUrl = getFieldValue('banner', 'banner_button_url') || '/contact';
-    
+    const bannerSection = homepageData?.find(
+      (section) => section.section_key === "banner",
+    );
+    const bannerTitle =
+      getFieldValue("banner", "banner_title") ||
+      settings?.siteTitle ||
+      "Chooli Digital Marketing";
+    const bannerSubheading =
+      getFieldValue("banner", "banner_subheading") ||
+      settings?.siteDescription ||
+      "Traversing the ups and downs of digital marketing to reach the mountain top together";
+    const bannerButtonText =
+      getFieldValue("banner", "banner_button_text") || "Let's Get Started!";
+    const bannerButtonUrl =
+      getFieldValue("banner", "banner_button_url") || "/contact";
+
     // Get banner image - homepage uses bannerImage, other pages use innerPagesBanner
-    const isHomepage = location.pathname === '/';
+    const isHomepage = location.pathname === "/";
+
     let bannerImage;
-    
+
     if (isHomepage) {
       // Homepage: use bannerImage from homepage API or settings
-      bannerImage = getFieldValue('banner', 'banner_image') || settings?.bannerImage || getAssetPath('/images/chooli/main-banner.png');
+      bannerImage =
+        getFieldValue("banner", "banner_image") ||
+        settings?.bannerImage ||
+        getAssetPath("/images/chooli/main-banner.png");
     } else {
       // Other pages: use innerPagesBanner from settings
-      bannerImage = settings?.innerPagesBanner || settings?.bannerImage || getAssetPath('/images/chooli/main-banner.png');
-    }
-    
-    // If bannerImage is from uploads, prepend API URL
-    if (bannerImage && bannerImage.startsWith('/uploads')) {
-      bannerImage = `${import.meta.env.VITE_API_URL?.replace('/api', '') || 'http://localhost:5001'}${bannerImage}`;
+      bannerImage =
+        settings?.innerPagesBanner ||
+        settings?.bannerImage ||
+        getAssetPath("/images/chooli/main-banner.png");
     }
 
-    if (location.pathname === '/') {
+    // If bannerImage is from uploads, prepend API URL
+    if (bannerImage && bannerImage.startsWith("/uploads")) {
+      bannerImage = `${import.meta.env.VITE_API_URL?.replace("/api", "") || "http://localhost:5001"}${bannerImage}`;
+    }
+
+    // Sourav
+    let mobileBannerImage = settings?.mobileInnerBanner || "";
+    if (mobileBannerImage && mobileBannerImage.startsWith("/uploads")) {
+      mobileBannerImage = `${import.meta.env.VITE_API_URL?.replace("/api", "") || "http://localhost:5001"}${mobileBannerImage}`;
+    }
+
+    if (location.pathname === "/") {
       return {
         title: bannerTitle,
         description: bannerSubheading,
         ctaText: bannerButtonText,
         ctaLink: bannerButtonUrl,
-        backgroundImage: bannerImage || getAssetPath('/images/main-banner.webp'),
-        showCta: true
-      }
-    } else if (location.pathname === '/blog') {
+        backgroundImage:
+          bannerImage || getAssetPath("/images/main-banner.webp"),
+        mobileInnerBanner: mobileBannerImage,
+        showCta: true,
+      };
+    } else if (location.pathname === "/blog") {
       return {
-        title: 'Blog',
-        description: '',
+        title: "Blog",
+        description: "",
         backgroundImage: bannerImage,
-        showCta: false
-      }
-    } else if (location.pathname.startsWith('/post/')) {
+        mobileInnerBanner: mobileBannerImage,
+        showCta: false,
+      };
+    } else if (location.pathname.startsWith("/post/")) {
       // Use dynamic title and image from child component if available
       return {
-        title: dynamicBannerTitle !== null ? dynamicBannerTitle : 'Blog Post',
-        description: '',
+        title: dynamicBannerTitle !== null ? dynamicBannerTitle : "Blog Post",
+        description: "",
         backgroundImage: dynamicBannerImage || bannerImage,
-        showCta: false
-      }
-    } else if (location.pathname.startsWith('/page/')) {
+        mobileInnerBanner: mobileBannerImage,
+        showCta: false,
+      };
+    } else if (location.pathname.startsWith("/page/")) {
       // Use dynamic title from child component if available
       return {
-        title: dynamicBannerTitle || 'Page',
-        description: '',
+        title: dynamicBannerTitle || "Page",
+        description: "",
         backgroundImage: bannerImage,
-        showCta: false
-      }
-    } else if (location.pathname === '/services') {
+        mobileInnerBanner: mobileBannerImage,
+        showCta: false,
+      };
+    } else if (location.pathname === "/services") {
       // Use dynamic title from child component if available
       return {
-        title: dynamicBannerTitle || 'Services',
-        description: '',
+        title: dynamicBannerTitle || "Services",
+        description: "",
         backgroundImage: bannerImage,
-        showCta: false
-      }
-    } else if (location.pathname === '/about-us') {
+        mobileInnerBanner: mobileBannerImage,
+        showCta: false,
+      };
+    } else if (location.pathname === "/about-us") {
       // Use dynamic title from child component if available
       return {
-        title: dynamicBannerTitle || 'About Us',
-        description: '',
+        title: dynamicBannerTitle || "About Us",
+        description: "",
         backgroundImage: bannerImage,
-        showCta: false
-      }
-    } else if (location.pathname === '/contact') {
+         mobileInnerBanner: mobileBannerImage,
+        showCta: false,
+      };
+    } else if (location.pathname === "/contact") {
       // Use dynamic title from child component if available
       return {
-        title: dynamicBannerTitle || 'Contact',
-        description: '',
+        title: dynamicBannerTitle || "Contact",
+        description: "",
         backgroundImage: bannerImage,
-        showCta: false
-      }
+         mobileInnerBanner: mobileBannerImage,
+        showCta: false,
+      };
     } else {
       return {
         title: dynamicBannerTitle || bannerTitle,
-        description: '',
+        description: "",
         backgroundImage: bannerImage,
-        showCta: false
-      }
+         mobileInnerBanner: mobileBannerImage,
+        showCta: false,
+      };
     }
-  }
+  };
 
-  const bannerContent = getBannerContent()
+  const bannerContent = getBannerContent();
 
   if (!layoutReady) {
     return (
-      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#0a0a0a' }}>
+      <div
+        style={{
+          minHeight: "100vh",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          background: "#0a0a0a",
+        }}
+      >
         <Loading />
       </div>
-    )
+    );
   }
 
   return (
@@ -252,7 +308,10 @@ const PublicLayout = () => {
       <div id="smooth-content" className="define_float">
         <div className="page-wraper define_float">
           <Header
-            logo={settings?.logoImage || getAssetPath('/images/chooli/site-logo.svg')}
+            logo={
+              settings?.logoImage ||
+              getAssetPath("/images/chooli/site-logo.svg")
+            }
             navigationItems={navigationItems}
             contactPhone={contactInfo.phone}
             contactEmail={contactInfo.email}
@@ -263,25 +322,32 @@ const PublicLayout = () => {
           <Banner {...bannerContent} />
 
           <main key={location.pathname} className="page-transition">
-            <Outlet context={{ 
-              setBannerTitle: setDynamicBannerTitle,
-              setBannerImage: setDynamicBannerImage,
-              settings,
-              homepageData
-            }} />
+            <Outlet
+              context={{
+                setBannerTitle: setDynamicBannerTitle,
+                setBannerImage: setDynamicBannerImage,
+                settings,
+                homepageData,
+              }}
+            />
           </main>
 
           <Footer
-            logo={settings?.footerLogo || getAssetPath('/images/chooli/footer-logo.svg')}
+            logo={
+              settings?.footerLogo ||
+              getAssetPath("/images/chooli/footer-logo.svg")
+            }
             contactInfo={contactInfo}
             socialLinks={transformedSocialLinks}
             footerNavigation={footerNavigation}
-            copyrightText={settings?.copyrightText || 'Designed by Chooli Digital Marketing'}
+            copyrightText={
+              settings?.copyrightText || "Designed by Chooli Digital Marketing"
+            }
           />
         </div>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default PublicLayout
+export default PublicLayout;
