@@ -7,18 +7,7 @@ const {
 const { verifyToken } = require('../middleware/authMiddleware');
 const { checkRole } = require('../middleware/roleMiddleware');
 
-/**
- * @route   GET /api/settings
- * @desc    Get site settings
- * @access  Public
- */
 router.get('/', getSettings);
-
-/**
- * @route   PUT /api/settings
- * @desc    Update site settings
- * @access  Protected (Admin only)
- */
 router.put(
   '/',
   verifyToken,

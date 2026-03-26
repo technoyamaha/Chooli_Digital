@@ -102,6 +102,7 @@ const Settings = () => {
     bannerImage: "",
     logoImage: "",
     footerLogo: "",
+    mobileInnerBanner: "",
     innerPagesBanner: "",
     headerScripts: [""],
     preFooterCtaText: "",
@@ -113,6 +114,7 @@ const Settings = () => {
   const [logoPreview, setLogoPreview] = useState("");
   const [footerLogoPreview, setFooterLogoPreview] = useState("");
   const [innerPagesBannerPreview, setInnerPagesBannerPreview] = useState("");
+  const [mobileInnerBannerPreview, setMobileInnerBannerPreview] = useState("");
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
   const [fetchLoading, setFetchLoading] = useState(true);
@@ -166,6 +168,7 @@ const Settings = () => {
           logoImage: data.settings.logoImage || "",
           footerLogo: data.settings.footerLogo || "",
           innerPagesBanner: data.settings.innerPagesBanner || "",
+          mobileInnerBanner: data.settings.mobileInnerBanner || "",
           contactPhone: data.settings.contactPhone || "",
           contactEmail: data.settings.contactEmail || "",
           headerScripts:
@@ -276,6 +279,21 @@ const Settings = () => {
     }));
   };
 
+  // Helper for the Mobile pages Banner
+  const handleMobileInnerBannerUpload = async (file) => {
+    if (!file) return;
+
+    const preview = URL.createObjectURL(file);
+    setMobileInnerBannerPreview(preview);
+
+    const uploadedPath = await uploadService.uploadImage(file);
+
+    setFormData((prev) => ({
+      ...prev,
+      mobileInnerBanner: uploadedPath,
+    }));
+  };
+
   // Helper for the Script Cards
   const handleHeaderScriptChange = (index, value) => {
     setFormData((prev) => {
@@ -329,6 +347,7 @@ const Settings = () => {
         logoImage: formData.logoImage,
         footerLogo: formData.footerLogo,
         innerPagesBanner: formData.innerPagesBanner,
+        mobileInnerBanner: formData.mobileInnerBanner,
         contactPhone: formData.contactPhone.trim(),
         contactEmail: formData.contactEmail.trim(),
         headerScripts: formData.headerScripts
@@ -493,6 +512,32 @@ const Settings = () => {
                         : `${import.meta.env.VITE_API_URL.replace("/api", "")}${formData.innerPagesBanner}`
                     }
                     alt="inner pages banner preview"
+                  />
+                </div>
+              )}
+            </div>
+
+            {/* MOBILE INNER BANNER */}
+            <div className={styles.formGroup}>
+              <label>Mobile Inner Banner</label>
+
+              <input
+                type="file"
+                accept="image/*"
+                onChange={(e) =>
+                  handleMobileInnerBannerUpload(e.target.files[0])
+                }
+              />
+
+              {(mobileInnerBannerPreview || formData.mobileInnerBanner) && (
+                <div className={styles.preview}>
+                  <img
+                    src={
+                      mobileInnerBannerPreview
+                        ? mobileInnerBannerPreview
+                        : `${import.meta.env.VITE_API_URL.replace("/api", "")}${formData.mobileInnerBanner}`
+                    }
+                    alt="mobile inner banner preview"
                   />
                 </div>
               )}
