@@ -10,9 +10,7 @@ const GivingBack = () => {
   const [pageData, setPageData] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    fetchPageData();
-  }, []);
+  useEffect(() => { fetchPageData(); }, []);
 
   useEffect(() => {
     if (pageData) {
@@ -50,155 +48,127 @@ const GivingBack = () => {
     return imageValue;
   };
 
-  const stripOuterPTag = (html) => {
-    if (!html) return '';
-    return html.replace(/^<p>(.*)<\/p>$/s, '$1').trim();
-  };
-
   if (loading) return <Loading />;
 
   const heroSection = pageData?.find(s => s.section_key === 'giving_back_hero_section');
   const whySection = pageData?.find(s => s.section_key === 'giving_back_why_section');
+  const believeSection = pageData?.find(s => s.section_key === 'giving_back_believe_section');
+  const howItWorksSection = pageData?.find(s => s.section_key === 'giving_back_how_it_works_section');
+  const ctaSection = pageData?.find(s => s.section_key === 'giving_back_cta_section');
 
-  const pageTitle = getFieldValue(heroSection, 'page_title') || '<h2><span style="color: rgb(240, 112, 39);">Giving Back </span>To The Community</h2>';
+  const pageTitle = getFieldValue(heroSection, 'page_title');
   const sectionImage = getImageUrl(getFieldValue(whySection, 'section_image'));
-  const whyTitle = getFieldValue(whySection, 'section_title') || '<h2>Why We Do <span style="color: rgb(240, 112, 39);">What We Do</span></h2>';
-  const whyDesc = getFieldValue(whySection, 'section_description') || '<p>Doing Digital Marketing in Louisville Differently to Help Everyone Else To Help Create The Kind Of World We Want To Live In</p>';
+  const whyTitle = getFieldValue(whySection, 'section_title');
+  const whyDesc = getFieldValue(whySection, 'section_description');
+  const believeTitle = getFieldValue(believeSection, 'section_title');
+  const believeDesc = getFieldValue(believeSection, 'section_description');
+  const howTitle = getFieldValue(howItWorksSection, 'section_title');
+  const card1Title = getFieldValue(howItWorksSection, 'card_1_title');
+  const card1Desc = getFieldValue(howItWorksSection, 'card_1_description');
+  const card2Title = getFieldValue(howItWorksSection, 'card_2_title');
+  const card2Desc = getFieldValue(howItWorksSection, 'card_2_description');
+  const card3Title = getFieldValue(howItWorksSection, 'card_3_title');
+  const card3Desc = getFieldValue(howItWorksSection, 'card_3_description');
+  const ctaTitle = getFieldValue(ctaSection, 'section_title');
+  const ctaDesc = getFieldValue(ctaSection, 'section_description');
+  const ctaBtnText = getFieldValue(ctaSection, 'button_text') || 'Get Started';
+  const ctaBtnUrl = getFieldValue(ctaSection, 'button_url') || '/contact';
 
   return (
     <>
-      <SEO
-        title="Giving Back | Chooli Digital Marketing"
-        description="Chooli Digital Marketing gives back to the community"
-      />
+      <SEO title="Giving Back | Chooli Digital Marketing" description="Chooli Digital Marketing gives back to the community" />
 
-      {/* Section 2 - Page Title */}
-      {/* {section2 ? ( */}
-        {/* <section className="bussiness-block define_float ppc-digital-section">
-          <div className="container">
-            <div className="heading-wrapper text-center">
-              <div className="sub-h2" dangerouslySetInnerHTML={{ __html: getFieldValue(section2, 'page_title') }} />
-            </div>
-          </div>
-        </section> */}
-      {/* ) : ( */}
-<section className="bussiness-block define_float ppc-digital-section giving-back-section ">
-    <div className="container">
-        <div className="heading-wrapper text-center">
+      {/* Section 1 & 2 */}
+      <section className="bussiness-block define_float ppc-digital-section giving-back-section">
+        <div className="container">
+          <div className="heading-wrapper text-center">
             <div className="sub-h2" dangerouslySetInnerHTML={{ __html: pageTitle }} />
+          </div>
         </div>
-    </div>
-    <div className="botm-aset-col">
-      <img src="/images/graphic-ast-ryt.webp" alt="img" /></div>
-      <div className="container">
-        <div className="business-inner-grid ppc-inner-grid giving-bck-inner-grid">
+        <div className="botm-aset-col">
+          <img src="/images/graphic-ast-ryt.webp" alt="img" />
+        </div>
+        <div className="container">
+          <div className="business-inner-grid ppc-inner-grid giving-bck-inner-grid">
             <div className="left-img-col-td image-wrapper">
               <img src={sectionImage} alt="icon" />
             </div>
             <div className="ryt-content-td">
-                <div className="sub-h2" dangerouslySetInnerHTML={{ __html: whyTitle }} />
-                <div className="disp-blk">
-                    <div className="disc" dangerouslySetInnerHTML={{ __html: whyDesc }} />
-                </div>
+              <div className="sub-h2" dangerouslySetInnerHTML={{ __html: whyTitle }} />
+              <div className="disp-blk">
+                <div className="disc" dangerouslySetInnerHTML={{ __html: whyDesc }} />
+              </div>
             </div>
+          </div>
         </div>
-    </div>
-</section>
-      {/* )} */}
+      </section>
 
-      {/* Section 3 - Content with Image */}
-      <section className="bussiness-block define_float commitment-section bg-grey what-be-belive-section ">
+      {/* Section 3 - What We Believe */}
+      <section className="bussiness-block define_float commitment-section bg-grey what-be-belive-section">
         <div className="container">
-            <div className="heading-wrapper">
-                <div className="sub-h2">
-                  <h2>What We <span style={{ color: "rgb(240, 112, 39)" }}> Believe </span> 
-                </h2>
-                </div>
-            </div>
-              <div className="bottom-content-td">
-                <div className="disp-blk disc">
-                    <p>At Chooli Digital Marketing, we believe success goes beyond business growth—it’s about making a meaningful impact on the community. That’s why we proudly give back to the causes that matter to you. Our mission isn’t just to help you reach your goals, but to extend support to those in need within your community.</p>
-                    <p>By partnering with nonprofits nationwide, we aim to uplift local organizations, ensuring we contribute to the well-being of others alongside your success.</p>
-                </div>
-            </div>
+          <div className="heading-wrapper">
+            <div className="sub-h2" dangerouslySetInnerHTML={{ __html: believeTitle }} />
+          </div>
+          <div className="bottom-content-td">
+            <div className="disp-blk disc" dangerouslySetInnerHTML={{ __html: believeDesc }} />
+          </div>
         </div>
-</section>
+      </section>
 
-
-      {/* Section 4 - Cards */}
-
-<section class="bussiness-block define_float ppc-strategy-section ppc-campaigns-offer-section how-itworks-section">
-    <div class="container">
-        <div class="heading-wrapper text-center heading-container-sm">
-            <div class="sub-h2">
-              <h2>How It 
-                  <span style={{ color: "rgb(240, 112, 39)" }}> Works </span> 
-                </h2>
+      {/* Section 4 - How It Works */}
+      <section className="bussiness-block define_float ppc-strategy-section ppc-campaigns-offer-section how-itworks-section">
+        <div className="container">
+          <div className="heading-wrapper text-center heading-container-sm">
+            <div className="sub-h2" dangerouslySetInnerHTML={{ __html: howTitle }} />
+          </div>
+          <div className="why-choose-ppc-box-wrapper ppc-campaigns-offer-box how-itworks-box">
+            <div className="ppc-campaigns-offer-left">
+              <div className="why-choose-ppc-box white-box">
+                <div dangerouslySetInnerHTML={{ __html: card1Title }} />
+                <div className="disc" dangerouslySetInnerHTML={{ __html: card1Desc }} />
+              </div>
             </div>
+            <div className="ppc-campaigns-offer-right">
+              <div className="why-choose-ppc-box white-box">
+                <div dangerouslySetInnerHTML={{ __html: card2Title }} />
+                <div className="disc" dangerouslySetInnerHTML={{ __html: card2Desc }} />
+              </div>
+              <div className="why-choose-ppc-box white-box">
+                <div dangerouslySetInnerHTML={{ __html: card3Title }} />
+                <div className="disc" dangerouslySetInnerHTML={{ __html: card3Desc }} />
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="why-choose-ppc-box-wrapper ppc-campaigns-offer-box how-itworks-box">
-            <div class="ppc-campaigns-offer-left">
-                <div class="why-choose-ppc-box white-box">
-                    <h4>What you should know before we start</h4>
-                    <div class="disc">
-                        <p>For every client we work with, we commit to donating 10% of your monthly retainer to a local non-profit of your choice. Whether it's supporting education, healthcare, environmental efforts, or any other cause close to your heart, we're here to help make a difference.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="ppc-campaigns-offer-right">
-                <div class="why-choose-ppc-box white-box">
-                    <h4>Why we give back</h4>
-                    <div class="disc">
-                        <p>As a business grounded in values of transparency and community, we see giving back as an essential part of our mission. We strive not only to deliver outstanding SEO, PPC, and web development services but also to contribute to the greater good.</p>
-                    </div>
-                </div>
-                <div class="why-choose-ppc-box white-box">
-                    <h4>Your choice, your impact</h4>
-                    <div class="disc">
-                        <p>When you partner with Chooli Digital Marketing, you're not only investing in your business’s success—you're also investing in the future of your community. By selecting a non-profit that aligns with your values, you can help support vital programs and initiatives that create lasting change.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
+      </section>
 
-
- {/* Section 5 - Rank */}
-<section class="bussiness-block define_float rank-higher-section">
-    <div class="container">
-        <div class="rank-higher-wrapper">
-            <div class="rank-higher-inner-content">
-                <div class="rank-higher-heading-blk rank-block">
-                    <div class="sub-h2">
-                        <h2>Join Us in Making a Difference</h2>
-                    </div>
-                </div>
-                <div class="rank-higher-content rank-block">
-                    <p class="disc">
-                       Together, we can grow your business and give back to the causes that matter. Let’s build something bigger—both for your brand and for the world around us.
-                    </p>
-                </div>
+      {/* Section 5 - CTA */}
+      <section className="bussiness-block define_float rank-higher-section">
+        <div className="container">
+          <div className="rank-higher-wrapper">
+            <div className="rank-higher-inner-content">
+              <div className="rank-higher-heading-blk rank-block">
+                <div className="sub-h2" dangerouslySetInnerHTML={{ __html: ctaTitle }} />
+              </div>
+              <div className="rank-higher-content rank-block">
+                <div className="disc" dangerouslySetInnerHTML={{ __html: ctaDesc }} />
+              </div>
             </div>
-            <div class="main-btn-all more-news-btn">
-              <a class="awesome-btn grey-border" href="contact">
-                <span class="btn-text">Get Started</span>
-                <span class="btn-icon">
-                  <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0.74932 11.6218L11.3559 1.01522M11.3559 1.01522L3.13581 0.750059M11.3559 1.01522L11.6211 9.23534" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+            <div className="main-btn-all more-news-btn">
+              <a className="awesome-btn grey-border" href={ctaBtnUrl}>
+                <span className="btn-text">{ctaBtnText}</span>
+                <span className="btn-icon">
+                  <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M0.74932 11.6218L11.3559 1.01522M11.3559 1.01522L3.13581 0.750059M11.3559 1.01522L11.6211 9.23534" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"></path>
+                  </svg>
                 </span>
               </a>
             </div>
+          </div>
         </div>
-    </div>
-</section>
-
-
-
+      </section>
     </>
   );
 };
-
-
-
 
 export default GivingBack;
