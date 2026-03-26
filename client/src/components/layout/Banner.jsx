@@ -1,47 +1,88 @@
-import PropTypes from 'prop-types'
-import { Link, useLocation } from 'react-router-dom'
-import { getAssetPath } from '../../utils/assetPath'
+import PropTypes from "prop-types";
+import { Link, useLocation } from "react-router-dom";
+import { getAssetPath } from "../../utils/assetPath";
+import { useState, useEffect } from "react";
 
-
-const Banner = ({ 
-  title = 'Chooli Digital Marketing',
-  description = 'Traversing the ups and downs of digital marketing to reach the mountain top together',
+const Banner = ({
+  title = "Chooli Digital Marketing",
+  description = "Traversing the ups and downs of digital marketing to reach the mountain top together",
   ctaText = "Let's Get Started!",
-  ctaLink = '/contact',
-  backgroundImage = 'images/main-banner.png',
-  showCta = true
+  ctaLink = "/contact",
+  backgroundImage = "images/main-banner.png",
+  mobileInnerBanner = "",
+  showCta = true,
 }) => {
   const location = useLocation();
   
-  // Check if it's homepage (only /chooli or /chooli/ or /)
-  const isHomepage = location.pathname === '/chooli' || location.pathname === '/chooli/' || location.pathname === '/';
+
   
+  const [isMobile, setIsMobile] = useState(window.innerWidth <= 650);
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsMobile(window.innerWidth <= 650);
+    };
+
+    window.addEventListener("resize", handleResize);
+
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  // Check if it's homepage (only /chooli or /chooli/ or /)
+  const isHomepage =
+    location.pathname === "/chooli" ||
+    location.pathname === "/chooli/" ||
+    location.pathname === "/";
+
   // Helper function to strip HTML tags
   const stripHtmlTags = (html) => {
-    if (!html) return '';
-    return html.replace(/<[^>]*>/g, '');
+    if (!html) return "";
+    return html.replace(/<[^>]*>/g, "");
   };
-  
+
   return (
-    <section className={`site-main-banner define_float${!isHomepage ? ' inner-page-banner-title' : ''}`}>
+    <section
+      className={`site-main-banner define_float${!isHomepage ? " inner-page-banner-title" : ""}`}
+    >
       <div className="banner-mina-img">
-        <img src={backgroundImage} alt="banner" fetchpriority="high" />
+        {/* sourav */}
+        <img
+          src={isMobile && mobileInnerBanner ? mobileInnerBanner : backgroundImage}
+          alt="banner"
+          fetchpriority="high"
+        />
+        {/* end sourav */}
+
+        {/* <img src={backgroundImage} alt="banner" fetchpriority="high" /> */}
         {/* <img src="https://purposeful-yellow-python.147-79-68-79.cpanel.site/backend/uploads/home-banner-1773671072306-489486409.png" alt="banner" /> */}
       </div>
-       {/* <div className="big-foot-logo">
+      {/* <div className="big-foot-logo">
         <img src={getAssetPath('/images/Bigfoot.png')} alt="banner" />
       </div> */}
       <div className="container">
-       
-        <div className={`banner-content ${!isHomepage ? "about-banner-content" : ""}`}>
+        <div
+          className={`banner-content ${!isHomepage ? "about-banner-content" : ""}`}
+        >
           {title && <h1>{stripHtmlTags(title)}</h1>}
           {showCta && (
             <div className="main-btn">
               <Link to={ctaLink} className="awesome-btn">
                 <span className="btn-text">{ctaText}</span>
                 <span className="btn-icon">
-                  <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M0.74932 11.6218L11.3559 1.01522M11.3559 1.01522L3.13581 0.750059M11.3559 1.01522L11.6211 9.23534" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                  <svg
+                    width="13"
+                    height="13"
+                    viewBox="0 0 13 13"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M0.74932 11.6218L11.3559 1.01522M11.3559 1.01522L3.13581 0.750059M11.3559 1.01522L11.6211 9.23534"
+                      stroke="white"
+                      strokeWidth="1.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
                   </svg>
                 </span>
               </Link>
@@ -55,8 +96,8 @@ const Banner = ({
         </div>
       </div>
     </section>
-  )
-}
+  );
+};
 
 Banner.propTypes = {
   title: PropTypes.string,
@@ -64,7 +105,8 @@ Banner.propTypes = {
   ctaText: PropTypes.string,
   ctaLink: PropTypes.string,
   backgroundImage: PropTypes.string,
-  showCta: PropTypes.bool
-}
+  mobileInnerBanner: PropTypes.string,
+  showCta: PropTypes.bool,
+};
 
-export default Banner
+export default Banner;
