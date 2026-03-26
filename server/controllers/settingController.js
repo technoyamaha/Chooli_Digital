@@ -10,6 +10,7 @@ const getSettings = async (req, res, next) => {
         siteTitle: "Chooli Digital",
         siteDescription: "A modern CMS built with React and Node.js",
         activeTheme: "default",
+            
       });
     }
 
@@ -27,6 +28,7 @@ const getSettings = async (req, res, next) => {
         logoImage: settings.logoImage,
         footerLogo: settings.footerLogo,
         innerPagesBanner: settings.innerPagesBanner,
+        mobileInnerBanner: settings.mobileInnerBanner,   
         contactPhone: settings.contactPhone,
         contactEmail: settings.contactEmail,
         headerScripts: settings.headerScripts
@@ -63,6 +65,7 @@ const updateSettings = async (req, res, next) => {
       preFooterCtaText,
       preFooterCtaButtonText,
       preFooterCtaButtonUrl,
+      mobileInnerBanner,
     } = req.body;
 
     // Get existing settings or create if not exists
@@ -107,6 +110,8 @@ const updateSettings = async (req, res, next) => {
       updateData.preFooterCtaButtonText = preFooterCtaButtonText;
     if (preFooterCtaButtonUrl !== undefined)
       updateData.preFooterCtaButtonUrl = preFooterCtaButtonUrl;
+    if (mobileInnerBanner !== undefined)
+      updateData.mobileInnerBanner = mobileInnerBanner;
 
     // Update settings
     await settings.update(updateData);
@@ -121,6 +126,7 @@ const updateSettings = async (req, res, next) => {
         logoImage: settings.logoImage,
         footerLogo: settings.footerLogo,
         innerPagesBanner: settings.innerPagesBanner,
+        mobileInnerBanner: settings.mobileInnerBanner,
         contactPhone: settings.contactPhone,
         headerScripts: settings.headerScripts
           ? JSON.parse(settings.headerScripts)

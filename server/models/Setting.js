@@ -65,6 +65,11 @@ module.exports = (sequelize) => {
         allowNull: true,
         field: "inner_pages_banner",
       },
+      mobileInnerBanner: {
+        type: DataTypes.STRING,
+        allowNull: true,
+        field: "mobile_inner_banner",
+      },
       headerScripts: {
         type: DataTypes.TEXT("long"),
         allowNull: true,
