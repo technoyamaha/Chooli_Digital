@@ -1,7 +1,7 @@
 {
   "name": "reactpress-server",
   "version": "1.0.0",
-  "description": "Chooli Digital CMS Backend - Node.js + Express + MySQL",
+  "description": "Chooli Digital",
   "main": "server.js",
   "scripts": {
     "start": "nodemon server.js",

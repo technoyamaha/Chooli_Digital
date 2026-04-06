@@ -80,7 +80,7 @@ const Home = () => {
 
   if (loading) return <Loading />;
 
-  const siteTitle = settings?.siteTitle || 'Chooli Digital CMS';
+  const siteTitle = settings?.siteTitle || 'Chooli Digital';
   const siteDescription = settings?.siteDescription || 'A modern content management system built with React and Node.js';
   
   // Get dynamic sections data

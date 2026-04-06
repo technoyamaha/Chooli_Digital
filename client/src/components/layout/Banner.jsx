@@ -16,7 +16,7 @@ const Banner = ({
   
 
   
-  const [isMobile, setIsMobile] = useState(window.innerWidth <= 650);
+  const [isMobile, setIsMobile] = useState(window.innerWidth <= 767);
 
   useEffect(() => {
     const handleResize = () => {
