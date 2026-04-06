@@ -328,6 +328,7 @@ section.bussiness-block.define_float.seo-service-section + section.bussiness-blo
         .ppc-workflow-section ul.seo-benefits-list.ppc-workflow { align-items: flex-start; }
 .faq-section .faq-card-box .faq-btn { font-size: 24px; padding: 20px 30px; }
 .faq-section .faq-outer-wrapper .faq-card-box .card-body { font-size: 18px; line-height: 30px; padding: 20px 30px; }
+.banner-mina-img img {object-fit: cover;object-position: bottom;}
 }
 
 @media (max-width:575px){

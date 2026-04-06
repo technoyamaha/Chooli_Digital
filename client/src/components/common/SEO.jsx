@@ -55,7 +55,7 @@ const SEO = ({
 
     // Cleanup function to reset title on unmount (optional)
     return () => {
-      document.title = 'Chooli Digital CMS';
+      document.title = 'Chooli Digital';
     };
   }, [title, description, image, url]);
 

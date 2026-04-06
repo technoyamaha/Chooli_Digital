@@ -88,7 +88,7 @@ const CategoryPosts = () => {
     );
   }
 
-  const siteTitle = settings?.siteTitle || 'Chooli Digital CMS';
+  const siteTitle = settings?.siteTitle || 'Chooli Digital';
   const pageTitle = category ? `${category.name} - ${siteTitle}` : `Category - ${siteTitle}`;
   const pageDescription = category ? `Browse all posts in the ${category.name} category` : 'Browse posts by category';
 
