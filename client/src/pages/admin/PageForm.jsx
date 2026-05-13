@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import ReactQuill from "react-quill";
-import "react-quill/dist/quill.snow.css";
+import CKEditorField from "../../components/admin/CKEditorField";
 import pageService from "../../services/pageService";
 import Button from "../../components/common/Button";
 import Input from "../../components/common/Input";
@@ -32,6 +31,21 @@ const PageForm = () => {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
+  // FAQ state
+  const createFaqItem = () => ({
+    id: typeof crypto !== "undefined" && crypto.randomUUID
+      ? crypto.randomUUID()
+      : `${Date.now()}-${Math.random()}`,
+    question: "",
+    answer: "",
+  });
+  const [faqItems, setFaqItems] = useState([]);
+
+  const addFaq = () => setFaqItems(prev => [...prev, createFaqItem()]);
+  const deleteFaq = (index) => setFaqItems(prev => prev.filter((_, i) => i !== index));
+  const updateFaq = (index, key, value) =>
+    setFaqItems(prev => prev.map((faq, i) => (i === index ? { ...faq, [key]: value } : faq)));
+
   useEffect(() => {
     if (isEditMode) {
       fetchPage();
@@ -55,6 +69,16 @@ const PageForm = () => {
           metaDescription: page.metaDescription || "",
           template: page.template || "normal",
         });
+
+        // Load FAQ
+        let parsedFaq = [];
+        if (page.faq) {
+          try {
+            parsedFaq = typeof page.faq === "string" ? JSON.parse(page.faq) : page.faq;
+            if (typeof parsedFaq === "string") parsedFaq = JSON.parse(parsedFaq);
+          } catch { parsedFaq = []; }
+        }
+        setFaqItems(Array.isArray(parsedFaq) ? parsedFaq : []);
       }
     } catch (err) {
       setError(err.response?.data?.message || "Failed to fetch page");
@@ -138,6 +162,7 @@ const PageForm = () => {
         metaTitle: formData.metaTitle.trim() || null,
         metaDescription: formData.metaDescription.trim() || null,
         template: formData.template,
+        faq: faqItems,
       };
 
       if (isEditMode) {
@@ -160,28 +185,6 @@ const PageForm = () => {
       setLoading(false);
     }
   };
-
-  const quillModules = {
-    toolbar: [
-      [{ header: [1, 2, 3, false] }],
-      ["bold", "italic", "underline", "strike"],
-      [{ list: "ordered" }, { list: "bullet" }],
-      ["link", "image"],
-      ["clean"],
-    ],
-  };
-
-  const quillFormats = [
-    "header",
-    "bold",
-    "italic",
-    "underline",
-    "strike",
-    "list",
-    "bullet",
-    "link",
-    "image",
-  ];
 
   if (fetchLoading) {
     return (
@@ -253,18 +256,67 @@ const PageForm = () => {
               Content <span className={styles.required}>*</span>
             </label>
             <div className={styles.editorWrapper}>
-              <ReactQuill
-                theme="snow"
+              <CKEditorField
                 value={formData.content}
                 onChange={(value) => handleChange("content", value)}
-                modules={quillModules}
-                formats={quillFormats}
-                placeholder="Write your page content here..."
               />
             </div>
             {errors.content && (
               <span className={styles.errorText}>{errors.content}</span>
             )}
+          </div>
+
+          {/* FAQ SECTION */}
+          <div className={styles.formGroup}>
+            <label style={{ marginBottom: '10px', display: 'block' }}>Frequently Asked Questions</label>
+            <button
+              type="button"
+              onClick={addFaq}
+              className={styles.addKeywordBtn}
+              style={{ marginBottom: "15px" }}
+            >
+              + Add FAQ
+            </button>
+
+            {(Array.isArray(faqItems) ? faqItems : []).map((faq, index) => (
+              <div
+                key={faq.id}
+                style={{
+                  border: "1px solid #eee",
+                  padding: "15px",
+                  marginBottom: "15px",
+                  borderRadius: "6px",
+                }}
+              >
+                <div className={styles.formGroup}>
+                  <label>Question</label>
+                  <input
+                    type="text"
+                    value={faq.question}
+                    onChange={(e) => updateFaq(index, "question", e.target.value)}
+                    placeholder="Enter question..."
+                    className={styles.input}
+                  />
+                </div>
+                <div className={styles.formGroup}>
+                  <label>Answer</label>
+                  <textarea
+                    rows="4"
+                    value={faq.answer}
+                    onChange={(e) => updateFaq(index, "answer", e.target.value)}
+                    placeholder="Enter answer..."
+                    className={styles.textarea}
+                  />
+                </div>
+                <button
+                  type="button"
+                  onClick={() => deleteFaq(index)}
+                  className={styles.removeBtn}
+                >
+                  Delete FAQ
+                </button>
+              </div>
+            ))}
           </div>
         </div>
 

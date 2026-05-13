@@ -13,7 +13,7 @@ const Header = ({
 }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [isSticky, setIsSticky] = useState(false)
-  const [isServicesOpen, setIsServicesOpen] = useState(false)
+  const [openDropdownIndex, setOpenDropdownIndex] = useState(null)
   const [services, setServices] = useState([])
   const location = useLocation()
 
@@ -41,7 +41,7 @@ const Header = ({
   // Close mobile menu when route changes
   useEffect(() => {
     setIsMobileMenuOpen(false)
-    setIsServicesOpen(false)
+    setOpenDropdownIndex(null)
   }, [location])
 
   // Fetch services for dropdown
@@ -61,9 +61,9 @@ const Header = ({
     setIsMobileMenuOpen(prev => !prev)
   }
 
-  const toggleServicesDropdown = (e) => {
+  const toggleServicesDropdown = (e, index) => {
     e.preventDefault()
-    setIsServicesOpen(prev => !prev)
+    setOpenDropdownIndex(prev => prev === index ? null : index)
   }
 
   const isActiveRoute = (href) => {
@@ -106,16 +106,17 @@ const Header = ({
                     // If item has children — show as dropdown
                     if (item.children && item.children.length > 0) {
                       return (
-                        <li key={index} className={`nav-item dropdown ${isServicesOpen ? 'open' : ''}`}>
+                        <li key={index} className={`nav-item dropdown ${openDropdownIndex === index ? 'open' : ''}`}>
                           <a
                             className="nav-link service-toggle"
                             href="#"
-                            onClick={toggleServicesDropdown}
+                            onClick={(e) => toggleServicesDropdown(e, index)}
+                            style={{ cursor: 'default', userSelect: 'none' }}
                           >
                             {item.label}
                             <span className="menu-arrow"></span>
                           </a>
-                          <ul className="submenu" style={{ display: isServicesOpen ? 'block' : 'none' }}>
+                          <ul className="submenu" style={{ display: openDropdownIndex === index ? 'block' : 'none' }}>
                             {item.children.map((child, ci) => (
                               <li key={ci} className={isActiveRoute(child.href) ? 'active' : ''}>
                                 <Link to={child.href}>{child.label}</Link>

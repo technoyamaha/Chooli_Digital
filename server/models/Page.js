@@ -65,6 +65,19 @@ module.exports = (sequelize) => {
         allowNull: false,
         defaultValue: 0,
       },
+      faq: {
+        type: DataTypes.TEXT,
+        allowNull: true,
+        get() {
+          const val = this.getDataValue('faq');
+          if (!val) return [];
+          try { return typeof val === 'string' ? JSON.parse(val) : val; }
+          catch { return []; }
+        },
+        set(val) {
+          this.setDataValue('faq', val ? JSON.stringify(val) : null);
+        }
+      },
     },
     {
       tableName: "pages",
