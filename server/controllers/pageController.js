@@ -154,6 +154,7 @@ const createPage = async (req, res, next) => {
       parentId = null,
       metaTitle,
       metaDescription,
+      faq,
     } = req.body;
 
     // Normalize pageType from frontend
@@ -269,6 +270,7 @@ const createPage = async (req, res, next) => {
       priority: maxPriority + 1,
       metaTitle,
       metaDescription,
+      faq: faq ? JSON.stringify(faq) : null,
     });
 
     const createdPage = await Page.findByPk(page.id, {
@@ -307,6 +309,7 @@ const updatePage = async (req, res, next) => {
       priority,
       metaTitle,
       metaDescription,
+      faq,
     } = req.body;
 
     const page = await Page.findByPk(id);
@@ -492,6 +495,11 @@ const updatePage = async (req, res, next) => {
     ) {
       updateData.metaDescription = metaDescription;
       fieldsToUpdate.push("metaDescription");
+    }
+
+    if (faq !== undefined) {
+      updateData.faq = faq ? JSON.stringify(faq) : null;
+      fieldsToUpdate.push("faq");
     }
 
     if (fieldsToUpdate.length > 0) {

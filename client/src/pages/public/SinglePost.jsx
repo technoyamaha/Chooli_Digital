@@ -68,6 +68,13 @@ const SinglePost = () => {
     });
   };
 
+  // Fix image URLs in content — prepend server base for /uploads/ paths
+  const fixContentImages = (html) => {
+    if (!html) return html
+    const baseUrl = import.meta.env.VITE_API_URL?.replace('/api', '') || 'http://localhost:5001'
+    return html.replace(/src="(\/uploads\/[^"]+)"/g, `src="${baseUrl}$1"`)
+  }
+
   const generateDescription = (content, maxLength = 160) => {
     const text = content.replace(/<[^>]*>/g, '');
     return text.length > maxLength ? text.substring(0, maxLength) + '...' : text;
@@ -182,7 +189,7 @@ const SinglePost = () => {
               </div>
               <div className="blog-description">
                 <h2>{post.title}</h2>
-                <div className="bottom-blog-content disc" dangerouslySetInnerHTML={{ __html: post.content }} />
+                <div className="bottom-blog-content disc" dangerouslySetInnerHTML={{ __html: fixContentImages(post.content) }} />
               </div>
             </div>
             <div className="bottom-blog-form faq-section">

@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import ReactQuill from "react-quill";
-import "react-quill/dist/quill.snow.css";
+import CKEditorField from "../../components/admin/CKEditorField";
 import postService from "../../services/postService";
 import categoryService from "../../services/categoryService";
 import tagService from "../../services/tagService";
@@ -353,15 +352,7 @@ const PostForm = () => {
     }
   };
 
-  const quillModules = {
-    toolbar: [
-      [{ header: [1, 2, 3, false] }],
-      ["bold", "italic", "underline", "strike"],
-      [{ list: "ordered" }, { list: "bullet" }],
-      ["link", "image"],
-      ["clean"],
-    ],
-  };
+  const quillModules = {};
 
   if (loading && isEditMode) {
     return (
@@ -432,12 +423,9 @@ const PostForm = () => {
             <label htmlFor="content">
               Content <span className={styles.required}>*</span>
             </label>
-            <ReactQuill
-              theme="snow"
+            <CKEditorField
               value={formData.content}
               onChange={handleContentChange}
-              modules={quillModules}
-              className={errors.content ? styles.quillError : ""}
             />
             {errors.content && (
               <span className={styles.error}>{errors.content}</span>
