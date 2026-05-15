@@ -111,6 +111,8 @@ const Services = () => {
     sub_title: "",
     sub_description: "",
     sub_image: "",
+    sub_button_text: "",
+    sub_button_url: "",
   });
 
   // 3rd SEO Strategy Section
@@ -120,10 +122,8 @@ const Services = () => {
     left_title: "",
     left_description: "",
     benefits_title: "",
-    benefit_1: "",
-    benefit_2: "",
-    benefit_3: "",
   });
+  const [benefits, setBenefits] = useState([{ id: Date.now(), value: "" }]);
 
   // SECTION 4 — SEO SERVICES TABS
   const [tabsSection, setTabsSection] = useState({
@@ -153,6 +153,24 @@ const Services = () => {
     right_image: "",
     points: "",
   });
+
+  // SECTION 6.5 — SEO TEXT BLOCK
+  const [seoTextBlock, setSeoTextBlock] = useState({
+    block_title: "",
+    block_description: "",
+  });
+
+  // SEO PAGE FAQ
+  const [seoFaqItems, setSeoFaqItems] = useState([]);
+  const createFaqItem = () => ({
+    id: typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`,
+    question: "",
+    answer: "",
+  });
+  const addSeoFaq = () => setSeoFaqItems(prev => [...prev, createFaqItem()]);
+  const deleteSeoFaq = (index) => setSeoFaqItems(prev => prev.filter((_, i) => i !== index));
+  const updateSeoFaq = (index, key, value) =>
+    setSeoFaqItems(prev => prev.map((faq, i) => (i === index ? { ...faq, [key]: value } : faq)));
 
   // SECTION 7 — CTA SECTION
   const [ctaSection, setCtaSection] = useState({
@@ -186,6 +204,7 @@ const Services = () => {
   const reviewsRightBottomDescriptionRef = useRef(null);
   const whyChooseDescriptionRef = useRef(null);
   const ctaDescriptionRef = useRef(null);
+  const seoTextBlockDescriptionRef = useRef(null);
   const tabDescriptionRefs = useRef([]);
   const tabDescriptionModulesRef = useRef([]);
   const whyChoosePointsRef = useRef(null);
@@ -248,6 +267,11 @@ const Services = () => {
 
   const whyChoosePointsModules = useMemo(
     () => getQuillModules(whyChoosePointsRef),
+    [],
+  );
+
+  const seoTextBlockDescriptionModules = useMemo(
+    () => getQuillModules(seoTextBlockDescriptionRef),
     [],
   );
 
@@ -329,6 +353,13 @@ const Services = () => {
           fields[f.field_key] = f.field_value;
         });
         setSeoStrategy((prev) => ({ ...prev, ...fields }));
+
+        // Load benefits array
+        const loadedBenefits = [];
+        for (let i = 1; i <= 20; i++) {
+          if (fields[`benefit_${i}`]) loadedBenefits.push(fields[`benefit_${i}`]);
+        }
+        setBenefits(loadedBenefits.length > 0 ? loadedBenefits.map((v, i) => ({ id: i, value: v })) : [{ id: Date.now(), value: "" }]);
       }
 
       // SECTION 4 — SERVICES TABS
@@ -382,6 +413,32 @@ const Services = () => {
         setWhyChoose((prev) => ({ ...prev, ...fields }));
       }
 
+      // SECTION 6.5 — SEO TEXT BLOCK
+      const seoTextSection = sections.find(
+        (s) => s.section_key === "seo_text_block_section",
+      );
+      if (seoTextSection) {
+        const fields = {};
+        seoTextSection.fields.forEach((f) => {
+          fields[f.field_key] = f.field_value;
+        });
+        setSeoTextBlock((prev) => ({ ...prev, ...fields }));
+      }
+
+      // SEO PAGE FAQ
+      const seoFaqSection = sections.find((s) => s.section_key === "seo_faq_section");
+      if (seoFaqSection) {
+        const faqField = seoFaqSection.fields.find(f => f.field_key === "faq_items");
+        if (faqField?.field_value) {
+          try {
+            const parsed = typeof faqField.field_value === "string"
+              ? JSON.parse(faqField.field_value)
+              : faqField.field_value;
+            setSeoFaqItems(Array.isArray(parsed) ? parsed : []);
+          } catch { setSeoFaqItems([]); }
+        }
+      }
+
       // SECTION 7 — CTA
       const ctaSectionData = sections.find(
         (s) => s.section_key === "cta_section",
@@ -425,6 +482,8 @@ const Services = () => {
             subHeading.sub_description || "",
           ),
           sub_image: subHeading.sub_image || "",
+          sub_button_text: subHeading.sub_button_text || "",
+          sub_button_url: subHeading.sub_button_url || "",
         },
         seo_strategy_section: {
           section_title: seoStrategy.section_title || "",
@@ -436,9 +495,7 @@ const Services = () => {
             seoStrategy.left_description || "",
           ),
           benefits_title: seoStrategy.benefits_title || "",
-          benefit_1: seoStrategy.benefit_1 || "",
-          benefit_2: seoStrategy.benefit_2 || "",
-          benefit_3: seoStrategy.benefit_3 || "",
+          ...Object.fromEntries(benefits.filter(b => b.value.trim()).map((b, i) => [`benefit_${i + 1}`, b.value])),
         },
         services_tabs_section: {
           services_tabs_title: tabsSection.services_tabs_title || "",
@@ -472,6 +529,13 @@ const Services = () => {
           left_image: whyChoose.left_image || "",
           right_image: whyChoose.right_image || "",
           points: whyChoose.points || "",
+        },
+        seo_text_block_section: {
+          block_title: seoTextBlock.block_title || "",
+          block_description: stripApiBaseFromHtml(seoTextBlock.block_description || ""),
+        },
+        seo_faq_section: {
+          faq_items: JSON.stringify(seoFaqItems),
         },
         cta_section: {
           cta_title: ctaSection.cta_title || "",
@@ -669,6 +733,36 @@ const Services = () => {
                     formats={quillFormats}
                   />
                 </div>
+
+                <div className={styles.formGroup}>
+                  <label>Button Text</label>
+                  <input
+                    type="text"
+                    placeholder="e.g. Learn More"
+                    value={subHeading.sub_button_text}
+                    onChange={(e) =>
+                      setSubHeading((prev) => ({
+                        ...prev,
+                        sub_button_text: e.target.value,
+                      }))
+                    }
+                  />
+                </div>
+
+                <div className={styles.formGroup}>
+                  <label>Button URL</label>
+                  <input
+                    type="text"
+                    placeholder="/contact or https://example.com"
+                    value={subHeading.sub_button_url}
+                    onChange={(e) =>
+                      setSubHeading((prev) => ({
+                        ...prev,
+                        sub_button_url: e.target.value,
+                      }))
+                    }
+                  />
+                </div>
               </div>
             </div>
           </div>
@@ -767,46 +861,43 @@ const Services = () => {
                   />
                 </div>
 
+                {/* Dynamic Benefits Array */}
                 <div className={styles.formGroup}>
-                  <label>Benefit 1</label>
-                  <input
-                    type="text"
-                    value={seoStrategy.benefit_1}
-                    onChange={(e) =>
-                      setSeoStrategy((prev) => ({
-                        ...prev,
-                        benefit_1: e.target.value,
-                      }))
-                    }
-                  />
-                </div>
-
-                <div className={styles.formGroup}>
-                  <label>Benefit 2</label>
-                  <input
-                    type="text"
-                    value={seoStrategy.benefit_2}
-                    onChange={(e) =>
-                      setSeoStrategy((prev) => ({
-                        ...prev,
-                        benefit_2: e.target.value,
-                      }))
-                    }
-                  />
-                </div>
-
-                <div className={styles.formGroup}>
-                  <label>Benefit 3</label>
-                  <input
-                    type="text"
-                    value={seoStrategy.benefit_3}
-                    onChange={(e) =>
-                      setSeoStrategy((prev) => ({
-                        ...prev,
-                        benefit_3: e.target.value,
-                      }))
-                    }
-                  />
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
+                    <label>Benefits</label>
+                    <button
+                      type="button"
+                      onClick={() => setBenefits(prev => [...prev, { id: Date.now(), value: "" }])}
+                      style={{ padding: '4px 10px', background: '#F07027', color: '#fff', border: 'none', borderRadius: '4px', cursor: 'pointer', fontSize: '13px' }}
+                    >
+                      + Add Benefit
+                    </button>
+                  </div>
+                  {benefits.map((benefit, i) => (
+                    <div key={benefit.id} style={{ display: 'flex', gap: '8px', marginBottom: '8px', alignItems: 'center' }}>
+                      <input
+                        type="text"
+                        value={benefit.value}
+                        placeholder={`Benefit ${i + 1}`}
+                        onChange={(e) => {
+                          setBenefits(prev => prev.map((b, idx) => idx === i ? { ...b, value: e.target.value } : b))
+                        }}
+                        style={{ flex: 1 }}
+                      />
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setBenefits(prev => {
+                            const updated = prev.filter((_, idx) => idx !== i)
+                            return updated.length > 0 ? updated : [{ id: Date.now(), value: "" }]
+                          })
+                        }}
+                        style={{ padding: '4px 8px', background: '#e53e3e', color: '#fff', border: 'none', borderRadius: '4px', cursor: 'pointer', fontSize: '13px', flexShrink: 0 }}
+                      >
+                        ✕
+                      </button>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
@@ -1271,8 +1362,80 @@ const Services = () => {
             </div> */}
           </div>
 
-          {/* SECTION 7 — CTA */}
+          {/* SECTION 6.5 — SEO TEXT BLOCK */}
           <div className={styles.sectionCard}>
+            <h3>Section 6.5 — SEO Text Block</h3>
+            <p style={{ fontSize: '13px', color: '#888', marginBottom: '16px' }}>
+              A standalone text section displayed after Why Choose Us. Use it for additional SEO content, marketing copy, or any supporting text.
+            </p>
+
+            <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+              <label>Title</label>
+              <ReactQuill
+                theme="snow"
+                value={seoTextBlock.block_title}
+                onChange={(value) =>
+                  setSeoTextBlock((prev) => ({ ...prev, block_title: value }))
+                }
+                formats={quillFormats}
+                modules={quillTitleModules}
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Description</label>
+              <ReactQuill
+                ref={seoTextBlockDescriptionRef}
+                theme="snow"
+                value={addApiBaseToHtmlImages(seoTextBlock.block_description)}
+                onChange={(value) =>
+                  setSeoTextBlock((prev) => ({
+                    ...prev,
+                    block_description: stripApiBaseFromHtml(value),
+                  }))
+                }
+                modules={seoTextBlockDescriptionModules}
+                formats={quillFormats}
+              />
+            </div>
+          </div>
+
+          {/* SEO PAGE FAQ */}
+          <div className={styles.sectionCard}>
+            <h3>FAQ Section</h3>
+            <button type="button" onClick={addSeoFaq} className={styles.addBtn} style={{ marginBottom: '15px' }}>
+              + Add FAQ
+            </button>
+            {seoFaqItems.map((faq, index) => (
+              <div key={faq.id || index} style={{ border: '1px solid #eee', padding: '15px', marginBottom: '15px', borderRadius: '6px' }}>
+                <div className={styles.formGroup}>
+                  <label>Question</label>
+                  <input
+                    type="text"
+                    value={faq.question}
+                    onChange={(e) => updateSeoFaq(index, "question", e.target.value)}
+                    placeholder="Enter question..."
+                    className={styles.input}
+                  />
+                </div>
+                <div className={styles.formGroup}>
+                  <label>Answer</label>
+                  <textarea
+                    rows="4"
+                    value={faq.answer}
+                    onChange={(e) => updateSeoFaq(index, "answer", e.target.value)}
+                    placeholder="Enter answer..."
+                    className={styles.textarea}
+                  />
+                </div>
+                <button type="button" onClick={() => deleteSeoFaq(index)} className={styles.deleteBtn}>
+                  Delete FAQ
+                </button>
+              </div>
+            ))}
+          </div>
+
+          {/* SECTION 7 — CTA */}          <div className={styles.sectionCard}>
             <h3>Section 7 — Call To Action</h3>
 
             <div className={styles.grid}>

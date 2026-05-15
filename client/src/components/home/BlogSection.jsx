@@ -9,6 +9,9 @@ const BlogSection = ({ title, posts, ctaText = "Read more blogs", ctaLink }) => 
         <div className="latest-news-blk-inner">
           <div className="top-heading">
             <h2 className="sub-h2" dangerouslySetInnerHTML={{ __html: title }} />
+            <div class="disp-blk disc">
+              <p>Stay informed with practical marketing advice for small businesses.</p>
+              </div>
           </div>
           <div className="new-grid-main">
             {posts && posts.length > 0 && (

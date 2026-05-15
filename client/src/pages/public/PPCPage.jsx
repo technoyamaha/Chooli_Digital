@@ -76,6 +76,7 @@ useBodyClass("ppc-page");
   if (!pageData) return null;
 
   const section2 = pageData.find(s => s.section_key === 'section_2');
+  const section2_5 = pageData.find(s => s.section_key === 'section_2_5');
   const section3 = pageData.find(s => s.section_key === 'section_3');
   const section4 = pageData.find(s => s.section_key === 'section_4');
   const section5 = pageData.find(s => s.section_key === 'section_5');
@@ -111,9 +112,60 @@ useBodyClass("ppc-page");
                 <img src={getImageUrl(getFieldValue(section3, 'section_image'))} alt="PPC Services" />
               </div>
               <div className="ryt-content-td">
-                <div className="sub-h2" dangerouslySetInnerHTML={{ __html: getFieldValue(section3, 'section_title') }} />
+                {/* <div className="sub-h2" dangerouslySetInnerHTML={{ __html: getFieldValue(section3, 'section_title') }} /> */}
                 <div className="disp-blk">
                   <p className="disc" dangerouslySetInnerHTML={{ __html: getFieldValue(section3, 'section_description') }} />
+                </div>
+                {(getFieldValue(section3, 'button_text') || getFieldValue(section3, 'button_url')) && (
+                  <div className="main-btn-all">
+                    <a className="awesome-btn" href={getFieldValue(section3, 'button_url') || '/contact'}>
+                      <span className="btn-text">{getFieldValue(section3, 'button_text') || 'Start Your Paid Ads Strategy'}</span>
+                      <span className="btn-icon">
+                        <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0.74932 11.6218L11.3559 1.01522M11.3559 1.01522L3.13581 0.750059M11.3559 1.01522L11.6211 9.23534" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
+                      </span>
+                    </a>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+
+      {/* Section 2.5 — Strategy Text Block */}
+      {section2_5 && (
+        <section className="bussiness-block define_float seo-strategy-section ppc-gueesswork bg-grey">
+          <div className="container">
+            <div className="heading-wrapper text-center heading-container-sm">
+              <div className="sub-h2" dangerouslySetInnerHTML={{ __html: getFieldValue(section2_5, 'section_title') }} />
+            </div>
+          </div>
+          <div className="container">
+            <div className="business-inner-grid commitment-inner-grid seo-strategy-grid">
+              <div className="left-content-td">
+                <div className="disp-blk disc" dangerouslySetInnerHTML={{ __html: getFieldValue(section2_5, 'left_description') }} />
+              </div>
+              <div className="ryt-content-td white-box">
+                <div className="disp-blk disc">
+                  {getFieldValue(section2_5, 'right_points') && (
+                    <ul className="seo-benefits-list">
+                      {getFieldValue(section2_5, 'right_points').split('\n').filter(p => p.trim()).map((point, i) => (
+                        <li key={i}>
+                          <span className="tick-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <rect width="24" height="24" rx="12" fill="#31A347"/>
+                              <path d="M7.47656 12.0468L10.3325 14.9027C10.3749 14.9451 10.4324 14.9689 10.4923 14.9689C10.5523 14.9689 10.6098 14.9451 10.6522 14.9027L16.5239 9.03101" stroke="white" strokeWidth="1.2"/>
+                            </svg>
+                          </span>
+                          <span className="list-text">{point.trim()}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {getFieldValue(section2_5, 'right_bottom_description') && (
+                    <div dangerouslySetInnerHTML={{ __html: getFieldValue(section2_5, 'right_bottom_description') }} />
+                  )}
                 </div>
               </div>
             </div>
@@ -130,7 +182,7 @@ useBodyClass("ppc-page");
           <div className="container">
             <div className="heading-wrapper text-center heading-container-sm">
               <div className="sub-h2" dangerouslySetInnerHTML={{ __html: getFieldValue(section4, 'section_title') }} />
-              <p className="disc" dangerouslySetInnerHTML={{ __html: getFieldValue(section4, 'section_description') }} />
+              {/* <p className="disc" dangerouslySetInnerHTML={{ __html: getFieldValue(section4, 'section_description') }} /> */}
             </div>
           </div>
 
@@ -160,6 +212,14 @@ useBodyClass("ppc-page");
                   <div className="disc" dangerouslySetInnerHTML={{ __html: getFieldValue(section4, 'card_4_description') }} />
                 </div>
               </div>
+              {getFieldValue(section4, 'card_5_title') && (
+              <div className="ryt-content-td white-box">
+                <div className="disp-blk">
+                  <h4>{getFieldValue(section4, 'card_5_title')}</h4>
+                  <div className="disc" dangerouslySetInnerHTML={{ __html: getFieldValue(section4, 'card_5_description') }} />
+                </div>
+              </div>
+              )}
             </div>
           </div>
         </section>
@@ -181,34 +241,25 @@ useBodyClass("ppc-page");
                 <div className="disp-blk">
                   <div className="white-box">
                     <ul className="seo-benefits-list">
-                      <li>
-                        <span className="tick-icon">
-                          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <rect width="24" height="24" rx="12" fill="#31A347" />
-                            <path d="M7.47656 12.0468L10.3325 14.9027C10.3749 14.9451 10.4324 14.9689 10.4923 14.9689C10.5523 14.9689 10.6098 14.9451 10.6522 14.9027L16.5239 9.03101" stroke="white" strokeWidth="1.2" />
-                          </svg>
-                        </span>
-                        <span className="list-text" dangerouslySetInnerHTML={{ __html: stripOuterPTag(getFieldValue(section5, 'point_1')) }} />
-                      </li>
-                      <li>
-                        <span className="tick-icon">
-                          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <rect width="24" height="24" rx="12" fill="#31A347" />
-                            <path d="M7.47656 12.0468L10.3325 14.9027C10.3749 14.9451 10.4324 14.9689 10.4923 14.9689C10.5523 14.9689 10.6098 14.9451 10.6522 14.9027L16.5239 9.03101" stroke="white" strokeWidth="1.2" />
-                          </svg>
-                        </span>
-                        <span className="list-text" dangerouslySetInnerHTML={{ __html: stripOuterPTag(getFieldValue(section5, 'point_2')) }} />
-                      </li>
-                      <li>
-                        <span className="tick-icon">
-                          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <rect width="24" height="24" rx="12" fill="#31A347" />
-                            <path d="M7.47656 12.0468L10.3325 14.9027C10.3749 14.9451 10.4324 14.9689 10.4923 14.9689C10.5523 14.9689 10.6098 14.9451 10.6522 14.9027L16.5239 9.03101" stroke="white" strokeWidth="1.2" />
-                          </svg>
-                        </span>
-                        <span className="list-text" dangerouslySetInnerHTML={{ __html: stripOuterPTag(getFieldValue(section5, 'point_3')) }} />
-                      </li>
+                      {[1,2,3,4,5,6,7].map(num => {
+                        const point = getFieldValue(section5, `point_${num}`)
+                        if (!point) return null
+                        return (
+                          <li key={num}>
+                            <span className="tick-icon">
+                              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect width="24" height="24" rx="12" fill="#31A347" />
+                                <path d="M7.47656 12.0468L10.3325 14.9027C10.3749 14.9451 10.4324 14.9689 10.4923 14.9689C10.5523 14.9689 10.6098 14.9451 10.6522 14.9027L16.5239 9.03101" stroke="white" strokeWidth="1.2" />
+                              </svg>
+                            </span>
+                            <span className="list-text" dangerouslySetInnerHTML={{ __html: stripOuterPTag(point) }} />
+                          </li>
+                        )
+                      })}
                     </ul>
+                    {getFieldValue(section5, 'bottom_description') && (
+                      <div className="disp-blk disc" dangerouslySetInnerHTML={{ __html: getFieldValue(section5, 'bottom_description') }} />
+                    )}
                   </div>
                 </div>
               </div>
@@ -223,7 +274,7 @@ useBodyClass("ppc-page");
           <div className="container">
             <div className="heading-wrapper text-center heading-container-sm">
               <div className="sub-h2" dangerouslySetInnerHTML={{ __html: getFieldValue(section6, 'section_title') }} />
-              <p className="disc" dangerouslySetInnerHTML={{ __html: getFieldValue(section6, 'section_description') }} />
+              {/* <p className="disc" dangerouslySetInnerHTML={{ __html: getFieldValue(section6, 'section_description') }} /> */}
             </div>
             <div className="why-choose-ppc-box-wrapper">
               <div className="why-choose-ppc-box white-box">
@@ -238,6 +289,18 @@ useBodyClass("ppc-page");
                 <h4>{getFieldValue(section6, 'card_3_title')}</h4>
                 <div className="disc" dangerouslySetInnerHTML={{ __html: getFieldValue(section6, 'card_3_description') }} />
               </div>
+              <div className="why-choose-ppc-box white-box">
+                <h4>{getFieldValue(section6, 'card_4_title')}</h4>
+                <div className="disc" dangerouslySetInnerHTML={{ __html: getFieldValue(section6, 'card_4_description') }} />
+              </div>
+              <div className="why-choose-ppc-box white-box">
+                <h4>{getFieldValue(section6, 'card_5_title')}</h4>
+                <div className="disc" dangerouslySetInnerHTML={{ __html: getFieldValue(section6, 'card_5_description') }} />
+              </div>
+              <div className="why-choose-ppc-box white-box">
+                <h4>{getFieldValue(section6, 'card_6_title')}</h4>
+                <div className="disc" dangerouslySetInnerHTML={{ __html: getFieldValue(section6, 'card_6_description') }} />
+              </div>
             </div>
           </div>
         </section>
@@ -245,7 +308,7 @@ useBodyClass("ppc-page");
 
       {/* Section 7 - Types of PPC Campaigns */}
       {section7 && (
-        <section className="bussiness-block define_float ppc-strategy-section ppc-campaigns-offer-section">
+        <section className="bussiness-block define_float ppc-strategy-section ppc-campaigns-offer-section d-none">
           <div className="container">
             <div className="heading-wrapper text-center heading-container-sm">
               <div className="sub-h2" dangerouslySetInnerHTML={{ __html: getFieldValue(section7, 'section_title') }} />
@@ -350,7 +413,7 @@ useBodyClass("ppc-page");
 
       {/* Section 9 - PPC Campaign Workflow */}
       {section9 && (
-        <section className="bussiness-block define_float seo-high-quality-section ppc-workflow-section">
+        <section className="bussiness-block define_float seo-high-quality-section ppc-workflow-section d-none">
           <div className="container">
             <div className="heading-wrapper text-center heading-container-sm">
               <div className="sub-h2" dangerouslySetInnerHTML={{ __html: getFieldValue(section9, 'section_title') }} />
@@ -420,7 +483,7 @@ useBodyClass("ppc-page");
 
       {/* Section 10 - Why Choose Chooli Digital Marketing */}
       {section10 && (
-        <section className="bussiness-block define_float seo-comprehensive-section seo-digital-marketing-section ppc-digital-marketing-section bg-grey">
+        <section className="bussiness-block define_float seo-comprehensive-section seo-digital-marketing-section ppc-digital-marketing-section bg-grey d-none">
           <div className="container">
             <div className="heading-wrapper text-center">
               <div className="sub-h2" dangerouslySetInnerHTML={{ __html: getFieldValue(section10, 'section_title') }} />

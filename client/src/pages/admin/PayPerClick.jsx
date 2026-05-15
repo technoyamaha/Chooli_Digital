@@ -266,6 +266,16 @@ const PayPerClick = () => {
   //   Section 2nd Page Title
   const [sectionTwo, setSectionTwo] = useState({
     page_title: "",
+    button_text: "",
+    button_url: "",
+  });
+
+  // Section 2.5 — Strategy Text Block (between Section 2 and Section 3)
+  const [sectionTwoFive, setSectionTwoFive] = useState({
+    section_title: "",
+    left_description: "",
+    right_points: "",
+    right_bottom_description: "",
   });
 
   //   Section 3rd
@@ -273,6 +283,8 @@ const PayPerClick = () => {
     section_image: "",
     section_title: "",
     section_description: "",
+    button_text: "",
+    button_url: "",
   });
 
   const [sectionThreeImagePreview, setSectionThreeImagePreview] = useState("");
@@ -289,10 +301,9 @@ const PayPerClick = () => {
     section_title: "",
     section_description: "",
     section_image: "",
-    point_1: "",
-    point_2: "",
-    point_3: "",
+    bottom_description: "",
   });
+  const [sectionFivePoints, setSectionFivePoints] = useState([{ id: Date.now(), value: "" }]);
 
   const [sectionFiveImagePreview, setSectionFiveImagePreview] = useState("");
 
@@ -396,6 +407,8 @@ const PayPerClick = () => {
 
   // <---- EDITOR IMAGE HANDLING ---->
   const sectionThreeDescriptionRef = useRef(null);
+  const sectionTwoFiveLeftDescRef = useRef(null);
+  const sectionTwoFiveRightBottomRef = useRef(null);
   const sectionFourDescriptionRef = useRef(null);
   const sectionFiveDescriptionRef = useRef(null);
   const sectionFivePoint1Ref = useRef(null);
@@ -432,6 +445,14 @@ const PayPerClick = () => {
 
   const sectionThreeDescriptionModules = useMemo(
     () => getQuillModules(sectionThreeDescriptionRef),
+    [],
+  );
+  const sectionTwoFiveLeftDescModules = useMemo(
+    () => getQuillModules(sectionTwoFiveLeftDescRef),
+    [],
+  );
+  const sectionTwoFiveRightBottomModules = useMemo(
+    () => getQuillModules(sectionTwoFiveRightBottomRef),
     [],
   );
   const sectionFourDescriptionModules = useMemo(
@@ -552,6 +573,18 @@ const PayPerClick = () => {
           ...prev,
           ...fields,
         }));
+      }
+
+      // SECTION 2.5
+      const sectionTwoFiveData = sections.find(
+        (section) => section.section_key === "section_2_5",
+      );
+      if (sectionTwoFiveData) {
+        const fields = {};
+        sectionTwoFiveData.fields.forEach((field) => {
+          fields[field.field_key] = field.field_value;
+        });
+        setSectionTwoFive((prev) => ({ ...prev, ...fields }));
       }
 
       //   SECTION 3rd
@@ -890,6 +923,14 @@ const PayPerClick = () => {
         // },
         section_2: {
           page_title: sectionTwo.page_title || "",
+          button_text: sectionTwo.button_text || "",
+          button_url: sectionTwo.button_url || "",
+        },
+        section_2_5: {
+          section_title: sectionTwoFive.section_title || "",
+          left_description: stripApiBaseFromHtml(sectionTwoFive.left_description || ""),
+          right_points: sectionTwoFive.right_points || "",
+          right_bottom_description: stripApiBaseFromHtml(sectionTwoFive.right_bottom_description || ""),
         },
         section_3: {
           section_image: sectionThree.section_image || "",
@@ -897,6 +938,8 @@ const PayPerClick = () => {
           section_description: stripApiBaseFromHtml(
             sectionThree.section_description || "",
           ),
+          button_text: sectionThree.button_text || "",
+          button_url: sectionThree.button_url || "",
         },
         section_4: {
           section_title: sectionFour.section_title || "",
@@ -914,6 +957,11 @@ const PayPerClick = () => {
           point_1: stripApiBaseFromHtml(sectionFive.point_1 || ""),
           point_2: stripApiBaseFromHtml(sectionFive.point_2 || ""),
           point_3: stripApiBaseFromHtml(sectionFive.point_3 || ""),
+          point_4: stripApiBaseFromHtml(sectionFive.point_4 || ""),
+          point_5: stripApiBaseFromHtml(sectionFive.point_5 || ""),
+          point_6: stripApiBaseFromHtml(sectionFive.point_6 || ""),
+          point_7: stripApiBaseFromHtml(sectionFive.point_7 || ""),
+          bottom_description: stripApiBaseFromHtml(sectionFive.bottom_description || ""),
         },
         section_6: {
           section_title: sectionSix.section_title || "",
@@ -1250,6 +1298,100 @@ const PayPerClick = () => {
                     placeholder="At Chooli Digital Marketing, we take the guesswork out of paid advertising..."
                   />
                 </div>
+
+                <div className={styles.formGroup}>
+                  <label>Button Text</label>
+                  <input
+                    type="text"
+                    placeholder="e.g. Get Started"
+                    value={sectionThree.button_text}
+                    onChange={(e) =>
+                      setSectionThree((prev) => ({
+                        ...prev,
+                        button_text: e.target.value,
+                      }))
+                    }
+                  />
+                </div>
+
+                <div className={styles.formGroup}>
+                  <label>Button URL</label>
+                  <input
+                    type="text"
+                    placeholder="/contact or https://example.com"
+                    value={sectionThree.button_url}
+                    onChange={(e) =>
+                      setSectionThree((prev) => ({
+                        ...prev,
+                        button_url: e.target.value,
+                      }))
+                    }
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* SECTION 2.5 — Strategy Text Block */}
+          <div className={styles.sectionCard}>
+            <h3>Section 2.5 — Strategy Text Block</h3>
+            <p style={{ fontSize: '13px', color: '#888', marginBottom: '16px' }}>
+              Displayed between Section 2 and Section 3. Has a title, left description, right bullet points, and optional bottom text.
+            </p>
+
+            <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+              <label>Section Title</label>
+              <ReactQuill
+                theme="snow"
+                value={sectionTwoFive.section_title}
+                onChange={(value) => setSectionTwoFive((prev) => ({ ...prev, section_title: value }))}
+                modules={quillTitleModules}
+                formats={quillFormats}
+                placeholder="Paid Advertising Built Around Strategy, Not Guesswork"
+              />
+            </div>
+
+            <div className={styles.grid}>
+              <div>
+                <div className={styles.formGroup}>
+                  <label>Left Description</label>
+                  <ReactQuill
+                    ref={sectionTwoFiveLeftDescRef}
+                    theme="snow"
+                    value={addApiBaseToHtmlImages(sectionTwoFive.left_description)}
+                    onChange={(value) => setSectionTwoFive((prev) => ({ ...prev, left_description: stripApiBaseFromHtml(value) }))}
+                    modules={sectionTwoFiveLeftDescModules}
+                    formats={quillFormats}
+                    placeholder="Paid ads can work quickly, but only when the strategy is clear..."
+                  />
+                </div>
+              </div>
+
+              <div>
+                <div className={styles.formGroup}>
+                  <label>Right Bullet Points (one per line)</label>
+                  <textarea
+                    rows="6"
+                    value={sectionTwoFive.right_points}
+                    onChange={(e) => setSectionTwoFive((prev) => ({ ...prev, right_points: e.target.value }))}
+                    placeholder="Better targeting&#10;Clear campaign goals&#10;Stronger ad messaging"
+                    className={styles.textarea}
+                  />
+                  <small style={{ color: '#888', fontSize: '12px' }}>One point per line</small>
+                </div>
+
+                <div className={styles.formGroup}>
+                  <label>Right Bottom Description</label>
+                  <ReactQuill
+                    ref={sectionTwoFiveRightBottomRef}
+                    theme="snow"
+                    value={addApiBaseToHtmlImages(sectionTwoFive.right_bottom_description)}
+                    onChange={(value) => setSectionTwoFive((prev) => ({ ...prev, right_bottom_description: stripApiBaseFromHtml(value) }))}
+                    modules={sectionTwoFiveRightBottomModules}
+                    formats={quillFormats}
+                    placeholder="Paid ads are especially powerful when they work alongside SEO..."
+                  />
+                </div>
               </div>
             </div>
           </div>
@@ -1423,6 +1565,39 @@ const PayPerClick = () => {
                       placeholder="Measurable Results: Every campaign is designed to achieve tangible outcomes."
                     />
                   </div>
+
+                  {[4,5,6,7].map(num => (
+                    <div key={num} className={styles.formGroup}>
+                      <label>Point {num}</label>
+                      <input
+                        type="text"
+                        value={sectionFive[`point_${num}`] || ""}
+                        placeholder={`Point ${num}`}
+                        onChange={(e) =>
+                          setSectionFive((prev) => ({
+                            ...prev,
+                            [`point_${num}`]: e.target.value,
+                          }))
+                        }
+                      />
+                    </div>
+                  ))}
+
+                  <div className={styles.formGroup}>
+                    <label>Bottom Description</label>
+                    <textarea
+                      rows="4"
+                      value={sectionFive.bottom_description || ""}
+                      placeholder="Paid ads are not a replacement for SEO..."
+                      className={styles.textarea}
+                      onChange={(e) =>
+                        setSectionFive((prev) => ({
+                          ...prev,
+                          bottom_description: e.target.value,
+                        }))
+                      }
+                    />
+                  </div>
                 </div>
               </div>
 
@@ -1547,7 +1722,7 @@ const PayPerClick = () => {
           </div>
 
           {/* SECTION 6 */}
-          <div className={styles.sectionCard}>
+          {/* <div className={styles.sectionCard}>
             <div className={styles.headerRow}>
               <h3>Section 6</h3>
             </div>
@@ -1597,7 +1772,7 @@ const PayPerClick = () => {
                 styles={styles}
               />
             ))}
-          </div>
+          </div> */}
 
           {/* SECTION 7 */}
           <div className={styles.sectionCard}>
@@ -1770,11 +1945,10 @@ const PayPerClick = () => {
           </div>
 
           {/* SECTION 8 */}
-          <div className={styles.sectionCard}>
+          {/* <div className={styles.sectionCard}>
             <h3>Section 8</h3>
 
             <div className={styles.grid}>
-              {/* LEFT CONTENT */}
               <div>
                 <div className={`${styles.formGroup} ${styles.titleEditor}`}>
                   <label>Section Title</label>
@@ -1991,7 +2165,6 @@ const PayPerClick = () => {
                 </div>
               </div>
 
-              {/* RIGHT IMAGE */}
               <div className={styles.imageBox}>
                 <label>Section Image</label>
 
@@ -2038,7 +2211,7 @@ const PayPerClick = () => {
                 )}
               </div>
             </div>
-          </div>
+          </div> */}
 
           {/* SECTION 9 */}
           <div className={styles.sectionCard}>

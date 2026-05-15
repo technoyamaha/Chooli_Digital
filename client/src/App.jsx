@@ -106,6 +106,7 @@ function App() {
               <Route path="/category/:slug" element={<CategoryPosts />} />
               <Route path="/:slug" element={<SlugRouter />} />
               <Route path="/seo" element={<Services />} />
+              <Route path="/paid-ads" element={<PPCPage />} />
               <Route path="/pay-per-click" element={<PPCPage />} />
               <Route path="/ppc-advertising" element={<PPCPage />} />
               <Route path="/web-dev" element={<ServiceDetail />} />

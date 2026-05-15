@@ -166,6 +166,17 @@ const Homepage = () => {
     about_image: "",
   });
 
+  // 2.5 SEO Text Block (between About and Why Us)
+  const [seoBlock, setSeoBlock] = useState({
+    seo_block_title: "",
+    seo_block_description: "",
+  });
+  const seoBlockDescriptionRef = useRef(null);
+  const seoBlockDescriptionModules = useMemo(
+    () => getQuillModules(seoBlockDescriptionRef),
+    [],
+  );
+
   // 3rd section - Why Us
   const [whyus, setWhyus] = useState({
     whyus_title: "",
@@ -194,6 +205,18 @@ const Homepage = () => {
     contact_phone: "",
     contact_email: "",
   });
+
+  // Homepage FAQ
+  const [homeFaqItems, setHomeFaqItems] = useState([]);
+  const createHomeFaqItem = () => ({
+    id: typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random()}`,
+    question: "",
+    answer: "",
+  });
+  const addHomeFaq = () => setHomeFaqItems(prev => [...prev, createHomeFaqItem()]);
+  const deleteHomeFaq = (index) => setHomeFaqItems(prev => prev.filter((_, i) => i !== index));
+  const updateHomeFaq = (index, key, value) =>
+    setHomeFaqItems(prev => prev.map((faq, i) => (i === index ? { ...faq, [key]: value } : faq)));
 
   const [loading, setLoading] = useState(false);
   useEffect(() => {
@@ -345,6 +368,17 @@ const Homepage = () => {
         setAbout((prev) => ({ ...prev, ...fields }));
       }
 
+      const seoBlockSection = sections.find(
+        (s) => s.section_key === "seo_block_section",
+      );
+      if (seoBlockSection) {
+        const fields = {};
+        seoBlockSection.fields.forEach((f) => {
+          fields[f.field_key] = f.field_value;
+        });
+        setSeoBlock((prev) => ({ ...prev, ...fields }));
+      }
+
       const whyusSection = sections.find(
         (s) => s.section_key === "whyus_section",
       );
@@ -405,6 +439,20 @@ const Homepage = () => {
         });
         setContactInfo((prev) => ({ ...prev, ...fields }));
       }
+
+      // Homepage FAQ
+      const homeFaqSection = sections.find((s) => s.section_key === "homepage_faq_section");
+      if (homeFaqSection) {
+        const faqField = homeFaqSection.fields.find(f => f.field_key === "faq_items");
+        if (faqField?.field_value) {
+          try {
+            const parsed = typeof faqField.field_value === "string"
+              ? JSON.parse(faqField.field_value)
+              : faqField.field_value;
+            setHomeFaqItems(Array.isArray(parsed) ? parsed : []);
+          } catch { setHomeFaqItems([]); }
+        }
+      }
     } catch (error) {
       console.error("Failed to fetch homepage:", error);
       setAlert({
@@ -453,6 +501,12 @@ const Homepage = () => {
             about.about_description || "",
           ),
         },
+        seo_block_section: {
+          seo_block_title: seoBlock.seo_block_title,
+          seo_block_description: stripApiBaseFromHtml(
+            seoBlock.seo_block_description || "",
+          ),
+        },
         whyus_section: {
           ...whyus,
           whyus_description: stripApiBaseFromHtml(
@@ -471,6 +525,9 @@ const Homepage = () => {
           contact_description: stripApiBaseFromHtml(
             contactInfo.contact_description || "",
           ),
+        },
+        homepage_faq_section: {
+          faq_items: JSON.stringify(homeFaqItems),
         },
       });
 
@@ -726,6 +783,44 @@ const Homepage = () => {
                   />
                 </div>
               </div>
+            </div>
+          </div>
+
+          {/* 2.5 SEO Text Block Section */}
+          <div className={styles.sectionCard}>
+            <h3>Section 2.5 — SEO Text Block</h3>
+            <p style={{ fontSize: '13px', color: '#888', marginBottom: '16px' }}>
+              A standalone text section displayed below the About section. Use it for SEO-focused content, local area descriptions, or any additional body text.
+            </p>
+
+            <div className={`${styles.formGroup} ${styles.titleEditor}`}>
+              <label>Section Title</label>
+              <ReactQuill
+                theme="snow"
+                value={seoBlock.seo_block_title}
+                onChange={(value) =>
+                  setSeoBlock((prev) => ({ ...prev, seo_block_title: value }))
+                }
+                formats={quillFormats}
+                modules={quillTitleModules}
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>Description</label>
+              <ReactQuill
+                ref={seoBlockDescriptionRef}
+                theme="snow"
+                value={addApiBaseToHtmlImages(seoBlock.seo_block_description)}
+                onChange={(value) =>
+                  setSeoBlock((prev) => ({
+                    ...prev,
+                    seo_block_description: stripApiBaseFromHtml(value),
+                  }))
+                }
+                modules={seoBlockDescriptionModules}
+                formats={quillFormats}
+              />
             </div>
           </div>
 
@@ -1102,6 +1197,41 @@ const Homepage = () => {
                 </div>
               </div>
             </div>
+          </div>
+
+          {/* Homepage FAQ */}
+          <div className={styles.sectionCard}>
+            <h3>FAQ Section</h3>
+            <button type="button" onClick={addHomeFaq} className={styles.addBtn} style={{ marginBottom: '15px' }}>
+              + Add FAQ
+            </button>
+            {homeFaqItems.map((faq, index) => (
+              <div key={faq.id || index} style={{ border: '1px solid #eee', padding: '15px', marginBottom: '15px', borderRadius: '6px' }}>
+                <div className={styles.formGroup}>
+                  <label>Question</label>
+                  <input
+                    type="text"
+                    value={faq.question}
+                    onChange={(e) => updateHomeFaq(index, "question", e.target.value)}
+                    placeholder="Enter question..."
+                    className={styles.input}
+                  />
+                </div>
+                <div className={styles.formGroup}>
+                  <label>Answer</label>
+                  <textarea
+                    rows="4"
+                    value={faq.answer}
+                    onChange={(e) => updateHomeFaq(index, "answer", e.target.value)}
+                    placeholder="Enter answer..."
+                    className={styles.textarea}
+                  />
+                </div>
+                <button type="button" onClick={() => deleteHomeFaq(index)} className={styles.deleteBtn}>
+                  Delete FAQ
+                </button>
+              </div>
+            ))}
           </div>
         </div>
 
