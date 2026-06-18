@@ -21,6 +21,7 @@ const About = lazy(() => import('./pages/public/About'));
 const Contact = lazy(() => import('./pages/public/Contact'));
 const PPCPage = lazy(() => import('./pages/public/PPCPage'));
 const GivingBack = lazy(() => import('./pages/public/GivingBack'));
+const LocalSEO = lazy(() => import('./pages/public/LocalSEO'));
 
 // Admin pages - all lazy loaded
 const Dashboard = lazy(() => import('./pages/admin/Dashboard'));
@@ -109,6 +110,7 @@ function App() {
               <Route path="/paid-ads" element={<PPCPage />} />
               <Route path="/pay-per-click" element={<PPCPage />} />
               <Route path="/ppc-advertising" element={<PPCPage />} />
+              <Route path="/local-seo" element={<LocalSEO />} />
               <Route path="/web-dev" element={<ServiceDetail />} />
               <Route path="/about-us" element={<About />} />
               <Route path="/contact" element={<Contact />} />
