@@ -75,7 +75,7 @@ section.bussiness-block.define_float.contact-section p.disc { max-width: 940px; 
 .seo-strategy-grid h3 { font-family: Golos Text; font-weight: 600; font-size: 30px; line-height: 100%; letter-spacing: 0%; color: #000000; }
 .seo-strategy-grid .disp-blk { gap: 20px; display: flex; flex-direction: column; }
 .seo-strategy-grid { gap: 30px; }
-.seo-strategy-grid .white-box, .white-box { background: #FFFFFF; padding: 40px; border-radius: 20px; }
+.seo-strategy-grid .white-box, .white-box { background: #FFFFFF; padding: 40px; border-radius: 20px; height: 100%; }
 .seo-strategy-grid h4, .why-choose-ppc-box h4 { font-family: Cal Sans; font-weight: 400; font-size: 26px; line-height: 100%; letter-spacing: 0%; vertical-align: middle; text-transform: capitalize; color: #F07027; }
 .seo-strategy-grid .disc { margin-bottom: 20px; }
 .seo-strategy-grid .disc:last-child { margin-bottom: 0; }
@@ -101,7 +101,7 @@ section.bussiness-block.define_float.contact-section p.disc { max-width: 940px; 
 /* sSeo-service-tabs-section-css-end */
 /* seo-digital-marketing-section-css-end */
 .seo-digital-wrapper .image-wrapper { border: 4px solid #F07027; }
-.seo-digital-wrapper { display: grid; grid-template-columns: 450px 1fr 209px; align-items: flex-end; gap: 30px; }
+.seo-digital-wrapper { display: grid; grid-template-columns: 450px 1fr 260px; align-items: flex-end; gap: 30px; }
 /* seo-digital-marketing-section-css-end */
 /* Rank-higher-section-css-start */
 .rank-higher-section { background: url('../images/ranking-banner.webp') no-repeat; background-size: cover; padding: 240px 0 0; }
@@ -195,7 +195,7 @@ section.bussiness-block.define_float.seo-service-section + section.bussiness-blo
 section.bussiness-block.define_float.seo-service-section .business-inner-grid .ryt-content-td .disp-blk ul, .ppc-campaigns-offer-box .disc.seo-benefits-wrapper ul { display: flex; gap: 15px; flex-direction: column; }
 section.bussiness-block.define_float.seo-service-section .business-inner-grid .ryt-content-td .disp-blk ul li, .ppc-campaigns-offer-box .disc.seo-benefits-wrapper ul li { margin-bottom: 10px; position: relative; padding-left: 40px; display: block; width: 100%; }
 section.bussiness-block.define_float.seo-service-section .business-inner-grid .ryt-content-td .disp-blk ul li:before, .ppc-campaigns-offer-box .disc.seo-benefits-wrapper ul li:before { content: ''; position: absolute; left: 0; top: 7px; width: 24px; height: 24px; background-color: #31A347; border-radius: 50%; background-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M7.47656 12.0468L10.3325 14.9027C10.3749 14.9451 10.4324 14.9689 10.4923 14.9689C10.5523 14.9689 10.6098 14.9451 10.6522 14.9027L16.5239 9.03101' stroke='white' stroke-width='1.2'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: center; }
-.business-inner-grid.commitment-inner-grid.seo-strategy-grid  .ryt-content-td .disp-blk ul { flex-wrap: wrap; }
+.business-inner-grid.commitment-inner-grid.seo-strategy-grid  .ryt-content-td .disp-blk ul { flex-wrap: wrap; flex-direction: column; align-items: flex-start; }
 .disc.seo-benefits-wrapper { display: flex; flex-direction: column; gap: 20px; }
 .ppc-campaigns-offer-box .disc.seo-benefits-wrapper ul li strong { font-weight: 600; }
 section.bussiness-block.define_float.seo-service-section + section.bussiness-block.define_float.bg-grey  .container .container { padding: 0; }

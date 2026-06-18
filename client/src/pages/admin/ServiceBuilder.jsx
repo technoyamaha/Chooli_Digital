@@ -119,6 +119,15 @@ const SubServiceBuilder = () => {
     description: "",
   });
 
+  const createFaqItem = () => ({
+    id:
+      typeof crypto !== "undefined" && crypto.randomUUID
+        ? crypto.randomUUID()
+        : `${Date.now()}-${Math.random()}`,
+    question: "",
+    answer: "",
+  });
+
   const handleQuillImageUpload = useCallback(async (editorRef) => {
     const input = document.createElement("input");
     input.setAttribute("type", "file");
@@ -249,6 +258,32 @@ const SubServiceBuilder = () => {
     button_text: "",
     button_url: "",
   });
+
+  // WEB DEV EXTRA SECTIONS
+  const [webTextBlock, setWebTextBlock] = useState({ title: "", description: "" });
+  const [webStrategySection, setWebStrategySection] = useState({ title: "", left_description: "", right_points: "" });
+  const [webStaticCards, setWebStaticCards] = useState([]);
+  const [webCampaignsSection, setWebCampaignsSection] = useState({ title: "", description: "", image: "", points: "", bottom_description: "" });
+  const [webLocalSection, setWebLocalSection] = useState({ title: "", description: "", image: "" });
+  const [webProcessCards, setWebProcessCards] = useState([]);
+  const [webFoundationSection, setWebFoundationSection] = useState({ title: "", description: "", image: "", points: "", bottom_description: "" });
+  const [webFaqSection, setWebFaqSection] = useState({ title: "Frequently Asked Questions" });
+  const [webFaqItems, setWebFaqItems] = useState([]);
+  const [webCampaignsImagePreview, setWebCampaignsImagePreview] = useState("");
+  const [webLocalImagePreview, setWebLocalImagePreview] = useState("");
+  const [webFoundationImagePreview, setWebFoundationImagePreview] = useState("");
+
+  // Simple quill modules without image upload (no ref needed)
+  const simpleQuillModules = {
+    toolbar: [
+      [{ header: [1, 2, 3, false] }],
+      ["bold", "italic", "underline", "strike"],
+      [{ color: ["#F07027", "#000000", "#FFFFFF"] }],
+      [{ list: "ordered" }, { list: "bullet" }],
+      ["link"],
+      ["clean"],
+    ],
+  };
 
   // MANUAL  SECTION
   const [manualSections, setManualSections] = useState([]);
@@ -469,6 +504,63 @@ const SubServiceBuilder = () => {
         });
         setCtaSection((prev) => ({ ...prev, ...fields }));
       }
+
+      // WEB DEV EXTRA SECTIONS
+      const loadSection = (key, setter) => {
+        const sec = sections.find(s => s.section_key === key);
+        if (sec) {
+          const fields = {};
+          sec.fields.forEach(f => { fields[f.field_key] = f.field_value; });
+          setter(prev => ({ ...prev, ...fields }));
+        }
+      };
+      loadSection('web_text_block', setWebTextBlock);
+      loadSection('web_strategy_section', setWebStrategySection);
+      loadSection('web_campaigns_section', setWebCampaignsSection);
+      loadSection('web_local_section', setWebLocalSection);
+      loadSection('web_foundation_section', setWebFoundationSection);
+      loadSection('web_faq_section', setWebFaqSection);
+
+      // web static cards
+      const webStaticCardsData = sections.find(s => s.section_key === 'web_static_cards');
+      if (webStaticCardsData) {
+        const tempCards = {};
+        webStaticCardsData.fields.forEach(f => {
+          const match = f.field_key.match(/card_(\d+)_(.+)/);
+          if (!match) return;
+          if (!tempCards[match[1]]) tempCards[match[1]] = {};
+          tempCards[match[1]][match[2]] = f.field_value;
+        });
+        setWebStaticCards(Object.values(tempCards).map(c => ({ id: crypto.randomUUID?.() || Date.now(), title: c.title || '', description: c.description || '' })));
+      }
+
+      // web process cards
+      const webProcessData = sections.find(s => s.section_key === 'web_process_section');
+      if (webProcessData) {
+        const tempCards = {};
+        webProcessData.fields.forEach(f => {
+          const match = f.field_key.match(/card_(\d+)_(.+)/);
+          if (!match) return;
+          if (!tempCards[match[1]]) tempCards[match[1]] = {};
+          tempCards[match[1]][match[2]] = f.field_value;
+        });
+        setWebProcessCards(Object.values(tempCards).map(c => ({ id: crypto.randomUUID?.() || Date.now(), title: c.title || '', description: c.description || '' })));
+      }
+
+      const webFaqData = sections.find(s => s.section_key === 'web_faq_section');
+      if (webFaqData) {
+        const faqField = webFaqData.fields.find(f => f.field_key === 'faq_items');
+        if (faqField?.field_value) {
+          try {
+            const parsed = typeof faqField.field_value === 'string'
+              ? JSON.parse(faqField.field_value)
+              : faqField.field_value;
+            setWebFaqItems(Array.isArray(parsed) ? parsed : []);
+          } catch {
+            setWebFaqItems([]);
+          }
+        }
+      }
       const pageRes = await pageService.getAllPages({
         page: 1,
         limit: 1,
@@ -586,19 +678,62 @@ const SubServiceBuilder = () => {
           ),
         },
 
+        web_text_block: {
+          title: webTextBlock.title || "",
+          description: stripApiBaseFromHtml(webTextBlock.description || ""),
+        },
+        web_strategy_section: {
+          title: webStrategySection.title || "",
+          left_description: stripApiBaseFromHtml(webStrategySection.left_description || ""),
+          right_points: webStrategySection.right_points || "",
+        },
         services_grid_section: {
           section_title: servicesGridSection.section_title || "",
           section_description: servicesGridSection.section_description || "",
           ...serviceCardsData,
         },
-
-        // MANUAL SECTION/
-        ...manualSectionsData,
-
+        web_static_cards: Object.fromEntries(
+          webStaticCards.flatMap((c, i) => [
+            [`card_${i+1}_title`, c.title || ""],
+            [`card_${i+1}_description`, stripApiBaseFromHtml(c.description || "")],
+          ])
+        ),
+        web_campaigns_section: {
+          title: webCampaignsSection.title || "",
+          description: stripApiBaseFromHtml(webCampaignsSection.description || ""),
+          image: webCampaignsSection.image || "",
+          points: webCampaignsSection.points || "",
+          bottom_description: stripApiBaseFromHtml(webCampaignsSection.bottom_description || ""),
+        },
+        web_local_section: {
+          title: webLocalSection.title || "",
+          description: stripApiBaseFromHtml(webLocalSection.description || ""),
+          image: webLocalSection.image || "",
+        },
         benefits_section: {
           section_title: benefitsSection.section_title || "",
           ...benefitCardsData,
         },
+        web_process_section: Object.fromEntries(
+          webProcessCards.flatMap((c, i) => [
+            [`card_${i+1}_title`, c.title || ""],
+            [`card_${i+1}_description`, stripApiBaseFromHtml(c.description || "")],
+          ])
+        ),
+        web_foundation_section: {
+          title: webFoundationSection.title || "",
+          description: stripApiBaseFromHtml(webFoundationSection.description || ""),
+          image: webFoundationSection.image || "",
+          points: webFoundationSection.points || "",
+          bottom_description: stripApiBaseFromHtml(webFoundationSection.bottom_description || ""),
+        },
+        web_faq_section: {
+          title: webFaqSection.title || "Frequently Asked Questions",
+          faq_items: JSON.stringify(webFaqItems),
+        },
+
+        // MANUAL SECTION/
+        ...manualSectionsData,
 
         cta_section: {
           section_title: ctaSection.section_title || "",
@@ -669,6 +804,20 @@ const SubServiceBuilder = () => {
     const updated = [...benefitCards];
     updated[index][key] = value;
     setBenefitCards(updated);
+  };
+
+  const addWebFaq = () => {
+    setWebFaqItems((prev) => [...prev, createFaqItem()]);
+  };
+
+  const deleteWebFaq = (index) => {
+    setWebFaqItems((prev) => prev.filter((_, i) => i !== index));
+  };
+
+  const updateWebFaq = (index, key, value) => {
+    setWebFaqItems((prev) =>
+      prev.map((faq, i) => (i === index ? { ...faq, [key]: value } : faq)),
+    );
   };
 
   // MANUAL SECTION
@@ -1005,10 +1154,39 @@ const SubServiceBuilder = () => {
             </div>
           </div>
 
-          {/* SECTION 3 */}
+          {/* WEB DEV EXTRA SECTIONS */}
+          <div className={styles.sectionCard}>
+            <h3>Section — Websites Built to Help Your Business Grow</h3>
+            <div className={styles.formGroup}>
+              <label>Title</label>
+              <input type="text" value={webTextBlock.title} onChange={e => setWebTextBlock(p => ({...p, title: e.target.value}))} placeholder="Websites Built to Help Your Business Grow" />
+            </div>
+            <div className={styles.formGroup}>
+              <label>Description</label>
+              <ReactQuill theme="snow" value={addApiBaseToHtmlImages(webTextBlock.description)} onChange={v => setWebTextBlock(p => ({...p, description: stripApiBaseFromHtml(v)}))} modules={simpleQuillModules} formats={quillFormats} />
+            </div>
+          </div>
+
+          <div className={styles.sectionCard}>
+            <h3>Section — Website Design That Looks Good and Works Hard</h3>
+            <div className={styles.formGroup}>
+              <label>Title</label>
+              <input type="text" value={webStrategySection.title} onChange={e => setWebStrategySection(p => ({...p, title: e.target.value}))} placeholder="Website Design That Looks Good and Works Hard" />
+            </div>
+            <div className={styles.formGroup}>
+              <label>Left Description</label>
+              <ReactQuill theme="snow" value={addApiBaseToHtmlImages(webStrategySection.left_description)} onChange={v => setWebStrategySection(p => ({...p, left_description: stripApiBaseFromHtml(v)}))} modules={simpleQuillModules} formats={quillFormats} />
+            </div>
+            <div className={styles.formGroup}>
+              <label>Right Bullet Points (one per line)</label>
+              <textarea rows="6" value={webStrategySection.right_points} onChange={e => setWebStrategySection(p => ({...p, right_points: e.target.value}))} placeholder="Clear messaging&#10;Clean page layouts&#10;Mobile-friendly design" className={styles.textarea} />
+              <small style={{color:'#888',fontSize:'12px'}}>One point per line</small>
+            </div>
+          </div>
+
           <div className={styles.sectionCard}>
             <div className={styles.headerRow}>
-              <h3>Section 3 — Full-Service {pageTitle}</h3>
+              <h3>Section — Full-Service {pageTitle}</h3>
             </div>
 
             <div className={`${styles.formGroup} ${styles.titleEditor}`}>
@@ -1080,10 +1258,55 @@ const SubServiceBuilder = () => {
             ))}
           </div>
 
+          <div className={styles.sectionCard}>
+            <div className={styles.headerRow}>
+              <h3>Section — Extra Service Cards (Website Redesigns, Landing Pages...)</h3>
+              <button type="button" onClick={() => setWebStaticCards(p => [...p, {id: Date.now(), title:'', description:''}])} className={styles.addBtn}>+ Add Card</button>
+            </div>
+            {webStaticCards.map((card, idx) => (
+              <div key={card.id} className={styles.serviceCard}>
+                <div className={styles.formGroup}><label>Card Title</label><input type="text" value={card.title} onChange={e => setWebStaticCards(p => p.map((c,i) => i===idx ? {...c, title: e.target.value} : c))} /></div>
+                <div className={styles.formGroup}><label>Card Description</label><ReactQuill theme="snow" value={addApiBaseToHtmlImages(card.description)} onChange={v => setWebStaticCards(p => p.map((c,i) => i===idx ? {...c, description: stripApiBaseFromHtml(v)} : c))} modules={simpleQuillModules} formats={quillFormats} /></div>
+                <button type="button" className={styles.deleteBtn} onClick={() => setWebStaticCards(p => p.filter((_,i) => i!==idx))}>Delete Card</button>
+              </div>
+            ))}
+          </div>
+
+          <div className={styles.sectionCard}>
+            <h3>Section — Why Website Strategy Matters</h3>
+            <div className={styles.grid}>
+              <div className={styles.imageBox}>
+                <label>Section Image</label>
+                <input type="file" accept="image/*" onChange={async e => { const f = e.target.files[0]; if(!f) return; setWebCampaignsImagePreview(URL.createObjectURL(f)); const p = await uploadService.uploadImage(f); setWebCampaignsSection(prev => ({...prev, image: p})); }} />
+                {webCampaignsSection.image && <div className={styles.preview}><img src={webCampaignsImagePreview || `${API_BASE}${webCampaignsSection.image}`} alt="preview" /></div>}
+              </div>
+              <div>
+                <div className={styles.formGroup}><label>Title</label><input type="text" value={webCampaignsSection.title} onChange={e => setWebCampaignsSection(p => ({...p, title: e.target.value}))} placeholder="Why Website Strategy Matters" /></div>
+                <div className={styles.formGroup}><label>Description</label><ReactQuill theme="snow" value={addApiBaseToHtmlImages(webCampaignsSection.description)} onChange={v => setWebCampaignsSection(p => ({...p, description: stripApiBaseFromHtml(v)}))} modules={simpleQuillModules} formats={quillFormats} /></div>
+                <div className={styles.formGroup}><label>Bullet Points (one per line)</label><textarea rows="5" value={webCampaignsSection.points} onChange={e => setWebCampaignsSection(p => ({...p, points: e.target.value}))} className={styles.textarea} /></div>
+                <div className={styles.formGroup}><label>Bottom Description</label><ReactQuill theme="snow" value={addApiBaseToHtmlImages(webCampaignsSection.bottom_description)} onChange={v => setWebCampaignsSection(p => ({...p, bottom_description: stripApiBaseFromHtml(v)}))} modules={simpleQuillModules} formats={quillFormats} /></div>
+              </div>
+            </div>
+          </div>
+
+          <div className={styles.sectionCard}>
+            <h3>Section — Built for Louisville and Southern Indiana</h3>
+            <div className={styles.grid}>
+              <div className={styles.imageBox}>
+                <label>Section Image</label>
+                <input type="file" accept="image/*" onChange={async e => { const f = e.target.files[0]; if(!f) return; setWebLocalImagePreview(URL.createObjectURL(f)); const p = await uploadService.uploadImage(f); setWebLocalSection(prev => ({...prev, image: p})); }} />
+                {webLocalSection.image && <div className={styles.preview}><img src={webLocalImagePreview || `${API_BASE}${webLocalSection.image}`} alt="preview" /></div>}
+              </div>
+              <div>
+                <div className={styles.formGroup}><label>Title</label><input type="text" value={webLocalSection.title} onChange={e => setWebLocalSection(p => ({...p, title: e.target.value}))} placeholder="Built for Louisville and Southern Indiana Businesses" /></div>
+                <div className={styles.formGroup}><label>Description</label><ReactQuill theme="snow" value={addApiBaseToHtmlImages(webLocalSection.description)} onChange={v => setWebLocalSection(p => ({...p, description: stripApiBaseFromHtml(v)}))} modules={simpleQuillModules} formats={quillFormats} /></div>
+              </div>
+            </div>
+          </div>
+
           {/* MANUAL CUSTOM SECTIONS */}
 
-          {/* <div className={styles.sectionCard}>
-            <div className={styles.headerRow}>
+          {/* <div className={styles.sectionCard}>            <div className={styles.headerRow}>
               <h3>Custom Manual Sections</h3>
             </div>
 
@@ -1317,10 +1540,10 @@ const SubServiceBuilder = () => {
             })}
           </div> */}
 
-          {/* SECTION 4 */}
+          {/* BENEFITS SECTION */}
           <div className={styles.sectionCard}>
             <div className={styles.headerRow}>
-              <h3>Section 4 — Benefits Section</h3>
+              <h3>Section — Benefits Section</h3>
             </div>
 
             <div className={`${styles.formGroup} ${styles.titleEditor}`}>
@@ -1374,9 +1597,96 @@ const SubServiceBuilder = () => {
             ))}
           </div>
 
-          {/* SECTION 5 */}
           <div className={styles.sectionCard}>
-            <h3>Section 5 — CTA Section</h3>
+            <div className={styles.headerRow}>
+              <h3>Section — Our Website Design and Development Process</h3>
+              <button type="button" onClick={() => setWebProcessCards(p => [...p, {id: Date.now(), title:'', description:''}])} className={styles.addBtn}>+ Add Step</button>
+            </div>
+            {webProcessCards.map((card, idx) => (
+              <div key={card.id} className={styles.serviceCard}>
+                <div className={styles.formGroup}><label>Step Title</label><input type="text" value={card.title} onChange={e => setWebProcessCards(p => p.map((c,i) => i===idx ? {...c, title: e.target.value} : c))} /></div>
+                <div className={styles.formGroup}><label>Step Description</label><ReactQuill theme="snow" value={addApiBaseToHtmlImages(card.description)} onChange={v => setWebProcessCards(p => p.map((c,i) => i===idx ? {...c, description: stripApiBaseFromHtml(v)} : c))} modules={simpleQuillModules} formats={quillFormats} /></div>
+                <button type="button" className={styles.deleteBtn} onClick={() => setWebProcessCards(p => p.filter((_,i) => i!==idx))}>Delete Step</button>
+              </div>
+            ))}
+          </div>
+
+          <div className={styles.sectionCard}>
+            <h3>Section — A Website That Supports SEO, Paid Ads, and Growth</h3>
+            <div className={styles.grid}>
+              <div className={styles.imageBox}>
+                <label>Section Image</label>
+                <input type="file" accept="image/*" onChange={async e => { const f = e.target.files[0]; if(!f) return; setWebFoundationImagePreview(URL.createObjectURL(f)); const p = await uploadService.uploadImage(f); setWebFoundationSection(prev => ({...prev, image: p})); }} />
+                {webFoundationSection.image && <div className={styles.preview}><img src={webFoundationImagePreview || `${API_BASE}${webFoundationSection.image}`} alt="preview" /></div>}
+              </div>
+              <div>
+                <div className={styles.formGroup}><label>Title</label><input type="text" value={webFoundationSection.title} onChange={e => setWebFoundationSection(p => ({...p, title: e.target.value}))} placeholder="A Website That Supports SEO, Paid Ads, and Growth" /></div>
+                <div className={styles.formGroup}><label>Description</label><ReactQuill theme="snow" value={addApiBaseToHtmlImages(webFoundationSection.description)} onChange={v => setWebFoundationSection(p => ({...p, description: stripApiBaseFromHtml(v)}))} modules={simpleQuillModules} formats={quillFormats} /></div>
+                <div className={styles.formGroup}><label>Bullet Points (one per line)</label><textarea rows="5" value={webFoundationSection.points} onChange={e => setWebFoundationSection(p => ({...p, points: e.target.value}))} className={styles.textarea} /></div>
+                <div className={styles.formGroup}><label>Bottom Description</label><ReactQuill theme="snow" value={addApiBaseToHtmlImages(webFoundationSection.bottom_description)} onChange={v => setWebFoundationSection(p => ({...p, bottom_description: stripApiBaseFromHtml(v)}))} modules={simpleQuillModules} formats={quillFormats} /></div>
+              </div>
+            </div>
+          </div>
+
+          <div className={styles.sectionCard}>
+            <div className={styles.headerRow}>
+              <h3>Section — FAQ</h3>
+              <button type="button" onClick={addWebFaq} className={styles.addBtn}>
+                + Add FAQ
+              </button>
+            </div>
+
+            <div className={styles.formGroup}>
+              <label>FAQ Title</label>
+              <input
+                type="text"
+                value={webFaqSection.title}
+                onChange={(e) =>
+                  setWebFaqSection((prev) => ({
+                    ...prev,
+                    title: e.target.value,
+                  }))
+                }
+                placeholder="Frequently Asked Questions"
+              />
+            </div>
+
+            {webFaqItems.map((faq, index) => (
+              <div key={faq.id || index} className={styles.serviceCard}>
+                <div className={styles.formGroup}>
+                  <label>Question</label>
+                  <input
+                    type="text"
+                    value={faq.question || ""}
+                    onChange={(e) => updateWebFaq(index, "question", e.target.value)}
+                    placeholder="Enter question..."
+                  />
+                </div>
+
+                <div className={styles.formGroup}>
+                  <label>Answer</label>
+                  <textarea
+                    rows="4"
+                    value={faq.answer || ""}
+                    onChange={(e) => updateWebFaq(index, "answer", e.target.value)}
+                    placeholder="Enter answer..."
+                    className={styles.textarea}
+                  />
+                </div>
+
+                <button
+                  type="button"
+                  className={styles.deleteBtn}
+                  onClick={() => deleteWebFaq(index)}
+                >
+                  Delete FAQ
+                </button>
+              </div>
+            ))}
+          </div>
+
+          <div className={styles.sectionCard}>
+            <h3>Section — CTA Section</h3>
 
             <div className={`${styles.formGroup} ${styles.titleEditor}`}>
               <label>Section Title</label>

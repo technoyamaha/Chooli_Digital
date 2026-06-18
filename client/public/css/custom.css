@@ -142,9 +142,9 @@ body.fixed-header-active .main-site-header .header-nav-col .contact-btn a { box-
 .float-btn .contact-btn a:hover { background: #F07027; }
 .bussiness-block { padding: 120px 0; background: #fff; position: relative; }
 .bussiness-block .botm-aset-col { position: absolute; bottom: 0; right: 0; z-index: 1; }
-.business-inner-grid { display: flex; flex-wrap: wrap; gap: 60px; align-items: center; position: relative; z-index: 2; }
-.business-inner-grid .left-img-col-td { width: calc(50% - 30px); }
-.business-inner-grid .left-img-col-td img { display: block; width: 100%; }
+.business-inner-grid { display: flex; flex-wrap: wrap; gap: 60px; align-items: unset; position: relative; z-index: 2; }
+.business-inner-grid .left-img-col-td { width: calc(50% - 30px); height: auto; }
+.business-inner-grid .left-img-col-td img { display: block; width: 100%;     object-fit: cover;}
 .business-inner-grid .ryt-content-td { display: flex; flex-direction: column; gap: 30px; width: calc(50% - 30px); }
 h2.sub-h2, .sub-h2 h2 { font-family: 'Cal Sans'; font-style: normal; font-weight: 400; font-size: 60px; line-height: 78px; color: #000000; }
 span.orange { color: #F07027; }
@@ -283,7 +283,7 @@ section.content-inner-1 .service-info-area .circle-bx { position: absolute; inse
 section.content-inner-1 .service-info-area .circle-bx .circle-content-bx { position: absolute; height: 100%; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px; z-index: 99; }
 section.content-inner-1 .service-icon { width: 120px; display: flex; align-items: center; justify-content: center; position: relative; }
 section.content-inner-1 .service-icon::after { content: ""; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -35%); width: 350px; height: 350px; border-radius: 50%; z-index: -1; background: linear-gradient(180deg, #E8EBF1 0%, rgba(232, 235, 241, 0.2) 51.45%, rgba(232, 235, 241, 0) 100%); }
-section.content-inner-1 .service-info-area .circle-bx .circle-content-bx .circle-title { max-width: 400px; font-style: normal; font-weight: 400; font-size: 48px; line-height: 62px; text-align: center; text-transform: capitalize; color: #000000; font-family: 'Cal Sans'; }
+section.content-inner-1 .service-info-area .circle-bx .circle-content-bx .circle-title { font-style: normal; font-weight: 400; font-size: 38px; line-height: 42px; text-align: center; text-transform: capitalize; color: #000000; font-family: 'Cal Sans'; max-width: 310px; }
 section.content-inner-1 .service-info-area .circle-bx::after { content: ""; background-image: url(../images/circle-round.svg); width: 100%; height: 100%; position: absolute; z-index: 1; background-size: cover; }
 section.content-inner-1 .counter-reset { counter-reset: counter-item; }
 section.content-inner-1 .icon-bx-wraper.style-6 { overflow: hidden; margin-bottom: 30px; background: rgba(23, 55, 106, 0.1); border: 3px solid #17376A; border-radius: 20px; }
@@ -293,12 +293,13 @@ section.content-inner-1 .counter-reset .counter-increment { position: relative; 
 section.content-inner-1 .icon-bx-wraper.style-6 .icon-box { display: flex; padding: 30px; transition: 0.5s; gap: 30px; align-items: center; border-bottom: 1px solid rgba(0, 0, 0, 0.2); }
 section.content-inner-1 .service-icon { width: 120px; display: flex; align-items: center; justify-content: center; position: relative; }
 section.content-inner-1 .icon-content { overflow: hidden; display: flex; flex-direction: column; gap: 20px; }
-section.content-inner-1 .icon-bx-wraper.style-6 .icon-box .icon-content .title { font-style: normal; font-size: 28px; line-height: 36px; text-transform: capitalize; color: #000000; }
-section.content-inner-1 .icon-bx-wraper.style-6 .icon-box .icon-content  p.text { font-family: 'Golos Text'; font-style: normal; font-weight: 400; font-size: 20px; line-height: 32px; color: rgba(89, 88, 93, 0.9); }
+section.content-inner-1 .icon-bx-wraper.style-6 .icon-box .icon-content .title, section.content-inner-1 .icon-bx-wraper.style-6 .icon-box .icon-content .title h2 { font-style: normal; font-size: 28px; line-height: 36px; text-transform: capitalize; color: #000000; }
+section.content-inner-1 .icon-bx-wraper.style-6 .icon-box .icon-content  p.text { font-family: 'Golos Text'; font-style: normal; font-weight: 400; font-size: 18px; line-height: 28px;    display: flex; flex-direction: column; gap: 10px; color: rgba(89, 88, 93, 0.9); }
 section.content-inner-1 .icon-bx-wraper.style-6 .icon-footer { display: flex; justify-content: flex-start; padding: 30px; flex-wrap: wrap; gap: 10px; }
 section.content-inner-1 .icon-bx-wraper.style-6 .icon-footer .icon-tags { display: flex; gap: 10px; width: 100%; flex-wrap: wrap; }
-section.content-inner-1 .icon-bx-wraper.style-6 .icon-footer .icon-tags span { border-radius: 20px; padding: 10px 20px; background: #fff; border: 1px solid #FFFFFF; font-style: normal; font-weight: 400; font-size: 20px; line-height: 32px; color: rgba(89, 88, 93, 0.9); }
+section.content-inner-1 .icon-bx-wraper.style-6 .icon-footer .icon-tags span { border-radius: 15px; padding: 8px 10px; background: #fff; border: 1px solid #FFFFFF; font-style: normal; font-weight: 400; font-size: 18px; line-height: 28px; color: rgba(89, 88, 93, 0.9); }
 section.content-inner-1 .grid .pin-spacer { width: calc(40% - 50px)!important; position: sticky !important; }
+p.text a { color: #ff6a00!important; }
 section.content-inner-1 .grid .g-col-xl-6 { width: calc(55% - 50px) !important; }
 section.content-inner-1 .counter-reset .counter-increment .icon-box .icon.service-icon:after{ content:none; } 
 section.content-inner-1 .counter-reset .counter-increment:before { content: ''; position: absolute; width: 100%; height: 296px; left: 0px; bottom: 0px; background: linear-gradient(360deg, #FFFFFF 0%, rgba(255, 255, 255, 0.8) 40%, rgba(255, 255, 255, 0) 100%); z-index: 7; }
@@ -314,11 +315,11 @@ section.content-inner-1 .icon-bx-wraper.style-6 .icon-footer .icon-tags a.read-m
     border: 1px solid #FFFFFF;
     color: #fff;
     font-weight: 500;
-    border-radius: 20px;
-    padding: 10px 20px;
+    border-radius: 15px;
+    padding: 8px 10px;
     font-style: normal;
-    font-size: 20px;
-    line-height: 32px;
+    font-size: 18px;
+    line-height: 28px;
 }
 
 
@@ -610,11 +611,19 @@ section.bussiness-block.define_float.seo-strategy-section .heading-wrapper.text-
 section.seo-strategy-section .heading-wrapper .disc {
     max-width: 920px;
 }
-section.seo-strategy-section .left-content-td .disp-blk.disc div p:first-child {
+section.seo-strategy-section .left-content-td .disp-blk.disc div p {
     margin-bottom: 20px;
+}
+section.bussiness-block.define_float.seo-strategy-section .heading-wrapper .disc {
+    display: none;
+}
+section.seo-strategy-section .left-content-td .disp-blk.disc div p:last-child {
+    margin-bottom: 0px;
 }
 .ppc-campaigns-section .business-inner-grid .ryt-content-td .disp-blk ul {
     flex-wrap: wrap;
+    flex-direction: column;
+    align-items: flex-start;
 }
 .seo-service-tab-inner-box-wrapper .seo-inner-tab-content-left .disp-blk ul {
     padding: 20px 0;
@@ -667,7 +676,9 @@ section.seo-digital-marketing-section .seo-digital-middle-box ul.seo-benefits-li
     line-height: 30px;
     color: #6B6B6B;
 }
-.bottom-blog-content ul li::before {
+.bottom-blog-content ul li::before,
+.ppc-strategy-grid .white-box .disc ul li:before,
+.web-development-services-section .why-choose-ppc-box.white-box ul li:before {
     content: '';
     position: absolute;
     left: 0;
@@ -682,6 +693,15 @@ section.seo-digital-marketing-section .seo-digital-middle-box ul.seo-benefits-li
 }
 .bottom-blog-content ul {
     margin-bottom: 20px;
+}
+.web-development-services-section .why-choose-ppc-box.white-box ul{
+    display: flex;
+    flex-direction: column;
+    gap:10px;
+}
+.ppc-strategy-grid .white-box .disc ul li, .web-development-services-section .why-choose-ppc-box.white-box ul li {
+    position: relative;
+    padding-left: 35px;
 }
 .bottom-blog-content ul li:last-child {
 margin-bottom: 0;
@@ -914,6 +934,7 @@ section.nerds-behind-the-legend .heading-wrapper .disp-blk.disc, section.why-cho
 }
 .what-we-do-actully-section .what-we-do-inner {
     gap: 30px;
+    grid-template-columns: repeat(2, 1fr);
 }
 section.inner-page-banner-title::before {
     height: 150px;
@@ -934,27 +955,366 @@ section.nerds-behind-the-legend .heading-wrapper {
 section.ready-to-work-section {
     padding-bottom: 0;
 }
+section.bussiness-block.local-business-sec {
+    margin-bottom: 120px;
+        padding-left: 15px;
+    padding-right: 15px;
+}
+section.bussiness-block.local-business-sec .heading-wrapper {
+    margin-bottom: 40px;
+    text-align: center;
+}
+section.bussiness-block.local-business-sec  .bottom-content-td .disp-blk.disc {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    flex-direction: column;
+    gap: 15px;
+}
+section.bussiness-block.local-business-sec .container {
+    padding: 40px;
+    max-width: 1040px;
+    background: #fff;
+    border: 3px solid #ff6a00;
+    border-radius: 50px;
+}
+section.content-inner-1 .sub-h2 {
+    margin-bottom: 80px;
+    text-align: center;
+}
+.form-content-left .call-btn {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+.business-inner-grid a.awesome-btn:hover {
+    background: #F07027;
+}
+section.bussiness-block.seo-service-section .heading-wrapper,
+.web-developement-digital-section .heading-wrapper.text-center {
+    margin-bottom: 80px;
+}
+p a {
+    color: #ff6a00!important;
+}
+.latest-news-blk-inner .top-heading {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+.seo-review-bottom .white-box ul li a, section.bussiness-block.conatnet-main-col ul li a {
+    color: rgba(89, 88, 93, 0.9);
+}
+.seo-review-bottom .white-box ul li a:hover, section.bussiness-block.conatnet-main-col ul li a:hover {
+    color: #ff6a00!important;
+}
+.seo-inner-tab-content-left .disp-blk.disc {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.left-content-td .disp-blk.disc > div, .business-inner-grid .ryt-content-td .disp-blk .white-box > div {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.seo-digital-middle-box .disc {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.rank-higher-content.rank-block.disc div {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+section.bussiness-block.conatnet-main-col strong {
+    font-weight: 600;
+}
+section.bussiness-block.conatnet-main-col ul li {
+    margin: 0 !important;
+}
+
+section.bussiness-block.conatnet-main-col .main-btn-all a.awesome-btn {
+    padding: 15px 30px;
+}
+section.bussiness-block.conatnet-main-col .main-btn-all a.awesome-btn:hover {
+    background: #F07027;
+}
+section.seo-high-quality-section .white-box ul li a {
+    color: #F07027!important;
+}
+section.bussiness-block.conatnet-main-col .main-btn-all a.awesome-btn:hover span.btn-text {
+    transform: unset;
+}
+section.bussiness-block.conatnet-main-col {
+    padding-bottom: 0;
+}
+.why-choose-ppc-box h4 strong {
+    font-weight: 500!important;
+}
+section.bussiness-block.seo-strategy-section.ppc-gueesswork, section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-section.bg-grey {
+    background: #f9f9f9;
+}
+.business-inner-grid.commitment-inner-grid.seo-strategy-grid {
+    align-items: center;
+}
+.business-inner-grid.commitment-inner-grid.seo-strategy-grid .disp-blk.disc div {
+    gap: 0;
+}
+.ppc-strategy-grid .white-box .disc {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.ppc-strategy-grid .white-box .disc ul {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.seo-strategy-grid.ppc-strategy-grid .ryt-content-td.white-box:last-child {
+    width: 100%!important;
+    grid-column: -1/1;
+}
+.d-none{
+    display: none!important;
+}
+.business-inner-grid.commitment-inner-grid.seo-strategy-grid.ppc-strategy-grid .left-content-td.white-box ul,
+section.bussiness-block.seo-strategy-section.bg-white .ryt-content-td.white-box ul.seo-benefits-list,
+section.bussiness-block.web-dev-col-sec .white-box ul.seo-benefits-list,
+section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-section.bg-grey.web-dev-icon .white-box ul.seo-benefits-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+.business-inner-grid.commitment-inner-grid.seo-strategy-grid.ppc-strategy-grid .left-content-td.white-box ul li,
+section.bussiness-block.seo-strategy-section.bg-white .ryt-content-td.white-box ul.seo-benefits-list li,
+section.bussiness-block.web-dev-col-sec .white-box ul.seo-benefits-list li,
+section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-section.bg-grey.web-dev-icon .white-box ul.seo-benefits-list li {
+    width: calc(50% - 5px);
+}
+
+section.bussiness-block.local-business-sec.bg-grey.m-b-zero {
+    margin-bottom: 0;
+}
+section.bussiness-block.seo-strategy-section.bg-white {
+    background: #f9f9f9 !important;
+}
+section.bussiness-block.ppc-strategy-section.why-choose-ppc-section.web-development-services-section, .why-choose-ppc-box-wrapper.web-development-services-box-wrapper {
+    grid-template-columns: repeat(2, 1fr);
+}
+.why-choose-ppc-box.white-box .disc {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.web-dev-icon .white-box li {
+    padding-left: 0!important;
+}
+.web-dev-icon .white-box li:before {
+  content:none!important;
+}
+section.bussiness-block.define_float.ppc-campaigns-section.p-b-zero.grey-bg {
+    background: #f9f9f9;
+}
+section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-section.bg-grey.web-dev-icon {
+    margin-bottom: 100px;
+}
+.rank-higher-content.rank-block .disc,
+.rank-higher-heading-blk.rank-block .sub-h2 {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.business-inner-grid .ryt-content-td .disp-blk ul li a {
+    color: #ff6a00 !important;
+}
+
+.local-seo-page .left-content-td .disp-blk.disc h3 {
+    font-family: 'Cal Sans';
+    font-weight: 400;
+    font-size: 38px;
+    line-height: 50px;
+    color: #000;
+    margin-bottom: 20px;
+}
+.local-seo-page .seo-benefits-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+.local-seo-page .heading-wrapper.heading-container-sm {
+    max-width: 920px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.local-seo-checklist {
+    margin-top: 5px;
+}
+.local-seo-card-grid {
+    align-items: stretch;
+}
+.local-seo-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-height: 100%;
+    border: 1px solid rgba(240, 112, 39, 0.22);
+    transition: ease all 0.35s;
+}
+.local-seo-card:hover {
+    border-color: #F07027;
+    box-shadow: 0 18px 40px rgba(23, 55, 106, 0.12);
+    transform: translateY(-4px);
+}
+.local-seo-card .disc {
+    margin-bottom: 0;
+}
+.local-seo-card-index {
+    width: 54px;
+    height: 54px;
+    min-width: 54px;
+    border-radius: 50%;
+    background: #17376A;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 1;
+}
+.local-seo-process .white-box {
+    border: 4px solid #1D5A9B;
+}
+.local-seo-process-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin: 0;
+}
+.local-seo-process-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    min-width: 0;
+}
+.local-seo-process-list li span {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    border-radius: 50%;
+    background: #F07027;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    line-height: 1;
+}
+.local-seo-process-list li p {
+    margin: 0;
+    color: rgba(89, 88, 93, 0.9);
+    font-size: 18px;
+    line-height: 28px;
+}
+.local-seo-area-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 28px;
+}
+.local-seo-area-list li {
+    border: 1px solid rgba(240, 112, 39, 0.32);
+    border-radius: 100px;
+    background: #f9f9f9;
+    padding: 10px 18px;
+    color: #17376A;
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 24px;
+}
+.local-seo-cta {
+    padding-bottom: 0;
+}
+.local-seo-faq {
+    padding-top: 80px;
+}
+.local-seo-faq .faq-outer-wrapper {
+    max-width: 100%;
+    margin: 0;
+}
+.local-seo-faq .faq-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    text-align: left;
+}
+
+@media (max-width:1199px){
+    .local-seo-page .left-content-td .disp-blk.disc h3 {
+        font-size: 32px;
+        line-height: 42px;
+    }
+    .local-seo-process-list li p {
+        font-size: 16px;
+        line-height: 26px;
+    }
+}
+
+@media (max-width:767px){
+    .local-seo-process-list {
+        grid-template-columns: 1fr;
+    }
+    .local-seo-card-index {
+        width: 48px;
+        height: 48px;
+        min-width: 48px;
+        font-size: 16px;
+    }
+    .local-seo-area-list li {
+        font-size: 16px;
+        line-height: 22px;
+    }
+}
 
 
 
 /*==================----------------Resposnive-start-here---------------------=====================*/
 
 @media (max-width: 1800px) and (min-width: 1441px){
-    .site-main-banner  .big-foot-logo {
-    left: 1%;
-}
+    .site-main-banner  .big-foot-logo { left: 1%; }
 }
 
 @media (max-width: 1700px) and (min-width: 1601px) {
-    .site-main-banner .banner-content {
-    padding-left: 60px;
-}
+    .site-main-banner .banner-content { padding-left: 60px; }
 }
 
 @media (max-width: 1600px) and (min-width: 1441px) {
-    .site-main-banner .banner-content {
-    padding-left: 120px;
+    .site-main-banner .banner-content { padding-left: 120px; }
 }
+
+@media (max-width: 1400px) and (min-width: 1200px) {
+    
+    .main-logo a img {
+    max-width: 110px;
+}
+.header-nav-col nav.navbar #navbarNav li.nav-item a.nav-link.service-toggle {
+    padding-right: 20px !important;
+}
+.header-nav-col nav.navbar #navbarNav li.nav-item a {
+    padding: 10px !important;
+    font-size: 18px !important;
+    line-height: 20px !important;
+}
+.header-nav-col .contact-btn a {
+    gap: 12px;
+}
+
 }
 
 
@@ -967,10 +1327,16 @@ section.ready-to-work-section {
     .banner-content h1 { font-size: 120px; line-height: 148px; }
     h2.sub-h2, .sub-h2 h2 { font-size: 50px; line-height: 68px; }
     .site-main-banner:before, .why-choose-blk:before, section.lets-start-blk:before { height: 250px; }
-  .single-post .container{
-    max-width: 80%;
-    margin: 0 auto;
-} 
+  .single-post .container{ max-width: 80%; margin: 0 auto; } 
+  .header-nav-col nav.navbar {
+    padding: 8px 32px;
+}
+.header-nav-col nav.navbar #navbarNav li.nav-item a {
+    padding: 15px;
+}
+.header-nav-col nav.navbar #navbarNav ul {
+    gap: 10px;
+}
 }
 @media (max-width:1480px){
     .footer-botom-grid .container { padding-left: 15px; }
@@ -1021,79 +1387,32 @@ section.ready-to-work-section {
     .ryt-col-footer .footer-links li a { padding: 30px 40px; font-size: 20px; }
     .footer-inner-btm-col .left-col-footer .footer-copyright-blok span:last-child { font-size: 18px; }
     section.content-inner-1 .service-icon::after { width: 390px; height: 390px; }
-    section.content-inner-1 .service-info-area .circle-bx .circle-content-bx .circle-title { font-size: 40px; line-height: 52px; }
+    section.content-inner-1 .service-info-area .circle-bx .circle-content-bx .circle-title { font-size: 36px; line-height: 46px; }
     section.content-inner-1 { padding: 100px 0; }
     .footer-contact-details .contact-list .call-btn span.icon { width: 26px; height: 26px; }
     .footer-inner-btm-col .left-col-footer .footer-copyright-blok span { font-size: 18px; }
     .lets-start-blk .lets-start-blk-content { border-radius: 50px; padding: 60px; }
-    .bottom-blog-content p {
-    font-size: 18px;
-    line-height: 28px;
-}
-.blog-description h2 {
-    font-size: 40px;
-    line-height: 53px;
-    margin-bottom: 20px;
-}
-.author-date {
-    margin: 30px 0;
-}
-.quote-content p {
-    font-size: 25px;
-    line-height: 40px;
-}
-.form-bog-top-heading p {
-    font-size: 18px;
-    line-height: 28px;
-}
-section.bussiness-block.define_float.seo-strategy-section .heading-wrapper.text-center.heading-container-sm {
-    margin-bottom: 30px !important;
-}
-.bottom-blog-content h3 {
-    font-size: 22px;
-}
-.bottom-blog-content ul li {
-    font-size: 18px;
-    line-height: 28px;
-    padding-left: 32px;
-}
-.bottom-blog-content ul li::before {
-    width: 20px;
-    height: 20px;
-}
-.main-tags-col {
-    margin-top: 30px;
-}
-.blog-description h3 {
-    font-size: 36px;
-    line-height: 46px;
-
-}
-.blog-description h4 {
-    font-size: 34px;
-    line-height: 44px;
-}
-.blog-description h5{
-    font-size: 32px;
-    line-height: 40px;
-}
-.blog-description h6{
-    font-size: 30px;
-    line-height: 38px;
-}
-.blog-description ol li ,
-.blog-description ul li {
-    font-size: 18px;
-    line-height: 28px;
-}
-.faq-outer-wrapper h3{
-    font-size: 36px;
-    line-height: 46px;
-}
-section.about-really-section .heading-wrapper {
-    margin: 0 auto 90px;
-}
-
+    .bottom-blog-content p { font-size: 18px; line-height: 28px; } 
+    .blog-description h2 { font-size: 40px; line-height: 53px; margin-bottom: 20px; } 
+    .author-date { margin: 30px 0; }
+    .quote-content p { font-size: 25px; line-height: 40px; }
+    .form-bog-top-heading p { font-size: 18px; line-height: 28px; }
+    section.bussiness-block.define_float.seo-strategy-section .heading-wrapper.text-center.heading-container-sm { margin-bottom: 30px !important; }
+    .bottom-blog-content h3 { font-size: 22px; }
+    .bottom-blog-content ul li { font-size: 18px; line-height: 28px; padding-left: 32px; } 
+    .ppc-strategy-grid .white-box .disc ul li, .web-development-services-section .why-choose-ppc-box.white-box ul li { padding-left: 32px; }
+    .bottom-blog-content ul li::before,
+    .ppc-strategy-grid .white-box .disc ul li:before,
+    .web-development-services-section .why-choose-ppc-box.white-box ul li:before { width: 20px; height: 20px; }
+    .main-tags-col { margin-top: 30px; }
+    .blog-description h3 { font-size: 36px; line-height: 46px; }
+    .blog-description h4 { font-size: 34px; line-height: 44px; }
+    .blog-description h5{ font-size: 32px; line-height: 40px; } 
+    .blog-description h6{ font-size: 30px; line-height: 38px; }
+    .blog-description ol li , .blog-description ul li { font-size: 18px; line-height: 28px; }
+    .faq-outer-wrapper h3{ font-size: 36px; line-height: 46px; }
+    section.about-really-section .heading-wrapper { margin: 0 auto 90px; }
+    section.bussiness-block.local-business-sec { margin-bottom: 100px; }
 
 
 
@@ -1101,12 +1420,8 @@ section.about-really-section .heading-wrapper {
 
 
 @media (max-width: 1440px) {
-.site-main-banner .banner-content {
-    padding-left: 120px;
-}
-.site-main-banner  .big-foot-logo {
-    left: 1%;
-}
+.site-main-banner .banner-content { padding-left: 120px; }
+.site-main-banner  .big-foot-logo { left: 1%; }
 }
 
 
@@ -1115,12 +1430,7 @@ section.about-really-section .heading-wrapper {
     .footer-inner-btm-col .ryt-col-footer { width: 370px; }
     .footer-inner-btm-col { gap: 50px; }
     .footer-inner-btm-col .left-col-footer { width: calc(100% - 420px); }
-.main-tags-col .tags-name ul li {
-    font-size: 18px;
-    line-height: 28px;
-    padding: 10px 15px;
-    min-width: 190px;
-}
+.main-tags-col .tags-name ul li { font-size: 18px; line-height: 28px; padding: 10px 15px; min-width: 190px; }
 
 }
 
@@ -1132,7 +1442,7 @@ section.about-really-section .heading-wrapper {
     .header-nav-col nav.navbar #navbarNav li.nav-item a { padding: 10px; font-size: 18px; line-height: 20px; }
     .header-nav-col .contact-btn a svg { width: 30px; height: 30px; }
     .contact-btn span.btn-text { gap: 0; }
-    .header-nav-col .contact-btn a { padding: 8px 20px; }
+    .header-nav-col .contact-btn a { padding: 10px 20px; }
     .banner-content h1 { font-size: 80px; line-height: 100px; }
     .awesome-btn .btn-text { font-size: 20px; line-height: 24px; }
     .awesome-btn .btn-icon { width: 44px; height: 44px; min-width: 44px; }
@@ -1171,7 +1481,7 @@ section.about-really-section .heading-wrapper {
     section.content-inner-1 .service-icon img { width: 100%!important; height: 100%!important; }
     section.content-inner-1 .icon-bx-wraper.style-6 .icon-box { padding: 20px; gap: 20px; }
     section.content-inner-1 .icon-content { gap: 15px; width: calc(100% - 100px); }
-    section.content-inner-1 .icon-bx-wraper.style-6 .icon-box .icon-content .title { font-size: 24px; line-height: 30px; }
+    section.content-inner-1 .icon-bx-wraper.style-6 .icon-box .icon-content .title, section.content-inner-1 .icon-bx-wraper.style-6 .icon-box .icon-content .title h2 { font-size: 24px; line-height: 30px; }
     section.content-inner-1 .icon-bx-wraper.style-6 .icon-box .icon-content  p.text { font-size: 18px; line-height: 26px; }
     section.content-inner-1 .icon-bx-wraper.style-6 .icon-footer { padding: 20px; }
     section.content-inner-1 .icon-bx-wraper.style-6 .icon-footer .icon-tags span, section.content-inner-1 .icon-bx-wraper.style-6 .icon-footer .icon-tags a.read-more-tbn { padding: 8px 15px; font-size: 18px; line-height: 28px; }
@@ -1201,84 +1511,48 @@ section.about-really-section .heading-wrapper {
     .site-footer .top-inner-col { border-radius: 20px; }
     .footer-inner-btm-col .left-col-footer .footer-copyright-blok span.blnk { border: 0; height: 1px; background: rgba(0, 0, 0, 0.2); }
 
-.ryt-content .contact-btn span.btn-icon svg { width: 30px; height: 30px; }
-.main-tags-col {
+    .ryt-content .contact-btn span.btn-icon svg { width: 30px; height: 30px; }
+    .main-tags-col { gap: 20px; }
+    .main-tags-col .tags-name ul { gap: 10px; } 
+    .main-tags-col .tags-name ul li { min-width: 185px; } 
+    .quote-content p { font-size: 20px; line-height: 35px; }
+    .left-qoute-img img { max-width: 80px; }
+    .form-bog-top-heading h3 { font-size: 30px; line-height: 42px; } 
+    .tags-name { overflow: auto; }
+    .leave-a-reply-form { padding: 40px; } 
+    .blog-description h2 { font-size: 35px; line-height: 45px; } 
+    .main-quote-content { padding: 30px; } 
+    .bottom-blog-content h3 { font-size: 20px; margin-bottom: 10px; }
+    .bottom-blog-form .comments-section { margin: 30px 0 !important; }
+    .bottom-blog-content p { margin-bottom: 15px; } 
+    .blog-description h3 { font-size: 32px; line-height: 42px; }
+    .blog-description h4 { font-size: 30px; line-height: 40px; }
+    .blog-description h5{ font-size: 28px; line-height:38px; } 
+    .blog-description h6{ font-size: 26px; line-height:36px; }
+    .faq-outer-wrapper h3 { font-size: 32px; line-height: 42px; } 
+    section.how-itworks-section .how-itworks-box { grid-template-columns: 1fr; } 
+    section.site-map-col { padding-top: 80px; } 
+    section.about-really-section .heading-wrapper { margin: 0 auto 70px; }
+    /* section.content-inner-1 .grid .pin-spacer { display: flex !important; justify-content: flex-end; } */
+    section.bussiness-block.local-business-sec { margin-bottom: 80px; }
+    section.content-inner-1 .sub-h2 { margin-bottom: 60px; }
+    section.bussiness-block.seo-service-section .heading-wrapper, .web-developement-digital-section .heading-wrapper.text-center  { margin-bottom: 60px; }
+    .contact-btn span.btn-text {
+    display: none;
+}
+.header-nav-col {
     gap: 20px;
 }
-.main-tags-col .tags-name ul {
-    gap: 10px;
+.main-logo a img{
+    max-width: 120px;
 }
-.main-tags-col .tags-name ul li {
-    min-width: 185px;
+.header-nav-col nav.navbar #navbarNav li.nav-item a.nav-link.service-toggle {
+    padding-right: 18px !important;
 }
-.quote-content p {
-    font-size: 20px;
-    line-height: 35px;
+.header-nav-col nav.navbar #navbarNav ul .nav-item .menu-arrow {
+    width: 9px;
+    height: 9px;
 }
-.left-qoute-img img {
-    max-width: 80px;
-}
-.form-bog-top-heading h3 {
-    font-size: 30px;
-    line-height: 42px;
-}
-.tags-name {
-    overflow: auto;
-}
-.leave-a-reply-form {
-    padding: 40px;
-}
-.blog-description h2 {
-    font-size: 35px;
-    line-height: 45px;
-}
-.main-quote-content {
-    padding: 30px;
-}
-.bottom-blog-content h3 {
-    font-size: 20px;
-    margin-bottom: 10px;
-}
-.bottom-blog-form .comments-section {
-    margin: 30px 0 !important;
-}
-.bottom-blog-content p {
-    margin-bottom: 15px;
-}
-.blog-description h3 {
-    font-size: 32px;
-    line-height: 42px;
-}
-.blog-description h4 {
-    font-size: 30px;
-    line-height: 40px;
-}
-.blog-description h5{
-   font-size: 28px;
-    line-height:38px;
-}
-.blog-description h6{
-   font-size: 26px;
-    line-height:36px;
-}
-.faq-outer-wrapper h3 {
-    font-size: 32px;
-    line-height: 42px;
-}
-section.how-itworks-section .how-itworks-box {
-    grid-template-columns: 1fr;
-}
-section.site-map-col {
-    padding-top: 80px;
-}
-section.about-really-section .heading-wrapper {
-    margin: 0 auto 70px;
-}
-
-/* section.content-inner-1 .grid .pin-spacer {
-    display: flex !important;
-    justify-content: flex-end;
-} */
 }
 
 @media (max-width:991px){
@@ -1347,130 +1621,39 @@ section.about-really-section .heading-wrapper {
     .float-btn .contact-btn a svg { width: 20px; height: 20px; }
     .bussiness-block { padding: 60px 0; }
     .ryt-col-footer .footer-links li a { padding: 30px 20px; }
-.author-date {
-    margin: 20px 0;
-}
-.blog-description h2 {
-    font-size: 30px;
-    line-height: 40px;
-}
-.bottom-blog-content p {
-    font-size: 16px;
-    line-height: 26px;
-    margin-bottom: 15px;
-}
-.main-quote-content {
-    padding: 20px;
-    border-radius: 20px;
-    margin: 20px 0 30px;
-    gap: 30px;
-}
-.main-tags-col h4 {
-    font-size: 22px;
-    line-height: 32px;
-}
-.main-tags-col .tags-name ul li {
-    min-width: 165px;
-    font-size: 16px;
-    line-height: 26px;
-    padding: 8px 15px;
-}
-.leave-a-reply-form {
-    padding: 20px;
-    border-radius: 20px;
-}
-.form-bog-top-heading {
-    margin-bottom: 30px;
-}
-.form-bog-top-heading p {
-    font-size: 16px;
-    line-height: 26px;
-}
-.form-bog-top-heading h3 {
-    font-size: 28px;
-    line-height: 38px;
-    margin-bottom: 5px;
-}
-form.blog-detl-from-main .form-field input, form.blog-detl-from-main .form-textarea textarea {
-    padding: 19px 15px;
-    border-radius: 15px;
-    font-size: 16px;
-    line-height: 20px;
-}
-form.blog-detl-from-main .form-group-btn {
-    margin-top: 10px;
-}
-form.blog-detl-from-main {
-    gap: 15px;
-}
-form.blog-detl-from-main .form-field {
-    width: calc(50% - 7.5px);
-}
-form.blog-detl-from-main .form-textarea textarea {
-    min-height: 150px;
-}
-.quote-content p {
-    font-size: 18px;
-    line-height: 32px;
-}
-.left-qoute-img img {
-    max-width: 60px;
-}
-form.blog-detl-from-main .form-textarea {
-    width: 100%;
-}
-.bottom-blog-content ul li {
-    font-size: 16px;
-    line-height: 26px;
-    margin-bottom: 10px;
-}
-.bottom-blog-content ul {
-    margin-bottom: 15px;
-}
-.bottom-blog-form .comments-section {
-    margin: 20px 0 20px !important;
-}
-.main-tags-col {
-    margin-top: 20px;
-}
-.blog-description h3 {
-    font-size: 28px;
-    line-height: 36px;
-}
-.blog-description h4 {
- font-size: 26px;
-    line-height: 30px;
-}
-.blog-description h5{
-   font-size: 24px;
-    line-height:36px;
-}
-.blog-description h6{
-   font-size: 22px;
-    line-height:34px;
-}
-.blog-description ol li ,
-.blog-description ul li {
-    font-size: 16px;
-    line-height: 26px;
-}
-.faq-outer-wrapper h3{
-    font-size: 28px;
-    line-height: 36px;
-}
-section.how-itworks-section .heading-wrapper {
-    margin-bottom: 40px;
-}
-section.about-really-section .heading-wrapper {
-    margin: 0 auto 40px;
-}
-.inner-page-banner-title .big-foot-logo img {
-    max-width: 60px;
-}
-.inner-page-banner-title .big-foot-logo {
-    bottom: 28%;
-    left: 2%;
-}
+    .author-date { margin: 20px 0; } 
+    .blog-description h2 { font-size: 30px; line-height: 40px; } 
+    .bottom-blog-content p { font-size: 16px; line-height: 26px; margin-bottom: 15px; }
+    .main-quote-content { padding: 20px; border-radius: 20px; margin: 20px 0 30px; gap: 30px; }
+    .main-tags-col h4 { font-size: 22px; line-height: 32px; }
+    .main-tags-col .tags-name ul li { min-width: 165px; font-size: 16px; line-height: 26px; padding: 8px 15px; }
+    .leave-a-reply-form { padding: 20px; border-radius: 20px; } 
+    .form-bog-top-heading { margin-bottom: 30px; } 
+    .form-bog-top-heading p { font-size: 16px; line-height: 26px; }
+    .form-bog-top-heading h3 { font-size: 28px; line-height: 38px; margin-bottom: 5px; }
+    form.blog-detl-from-main .form-field input, form.blog-detl-from-main .form-textarea textarea { padding: 19px 15px; border-radius: 15px; font-size: 16px; line-height: 20px; }
+    form.blog-detl-from-main .form-group-btn { margin-top: 10px; }
+    form.blog-detl-from-main { gap: 15px; }
+    form.blog-detl-from-main .form-field { width: calc(50% - 7.5px); } 
+    form.blog-detl-from-main .form-textarea textarea { min-height: 150px; }
+    .quote-content p { font-size: 18px; line-height: 32px; }
+    .left-qoute-img img { max-width: 60px; }
+    form.blog-detl-from-main .form-textarea { width: 100%; }
+    .bottom-blog-content ul li { font-size: 16px; line-height: 26px; margin-bottom: 10px; } 
+    .bottom-blog-content ul { margin-bottom: 15px; } 
+    .bottom-blog-form .comments-section { margin: 20px 0 20px !important; } 
+    .main-tags-col { margin-top: 20px; }
+    .blog-description h3 { font-size: 28px; line-height: 36px; } 
+    .blog-description h4 { font-size: 26px; line-height: 30px; } 
+    .blog-description h5{ font-size: 24px; line-height:36px; }
+    .blog-description h6{ font-size: 22px; line-height:34px; }
+    .blog-description ol li , .blog-description ul li { font-size: 16px; line-height: 26px; }
+    .faq-outer-wrapper h3{ font-size: 28px; line-height: 36px; } 
+    section.how-itworks-section .heading-wrapper { margin-bottom: 40px; }
+    section.about-really-section .heading-wrapper { margin: 0 auto 40px; } 
+    .inner-page-banner-title .big-foot-logo img { max-width: 60px; }
+    .inner-page-banner-title .big-foot-logo { bottom: 28%; left: 2%; }
+    section.bussiness-block.local-business-sec { margin-bottom: 60px; }
 }
 
 @media (max-width:767px){
@@ -1513,105 +1696,38 @@ section.about-really-section .heading-wrapper {
     .business-inner-grid.commitment-inner-grid.seo-strategy-grid  .ryt-content-td .disp-blk ul { gap: 10px;  align-items: flex-start; }
     .contact-strip-blk-grid .ryt-content .contact-btn { width: 90%; }
     .new-grid-main .news-item .news-img { border-radius: 15px; }
-    .single-post .container {
-    max-width: 100%;
-}
-.blog-detail-img img {
-    border-radius: 15px;
-}
-.blog-description h2 {
-    font-size: 25px;
-    line-height: 33px;
-    margin-bottom: 15px;
-}
-.bottom-blog-content p {
-    margin-bottom: 10px;
-}
-.quote-content p {
-    font-size: 16px;
-    line-height: 27px;
-}
-.main-quote-content {
-    border-radius: 15px;
-    gap: 20px;
-}
-.left-qoute-img img {
-    max-width: 40px;
-}
-.leave-a-reply-form {
-    padding: 20px;
-    border-radius: 15px;
-}
-.form-bog-top-heading h3 {
-    font-size: 24px;
-    line-height: 34px;
-}
-section.bussiness-block.define_float.seo-strategy-section .heading-wrapper.text-center.heading-container-sm {
-    margin-bottom: 20px !important;
-}
-.blog-description h3 {
-    font-size: 24px;
-    line-height: 32px;
-    margin-bottom: 15px;
-}
-.blog-description h4 {
-  font-size: 22px;
-    line-height: 30px;
-    margin-bottom: 15px;
-}
-.blog-description h5{
-   font-size: 20px;
-    line-height:28px;
-      margin-bottom: 15px;
-}
-.blog-description h6{
-   font-size: 18px;
-    line-height: 26px;
-      margin-bottom: 15px;
-}
-.faq-outer-wrapper h3 {
-    font-size: 24px;
-    line-height: 32px;
-    margin-bottom: 15px;
-}
-section.how-itworks-section .how-itworks-box .ppc-campaigns-offer-right {
-    grid-template-columns: 1fr;
-    gap: 20px 20px;
-}
-section.how-itworks-section .how-itworks-box {
-    gap: 20px;
-}
-section.how-itworks-section .heading-wrapper {
-    margin-bottom: 30px;
-}
-section.seo-digital-marketing-section .seo-digital-middle-box .disc ul li::before, section.seo-high-quality-section .white-box ul li::before, .inner-chooli-with-work .disp-blk.disc .white-box ul li::before {
-    width: 20px;
-    height: 20px;
-}
-.bottom-blog-form.faq-section {
-    margin-top: 20px;
-}
-section.site-map-col {
-    padding-top: 60px;
-}
-.site-main-banner .banner-content {
-    padding: 0 60px;
-    align-items: center;
-}
-.site-main-banner .banner-content h1 {
-    text-align: center;
-}
-.site-main-banner  .big-foot-logo {
-    left: 3%;
-}
-.site-main-banner .big-foot-logo img {
-    max-width: 60px;
-}
-.left-content-td {
-    width: 100%;
-}
-
-
+    .single-post .container { max-width: 100%; }
+    .blog-detail-img img { border-radius: 15px; }
+    .blog-description h2 { font-size: 25px; line-height: 33px; margin-bottom: 15px; }
+    .bottom-blog-content p { margin-bottom: 10px; }
+    .quote-content p { font-size: 16px; line-height: 27px; }
+    .main-quote-content { border-radius: 15px; gap: 20px; }
+    .left-qoute-img img { max-width: 40px; }
+    .leave-a-reply-form { padding: 20px; border-radius: 15px; }
+    .form-bog-top-heading h3 { font-size: 24px; line-height: 34px; }
+    section.bussiness-block.define_float.seo-strategy-section .heading-wrapper.text-center.heading-container-sm { margin-bottom: 20px !important; }
+    .blog-description h3 { font-size: 24px; line-height: 32px; margin-bottom: 15px; }
+    .blog-description h4 { font-size: 22px; line-height: 30px; margin-bottom: 15px; }
+    .blog-description h5{ font-size: 20px; line-height:28px; margin-bottom: 15px; }
+    .blog-description h6{ font-size: 18px; line-height: 26px; margin-bottom: 15px; }
+    .faq-outer-wrapper h3 { font-size: 24px; line-height: 32px; margin-bottom: 15px; }
+    section.how-itworks-section .how-itworks-box .ppc-campaigns-offer-right { grid-template-columns: 1fr; gap: 20px 20px; }
+    section.how-itworks-section .how-itworks-box { gap: 20px; }
+    section.how-itworks-section .heading-wrapper { margin-bottom: 30px; }
+    section.seo-digital-marketing-section .seo-digital-middle-box .disc ul li::before, section.seo-high-quality-section .white-box ul li::before, .inner-chooli-with-work .disp-blk.disc .white-box ul li::before { width: 20px; height: 20px; }
+    .bottom-blog-form.faq-section { margin-top: 20px; }
+    section.site-map-col { padding-top: 60px; }
+    .site-main-banner .banner-content { padding: 0 60px; align-items: center; }
+    .site-main-banner .banner-content h1 { text-align: center; }
+    .site-main-banner  .big-foot-logo { left: 3%; }
+    .site-main-banner .big-foot-logo img { max-width: 60px; }
+    .left-content-td { width: 100%; }
+    section.bussiness-block.local-business-sec .container { padding: 30px; border-radius: 30px; }
+    section.bussiness-block.local-business-sec .heading-wrapper { margin-bottom: 20px; }
+    section.content-inner-1 .sub-h2, section.bussiness-block.seo-service-section .heading-wrapper , .web-developement-digital-section .heading-wrapper.text-center  { margin-bottom: 40px; }
+    .form-content-left .call-btn { gap: 15px; }
+    .seo-services-nav .seo-service-nav-tabs .nav-link { padding:15px !important; font-size: 16px!important; }
+    section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-section.bg-grey.web-dev-icon { margin-bottom: 60px; }
 }
 
 @media (max-width:575px){
@@ -1631,7 +1747,7 @@ section.site-map-col {
     section.content-inner-1 .icon-content { gap: 10px; width: calc(100% - 75px); }
     section.content-inner-1 .service-icon { width: 60px; }
     section.content-inner-1 .icon-bx-wraper.style-6 .icon-box { padding: 15px; gap: 15px; }
-    section.content-inner-1 .icon-bx-wraper.style-6 .icon-box .icon-content .title { font-size: 22px; line-height: 28px; }
+    section.content-inner-1 .icon-bx-wraper.style-6 .icon-box .icon-content .title, section.content-inner-1 .icon-bx-wraper.style-6 .icon-box .icon-content .title h2 { font-size: 22px; line-height: 28px; }
     section.content-inner-1 .icon-bx-wraper.style-6 .icon-box .icon-content p.text { font-size: 16px; line-height: 26px; }
     section.content-inner-1 .icon-bx-wraper.style-6 .icon-footer { padding: 15px; }
     section.content-inner-1 .icon-bx-wraper.style-6 .icon-footer .icon-tags span, section.content-inner-1 .icon-bx-wraper.style-6 .icon-footer .icon-tags a.read-more-tbn { padding: 6px 10px; line-height: 25px; border-radius: 10px; }
@@ -1645,69 +1761,29 @@ section.site-map-col {
     .site-footer .top-grid-main { padding: 60px 0 50px; }
     .awesome-btn { gap: 12px; padding: 6px 6px 6px 18px; }
     .awesome-btn:hover .btn-text { transform: translateX(2px); }
-.inner-register-form, .admin-main-form-login .inner-custm-form {
-    padding: 30px  20px;
-}
-form.blog-detl-from-main .form-field {
-    width: 100%;
-}
-form.blog-detl-from-main .form-field input, form.blog-detl-from-main .form-textarea textarea {
-    padding: 17px 15px;
-    border-radius: 12px;
-}
-form.blog-detl-from-main {
-    gap: 12px;
-}
-form.blog-detl-from-main .form-group-btn {
-    margin-top: 0;
-}
-.main-quote-content {
-    gap: 15px;
-    flex-wrap: wrap;
-    margin: 30px 0 20px;
-}
-.form-bog-top-heading {
-    margin-bottom: 20px;
-}
-.leave-a-reply-form {
-    padding: 20px 15px;
-}
-form.blog-detl-from-main .form-field input, form.blog-detl-from-main .form-textarea textarea {
-    padding: 15px 12px;
-    border-radius: 10px;
-    font-size: 15px;
-    line-height: 19px;
-}
-form.blog-detl-from-main .form-textarea textarea {
-    min-height: 120px;
-}
-.left-qoute-img {
-    margin-top: -35px;
-}
-.left-qoute-img img {
-    max-width: 50px;
-}
-form.contact-from-main .form-group span.error-message {
-    font-size: 12px;
-}
-.author-date {
-    gap: 20px;
-}
-section.site-map-col {
-    padding-top:50px;
-}
-section.site-map-col iframe {
-    height: 300px;
-}
-.site-main-banner .banner-content {
-    padding: 0 40px;
-}
-.inner-page-banner-title .big-foot-logo {
-    bottom: 25%;
-}
-.site-main-banner .big-foot-logo img {
-    max-width: 50px;
-}
+    .inner-register-form, .admin-main-form-login .inner-custm-form { padding: 30px  20px; }
+    form.blog-detl-from-main .form-field { width: 100%; }
+    form.blog-detl-from-main .form-field input, form.blog-detl-from-main .form-textarea textarea { padding: 17px 15px; border-radius: 12px; }
+    form.blog-detl-from-main { gap: 12px; }
+    form.blog-detl-from-main .form-group-btn { margin-top: 0; }
+    .main-quote-content { gap: 15px; flex-wrap: wrap; margin: 30px 0 20px; }
+    .form-bog-top-heading { margin-bottom: 20px; }
+    .leave-a-reply-form { padding: 20px 15px; }
+    form.blog-detl-from-main .form-field input, form.blog-detl-from-main .form-textarea textarea { padding: 15px 12px; border-radius: 10px; font-size: 15px; line-height: 19px; }
+    form.blog-detl-from-main .form-textarea textarea { min-height: 120px; }
+    .left-qoute-img { margin-top: -35px; }
+    .left-qoute-img img { max-width: 50px; }
+    form.contact-from-main .form-group span.error-message { font-size: 12px; }
+    .author-date { gap: 20px; }
+    section.site-map-col { padding-top:50px; }
+    section.site-map-col iframe { height: 300px; }
+    .site-main-banner .banner-content { padding: 0 40px; }
+    .inner-page-banner-title .big-foot-logo { bottom: 25%; }
+    .site-main-banner .big-foot-logo img { max-width: 50px; }
+    section.bussiness-block.local-business-sec { margin-bottom: 50px; }
+    section.content-inner-1 .sub-h2, section.bussiness-block.seo-service-section .heading-wrapper , .web-developement-digital-section .heading-wrapper.text-center  { margin-bottom: 30px; }
+    section.bussiness-block.ppc-strategy-section.why-choose-ppc-section.web-development-services-section, .why-choose-ppc-box-wrapper.web-development-services-box-wrapper,
+    .what-we-do-actully-section .what-we-do-inner { grid-template-columns:1fr; }
 }
 
 @media (max-width:480px){
@@ -1723,7 +1799,7 @@ section.site-map-col iframe {
     .contact-strip-blk-grid .ryt-content .contact-btn { width: 100%; }
     .contact-btn span.btn-text span.call-text { font-size: 16px; width: auto !important; word-break: break-all; }
     .bottom-list-box .zigzag-wrapper .zig-card { border-radius: 20px 0 20px  0px; min-width: 300px; padding: 15px 20px; }
-    section.content-inner-1 .icon-bx-wraper.style-6 .icon-box .icon-content .title { font-size: 20px; line-height: 26px; }
+    section.content-inner-1 .icon-bx-wraper.style-6 .icon-box .icon-content .title, section.content-inner-1 .icon-bx-wraper.style-6 .icon-box .icon-content .title h2 { font-size: 20px; line-height: 26px; }
     .lets-start-blk .lets-start-blk-content { border-radius: 20px;}
     .footer-contact-details .contact-list .call-btn span.icon { min-width: 25px; }
     .call-btn a { word-break: break-all; }
@@ -1735,78 +1811,30 @@ section.site-map-col iframe {
     .header-nav-col nav.navbar #navbarNav li.nav-item a { padding: 12px; }
     .header-nav-col nav.navbar #navbarNav ul { gap: 5px; padding: 10px 0; }
     .site-main-banner:before, .why-choose-blk:before, section.lets-start-blk:before { height: 140px; }
-.inner-register-form, .admin-main-form-login .inner-custm-form {
-    width: 93%;
-}
-form.main-form-register, .admin-main-form-login form.main-login-form {
-    padding: 20px;
-}
-.top-register-heading h1, .admin-main-form-login .form-top-heading h1 {
-    font-size: 28px;
-}
-.top-register-heading p, .admin-main-form-login .form-top-heading p {
-    font-size: 16px;
-}
-.register-form-btn p, .buttom-form-btn p {
-    font-size: 15px;
-}
-.author-date span {
-    gap: 5px;
-    font-size: 14px;
-}
-.author-date {
-    gap: 20px;
-}
-.blog-description h2 {
-    font-size: 22px;
-    line-height: 31px;
-    margin-bottom: 10px;
-}
-.blog-description h3 {
-    font-size: 20px;
-    line-height: 28px;
-    margin-bottom: 10px;
-}
-.blog-description h4 {
-   font-size: 18px;
-    line-height:26px;
-    margin-bottom: 10px;
-}
-.blog-description h5{
-  font-size: 18px;
-    line-height:26px;
-    margin-bottom: 10px;
-}
-.blog-description h6{
-   font-size: 16px;
-    line-height:24px;
-      margin-bottom: 10px;
-}
-.blog-description ol li ,
-.blog-description ul li {
-  margin-bottom: 10px;
-}
-.faq-outer-wrapper h3{
-    font-size: 20px;
-    line-height: 28px;
-    margin-bottom: 10px;
-}
-.author-date {
-    flex-wrap: wrap;
-    gap: 20px;
-}
-.author-date span {
-    width: calc(50% - 7.5px);
-}
-.site-main-banner .big-foot-logo img {
-    max-width: 60px;
-}
-.site-main-banner .banner-content {
-    padding: 0px 20px;
-}
-.inner-page-banner-title .big-foot-logo {
-    bottom: 20%;
-}
+    .inner-register-form, .admin-main-form-login .inner-custm-form { width: 93%; }
+    form.main-form-register, .admin-main-form-login form.main-login-form { padding: 20px; }
+    .top-register-heading h1, .admin-main-form-login .form-top-heading h1 { font-size: 28px; }
+    .top-register-heading p, .admin-main-form-login .form-top-heading p { font-size: 16px; }
+    .register-form-btn p, .buttom-form-btn p { font-size: 15px; }
+    .author-date span { gap: 5px; font-size: 14px; }
+    .author-date { gap: 20px; }
+    .blog-description h2 { font-size: 22px; line-height: 31px; margin-bottom: 10px; }
+    .blog-description h3 { font-size: 20px; line-height: 28px; margin-bottom: 10px; }
+    .blog-description h4 { font-size: 18px; line-height:26px; margin-bottom: 10px; }
+    .blog-description h5{ font-size: 18px; line-height:26px; margin-bottom: 10px; }
+    .blog-description h6{ font-size: 16px; line-height:24px; margin-bottom: 10px; }
+    .blog-description ol li , .blog-description ul li { margin-bottom: 10px; }
+    .faq-outer-wrapper h3{ font-size: 20px; line-height: 28px; margin-bottom: 10px; }
+    .author-date { flex-wrap: wrap; gap: 20px; }
+    .author-date span { width: calc(50% - 7.5px); }
+    .site-main-banner .big-foot-logo img { max-width: 60px; } 
+    .site-main-banner .banner-content { padding: 0px 20px; }
+    .inner-page-banner-title .big-foot-logo { bottom: 20%; }
+    section.bussiness-block.local-business-sec .container { padding: 20px; border-radius: 20px; }
+    .business-inner-grid.commitment-inner-grid.seo-strategy-grid.ppc-strategy-grid .left-content-td.white-box ul li, section.bussiness-block.seo-strategy-section.bg-white .ryt-content-td.white-box ul.seo-benefits-list li,
+    section.bussiness-block.web-dev-col-sec .white-box ul.seo-benefits-list li,
+    section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-section.bg-grey.web-dev-icon .white-box ul.seo-benefits-list li { width: 100%; }
+    .main-btn-all .awesome-btn span.btn-text { font-size: 16px; }
 }
 
 
