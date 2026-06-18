@@ -41,7 +41,7 @@ function UploadAdapterPlugin(editor) {
   editor.plugins.get('FileRepository').createUploadAdapter = loader => new UploadAdapter(loader)
 }
 
-const CKEditorField = ({ value, onChange }) => {
+const CKEditorField = ({ value, onChange, minHeight = 300 }) => {
   const toolbarRef = useRef(null)
   const editorRef = useRef(null)
   const instanceRef = useRef(null)
@@ -190,7 +190,7 @@ const CKEditorField = ({ value, onChange }) => {
       {/* Editable area */}
       <div
         ref={editorRef}
-        style={{ minHeight: '300px', padding: '12px 16px', fontSize: '14px', lineHeight: '1.6' }}
+        style={{ minHeight, padding: '12px 16px', fontSize: '14px', lineHeight: '1.6' }}
       />
     </div>
   )

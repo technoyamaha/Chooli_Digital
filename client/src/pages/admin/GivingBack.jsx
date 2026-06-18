@@ -1,9 +1,8 @@
 import React, { useEffect, useState } from "react";
-import ReactQuill from "react-quill";
-import "react-quill/dist/quill.snow.css";
 import givingBackPageService from "../../services/givingBackPageService";
 import styles from "./GivingBack.module.css";
 import Alert from "../../components/common/Alert";
+import CKEditorField from "../../components/admin/CKEditorField";
 import pageService from "../../services/pageService";
 import uploadService from "../../services/uploadService";
 
@@ -71,17 +70,6 @@ const GivingBack = () => {
     button_text: "",
     button_url: "",
   });
-
-  const quillTitleModules = {
-    toolbar: [
-      [{ header: [1, 2, 3, 4, 5, 6, false] }],
-      ["bold", "italic", "underline"],
-      [{ color: ["#F07027", "#000000", "#FFFFFF"] }],
-      ["clean"],
-    ],
-  };
-
-  const quillFormats = ["header", "bold", "italic", "underline", "color"];
 
   useEffect(() => {
     fetchGivingBackPage();
@@ -340,8 +328,7 @@ const GivingBack = () => {
             <div className={`${styles.formGroup} ${styles.titleEditor}`}>
               <label>Page Title</label>
 
-              <ReactQuill
-                theme="snow"
+              <CKEditorField
                 value={givingBackHero.page_title}
                 onChange={(value) =>
                   setGivingBackHero((prev) => ({
@@ -349,8 +336,7 @@ const GivingBack = () => {
                     page_title: value,
                   }))
                 }
-                formats={quillFormats}
-                modules={quillTitleModules}
+                minHeight={120}
               />
             </div>
           </div>
@@ -417,8 +403,7 @@ const GivingBack = () => {
                 <div className={`${styles.formGroup} ${styles.titleEditor}`}>
                   <label>Section Title</label>
 
-                  <ReactQuill
-                    theme="snow"
+                  <CKEditorField
                     value={givingBackWhySection.section_title}
                     onChange={(value) =>
                       setGivingBackWhySection((prev) => ({
@@ -426,16 +411,14 @@ const GivingBack = () => {
                         section_title: value,
                       }))
                     }
-                    formats={quillFormats}
-                    modules={quillTitleModules}
+                    minHeight={120}
                   />
                 </div>
 
                 <div className={styles.formGroup}>
                   <label>Section Description</label>
 
-                  <ReactQuill
-                    theme="snow"
+                  <CKEditorField
                     value={givingBackWhySection.section_description}
                     onChange={(value) =>
                       setGivingBackWhySection((prev) => ({
@@ -443,16 +426,7 @@ const GivingBack = () => {
                         section_description: value,
                       }))
                     }
-                    formats={quillFormats}
-                    modules={{
-                      toolbar: [
-                        [{ header: [1, 2, 3, 4, 5, 6, false] }],
-                        ["bold", "italic", "underline"],
-                        [{ color: ["#F07027", "#000000", "#FFFFFF"] }],
-                        [{ list: "ordered" }, { list: "bullet" }],
-                        ["clean"],
-                      ],
-                    }}
+                    minHeight={180}
                   />
                 </div>
               </div>
@@ -466,8 +440,7 @@ const GivingBack = () => {
             <div className={styles.formGroup}>
               <label>Section Title</label>
 
-              <ReactQuill
-                theme="snow"
+              <CKEditorField
                 value={givingBackBelieveSection.section_title}
                 onChange={(value) =>
                   setGivingBackBelieveSection((prev) => ({
@@ -475,16 +448,14 @@ const GivingBack = () => {
                     section_title: value,
                   }))
                 }
-                formats={quillFormats}
-                modules={quillTitleModules}
+                minHeight={120}
               />
             </div>
 
             <div className={styles.formGroup}>
               <label>Section Description</label>
 
-              <ReactQuill
-                theme="snow"
+              <CKEditorField
                 value={givingBackBelieveSection.section_description}
                 onChange={(value) =>
                   setGivingBackBelieveSection((prev) => ({
@@ -492,16 +463,7 @@ const GivingBack = () => {
                     section_description: value,
                   }))
                 }
-                formats={quillFormats}
-                modules={{
-                  toolbar: [
-                    [{ header: [1, 2, 3, 4, 5, 6, false] }],
-                    ["bold", "italic", "underline"],
-                    [{ color: ["#F07027", "#000000", "#FFFFFF"] }],
-                    [{ list: "ordered" }, { list: "bullet" }],
-                    ["clean"],
-                  ],
-                }}
+                minHeight={180}
               />
             </div>
           </div>
@@ -513,8 +475,7 @@ const GivingBack = () => {
             <div className={`${styles.formGroup} ${styles.titleEditor}`}>
               <label>Section Title</label>
 
-              <ReactQuill
-                theme="snow"
+              <CKEditorField
                 value={givingBackHowItWorksSection.section_title}
                 onChange={(value) =>
                   setGivingBackHowItWorksSection((prev) => ({
@@ -522,8 +483,7 @@ const GivingBack = () => {
                     section_title: value,
                   }))
                 }
-                formats={quillFormats}
-                modules={quillTitleModules}
+                minHeight={120}
               />
             </div>
 
@@ -532,8 +492,7 @@ const GivingBack = () => {
                 <div className={`${styles.formGroup} ${styles.titleEditor}`}>
                   <label>Card 1 Title</label>
 
-                  <ReactQuill
-                    theme="snow"
+                  <CKEditorField
                     value={givingBackHowItWorksSection.card_1_title}
                     onChange={(value) =>
                       setGivingBackHowItWorksSection((prev) => ({
@@ -541,16 +500,14 @@ const GivingBack = () => {
                         card_1_title: value,
                       }))
                     }
-                    formats={quillFormats}
-                    modules={quillTitleModules}
+                    minHeight={120}
                   />
                 </div>
 
                 <div className={styles.formGroup}>
                   <label>Card 1 Description</label>
 
-                  <ReactQuill
-                    theme="snow"
+                  <CKEditorField
                     value={givingBackHowItWorksSection.card_1_description}
                     onChange={(value) =>
                       setGivingBackHowItWorksSection((prev) => ({
@@ -558,16 +515,7 @@ const GivingBack = () => {
                         card_1_description: value,
                       }))
                     }
-                    formats={quillFormats}
-                    modules={{
-                      toolbar: [
-                        [{ header: [1, 2, 3, 4, 5, 6, false] }],
-                        ["bold", "italic", "underline"],
-                        [{ color: ["#F07027", "#000000", "#FFFFFF"] }],
-                        [{ list: "ordered" }, { list: "bullet" }],
-                        ["clean"],
-                      ],
-                    }}
+                    minHeight={180}
                   />
                 </div>
               </div>
@@ -576,8 +524,7 @@ const GivingBack = () => {
                 <div className={`${styles.formGroup} ${styles.titleEditor}`}>
                   <label>Card 2 Title</label>
 
-                  <ReactQuill
-                    theme="snow"
+                  <CKEditorField
                     value={givingBackHowItWorksSection.card_2_title}
                     onChange={(value) =>
                       setGivingBackHowItWorksSection((prev) => ({
@@ -585,16 +532,14 @@ const GivingBack = () => {
                         card_2_title: value,
                       }))
                     }
-                    formats={quillFormats}
-                    modules={quillTitleModules}
+                    minHeight={120}
                   />
                 </div>
 
                 <div className={styles.formGroup}>
                   <label>Card 2 Description</label>
 
-                  <ReactQuill
-                    theme="snow"
+                  <CKEditorField
                     value={givingBackHowItWorksSection.card_2_description}
                     onChange={(value) =>
                       setGivingBackHowItWorksSection((prev) => ({
@@ -602,16 +547,7 @@ const GivingBack = () => {
                         card_2_description: value,
                       }))
                     }
-                    formats={quillFormats}
-                    modules={{
-                      toolbar: [
-                        [{ header: [1, 2, 3, 4, 5, 6, false] }],
-                        ["bold", "italic", "underline"],
-                        [{ color: ["#F07027", "#000000", "#FFFFFF"] }],
-                        [{ list: "ordered" }, { list: "bullet" }],
-                        ["clean"],
-                      ],
-                    }}
+                    minHeight={180}
                   />
                 </div>
               </div>
@@ -620,8 +556,7 @@ const GivingBack = () => {
                 <div className={`${styles.formGroup} ${styles.titleEditor}`}>
                   <label>Card 3 Title</label>
 
-                  <ReactQuill
-                    theme="snow"
+                  <CKEditorField
                     value={givingBackHowItWorksSection.card_3_title}
                     onChange={(value) =>
                       setGivingBackHowItWorksSection((prev) => ({
@@ -629,16 +564,14 @@ const GivingBack = () => {
                         card_3_title: value,
                       }))
                     }
-                    formats={quillFormats}
-                    modules={quillTitleModules}
+                    minHeight={120}
                   />
                 </div>
 
                 <div className={styles.formGroup}>
                   <label>Card 3 Description</label>
 
-                  <ReactQuill
-                    theme="snow"
+                  <CKEditorField
                     value={givingBackHowItWorksSection.card_3_description}
                     onChange={(value) =>
                       setGivingBackHowItWorksSection((prev) => ({
@@ -646,16 +579,7 @@ const GivingBack = () => {
                         card_3_description: value,
                       }))
                     }
-                    formats={quillFormats}
-                    modules={{
-                      toolbar: [
-                        [{ header: [1, 2, 3, 4, 5, 6, false] }],
-                        ["bold", "italic", "underline"],
-                        [{ color: ["#F07027", "#000000", "#FFFFFF"] }],
-                        [{ list: "ordered" }, { list: "bullet" }],
-                        ["clean"],
-                      ],
-                    }}
+                    minHeight={180}
                   />
                 </div>
               </div>
@@ -670,8 +594,7 @@ const GivingBack = () => {
             <div className={`${styles.formGroup} ${styles.titleEditor}`}>
               <label>Section Title</label>
 
-              <ReactQuill
-                theme="snow"
+              <CKEditorField
                 value={givingBackCtaSection.section_title}
                 onChange={(value) =>
                   setGivingBackCtaSection((prev) => ({
@@ -679,16 +602,14 @@ const GivingBack = () => {
                     section_title: value,
                   }))
                 }
-                formats={quillFormats}
-                modules={quillTitleModules}
+                minHeight={120}
               />
             </div>
 
             <div className={styles.formGroup}>
               <label>Section Description</label>
 
-              <ReactQuill
-                theme="snow"
+              <CKEditorField
                 value={givingBackCtaSection.section_description}
                 onChange={(value) =>
                   setGivingBackCtaSection((prev) => ({
@@ -696,16 +617,7 @@ const GivingBack = () => {
                     section_description: value,
                   }))
                 }
-                formats={quillFormats}
-                modules={{
-                  toolbar: [
-                    [{ header: [1, 2, 3, 4, 5, 6, false] }],
-                    ["bold", "italic", "underline"],
-                    [{ color: ["#F07027", "#000000", "#FFFFFF"] }],
-                    [{ list: "ordered" }, { list: "bullet" }],
-                    ["clean"],
-                  ],
-                }}
+                minHeight={180}
               />
             </div>
 

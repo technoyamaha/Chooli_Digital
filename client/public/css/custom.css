@@ -1126,6 +1126,13 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     flex-direction: column;
     gap: 10px;
 }
+
+.business-inner-grid .ryt-content-td .disp-blk ul li a {
+    color: #ff6a00 !important;
+}
+
+
+
 /*==================----------------Resposnive-start-here---------------------=====================*/
 
 @media (max-width: 1800px) and (min-width: 1441px){
@@ -1140,6 +1147,25 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     .site-main-banner .banner-content { padding-left: 120px; }
 }
 
+@media (max-width: 1400px) and (min-width: 1200px) {
+    
+    .main-logo a img {
+    max-width: 110px;
+}
+.header-nav-col nav.navbar #navbarNav li.nav-item a.nav-link.service-toggle {
+    padding-right: 20px !important;
+}
+.header-nav-col nav.navbar #navbarNav li.nav-item a {
+    padding: 10px !important;
+    font-size: 18px !important;
+    line-height: 20px !important;
+}
+.header-nav-col .contact-btn a {
+    gap: 12px;
+}
+
+}
+
 
 @media (max-width:1600px){
     .bottom-list-box .zigzag-wrapper { left: 45%; }
@@ -1151,6 +1177,15 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     h2.sub-h2, .sub-h2 h2 { font-size: 50px; line-height: 68px; }
     .site-main-banner:before, .why-choose-blk:before, section.lets-start-blk:before { height: 250px; }
   .single-post .container{ max-width: 80%; margin: 0 auto; } 
+  .header-nav-col nav.navbar {
+    padding: 8px 32px;
+}
+.header-nav-col nav.navbar #navbarNav li.nav-item a {
+    padding: 15px;
+}
+.header-nav-col nav.navbar #navbarNav ul {
+    gap: 10px;
+}
 }
 @media (max-width:1480px){
     .footer-botom-grid .container { padding-left: 15px; }
@@ -1256,7 +1291,7 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     .header-nav-col nav.navbar #navbarNav li.nav-item a { padding: 10px; font-size: 18px; line-height: 20px; }
     .header-nav-col .contact-btn a svg { width: 30px; height: 30px; }
     .contact-btn span.btn-text { gap: 0; }
-    .header-nav-col .contact-btn a { padding: 8px 20px; }
+    .header-nav-col .contact-btn a { padding: 10px 20px; }
     .banner-content h1 { font-size: 80px; line-height: 100px; }
     .awesome-btn .btn-text { font-size: 20px; line-height: 24px; }
     .awesome-btn .btn-icon { width: 44px; height: 44px; min-width: 44px; }
@@ -1351,6 +1386,22 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     section.bussiness-block.local-business-sec { margin-bottom: 80px; }
     section.content-inner-1 .sub-h2 { margin-bottom: 60px; }
     section.bussiness-block.seo-service-section .heading-wrapper, .web-developement-digital-section .heading-wrapper.text-center  { margin-bottom: 60px; }
+    .contact-btn span.btn-text {
+    display: none;
+}
+.header-nav-col {
+    gap: 20px;
+}
+.main-logo a img{
+    max-width: 120px;
+}
+.header-nav-col nav.navbar #navbarNav li.nav-item a.nav-link.service-toggle {
+    padding-right: 18px !important;
+}
+.header-nav-col nav.navbar #navbarNav ul .nav-item .menu-arrow {
+    width: 9px;
+    height: 9px;
+}
 }
 
 @media (max-width:991px){

@@ -58,35 +58,20 @@
   background: #162d6a;
 }
 
-.formGroup :global(.ql-container) {
-  min-height: 180px;
-  border-bottom-left-radius: 8px;
-  border-bottom-right-radius: 8px;
-}
-
-.formGroup :global(.ql-toolbar) {
-  border-top-left-radius: 8px;
-  border-top-right-radius: 8px;
-}
-
 .titleEditor {
   max-width: 700px;
 }
 
-.titleEditor :global(.ql-container) {
+.formGroup :global(.ck-toolbar) {
+  border: 0;
+}
+
+.formGroup :global(.ck-content) {
+  color: #111827;
+}
+
+.titleEditor :global(.ck-content) {
   min-height: 120px;
-}
-
-.titleEditor :global(.ql-editor) {
-  min-height: 60px;
-}
-
-.titleEditor :global(.ql-toolbar) {
-  border-radius: 6px 6px 0 0;
-}
-
-.titleEditor :global(.ql-container) {
-  border-radius: 0 0 6px 6px;
 }
 
 .mainContent {
@@ -134,22 +119,6 @@
   margin-top: 6px;
   font-size: 12px;
   color: #6b7280;
-}
-
-:global(.ql-snow .ql-picker.ql-color .ql-picker-item[data-value="#F07027"]),
-:global(.ql-snow .ql-picker.ql-color .ql-picker-label[data-value="#F07027"]) {
-  background-color: #f07027;
-}
-
-:global(.ql-snow .ql-picker.ql-color .ql-picker-item[data-value="#000000"]),
-:global(.ql-snow .ql-picker.ql-color .ql-picker-label[data-value="#000000"]) {
-  background-color: #000000;
-}
-
-:global(.ql-snow .ql-picker.ql-color .ql-picker-item[data-value="#FFFFFF"]),
-:global(.ql-snow .ql-picker.ql-color .ql-picker-label[data-value="#FFFFFF"]) {
-  background-color: #ffffff;
-  border: 1px solid #ccc;
 }
 
 @media (max-width: 992px) {
