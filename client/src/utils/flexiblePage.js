@@ -1,0 +1,119 @@
+export const FLEXIBLE_PAGE_LAYOUT = 'flexible';
+
+export const createSectionId = () =>
+  typeof crypto !== 'undefined' && crypto.randomUUID
+    ? crypto.randomUUID()
+    : `${Date.now()}-${Math.random()}`;
+
+export const createFlexiblePageData = (overrides = {}) => ({
+  layout: FLEXIBLE_PAGE_LAYOUT,
+  version: 1,
+  pageClass: '',
+  sections: [],
+  ...overrides,
+});
+
+export const createFlexibleSection = (type = 'text_media') => ({
+  id: createSectionId(),
+  type,
+  customClass: '',
+  containerClass: '',
+  background: 'white',
+  title: '',
+  subtitle: '',
+  body: '',
+  image: '',
+  imageAlt: '',
+  imagePosition: 'left',
+  buttonText: '',
+  buttonUrl: '',
+  listItems: [],
+  cards: [],
+  tabs: [],
+  faqs: [],
+});
+
+export const createFlexibleCard = () => ({
+  id: createSectionId(),
+  title: '',
+  body: '',
+  image: '',
+  imageAlt: '',
+  customClass: '',
+});
+
+export const createFlexibleFaq = () => ({
+  id: createSectionId(),
+  question: '',
+  answer: '',
+  customClass: '',
+});
+
+export const parseFlexiblePageContent = (content) => {
+  if (!content || typeof content !== 'string') return null;
+
+  try {
+    const parsed = JSON.parse(content);
+    return parsed?.layout === FLEXIBLE_PAGE_LAYOUT ? parsed : null;
+  } catch {
+    return null;
+  }
+};
+
+export const isFlexiblePageContent = (content) =>
+  Boolean(parseFlexiblePageContent(content));
+
+export const serializeFlexiblePageContent = (data) =>
+  JSON.stringify(
+    {
+      ...createFlexiblePageData(),
+      ...data,
+      layout: FLEXIBLE_PAGE_LAYOUT,
+      version: 1,
+      sections: Array.isArray(data?.sections) ? data.sections : [],
+    },
+    null,
+    2,
+  );
+
+export const sanitizeClassNames = (value) =>
+  String(value || '')
+    .split(/\s+/)
+    .map((name) => name.replace(/[^a-zA-Z0-9_-]/g, '').trim())
+    .filter(Boolean)
+    .join(' ');
+
+export const stripHtml = (value = '') =>
+  String(value)
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+export const hasRichText = (value) =>
+  stripHtml(String(value || '').replace(/&nbsp;/g, ' ')).length > 0;
+
+export const getFlexiblePageText = (data) => {
+  const pieces = [];
+
+  (data?.sections || []).forEach((section) => {
+    pieces.push(section.title, section.subtitle, section.body);
+    (section.listItems || []).forEach((item) => pieces.push(item));
+    (section.cards || []).forEach((item) => pieces.push(item.title, item.body));
+    (section.tabs || []).forEach((item) => pieces.push(item.title, item.body));
+    (section.faqs || []).forEach((item) => pieces.push(item.question, item.answer));
+  });
+
+  return stripHtml(pieces.filter(Boolean).join(' '));
+};
+
+export const getImageUrl = (imageValue) => {
+  if (!imageValue || imageValue.startsWith('blob:')) return imageValue || '';
+
+  if (imageValue.startsWith('/uploads/')) {
+    const baseUrl =
+      import.meta.env.VITE_API_URL?.replace('/api', '') || 'http://localhost:5001';
+    return `${baseUrl}${imageValue}`;
+  }
+
+  return imageValue;
+};

@@ -30,6 +30,7 @@ const PostList = lazy(() => import('./pages/admin/PostList'));
 const PostForm = lazy(() => import('./pages/admin/PostForm'));
 const PageList = lazy(() => import('./pages/admin/PageList'));
 const PageForm = lazy(() => import('./pages/admin/PageForm'));
+const FlexiblePageBuilder = lazy(() => import('./pages/admin/FlexiblePageBuilder'));
 const CategoryList = lazy(() => import('./pages/admin/CategoryList'));
 const CategoryForm = lazy(() => import('./pages/admin/CategoryForm'));
 const TagList = lazy(() => import('./pages/admin/TagList'));
@@ -136,6 +137,7 @@ function App() {
               <Route path="pages" element={<PageList />} />
               <Route path="pages/new" element={<PageForm />} />
               <Route path="pages/edit/:id" element={<PageForm />} />
+              <Route path="pages/builder/:id" element={<FlexiblePageBuilder />} />
               <Route path="categories" element={<CategoryList />} />
               <Route path="categories/new" element={<CategoryForm />} />
               <Route path="categories/edit/:id" element={<CategoryForm />} />
