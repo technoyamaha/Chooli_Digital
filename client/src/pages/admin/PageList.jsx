@@ -5,6 +5,11 @@ import Button from "../../components/common/Button";
 import Alert from "../../components/common/Alert";
 import Modal from "../../components/common/Modal";
 import Loading from "../../components/common/Loading";
+import {
+  createFlexiblePageData,
+  isFlexiblePageContent,
+  serializeFlexiblePageContent,
+} from "../../utils/flexiblePage";
 
 import styles from "./PageList.module.css";
 
@@ -94,7 +99,7 @@ const PageList = () => {
       .replace(/-+/g, "-");
   };
 
-  const handleEdit = (page) => {
+  const handleEdit = async (page) => {
     // If homepage → go to homepage builder
     if (page.slug === "homepage") {
       navigate("/admin/home");
@@ -139,6 +144,18 @@ const PageList = () => {
     if (page.slug === "web-dev") {
       navigate("/admin/seo/web-dev");
       return;
+    }
+
+    try {
+      const pageDetails = await pageService.getPageById(page.id);
+      const pageContent = pageDetails?.page?.content || "";
+
+      if (isFlexiblePageContent(pageContent)) {
+        navigate(`/admin/pages/builder/${page.id}`);
+        return;
+      }
+    } catch (err) {
+      console.error("Failed to check page layout:", err);
     }
 
     // Otherwise normal page edit
@@ -301,14 +318,25 @@ const PageList = () => {
       if (createModal.pageSlug) {
         parentId = Number(createModal.pageSlug);
         pageType = "child";
+      } else if (createModal.layout === "service") {
+        pageType = "parent";
       } else {
         pageType = "none";
       }
 
+      const flexibleContent =
+        createModal.layout === "flexible"
+          ? serializeFlexiblePageContent(
+              createFlexiblePageData({
+                sections: [],
+              }),
+            )
+          : "";
+
       const createdPage = await pageService.createPage({
         title: createModal.title.trim(),
         slug,
-        content: "",
+        content: flexibleContent,
         status: "draft",
         menuLocation: "none",
         metaTitle: null,
@@ -324,6 +352,11 @@ const PageList = () => {
       // Open respective editor/builder route immediately after create
       const newPage =
         createdPage?.page || createdPage?.data?.page || createdPage;
+
+      if (createModal.layout === "flexible" && newPage?.id) {
+        navigate(`/admin/pages/builder/${newPage.id}`);
+        return;
+      }
 
       if (slug === "seo") {
         navigate("/admin/seo");
@@ -363,6 +396,11 @@ const PageList = () => {
       });
 
       const matchedPage = pageListRes.pages?.[0];
+
+      if (createModal.layout === "flexible" && matchedPage?.id) {
+        navigate(`/admin/pages/builder/${matchedPage.id}`);
+        return;
+      }
 
       if (matchedPage?.slug === "contact") {
         navigate("/admin/contact");
@@ -635,6 +673,7 @@ const PageList = () => {
             >
               <option value="default">Default</option>
               <option value="service">Service Layout</option>
+              <option value="flexible">Flexible Section Layout</option>
             </select>
           </div>
           <div className={styles.createField}>
@@ -678,9 +717,12 @@ const PageList = () => {
             />
           </div>
           <div className={styles.createHintBox}>
-            {createModal.layout === "default"
-              ? "This will create a normal page. You can also optionally assign a parent page."
-              : "This will create a service page. You can optionally select a parent page, otherwise it will be created as a parent service page."}
+            {createModal.layout === "default" &&
+              "This will create a normal page. You can also optionally assign a parent page."}
+            {createModal.layout === "service" &&
+              "This will create a service page. You can optionally select a parent page, otherwise it will be created as a parent service page."}
+            {createModal.layout === "flexible" &&
+              "This will create a page that uses the flexible section builder with optional images, cards, tabs, FAQs, CTAs, and custom CSS classes."}
           </div>
 
           <div className={styles.createModalActions}>

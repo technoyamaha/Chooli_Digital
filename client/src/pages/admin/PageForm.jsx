@@ -7,6 +7,7 @@ import Input from "../../components/common/Input";
 import Select from "../../components/common/Select";
 import Alert from "../../components/common/Alert";
 import Loading from "../../components/common/Loading";
+import { isFlexiblePageContent } from "../../utils/flexiblePage";
 import styles from "./PageForm.module.css";
 
 const PageForm = () => {
@@ -59,6 +60,11 @@ const PageForm = () => {
       const page = data.page;
 
       if (page) {
+        if (isFlexiblePageContent(page.content)) {
+          navigate(`/admin/pages/builder/${page.id}`, { replace: true });
+          return;
+        }
+
         setFormData({
           title: page.title || "",
           slug: page.slug || "",

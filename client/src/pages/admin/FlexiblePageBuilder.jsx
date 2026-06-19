@@ -1,0 +1,846 @@
+import { useEffect, useMemo, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+import CKEditorField from '../../components/admin/CKEditorField';
+import Alert from '../../components/common/Alert';
+import Button from '../../components/common/Button';
+import Loading from '../../components/common/Loading';
+import pageService from '../../services/pageService';
+import uploadService from '../../services/uploadService';
+import {
+  createFlexibleCard,
+  createFlexibleFaq,
+  createFlexiblePageData,
+  createFlexibleSection,
+  getImageUrl,
+  parseFlexiblePageContent,
+  serializeFlexiblePageContent,
+} from '../../utils/flexiblePage';
+import styles from './FlexiblePageBuilder.module.css';
+
+const SECTION_TYPES = [
+  { value: 'text_media', label: 'Text / Image' },
+  { value: 'cards', label: 'Cards' },
+  { value: 'tabs', label: 'Tabs' },
+  { value: 'faq', label: 'FAQ' },
+  { value: 'cta', label: 'CTA' },
+];
+
+const BACKGROUNDS = [
+  { value: 'white', label: 'White' },
+  { value: 'gray', label: 'Gray' },
+];
+
+const createDefaultSection = (type) => {
+  const section = createFlexibleSection(type);
+
+  if (type === 'cards') {
+    section.cards = [createFlexibleCard(), createFlexibleCard(), createFlexibleCard()];
+  }
+
+  if (type === 'tabs') {
+    section.tabs = [createFlexibleCard(), createFlexibleCard()];
+  }
+
+  if (type === 'faq') {
+    section.faqs = [createFlexibleFaq()];
+  }
+
+  if (type === 'text_media') {
+    section.listItems = [];
+  }
+
+  return section;
+};
+
+const ImageField = ({ label, value, altValue, onChange, onAltChange }) => {
+  const [uploading, setUploading] = useState(false);
+  const imageUrl = getImageUrl(value);
+
+  const handleUpload = async (event) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    try {
+      setUploading(true);
+      const uploadedPath = await uploadService.uploadImage(file);
+      onChange(uploadedPath);
+    } catch (error) {
+      console.error('Image upload failed:', error);
+    } finally {
+      setUploading(false);
+    }
+  };
+
+  return (
+    <>
+      <div className={styles.field}>
+        <label>{label}</label>
+        <input type="file" accept="image/*" onChange={handleUpload} />
+        <small className={styles.hint}>
+          {uploading ? 'Uploading...' : 'Upload an image for this section.'}
+        </small>
+        {imageUrl && (
+          <div className={styles.preview}>
+            <img src={imageUrl} alt={altValue || ''} />
+          </div>
+        )}
+      </div>
+      <div className={styles.field}>
+        <label>Image Alt Text</label>
+        <input
+          type="text"
+          value={altValue || ''}
+          onChange={(event) => onAltChange(event.target.value)}
+          placeholder="Describe the image"
+        />
+      </div>
+    </>
+  );
+};
+
+const FlexiblePageBuilder = () => {
+  const navigate = useNavigate();
+  const { id } = useParams();
+  const [page, setPage] = useState(null);
+  const [formData, setFormData] = useState({
+    title: '',
+    slug: '',
+    status: 'draft',
+    menuLocation: 'none',
+    metaTitle: '',
+    metaDescription: '',
+  });
+  const [layoutData, setLayoutData] = useState(createFlexiblePageData());
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [alert, setAlert] = useState(null);
+  const saveButtonText = saving ? 'Saving...' : 'Save Changes';
+
+  useEffect(() => {
+    fetchPage();
+  }, [id]);
+
+  const sortedSections = useMemo(
+    () => (Array.isArray(layoutData.sections) ? layoutData.sections : []),
+    [layoutData.sections],
+  );
+
+  const fetchPage = async () => {
+    try {
+      setLoading(true);
+      const data = await pageService.getPageById(id);
+      const pageData = data.page;
+      const parsedContent =
+        parseFlexiblePageContent(pageData?.content) || createFlexiblePageData();
+
+      setPage(pageData);
+      setFormData({
+        title: pageData?.title || '',
+        slug: pageData?.slug || '',
+        status: pageData?.status || 'draft',
+        menuLocation: pageData?.menuLocation || 'none',
+        metaTitle: pageData?.metaTitle || '',
+        metaDescription: pageData?.metaDescription || '',
+      });
+      setLayoutData(parsedContent);
+    } catch (error) {
+      console.error('Failed to load flexible page:', error);
+      setAlert({ type: 'error', message: 'Failed to load page' });
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const updateLayout = (updates) => {
+    setLayoutData((prev) => ({ ...prev, ...updates }));
+  };
+
+  const updateSection = (sectionIndex, updates) => {
+    setLayoutData((prev) => ({
+      ...prev,
+      sections: prev.sections.map((section, index) =>
+        index === sectionIndex ? { ...section, ...updates } : section,
+      ),
+    }));
+  };
+
+  const updateSectionItem = (sectionIndex, collectionKey, itemIndex, updates) => {
+    setLayoutData((prev) => ({
+      ...prev,
+      sections: prev.sections.map((section, index) => {
+        if (index !== sectionIndex) return section;
+
+        return {
+          ...section,
+          [collectionKey]: (section[collectionKey] || []).map((item, childIndex) =>
+            childIndex === itemIndex ? { ...item, ...updates } : item,
+          ),
+        };
+      }),
+    }));
+  };
+
+  const addSection = (type) => {
+    setLayoutData((prev) => ({
+      ...prev,
+      sections: [...(prev.sections || []), createDefaultSection(type)],
+    }));
+  };
+
+  const deleteSection = (sectionIndex) => {
+    setLayoutData((prev) => ({
+      ...prev,
+      sections: prev.sections.filter((_, index) => index !== sectionIndex),
+    }));
+  };
+
+  const moveSection = (sectionIndex, direction) => {
+    setLayoutData((prev) => {
+      const sections = [...prev.sections];
+      const targetIndex = sectionIndex + direction;
+      if (targetIndex < 0 || targetIndex >= sections.length) return prev;
+
+      [sections[sectionIndex], sections[targetIndex]] = [
+        sections[targetIndex],
+        sections[sectionIndex],
+      ];
+
+      return { ...prev, sections };
+    });
+  };
+
+  const addItem = (sectionIndex, collectionKey) => {
+    const item = collectionKey === 'faqs' ? createFlexibleFaq() : createFlexibleCard();
+    setLayoutData((prev) => ({
+      ...prev,
+      sections: prev.sections.map((section, index) =>
+        index === sectionIndex
+          ? { ...section, [collectionKey]: [...(section[collectionKey] || []), item] }
+          : section,
+      ),
+    }));
+  };
+
+  const deleteItem = (sectionIndex, collectionKey, itemIndex) => {
+    setLayoutData((prev) => ({
+      ...prev,
+      sections: prev.sections.map((section, index) =>
+        index === sectionIndex
+          ? {
+              ...section,
+              [collectionKey]: (section[collectionKey] || []).filter(
+                (_, childIndex) => childIndex !== itemIndex,
+              ),
+            }
+          : section,
+      ),
+    }));
+  };
+
+  const handleSave = async () => {
+    if (!formData.title.trim() || !formData.slug.trim()) {
+      setAlert({ type: 'error', message: 'Title and slug are required' });
+      return;
+    }
+
+    try {
+      setSaving(true);
+      await pageService.updatePage(id, {
+        title: formData.title.trim(),
+        slug: formData.slug.trim(),
+        status: formData.status,
+        menuLocation: formData.menuLocation,
+        metaTitle: formData.metaTitle.trim() || null,
+        metaDescription: formData.metaDescription.trim() || null,
+        template: page?.template || 'normal',
+        content: serializeFlexiblePageContent(layoutData),
+      });
+      setAlert({ type: 'success', message: 'Flexible page saved successfully' });
+    } catch (error) {
+      console.error('Failed to save flexible page:', error);
+      setAlert({
+        type: 'error',
+        message: error.response?.data?.message || 'Failed to save page',
+      });
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  if (loading) {
+    return (
+      <div className={styles.pageBuilder}>
+        <Loading text="Loading flexible page..." />
+      </div>
+    );
+  }
+
+  return (
+    <div className={styles.pageBuilder}>
+      <div className={styles.header}>
+        <h1>Flexible Page Builder</h1>
+        <div className={styles.actions}>
+          <Button variant="secondary" onClick={() => navigate('/admin/pages')}>
+            Back to Pages
+          </Button>
+          <Button onClick={handleSave} disabled={saving}>
+            {saveButtonText}
+          </Button>
+        </div>
+      </div>
+
+      {alert && (
+        <Alert
+          type={alert.type}
+          message={alert.message}
+          onClose={() => setAlert(null)}
+          autoClose={alert.type === 'success'}
+          duration={3000}
+        />
+      )}
+
+      <div className={styles.layout}>
+        <div className={styles.mainColumn}>
+          <div className={styles.sectionToolbar}>
+            <h3>Sections</h3>
+            <div className={styles.addButtons}>
+              {SECTION_TYPES.map((type) => (
+                <button
+                  className={styles.addButton}
+                  key={type.value}
+                  type="button"
+                  onClick={() => addSection(type.value)}
+                >
+                  + {type.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {sortedSections.length === 0 ? (
+            <div className={styles.emptyState}>
+              Add a section to start building this page.
+            </div>
+          ) : (
+            <div className={styles.sections}>
+              {sortedSections.map((section, sectionIndex) => (
+                <SectionEditor
+                  key={section.id}
+                  section={section}
+                  sectionIndex={sectionIndex}
+                  isFirst={sectionIndex === 0}
+                  isLast={sectionIndex === sortedSections.length - 1}
+                  onUpdate={(updates) => updateSection(sectionIndex, updates)}
+                  onDelete={() => deleteSection(sectionIndex)}
+                  onMove={moveSection}
+                  onAddItem={addItem}
+                  onDeleteItem={deleteItem}
+                  onUpdateItem={updateSectionItem}
+                />
+              ))}
+            </div>
+          )}
+        </div>
+
+        <aside className={styles.sidebar}>
+          <div className={`${styles.sidebarCard} ${styles.saveCard}`}>
+            <h3>Save Page</h3>
+            <p>Save the builder content, page settings, SEO fields, and custom classes.</p>
+            <Button onClick={handleSave} disabled={saving} className={styles.fullWidthButton}>
+              {saveButtonText}
+            </Button>
+          </div>
+
+          <div className={styles.sidebarCard}>
+            <h3>Page Settings</h3>
+            <div className={styles.field}>
+              <label>Title</label>
+              <input
+                value={formData.title}
+                onChange={(event) =>
+                  setFormData((prev) => ({ ...prev, title: event.target.value }))
+                }
+              />
+            </div>
+            <div className={styles.field}>
+              <label>Slug</label>
+              <input
+                value={formData.slug}
+                onChange={(event) =>
+                  setFormData((prev) => ({ ...prev, slug: event.target.value }))
+                }
+              />
+            </div>
+            <div className={styles.field}>
+              <label>Page CSS Class</label>
+              <input
+                value={layoutData.pageClass || ''}
+                onChange={(event) => updateLayout({ pageClass: event.target.value })}
+                placeholder="e.g. local-seo-page landing-alt"
+              />
+              <small className={styles.hint}>
+                Added to the public page wrapper. Use spaces for multiple classes.
+              </small>
+            </div>
+            <div className={styles.field}>
+              <label>Status</label>
+              <select
+                value={formData.status}
+                onChange={(event) =>
+                  setFormData((prev) => ({ ...prev, status: event.target.value }))
+                }
+              >
+                <option value="draft">Draft</option>
+                <option value="published">Published</option>
+              </select>
+            </div>
+            <div className={styles.field}>
+              <label>Menu Location</label>
+              <select
+                value={formData.menuLocation}
+                onChange={(event) =>
+                  setFormData((prev) => ({
+                    ...prev,
+                    menuLocation: event.target.value,
+                  }))
+                }
+              >
+                <option value="none">None</option>
+                <option value="header">Header Menu</option>
+                <option value="footer">Footer Menu</option>
+              </select>
+            </div>
+          </div>
+
+          <div className={styles.sidebarCard}>
+            <h3>SEO</h3>
+            <div className={styles.field}>
+              <label>Meta Title</label>
+              <input
+                value={formData.metaTitle}
+                onChange={(event) =>
+                  setFormData((prev) => ({ ...prev, metaTitle: event.target.value }))
+                }
+              />
+            </div>
+            <div className={styles.field}>
+              <label>Meta Description</label>
+              <textarea
+                value={formData.metaDescription}
+                onChange={(event) =>
+                  setFormData((prev) => ({
+                    ...prev,
+                    metaDescription: event.target.value,
+                  }))
+                }
+              />
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div className={styles.saveBar}>
+        <div className={styles.saveBarInner}>
+          <span>Changes are not saved automatically.</span>
+          <Button onClick={handleSave} disabled={saving}>
+            {saveButtonText}
+          </Button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const SectionEditor = ({
+  section,
+  sectionIndex,
+  isFirst,
+  isLast,
+  onUpdate,
+  onDelete,
+  onMove,
+  onAddItem,
+  onDeleteItem,
+  onUpdateItem,
+}) => {
+  const listItemsText = (section.listItems || []).join('\n');
+
+  return (
+    <div className={styles.sectionCard}>
+      <div className={styles.sectionToolbar}>
+        <h3>Section {sectionIndex + 1}</h3>
+        <div className={styles.toolbarButtons}>
+          <button
+            className={styles.smallButton}
+            type="button"
+            disabled={isFirst}
+            onClick={() => onMove(sectionIndex, -1)}
+          >
+            Up
+          </button>
+          <button
+            className={styles.smallButton}
+            type="button"
+            disabled={isLast}
+            onClick={() => onMove(sectionIndex, 1)}
+          >
+            Down
+          </button>
+          <button className={styles.dangerButton} type="button" onClick={onDelete}>
+            Delete
+          </button>
+        </div>
+      </div>
+
+      <div className={styles.grid}>
+        <div className={styles.field}>
+          <label>Section Type</label>
+          <select
+            value={section.type}
+            onChange={(event) => onUpdate(createDefaultSection(event.target.value))}
+          >
+            {SECTION_TYPES.map((type) => (
+              <option key={type.value} value={type.value}>
+                {type.label}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className={styles.field}>
+          <label>Background</label>
+          <select
+            value={section.background || 'white'}
+            onChange={(event) => onUpdate({ background: event.target.value })}
+          >
+            {BACKGROUNDS.map((background) => (
+              <option key={background.value} value={background.value}>
+                {background.label}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className={styles.field}>
+          <label>Section CSS Class</label>
+          <input
+            value={section.customClass || ''}
+            onChange={(event) => onUpdate({ customClass: event.target.value })}
+            placeholder="e.g. local-service-section"
+          />
+        </div>
+        <div className={styles.field}>
+          <label>Container CSS Class</label>
+          <input
+            value={section.containerClass || ''}
+            onChange={(event) => onUpdate({ containerClass: event.target.value })}
+            placeholder="e.g. narrow-container"
+          />
+        </div>
+      </div>
+
+      <CommonContentFields section={section} onUpdate={onUpdate} />
+
+      {section.type === 'text_media' && (
+        <>
+          <div className={styles.grid}>
+            <div className={styles.field}>
+              <label>Image Position</label>
+              <select
+                value={section.imagePosition || 'left'}
+                onChange={(event) => onUpdate({ imagePosition: event.target.value })}
+              >
+                <option value="left">Image Left</option>
+                <option value="right">Image Right</option>
+                <option value="none">No Image</option>
+              </select>
+            </div>
+            <div className={styles.field}>
+              <label>Button Text</label>
+              <input
+                value={section.buttonText || ''}
+                onChange={(event) => onUpdate({ buttonText: event.target.value })}
+              />
+            </div>
+            <div className={styles.field}>
+              <label>Button URL</label>
+              <input
+                value={section.buttonUrl || ''}
+                onChange={(event) => onUpdate({ buttonUrl: event.target.value })}
+                placeholder="/contact"
+              />
+            </div>
+            <div className={styles.field}>
+              <label>Checklist Items</label>
+              <textarea
+                value={listItemsText}
+                onChange={(event) =>
+                  onUpdate({
+                    listItems: event.target.value
+                      .split('\n')
+                      .map((item) => item.trim())
+                      .filter(Boolean),
+                  })
+                }
+                placeholder={'One item per line'}
+              />
+            </div>
+          </div>
+          {section.imagePosition !== 'none' && (
+            <ImageField
+              label="Section Image"
+              value={section.image}
+              altValue={section.imageAlt}
+              onChange={(value) => onUpdate({ image: value })}
+              onAltChange={(value) => onUpdate({ imageAlt: value })}
+            />
+          )}
+        </>
+      )}
+
+      {section.type === 'cards' && (
+        <RepeaterEditor
+          label="Card"
+          collectionKey="cards"
+          items={section.cards || []}
+          sectionIndex={sectionIndex}
+          onAddItem={onAddItem}
+          onDeleteItem={onDeleteItem}
+          onUpdateItem={onUpdateItem}
+        />
+      )}
+
+      {section.type === 'tabs' && (
+        <RepeaterEditor
+          label="Tab"
+          collectionKey="tabs"
+          items={section.tabs || []}
+          sectionIndex={sectionIndex}
+          onAddItem={onAddItem}
+          onDeleteItem={onDeleteItem}
+          onUpdateItem={onUpdateItem}
+        />
+      )}
+
+      {section.type === 'faq' && (
+        <FaqEditor
+          items={section.faqs || []}
+          sectionIndex={sectionIndex}
+          onAddItem={onAddItem}
+          onDeleteItem={onDeleteItem}
+          onUpdateItem={onUpdateItem}
+        />
+      )}
+
+      {section.type === 'cta' && (
+        <div className={styles.grid}>
+          <div className={styles.field}>
+            <label>Button Text</label>
+            <input
+              value={section.buttonText || ''}
+              onChange={(event) => onUpdate({ buttonText: event.target.value })}
+            />
+          </div>
+          <div className={styles.field}>
+            <label>Button URL</label>
+            <input
+              value={section.buttonUrl || ''}
+              onChange={(event) => onUpdate({ buttonUrl: event.target.value })}
+              placeholder="/contact"
+            />
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+const CommonContentFields = ({ section, onUpdate }) => (
+  <>
+    <div className={styles.field}>
+      <label>Title</label>
+      <CKEditorField
+        value={section.title || ''}
+        onChange={(value) => onUpdate({ title: value })}
+        minHeight={100}
+      />
+    </div>
+    {section.type === 'text_media' && (
+      <div className={styles.field}>
+        <label>Subtitle</label>
+        <CKEditorField
+          value={section.subtitle || ''}
+          onChange={(value) => onUpdate({ subtitle: value })}
+          minHeight={90}
+        />
+      </div>
+    )}
+    {section.type !== 'faq' && (
+      <div className={styles.field}>
+        <label>Body</label>
+        <CKEditorField
+          value={section.body || ''}
+          onChange={(value) => onUpdate({ body: value })}
+          minHeight={180}
+        />
+      </div>
+    )}
+  </>
+);
+
+const RepeaterEditor = ({
+  label,
+  collectionKey,
+  items,
+  sectionIndex,
+  onAddItem,
+  onDeleteItem,
+  onUpdateItem,
+}) => (
+  <div>
+    <div className={styles.itemToolbar}>
+      <h4>{label}s</h4>
+      <button
+        className={styles.addButton}
+        type="button"
+        onClick={() => onAddItem(sectionIndex, collectionKey)}
+      >
+        + Add {label}
+      </button>
+    </div>
+    {items.map((item, itemIndex) => (
+      <div className={styles.itemCard} key={item.id}>
+        <div className={styles.itemToolbar}>
+          <h4>
+            {label} {itemIndex + 1}
+          </h4>
+          <button
+            className={styles.dangerButton}
+            type="button"
+            onClick={() => onDeleteItem(sectionIndex, collectionKey, itemIndex)}
+          >
+            Delete
+          </button>
+        </div>
+        <div className={styles.grid}>
+          <div className={styles.field}>
+            <label>{label} Title</label>
+            <input
+              value={item.title || ''}
+              onChange={(event) =>
+                onUpdateItem(sectionIndex, collectionKey, itemIndex, {
+                  title: event.target.value,
+                })
+              }
+            />
+          </div>
+          <div className={styles.field}>
+            <label>{label} CSS Class</label>
+            <input
+              value={item.customClass || ''}
+              onChange={(event) =>
+                onUpdateItem(sectionIndex, collectionKey, itemIndex, {
+                  customClass: event.target.value,
+                })
+              }
+              placeholder="e.g. featured-card"
+            />
+          </div>
+        </div>
+        <div className={styles.field}>
+          <label>{label} Body</label>
+          <CKEditorField
+            value={item.body || ''}
+            onChange={(value) =>
+              onUpdateItem(sectionIndex, collectionKey, itemIndex, { body: value })
+            }
+            minHeight={160}
+          />
+        </div>
+        <ImageField
+          label={`${label} Image`}
+          value={item.image}
+          altValue={item.imageAlt}
+          onChange={(value) =>
+            onUpdateItem(sectionIndex, collectionKey, itemIndex, { image: value })
+          }
+          onAltChange={(value) =>
+            onUpdateItem(sectionIndex, collectionKey, itemIndex, {
+              imageAlt: value,
+            })
+          }
+        />
+      </div>
+    ))}
+  </div>
+);
+
+const FaqEditor = ({
+  items,
+  sectionIndex,
+  onAddItem,
+  onDeleteItem,
+  onUpdateItem,
+}) => (
+  <div>
+    <div className={styles.itemToolbar}>
+      <h4>FAQs</h4>
+      <button
+        className={styles.addButton}
+        type="button"
+        onClick={() => onAddItem(sectionIndex, 'faqs')}
+      >
+        + Add FAQ
+      </button>
+    </div>
+    {items.map((item, itemIndex) => (
+      <div className={styles.itemCard} key={item.id}>
+        <div className={styles.itemToolbar}>
+          <h4>FAQ {itemIndex + 1}</h4>
+          <button
+            className={styles.dangerButton}
+            type="button"
+            onClick={() => onDeleteItem(sectionIndex, 'faqs', itemIndex)}
+          >
+            Delete
+          </button>
+        </div>
+        <div className={styles.grid}>
+          <div className={styles.field}>
+            <label>Question</label>
+            <input
+              value={item.question || ''}
+              onChange={(event) =>
+                onUpdateItem(sectionIndex, 'faqs', itemIndex, {
+                  question: event.target.value,
+                })
+              }
+            />
+          </div>
+          <div className={styles.field}>
+            <label>FAQ CSS Class</label>
+            <input
+              value={item.customClass || ''}
+              onChange={(event) =>
+                onUpdateItem(sectionIndex, 'faqs', itemIndex, {
+                  customClass: event.target.value,
+                })
+              }
+            />
+          </div>
+        </div>
+        <div className={styles.field}>
+          <label>Answer</label>
+          <textarea
+            value={item.answer || ''}
+            onChange={(event) =>
+              onUpdateItem(sectionIndex, 'faqs', itemIndex, {
+                answer: event.target.value,
+              })
+            }
+          />
+        </div>
+      </div>
+    ))}
+  </div>
+);
+
+export default FlexiblePageBuilder;
