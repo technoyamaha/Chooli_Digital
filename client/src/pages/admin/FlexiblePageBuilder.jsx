@@ -11,6 +11,7 @@ import {
   createFlexibleFaq,
   createFlexiblePageData,
   createFlexibleSection,
+  FLEXIBLE_PAGE_VERSION,
   getImageUrl,
   parseFlexiblePageContent,
   serializeFlexiblePageContent,
@@ -28,6 +29,12 @@ const SECTION_TYPES = [
 const BACKGROUNDS = [
   { value: 'white', label: 'White' },
   { value: 'gray', label: 'Gray' },
+];
+
+const HEADING_POSITIONS = [
+  { value: 'top', label: 'Top' },
+  { value: 'left', label: 'Left' },
+  { value: 'right', label: 'Right' },
 ];
 
 const createDefaultSection = (type) => {
@@ -346,7 +353,15 @@ const FlexiblePageBuilder = () => {
           <div className={`${styles.sidebarCard} ${styles.saveCard}`}>
             <h3>Save Page</h3>
             <p>Save the builder content, page settings, SEO fields, and custom classes.</p>
-            <Button onClick={handleSave} disabled={saving} className={styles.fullWidthButton}>
+            <div className={styles.versionInfo}>
+              <span>Editor code version</span>
+              <strong>v{FLEXIBLE_PAGE_VERSION}</strong>
+            </div>
+            <div className={styles.versionInfo}>
+              <span>Saved content version</span>
+              <strong>v{layoutData.version || FLEXIBLE_PAGE_VERSION}</strong>
+            </div>
+            <Button onClick={handleSave} disabled={saving} className={styles.fullWidthBgitutton}>
               {saveButtonText}
             </Button>
           </div>
@@ -515,6 +530,19 @@ const SectionEditor = ({
             {BACKGROUNDS.map((background) => (
               <option key={background.value} value={background.value}>
                 {background.label}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className={styles.field}>
+          <label>Main Heading Position</label>
+          <select
+            value={section.headingPosition || 'top'}
+            onChange={(event) => onUpdate({ headingPosition: event.target.value })}
+          >
+            {HEADING_POSITIONS.map((position) => (
+              <option key={position.value} value={position.value}>
+                {position.label}
               </option>
             ))}
           </select>

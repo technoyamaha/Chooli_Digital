@@ -8,6 +8,16 @@ const COLORS = [
   { label: 'Orange', value: 'rgb(240, 112, 39)' },
 ]
 
+const HEADING_OPTIONS = [
+  { model: 'paragraph', title: 'Paragraph', class: 'ck-heading_paragraph' },
+  { model: 'heading1', view: 'h1', title: 'Heading 1', class: 'ck-heading_heading1' },
+  { model: 'heading2', view: 'h2', title: 'Heading 2', class: 'ck-heading_heading2' },
+  { model: 'heading3', view: 'h3', title: 'Heading 3', class: 'ck-heading_heading3' },
+  { model: 'heading4', view: 'h4', title: 'Heading 4', class: 'ck-heading_heading4' },
+  { model: 'heading5', view: 'h5', title: 'Heading 5', class: 'ck-heading_heading5' },
+  { model: 'heading6', view: 'h6', title: 'Heading 6', class: 'ck-heading_heading6' },
+]
+
 class UploadAdapter {
   constructor(loader) { this.loader = loader }
 
@@ -48,6 +58,7 @@ const CKEditorField = ({ value, onChange, minHeight = 300 }) => {
   const isUpdating = useRef(false)
   const [ready, setReady] = useState(false)
   const [error, setError] = useState(null)
+  const [mode, setMode] = useState('visual')
 
   useEffect(() => {
     let attempts = 0
@@ -68,7 +79,7 @@ const CKEditorField = ({ value, onChange, minHeight = 300 }) => {
       toolbar: {
         items: [
           'heading', '|',
-          'bold', 'italic', 'underline', 'strikethrough', '|',
+          'bold', 'italic', 'underline', 'strikethrough', 'fontColor', '|',
           'bulletedList', 'numberedList', '|',
           'link', 'uploadImage', '|',
           'insertTable', '|',
@@ -76,11 +87,32 @@ const CKEditorField = ({ value, onChange, minHeight = 300 }) => {
           'undo', 'redo'
         ]
       },
+      heading: {
+        options: HEADING_OPTIONS,
+      },
+      fontColor: {
+        colors: COLORS.map(color => ({
+          color: color.value,
+          label: color.label,
+        })),
+        columns: COLORS.length,
+        documentColors: 8,
+      },
       table: {
         contentToolbar: ['tableColumn', 'tableRow', 'mergeTableCells', 'tableProperties', 'tableCellProperties']
       },
       image: {
         toolbar: ['imageStyle:inline', 'imageStyle:block', 'imageStyle:side', '|', 'toggleImageCaption', 'imageTextAlternative']
+      },
+      htmlSupport: {
+        allow: [
+          {
+            name: /.*/,
+            attributes: true,
+            classes: true,
+            styles: true,
+          },
+        ],
       },
     }).then(editor => {
       instanceRef.current = editor
@@ -112,15 +144,31 @@ const CKEditorField = ({ value, onChange, minHeight = 300 }) => {
     }
   }, [value])
 
+  const setEditorMode = (nextMode) => {
+    setMode(nextMode)
+    if (nextMode === 'visual' && instanceRef.current) {
+      isUpdating.current = true
+      instanceRef.current.setData(value || '')
+      isUpdating.current = false
+    }
+  }
+
   // Apply color to selected text
   const applyColor = (color) => {
     if (!instanceRef.current) return
     const editor = instanceRef.current
-    // Use native execCommand as fallback — works in contenteditable
+
     editor.editing.view.focus()
+
+    if (editor.commands.get('fontColor')) {
+      editor.execute('fontColor', { value: color })
+      onChange(editor.getData())
+      return
+    }
+
+    // Fallback for editor builds without the FontColor plugin.
     document.execCommand('styleWithCSS', false, true)
     document.execCommand('foreColor', false, color)
-    // Trigger onChange
     setTimeout(() => {
       if (!isUpdating.current) onChange(editor.getData())
     }, 50)
@@ -129,7 +177,26 @@ const CKEditorField = ({ value, onChange, minHeight = 300 }) => {
   const removeColor = () => {
     if (!instanceRef.current) return
     const editor = instanceRef.current
+
     editor.editing.view.focus()
+
+    if (editor.commands.get('fontColor')) {
+      editor.model.change(writer => {
+        const selection = editor.model.document.selection
+
+        if (selection.isCollapsed) {
+          writer.removeSelectionAttribute('fontColor')
+          return
+        }
+
+        for (const range of selection.getRanges()) {
+          writer.removeAttribute('fontColor', range)
+        }
+      })
+      onChange(editor.getData())
+      return
+    }
+
     document.execCommand('styleWithCSS', false, true)
     document.execCommand('foreColor', false, 'inherit')
     setTimeout(() => {
@@ -147,12 +214,52 @@ const CKEditorField = ({ value, onChange, minHeight = 300 }) => {
 
   return (
     <div style={{ border: '1px solid #ccc', borderRadius: '4px', overflow: 'hidden' }}>
+      <div style={{
+        display: 'flex', justifyContent: 'flex-end', gap: '6px',
+        padding: '6px 10px', borderBottom: '1px solid #ddd',
+        background: '#f9f9f9'
+      }}>
+        <button
+          type="button"
+          onClick={() => setEditorMode('visual')}
+          style={{
+            padding: '4px 10px', fontSize: '12px',
+            border: '1px solid #ccc', borderRadius: '3px',
+            background: mode === 'visual' ? '#2271b1' : '#fff',
+            color: mode === 'visual' ? '#fff' : '#333',
+            cursor: 'pointer'
+          }}
+        >
+          Visual
+        </button>
+        <button
+          type="button"
+          onClick={() => setEditorMode('html')}
+          style={{
+            padding: '4px 10px', fontSize: '12px',
+            border: '1px solid #ccc', borderRadius: '3px',
+            background: mode === 'html' ? '#2271b1' : '#fff',
+            color: mode === 'html' ? '#fff' : '#333',
+            cursor: 'pointer'
+          }}
+        >
+          HTML
+        </button>
+      </div>
+
       {/* CKEditor Toolbar */}
-      <div ref={toolbarRef} style={{ borderBottom: '1px solid #ddd', background: '#f9f9f9' }} />
+      <div
+        ref={toolbarRef}
+        style={{
+          display: mode === 'visual' ? 'block' : 'none',
+          borderBottom: '1px solid #ddd',
+          background: '#f9f9f9'
+        }}
+      />
 
       {/* Color Buttons */}
       <div style={{
-        display: 'flex', alignItems: 'center', gap: '6px',
+        display: mode === 'visual' ? 'flex' : 'none', alignItems: 'center', gap: '6px',
         padding: '6px 10px', borderBottom: '1px solid #ddd',
         background: '#f9f9f9', flexWrap: 'wrap'
       }}>
@@ -190,8 +297,58 @@ const CKEditorField = ({ value, onChange, minHeight = 300 }) => {
       {/* Editable area */}
       <div
         ref={editorRef}
-        style={{ minHeight, padding: '12px 16px', fontSize: '14px', lineHeight: '1.6' }}
+        style={{
+          display: mode === 'visual' ? 'block' : 'none',
+          minHeight,
+          padding: '12px 16px',
+          fontSize: '14px',
+          lineHeight: '1.6'
+        }}
       />
+      {mode === 'html' && (
+        <>
+          <textarea
+            value={value || ''}
+            onChange={(event) => onChange(event.target.value)}
+            spellCheck={false}
+            style={{
+              display: 'block',
+              width: '100%',
+              minHeight,
+              padding: '12px 16px',
+              border: 0,
+              outline: 'none',
+              resize: 'vertical',
+              fontFamily: 'SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace',
+              fontSize: '13px',
+              lineHeight: '1.6',
+              color: '#1a1a1a',
+              background: '#fff'
+            }}
+          />
+          <div style={{
+            borderTop: '1px solid #ddd',
+            background: '#f9f9f9',
+            padding: '8px 10px',
+            color: '#666',
+            fontSize: '12px',
+            fontWeight: 600,
+          }}>
+            Visual Preview
+          </div>
+          <div
+            className="ck-content"
+            style={{
+              minHeight: Math.max(120, Math.floor(minHeight / 2)),
+              padding: '12px 16px',
+              background: '#fff',
+              fontSize: '14px',
+              lineHeight: '1.6',
+            }}
+            dangerouslySetInnerHTML={{ __html: value || '' }}
+          />
+        </>
+      )}
     </div>
   )
 }

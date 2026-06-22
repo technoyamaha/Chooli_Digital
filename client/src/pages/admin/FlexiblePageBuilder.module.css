@@ -34,6 +34,24 @@
   line-height: 1.5;
 }
 
+.versionInfo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #edf0f2;
+  border-radius: 6px;
+  background: #f8fafc;
+  color: #495057;
+  font-size: 0.9rem;
+}
+
+.versionInfo strong {
+  color: #1a1a1a;
+}
+
 .fullWidthButton {
   width: 100%;
   justify-content: center;

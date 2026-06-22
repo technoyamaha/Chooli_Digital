@@ -1,4 +1,5 @@
 export const FLEXIBLE_PAGE_LAYOUT = 'flexible';
+export const FLEXIBLE_PAGE_VERSION = 1;
 
 export const createSectionId = () =>
   typeof crypto !== 'undefined' && crypto.randomUUID
@@ -7,7 +8,7 @@ export const createSectionId = () =>
 
 export const createFlexiblePageData = (overrides = {}) => ({
   layout: FLEXIBLE_PAGE_LAYOUT,
-  version: 1,
+  version: FLEXIBLE_PAGE_VERSION,
   pageClass: '',
   sections: [],
   ...overrides,
@@ -19,6 +20,7 @@ export const createFlexibleSection = (type = 'text_media') => ({
   customClass: '',
   containerClass: '',
   background: 'white',
+  headingPosition: 'top',
   title: '',
   subtitle: '',
   body: '',
@@ -69,7 +71,7 @@ export const serializeFlexiblePageContent = (data) =>
       ...createFlexiblePageData(),
       ...data,
       layout: FLEXIBLE_PAGE_LAYOUT,
-      version: 1,
+      version: FLEXIBLE_PAGE_VERSION,
       sections: Array.isArray(data?.sections) ? data.sections : [],
     },
     null,
