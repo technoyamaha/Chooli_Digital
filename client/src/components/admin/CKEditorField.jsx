@@ -54,11 +54,21 @@ function UploadAdapterPlugin(editor) {
 const CKEditorField = ({ value, onChange, minHeight = 300 }) => {
   const toolbarRef = useRef(null)
   const editorRef = useRef(null)
+  const previewRef = useRef(null)
+  const isPreviewEditing = useRef(false)
   const instanceRef = useRef(null)
   const isUpdating = useRef(false)
+  const modeRef = useRef('visual')
+  const visualAppendBaseRef = useRef('')
   const [ready, setReady] = useState(false)
   const [error, setError] = useState(null)
   const [mode, setMode] = useState('visual')
+  const [htmlPreviewMode, setHtmlPreviewMode] = useState(false)
+  const [visualAppendBase, setVisualAppendBase] = useState('')
+
+  useEffect(() => {
+    modeRef.current = mode
+  }, [mode])
 
   useEffect(() => {
     let attempts = 0
@@ -119,7 +129,15 @@ const CKEditorField = ({ value, onChange, minHeight = 300 }) => {
       if (toolbarRef.current) toolbarRef.current.appendChild(editor.ui.view.toolbar.element)
       if (value) editor.setData(value)
       editor.model.document.on('change:data', () => {
-        if (!isUpdating.current) onChange(editor.getData())
+        if (isUpdating.current) return
+
+        const editorData = editor.getData()
+        if (modeRef.current === 'visual_append') {
+          onChange(`${visualAppendBaseRef.current}${editorData}`)
+          return
+        }
+
+        onChange(editorData)
       })
     }).catch(err => {
       console.error('CKEditor init error:', err)
@@ -136,6 +154,8 @@ const CKEditorField = ({ value, onChange, minHeight = 300 }) => {
 
   useEffect(() => {
     if (!instanceRef.current || value === undefined) return
+    if (mode === 'visual_append') return
+
     const current = instanceRef.current.getData()
     if (current !== value) {
       isUpdating.current = true
@@ -144,11 +164,37 @@ const CKEditorField = ({ value, onChange, minHeight = 300 }) => {
     }
   }, [value])
 
+  useEffect(() => {
+    if (!htmlPreviewMode || !previewRef.current || isPreviewEditing.current) return
+    if (previewRef.current.innerHTML !== (value || '')) {
+      previewRef.current.innerHTML = value || ''
+    }
+  }, [htmlPreviewMode, value])
+
   const setEditorMode = (nextMode) => {
     setMode(nextMode)
+    setHtmlPreviewMode(false)
+    setVisualAppendBase('')
+    visualAppendBaseRef.current = ''
     if (nextMode === 'visual' && instanceRef.current) {
       isUpdating.current = true
       instanceRef.current.setData(value || '')
+      isUpdating.current = false
+    }
+  }
+
+  const startVisualAppendMode = () => {
+    const baseHtml = value || ''
+
+    setMode('visual_append')
+    modeRef.current = 'visual_append'
+    setHtmlPreviewMode(false)
+    setVisualAppendBase(baseHtml)
+    visualAppendBaseRef.current = baseHtml
+
+    if (instanceRef.current) {
+      isUpdating.current = true
+      instanceRef.current.setData('')
       isUpdating.current = false
     }
   }
@@ -221,16 +267,23 @@ const CKEditorField = ({ value, onChange, minHeight = 300 }) => {
       }}>
         <button
           type="button"
-          onClick={() => setEditorMode('visual')}
+          onClick={() => {
+            if (mode === 'html' || htmlPreviewMode) {
+              startVisualAppendMode()
+              return
+            }
+
+            setEditorMode('visual')
+          }}
           style={{
             padding: '4px 10px', fontSize: '12px',
             border: '1px solid #ccc', borderRadius: '3px',
-            background: mode === 'visual' ? '#2271b1' : '#fff',
-            color: mode === 'visual' ? '#fff' : '#333',
+            background: mode === 'visual' || mode === 'visual_append' ? '#2271b1' : '#fff',
+            color: mode === 'visual' || mode === 'visual_append' ? '#fff' : '#333',
             cursor: 'pointer'
           }}
         >
-          Visual
+          Visual Editor
         </button>
         <button
           type="button"
@@ -238,12 +291,28 @@ const CKEditorField = ({ value, onChange, minHeight = 300 }) => {
           style={{
             padding: '4px 10px', fontSize: '12px',
             border: '1px solid #ccc', borderRadius: '3px',
-            background: mode === 'html' ? '#2271b1' : '#fff',
-            color: mode === 'html' ? '#fff' : '#333',
+            background: mode === 'html' && !htmlPreviewMode ? '#2271b1' : '#fff',
+            color: mode === 'html' && !htmlPreviewMode ? '#fff' : '#333',
             cursor: 'pointer'
           }}
         >
           HTML
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            setMode('html')
+            setHtmlPreviewMode(true)
+          }}
+          style={{
+            padding: '4px 10px', fontSize: '12px',
+            border: '1px solid #ccc', borderRadius: '3px',
+            background: htmlPreviewMode ? '#2271b1' : '#fff',
+            color: htmlPreviewMode ? '#fff' : '#333',
+            cursor: 'pointer'
+          }}
+        >
+          Preview
         </button>
       </div>
 
@@ -251,7 +320,7 @@ const CKEditorField = ({ value, onChange, minHeight = 300 }) => {
       <div
         ref={toolbarRef}
         style={{
-          display: mode === 'visual' ? 'block' : 'none',
+          display: mode === 'visual' || mode === 'visual_append' ? 'block' : 'none',
           borderBottom: '1px solid #ddd',
           background: '#f9f9f9'
         }}
@@ -259,7 +328,7 @@ const CKEditorField = ({ value, onChange, minHeight = 300 }) => {
 
       {/* Color Buttons */}
       <div style={{
-        display: mode === 'visual' ? 'flex' : 'none', alignItems: 'center', gap: '6px',
+        display: mode === 'visual' || mode === 'visual_append' ? 'flex' : 'none', alignItems: 'center', gap: '6px',
         padding: '6px 10px', borderBottom: '1px solid #ddd',
         background: '#f9f9f9', flexWrap: 'wrap'
       }}>
@@ -294,11 +363,38 @@ const CKEditorField = ({ value, onChange, minHeight = 300 }) => {
         </button>
       </div>
 
+      {mode === 'visual_append' && (
+        <>
+          <div style={{
+            borderBottom: '1px solid #ddd',
+            background: '#fff8e6',
+            padding: '8px 10px',
+            color: '#6c5600',
+            fontSize: '12px',
+          }}>
+            Existing raw HTML is protected below. Add new content in the Visual Editor area after it.
+          </div>
+          <div
+            className="ck-content"
+            style={{
+              maxHeight: 260,
+              overflow: 'auto',
+              padding: '12px 16px',
+              borderBottom: '1px solid #ddd',
+              background: '#fff',
+              fontSize: '14px',
+              lineHeight: '1.6',
+            }}
+            dangerouslySetInnerHTML={{ __html: visualAppendBase }}
+          />
+        </>
+      )}
+
       {/* Editable area */}
       <div
         ref={editorRef}
         style={{
-          display: mode === 'visual' ? 'block' : 'none',
+          display: mode === 'visual' || mode === 'visual_append' ? 'block' : 'none',
           minHeight,
           padding: '12px 16px',
           fontSize: '14px',
@@ -307,25 +403,27 @@ const CKEditorField = ({ value, onChange, minHeight = 300 }) => {
       />
       {mode === 'html' && (
         <>
-          <textarea
-            value={value || ''}
-            onChange={(event) => onChange(event.target.value)}
-            spellCheck={false}
-            style={{
-              display: 'block',
-              width: '100%',
-              minHeight,
-              padding: '12px 16px',
-              border: 0,
-              outline: 'none',
-              resize: 'vertical',
-              fontFamily: 'SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace',
-              fontSize: '13px',
-              lineHeight: '1.6',
-              color: '#1a1a1a',
-              background: '#fff'
-            }}
-          />
+          {!htmlPreviewMode && (
+            <textarea
+              value={value || ''}
+              onChange={(event) => onChange(event.target.value)}
+              spellCheck={false}
+              style={{
+                display: 'block',
+                width: '100%',
+                minHeight,
+                padding: '12px 16px',
+                border: 0,
+                outline: 'none',
+                resize: 'vertical',
+                fontFamily: 'SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace',
+                fontSize: '13px',
+                lineHeight: '1.6',
+                color: '#1a1a1a',
+                background: '#fff'
+              }}
+            />
+          )}
           <div style={{
             borderTop: '1px solid #ddd',
             background: '#f9f9f9',
@@ -334,16 +432,42 @@ const CKEditorField = ({ value, onChange, minHeight = 300 }) => {
             fontSize: '12px',
             fontWeight: 600,
           }}>
-            Visual Preview
+            {htmlPreviewMode ? 'Preview' : 'Visual Preview'}
           </div>
+          {htmlPreviewMode && (
+            <div style={{
+              padding: '8px 10px',
+              borderTop: '1px solid #eee',
+              background: '#fff8e6',
+              color: '#6c5600',
+              fontSize: '12px',
+            }}>
+              Editable HTML preview. Text edits here update the same HTML while preserving existing classes/markup better than CKEditor.
+            </div>
+          )}
           <div
+            ref={htmlPreviewMode ? previewRef : null}
             className="ck-content"
+            contentEditable={htmlPreviewMode}
+            suppressContentEditableWarning={htmlPreviewMode}
+            onFocus={() => {
+              isPreviewEditing.current = true
+            }}
+            onBlur={(event) => {
+              isPreviewEditing.current = false
+              onChange(event.currentTarget.innerHTML)
+            }}
+            onInput={(event) => {
+              if (htmlPreviewMode) onChange(event.currentTarget.innerHTML)
+            }}
             style={{
-              minHeight: Math.max(120, Math.floor(minHeight / 2)),
+              minHeight: htmlPreviewMode ? minHeight : Math.max(120, Math.floor(minHeight / 2)),
               padding: '12px 16px',
               background: '#fff',
               fontSize: '14px',
               lineHeight: '1.6',
+              outline: htmlPreviewMode ? '2px solid transparent' : 'none',
+              cursor: htmlPreviewMode ? 'text' : 'default',
             }}
             dangerouslySetInnerHTML={{ __html: value || '' }}
           />

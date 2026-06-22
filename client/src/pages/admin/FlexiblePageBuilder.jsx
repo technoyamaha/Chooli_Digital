@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import CKEditorField from '../../components/admin/CKEditorField';
+import GrapesJSEditor from '../../components/admin/GrapesJSEditor';
 import Alert from '../../components/common/Alert';
 import Button from '../../components/common/Button';
 import Loading from '../../components/common/Loading';
@@ -24,6 +24,8 @@ const SECTION_TYPES = [
   { value: 'tabs', label: 'Tabs' },
   { value: 'faq', label: 'FAQ' },
   { value: 'cta', label: 'CTA' },
+  { value: 'icon_list', label: 'Icon List' },
+  { value: 'raw_html', label: 'Raw HTML' },
 ];
 
 const BACKGROUNDS = [
@@ -54,6 +56,11 @@ const createDefaultSection = (type) => {
 
   if (type === 'text_media') {
     section.listItems = [];
+  }
+
+  if (type === 'icon_list') {
+    section.iconItems = ['Better targeting'];
+    section.iconListBoxed = true;
   }
 
   return section;
@@ -479,6 +486,7 @@ const SectionEditor = ({
   onUpdateItem,
 }) => {
   const listItemsText = (section.listItems || []).join('\n');
+  const iconItemsText = (section.iconItems || []).join('\n');
 
   return (
     <div className={styles.sectionCard}>
@@ -611,7 +619,28 @@ const SectionEditor = ({
                 placeholder={'One item per line'}
               />
             </div>
+            <label className={styles.checkboxField}>
+              <input
+                type="checkbox"
+                checked={Boolean(section.contentBoxEnabled)}
+                onChange={(event) => onUpdate({ contentBoxEnabled: event.target.checked })}
+              />
+              Show checklist in white box
+            </label>
           </div>
+          {section.contentBoxEnabled && (
+            <div className={styles.field}>
+              <label>White Box Title</label>
+              <FlexibleHtmlEditor
+                value={section.contentBoxTitle || ''}
+                onChange={(value) => onUpdate({ contentBoxTitle: value })}
+                minHeight={280}
+              />
+              <small className={styles.hint}>
+                Used above the checklist when Image Position is set to No Image.
+              </small>
+            </div>
+          )}
           {section.imagePosition !== 'none' && (
             <ImageField
               label="Section Image"
@@ -677,41 +706,129 @@ const SectionEditor = ({
           </div>
         </div>
       )}
+
+      {section.type === 'icon_list' && (
+        <>
+          <div className={styles.grid}>
+            <div className={styles.field}>
+              <label>List Layout</label>
+              <select
+                value={section.iconListLayout || 'full'}
+                onChange={(event) => onUpdate({ iconListLayout: event.target.value })}
+              >
+                <option value="full">Full Width</option>
+                <option value="two_column">Two Column</option>
+              </select>
+            </div>
+            <div className={styles.field}>
+              <label>List Position</label>
+              <select
+                value={section.iconListPosition || 'right'}
+                onChange={(event) => onUpdate({ iconListPosition: event.target.value })}
+              >
+                <option value="right">Right</option>
+                <option value="left">Left</option>
+              </select>
+            </div>
+            <label className={styles.checkboxField}>
+              <input
+                type="checkbox"
+                checked={section.iconListBoxed !== false}
+                onChange={(event) => onUpdate({ iconListBoxed: event.target.checked })}
+              />
+              Show list in white box
+            </label>
+          </div>
+          <div className={styles.field}>
+            <label>List Title</label>
+            <FlexibleHtmlEditor
+              value={section.iconListTitle || ''}
+              onChange={(value) => onUpdate({ iconListTitle: value })}
+              minHeight={280}
+            />
+          </div>
+          <div className={styles.field}>
+            <label>List Items</label>
+            <textarea
+              value={iconItemsText}
+              onChange={(event) =>
+                onUpdate({
+                  iconItems: event.target.value
+                    .split('\n')
+                    .map((item) => item.trim())
+                    .filter(Boolean),
+                })
+              }
+              placeholder={'One item per line'}
+            />
+          </div>
+        </>
+      )}
+
+      {section.type === 'raw_html' && (
+        <RawHtmlEditor
+          value={section.rawHtml || ''}
+          onChange={(value) => onUpdate({ rawHtml: value })}
+        />
+      )}
     </div>
   );
 };
 
 const CommonContentFields = ({ section, onUpdate }) => (
   <>
-    <div className={styles.field}>
-      <label>Title</label>
-      <CKEditorField
-        value={section.title || ''}
-        onChange={(value) => onUpdate({ title: value })}
-        minHeight={100}
-      />
-    </div>
-    {section.type === 'text_media' && (
+    {section.type !== 'raw_html' && (
       <div className={styles.field}>
-        <label>Subtitle</label>
-        <CKEditorField
-          value={section.subtitle || ''}
-          onChange={(value) => onUpdate({ subtitle: value })}
-          minHeight={90}
+        <label>Title</label>
+        <FlexibleHtmlEditor
+          value={section.title || ''}
+          onChange={(value) => onUpdate({ title: value })}
+          minHeight={280}
         />
       </div>
     )}
-    {section.type !== 'faq' && (
+    {section.type === 'text_media' && (
+      <div className={styles.field}>
+        <label>Subtitle</label>
+        <FlexibleHtmlEditor
+          value={section.subtitle || ''}
+          onChange={(value) => onUpdate({ subtitle: value })}
+          minHeight={280}
+        />
+      </div>
+    )}
+    {!['faq', 'raw_html'].includes(section.type) && (
       <div className={styles.field}>
         <label>Body</label>
-        <CKEditorField
+        <FlexibleHtmlEditor
           value={section.body || ''}
           onChange={(value) => onUpdate({ body: value })}
-          minHeight={180}
+          minHeight={360}
         />
       </div>
     )}
   </>
+);
+
+const FlexibleHtmlEditor = ({ value, onChange, minHeight = 360 }) => (
+  <GrapesJSEditor
+    value={value}
+    onChange={onChange}
+    minHeight={minHeight}
+  />
+);
+
+const RawHtmlEditor = ({ value, onChange }) => (
+  <div className={styles.field}>
+    <label>Visual HTML Builder</label>
+    <GrapesJSEditor
+      value={value}
+      onChange={onChange}
+    />
+    <small className={styles.hint}>
+      This GrapesJS editor is scoped to flexible pages and preserves custom classes/layout better than CKEditor.
+    </small>
+  </div>
 );
 
 const RepeaterEditor = ({
@@ -775,7 +892,7 @@ const RepeaterEditor = ({
         </div>
         <div className={styles.field}>
           <label>{label} Body</label>
-          <CKEditorField
+          <FlexibleHtmlEditor
             value={item.body || ''}
             onChange={(value) =>
               onUpdateItem(sectionIndex, collectionKey, itemIndex, { body: value })
