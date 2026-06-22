@@ -896,3 +896,26 @@ section.bussiness-block.define_float.contact-section p.disc {
 
 
 /* Web-development-benefits-section-css-end */
+
+.what-is-local-seo-section .business-inner-grid.ppc-inner-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+.what-is-local-seo-section .business-inner-grid.ppc-inner-grid .left-img-col-td {
+    order: 2;
+}
+.what-is-local-seo-section .business-inner-grid.ppc-inner-grid .heading-wrapper {
+    margin-bottom: 0;
+}
+.what-is-local-seo-section .business-inner-grid.ppc-inner-grid .disp-blk.disc {
+    gap: 30px;
+}
+.main-seo-leads-section .ryt-content-td .heading-wrapper {
+    margin-bottom: 0 !important;
+}
+.what-is-local-seo-section .ryt-content-td .disp-blk.disc p.white-box {
+    border: 1px solid #F070274D;
+    padding: 24px;
+    border-radius: 30px;
+}
+

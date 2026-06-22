@@ -4,6 +4,8 @@ import {
   hasRichText,
   sanitizeClassNames,
 } from '../../utils/flexiblePage';
+import styles from './FlexiblePageRenderer.module.css';
+import "../../../src/styles/chooli/inner-pages.css";
 
 const ArrowIcon = () => (
   <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
@@ -191,7 +193,7 @@ const TextMediaSection = ({ section }) => {
   return (
     <SectionShell section={section} baseClass="flexible-text-media">
       {shouldShowTopHeading && heading}
-      <div className={classNames('business-inner-grid', reverse && 'reverse-grid')}>
+      <div className={classNames('business-inner-grid ppc-inner-grid', reverse && 'reverse-grid')}>
         {imageColumn}
         {contentColumn}
         {checklistBoxColumn}
@@ -201,7 +203,10 @@ const TextMediaSection = ({ section }) => {
 };
 
 const CardsSection = ({ section }) => (
-  <SectionShell section={section} baseClass="ppc-strategy-section flexible-cards">
+  <SectionShell
+  section={section}
+  baseClass={`ppc-strategy-section flexible-cards ${styles.localSeoServiceSection || ''}`}
+>
     <SectionHeadingLayout
       section={section}
       heading={renderSectionHeading(section, { className: 'heading-container-sm' })}
@@ -220,6 +225,9 @@ const CardsSection = ({ section }) => (
                 <img src={getImageUrl(card.image)} alt={card.imageAlt || ''} />
               </div>
             )}
+            <div className={`circle-number ${styles.circleNumbercount}`}>
+              <h3>01</h3>
+            </div>
             {hasRichText(card.title) && (
               <h4 dangerouslySetInnerHTML={{ __html: card.title }} />
             )}
