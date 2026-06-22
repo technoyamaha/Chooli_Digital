@@ -53,6 +53,50 @@ const renderTitle = (html) =>
     <div className="sub-h2" dangerouslySetInnerHTML={{ __html: html }} />
   ) : null;
 
+const getHeadingPosition = (section) =>
+  ['left', 'right'].includes(section?.headingPosition) ? section.headingPosition : 'top';
+
+const renderSectionHeading = (section, options = {}) => {
+  const title = options.title ?? section.title;
+  const body = options.body ?? section.body;
+  const subtitle = options.subtitle ?? section.subtitle;
+
+  if (!hasRichText(title) && !hasRichText(body) && !hasRichText(subtitle)) return null;
+
+  return (
+    <div className={classNames('heading-wrapper text-center', options.className)}>
+      {renderTitle(title)}
+      {renderRichText(subtitle)}
+      {renderRichText(body)}
+    </div>
+  );
+};
+
+const SectionHeadingLayout = ({ section, heading, children }) => {
+  const headingPosition = getHeadingPosition(section);
+
+  if (!heading || headingPosition === 'top') {
+    return (
+      <>
+        {heading}
+        {children}
+      </>
+    );
+  }
+
+  return (
+    <div
+      className={classNames(
+        'flexible-heading-layout',
+        `flexible-heading-${headingPosition}`,
+      )}
+    >
+      <div className="flexible-heading-column">{heading}</div>
+      <div className="flexible-content-column">{children}</div>
+    </div>
+  );
+};
+
 const SectionShell = ({ section, children, baseClass = '' }) => {
   const backgroundClass = section.background === 'gray' ? 'bg-grey' : '';
   const customClass = sanitizeClassNames(section.customClass);
@@ -76,44 +120,60 @@ const TextMediaSection = ({ section }) => {
   const imageUrl = getImageUrl(section.image);
   const showImage = imageUrl && section.imagePosition !== 'none';
   const reverse = section.imagePosition === 'right';
+  const headingPosition = getHeadingPosition(section);
+  const heading = renderSectionHeading(section, { body: '', subtitle: section.subtitle });
+  const shouldShowTopHeading = headingPosition === 'top';
+  const shouldShowImageHeading =
+    heading &&
+    showImage &&
+    ((headingPosition === 'left' && !reverse) || (headingPosition === 'right' && reverse));
+  const shouldShowContentHeading =
+    heading &&
+    headingPosition !== 'top' &&
+    (!showImage ||
+      (headingPosition === 'left' && reverse) ||
+      (headingPosition === 'right' && !reverse));
+
+  const imageColumn = showImage ? (
+    <div className="left-img-col-td image-wrapper">
+      {shouldShowImageHeading && heading}
+      <img src={imageUrl} alt={section.imageAlt || ''} />
+    </div>
+  ) : null;
+
+  const contentColumn = (
+    <div className="ryt-content-td">
+      {shouldShowContentHeading && heading}
+      {renderRichText(section.body, 'disp-blk disc')}
+      {Array.isArray(section.listItems) && section.listItems.length > 0 && (
+        <ul className="seo-benefits-list">
+          {section.listItems.filter(Boolean).map((item, index) => (
+            <li key={`${item}-${index}`}>
+              <CheckIcon />
+              <span className="list-text">{item}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+      {section.buttonText && (
+        <div className="main-btn-all">
+          <a className="awesome-btn" href={section.buttonUrl || '/contact'}>
+            <span className="btn-text">{section.buttonText}</span>
+            <span className="btn-icon">
+              <ArrowIcon />
+            </span>
+          </a>
+        </div>
+      )}
+    </div>
+  );
 
   return (
     <SectionShell section={section} baseClass="flexible-text-media">
-      {(hasRichText(section.title) || hasRichText(section.subtitle)) && (
-        <div className="heading-wrapper text-center">
-          {renderTitle(section.title)}
-          {renderRichText(section.subtitle)}
-        </div>
-      )}
+      {shouldShowTopHeading && heading}
       <div className={classNames('business-inner-grid', reverse && 'reverse-grid')}>
-        {showImage && (
-          <div className="left-img-col-td image-wrapper">
-            <img src={imageUrl} alt={section.imageAlt || ''} />
-          </div>
-        )}
-        <div className="ryt-content-td">
-          {renderRichText(section.body, 'disp-blk disc')}
-          {Array.isArray(section.listItems) && section.listItems.length > 0 && (
-            <ul className="seo-benefits-list">
-              {section.listItems.filter(Boolean).map((item, index) => (
-                <li key={`${item}-${index}`}>
-                  <CheckIcon />
-                  <span className="list-text">{item}</span>
-                </li>
-              ))}
-            </ul>
-          )}
-          {section.buttonText && (
-            <div className="main-btn-all">
-              <a className="awesome-btn" href={section.buttonUrl || '/contact'}>
-                <span className="btn-text">{section.buttonText}</span>
-                <span className="btn-icon">
-                  <ArrowIcon />
-                </span>
-              </a>
-            </div>
-          )}
-        </div>
+        {imageColumn}
+        {contentColumn}
       </div>
     </SectionShell>
   );
@@ -121,31 +181,32 @@ const TextMediaSection = ({ section }) => {
 
 const CardsSection = ({ section }) => (
   <SectionShell section={section} baseClass="ppc-strategy-section flexible-cards">
-    <div className="heading-wrapper text-center heading-container-sm">
-      {renderTitle(section.title)}
-      {renderRichText(section.body)}
-    </div>
-    <div className="why-choose-ppc-box-wrapper flexible-card-grid">
-      {(section.cards || []).map((card) => (
-        <div
-          className={classNames(
-            'why-choose-ppc-box white-box flexible-card',
-            sanitizeClassNames(card.customClass),
-          )}
-          key={card.id}
-        >
-          {card.image && (
-            <div className="image-wrapper flexible-card-image">
-              <img src={getImageUrl(card.image)} alt={card.imageAlt || ''} />
-            </div>
-          )}
-          {hasRichText(card.title) && (
-            <h4 dangerouslySetInnerHTML={{ __html: card.title }} />
-          )}
-          {renderRichText(card.body)}
-        </div>
-      ))}
-    </div>
+    <SectionHeadingLayout
+      section={section}
+      heading={renderSectionHeading(section, { className: 'heading-container-sm' })}
+    >
+      <div className="why-choose-ppc-box-wrapper flexible-card-grid">
+        {(section.cards || []).map((card) => (
+          <div
+            className={classNames(
+              'why-choose-ppc-box white-box flexible-card',
+              sanitizeClassNames(card.customClass),
+            )}
+            key={card.id}
+          >
+            {card.image && (
+              <div className="image-wrapper flexible-card-image">
+                <img src={getImageUrl(card.image)} alt={card.imageAlt || ''} />
+              </div>
+            )}
+            {hasRichText(card.title) && (
+              <h4 dangerouslySetInnerHTML={{ __html: card.title }} />
+            )}
+            {renderRichText(card.body)}
+          </div>
+        ))}
+      </div>
+    </SectionHeadingLayout>
   </SectionShell>
 );
 
@@ -158,48 +219,46 @@ const TabsSection = ({ section }) => {
 
   return (
     <SectionShell section={section} baseClass="seo-comprehensive-section flexible-tabs">
-      <div className="heading-wrapper text-center">
-        {renderTitle(section.title)}
-        {renderRichText(section.body)}
-      </div>
-      <div className="seo-services-tab-wrapper">
-        <nav className="seo-services-nav">
-          <div className="nav nav-tabs seo-service-nav-tabs" role="tablist">
-            {tabs.map((tab, index) => (
-              <button
-                className={classNames('nav-link', activeIndex === index && 'active')}
-                type="button"
-                role="tab"
-                key={tab.id}
-                onClick={() => setActiveIndex(index)}
-              >
-                {String(tab.title || '').replace(/<[^>]*>/g, '')}
-              </button>
-            ))}
-          </div>
-        </nav>
-        <div className="tab-content seo-service-tab-content">
-          <div className="tab-pane fade show active">
-            <div className="seo-service-tab-inner-box-wrapper">
-              <div
-                className={classNames(
-                  'left-content-td seo-inner-tab-content-left',
-                  sanitizeClassNames(activeTab.customClass),
-                )}
-              >
-                {renderRichText(activeTab.body, 'disp-blk disc')}
-              </div>
-              {activeTab.image && (
-                <div className="ryt-content-td seo-inner-tab-content-right">
-                  <div className="image-wrapper">
-                    <img src={getImageUrl(activeTab.image)} alt={activeTab.imageAlt || ''} />
-                  </div>
+      <SectionHeadingLayout section={section} heading={renderSectionHeading(section)}>
+        <div className="seo-services-tab-wrapper">
+          <nav className="seo-services-nav">
+            <div className="nav nav-tabs seo-service-nav-tabs" role="tablist">
+              {tabs.map((tab, index) => (
+                <button
+                  className={classNames('nav-link', activeIndex === index && 'active')}
+                  type="button"
+                  role="tab"
+                  key={tab.id}
+                  onClick={() => setActiveIndex(index)}
+                >
+                  {String(tab.title || '').replace(/<[^>]*>/g, '')}
+                </button>
+              ))}
+            </div>
+          </nav>
+          <div className="tab-content seo-service-tab-content">
+            <div className="tab-pane fade show active">
+              <div className="seo-service-tab-inner-box-wrapper">
+                <div
+                  className={classNames(
+                    'left-content-td seo-inner-tab-content-left',
+                    sanitizeClassNames(activeTab.customClass),
+                  )}
+                >
+                  {renderRichText(activeTab.body, 'disp-blk disc')}
                 </div>
-              )}
+                {activeTab.image && (
+                  <div className="ryt-content-td seo-inner-tab-content-right">
+                    <div className="image-wrapper">
+                      <img src={getImageUrl(activeTab.image)} alt={activeTab.imageAlt || ''} />
+                    </div>
+                  </div>
+                )}
+              </div>
             </div>
           </div>
         </div>
-      </div>
+      </SectionHeadingLayout>
     </SectionShell>
   );
 };
@@ -214,39 +273,44 @@ const FaqSection = ({ section }) => {
     <SectionShell section={section} baseClass="faq-section-seo flexible-faq">
       <div className="bottom-blog-form faq-section">
         <div className="faq-outer-wrapper">
-          {hasRichText(section.title) ? (
-            renderTitle(section.title)
-          ) : (
-            <h3>Frequently Asked Questions</h3>
-          )}
-          {renderRichText(section.body)}
-          <div className="accordion faq-inner">
-            {faqs.map((item, index) => (
-              <div
-                key={item.id}
-                className={classNames('card faq-card-box', sanitizeClassNames(item.customClass))}
-              >
-                <div className="card-header faq-head">
-                  <h2 className="mb-0">
-                    <button
-                      className="btn btn-link btn-block faq-btn"
-                      type="button"
-                      onClick={() => setOpenFaq(openFaq === index ? null : index)}
-                      aria-expanded={openFaq === index}
-                    >
-                      {item.question}
-                      <FaqArrowIcon />
-                    </button>
-                  </h2>
+          <SectionHeadingLayout
+            section={section}
+            heading={
+              renderSectionHeading(section) || (
+                <div className="heading-wrapper text-center">
+                  <h3>Frequently Asked Questions</h3>
                 </div>
-                {openFaq === index && (
-                  <div className="collapse show">
-                    <div className="card-body">{item.answer}</div>
+              )
+            }
+          >
+            <div className="accordion faq-inner">
+              {faqs.map((item, index) => (
+                <div
+                  key={item.id}
+                  className={classNames('card faq-card-box', sanitizeClassNames(item.customClass))}
+                >
+                  <div className="card-header faq-head">
+                    <h2 className="mb-0">
+                      <button
+                        className="btn btn-link btn-block faq-btn"
+                        type="button"
+                        onClick={() => setOpenFaq(openFaq === index ? null : index)}
+                        aria-expanded={openFaq === index}
+                      >
+                        {item.question}
+                        <FaqArrowIcon />
+                      </button>
+                    </h2>
                   </div>
-                )}
-              </div>
-            ))}
-          </div>
+                  {openFaq === index && (
+                    <div className="collapse show">
+                      <div className="card-body">{item.answer}</div>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </SectionHeadingLayout>
         </div>
       </div>
     </SectionShell>
@@ -256,14 +320,22 @@ const FaqSection = ({ section }) => {
 const CtaSection = ({ section }) => (
   <SectionShell section={section} baseClass="rank-higher-section flexible-cta">
     <div className="rank-higher-wrapper">
-      <div className="rank-higher-inner-content">
-        <div className="rank-higher-heading-blk rank-block">
-          {renderTitle(section.title)}
+      <SectionHeadingLayout
+        section={section}
+        heading={
+          hasRichText(section.title) ? (
+            <div className="rank-higher-heading-blk rank-block heading-wrapper text-center">
+              {renderTitle(section.title)}
+            </div>
+          ) : null
+        }
+      >
+        <div className="rank-higher-inner-content flexible-cta-content">
+          <div className="rank-higher-content rank-block">
+            {renderRichText(section.body)}
+          </div>
         </div>
-        <div className="rank-higher-content rank-block">
-          {renderRichText(section.body)}
-        </div>
-      </div>
+      </SectionHeadingLayout>
       {section.buttonText && (
         <div className="main-btn-all more-news-btn">
           <a className="awesome-btn grey-border" href={section.buttonUrl || '/contact'}>
