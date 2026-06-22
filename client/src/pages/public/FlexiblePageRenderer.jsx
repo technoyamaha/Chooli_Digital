@@ -119,6 +119,8 @@ const SectionShell = ({ section, children, baseClass = '' }) => {
 const TextMediaSection = ({ section }) => {
   const imageUrl = getImageUrl(section.image);
   const showImage = imageUrl && section.imagePosition !== 'none';
+  const listItems = Array.isArray(section.listItems) ? section.listItems.filter(Boolean) : [];
+  const showChecklistBox = Boolean(section.contentBoxEnabled && !showImage && listItems.length);
   const reverse = section.imagePosition === 'right';
   const headingPosition = getHeadingPosition(section);
   const heading = renderSectionHeading(section, { body: '', subtitle: section.subtitle });
@@ -130,9 +132,12 @@ const TextMediaSection = ({ section }) => {
   const shouldShowContentHeading =
     heading &&
     headingPosition !== 'top' &&
-    (!showImage ||
+    ((showChecklistBox && headingPosition === 'left') ||
+      (!showChecklistBox &&
+        (!showImage ||
       (headingPosition === 'left' && reverse) ||
-      (headingPosition === 'right' && !reverse));
+          (headingPosition === 'right' && !reverse))));
+  const shouldShowBoxHeading = heading && showChecklistBox && headingPosition === 'right';
 
   const imageColumn = showImage ? (
     <div className="left-img-col-td image-wrapper">
@@ -145,9 +150,9 @@ const TextMediaSection = ({ section }) => {
     <div className="ryt-content-td">
       {shouldShowContentHeading && heading}
       {renderRichText(section.body, 'disp-blk disc')}
-      {Array.isArray(section.listItems) && section.listItems.length > 0 && (
+      {!showChecklistBox && listItems.length > 0 && (
         <ul className="seo-benefits-list">
-          {section.listItems.filter(Boolean).map((item, index) => (
+          {listItems.map((item, index) => (
             <li key={`${item}-${index}`}>
               <CheckIcon />
               <span className="list-text">{item}</span>
@@ -168,12 +173,28 @@ const TextMediaSection = ({ section }) => {
     </div>
   );
 
+  const checklistBoxColumn = showChecklistBox ? (
+    <div className="flexible-checklist-box white-box">
+      {shouldShowBoxHeading && heading}
+      {renderRichText(section.contentBoxTitle, 'flexible-checklist-box-title')}
+      <ul className="seo-benefits-list">
+        {listItems.map((item, index) => (
+          <li key={`${item}-${index}`}>
+            <CheckIcon />
+            <span className="list-text">{item}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ) : null;
+
   return (
     <SectionShell section={section} baseClass="flexible-text-media">
       {shouldShowTopHeading && heading}
       <div className={classNames('business-inner-grid', reverse && 'reverse-grid')}>
         {imageColumn}
         {contentColumn}
+        {checklistBoxColumn}
       </div>
     </SectionShell>
   );
@@ -350,8 +371,80 @@ const CtaSection = ({ section }) => (
   </SectionShell>
 );
 
+const IconListSection = ({ section }) => {
+  const items = Array.isArray(section.iconItems) ? section.iconItems.filter(Boolean) : [];
+  const isTwoColumn = section.iconListLayout === 'two_column';
+  const isListLeft = section.iconListPosition === 'left';
+  const listClassName = classNames(
+    'flexible-icon-list-panel',
+    section.iconListBoxed !== false && 'white-box',
+  );
+  const heading = renderSectionHeading(section, {
+    body: isTwoColumn ? '' : section.body,
+  });
+
+  if (!items.length && !hasRichText(section.body) && !heading) return null;
+
+  const listPanel = (
+    <div className={listClassName}>
+      {renderRichText(section.iconListTitle, 'flexible-icon-list-title')}
+      {items.length > 0 && (
+        <ul className="seo-benefits-list flexible-icon-list">
+          {items.map((item, index) => (
+            <li key={`${item}-${index}`}>
+              <CheckIcon />
+              <span className="list-text">{item}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+
+  const bodyPanel = hasRichText(section.body) ? (
+    <div className="flexible-icon-list-body">
+      {renderRichText(section.body, 'disp-blk disc')}
+    </div>
+  ) : null;
+
+  return (
+    <SectionShell section={section} baseClass="flexible-icon-list-section">
+      {heading}
+      {isTwoColumn ? (
+        <div
+          className={classNames(
+            'flexible-icon-list-grid',
+            isListLeft && 'flexible-icon-list-grid-reverse',
+          )}
+        >
+          {isListLeft && listPanel}
+          {bodyPanel}
+          {!isListLeft && listPanel}
+        </div>
+      ) : (
+        listPanel
+      )}
+    </SectionShell>
+  );
+};
+
+const RawHtmlSection = ({ section }) => (
+  <SectionShell section={section} baseClass="flexible-raw-html">
+    {hasRichText(section.rawHtml) && (
+      <div
+        className="flexible-raw-html-content"
+        dangerouslySetInnerHTML={{ __html: section.rawHtml }}
+      />
+    )}
+  </SectionShell>
+);
+
 const renderSection = (section) => {
   switch (section.type) {
+    case 'raw_html':
+      return <RawHtmlSection section={section} />;
+    case 'icon_list':
+      return <IconListSection section={section} />;
     case 'cards':
       return <CardsSection section={section} />;
     case 'tabs':

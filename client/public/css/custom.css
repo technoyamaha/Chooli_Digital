@@ -1288,10 +1288,60 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
 .flexible-page .business-inner-grid .ryt-content-td:only-child {
     width: 100%;
 }
+.flexible-text-media .business-inner-grid .flexible-checklist-box {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    width: calc(50% - 30px);
+    padding: 48px;
+    border-radius: 18px;
+    background: #fff;
+}
+.flexible-text-media .business-inner-grid .flexible-checklist-box-title {
+    margin-bottom: 0;
+}
+.flexible-text-media .business-inner-grid .flexible-checklist-box-title > *:last-child {
+    margin-bottom: 0;
+}
+.flexible-text-media .business-inner-grid .flexible-checklist-box .seo-benefits-list {
+    margin-bottom: 0;
+}
 .flexible-page .seo-benefits-list {
     display: flex;
     flex-direction: column;
     gap: 14px;
+}
+.flexible-icon-list-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 60px;
+    align-items: center;
+}
+.flexible-icon-list-grid-reverse {
+    flex-direction: row-reverse;
+}
+.flexible-icon-list-body,
+.flexible-icon-list-panel {
+    width: calc(50% - 30px);
+}
+.flexible-icon-list-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding: 0;
+}
+.flexible-icon-list-panel.white-box {
+    padding: 48px;
+    border-radius: 18px;
+    background: #fff;
+}
+.flexible-icon-list-title,
+.flexible-icon-list-title > *:last-child,
+.flexible-icon-list-panel .seo-benefits-list {
+    margin-bottom: 0;
+}
+.flexible-icon-list-section > .container > .flexible-icon-list-panel {
+    width: 100%;
 }
 .flexible-card-grid {
     align-items: stretch;
@@ -1336,6 +1386,9 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
 }
 .flexible-cta {
     padding-bottom: 0;
+}
+.flexible-raw-html-content > *:last-child {
+    margin-bottom: 0;
 }
 
 @media (max-width:1199px){
@@ -1554,6 +1607,10 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     .bussiness-block { padding: 80px 0; }
     .business-inner-grid { gap: 40px; }
     .business-inner-grid .left-img-col-td, .business-inner-grid .ryt-content-td { width: calc(50% - 20px); }
+    .flexible-text-media .business-inner-grid .flexible-checklist-box { width: calc(50% - 20px); padding: 36px; }
+    .flexible-icon-list-grid { gap: 40px; }
+    .flexible-icon-list-body, .flexible-icon-list-panel { width: calc(50% - 20px); }
+    .flexible-icon-list-panel.white-box { padding: 36px; }
    h2.sub-h2, .sub-h2 h2 { font-size: 40px; line-height: 50px; }
     p.disc, .disc, .lets-start-blk-content .ryt-col .disp-blk p { font-size: 18px!important; line-height: 28px!important; }
     .main-btn-all .awesome-btn { padding: 5px 5px 5px 22px; }
@@ -1764,6 +1821,10 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     .site-main-banner:before, .why-choose-blk:before, section.lets-start-blk:before { height: 200px; }
     .business-inner-grid { gap: 30px; }
     .business-inner-grid .left-img-col-td, .business-inner-grid .ryt-content-td { width: 100%; }
+    .flexible-icon-list-grid { gap: 30px; }
+    .flexible-icon-list-body, .flexible-icon-list-panel { width: 100%; }
+    .flexible-icon-list-panel.white-box { padding: 28px; border-radius: 14px; }
+    .flexible-text-media .business-inner-grid .flexible-checklist-box { width: 100%; padding: 28px; border-radius: 14px; }
     .contact-strip-blk-grid { padding: 20px 15px; flex-direction: column; gap: 15px; }
     .contact-strip-blk-grid .devider { display: none; }
     .contact-strip-blk-grid .left-content { width: 100%; }

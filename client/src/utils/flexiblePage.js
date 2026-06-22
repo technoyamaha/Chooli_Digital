@@ -30,6 +30,14 @@ export const createFlexibleSection = (type = 'text_media') => ({
   buttonText: '',
   buttonUrl: '',
   listItems: [],
+  contentBoxEnabled: false,
+  contentBoxTitle: '',
+  rawHtml: '',
+  iconListTitle: '',
+  iconItems: [],
+  iconListLayout: 'full',
+  iconListPosition: 'right',
+  iconListBoxed: true,
   cards: [],
   tabs: [],
   faqs: [],
@@ -99,7 +107,11 @@ export const getFlexiblePageText = (data) => {
 
   (data?.sections || []).forEach((section) => {
     pieces.push(section.title, section.subtitle, section.body);
+    pieces.push(section.contentBoxTitle);
+    pieces.push(section.rawHtml);
+    pieces.push(section.iconListTitle);
     (section.listItems || []).forEach((item) => pieces.push(item));
+    (section.iconItems || []).forEach((item) => pieces.push(item));
     (section.cards || []).forEach((item) => pieces.push(item.title, item.body));
     (section.tabs || []).forEach((item) => pieces.push(item.title, item.body));
     (section.faqs || []).forEach((item) => pieces.push(item.question, item.answer));
