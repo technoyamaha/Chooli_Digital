@@ -24,8 +24,8 @@ const SECTION_TYPES = [
   { value: 'tabs', label: 'Tabs' },
   { value: 'faq', label: 'FAQ' },
   { value: 'cta', label: 'CTA' },
-  { value: 'icon_list', label: 'Icon List' },
-  { value: 'raw_html', label: 'Raw HTML' },
+  // { value: 'icon_list', label: 'Icon List' },
+  // { value: 'raw_html', label: 'Raw HTML' },
 ];
 
 const BACKGROUNDS = [
