@@ -142,7 +142,7 @@ subTitle.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, '').trim() !== '';
       />
       
       {/* SEO Service Section */}
-      <section className="bussiness-block define_float seo-service-section">
+      <section className="bussiness-block define_float seo-service-section ">
         <div className="container">
           <div className="heading-wrapper text-center">
             <div className="sub-h2" dangerouslySetInnerHTML={{ 
@@ -192,7 +192,7 @@ subTitle.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, '').trim() !== '';
       </section>
 
       {/* SEO Strategy Section */}
-      <section className="bussiness-block define_float seo-strategy-section bg-grey">
+      <section className="bussiness-block define_float seo-strategy-section bg-grey built-for-louisville-sec">
         <div className="container">
           <div className="heading-wrapper text-center heading-container-sm">
             <div className="sub-h2" dangerouslySetInnerHTML={{ 
@@ -205,7 +205,7 @@ subTitle.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, '').trim() !== '';
         </div>
 
         <div className="container">
-          <div className="business-inner-grid commitment-inner-grid seo-strategy-grid">
+          <div className="business-inner-grid commitment-inner-grid seo-strategy-grid seo-high-quality-grid">
             <div className="left-content-td">
               <div className="disp-blk disc">
                 <h3 dangerouslySetInnerHTML={{ __html: getFieldValue(strategySection, 'left_title') || 'What is SEO?' }} />
@@ -326,7 +326,7 @@ subTitle.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, '').trim() !== '';
       </section>
 
       {/* Reviews Section */}
-      <section className="bussiness-block define_float seo-high-quality-section bg-grey">
+      <section className="bussiness-block define_float seo-high-quality-section bg-grey built-for-louisville-sec">
         <div className="container">
           <div className="heading-wrapper text-center heading-container-sm">
             <div className="sub-h2" dangerouslySetInnerHTML={{ __html: getFieldValue(reviewsSection, 'section_title') }} />
@@ -421,7 +421,7 @@ subTitle.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, '').trim() !== '';
       
 
       {/* CTA Section */}
-      <section className="bussiness-block define_float rank-higher-section ">
+      <section className="bussiness-block define_float rank-higher-section ready-to-work-sec giving-back-bottom-joinus-sec">
         <div className="container">
           <div className="rank-higher-wrapper">
             <div className="rank-higher-inner-content">

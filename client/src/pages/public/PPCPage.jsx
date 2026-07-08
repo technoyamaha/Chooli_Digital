@@ -97,7 +97,7 @@ useBodyClass("ppc-page");
 
       {/* Section 2 - Page Title */}
       {section2 && (
-        <section className="bussiness-block define_float ppc-digital-section">
+        <section className="bussiness-block define_float ppc-digital-section built-for-louisville-sec">
           <div className="container">
             <div className="heading-wrapper text-center">
               <div className="sub-h2" dangerouslySetInnerHTML={{ __html: getFieldValue(section2, 'page_title') }} />
@@ -107,7 +107,7 @@ useBodyClass("ppc-page");
             <img src={getAssetPath('/images/graphic-ast-ryt.webp')} alt="img" />
           </div>
           <div className="container">
-            <div className="business-inner-grid ppc-inner-grid">
+            <div className="business-inner-grid ppc-inner-grid seo-high-quality-grid">
               <div className="left-img-col-td image-wrapper">
                 <img src={getImageUrl(getFieldValue(section3, 'section_image'))} alt="PPC Services" />
               </div>
@@ -135,14 +135,14 @@ useBodyClass("ppc-page");
 
       {/* Section 2.5 — Strategy Text Block */}
       {section2_5 && (
-        <section className="bussiness-block define_float seo-strategy-section ppc-gueesswork bg-grey">
+        <section className="bussiness-block define_float seo-strategy-section ppc-gueesswork bg-grey built-for-louisville-sec">
           <div className="container">
             <div className="heading-wrapper text-center heading-container-sm">
               <div className="sub-h2" dangerouslySetInnerHTML={{ __html: getFieldValue(section2_5, 'section_title') }} />
             </div>
           </div>
           <div className="container">
-            <div className="business-inner-grid commitment-inner-grid seo-strategy-grid">
+            <div className="business-inner-grid commitment-inner-grid seo-strategy-grid seo-high-quality-grid">
               <div className="left-content-td">
                 <div className="disp-blk disc" dangerouslySetInnerHTML={{ __html: getFieldValue(section2_5, 'left_description') }} />
               </div>
@@ -178,7 +178,7 @@ useBodyClass("ppc-page");
 
       {/* Section 4 - Strategy Section with 4 Cards */}
       {section4 && (
-        <section className="bussiness-block define_float ppc-strategy-section bg-grey">
+        <section className="bussiness-block define_float ppc-strategy-section bg-grey our-paids-section">
           <div className="container">
             <div className="heading-wrapper text-center heading-container-sm">
               <div className="sub-h2" dangerouslySetInnerHTML={{ __html: getFieldValue(section4, 'section_title') }} />
@@ -270,7 +270,7 @@ useBodyClass("ppc-page");
 
       {/* Section 6 - Why Choose PPC with 3 Cards */}
       {section6 && (
-        <section className="bussiness-block define_float ppc-strategy-section why-choose-ppc-section bg-grey">
+        <section className="bussiness-block define_float ppc-strategy-section why-choose-ppc-section bg-grey our-paids-process-section">
           <div className="container">
             <div className="heading-wrapper text-center heading-container-sm">
               <div className="sub-h2" dangerouslySetInnerHTML={{ __html: getFieldValue(section6, 'section_title') }} />
@@ -356,7 +356,7 @@ useBodyClass("ppc-page");
 
       {/* Section 8 - What is PPC in Marketing */}
       {section8 && (
-        <section className="bussiness-block define_float seo-high-quality-section ppc-marketing-section bg-grey">
+        <section className="bussiness-block define_float seo-high-quality-section ppc-marketing-section bg-grey built-for-louisville-sec">
           <div className="container">
             <div className="business-inner-grid commitment-inner-grid seo-strategy-grid seo-high-quality-grid">
               <div className="left-content-td">
@@ -588,7 +588,7 @@ useBodyClass("ppc-page");
 
       {/* Section 12 - CTA Section */}
       {section12 && (
-        <section className="bussiness-block define_float rank-higher-section">
+        <section className="bussiness-block define_float rank-higher-section ready-to-work-sec giving-back-bottom-joinus-sec">
           <div className="container">
             <div className="rank-higher-wrapper">
               <div className="rank-higher-inner-content">

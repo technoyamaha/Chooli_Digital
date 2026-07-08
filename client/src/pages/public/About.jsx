@@ -295,7 +295,7 @@ function About() {
         </div>
       </section>
 
-      <section className="bussiness-block define_float seo-high-quality-section ppc-marketing-section bg-grey why-chooli-exists">
+      <section className="bussiness-block define_float seo-high-quality-section ppc-marketing-section bg-grey why-chooli-exists neard-behide-the-main-sec">
         <div className="container">
           <div className="heading-wrapper text-center heading-container-sm d-none">
             <div
@@ -379,6 +379,7 @@ function About() {
           </div>
         </div>
       </section>
+    
 
       <section className="bussiness-block define_float seo-high-quality-section ppc-marketing-section nerds-behind-the-legend">
         <div className="container">
@@ -516,7 +517,7 @@ function About() {
         </div>
       </section>
 
-      <section className="bussiness-block define_float ppc-campaigns-section p-b-zero grey-bg">
+      <section className="bussiness-block define_float ppc-campaigns-section p-b-zero grey-bg business-work-with-us-sec">
         <div className="container">
           <div className="business-inner-grid ppc-campaigns-grid">
             <div className="left-img-col-td image-wrapper">
@@ -589,7 +590,7 @@ function About() {
         </div>
       </section>
 
-      <section className="bussiness-block define_float ppc-campaigns-section why-work-with-chooli-section">
+      <section className="bussiness-block define_float ppc-campaigns-section why-work-with-chooli-section growth-should-give-sec">
         <div className="container">
           <div className="business-inner-grid ppc-campaigns-grid reverse-grid inner-chooli-with-work">
             <div className="left-img-col-td image-wrapper">
@@ -661,7 +662,7 @@ function About() {
         </div>
       </section>
 
-      <section className="bussiness-block define_float seo-high-quality-section ppc-marketing-section bg-grey web-dev-icon">
+      <section className="bussiness-block define_float seo-high-quality-section ppc-marketing-section bg-grey web-dev-icon built-for-louisville-sec">
         <div className="container">
           <div className="business-inner-grid commitment-inner-grid seo-strategy-grid seo-high-quality-grid">
             <div className="left-content-td">
@@ -725,7 +726,7 @@ function About() {
         </div>
       </section>
 
-      <section className="bussiness-block define_float rank-higher-section">
+      <section className="bussiness-block define_float rank-higher-section ready-to-work-sec">
         <div className="container">
           <div className="rank-higher-wrapper">
             <div className="rank-higher-inner-content">

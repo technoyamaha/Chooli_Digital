@@ -418,14 +418,14 @@ const ServiceDetail = () => {
       />
 
       {(hasValue(getField(heroSection, 'section_title')) || hasValue(getField(whyChooseSection, 'section_description'))) && (
-        <section className="bussiness-block define_float ppc-digital-section web-developement-digital-section">
+        <section className="bussiness-block define_float ppc-digital-section web-developement-digital-section built-for-louisville-sec">
           <div className="container">
             <div className="heading-wrapper text-center">
               {renderSectionTitle(getField(heroSection, 'section_title'))}
             </div>
           </div>
           <div className="container">
-            <div className="business-inner-grid ppc-inner-grid">
+            <div className="business-inner-grid ppc-inner-grid seo-high-quality-grid">
               <div className="left-img-col-td image-wrapper">
                 <img src={getImageUrl(getField(whyChooseSection, 'section_image')) || getAssetPath('/images/seo-service-img.png')} alt="service" />
               </div>
@@ -481,14 +481,14 @@ const ServiceDetail = () => {
       )}
 
       {(sectionHasFields(webStrategySection, ['title', 'left_description']) || strategyPoints.length > 0) && (
-        <section className="bussiness-block define_float seo-strategy-section bg-white">
+        <section className="bussiness-block define_float seo-strategy-section bg-white built-for-louisville-sec">
           <div className="container">
             <div className="heading-wrapper text-center heading-container-sm">
               {renderSectionTitle(getField(webStrategySection, 'title'))}
             </div>
           </div>
           <div className="container">
-            <div className="business-inner-grid commitment-inner-grid seo-strategy-grid">
+            <div className="business-inner-grid commitment-inner-grid seo-strategy-grid seo-high-quality-grid">
               <div className="left-content-td">
                 {renderRichText(getField(webStrategySection, 'left_description'), 'disp-blk disc')}
               </div>
@@ -553,7 +553,7 @@ const ServiceDetail = () => {
       )}
 
       {sectionHasFields(webLocalSection, ['title', 'description', 'image']) && (
-        <section className="bussiness-block define_float seo-high-quality-section ppc-marketing-section bg-grey web-dev-icon">
+        <section className="bussiness-block define_float seo-high-quality-section ppc-marketing-section bg-grey web-dev-icon built-for-louisville-sec">
           <div className="container">
             <div className="business-inner-grid commitment-inner-grid seo-strategy-grid seo-high-quality-grid">
               {localImage && (
@@ -575,14 +575,14 @@ const ServiceDetail = () => {
       )}
 
       {benefitItems.length > 0 && (
-        <section className="bussiness-block define_float ppc-digital-section web-developement-digital-section web-developement-benefits-section">
+        <section className="bussiness-block define_float ppc-digital-section web-developement-digital-section web-developement-benefits-section our-paids-section">
           <div className="container">
             <div className="heading-wrapper text-center">
               {renderSectionTitle(getField(benefitsSection, 'section_title'))}
             </div>
           </div>
           <div className="container">
-            <div className="why-choose-ppc-box-wrapper ppc-campaigns-offer-box web-development-box-wrapper web-development-benefits-box-wrapper">
+            <div className="why-choose-ppc-box-wrapper ppc-campaigns-offer-box web-development-box-wrapper web-development-benefits-box-wrapper ppc-strategy-grid">
               {benefitItems.map((item, index) => (
                 <div key={index} className="why-choose-ppc-box web-development-benefits-box white-box">
                   {renderCardTitle(item.title)}
@@ -684,7 +684,7 @@ const ServiceDetail = () => {
       )}
 
       {ctaSection && (
-        <section className="bussiness-block define_float rank-higher-section">
+        <section className="bussiness-block define_float rank-higher-section ready-to-work-sec giving-back-bottom-joinus-sec">
           <div className="container">
             <div className="rank-higher-wrapper">
               <div className="rank-higher-inner-content">
