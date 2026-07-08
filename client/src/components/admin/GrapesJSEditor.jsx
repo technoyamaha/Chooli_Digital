@@ -1,18 +1,22 @@
-import { useEffect, useRef, useState } from 'react';
-import grapesjs from 'grapesjs';
-import 'grapesjs/dist/css/grapes.min.css';
+import { useEffect, useMemo, useRef, useState } from 'react';
 
 const GRAPES_STYLE_MARKER = 'data-flexible-grapes-css';
-const COLOR_OPTIONS = [
-  { id: '#000000', name: 'Black' },
-  { id: '#ffffff', name: 'White' },
-  { id: 'rgb(240, 112, 39)', name: 'Orange' },
+
+const TEXT_COLORS = [
+  { value: '#000000', label: 'Black' },
+  { value: '#ffffff', label: 'White' },
+  { value: 'rgb(240, 112, 39)', label: 'Orange' },
+  { value: '#31A347', label: 'Green' },
 ];
 
-const TEXT_COLOR_ACTIONS = [
-  { id: 'text-black', label: 'Black', color: '#000000' },
-  { id: 'text-white', label: 'White', color: '#ffffff' },
-  { id: 'text-orange', label: 'Orange', color: 'rgb(240, 112, 39)' },
+const BLOCK_FORMATS = [
+  { value: 'p', label: 'Paragraph' },
+  { value: 'h1', label: 'Heading 1' },
+  { value: 'h2', label: 'Heading 2' },
+  { value: 'h3', label: 'Heading 3' },
+  { value: 'h4', label: 'Heading 4' },
+  { value: 'h5', label: 'Heading 5' },
+  { value: 'blockquote', label: 'Quote' },
 ];
 
 const splitHtmlAndCss = (value = '') => {
@@ -37,238 +41,368 @@ const combineHtmlAndCss = (html, css) => {
   return `<style ${GRAPES_STYLE_MARKER}>${trimmedCss}</style>${trimmedHtml}`;
 };
 
+const escapeAttribute = (value) =>
+  String(value)
+    .replaceAll('&', '&amp;')
+    .replaceAll('"', '&quot;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;');
+
+const cleanEditorHtml = (html) => {
+  if (typeof document === 'undefined') return String(html || '').trim();
+
+  const template = document.createElement('template');
+  template.innerHTML = String(html || '');
+
+  template.content
+    .querySelectorAll('[data-buffer], [data-metadata], [data-figma-id]')
+    .forEach((element) => element.remove());
+
+  const removableSelector = [
+    'p',
+    'h1',
+    'h2',
+    'h3',
+    'h4',
+    'h5',
+    'h6',
+    'blockquote',
+    'span',
+    'strong',
+    'b',
+    'em',
+    'i',
+    'u',
+    's',
+    'div',
+  ].join(',');
+  const meaningfulSelector =
+    'img,video,audio,iframe,svg,table,ul,ol,li,br,input,textarea,select,button';
+
+  [...template.content.querySelectorAll(removableSelector)].reverse().forEach((element) => {
+    const hasManualMarkup = element.attributes.length > 0;
+    const hasText = element.textContent.trim().length > 0;
+    const hasMeaningfulChild = Boolean(element.querySelector(meaningfulSelector));
+
+    if (!hasManualMarkup && !hasText && !hasMeaningfulChild) {
+      element.remove();
+    }
+  });
+
+  return template.innerHTML.trim();
+};
+
+const stripClipboardArtifacts = (html) => {
+  if (typeof document === 'undefined') return String(html || '');
+
+  const template = document.createElement('template');
+  template.innerHTML = String(html || '');
+  template.content
+    .querySelectorAll('[data-buffer], [data-metadata], [data-figma-id]')
+    .forEach((element) => element.remove());
+
+  return template.innerHTML;
+};
+
 const GrapesJSEditor = ({ value, onChange, minHeight = 420 }) => {
-  const editorContainerRef = useRef(null);
   const editorRef = useRef(null);
   const isInternalUpdate = useRef(false);
-  const lastEmittedRef = useRef(value || '');
+  const lastEmittedValue = useRef(null);
   const [showCode, setShowCode] = useState(false);
   const renderedEditorHeight = Math.max(minHeight, 240);
+  const splitValue = useMemo(() => splitHtmlAndCss(value), [value]);
+  const initialEditorHtml = useRef({ __html: splitValue.html });
 
-  useEffect(() => {
-    if (!editorContainerRef.current || editorRef.current) return undefined;
+  const emitHtmlChange = () => {
+    if (isInternalUpdate.current || !editorRef.current) return;
 
-    const initial = splitHtmlAndCss(value);
-    const editorHeight = Math.max(minHeight, 240);
-    const editor = grapesjs.init({
-      container: editorContainerRef.current,
-      height: `${editorHeight}px`,
-      storageManager: false,
-      fromElement: false,
-      components: initial.html,
-      style: initial.css,
-      colorPicker: {
-        appendTo: 'parent',
-      },
-      styleManager: {
-        sectors: [
-          {
-            name: 'Text',
-            open: true,
-            properties: [
-              'font-size',
-              'font-weight',
-              'line-height',
-              'text-align',
-              {
-                property: 'color',
-                type: 'select',
-                options: COLOR_OPTIONS,
-              },
-            ],
-          },
-          {
-            name: 'Spacing',
-            open: false,
-            properties: ['margin', 'padding'],
-          },
-          {
-            name: 'Decoration',
-            open: false,
-            properties: [
-              {
-                property: 'background-color',
-                type: 'select',
-                options: COLOR_OPTIONS,
-              },
-              'border-radius',
-            ],
-          },
-        ],
-      },
-      canvas: {
-        styles: ['/css/bootstrap.min.css', '/css/custom.css', '/css/inner-pages.css'],
-      },
-      blockManager: {
-        appendTo: undefined,
-        blocks: [
-          {
-            id: 'section',
-            label: 'Section',
-            category: 'Layout',
-            content: '<section class="bussiness-block define_float"><div class="container"><h2>Section title</h2><p>Section content</p></div></section>',
-          },
-          {
-            id: 'two-column',
-            label: 'Two Columns',
-            category: 'Layout',
-            content: '<div class="business-inner-grid"><div class="ryt-content-td"><p>Left content</p></div><div class="white-box"><p>Right content</p></div></div>',
-          },
-          {
-            id: 'white-box',
-            label: 'White Box',
-            category: 'Components',
-            content: '<div class="white-box"><h3>Box title</h3><p>Box content</p></div>',
-          },
-          {
-            id: 'check-list',
-            label: 'Check List',
-            category: 'Components',
-            content: '<ul class="seo-benefits-list"><li><span class="tick-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="12" fill="#31A347"></rect><path d="M7.47656 12.0468L10.3325 14.9027C10.3749 14.9451 10.4324 14.9689 10.4923 14.9689C10.5523 14.9689 10.6098 14.9451 10.6522 14.9027L16.5239 9.03101" stroke="white" stroke-width="1.2"></path></svg></span><span class="list-text">Better targeting</span></li><li><span class="tick-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="12" fill="#31A347"></rect><path d="M7.47656 12.0468L10.3325 14.9027C10.3749 14.9451 10.4324 14.9689 10.4923 14.9689C10.5523 14.9689 10.6098 14.9451 10.6522 14.9027L16.5239 9.03101" stroke="white" stroke-width="1.2"></path></svg></span><span class="list-text">Ad copywriting</span></li></ul>',
-          },
-        ],
-      },
-    });
+    const nextValue = combineHtmlAndCss(cleanEditorHtml(editorRef.current.innerHTML), splitValue.css);
+    lastEmittedValue.current = nextValue;
+    onChange(nextValue);
+  };
 
-    editorRef.current = editor;
+  const focusEditor = () => {
+    editorRef.current?.focus();
+  };
 
-    const emitChange = () => {
-      if (isInternalUpdate.current) return;
-      const nextValue = combineHtmlAndCss(editor.getHtml(), editor.getCss());
-      if (nextValue === lastEmittedRef.current) return;
+  const runCommand = (command, commandValue = null) => {
+    focusEditor();
+    document.execCommand(command, false, commandValue);
+    emitHtmlChange();
+  };
 
-      lastEmittedRef.current = nextValue;
-      onChange(nextValue);
-    };
+  const insertHtml = (html) => {
+    runCommand('insertHTML', html);
+  };
 
-    TEXT_COLOR_ACTIONS.forEach((action) => {
-      editor.RichTextEditor.add(action.id, {
-        icon: `<span class="flexible-rte-color-action"><span style="background:${action.color}"></span>${action.label}</span>`,
-        attributes: {
-          title: `Apply ${action.label} text color`,
-        },
-        result: (rte) => {
-          rte.exec('foreColor', action.color);
-          setTimeout(emitChange, 0);
-        },
-      });
-    });
+  const handlePaste = (event) => {
+    const html = event.clipboardData?.getData('text/html');
+    if (!html) return;
 
-    editor.on('update', () => emitChange());
-    editor.on('component:add component:remove component:update style:property:update', () =>
-      emitChange(),
+    const cleanedHtml = stripClipboardArtifacts(html);
+    if (cleanedHtml === html) return;
+
+    event.preventDefault();
+    insertHtml(cleanedHtml || event.clipboardData.getData('text/plain'));
+  };
+
+  const addLink = () => {
+    const url = window.prompt('Enter link URL');
+    if (!url) return;
+    runCommand('createLink', url);
+  };
+
+  const addImage = () => {
+    const url = window.prompt('Enter image URL');
+    if (!url) return;
+    insertHtml(`<img src="${escapeAttribute(url)}" alt="" />`);
+  };
+
+  const addTable = () => {
+    insertHtml(
+      '<table><tbody><tr><td>Column 1</td><td>Column 2</td></tr><tr><td>Column 1</td><td>Column 2</td></tr></tbody></table>',
     );
-    editor.on('rte:disable', emitChange);
-    editor.on('run:preview stop:preview', emitChange);
-
-    return () => {
-      emitChange();
-      editor.destroy();
-      editorRef.current = null;
-    };
-  }, []);
+  };
 
   useEffect(() => {
-    const editor = editorRef.current;
-    if (!editor || isInternalUpdate.current) return;
+    if (!editorRef.current || isInternalUpdate.current) return;
 
-    const currentValue = combineHtmlAndCss(editor.getHtml(), editor.getCss());
-    if (currentValue === (value || '').trim()) return;
+    const incomingValue = (value || '').trim();
+    const currentValue = combineHtmlAndCss(
+      cleanEditorHtml(editorRef.current.innerHTML),
+      splitValue.css,
+    );
 
-    const next = splitHtmlAndCss(value);
+    if (lastEmittedValue.current === incomingValue || currentValue === incomingValue) {
+      return;
+    }
+
     isInternalUpdate.current = true;
-    lastEmittedRef.current = value || '';
-    editor.setComponents(next.html);
-    editor.setStyle(next.css);
+    editorRef.current.innerHTML = splitValue.html;
     isInternalUpdate.current = false;
-  }, [value]);
+  }, [value, splitValue.css, splitValue.html]);
 
   return (
-    <div>
+    <div className="flexible-rich-editor">
       <style>
         {`
-          .flexible-grapes-editor .gjs {
-            border: 0;
-            font-family: inherit;
+          .flexible-rich-editor {
+            border: 1px solid #d8dee4;
+            border-radius: 6px;
+            overflow: hidden;
+            background: #fff;
           }
-          .flexible-grapes-editor .gjs-cv-canvas {
-            width: calc(100% - 260px);
-            min-height: 420px;
-          }
-          .flexible-grapes-editor .gjs-pn-views-container,
-          .flexible-grapes-editor .gjs-pn-options,
-          .flexible-grapes-editor .gjs-pn-views {
-            width: 260px;
-          }
-          .flexible-grapes-editor .gjs-block {
-            width: 45%;
-            min-height: 72px;
-          }
-          .flexible-grapes-editor .gjs-sm-sector .gjs-sm-property {
-            box-sizing: border-box;
-          }
-          .flexible-grapes-editor .gjs-rte-action {
-            min-width: auto;
-            padding: 7px 8px;
-          }
-          .flexible-grapes-editor .flexible-rte-color-action {
-            display: inline-flex;
+          .flexible-rich-editor-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
             align-items: center;
-            gap: 5px;
-            font-size: 12px;
-            line-height: 1;
+            padding: 8px;
+            border-bottom: 1px solid #d8dee4;
+            background: #f6f8fa;
           }
-          .flexible-grapes-editor .flexible-rte-color-action span {
-            display: inline-block;
-            width: 12px;
-            height: 12px;
-            border: 1px solid #999;
-            border-radius: 999px;
+          .flexible-rich-editor-toolbar button,
+          .flexible-rich-editor-toolbar select {
+            min-height: 34px;
+            border: 1px solid #c9d1d9;
+            border-radius: 4px;
+            background: #fff;
+            color: #24292f;
+            font: inherit;
+            font-size: 13px;
+          }
+          .flexible-rich-editor-toolbar button {
+            min-width: 34px;
+            padding: 0 10px;
+            cursor: pointer;
+            font-weight: 600;
+          }
+          .flexible-rich-editor-toolbar button:hover,
+          .flexible-rich-editor-toolbar select:hover {
+            border-color: #8c959f;
+          }
+          .flexible-rich-editor-toolbar select {
+            padding: 0 8px;
+          }
+          .flexible-rich-editor-toolbar .toolbar-divider {
+            width: 1px;
+            height: 24px;
+            background: #d8dee4;
+          }
+          .flexible-rich-editor-body {
+            min-height: ${renderedEditorHeight}px;
+            padding: 0;
+            outline: none;
+            overflow: auto;
+            line-height: 1.6;
+          }
+          .flexible-rich-editor-body:empty::before {
+            content: 'Start typing...';
+            color: #8c959f;
+          }
+          .flexible-rich-editor-body table {
+            width: 100%;
+            border-collapse: collapse;
+          }
+          .flexible-rich-editor-body td,
+          .flexible-rich-editor-body th {
+            border: 1px solid #d8dee4;
+            padding: 0;
+          }
+          .flexible-rich-editor-body img {
+            max-width: 100%;
+            height: auto;
+          }
+          .flexible-rich-editor-source-toggle {
+            border-top: 1px solid #d8dee4;
+            padding: 8px;
+            background: #fff;
+          }
+          .flexible-rich-editor-source-toggle button {
+            border: 1px solid #2271b1;
+            border-radius: 4px;
+            padding: 0.5rem 0.75rem;
+            background: #fff;
+            color: #2271b1;
+            cursor: pointer;
+          }
+          .flexible-rich-editor-source-toggle button.active {
+            background: #2271b1;
+            color: #fff;
+          }
+          .flexible-rich-editor-source {
+            width: 100%;
+            min-height: 220px;
+            padding: 0.75rem;
+            border: 0;
+            border-top: 1px solid #d8dee4;
+            outline: none;
+            font-family: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            resize: vertical;
           }
         `}
       </style>
+
+      <div className="flexible-rich-editor-toolbar" aria-label="Editor toolbar">
+        <select
+          aria-label="Format"
+          defaultValue="p"
+          onChange={(event) => runCommand('formatBlock', event.target.value)}
+        >
+          {BLOCK_FORMATS.map((format) => (
+            <option key={format.value} value={format.value}>
+              {format.label}
+            </option>
+          ))}
+        </select>
+
+        <span className="toolbar-divider" />
+
+        <button type="button" onClick={() => runCommand('bold')} title="Bold">
+          B
+        </button>
+        <button type="button" onClick={() => runCommand('italic')} title="Italic">
+          I
+        </button>
+        <button type="button" onClick={() => runCommand('underline')} title="Underline">
+          U
+        </button>
+        <button type="button" onClick={() => runCommand('strikeThrough')} title="Strikethrough">
+          S
+        </button>
+
+        <select
+          aria-label="Text color"
+          defaultValue=""
+          onChange={(event) => {
+            if (!event.target.value) return;
+            runCommand('foreColor', event.target.value);
+            event.target.value = '';
+          }}
+        >
+          <option value="">Color</option>
+          {TEXT_COLORS.map((color) => (
+            <option key={color.value} value={color.value}>
+              {color.label}
+            </option>
+          ))}
+        </select>
+
+        <span className="toolbar-divider" />
+
+        <button type="button" onClick={() => runCommand('insertUnorderedList')} title="Bullet list">
+          UL
+        </button>
+        <button type="button" onClick={() => runCommand('insertOrderedList')} title="Numbered list">
+          OL
+        </button>
+        <button type="button" onClick={() => runCommand('justifyLeft')} title="Align left">
+          Left
+        </button>
+        <button type="button" onClick={() => runCommand('justifyCenter')} title="Align center">
+          Center
+        </button>
+        <button type="button" onClick={() => runCommand('justifyRight')} title="Align right">
+          Right
+        </button>
+
+        <span className="toolbar-divider" />
+
+        <button type="button" onClick={addLink} title="Add link">
+          Link
+        </button>
+        <button type="button" onClick={() => runCommand('unlink')} title="Remove link">
+          Unlink
+        </button>
+        <button type="button" onClick={addImage} title="Add image">
+          Image
+        </button>
+        <button type="button" onClick={addTable} title="Insert table">
+          Table
+        </button>
+
+        <span className="toolbar-divider" />
+
+        <button type="button" onClick={() => runCommand('undo')} title="Undo">
+          Undo
+        </button>
+        <button type="button" onClick={() => runCommand('redo')} title="Redo">
+          Redo
+        </button>
+        <button type="button" onClick={() => runCommand('removeFormat')} title="Clear formatting">
+          Clear
+        </button>
+      </div>
+
       <div
-        ref={editorContainerRef}
-        className="flexible-grapes-editor"
-        style={{
-          border: '1px solid #d8dee4',
-          borderRadius: '6px',
-          overflow: 'hidden',
-          minHeight: renderedEditorHeight,
-        }}
+        ref={editorRef}
+        className="flexible-rich-editor-body"
+        contentEditable
+        dangerouslySetInnerHTML={initialEditorHtml.current}
+        onInput={emitHtmlChange}
+        onBlur={emitHtmlChange}
+        onPaste={handlePaste}
+        suppressContentEditableWarning
       />
-      <div style={{ marginTop: '0.75rem' }}>
+
+      <div className="flexible-rich-editor-source-toggle">
         <button
           type="button"
+          className={showCode ? 'active' : ''}
           onClick={() => setShowCode((current) => !current)}
-          style={{
-            border: '1px solid #2271b1',
-            borderRadius: '4px',
-            padding: '0.5rem 0.75rem',
-            background: showCode ? '#2271b1' : '#fff',
-            color: showCode ? '#fff' : '#2271b1',
-            cursor: 'pointer',
-          }}
         >
           {showCode ? 'Hide HTML' : 'Show HTML'}
         </button>
       </div>
+
       {showCode && (
         <textarea
+          className="flexible-rich-editor-source"
           value={value || ''}
           onChange={(event) => onChange(event.target.value)}
           spellCheck={false}
-          style={{
-            width: '100%',
-            minHeight: 220,
-            marginTop: '0.75rem',
-            padding: '0.75rem',
-            border: '1px solid #d8dee4',
-            borderRadius: '6px',
-            fontFamily: 'SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace',
-            fontSize: '0.9rem',
-            lineHeight: 1.6,
-          }}
         />
       )}
     </div>

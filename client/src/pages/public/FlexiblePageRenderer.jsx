@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import {
   getImageUrl,
   hasRichText,
@@ -45,15 +45,42 @@ const FaqArrowIcon = () => (
 
 const classNames = (...values) => values.filter(Boolean).join(' ');
 
+const getRichTextClassName = (className = '') =>
+  classNames(
+    ...String(className)
+      .split(/\s+/)
+      .filter((name) => name && name !== 'disc'),
+  );
+
 const renderRichText = (html, className = 'disc') =>
   hasRichText(html) ? (
-    <div className={className} dangerouslySetInnerHTML={{ __html: html }} />
+    <div
+      className={getRichTextClassName(className)}
+      dangerouslySetInnerHTML={{ __html: html }}
+    />
   ) : null;
 
 const renderTitle = (html) =>
   hasRichText(html) ? (
     <div className="sub-h2" dangerouslySetInnerHTML={{ __html: html }} />
   ) : null;
+
+const hasPlainText = (value) => String(value || '').trim().length > 0;
+
+const hasImage = (value) => Boolean(getImageUrl(value));
+
+const hasCardContent = (card) =>
+  hasRichText(card?.title) || hasRichText(card?.body) || hasImage(card?.image);
+
+const hasFaqContent = (item) => hasPlainText(item?.question) || hasPlainText(item?.answer);
+
+const getCardLayout = (section) =>
+  ['boxed', 'service_grid'].includes(section?.cardLayout) ? section.cardLayout : 'grid';
+
+const getCardColumns = (section) =>
+  ['auto', 'one', 'two', 'three'].includes(section?.cardColumns)
+    ? section.cardColumns
+    : 'auto';
 
 const getHeadingPosition = (section) =>
   ['left', 'right'].includes(section?.headingPosition) ? section.headingPosition : 'top';
@@ -122,36 +149,36 @@ const TextMediaSection = ({ section }) => {
   const imageUrl = getImageUrl(section.image);
   const showImage = imageUrl && section.imagePosition !== 'none';
   const listItems = Array.isArray(section.listItems) ? section.listItems.filter(Boolean) : [];
-  const showChecklistBox = Boolean(section.contentBoxEnabled && !showImage && listItems.length);
+  const showChecklistBox = Boolean(section.contentBoxEnabled && listItems.length);
+  const moveBodyWithImage = Boolean(showImage && showChecklistBox);
   const reverse = section.imagePosition === 'right';
   const headingPosition = getHeadingPosition(section);
   const heading = renderSectionHeading(section, { body: '', subtitle: section.subtitle });
   const shouldShowTopHeading = headingPosition === 'top';
-  const shouldShowImageHeading =
-    heading &&
-    showImage &&
-    ((headingPosition === 'left' && !reverse) || (headingPosition === 'right' && reverse));
-  const shouldShowContentHeading =
-    heading &&
-    headingPosition !== 'top' &&
-    ((showChecklistBox && headingPosition === 'left') ||
-      (!showChecklistBox &&
-        (!showImage ||
-      (headingPosition === 'left' && reverse) ||
-          (headingPosition === 'right' && !reverse))));
-  const shouldShowBoxHeading = heading && showChecklistBox && headingPosition === 'right';
 
-  const imageColumn = showImage ? (
+  if (
+    !heading &&
+    !showImage &&
+    !hasRichText(section.body) &&
+    !hasRichText(section.contentBoxTitle) &&
+    !listItems.length &&
+    !hasPlainText(section.buttonText)
+  ) {
+    return null;
+  }
+
+  const renderImageColumn = (columnHeading = null) => (
     <div className="left-img-col-td image-wrapper">
-      {shouldShowImageHeading && heading}
+      {columnHeading}
+      {moveBodyWithImage && renderRichText(section.body, 'disp-blk disc')}
       <img src={imageUrl} alt={section.imageAlt || ''} />
     </div>
-  ) : null;
+  );
 
-  const contentColumn = (
+  const renderContentColumn = (columnHeading = null) => (
     <div className="ryt-content-td">
-      {shouldShowContentHeading && heading}
-      {renderRichText(section.body, 'disp-blk disc')}
+      {columnHeading}
+      {!moveBodyWithImage && renderRichText(section.body, 'disp-blk disc')}
       {!showChecklistBox && listItems.length > 0 && (
         <ul className="seo-benefits-list">
           {listItems.map((item, index) => (
@@ -175,44 +202,104 @@ const TextMediaSection = ({ section }) => {
     </div>
   );
 
-  const checklistBoxColumn = showChecklistBox ? (
-    <div className="flexible-checklist-box white-box">
-      {shouldShowBoxHeading && heading}
-      {renderRichText(section.contentBoxTitle, 'flexible-checklist-box-title')}
-      <ul className="seo-benefits-list">
-        {listItems.map((item, index) => (
-          <li key={`${item}-${index}`}>
-            <CheckIcon />
-            <span className="list-text">{item}</span>
-          </li>
-        ))}
-      </ul>
+  const renderChecklistBoxColumn = (columnHeading = null) => (
+    <div className="flexible-checklist-column">
+      {columnHeading}
+      <div className="flexible-checklist-box white-box">
+        {renderRichText(section.contentBoxTitle, 'flexible-checklist-box-title')}
+        <ul className="seo-benefits-list">
+          {listItems.map((item, index) => (
+            <li key={`${item}-${index}`}>
+              <CheckIcon />
+              <span className="list-text">{item}</span>
+            </li>
+          ))}
+        </ul>
+        {renderRichText(section.contentBoxBottomContent, 'flexible-checklist-box-bottom')}
+      </div>
     </div>
-  ) : null;
+  );
+
+  const imageColumn = {
+    key: 'image',
+    side: reverse ? 'right' : 'left',
+    render: renderImageColumn,
+  };
+  const contentColumn = {
+    key: 'content',
+    side: reverse ? 'left' : 'right',
+    render: showImage && showChecklistBox ? renderChecklistBoxColumn : renderContentColumn,
+  };
+
+  const columns = showImage
+    ? reverse
+      ? [contentColumn, imageColumn]
+      : [imageColumn, contentColumn]
+    : [
+        {
+          key: 'content',
+          side: 'left',
+          render: renderContentColumn,
+        },
+        ...(showChecklistBox
+          ? [
+              {
+                key: 'checklist',
+                side: 'right',
+                render: renderChecklistBoxColumn,
+              },
+            ]
+          : []),
+      ];
 
   return (
     <SectionShell section={section} baseClass="flexible-text-media">
       {shouldShowTopHeading && heading}
-      <div className={classNames('business-inner-grid ppc-inner-grid', reverse && 'reverse-grid')}>
-        {imageColumn}
-        {contentColumn}
-        {checklistBoxColumn}
+      <div className="business-inner-grid ppc-inner-grid">
+        {columns.map((column) => {
+          const columnHeading =
+            heading &&
+            headingPosition !== 'top' &&
+            (columns.length === 1 || column.side === headingPosition)
+              ? heading
+              : null;
+
+          return <Fragment key={column.key}>{column.render(columnHeading)}</Fragment>;
+        })}
       </div>
     </SectionShell>
   );
 };
 
-const CardsSection = ({ section }) => (
-  <SectionShell
-  section={section}
-  baseClass={`ppc-strategy-section flexible-cards ${styles.localSeoServiceSection || ''}`}
->
+const CardsSection = ({ section }) => {
+  const cards = (section.cards || []).filter(hasCardContent);
+  const heading = renderSectionHeading(section, { className: 'heading-container-sm' });
+  const cardLayout = getCardLayout(section);
+  const cardColumns = getCardColumns(section);
+  const showNumbers = Boolean(section.cardNumbering || cardLayout === 'service_grid');
+  const cardCount = Math.min(cards.length, 3);
+
+  if (!heading && !cards.length) return null;
+
+  return (
+    <SectionShell
+      section={section}
+      baseClass={`ppc-strategy-section flexible-cards ${styles.localSeoServiceSection || ''}`}
+    >
     <SectionHeadingLayout
       section={section}
-      heading={renderSectionHeading(section, { className: 'heading-container-sm' })}
+      heading={heading}
     >
-      <div className="why-choose-ppc-box-wrapper flexible-card-grid">
-        {(section.cards || []).map((card) => (
+      <div
+        className={classNames(
+          'why-choose-ppc-box-wrapper flexible-card-grid',
+          `flexible-card-layout-${cardLayout}`,
+          `flexible-card-columns-${cardColumns}`,
+          `flexible-card-count-${cardCount}`,
+          showNumbers && 'flexible-card-has-numbers',
+        )}
+      >
+        {cards.map((card, index) => (
           <div
             className={classNames(
               'why-choose-ppc-box white-box flexible-card',
@@ -225,9 +312,11 @@ const CardsSection = ({ section }) => (
                 <img src={getImageUrl(card.image)} alt={card.imageAlt || ''} />
               </div>
             )}
-            <div className={`circle-number ${styles.circleNumbercount}`}>
-              <h3>01</h3>
-            </div>
+            {showNumbers && (
+              <div className={`circle-number ${styles.circleNumbercount}`}>
+                <h3>{String(index + 1).padStart(2, '0')}</h3>
+              </div>
+            )}
             {hasRichText(card.title) && (
               <h4 dangerouslySetInnerHTML={{ __html: card.title }} />
             )}
@@ -235,58 +324,63 @@ const CardsSection = ({ section }) => (
           </div>
         ))}
       </div>
+      {renderRichText(section.cardBottomContent, 'flexible-card-bottom-content')}
     </SectionHeadingLayout>
   </SectionShell>
-);
+  );
+};
 
 const TabsSection = ({ section }) => {
   const [activeIndex, setActiveIndex] = useState(0);
-  const tabs = section.tabs || [];
+  const tabs = (section.tabs || []).filter(hasCardContent);
   const activeTab = tabs[activeIndex] || tabs[0];
+  const heading = renderSectionHeading(section);
 
-  if (!tabs.length) return null;
+  if (!heading && !tabs.length) return null;
 
   return (
     <SectionShell section={section} baseClass="seo-comprehensive-section flexible-tabs">
-      <SectionHeadingLayout section={section} heading={renderSectionHeading(section)}>
-        <div className="seo-services-tab-wrapper">
-          <nav className="seo-services-nav">
-            <div className="nav nav-tabs seo-service-nav-tabs" role="tablist">
-              {tabs.map((tab, index) => (
-                <button
-                  className={classNames('nav-link', activeIndex === index && 'active')}
-                  type="button"
-                  role="tab"
-                  key={tab.id}
-                  onClick={() => setActiveIndex(index)}
-                >
-                  {String(tab.title || '').replace(/<[^>]*>/g, '')}
-                </button>
-              ))}
-            </div>
-          </nav>
-          <div className="tab-content seo-service-tab-content">
-            <div className="tab-pane fade show active">
-              <div className="seo-service-tab-inner-box-wrapper">
-                <div
-                  className={classNames(
-                    'left-content-td seo-inner-tab-content-left',
-                    sanitizeClassNames(activeTab.customClass),
-                  )}
-                >
-                  {renderRichText(activeTab.body, 'disp-blk disc')}
-                </div>
-                {activeTab.image && (
-                  <div className="ryt-content-td seo-inner-tab-content-right">
-                    <div className="image-wrapper">
-                      <img src={getImageUrl(activeTab.image)} alt={activeTab.imageAlt || ''} />
-                    </div>
+      <SectionHeadingLayout section={section} heading={heading}>
+        {tabs.length > 0 && (
+          <div className="seo-services-tab-wrapper">
+            <nav className="seo-services-nav">
+              <div className="nav nav-tabs seo-service-nav-tabs" role="tablist">
+                {tabs.map((tab, index) => (
+                  <button
+                    className={classNames('nav-link', activeIndex === index && 'active')}
+                    type="button"
+                    role="tab"
+                    key={tab.id}
+                    onClick={() => setActiveIndex(index)}
+                  >
+                    {String(tab.title || '').replace(/<[^>]*>/g, '') || `Tab ${index + 1}`}
+                  </button>
+                ))}
+              </div>
+            </nav>
+            <div className="tab-content seo-service-tab-content">
+              <div className="tab-pane fade show active">
+                <div className="seo-service-tab-inner-box-wrapper">
+                  <div
+                    className={classNames(
+                      'left-content-td seo-inner-tab-content-left',
+                      sanitizeClassNames(activeTab.customClass),
+                    )}
+                  >
+                    {renderRichText(activeTab.body, 'disp-blk disc')}
                   </div>
-                )}
+                  {activeTab.image && (
+                    <div className="ryt-content-td seo-inner-tab-content-right">
+                      <div className="image-wrapper">
+                        <img src={getImageUrl(activeTab.image)} alt={activeTab.imageAlt || ''} />
+                      </div>
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
           </div>
-        </div>
+        )}
       </SectionHeadingLayout>
     </SectionShell>
   );
@@ -294,9 +388,10 @@ const TabsSection = ({ section }) => {
 
 const FaqSection = ({ section }) => {
   const [openFaq, setOpenFaq] = useState(0);
-  const faqs = section.faqs || [];
+  const faqs = (section.faqs || []).filter(hasFaqContent);
+  const heading = renderSectionHeading(section);
 
-  if (!faqs.length) return null;
+  if (!heading && !faqs.length) return null;
 
   return (
     <SectionShell section={section} baseClass="faq-section-seo flexible-faq">
@@ -305,7 +400,7 @@ const FaqSection = ({ section }) => {
           <SectionHeadingLayout
             section={section}
             heading={
-              renderSectionHeading(section) || (
+              heading || (
                 <div className="heading-wrapper text-center">
                   <h3>Frequently Asked Questions</h3>
                 </div>
@@ -346,26 +441,32 @@ const FaqSection = ({ section }) => {
   );
 };
 
-const CtaSection = ({ section }) => (
-  <SectionShell section={section} baseClass="rank-higher-section flexible-cta">
+const CtaSection = ({ section }) => {
+  const hasButton = hasPlainText(section.buttonText);
+  const heading = hasRichText(section.title) ? (
+    <div className="rank-higher-heading-blk rank-block heading-wrapper text-center">
+      {renderTitle(section.title)}
+    </div>
+  ) : null;
+
+  if (!heading && !hasRichText(section.body) && !hasButton) return null;
+
+  return (
+    <SectionShell section={section} baseClass="rank-higher-section flexible-cta">
     <div className="rank-higher-wrapper">
       <SectionHeadingLayout
         section={section}
-        heading={
-          hasRichText(section.title) ? (
-            <div className="rank-higher-heading-blk rank-block heading-wrapper text-center">
-              {renderTitle(section.title)}
-            </div>
-          ) : null
-        }
+        heading={heading}
       >
-        <div className="rank-higher-inner-content flexible-cta-content">
-          <div className="rank-higher-content rank-block">
-            {renderRichText(section.body)}
+        {hasRichText(section.body) && (
+          <div className="rank-higher-inner-content flexible-cta-content">
+            <div className="rank-higher-content rank-block">
+              {renderRichText(section.body)}
+            </div>
           </div>
-        </div>
+        )}
       </SectionHeadingLayout>
-      {section.buttonText && (
+      {hasButton && (
         <div className="main-btn-all more-news-btn">
           <a className="awesome-btn grey-border" href={section.buttonUrl || '/contact'}>
             <span className="btn-text">{section.buttonText}</span>
@@ -377,18 +478,21 @@ const CtaSection = ({ section }) => (
       )}
     </div>
   </SectionShell>
-);
+  );
+};
 
 const IconListSection = ({ section }) => {
   const items = Array.isArray(section.iconItems) ? section.iconItems.filter(Boolean) : [];
   const isTwoColumn = section.iconListLayout === 'two_column';
   const isListLeft = section.iconListPosition === 'left';
+  const headingPosition = getHeadingPosition(section);
+  const isSideHeading = isTwoColumn && headingPosition !== 'top';
   const listClassName = classNames(
     'flexible-icon-list-panel',
     section.iconListBoxed !== false && 'white-box',
   );
   const heading = renderSectionHeading(section, {
-    body: isTwoColumn ? '' : section.body,
+    body: isTwoColumn && !isSideHeading ? '' : section.body,
   });
 
   if (!items.length && !hasRichText(section.body) && !heading) return null;
@@ -406,46 +510,51 @@ const IconListSection = ({ section }) => {
           ))}
         </ul>
       )}
+      {renderRichText(section.iconListBottomContent, 'flexible-icon-list-bottom')}
     </div>
   );
 
-  const bodyPanel = hasRichText(section.body) ? (
+  const bodyPanel = hasRichText(section.body) && !isSideHeading ? (
     <div className="flexible-icon-list-body">
       {renderRichText(section.body, 'disp-blk disc')}
     </div>
   ) : null;
+  const contentPanel = isTwoColumn && !isSideHeading ? (
+    <div
+      className={classNames(
+        'flexible-icon-list-grid',
+        isListLeft && 'flexible-icon-list-grid-reverse',
+      )}
+    >
+      {isListLeft && listPanel}
+      {bodyPanel}
+      {!isListLeft && listPanel}
+    </div>
+  ) : (
+    listPanel
+  );
 
   return (
     <SectionShell section={section} baseClass="flexible-icon-list-section">
-      {heading}
-      {isTwoColumn ? (
-        <div
-          className={classNames(
-            'flexible-icon-list-grid',
-            isListLeft && 'flexible-icon-list-grid-reverse',
-          )}
-        >
-          {isListLeft && listPanel}
-          {bodyPanel}
-          {!isListLeft && listPanel}
-        </div>
-      ) : (
-        listPanel
-      )}
+      <SectionHeadingLayout section={section} heading={heading}>
+        {contentPanel}
+      </SectionHeadingLayout>
     </SectionShell>
   );
 };
 
-const RawHtmlSection = ({ section }) => (
-  <SectionShell section={section} baseClass="flexible-raw-html">
-    {hasRichText(section.rawHtml) && (
+const RawHtmlSection = ({ section }) => {
+  if (!hasRichText(section.rawHtml)) return null;
+
+  return (
+    <SectionShell section={section} baseClass="flexible-raw-html">
       <div
         className="flexible-raw-html-content"
         dangerouslySetInnerHTML={{ __html: section.rawHtml }}
       />
-    )}
-  </SectionShell>
-);
+    </SectionShell>
+  );
+};
 
 const renderSection = (section) => {
   switch (section.type) {
@@ -469,11 +578,14 @@ const renderSection = (section) => {
 
 const FlexiblePageRenderer = ({ data }) => (
   <div className={classNames('flexible-page', sanitizeClassNames(data?.pageClass))}>
-    {(data?.sections || []).map((section) => (
-      <div className="flexible-section-wrap" key={section.id}>
-        {renderSection(section)}
-      </div>
-    ))}
+    {(data?.sections || []).map((section) => {
+      const renderedSection = renderSection(section);
+      return renderedSection ? (
+        <div className="flexible-section-wrap" key={section.id}>
+          {renderedSection}
+        </div>
+      ) : null;
+    })}
   </div>
 );
 

@@ -37,6 +37,14 @@ const errorHandler = (err, req, res, next) => {
     });
   }
 
+  if (err.message && err.message.includes("max_allowed_packet")) {
+    return res.status(413).json({
+      error: "Payload Too Large",
+      message:
+        "Page content is bigger than MySQL max_allowed_packet. Increase max_allowed_packet or remove embedded/base64 images from the page content.",
+    });
+  }
+
   // JWT errors (401)
   if (err.name === 'JsonWebTokenError') {
     return res.status(401).json({

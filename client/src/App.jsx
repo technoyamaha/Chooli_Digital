@@ -111,7 +111,7 @@ function App() {
               <Route path="/paid-ads" element={<PPCPage />} />
               <Route path="/pay-per-click" element={<PPCPage />} />
               <Route path="/ppc-advertising" element={<PPCPage />} />
-              <Route path="/local-seo" element={<LocalSEO />} />
+              {/* <Route path="/local-seo" element={<LocalSEO />} /> */}
               <Route path="/web-dev" element={<ServiceDetail />} />
               <Route path="/about-us" element={<About />} />
               <Route path="/contact" element={<Contact />} />

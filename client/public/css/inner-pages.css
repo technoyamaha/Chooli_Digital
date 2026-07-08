@@ -213,6 +213,218 @@ section.bussiness-block.define_float.seo-service-section + section.bussiness-blo
 .header-nav-col nav.navbar #navbarNav li.nav-item a.nav-link.service-toggle { position: relative; padding-right: 25px; }
 .header-nav-col nav.navbar #navbarNav li.nav-item a.nav-link.service-toggle:hover span.menu-arrow { border-color:#F07027; }
 
+.what-is-local-seo-section .business-inner-grid.ppc-inner-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+.what-is-local-seo-section .business-inner-grid.ppc-inner-grid .left-img-col-td {
+    order: 2;
+}
+.what-is-local-seo-section .business-inner-grid.ppc-inner-grid .heading-wrapper {
+    margin-bottom: 0;
+}
+.what-is-local-seo-section .business-inner-grid.ppc-inner-grid .disp-blk.disc {
+    gap: 30px;
+}
+.main-seo-leads-section .ryt-content-td .heading-wrapper {
+    margin-bottom: 0 !important;
+}
+.what-is-local-seo-section .ryt-content-td .disp-blk .white-box {
+    border: 1px solid #F070274D;
+    padding: 24px;
+    border-radius: 30px;
+}
+.flexsible-page-main .disp-blk p, .flexsible-page-main .disp-blk span {
+    font-style: normal;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 32px;
+    color: rgba(89, 88, 93, 0.9);
+}
+.local-seo-services-cards .why-choose-ppc-box.white-box.flexible-card {
+    padding: 40px 40px 40px 72px;
+}
+.local-seo-services-cards .flexible-card-has-numbers {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 63px 40px;
+}
+.local-seo-services-cards .flexible-card-has-numbers .circle-number {
+    top: -48px;
+    left: -24px;
+}
+.local-seo-services-cards .why-choose-ppc-box.white-box.flexible-card:last-child {
+    width: 100% !important;
+    grid-column: -1 / 1;
+}
+.why-seo-local-matters .ppc-inner-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+.why-seo-local-matters .ppc-inner-grid .flexible-checklist-column, .why-seo-local-matters .ppc-inner-grid .flexible-checklist-box.white-box, .why-seo-local-matters .ppc-inner-grid .left-img-col-td.image-wrapper {
+    width: 100%;
+}
+.why-seo-local-matters .ppc-inner-grid .flexible-checklist-box.white-box, .why-choose-chooli-section .flexible-checklist-box.white-box {
+    gap: 30px;
+    border: 1px solid rgba(240, 112, 39, 0.35);
+}
+.why-seo-local-matters .ppc-inner-grid .left-img-col-td.image-wrapper {
+    border-radius: 0;
+    gap: 40px;
+}
+.why-seo-local-matters .ppc-inner-grid .left-img-col-td.image-wrapper img {
+    border-radius: 20px;
+}
+.why-seo-local-matters .ppc-inner-grid .heading-wrapper {
+    margin-bottom: 0;
+}
+.why-seo-local-matters .ppc-inner-grid ul.seo-benefits-list, .local-seo-built-cards .why-choose-ppc-box.white-box.flexible-card ul.seo-benefits-list {
+    gap: 10px;
+}
+.flexible-text-media .business-inner-grid .flexible-checklist-box .seo-benefits-list li, .local-seo-built-cards .why-choose-ppc-box.white-box.flexible-card ul.seo-benefits-list li {
+    margin-bottom: 0;
+}
+.why-choose-chooli-section .business-inner-grid.ppc-inner-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+.why-choose-chooli-section .business-inner-grid.ppc-inner-grid .flexible-checklist-column, .why-choose-chooli-section .business-inner-grid.ppc-inner-grid .flexible-checklist-box.white-box {
+    width: 100%;
+}
+.what-is-local-seo-section .business-inner-grid.ppc-inner-grid .disp-blk {
+    gap: 30px;
+}
+.main-seo-leads-section .ryt-content-td {
+    gap: 30px;
+}
+.main-seo-leads-section .ryt-content-td .disp-blk {
+    gap: 30px;
+}
+.what-is-local-seo-section .business-inner-grid.ppc-inner-grid .ryt-content-td {
+    gap: 30px;
+}
+.what-is-local-seo-section .business-inner-grid.ppc-inner-grid .ryt-content-td .disp-blk {
+    gap: 30px;
+}
+.local-seo-built-cards .flexsible-page-main .flexible-card-bottom-content {
+    max-width: 920px;
+}
+.local-seo-built-cards .flexsible-page-main  .disp-blk {
+    max-width: 920px;
+}
+.what-is-local-seo-section .business-inner-grid.ppc-inner-grid .disp-blk {
+    gap: 30px;
+}
+.local-seo-services-cards .why-choose-ppc-box.white-box.flexible-card .disp-blk {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.local-seo-services-cards .why-choose-ppc-box.white-box.flexible-card ul.seo-benefits-list {
+    gap: 10px;
+}
+.local-seo-services-cards .why-choose-ppc-box.white-box.flexible-card ul.seo-benefits-list li {
+    margin-bottom: 0;
+}
+.local-seo-services-cards .why-choose-ppc-box.white-box.flexible-card h4 {
+    line-height: 34px;
+    color: #000;
+    margin-bottom: 0;
+}
+
+
+.local-seo-built-cards .flexible-card-bottom-content {
+    max-width: 920px;
+}
+.local-seo-built-cards .disp-blk {
+    max-width: 920px;
+}
+.local-seo-built-cards .flexible-card-layout-boxed .flexible-card h4 {
+    color: #000;
+    margin-bottom: 0;
+    line-height: 34px;
+}
+.local-seo-built-cards .heading-wrapper {
+    margin-bottom: 40px;
+}
+.local-seo-built-cards .flexible-card-grid.flexible-card-columns-auto.flexible-card-count-2 {
+    gap: 40px;
+}
+.why-seo-local-matters .ppc-inner-grid .left-img-col-td.image-wrapper .disp-blk {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.local-seo-faq-sec .bottom-blog-form.faq-section {
+    max-width: 990px;
+    margin: 0 auto;
+}
+.local-seo-faq-sec {
+    background: linear-gradient(180deg, #F1F1F1 0%, rgba(255, 255, 255, 0) 100%);
+}
+.ready-to-improve-sec .flexible-heading-layout.flexible-heading-left {
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+}
+.ready-to-improve-sec .rank-higher-content .disp-blk {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.ready-to-improve-sec .rank-higher-content .disp-blk span.disc {
+    color: #fff;
+}
+.ready-to-improve-sec .rank-higher-inner-content.flexible-cta-content {
+    grid-template-columns: 1fr;
+}
+.why-choose-chooli-section .disp-blk {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-width: 920px;
+}
+.google-adds-services-cards .flexible-card {
+    border: 1px solid #F070274D;
+}
+.google-adds-services-cards .why-choose-ppc-box.white-box.flexible-card {
+    width: fit-content !important;
+    grid-column: unset !important;
+}
+.google-add-faq-sec {
+    background: #fff;
+}
+.local-seo-works-website .disp-blk {
+display: flex;
+flex-direction: column;
+gap: 20px;
+}
+.meta-ads-built-section.flexible-text-media .business-inner-grid .flexible-checklist-column {
+    width: 100%;
+}
+.what-is-local-seo-section .business-inner-grid.ppc-inner-grid .disp-blk.disc {
+    gap: 20px;
+    display: flex;
+    flex-direction: column;
+}
+.our-meta-ads-management-section .why-choose-ppc-box.white-box.flexible-card:last-child {
+    grid-column: -1 / 1 !important;
+}
+
+.local-seo-works-website .flexible-heading-layout.flexible-heading-left {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+.marketing-strategy-built-section .business-inner-grid.ppc-inner-grid .flexible-checklist-column {
+    order: 2;
+}
+
+.static-list-remove .flexible-checklist-box-bottom ul.seo-benefits-list {
+    display: flex !important;
+    gap: 10px;
+}
+.static-list-remove .flexible-checklist-box.white-box ul.seo-benefits-list {
+    display: none;
+}
+
 
 
 
@@ -250,6 +462,18 @@ section.bussiness-block.define_float.seo-service-section + section.bussiness-blo
         .seo-high-quality-grid {
     gap: 40px;
 }
+.flexsible-page-main .disp-blk p, .flexsible-page-main .disp-blk span {
+        font-size: 18px !important;
+        line-height: 28px !important;
+}
+.main-seo-leads-section .business-inner-grid.ppc-inner-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+.seo-benefits-list li {
+        font-size: 18px !important;
+        line-height: 28px !important;
+    }
 }
 
 @media (max-width:991px){
@@ -329,6 +553,80 @@ section.bussiness-block.define_float.seo-service-section + section.bussiness-blo
 .faq-section .faq-card-box .faq-btn { font-size: 24px; padding: 20px 30px; }
 .faq-section .faq-outer-wrapper .faq-card-box .card-body { font-size: 18px; line-height: 30px; padding: 20px 30px; }
 .banner-mina-img img {object-fit: cover;object-position: bottom;}
+.main-seo-leads-section .business-inner-grid.ppc-inner-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+.what-is-local-seo-section .business-inner-grid.ppc-inner-grid {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+}
+.local-seo-built-cards .heading-wrapper {
+    margin-bottom: 30px;
+}
+.local-seo-built-cards  .why-choose-ppc-box.white-box.flexible-card {
+    border: 1px solid #F070274D;
+}
+.local-seo-built-cards .flexible-card-bottom-content {
+    margin-top: 20px;
+}
+.local-seo-services-cards .flexible-card-has-numbers {
+    grid-template-columns: repeat(1, 1fr) !important;
+    gap: 40px 40px;
+}
+.local-seo-services-cards .flexible-card-has-numbers .circle-number {
+    top: -25px;
+    left: -15px;
+}
+.local-seo-services-cards .why-choose-ppc-box.white-box.flexible-card {
+    padding: 40px 40px 40px 60px;
+}
+.why-seo-local-matters .ppc-inner-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+.why-choose-chooli-section .business-inner-grid.ppc-inner-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+.local-seo-built-cards .why-choose-ppc-box-wrapper.flexible-card-grid.flexible-card-layout-boxed {
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+ 
+.ready-to-improve-sec .flexible-heading-layout.flexible-heading-left {
+    grid-template-columns: 1fr;
+    gap: 30px;
+}
+.ready-to-improve-sec .rank-higher-wrapper {
+    padding: 40px 20px;
+    border-radius: 40px;
+}
+.ready-to-improve-sec {
+    padding: 0;
+} 
+ .local-seo-works-website .flexible-heading-layout.flexible-heading-left {
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+.faq-section .faq-outer-wrapper .faq-card-box .card-body {
+    font-size: 18px !important;
+    line-height: 30px !important;
+    padding: 20px 30px !important;
+}
+.faq-section .faq-card-box .faq-btn {
+    font-size: 24px !important;
+    padding: 20px 30px !important;
+}
+.main-seo-leads-section .ryt-content-td .disp-blk {
+    gap: 20px;
+}
+.ready-to-improve-sec {
+    padding: 0 !important;
+}
+.faq-section .faq-outer-wrapper .faq-card-box {
+    margin-bottom: 20px;
+}
 }
 
 @media (max-width:575px){
@@ -357,6 +655,47 @@ section.bussiness-block.define_float.seo-service-section + section.bussiness-blo
     .faq-section .faq-outer-wrapper .faq-card-box .card-body { font-size: 18px; padding: 16px 20px; }
     .ppc-campaigns-offer-right { grid-template-columns: 1fr; gap: 20px; }
     span.faq-arrow-icon svg { width: 25px; height: 25px; }
+    .flexsible-page-main .disp-blk p, .flexsible-page-main .disp-blk span {
+        font-size: 16px !important;
+        line-height: 26px !important;
+}
+.flexsible-page-main .sub-h2 h2 span, .flexsible-page-main .sub-h2 h2 {
+    font-size: 28px !important;
+    line-height: 34px;
+}
+.flexsible-page-main .flexible-card {
+    padding: 20px;
+}
+.flexsible-page-main ul.seo-benefits-list li span {
+    font-size: 16px !important;
+}
+.local-seo-services-cards .why-choose-ppc-box.white-box.flexible-card {
+    padding: 20px 20px 20px 40px;
+}
+.seo-benefits-list li {
+        font-size: 16px !important;
+        line-height: 26px !important;
+    }
+    .faq-section .faq-outer-wrapper .faq-card-box .card-body {
+    font-size: 18px !important;
+    padding: 16px 20px !important;
+}
+.faq-section .faq-card-box .faq-btn {
+    font-size: 20px !important;
+    padding: 16px 20px !important;
+    line-height: 28px !important;
+    text-align: left;
+}
+.local-seo-services-cards .flexible-card-has-numbers .circle-number {
+    top: -25px;
+    left: -15px;
+    width: 60px;
+    height: 60px;
+}
+  .main-btn-all .awesome-btn span.btn-text {
+        width: auto !important;
+    }
+
 }
 @media (max-width:480px){
     .about-banner-content h1 { font-size: 36px; line-height: 44px; }
@@ -368,7 +707,11 @@ section.bussiness-block.define_float.seo-service-section + section.bussiness-blo
 .faq-section .faq-outer-wrapper .faq-card-box { border-radius: 15px; margin-bottom: 15px; }
 .faq-section .faq-card-box .faq-btn { padding: 15px; line-height: 26px; }
 .faq-section .faq-outer-wrapper .faq-card-box .card-body { font-size: 16px; line-height: 26px; padding: 15px; }
-
+.faq-section .faq-outer-wrapper .faq-card-box .card-body {
+        font-size: 16px !important;
+        line-height: 26px !important;
+        padding: 15px !important;
+    }
 }
 
 @media (max-width:370px){
@@ -377,3 +720,14 @@ section.bussiness-block.define_float.seo-service-section + section.bussiness-blo
 .ppc-workflow:before { height: calc(100% - 160px); }
 
 }
+
+
+
+
+
+
+ 
+
+ 
+
+

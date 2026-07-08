@@ -15,3 +15,16 @@
     font-size: 26px;
     line-height: 34px;
 }
+
+@media (max-width: 767px) {
+    .circleNumbercount {
+        width: 70px;
+        height: 70px;
+        border-width: 12px;
+    }
+
+    .circleNumbercount h3 {
+        font-size: 18px;
+        line-height: 24px;
+    }
+}

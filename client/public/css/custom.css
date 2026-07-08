@@ -1282,11 +1282,22 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     margin-bottom: 24px;
     text-align: left !important;
 }
+.flexible-text-media .business-inner-grid .image-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
 .flexible-page .business-inner-grid.reverse-grid {
     flex-direction: row-reverse;
 }
 .flexible-page .business-inner-grid .ryt-content-td:only-child {
     width: 100%;
+}
+.flexible-text-media .business-inner-grid .flexible-checklist-column {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    width: calc(50% - 30px);
 }
 .flexible-text-media .business-inner-grid .flexible-checklist-box {
     display: flex;
@@ -1297,6 +1308,9 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     border-radius: 18px;
     background: #fff;
 }
+.flexible-text-media .business-inner-grid .flexible-checklist-column .flexible-checklist-box {
+    width: 100%;
+}
 .flexible-text-media .business-inner-grid .flexible-checklist-box-title {
     margin-bottom: 0;
 }
@@ -1304,6 +1318,9 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     margin-bottom: 0;
 }
 .flexible-text-media .business-inner-grid .flexible-checklist-box .seo-benefits-list {
+    margin-bottom: 0;
+}
+.flexible-text-media .business-inner-grid .flexible-checklist-box-bottom > *:last-child {
     margin-bottom: 0;
 }
 .flexible-page .seo-benefits-list {
@@ -1324,6 +1341,9 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
 .flexible-icon-list-panel {
     width: calc(50% - 30px);
 }
+.flexible-heading-layout .flexible-content-column > .flexible-icon-list-panel {
+    width: 100%;
+}
 .flexible-icon-list-panel {
     display: flex;
     flex-direction: column;
@@ -1340,17 +1360,40 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
 .flexible-icon-list-panel .seo-benefits-list {
     margin-bottom: 0;
 }
+.flexible-icon-list-bottom > *:last-child {
+    margin-bottom: 0;
+}
 .flexible-icon-list-section > .container > .flexible-icon-list-panel {
     width: 100%;
 }
 .flexible-card-grid {
     align-items: stretch;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 50px;
+}
+.flexible-card-grid.flexible-card-columns-auto.flexible-card-count-1 {
+    grid-template-columns: minmax(0, 1fr);
+}
+.flexible-card-grid.flexible-card-columns-auto.flexible-card-count-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.flexible-card-grid.flexible-card-columns-auto.flexible-card-count-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.flexible-card-grid.flexible-card-columns-one {
+    grid-template-columns: 1fr;
+}
+.flexible-card-grid.flexible-card-columns-three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 .flexible-card {
     display: flex;
     flex-direction: column;
     gap: 16px;
     min-height: 100%;
+    height: 100%;
+    position: relative;
 }
 .flexible-card h4 {
     margin-bottom: 0;
@@ -1363,6 +1406,69 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     max-height: 260px;
     border-radius: 12px;
     object-fit: cover;
+}
+.flexible-card-layout-boxed .flexible-card {
+    border: 1px solid rgba(240, 112, 39, 0.35);
+    border-radius: 18px;
+    box-shadow: none;
+}
+.flexible-card-layout-service_grid {
+    gap: 60px 40px;
+}
+.flexible-card-layout-service_grid.flexible-card-columns-auto.flexible-card-count-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.flexible-card-layout-service_grid .flexible-card {
+    border-radius: 14px;
+    padding: 40px 56px;
+    box-shadow: none;
+}
+.flexible-card-layout-service_grid.flexible-card-has-numbers .flexible-card {
+    padding-top: 44px;
+}
+.flexible-card-layout-boxed .flexible-card ul,
+.flexible-card-layout-service_grid .flexible-card ul {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 0;
+}
+.flexible-card-layout-boxed .flexible-card ul li,
+.flexible-card-layout-service_grid .flexible-card ul li {
+    position: relative;
+    padding-left: 35px;
+}
+.flexible-card-layout-boxed .flexible-card ul li:before,
+.flexible-card-layout-service_grid .flexible-card ul li:before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 5px;
+    width: 24px;
+    height: 24px;
+    background-color: #31A347;
+    border-radius: 50%;
+    background-image: url("data:image/svg+xml,%3Csvg width='24' height='24' viewBox='0 0 24 24' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M7.47656 12.0468L10.3325 14.9027C10.3749 14.9451 10.4324 14.9689 10.4923 14.9689C10.5523 14.9689 10.6098 14.9451 10.6522 14.9027L16.5239 9.03101' stroke='white' stroke-width='1.2'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+}
+.flexible-card-bottom-content {
+    max-width: 780px;
+    margin: 40px auto 0;
+    text-align: center;
+}
+.flexible-card-bottom-content > *:last-child {
+    margin-bottom: 0;
+}
+.flexible-card-has-numbers .circle-number {
+    display: flex;
+    position: absolute;
+    top: -25px;
+    left: -8px;
+    z-index: 2;
+}
+.flexible-card-has-numbers .circle-number h3 {
+    margin: 0;
 }
 .flexible-tabs .seo-service-tab-inner-box-wrapper {
     align-items: center;
@@ -1607,10 +1713,15 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     .bussiness-block { padding: 80px 0; }
     .business-inner-grid { gap: 40px; }
     .business-inner-grid .left-img-col-td, .business-inner-grid .ryt-content-td { width: calc(50% - 20px); }
+    .flexible-text-media .business-inner-grid .flexible-checklist-column { width: calc(50% - 20px); }
     .flexible-text-media .business-inner-grid .flexible-checklist-box { width: calc(50% - 20px); padding: 36px; }
+    .flexible-text-media .business-inner-grid .flexible-checklist-column .flexible-checklist-box { width: 100%; }
     .flexible-icon-list-grid { gap: 40px; }
     .flexible-icon-list-body, .flexible-icon-list-panel { width: calc(50% - 20px); }
     .flexible-icon-list-panel.white-box { padding: 36px; }
+    .flexible-card-grid.flexible-card-columns-auto.flexible-card-count-3,
+    .flexible-card-grid.flexible-card-columns-three { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .flexible-card-layout-service_grid .flexible-card { padding: 36px; }
    h2.sub-h2, .sub-h2 h2 { font-size: 40px; line-height: 50px; }
     p.disc, .disc, .lets-start-blk-content .ryt-col .disp-blk p { font-size: 18px!important; line-height: 28px!important; }
     .main-btn-all .awesome-btn { padding: 5px 5px 5px 22px; }
@@ -1824,7 +1935,15 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     .flexible-icon-list-grid { gap: 30px; }
     .flexible-icon-list-body, .flexible-icon-list-panel { width: 100%; }
     .flexible-icon-list-panel.white-box { padding: 28px; border-radius: 14px; }
-    .flexible-text-media .business-inner-grid .flexible-checklist-box { width: 100%; padding: 28px; border-radius: 14px; }
+    .flexible-text-media .business-inner-grid .flexible-checklist-column,
+    .flexible-text-media .business-inner-grid .flexible-checklist-box { width: 100%; }
+    .flexible-text-media .business-inner-grid .flexible-checklist-box { padding: 28px; border-radius: 14px; }
+    .flexible-card-grid,
+    .flexible-card-grid.flexible-card-columns-auto,
+    .flexible-card-grid.flexible-card-columns-auto.flexible-card-count-2,
+    .flexible-card-grid.flexible-card-columns-auto.flexible-card-count-3,
+    .flexible-card-grid.flexible-card-columns-three { grid-template-columns: 1fr; gap: 30px; }
+    .flexible-card-layout-service_grid .flexible-card { padding: 28px; }
     .contact-strip-blk-grid { padding: 20px 15px; flex-direction: column; gap: 15px; }
     .contact-strip-blk-grid .devider { display: none; }
     .contact-strip-blk-grid .left-content { width: 100%; }
