@@ -5,6 +5,7 @@ const { Op } = require("sequelize");
 
 const ALLOWED_TEMPLATES = ["normal", "service"];
 const ALLOWED_PAGE_TYPES = ["none", "parent", "child"];
+const EMBEDDED_IMAGE_REGEX = /data:image\/[a-zA-Z0-9.+-]+;base64,/;
 
 // Helper
 const normalizePagePriorities = async (transaction) => {
@@ -450,6 +451,14 @@ const updatePage = async (req, res, next) => {
     }
 
     if (content !== undefined && content !== page.content) {
+      if (EMBEDDED_IMAGE_REGEX.test(content)) {
+        return res.status(413).json({
+          error: "Payload Too Large",
+          message:
+            "Page content contains an embedded/base64 image. Upload the image through Media/Upload and use the uploaded image URL instead.",
+        });
+      }
+
       updateData.content = content;
       fieldsToUpdate.push("content");
     }

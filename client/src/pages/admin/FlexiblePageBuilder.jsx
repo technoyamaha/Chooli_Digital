@@ -24,7 +24,7 @@ const SECTION_TYPES = [
   { value: 'tabs', label: 'Tabs' },
   { value: 'faq', label: 'FAQ' },
   { value: 'cta', label: 'CTA' },
-  // { value: 'icon_list', label: 'Icon List' },
+  { value: 'icon_list', label: 'Icon List' },
   // { value: 'raw_html', label: 'Raw HTML' },
 ];
 
@@ -39,10 +39,26 @@ const HEADING_POSITIONS = [
   { value: 'right', label: 'Right' },
 ];
 
+const CARD_LAYOUTS = [
+  { value: 'grid', label: 'Simple Grid' },
+  { value: 'boxed', label: 'Bordered Boxes' },
+  { value: 'service_grid', label: 'Service Cards' },
+];
+
+const CARD_COLUMNS = [
+  { value: 'auto', label: 'Auto (Max 3)' },
+  { value: 'two', label: 'Two Columns' },
+  { value: 'three', label: 'Three Columns' },
+  { value: 'one', label: 'One Column' },
+];
+
 const createDefaultSection = (type) => {
   const section = createFlexibleSection(type);
 
   if (type === 'cards') {
+    section.cardLayout = 'grid';
+    section.cardColumns = 'auto';
+    section.cardNumbering = false;
     section.cards = [createFlexibleCard(), createFlexibleCard(), createFlexibleCard()];
   }
 
@@ -554,6 +570,9 @@ const SectionEditor = ({
               </option>
             ))}
           </select>
+          <small className={styles.hint}>
+            For Text / Image sections, Left and Right place the title on that visual side.
+          </small>
         </div>
         <div className={styles.field}>
           <label>Section CSS Class</label>
@@ -588,6 +607,9 @@ const SectionEditor = ({
                 <option value="right">Image Right</option>
                 <option value="none">No Image</option>
               </select>
+              <small className={styles.hint}>
+                Image Right shows the text column first and the image column second.
+              </small>
             </div>
             <div className={styles.field}>
               <label>Button Text</label>
@@ -629,17 +651,30 @@ const SectionEditor = ({
             </label>
           </div>
           {section.contentBoxEnabled && (
-            <div className={styles.field}>
-              <label>White Box Title</label>
-              <FlexibleHtmlEditor
-                value={section.contentBoxTitle || ''}
-                onChange={(value) => onUpdate({ contentBoxTitle: value })}
-                minHeight={280}
-              />
-              <small className={styles.hint}>
-                Used above the checklist when Image Position is set to No Image.
-              </small>
-            </div>
+            <>
+              <div className={styles.field}>
+                <label>White Box Title</label>
+                <FlexibleHtmlEditor
+                  value={section.contentBoxTitle || ''}
+                  onChange={(value) => onUpdate({ contentBoxTitle: value })}
+                  minHeight={220}
+                />
+                <small className={styles.hint}>
+                  Used above the checklist. With an image, the body text stays beside the image.
+                </small>
+              </div>
+              <div className={styles.field}>
+                <label>Checklist Bottom Content</label>
+                <FlexibleHtmlEditor
+                  value={section.contentBoxBottomContent || ''}
+                  onChange={(value) => onUpdate({ contentBoxBottomContent: value })}
+                  minHeight={220}
+                />
+                <small className={styles.hint}>
+                  Used below the checklist items inside the white box.
+                </small>
+              </div>
+            </>
           )}
           {section.imagePosition !== 'none' && (
             <ImageField
@@ -654,15 +689,61 @@ const SectionEditor = ({
       )}
 
       {section.type === 'cards' && (
-        <RepeaterEditor
-          label="Card"
-          collectionKey="cards"
-          items={section.cards || []}
-          sectionIndex={sectionIndex}
-          onAddItem={onAddItem}
-          onDeleteItem={onDeleteItem}
-          onUpdateItem={onUpdateItem}
-        />
+        <>
+          <div className={styles.grid}>
+            <div className={styles.field}>
+              <label>Card Layout</label>
+              <select
+                value={section.cardLayout || 'grid'}
+                onChange={(event) => onUpdate({ cardLayout: event.target.value })}
+              >
+                {CARD_LAYOUTS.map((layout) => (
+                  <option key={layout.value} value={layout.value}>
+                    {layout.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className={styles.field}>
+              <label>Card Columns</label>
+              <select
+                value={section.cardColumns || 'auto'}
+                onChange={(event) => onUpdate({ cardColumns: event.target.value })}
+              >
+                {CARD_COLUMNS.map((column) => (
+                  <option key={column.value} value={column.value}>
+                    {column.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <label className={styles.checkboxField}>
+              <input
+                type="checkbox"
+                checked={Boolean(section.cardNumbering)}
+                onChange={(event) => onUpdate({ cardNumbering: event.target.checked })}
+              />
+              Show number badges
+            </label>
+          </div>
+          <RepeaterEditor
+            label="Card"
+            collectionKey="cards"
+            items={section.cards || []}
+            sectionIndex={sectionIndex}
+            onAddItem={onAddItem}
+            onDeleteItem={onDeleteItem}
+            onUpdateItem={onUpdateItem}
+          />
+          <div className={styles.field}>
+            <label>Bottom Content</label>
+            <FlexibleHtmlEditor
+              value={section.cardBottomContent || ''}
+              onChange={(value) => onUpdate({ cardBottomContent: value })}
+              minHeight={220}
+            />
+          </div>
+        </>
       )}
 
       {section.type === 'tabs' && (
@@ -761,6 +842,17 @@ const SectionEditor = ({
               }
               placeholder={'One item per line'}
             />
+          </div>
+          <div className={styles.field}>
+            <label>List Bottom Content</label>
+            <FlexibleHtmlEditor
+              value={section.iconListBottomContent || ''}
+              onChange={(value) => onUpdate({ iconListBottomContent: value })}
+              minHeight={220}
+            />
+            <small className={styles.hint}>
+              Used below the icon list inside the list panel.
+            </small>
           </div>
         </>
       )}
