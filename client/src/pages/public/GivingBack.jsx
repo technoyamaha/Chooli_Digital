@@ -143,7 +143,7 @@ const GivingBack = () => {
       </section>
 
       {/* Section 5 - CTA */}
-      <section className="bussiness-block define_float rank-higher-section">
+      <section className="bussiness-block define_float rank-higher-section ready-to-work-sec giving-back-bottom-joinus-sec">
         <div className="container">
           <div className="rank-higher-wrapper">
             <div className="rank-higher-inner-content">
