@@ -2009,6 +2009,10 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     .form-content-left .call-btn { gap: 15px; }
     .seo-services-nav .seo-service-nav-tabs .nav-link { padding:15px !important; font-size: 16px!important; }
     section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-section.bg-grey.web-dev-icon { margin-bottom: 60px; }
+    .ryt-content .contact-btn span.btn-icon svg {
+    width: 27px;
+    height: 27px;
+}
 }
 
 @media (max-width:575px){
@@ -2065,6 +2069,9 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     section.content-inner-1 .sub-h2, section.bussiness-block.seo-service-section .heading-wrapper , .web-developement-digital-section .heading-wrapper.text-center  { margin-bottom: 30px; }
     section.bussiness-block.ppc-strategy-section.why-choose-ppc-section.web-development-services-section, .why-choose-ppc-box-wrapper.web-development-services-box-wrapper,
     .what-we-do-actully-section .what-we-do-inner { grid-template-columns:1fr; }
+    section.content-inner-1 .counter-reset .counter-increment {
+    height: 100%;
+}
 }
 
 @media (max-width:480px){
@@ -2078,7 +2085,7 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     h2.sub-h2, .sub-h2 h2 { font-size: 28px; line-height: 34px; }
     .contact-strip-blk-grid .left-content h4 { font-size: 22px; line-height: 26px; }
     .contact-strip-blk-grid .ryt-content .contact-btn { width: 100%; }
-    .contact-btn span.btn-text span.call-text { font-size: 16px; width: auto !important; word-break: break-all; }
+    .contact-btn span.btn-text span.call-text { font-size: 15.5px; width: auto !important; word-break: break-all; font-weight: 600;}
     .bottom-list-box .zigzag-wrapper .zig-card { border-radius: 20px 0 20px  0px; min-width: 300px; padding: 15px 20px; }
     section.content-inner-1 .icon-bx-wraper.style-6 .icon-box .icon-content .title, section.content-inner-1 .icon-bx-wraper.style-6 .icon-box .icon-content .title h2 { font-size: 20px; line-height: 26px; }
     .lets-start-blk .lets-start-blk-content { border-radius: 20px;}

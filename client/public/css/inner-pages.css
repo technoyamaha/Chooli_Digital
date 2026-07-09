@@ -496,7 +496,7 @@ section.faq-section-seo {
 
 @media (max-width:991px){
     .bussiness-block .botm-aset-col img { max-width: 350px; }
-    .seo-strategy-grid .white-box, .white-box { padding: 20px; }
+    .seo-strategy-grid .white-box, .white-box { padding: 20px !important; }
     .seo-service-tab-inner-box-wrapper { grid-template-columns: 1fr 250px !important; gap: 30px !important; }
     .seo-digital-wrapper { grid-template-columns: 1fr .5fr; gap: 20px; }
     .seo-digital-wrapper .seo-digital-left-box { order: 1; }
@@ -707,7 +707,7 @@ section.main-contact-page-sec .contact-wrapper  .form-main-ryt {
     padding: 0 !important;
 }
 .faq-section .faq-outer-wrapper .faq-card-box {
-    margin-bottom: 20px;
+    margin-bottom: 20px !important;
 }
 .our-paids-process-section .why-choose-ppc-box-wrapper {
     grid-template-columns: 1fr;
@@ -715,7 +715,9 @@ section.main-contact-page-sec .contact-wrapper  .form-main-ryt {
 section.web-dev-icon.built-for-louisville-sec {
     margin-bottom: 0 !important;
 }
-
+.call-btn a {
+    font-size: 16px;
+}
 }
 
 @media (max-width:575px){
@@ -786,6 +788,9 @@ section.web-dev-icon.built-for-louisville-sec {
     }
 .rank-higher-section {
     padding: 50px 0 0 !important;
+}
+.ready-to-improve-sec .rank-higher-wrapper {
+    border-radius: 20px;
 }
 }
 @media (max-width:480px){
