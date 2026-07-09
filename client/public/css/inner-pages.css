@@ -661,7 +661,22 @@ section.main-contact-page-sec .contact-wrapper  .form-main-ryt {
     left: -15px;
 }
 .local-seo-services-cards .why-choose-ppc-box.white-box.flexible-card {
-    padding: 40px 40px 40px 60px;
+    padding: 40px 40px 40px 60px !important;
+}
+.why-seo-local-matters .ppc-inner-grid .flexible-checklist-column {
+    gap: 0;
+}
+.ready-to-improve-sec .rank-higher-inner-content.flexible-cta-content {
+    margin-bottom: 30px;
+}
+.ready-to-improve-sec .flexible-heading-layout.flexible-heading-left {
+    gap: 0 !important;
+}
+.why-seo-local-matters .ppc-inner-grid .left-img-col-td.image-wrapper {
+    gap: 20px;
+}
+.why-seo-local-matters .ppc-inner-grid .flexible-checklist-box.white-box, .why-choose-chooli-section .flexible-checklist-box.white-box {
+    gap: 20px;
 }
 .why-seo-local-matters .ppc-inner-grid {
     grid-template-columns: 1fr;
@@ -689,7 +704,7 @@ section.main-contact-page-sec .contact-wrapper  .form-main-ryt {
 } 
  .local-seo-works-website .flexible-heading-layout.flexible-heading-left {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 0px;
 }
 .faq-section .faq-outer-wrapper .faq-card-box .card-body {
     font-size: 18px !important;
@@ -723,7 +738,7 @@ section.web-dev-icon.built-for-louisville-sec {
 @media (max-width:575px){
     .about-banner-content h1 { font-size: 44px; line-height: 54px; }
     .heading-wrapper { margin-bottom: 30px !important; }
-    .seo-benefits-list li { font-size: 16px; line-height: 26px; }
+    .seo-benefits-list li { font-size: 16px; line-height: 26px;}
     .seo-strategy-grid h4, .why-choose-ppc-box h4 { font-size: 22px; }
     .seo-comprehensive-section .heading-wrapper { margin-bottom: 30px; gap: 20px; }
     .rank-higher-wrapper { border-radius: 20px; }
@@ -752,7 +767,7 @@ section.web-dev-icon.built-for-louisville-sec {
 }
 .flexsible-page-main .sub-h2 h2 span, .flexsible-page-main .sub-h2 h2 {
     font-size: 28px !important;
-    line-height: 34px;
+    line-height: 34px !important;
 }
 .flexsible-page-main .flexible-card {
     padding: 20px;
@@ -761,11 +776,12 @@ section.web-dev-icon.built-for-louisville-sec {
     font-size: 16px !important;
 }
 .local-seo-services-cards .why-choose-ppc-box.white-box.flexible-card {
-    padding: 20px 20px 20px 40px;
+    padding: 20px 20px 20px 40px !important;
 }
 .seo-benefits-list li {
         font-size: 16px !important;
         line-height: 26px !important;
+        margin-bottom: 0 !important;
     }
     .faq-section .faq-outer-wrapper .faq-card-box .card-body {
     font-size: 18px !important;

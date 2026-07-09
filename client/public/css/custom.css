@@ -823,9 +823,9 @@ section.what-be-belive-section .disp-blk.disc {
 }
 
 
-.bottom-blog-form.faq-section .faq-outer-wrapper {
+/* .bottom-blog-form.faq-section .faq-outer-wrapper {
     max-width: 100%;
-}
+} */
 .faq-outer-wrapper .accordion .card-header.faq-head:has(+ .collapse.show),
 .bottom-blog-form.faq-section .faq-outer-wrapper .collapse.show {
     background: #F07027;
@@ -2013,6 +2013,32 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     width: 27px;
     height: 27px;
 }
+.new-grid-main .main-news-grid {
+    gap: 50px;
+}
+.latest-news-blk-inner .new-grid-main {
+    gap: 50px;
+}
+.latest-news-blk-inner {
+    gap: 50px;
+}
+.business-inner-grid .ryt-content-td .disp-blk {
+    gap: 12px;
+}
+.what-is-local-seo-section .business-inner-grid.ppc-inner-grid .heading-wrapper {
+    margin-bottom: 0 !important;
+}
+.what-is-local-seo-section .business-inner-grid.ppc-inner-grid .ryt-content-td .disp-blk {
+    gap: 15px;
+}
+.what-is-local-seo-section .business-inner-grid.ppc-inner-grid .ryt-content-td {
+    gap: 20px;
+}
+.main-seo-leads-section .ryt-content-td {
+    gap: 20px;
+}
+
+
 }
 
 @media (max-width:575px){
@@ -2094,7 +2120,6 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     .left-col-footer .top-col  .footer-disc p { font-size: 16px; line-height: 24px; }
     .footer-contact-details .contact-list p { font-size: 18px; }
     .float-btn { right: 15px; }
-    .latest-news-blk-inner { gap: 30px; }
     .footer-inner-btm-col .left-col-footer .footer-copyright-blok span, .footer-inner-btm-col .left-col-footer .footer-copyright-blok span:last-child { font-size: 16px; }
     .header-nav-col nav.navbar #navbarNav li.nav-item a { padding: 12px; }
     .header-nav-col nav.navbar #navbarNav ul { gap: 5px; padding: 10px 0; }
