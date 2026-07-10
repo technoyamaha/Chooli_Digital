@@ -99,6 +99,25 @@ const Services = () => {
     return field?.field_value || ''
   }
 
+  const hasValue = (value) => {
+    if (!value) return false
+    return String(value)
+      .replace(/<p><br><\/p>/g, '')
+      .replace(/<br\s*\/?>/g, '')
+      .replace(/&nbsp;/g, ' ')
+      .replace(/<[^>]*>/g, '')
+      .trim().length > 0
+  }
+
+  // Strips trailing empty <p><br></p> and <p></p> tags from rich text HTML
+  const cleanHtml = (value) => {
+    if (!value) return ''
+    return String(value)
+      .replace(/(<p>(\s|&nbsp;)*<br\s*\/?>(\s|&nbsp;)*<\/p>\s*)+$/gi, '')
+      .replace(/(<p>(\s|&nbsp;)*<\/p>\s*)+$/gi, '')
+      .trim()
+  }
+
   // Helper to parse points (newline separated)
   const parsePoints = (pointsString) => {
     if (!pointsString) return []
@@ -129,10 +148,6 @@ const Services = () => {
   const whyChooseSection = getSection('why_choose_section')
   const ctaSection = getSection('cta_section')
 const subTitle = getFieldValue(subHeadingSection, 'sub_title');
- 
-const hasContent =
-subTitle &&
-subTitle.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, '').trim() !== '';
   return (
     <>
       <SEO 
@@ -144,11 +159,13 @@ subTitle.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, '').trim() !== '';
       {/* SEO Service Section */}
       <section className="bussiness-block define_float seo-service-section ">
         <div className="container">
-          <div className="heading-wrapper text-center">
-            <div className="sub-h2" dangerouslySetInnerHTML={{ 
-              __html: getFieldValue(heroSection, 'service_title') || 'SEO Services in Louisville' 
-            }} />
-          </div>
+          {hasValue(getFieldValue(heroSection, 'service_title') || 'SEO Services in Louisville') && (
+            <div className="heading-wrapper text-center">
+              <div className="sub-h2" dangerouslySetInnerHTML={{ 
+                __html: getFieldValue(heroSection, 'service_title') || 'SEO Services in Louisville' 
+              }} />
+            </div>
+          )}
         </div>
         <div className="botm-aset-col">
           <img src="images/graphic-ast-ryt.webp" alt="img" />
@@ -162,20 +179,17 @@ subTitle.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, '').trim() !== '';
               />
             </div>
             <div className="ryt-content-td">
-                {
-                  hasContent && (
-                    <div
-                      className="sub-h2"
-                      dangerouslySetInnerHTML={{ __html: subTitle }}
-                    />
-                  )
-                }
-              {/* <div className="sub-h2" dangerouslySetInnerHTML={{ 
-                __html: getFieldValue(subHeadingSection, 'sub_title') || 'Expert SEO Marketing Services' 
-              }} /> */}
-              <div className="disp-blk disc" dangerouslySetInnerHTML={{ 
-                __html: getFieldValue(subHeadingSection, 'sub_description') || '<p>Our SEO services help your business grow.</p>' 
-              }} />
+              {hasValue(subTitle) && (
+                <div
+                  className="sub-h2"
+                  dangerouslySetInnerHTML={{ __html: cleanHtml(subTitle) }}
+                />
+              )}
+              {hasValue(getFieldValue(subHeadingSection, 'sub_description') || '<p>Our SEO services help your business grow.</p>') && (
+                <div className="disp-blk disc" dangerouslySetInnerHTML={{ 
+                  __html: cleanHtml(getFieldValue(subHeadingSection, 'sub_description') || '<p>Our SEO services help your business grow.</p>') 
+                }} />
+              )}
               {(getFieldValue(subHeadingSection, 'sub_button_text') || getFieldValue(subHeadingSection, 'sub_button_url')) && (
                 <div className="main-btn-all">
                   <a className="awesome-btn" href={getFieldValue(subHeadingSection, 'sub_button_url') || '/contact'}>
@@ -194,69 +208,65 @@ subTitle.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, '').trim() !== '';
       {/* SEO Strategy Section */}
       <section className="bussiness-block define_float seo-strategy-section bg-grey built-for-louisville-sec">
         <div className="container">
-          <div className="heading-wrapper text-center heading-container-sm">
-            <div className="sub-h2" dangerouslySetInnerHTML={{ 
-              __html: getFieldValue(strategySection, 'section_title') || 'How Our SEO Strategies Drive Results' 
-            }} />
-            <div className="disc" dangerouslySetInnerHTML={{ 
-              __html: getFieldValue(strategySection, 'section_description') || '' 
-            }} />
-          </div>
+          {(hasValue(getFieldValue(strategySection, 'section_title') || 'How Our SEO Strategies Drive Results') || hasValue(getFieldValue(strategySection, 'section_description'))) && (
+            <div className="heading-wrapper text-center heading-container-sm">
+              {hasValue(getFieldValue(strategySection, 'section_title') || 'How Our SEO Strategies Drive Results') && (
+                <div className="sub-h2" dangerouslySetInnerHTML={{ 
+                  __html: getFieldValue(strategySection, 'section_title') || 'How Our SEO Strategies Drive Results' 
+                }} />
+              )}
+              {hasValue(getFieldValue(strategySection, 'section_description')) && (
+                <div className="disc" dangerouslySetInnerHTML={{ 
+                  __html: cleanHtml(getFieldValue(strategySection, 'section_description')) 
+                }} />
+              )}
+            </div>
+          )}
         </div>
 
         <div className="container">
           <div className="business-inner-grid commitment-inner-grid seo-strategy-grid seo-high-quality-grid">
             <div className="left-content-td">
               <div className="disp-blk disc">
-                <h3 dangerouslySetInnerHTML={{ __html: getFieldValue(strategySection, 'left_title') || 'What is SEO?' }} />
-                <div dangerouslySetInnerHTML={{ 
-                  __html: getFieldValue(strategySection, 'left_description') || '' 
-                }} />
+                {hasValue(getFieldValue(strategySection, 'left_title') || 'What is SEO?') && (
+                  <h3 dangerouslySetInnerHTML={{ __html: getFieldValue(strategySection, 'left_title') || 'What is SEO?' }} />
+                )}
+                {hasValue(getFieldValue(strategySection, 'left_description')) && (
+                  <div dangerouslySetInnerHTML={{ 
+                    __html: cleanHtml(getFieldValue(strategySection, 'left_description')) 
+                  }} />
+                )}
               </div>
             </div>
-            <div className="ryt-content-td white-box">
+            <div className="ryt-content-td white-box test">
               <div className="disp-blk disc">
-                <h4 dangerouslySetInnerHTML={{ __html: getFieldValue(strategySection, 'benefits_title') || 'Benefits of SEO include:' }} />
+                {hasValue(getFieldValue(strategySection, 'benefits_title') || 'Benefits of SEO include:') && (
+                  <h4 dangerouslySetInnerHTML={{ __html: getFieldValue(strategySection, 'benefits_title') || 'Benefits of SEO include:' }} />
+                )}
                 <ul className="seo-benefits-list">
                   {strategySection?.fields
-  ?.filter(field => field.field_key.startsWith('benefit_'))
-  ?.sort((a, b) => {
-    const aNum = Number(a.field_key.split('_')[1]);
-    const bNum = Number(b.field_key.split('_')[1]);
-    return aNum - bNum;
-  })
-  ?.map(field => {
-    const benefit = field.field_value;
-
-    if (!benefit) return null;
-
-    const [title] = benefit.split(':');
-
-    return (
-      <li key={field.id}>
-        <span className="tick-icon">
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            <rect width="24" height="24" rx="12" fill="#31A347" />
-            <path
-              d="M7.47656 12.0468L10.3325 14.9027C10.3749 14.9451 10.4324 14.9689 10.4923 14.9689C10.5523 14.9689 10.6098 14.9451 10.6522 14.9027L16.5239 9.03101"
-              stroke="white"
-              strokeWidth="1.2"
-            />
-          </svg>
-        </span>
-
-        <span className="list-text">
-          {title}
-        </span>
-      </li>
-    );
-  })}
+                    ?.filter(field => field.field_key.startsWith('benefit_'))
+                    ?.sort((a, b) => {
+                      const aNum = Number(a.field_key.split('_')[1]);
+                      const bNum = Number(b.field_key.split('_')[1]);
+                      return aNum - bNum;
+                    })
+                    ?.map(field => {
+                      const benefit = field.field_value;
+                      if (!benefit) return null;
+                      const [title] = benefit.split(':');
+                      return (
+                        <li key={field.id}>
+                          <span className="tick-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <rect width="24" height="24" rx="12" fill="#31A347" />
+                              <path d="M7.47656 12.0468L10.3325 14.9027C10.3749 14.9451 10.4324 14.9689 10.4923 14.9689C10.5523 14.9689 10.6098 14.9451 10.6522 14.9027L16.5239 9.03101" stroke="white" strokeWidth="1.2" />
+                            </svg>
+                          </span>
+                          <span className="list-text">{title}</span>
+                        </li>
+                      );
+                    })}
                 </ul>
               </div>
             </div>
@@ -267,14 +277,20 @@ subTitle.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, '').trim() !== '';
       {/* Services Tabs - All tabs dynamic */}
       <section className="bussiness-block define_float seo-comprehensive-section">
         <div className="container">
-          <div className="heading-wrapper text-center">
-            <div className="sub-h2" dangerouslySetInnerHTML={{ 
-              __html: getFieldValue(tabsSection, 'services_tabs_title') || 'Our Comprehensive SEO Services' 
-            }} />
-            <div className="disc" dangerouslySetInnerHTML={{ 
-              __html: getFieldValue(tabsSection, 'services_tabs_description') || '' 
-            }} />
-          </div>
+          {(hasValue(getFieldValue(tabsSection, 'services_tabs_title') || 'Our Comprehensive SEO Services') || hasValue(getFieldValue(tabsSection, 'services_tabs_description'))) && (
+            <div className="heading-wrapper text-center">
+              {hasValue(getFieldValue(tabsSection, 'services_tabs_title') || 'Our Comprehensive SEO Services') && (
+                <div className="sub-h2" dangerouslySetInnerHTML={{ 
+                  __html: getFieldValue(tabsSection, 'services_tabs_title') || 'Our Comprehensive SEO Services' 
+                }} />
+              )}
+              {hasValue(getFieldValue(tabsSection, 'services_tabs_description')) && (
+                <div className="disc" dangerouslySetInnerHTML={{ 
+                  __html: cleanHtml(getFieldValue(tabsSection, 'services_tabs_description')) 
+                }} />
+              )}
+            </div>
+          )}
           <div className="seo-services-tab-wrapper">
             <nav className="seo-services-nav">
               <div className="nav nav-tabs seo-service-nav-tabs" id="nav-tab" role="tablist">
@@ -309,7 +325,7 @@ subTitle.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, '').trim() !== '';
                   >
                     <div className="seo-service-tab-inner-box-wrapper">
                       <div className="left-content-td seo-inner-tab-content-left">
-                        <div className="disp-blk disc" dangerouslySetInnerHTML={{ __html: desc }} />
+                        <div className="disp-blk disc" dangerouslySetInnerHTML={{ __html: cleanHtml(desc) }} />
                       </div>
                       <div className="ryt-content-td seo-inner-tab-content-right">
                         <div className="image-wrapper">
@@ -328,35 +344,49 @@ subTitle.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, '').trim() !== '';
       {/* Reviews Section */}
       <section className="bussiness-block define_float seo-high-quality-section bg-grey built-for-louisville-sec">
         <div className="container">
-          <div className="heading-wrapper text-center heading-container-sm">
-            <div className="sub-h2" dangerouslySetInnerHTML={{ __html: getFieldValue(reviewsSection, 'section_title') }} />
-          </div>
+          {hasValue(getFieldValue(reviewsSection, 'section_title')) && (
+            <div className="heading-wrapper text-center heading-container-sm">
+              <div className="sub-h2" dangerouslySetInnerHTML={{ __html: getFieldValue(reviewsSection, 'section_title') }} />
+            </div>
+          )}
         </div>
         <div className="container">
           <div className="business-inner-grid commitment-inner-grid seo-strategy-grid seo-high-quality-grid">
             <div className="left-content-td">
               <div className="disp-blk disc">
-                <div class="disp-blk disc" dangerouslySetInnerHTML={{ __html: getFieldValue(reviewsSection, 'left_title') }} />
-                <div dangerouslySetInnerHTML={{ __html: getFieldValue(reviewsSection, 'left_top_description') || getFieldValue(reviewsSection, 'left_description') }} />
+                {hasValue(getFieldValue(reviewsSection, 'left_title')) && (
+                  <div className="disp-blk disc" dangerouslySetInnerHTML={{ __html: cleanHtml(getFieldValue(reviewsSection, 'left_title')) }} />
+                )}
+                {hasValue(getFieldValue(reviewsSection, 'left_top_description') || getFieldValue(reviewsSection, 'left_description')) && (
+                  <div dangerouslySetInnerHTML={{ __html: cleanHtml(getFieldValue(reviewsSection, 'left_top_description') || getFieldValue(reviewsSection, 'left_description')) }} />
+                )}
               </div>
-              <div className="seo-review-bottom-content">
-                <div className="ryt-content-td seo-review-bottom">
-                  <div className="disp-blk disc">
-                    <div className="white-box">
-                      <div dangerouslySetInnerHTML={{ __html: getFieldValue(reviewsSection, 'left_card_points') }} />
+              {hasValue(getFieldValue(reviewsSection, 'left_card_points')) && (
+                <div className="seo-review-bottom-content">
+                  <div className="ryt-content-td seo-review-bottom">
+                    <div className="disp-blk disc">
+                      <div className="white-box">
+                        <div dangerouslySetInnerHTML={{ __html: cleanHtml(getFieldValue(reviewsSection, 'left_card_points')) }} />
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
+              )}
             </div>
             <div className="ryt-content-td">
-              <div className="disp-blk disc" dangerouslySetInnerHTML={{ __html: getFieldValue(reviewsSection, 'right_top_description') || getFieldValue(reviewsSection, 'right_title') }} />
-              <div className="disp-blk disc">
-                <div className="white-box">
-                  <div dangerouslySetInnerHTML={{ __html: getFieldValue(reviewsSection, 'right_card_points') }} />
+              {hasValue(getFieldValue(reviewsSection, 'right_top_description') || getFieldValue(reviewsSection, 'right_title')) && (
+                <div className="disp-blk disc" dangerouslySetInnerHTML={{ __html: cleanHtml(getFieldValue(reviewsSection, 'right_top_description') || getFieldValue(reviewsSection, 'right_title')) }} />
+              )}
+              {hasValue(getFieldValue(reviewsSection, 'right_card_points')) && (
+                <div className="disp-blk disc">
+                  <div className="white-box">
+                    <div dangerouslySetInnerHTML={{ __html: cleanHtml(getFieldValue(reviewsSection, 'right_card_points')) }} />
+                  </div>
                 </div>
-              </div>
-              <div className="disp-blk disc" dangerouslySetInnerHTML={{ __html: getFieldValue(reviewsSection, 'right_bottom_description') || getFieldValue(reviewsSection, 'right_description') }} />
+              )}
+              {hasValue(getFieldValue(reviewsSection, 'right_bottom_description') || getFieldValue(reviewsSection, 'right_description')) && (
+                <div className="disp-blk disc" dangerouslySetInnerHTML={{ __html: cleanHtml(getFieldValue(reviewsSection, 'right_bottom_description') || getFieldValue(reviewsSection, 'right_description')) }} />
+              )}
             </div>
           </div>
         </div>
@@ -365,10 +395,16 @@ subTitle.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, '').trim() !== '';
       {/* Why Choose Section */}
       <section className="bussiness-block define_float seo-comprehensive-section seo-digital-marketing-section">
         <div className="container">
-          <div className="heading-wrapper text-center">
-            <div className="sub-h2" dangerouslySetInnerHTML={{ __html: getFieldValue(whyChooseSection, 'section_title') }} />
-            <div className="disc" dangerouslySetInnerHTML={{ __html: getFieldValue(whyChooseSection, 'section_description') }} />
-          </div>
+          {(hasValue(getFieldValue(whyChooseSection, 'section_title')) || hasValue(getFieldValue(whyChooseSection, 'section_description'))) && (
+            <div className="heading-wrapper text-center">
+              {hasValue(getFieldValue(whyChooseSection, 'section_title')) && (
+                <div className="sub-h2" dangerouslySetInnerHTML={{ __html: getFieldValue(whyChooseSection, 'section_title') }} />
+              )}
+              {hasValue(getFieldValue(whyChooseSection, 'section_description')) && (
+                <div className="disc" dangerouslySetInnerHTML={{ __html: cleanHtml(getFieldValue(whyChooseSection, 'section_description')) }} />
+              )}
+            </div>
+          )}
           <div className="seo-digital-wrapper">
             <div className="seo-digital-left-box">
               <div className="image-wrapper">
@@ -378,9 +414,11 @@ subTitle.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, '').trim() !== '';
                 />
               </div>
             </div>
-            <div className="seo-digital-middle-box">
-              <div className="disc" dangerouslySetInnerHTML={{ __html: getFieldValue(whyChooseSection, 'points') }} />
-            </div>
+            {hasValue(getFieldValue(whyChooseSection, 'points')) && (
+              <div className="seo-digital-middle-box">
+                <div className="disc" dangerouslySetInnerHTML={{ __html: cleanHtml(getFieldValue(whyChooseSection, 'points')) }} />
+              </div>
+            )}
             <div className="seo-digital-right-box">
               <div className="image-wrapper">
                 <img 
@@ -425,12 +463,16 @@ subTitle.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, '').trim() !== '';
         <div className="container">
           <div className="rank-higher-wrapper">
             <div className="rank-higher-inner-content">
-              <div className="rank-higher-heading-blk rank-block">
-                <div className="sub-h2" dangerouslySetInnerHTML={{ __html: getFieldValue(ctaSection, 'cta_title') || 'Ready to Rank Higher?' }} />
-              </div>
-              <div className="rank-higher-content rank-block disc">
-                <div dangerouslySetInnerHTML={{ __html: getFieldValue(ctaSection, 'cta_description') }} />
-              </div>
+              {hasValue(getFieldValue(ctaSection, 'cta_title') || 'Ready to Rank Higher?') && (
+                <div className="rank-higher-heading-blk rank-block">
+                  <div className="sub-h2" dangerouslySetInnerHTML={{ __html: getFieldValue(ctaSection, 'cta_title') || 'Ready to Rank Higher?' }} />
+                </div>
+              )}
+              {hasValue(getFieldValue(ctaSection, 'cta_description')) && (
+                <div className="rank-higher-content rank-block disc">
+                  <div dangerouslySetInnerHTML={{ __html: cleanHtml(getFieldValue(ctaSection, 'cta_description')) }} />
+                </div>
+              )}
             </div>
             <div className="main-btn-all more-news-btn">
               <a className="awesome-btn grey-border" href={getFieldValue(ctaSection, 'cta_button_url') || '/contact'}>
