@@ -172,6 +172,16 @@ function About() {
     return field?.field_value || fallback;
   };
 
+  const hasValue = (value) => {
+    if (!value) return false;
+    return String(value)
+      .replace(/<p><br><\/p>/g, '')
+      .replace(/<br\s*\/?>/g, '')
+      .replace(/&nbsp;/g, ' ')
+      .replace(/<[^>]*>/g, '')
+      .trim().length > 0;
+  };
+
   const getImageUrl = (imageValue, fallbackImage) => {
     if (!imageValue || imageValue.startsWith('blob:')) {
       return fallbackImage;
@@ -214,6 +224,7 @@ function About() {
       <section className="bussiness-block define_float about-really-section">
         <div className="container">
           <div className="heading-wrapper">
+            {hasValue(getFieldValue(heroSection, 'about_title', '<span class="orange"> We</span> Really <span class="orange">Are</span>')) && (
             <div
               className="sub-h2"
               dangerouslySetInnerHTML={{
@@ -224,6 +235,7 @@ function About() {
                 ),
               }}
             />
+            )}
           </div>
         </div>
         <div className="botm-aset-col">
@@ -241,6 +253,7 @@ function About() {
               />
             </div>
             <div className="ryt-content-td">
+              {hasValue(getFieldValue(introSection, 'section_title', ' A Message From <span class="orange">Bigfoot</span>')) && (
               <div
                 className="sub-h2"
                 dangerouslySetInnerHTML={{
@@ -251,6 +264,8 @@ function About() {
                   ),
                 }}
               />
+              )}
+              {hasValue(getFieldValue(introSection, 'description_1', "<p>At Chooli Digital Marketing, we're more than just a Louisville digital marketing agency.</p>")) && (
               <div
                 className="disp-blk disc"
                 dangerouslySetInnerHTML={{
@@ -261,6 +276,7 @@ function About() {
                   ),
                 }}
               />
+              )}
             </div>
           </div>
         </div>
@@ -268,6 +284,7 @@ function About() {
 
       <section className="bussiness-block define_float local-business-sec bg-grey m-b-zero">
         <div className="container">
+          {hasValue(getFieldValue(whyChooliStorySection, 'section_title', DEFAULT_WHY_CHOOLI_STORY.section_title)) && (
           <div className="heading-wrapper">
             <div
               className="sub-h2"
@@ -280,6 +297,8 @@ function About() {
               }}
             />
           </div>
+          )}
+          {hasValue(getFieldValue(whyChooliStorySection, 'section_description', DEFAULT_WHY_CHOOLI_STORY.section_description)) && (
           <div className="bottom-content-td">
             <div
               className="disp-blk disc"
@@ -292,12 +311,14 @@ function About() {
               }}
             />
           </div>
+          )}
         </div>
       </section>
 
       <section className="bussiness-block define_float seo-high-quality-section ppc-marketing-section bg-grey why-chooli-exists neard-behide-the-main-sec">
         <div className="container">
           <div className="heading-wrapper text-center heading-container-sm d-none">
+            {hasValue(getFieldValue(whyChooliExistsSection, 'section_title', '<h2>Why Chooli <span style="color: rgb(240, 112, 39)"> Exists</span></h2>')) && (
             <div
               className="sub-h2"
               dangerouslySetInnerHTML={{
@@ -308,6 +329,8 @@ function About() {
                 ),
               }}
             />
+            )}
+            {hasValue(getFieldValue(whyChooliExistsSection, 'intro_description_1', '<p>The marketing industry has a serious problem.</p>')) && (
             <div
               className="disp-blk disc"
               dangerouslySetInnerHTML={{
@@ -318,6 +341,7 @@ function About() {
                 ),
               }}
             />
+            )}
           </div>
           <div className="business-inner-grid commitment-inner-grid seo-strategy-grid seo-high-quality-grid nerds-behide-the-inner">
             <div className="left-content-td">
@@ -332,6 +356,7 @@ function About() {
               </div>
             </div>
             <div className="ryt-content-td">
+              {hasValue(getFieldValue(whyChooliExistsSection, 'right_description_1', "<p>If something isn't driving traffic, generating leads, or growing your business, then it's not working.</p>")) && (
               <div
                 className="disp-blk disc"
                 dangerouslySetInnerHTML={{
@@ -342,8 +367,11 @@ function About() {
                   ),
                 }}
               />
+              )}
+              {(hasValue(getFieldValue(whyChooliExistsSection, 'bullet_box_title', '<p className="disc">That is why we focus on strategies that can actually be tracked and improved over time:</p>')) || hasValue(getFieldValue(whyChooliExistsSection, 'bullet_points'))) && (
               <div className="disp-blk">
                 <div className="white-box">
+                  {hasValue(getFieldValue(whyChooliExistsSection, 'bullet_box_title', '<p className="disc">That is why we focus on strategies that can actually be tracked and improved over time:</p>')) && (
                   <div className="disc">
                     <p
                       dangerouslySetInnerHTML={{
@@ -355,6 +383,8 @@ function About() {
                       }}
                     />
                   </div>
+                  )}
+                  {hasValue(getFieldValue(whyChooliExistsSection, 'bullet_points')) && (
                   <div
                     className="disc"
                     dangerouslySetInnerHTML={{
@@ -364,8 +394,11 @@ function About() {
                       ),
                     }}
                   />
+                  )}
                 </div>
               </div>
+              )}
+              {hasValue(getFieldValue(whyChooliExistsSection, 'bottom_description_1')) && (
               <div
                 className="disp-blk disc"
                 dangerouslySetInnerHTML={{
@@ -375,6 +408,7 @@ function About() {
                   ),
                 }}
               />
+              )}
             </div>
           </div>
         </div>
@@ -383,7 +417,9 @@ function About() {
 
       <section className="bussiness-block define_float seo-high-quality-section ppc-marketing-section nerds-behind-the-legend">
         <div className="container">
+          {(hasValue(getFieldValue(nerdsBehindLegendSection, 'section_title')) || hasValue(getFieldValue(nerdsBehindLegendSection, 'section_subtitle')) || hasValue(getFieldValue(nerdsBehindLegendSection, 'intro_description'))) && (
           <div className="heading-wrapper text-center heading-container-sm">
+            {hasValue(getFieldValue(nerdsBehindLegendSection, 'section_title')) && (
             <div
               className="sub-h2"
               dangerouslySetInnerHTML={{
@@ -393,6 +429,8 @@ function About() {
                 ),
               }}
             />
+            )}
+            {hasValue(getFieldValue(nerdsBehindLegendSection, 'section_subtitle')) && (
             <div
               className="disp-blk disc"
               dangerouslySetInnerHTML={{
@@ -402,6 +440,8 @@ function About() {
                 ),
               }}
             />
+            )}
+            {hasValue(getFieldValue(nerdsBehindLegendSection, 'intro_description')) && (
             <div
               className="disp-blk disc"
               dangerouslySetInnerHTML={{
@@ -411,11 +451,15 @@ function About() {
                 ),
               }}
             />
+            )}
           </div>
+          )}
           <div className="business-inner-grid commitment-inner-grid seo-strategy-grid seo-high-quality-grid">
             <div className="ryt-content-td">
+              {(hasValue(getFieldValue(nerdsBehindLegendSection, 'bullet_box_title', '<p className="disc">That is why we focus on strategies that can actually be tracked and improved over time:</p>')) || hasValue(getFieldValue(nerdsBehindLegendSection, 'bullet_points'))) && (
               <div className="disp-blk">
                 <div className="white-box">
+                  {hasValue(getFieldValue(nerdsBehindLegendSection, 'bullet_box_title', '<p className="disc">That is why we focus on strategies that can actually be tracked and improved over time:</p>')) && (
                   <div className="disc">
                     <p
                       dangerouslySetInnerHTML={{
@@ -427,6 +471,8 @@ function About() {
                       }}
                     />
                   </div>
+                  )}
+                  {hasValue(getFieldValue(nerdsBehindLegendSection, 'bullet_points')) && (
                   <div
                     className="disc"
                     dangerouslySetInnerHTML={{
@@ -436,8 +482,11 @@ function About() {
                       ),
                     }}
                   />
+                  )}
                 </div>
               </div>
+              )}
+              {hasValue(getFieldValue(nerdsBehindLegendSection, 'bottom_description_1')) && (
               <div
                 className="disp-blk disc"
                 dangerouslySetInnerHTML={{
@@ -447,6 +496,7 @@ function About() {
                   ),
                 }}
               />
+              )}
             </div>
             <div className="left-content-td">
               <div className="image-wrapper">
@@ -465,13 +515,17 @@ function About() {
 
       <section className="bussiness-block define_float ppc-strategy-section why-choose-ppc-section web-development-services-section bg-grey what-we-do-actully-section">
         <div className="container">
+          {(hasValue(getFieldValue(whatWeActuallyDoSection, 'section_title')) || hasValue(getFieldValue(whatWeActuallyDoSection, 'section_subtitle'))) && (
           <div className="heading-wrapper text-center heading-container-sm">
+            {hasValue(getFieldValue(whatWeActuallyDoSection, 'section_title')) && (
             <div
               className="sub-h2"
               dangerouslySetInnerHTML={{
                 __html: getFieldValue(whatWeActuallyDoSection, 'section_title'),
               }}
             />
+            )}
+            {hasValue(getFieldValue(whatWeActuallyDoSection, 'section_subtitle')) && (
             <div
               className="disc"
               dangerouslySetInnerHTML={{
@@ -481,30 +535,36 @@ function About() {
                 ),
               }}
             />
+            )}
           </div>
+          )}
           <div className="why-choose-ppc-box-wrapper web-development-services-box-wrapper what-we-do-inner">
-            {[1, 2, 3, 4].map((cardNumber) => (
-              <div className="why-choose-ppc-box white-box" key={cardNumber}>
-                <div
-                  dangerouslySetInnerHTML={{
-                    __html: getFieldValue(
-                      whatWeActuallyDoSection,
-                      `card_${cardNumber}_title`,
-                    ),
-                  }}
-                />
-                <div
-                  className="disc"
-                  dangerouslySetInnerHTML={{
-                    __html: getFieldValue(
-                      whatWeActuallyDoSection,
-                      `card_${cardNumber}_description`,
-                    ),
-                  }}
-                />
-              </div>
-            ))}
+            {[1, 2, 3, 4].map((cardNumber) => {
+              const cardTitle = getFieldValue(whatWeActuallyDoSection, `card_${cardNumber}_title`);
+              const cardDesc = getFieldValue(whatWeActuallyDoSection, `card_${cardNumber}_description`);
+              if (!hasValue(cardTitle) && !hasValue(cardDesc)) return null;
+              return (
+                <div className="why-choose-ppc-box white-box" key={cardNumber}>
+                  {hasValue(cardTitle) && (
+                  <div
+                    dangerouslySetInnerHTML={{
+                      __html: cardTitle,
+                    }}
+                  />
+                  )}
+                  {hasValue(cardDesc) && (
+                  <div
+                    className="disc"
+                    dangerouslySetInnerHTML={{
+                      __html: cardDesc,
+                    }}
+                  />
+                  )}
+                </div>
+              );
+            })}
           </div>
+          {hasValue(getFieldValue(whatWeActuallyDoSection, 'bottom_description')) && (
           <div
             className="disp-blk disc buttom-what-we-do-content"
             dangerouslySetInnerHTML={{
@@ -514,6 +574,7 @@ function About() {
               ),
             }}
           />
+          )}
         </div>
       </section>
 
@@ -534,6 +595,7 @@ function About() {
               />
             </div>
             <div className="ryt-content-td">
+              {hasValue(getFieldValue(businessesWorkIntroSection, 'section_title', DEFAULT_BUSINESSES_WORK_INTRO.section_title)) && (
               <div
                 className="sub-h2"
                 dangerouslySetInnerHTML={{
@@ -544,6 +606,8 @@ function About() {
                   ),
                 }}
               />
+              )}
+              {hasValue(getFieldValue(businessesWorkIntroSection, 'description_1', DEFAULT_BUSINESSES_WORK_INTRO.description_1)) && (
               <div
                 className="disp-blk disc"
                 dangerouslySetInnerHTML={{
@@ -554,8 +618,10 @@ function About() {
                   ),
                 }}
               />
+              )}
               <div className="disp-blk">
                 <div className="white-box">
+                  {hasValue(getFieldValue(businessesWorkIntroSection, 'bullet_box_title', DEFAULT_BUSINESSES_WORK_INTRO.bullet_box_title)) && (
                   <div
                     className="disc"
                     dangerouslySetInnerHTML={{
@@ -566,6 +632,7 @@ function About() {
                       ),
                     }}
                   />
+                  )}
                   <CheckedList
                     html={getFieldValue(
                       businessesWorkIntroSection,
@@ -574,6 +641,7 @@ function About() {
                     fallbackHtml={DEFAULT_BUSINESSES_WORK_INTRO.bullet_points}
                   />
                 </div>
+                {hasValue(getFieldValue(businessesWorkIntroSection, 'bottom_description', DEFAULT_BUSINESSES_WORK_INTRO.bottom_description)) && (
                 <div
                   className="disp-blk disc"
                   dangerouslySetInnerHTML={{
@@ -584,6 +652,7 @@ function About() {
                     ),
                   }}
                 />
+                )}
               </div>
             </div>
           </div>
@@ -606,6 +675,7 @@ function About() {
               />
             </div>
             <div className="ryt-content-td">
+              {hasValue(getFieldValue(whyBusinessesWorkWithChooliSection, 'section_title')) && (
               <div
                 className="sub-h2"
                 dangerouslySetInnerHTML={{
@@ -615,6 +685,8 @@ function About() {
                   ),
                 }}
               />
+              )}
+              {hasValue(getFieldValue(whyBusinessesWorkWithChooliSection, 'description_1')) && (
               <div
                 className="disp-blk disc"
                 dangerouslySetInnerHTML={{
@@ -624,8 +696,11 @@ function About() {
                   ),
                 }}
               />
+              )}
+              {(hasValue(getFieldValue(whyBusinessesWorkWithChooliSection, 'bullet_box_title', '<p className="disc">That is why we focus on strategies that can actually be tracked and improved over time:</p>')) || hasValue(getFieldValue(whyBusinessesWorkWithChooliSection, 'bullet_points'))) && (
               <div className="disp-blk disc">
                 <div className="white-box">
+                  {hasValue(getFieldValue(whyBusinessesWorkWithChooliSection, 'bullet_box_title', '<p className="disc">That is why we focus on strategies that can actually be tracked and improved over time:</p>')) && (
                   <div className="disc">
                     <p
                       dangerouslySetInnerHTML={{
@@ -637,6 +712,8 @@ function About() {
                       }}
                     />
                   </div>
+                  )}
+                  {hasValue(getFieldValue(whyBusinessesWorkWithChooliSection, 'bullet_points')) && (
                   <div
                     className="disc"
                     dangerouslySetInnerHTML={{
@@ -646,8 +723,11 @@ function About() {
                       ),
                     }}
                   />
+                  )}
                 </div>
               </div>
+              )}
+              {hasValue(getFieldValue(whyBusinessesWorkWithChooliSection, 'bottom_description')) && (
               <div
                 className="disp-blk disc"
                 dangerouslySetInnerHTML={{
@@ -657,6 +737,7 @@ function About() {
                   ),
                 }}
               />
+              )}
             </div>
           </div>
         </div>
@@ -682,6 +763,7 @@ function About() {
             </div>
             <div className="ryt-content-td">
               <div className="disp-blk">
+                {hasValue(getFieldValue(localBusinessesSection, 'section_title', DEFAULT_LOCAL_BUSINESSES.section_title)) && (
                 <div
                   className="sub-h2"
                   dangerouslySetInnerHTML={{
@@ -692,6 +774,8 @@ function About() {
                     ),
                   }}
                 />
+                )}
+                {hasValue(getFieldValue(localBusinessesSection, 'description_1', DEFAULT_LOCAL_BUSINESSES.description_1)) && (
                 <div
                   className="disc"
                   dangerouslySetInnerHTML={{
@@ -702,6 +786,7 @@ function About() {
                     ),
                   }}
                 />
+                )}
               </div>
               <div className="disp-blk">
                 <div className="white-box">
@@ -711,6 +796,7 @@ function About() {
                   />
                 </div>
               </div>
+              {hasValue(getFieldValue(localBusinessesSection, 'bottom_description', DEFAULT_LOCAL_BUSINESSES.bottom_description)) && (
               <div
                 className="disp-blk disc"
                 dangerouslySetInnerHTML={{
@@ -721,6 +807,7 @@ function About() {
                   ),
                 }}
               />
+              )}
             </div>
           </div>
         </div>
@@ -731,6 +818,7 @@ function About() {
           <div className="rank-higher-wrapper">
             <div className="rank-higher-inner-content">
               <div className="rank-higher-heading-blk rank-block">
+                {hasValue(getFieldValue(readyToWorkWithLegendSection, 'section_title', DEFAULT_READY_TO_WORK.section_title)) && (
                 <div
                   className="sub-h2"
                   dangerouslySetInnerHTML={{
@@ -741,6 +829,8 @@ function About() {
                     ),
                   }}
                 />
+                )}
+                {hasValue(getFieldValue(readyToWorkWithLegendSection, 'intro_description', DEFAULT_READY_TO_WORK.intro_description)) && (
                 <div
                   className="disc"
                   dangerouslySetInnerHTML={{
@@ -751,7 +841,9 @@ function About() {
                     ),
                   }}
                 />
+                )}
               </div>
+              {hasValue(getFieldValue(readyToWorkWithLegendSection, 'description_1', DEFAULT_READY_TO_WORK.description_1)) && (
               <div className="rank-higher-content rank-block">
                 <div
                   className="disc"
@@ -764,6 +856,7 @@ function About() {
                   }}
                 />
               </div>
+              )}
             </div>
             <div className="main-btn-all more-news-btn">
               <a

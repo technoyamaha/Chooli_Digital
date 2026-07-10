@@ -39,6 +39,16 @@ const GivingBack = () => {
     return field ? field.field_value : '';
   };
 
+  const hasValue = (value) => {
+    if (!value) return false;
+    return String(value)
+      .replace(/<p><br><\/p>/g, '')
+      .replace(/<br\s*\/?>/g, '')
+      .replace(/&nbsp;/g, ' ')
+      .replace(/<[^>]*>/g, '')
+      .trim().length > 0;
+  };
+
   const getImageUrl = (imageValue) => {
     if (!imageValue || imageValue.trim() === '') return getAssetPath('/images/about_banner.png');
     if (imageValue.startsWith('/uploads/')) {
@@ -81,9 +91,11 @@ const GivingBack = () => {
       {/* Section 1 & 2 */}
       <section className="bussiness-block define_float ppc-digital-section giving-back-section">
         <div className="container">
-          <div className="heading-wrapper text-center">
-            <div className="sub-h2" dangerouslySetInnerHTML={{ __html: pageTitle }} />
-          </div>
+          {hasValue(pageTitle) && (
+            <div className="heading-wrapper text-center">
+              <div className="sub-h2" dangerouslySetInnerHTML={{ __html: pageTitle }} />
+            </div>
+          )}
         </div>
         <div className="botm-aset-col">
           <img src="/images/graphic-ast-ryt.webp" alt="img" />
@@ -94,10 +106,14 @@ const GivingBack = () => {
               <img src={sectionImage} alt="icon" />
             </div>
             <div className="ryt-content-td">
-              <div className="sub-h2" dangerouslySetInnerHTML={{ __html: whyTitle }} />
-              <div className="disp-blk">
-                <div className="disc" dangerouslySetInnerHTML={{ __html: whyDesc }} />
-              </div>
+              {hasValue(whyTitle) && (
+                <div className="sub-h2" dangerouslySetInnerHTML={{ __html: whyTitle }} />
+              )}
+              {hasValue(whyDesc) && (
+                <div className="disp-blk">
+                  <div className="disc" dangerouslySetInnerHTML={{ __html: whyDesc }} />
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -106,36 +122,42 @@ const GivingBack = () => {
       {/* Section 3 - What We Believe */}
       <section className="bussiness-block define_float commitment-section bg-grey what-be-belive-section">
         <div className="container">
-          <div className="heading-wrapper">
-            <div className="sub-h2" dangerouslySetInnerHTML={{ __html: believeTitle }} />
-          </div>
-          <div className="bottom-content-td">
-            <div className="disp-blk disc" dangerouslySetInnerHTML={{ __html: believeDesc }} />
-          </div>
+          {hasValue(believeTitle) && (
+            <div className="heading-wrapper">
+              <div className="sub-h2" dangerouslySetInnerHTML={{ __html: believeTitle }} />
+            </div>
+          )}
+          {hasValue(believeDesc) && (
+            <div className="bottom-content-td">
+              <div className="disp-blk disc" dangerouslySetInnerHTML={{ __html: believeDesc }} />
+            </div>
+          )}
         </div>
       </section>
 
       {/* Section 4 - How It Works */}
       <section className="bussiness-block define_float ppc-strategy-section ppc-campaigns-offer-section how-itworks-section">
         <div className="container">
-          <div className="heading-wrapper text-center heading-container-sm">
-            <div className="sub-h2" dangerouslySetInnerHTML={{ __html: howTitle }} />
-          </div>
+          {hasValue(howTitle) && (
+            <div className="heading-wrapper text-center heading-container-sm test">
+              <div className="sub-h2" dangerouslySetInnerHTML={{ __html: howTitle }} />
+            </div>
+          )}
           <div className="why-choose-ppc-box-wrapper ppc-campaigns-offer-box how-itworks-box">
             <div className="ppc-campaigns-offer-left">
               <div className="why-choose-ppc-box white-box">
-                <div dangerouslySetInnerHTML={{ __html: card1Title }} />
-                <div className="disc" dangerouslySetInnerHTML={{ __html: card1Desc }} />
+                {hasValue(card1Title) && <div dangerouslySetInnerHTML={{ __html: card1Title }} />}
+                {hasValue(card1Desc) && <div className="disc" dangerouslySetInnerHTML={{ __html: card1Desc }} />}
               </div>
             </div>
             <div className="ppc-campaigns-offer-right">
               <div className="why-choose-ppc-box white-box">
-                <div dangerouslySetInnerHTML={{ __html: card2Title }} />
-                <div className="disc" dangerouslySetInnerHTML={{ __html: card2Desc }} />
+                {hasValue(card2Title) && <div dangerouslySetInnerHTML={{ __html: card2Title }} />}
+                {hasValue(card2Desc) && <div className="disc" dangerouslySetInnerHTML={{ __html: card2Desc }} />}
               </div>
               <div className="why-choose-ppc-box white-box">
-                <div dangerouslySetInnerHTML={{ __html: card3Title }} />
-                <div className="disc" dangerouslySetInnerHTML={{ __html: card3Desc }} />
+                {hasValue(card3Title) && <div dangerouslySetInnerHTML={{ __html: card3Title }} />}
+                {hasValue(card3Desc) && <div className="disc" dangerouslySetInnerHTML={{ __html: card3Desc }} />}
               </div>
             </div>
           </div>
@@ -147,12 +169,16 @@ const GivingBack = () => {
         <div className="container">
           <div className="rank-higher-wrapper">
             <div className="rank-higher-inner-content">
-              <div className="rank-higher-heading-blk rank-block">
-                <div className="sub-h2" dangerouslySetInnerHTML={{ __html: ctaTitle }} />
-              </div>
-              <div className="rank-higher-content rank-block">
-                <div className="disc" dangerouslySetInnerHTML={{ __html: ctaDesc }} />
-              </div>
+              {hasValue(ctaTitle) && (
+                <div className="rank-higher-heading-blk rank-block">
+                  <div className="sub-h2" dangerouslySetInnerHTML={{ __html: ctaTitle }} />
+                </div>
+              )}
+              {hasValue(ctaDesc) && (
+                <div className="rank-higher-content rank-block">
+                  <div className="disc" dangerouslySetInnerHTML={{ __html: ctaDesc }} />
+                </div>
+              )}
             </div>
             <div className="main-btn-all more-news-btn">
               <a className="awesome-btn grey-border" href={ctaBtnUrl}>
