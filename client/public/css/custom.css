@@ -822,6 +822,9 @@ section.what-be-belive-section .disp-blk.disc {
     color: #000;
 }
 
+.about-really-section .business-inner-grid {
+    align-items: center;
+}
 
 /* .bottom-blog-form.faq-section .faq-outer-wrapper {
     max-width: 100%;
