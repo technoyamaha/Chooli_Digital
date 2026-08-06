@@ -10,6 +10,13 @@ export const createFlexiblePageData = (overrides = {}) => ({
   layout: FLEXIBLE_PAGE_LAYOUT,
   version: FLEXIBLE_PAGE_VERSION,
   pageClass: '',
+  listingCard: {
+    category: '',
+    excerpt: '',
+    image: '',
+    imageAlt: '',
+    metrics: [],
+  },
   sections: [],
   ...overrides,
 });
@@ -38,6 +45,9 @@ export const createFlexibleSection = (type = 'text_media') => ({
   cardColumns: 'auto',
   cardNumbering: false,
   cardBottomContent: '',
+  caseStudyShowFilters: true,
+  caseStudyButtonText: 'View Case Study',
+  caseStudyEmptyText: 'No case studies are available yet.',
   iconListTitle: '',
   iconItems: [],
   iconListBottomContent: '',
@@ -113,7 +123,7 @@ export const hasRichText = (value) =>
 export const hasDisplayContent = hasRichText;
 
 export const getFlexiblePageText = (data) => {
-  const pieces = [];
+  const pieces = [data?.listingCard?.excerpt];
 
   (data?.sections || []).forEach((section) => {
     pieces.push(section.title, section.subtitle, section.body);

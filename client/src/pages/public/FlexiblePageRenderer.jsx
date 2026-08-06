@@ -1,9 +1,13 @@
 import { Fragment, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
+  getFlexiblePageText,
   getImageUrl,
   hasDisplayContent,
   hasRichText,
+  parseFlexiblePageContent,
   sanitizeClassNames,
+  stripHtml,
 } from '../../utils/flexiblePage';
 import styles from './FlexiblePageRenderer.module.css';
 import "../../../src/styles/chooli/inner-pages.css";
@@ -337,6 +341,122 @@ const CardsSection = ({ section }) => {
   );
 };
 
+const getFirstSectionImage = (pageData) => {
+  for (const section of pageData?.sections || []) {
+    if (section?.image) return section.image;
+    const cardImage = (section?.cards || []).find((card) => card?.image)?.image;
+    if (cardImage) return cardImage;
+  }
+  return '';
+};
+
+const getCaseStudyCard = (page) => {
+  const pageData = parseFlexiblePageContent(page?.content);
+  const cardData = pageData?.listingCard || {};
+  const excerpt = String(
+    cardData.excerpt || (pageData ? getFlexiblePageText(pageData) : ''),
+  ).trim();
+
+  return {
+    id: page.id,
+    title: page.title || '',
+    slug: page.slug || '',
+    category: String(cardData.category || 'Case Study').trim(),
+    excerpt: stripHtml(excerpt).slice(0, 220),
+    image: cardData.image || getFirstSectionImage(pageData),
+    imageAlt: cardData.imageAlt || page.title || '',
+    metrics: Array.isArray(cardData.metrics)
+      ? cardData.metrics.filter((metric) => metric?.value || metric?.label).slice(0, 3)
+      : [],
+    priority: Number(page.priority) || Number.MAX_SAFE_INTEGER,
+  };
+};
+
+const CaseStudyGridSection = ({ section, childPages }) => {
+  const [activeCategory, setActiveCategory] = useState('all');
+  const cards = (Array.isArray(childPages) ? childPages : [])
+    .map(getCaseStudyCard)
+    .filter((card) => card.slug && card.title)
+    .sort((a, b) => a.priority - b.priority || a.title.localeCompare(b.title));
+  const categories = [...new Set(cards.map((card) => card.category).filter(Boolean))];
+  const visibleCards = activeCategory === 'all'
+    ? cards
+    : cards.filter((card) => card.category === activeCategory);
+  const heading = renderSectionHeading(section, { className: 'heading-container-sm' });
+  const buttonText = section.caseStudyButtonText || 'View Case Study';
+
+  return (
+    <SectionShell section={section} baseClass={styles.caseStudySection}>
+      {heading}
+
+      {section.caseStudyShowFilters !== false && cards.length > 0 && (
+        <div className={styles.caseStudyFilters} aria-label="Filter case studies">
+          <button
+            type="button"
+            className={activeCategory === 'all' ? styles.activeFilter : ''}
+            onClick={() => setActiveCategory('all')}
+          >
+            All
+          </button>
+          {categories.map((category) => (
+            <button
+              type="button"
+              key={category}
+              className={activeCategory === category ? styles.activeFilter : ''}
+              onClick={() => setActiveCategory(category)}
+            >
+              {category}
+            </button>
+          ))}
+        </div>
+      )}
+
+      {visibleCards.length > 0 ? (
+        <div className={styles.caseStudyGrid}>
+          {visibleCards.map((card) => (
+            <article className={styles.caseStudyCard} key={card.id}>
+              <div className={styles.caseStudyCardContent}>
+                {card.category && (
+                  <span className={styles.caseStudyCategory}>{card.category}</span>
+                )}
+                <h3>{card.title}</h3>
+                {card.excerpt && <p>{card.excerpt}</p>}
+                {card.metrics.length > 0 && (
+                  <div className={styles.caseStudyMetrics}>
+                    {card.metrics.map((metric, index) => (
+                      <span key={`${card.id}-metric-${index}`}>
+                        <strong>{metric.value}</strong>{' '}
+                        {metric.label}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {card.image && (
+                <div className={styles.caseStudyImage}>
+                  <img src={getImageUrl(card.image)} alt={card.imageAlt} />
+                </div>
+              )}
+
+              <Link className={styles.caseStudyLink} to={`/${card.slug}`}>
+                <span>{buttonText}</span>
+                <span className={styles.caseStudyLinkIcon} aria-hidden="true">
+                  <ArrowIcon />
+                </span>
+              </Link>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <p className={styles.caseStudyEmpty}>
+          {section.caseStudyEmptyText || 'No case studies are available yet.'}
+        </p>
+      )}
+    </SectionShell>
+  );
+};
+
 const TabsSection = ({ section }) => {
   const [activeIndex, setActiveIndex] = useState(0);
   const tabs = (section.tabs || []).filter(hasCardContent);
@@ -571,7 +691,7 @@ const RawHtmlSection = ({ section }) => {
   );
 };
 
-const renderSection = (section) => {
+const renderSection = (section, childPages) => {
   switch (section.type) {
     case 'raw_html':
       return <RawHtmlSection section={section} />;
@@ -579,6 +699,8 @@ const renderSection = (section) => {
       return <IconListSection section={section} />;
     case 'cards':
       return <CardsSection section={section} />;
+    case 'case_study_grid':
+      return <CaseStudyGridSection section={section} childPages={childPages} />;
     case 'tabs':
       return <TabsSection section={section} />;
     case 'faq':
@@ -591,10 +713,10 @@ const renderSection = (section) => {
   }
 };
 
-const FlexiblePageRenderer = ({ data }) => (
+const FlexiblePageRenderer = ({ data, childPages = [] }) => (
   <div className={classNames('flexible-page', sanitizeClassNames(data?.pageClass))}>
     {(data?.sections || []).map((section) => {
-      const renderedSection = renderSection(section);
+      const renderedSection = renderSection(section, childPages);
       return renderedSection ? (
         <div className="flexible-section-wrap" key={section.id}>
           {renderedSection}

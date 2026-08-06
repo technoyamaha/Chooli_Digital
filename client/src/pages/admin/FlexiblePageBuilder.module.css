@@ -34,6 +34,13 @@
   line-height: 1.5;
 }
 
+.sidebarHelp {
+  margin: 0 0 1rem;
+  color: #6c757d;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
 .versionInfo {
   display: flex;
   align-items: center;
