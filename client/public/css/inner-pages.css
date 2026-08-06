@@ -436,9 +436,26 @@ section.faq-section-seo {
 .web-development-services-section .web-development-services-box-wrapper .white-box h3 {
     margin-bottom: 20px;
 }
+.seo-review-bottom .white-box ul {
+    margin: 20px 0;
+}
+
+
+
+
+
+
 
 /*==================----------------Resposnive-start-here---------------------=====================*/
 @media (max-width:1600px){
+
+    .local-seo-services-cards .flexible-card-has-numbers .circle-number {
+    top: -48px;
+    left: -15px;
+    width: 90px;
+    height: 90px;
+}
+
 
 }
 @media (max-width:1480px){
@@ -490,6 +507,12 @@ section.faq-section-seo {
     section.ready-to-work-sec .rank-higher-wrapper {
     padding: 40px;
     border-radius: 30px;
+}
+.local-seo-services-cards .flexible-card-has-numbers .circle-number {
+    top: -48px;
+    left: -15px;
+    width: 82px;
+    height: 82px;
 }
 
 }
@@ -584,6 +607,16 @@ section.main-contact-page-sec .contact-wrapper  .form-main-ryt {
 }
 .web-developement-benefits-section .web-development-benefits-box.white-box {
     padding: 30px;
+}
+    .local-seo-services-cards .flexible-card-has-numbers .circle-number {
+    top: -35px;
+    left: -15px;
+    width: 60px;
+    height: 60px;
+    border: 11.5px solid #F1F1F1;
+}
+.local-seo-services-cards .flexible-card-has-numbers {
+    gap: 63px 30px;
 }
 }
 

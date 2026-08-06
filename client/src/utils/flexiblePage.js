@@ -108,6 +108,10 @@ export const stripHtml = (value = '') =>
 export const hasRichText = (value) =>
   stripHtml(String(value || '').replace(/&nbsp;/g, ' ')).length > 0;
 
+// Use this for API-provided text, whether it is plain text or editor HTML.
+// Rich-text editors commonly send values such as `<p><br></p>` for an empty field.
+export const hasDisplayContent = hasRichText;
+
 export const getFlexiblePageText = (data) => {
   const pieces = [];
 
@@ -127,13 +131,14 @@ export const getFlexiblePageText = (data) => {
 };
 
 export const getImageUrl = (imageValue) => {
-  if (!imageValue || imageValue.startsWith('blob:')) return imageValue || '';
+  const value = String(imageValue || '').trim();
+  if (!value || value.startsWith('blob:')) return value;
 
-  if (imageValue.startsWith('/uploads/')) {
+  if (value.startsWith('/uploads/')) {
     const baseUrl =
       import.meta.env.VITE_API_URL?.replace('/api', '') || 'http://localhost:5001';
-    return `${baseUrl}${imageValue}`;
+    return `${baseUrl}${value}`;
   }
 
-  return imageValue;
+  return value;
 };

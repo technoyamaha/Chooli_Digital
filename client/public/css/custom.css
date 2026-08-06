@@ -1825,6 +1825,7 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     width: 9px;
     height: 9px;
 }
+
 }
 
 @media (max-width:991px){
@@ -1926,6 +1927,8 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     .inner-page-banner-title .big-foot-logo img { max-width: 60px; }
     .inner-page-banner-title .big-foot-logo { bottom: 28%; left: 2%; }
     section.bussiness-block.local-business-sec { margin-bottom: 60px; }
+
+
 }
 
 @media (max-width:767px){

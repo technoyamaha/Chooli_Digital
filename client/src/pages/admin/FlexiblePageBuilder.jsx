@@ -501,7 +501,6 @@ const SectionEditor = ({
   onDeleteItem,
   onUpdateItem,
 }) => {
-  const listItemsText = (section.listItems || []).join('\n');
   const iconItemsText = (section.iconItems || []).join('\n');
 
   return (
@@ -626,21 +625,6 @@ const SectionEditor = ({
                 placeholder="/contact"
               />
             </div>
-            <div className={styles.field}>
-              <label>Checklist Items</label>
-              <textarea
-                value={listItemsText}
-                onChange={(event) =>
-                  onUpdate({
-                    listItems: event.target.value
-                      .split('\n')
-                      .map((item) => item.trim())
-                      .filter(Boolean),
-                  })
-                }
-                placeholder={'One item per line'}
-              />
-            </div>
             <label className={styles.checkboxField}>
               <input
                 type="checkbox"
@@ -650,6 +634,10 @@ const SectionEditor = ({
               Show checklist in white box
             </label>
           </div>
+          <ChecklistItemsEditor
+            items={section.listItems || []}
+            onChange={(listItems) => onUpdate({ listItems })}
+          />
           {section.contentBoxEnabled && (
             <>
               <div className={styles.field}>
@@ -909,6 +897,55 @@ const FlexibleHtmlEditor = ({ value, onChange, minHeight = 360 }) => (
     minHeight={minHeight}
   />
 );
+
+const ChecklistItemsEditor = ({ items, onChange }) => {
+  const updateItem = (index, value) => {
+    const nextItems = [...items];
+    nextItems[index] = value;
+    onChange(nextItems);
+  };
+
+  const removeItem = (index) => onChange(items.filter((_, itemIndex) => itemIndex !== index));
+
+  return (
+    <div className={styles.repeaterSection}>
+      <div className={styles.itemToolbar}>
+        <h4>Checklist Items</h4>
+        <button
+          className={styles.addButton}
+          type="button"
+          onClick={() => onChange([...items, ''])}
+        >
+          Add Checklist Item
+        </button>
+      </div>
+      {items.length === 0 && (
+        <small className={styles.hint}>
+          Add an item to create a checklist entry. Each item supports formatted text, links, and emphasis.
+        </small>
+      )}
+      {items.map((item, index) => (
+        <div className={styles.repeaterItem} key={`checklist-item-${index}`}>
+          <div className={styles.itemToolbar}>
+            <h5>Checklist Item {index + 1}</h5>
+            <button
+              className={styles.dangerButton}
+              type="button"
+              onClick={() => removeItem(index)}
+            >
+              Remove
+            </button>
+          </div>
+          <FlexibleHtmlEditor
+            value={item || ''}
+            onChange={(value) => updateItem(index, value)}
+            minHeight={180}
+          />
+        </div>
+      ))}
+    </div>
+  );
+};
 
 const RawHtmlEditor = ({ value, onChange }) => (
   <div className={styles.field}>

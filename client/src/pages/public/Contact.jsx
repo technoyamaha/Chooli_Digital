@@ -96,7 +96,7 @@ function Contact() {
   return (
       <>
 
-    <section className="bussiness-block define_float contact-section main-contact-page-sec">
+    <section id="contact-form" className="bussiness-block define_float contact-section main-contact-page-sec">
       <div className="container">
         <div className="heading-wrapper">
           <div className="sub-h2" dangerouslySetInnerHTML={{ __html: contactTitle }} />
