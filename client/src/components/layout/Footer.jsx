@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { getAssetPath } from '../../utils/assetPath'
 
 const Footer = ({
@@ -12,7 +12,9 @@ const Footer = ({
   footerNavigation = [],
   copyrightText = 'Designed by Chooli Digital Marketing'
 }) => {
+  const location = useLocation()
   const currentYear = new Date().getFullYear()
+  const isContactPage = location.pathname === '/contact'
 
   // Get logo URL - handle uploaded images
   const getLogoUrl = () => {
@@ -37,14 +39,25 @@ const Footer = ({
             </div>
             <div className="ryt-btn">
               <div className="main-btn-all more-news-btn">
-                <Link to="/contact" className="awesome-btn" aria-label="Get started with our services">
-                  <span className="btn-text">Let's Get Started!</span>
-                  <span className="btn-icon" aria-hidden="true">
-                    <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M0.74932 11.6218L11.3559 1.01522M11.3559 1.01522L3.13581 0.750059M11.3559 1.01522L11.6211 9.23534" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                    </svg>
-                  </span>
-                </Link>
+                {isContactPage ? (
+                  <a href="#contact-form" className="awesome-btn" aria-label="Go to the contact form">
+                    <span className="btn-text">Let's Get Started!</span>
+                    <span className="btn-icon" aria-hidden="true">
+                      <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M0.74932 11.6218L11.3559 1.01522M11.3559 1.01522L3.13581 0.750059M11.3559 1.01522L11.6211 9.23534" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                      </svg>
+                    </span>
+                  </a>
+                ) : (
+                  <Link to="/contact" className="awesome-btn" aria-label="Get started with our services">
+                    <span className="btn-text">Let's Get Started!</span>
+                    <span className="btn-icon" aria-hidden="true">
+                      <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M0.74932 11.6218L11.3559 1.01522M11.3559 1.01522L3.13581 0.750059M11.3559 1.01522L11.6211 9.23534" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                      </svg>
+                    </span>
+                  </Link>
+                )}
               </div>
             </div>
           </div>

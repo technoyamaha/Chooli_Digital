@@ -1,6 +1,7 @@
 import { Fragment, useState } from 'react';
 import {
   getImageUrl,
+  hasDisplayContent,
   hasRichText,
   sanitizeClassNames,
 } from '../../utils/flexiblePage';
@@ -65,14 +66,14 @@ const renderTitle = (html) =>
     <div className="sub-h2" dangerouslySetInnerHTML={{ __html: html }} />
   ) : null;
 
-const hasPlainText = (value) => String(value || '').trim().length > 0;
+const hasPlainText = hasDisplayContent;
 
 const hasImage = (value) => Boolean(getImageUrl(value));
 
 const hasCardContent = (card) =>
   hasRichText(card?.title) || hasRichText(card?.body) || hasImage(card?.image);
 
-const hasFaqContent = (item) => hasPlainText(item?.question) || hasPlainText(item?.answer);
+const hasFaqContent = (item) => hasPlainText(item?.question) && hasPlainText(item?.answer);
 
 const getCardLayout = (section) =>
   ['boxed', 'service_grid'].includes(section?.cardLayout) ? section.cardLayout : 'grid';
@@ -148,7 +149,9 @@ const SectionShell = ({ section, children, baseClass = '' }) => {
 const TextMediaSection = ({ section }) => {
   const imageUrl = getImageUrl(section.image);
   const showImage = imageUrl && section.imagePosition !== 'none';
-  const listItems = Array.isArray(section.listItems) ? section.listItems.filter(Boolean) : [];
+  const listItems = Array.isArray(section.listItems)
+    ? section.listItems.filter(hasDisplayContent)
+    : [];
   const showChecklistBox = Boolean(section.contentBoxEnabled && listItems.length);
   const moveBodyWithImage = Boolean(showImage && showChecklistBox);
   const reverse = section.imagePosition === 'right';
@@ -161,6 +164,7 @@ const TextMediaSection = ({ section }) => {
     !showImage &&
     !hasRichText(section.body) &&
     !hasRichText(section.contentBoxTitle) &&
+    !hasRichText(section.contentBoxBottomContent) &&
     !listItems.length &&
     !hasPlainText(section.buttonText)
   ) {
@@ -184,7 +188,7 @@ const TextMediaSection = ({ section }) => {
           {listItems.map((item, index) => (
             <li key={`${item}-${index}`}>
               <CheckIcon />
-              <span className="list-text">{item}</span>
+              <div className="list-text" dangerouslySetInnerHTML={{ __html: item }} />
             </li>
           ))}
         </ul>
@@ -211,7 +215,7 @@ const TextMediaSection = ({ section }) => {
           {listItems.map((item, index) => (
             <li key={`${item}-${index}`}>
               <CheckIcon />
-              <span className="list-text">{item}</span>
+              <div className="list-text" dangerouslySetInnerHTML={{ __html: item }} />
             </li>
           ))}
         </ul>
@@ -278,8 +282,9 @@ const CardsSection = ({ section }) => {
   const cardColumns = getCardColumns(section);
   const showNumbers = Boolean(section.cardNumbering || cardLayout === 'service_grid');
   const cardCount = Math.min(cards.length, 3);
+  const hasBottomContent = hasRichText(section.cardBottomContent);
 
-  if (!heading && !cards.length) return null;
+  if (!heading && !cards.length && !hasBottomContent) return null;
 
   return (
     <SectionShell
@@ -290,40 +295,42 @@ const CardsSection = ({ section }) => {
       section={section}
       heading={heading}
     >
-      <div
-        className={classNames(
-          'why-choose-ppc-box-wrapper flexible-card-grid',
-          `flexible-card-layout-${cardLayout}`,
-          `flexible-card-columns-${cardColumns}`,
-          `flexible-card-count-${cardCount}`,
-          showNumbers && 'flexible-card-has-numbers',
-        )}
-      >
-        {cards.map((card, index) => (
-          <div
-            className={classNames(
-              'why-choose-ppc-box white-box flexible-card',
-              sanitizeClassNames(card.customClass),
-            )}
-            key={card.id}
-          >
-            {card.image && (
-              <div className="image-wrapper flexible-card-image">
-                <img src={getImageUrl(card.image)} alt={card.imageAlt || ''} />
-              </div>
-            )}
-            {showNumbers && (
-              <div className={`circle-number ${styles.circleNumbercount}`}>
-                <h3>{String(index + 1).padStart(2, '0')}</h3>
-              </div>
-            )}
-            {hasRichText(card.title) && (
-              <h4 dangerouslySetInnerHTML={{ __html: card.title }} />
-            )}
-            {renderRichText(card.body)}
-          </div>
-        ))}
-      </div>
+      {cards.length > 0 && (
+        <div
+          className={classNames(
+            'why-choose-ppc-box-wrapper flexible-card-grid',
+            `flexible-card-layout-${cardLayout}`,
+            `flexible-card-columns-${cardColumns}`,
+            `flexible-card-count-${cardCount}`,
+            showNumbers && 'flexible-card-has-numbers',
+          )}
+        >
+          {cards.map((card, index) => (
+            <div
+              className={classNames(
+                'why-choose-ppc-box white-box flexible-card',
+                sanitizeClassNames(card.customClass),
+              )}
+              key={card.id}
+            >
+              {hasImage(card.image) && (
+                <div className="image-wrapper flexible-card-image">
+                  <img src={getImageUrl(card.image)} alt={card.imageAlt || ''} />
+                </div>
+              )}
+              {showNumbers && (
+                <div className={`circle-number ${styles.circleNumbercount}`}>
+                  <h3>{String(index + 1).padStart(2, '0')}</h3>
+                </div>
+              )}
+              {hasRichText(card.title) && (
+                <h4 dangerouslySetInnerHTML={{ __html: card.title }} />
+              )}
+              {renderRichText(card.body)}
+            </div>
+          ))}
+        </div>
+      )}
       {renderRichText(section.cardBottomContent, 'flexible-card-bottom-content')}
     </SectionHeadingLayout>
   </SectionShell>
@@ -369,7 +376,7 @@ const TabsSection = ({ section }) => {
                   >
                     {renderRichText(activeTab.body, 'disp-blk disc')}
                   </div>
-                  {activeTab.image && (
+                  {hasImage(activeTab.image) && (
                     <div className="ryt-content-td seo-inner-tab-content-right">
                       <div className="image-wrapper">
                         <img src={getImageUrl(activeTab.image)} alt={activeTab.imageAlt || ''} />
@@ -482,7 +489,9 @@ const CtaSection = ({ section }) => {
 };
 
 const IconListSection = ({ section }) => {
-  const items = Array.isArray(section.iconItems) ? section.iconItems.filter(Boolean) : [];
+  const items = Array.isArray(section.iconItems)
+    ? section.iconItems.filter(hasDisplayContent)
+    : [];
   const isTwoColumn = section.iconListLayout === 'two_column';
   const isListLeft = section.iconListPosition === 'left';
   const headingPosition = getHeadingPosition(section);
@@ -495,7 +504,13 @@ const IconListSection = ({ section }) => {
     body: isTwoColumn && !isSideHeading ? '' : section.body,
   });
 
-  if (!items.length && !hasRichText(section.body) && !heading) return null;
+  if (
+    !items.length &&
+    !hasRichText(section.body) &&
+    !hasRichText(section.iconListTitle) &&
+    !hasRichText(section.iconListBottomContent) &&
+    !heading
+  ) return null;
 
   const listPanel = (
     <div className={listClassName}>
