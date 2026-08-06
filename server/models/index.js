@@ -165,12 +165,12 @@ Comment.belongsTo(User, {
 
 // Page self associations
 Page.belongsTo(Page, {
-  foreignKey: "serviceId",
+  foreignKey: "parentId",
   as: "parent",
 });
 
 Page.hasMany(Page, {
-  foreignKey: "serviceId",
+  foreignKey: "parentId",
   as: "children",
 });
 

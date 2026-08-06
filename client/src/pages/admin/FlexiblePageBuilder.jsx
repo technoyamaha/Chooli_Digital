@@ -21,6 +21,7 @@ import styles from './FlexiblePageBuilder.module.css';
 const SECTION_TYPES = [
   { value: 'text_media', label: 'Text / Image' },
   { value: 'cards', label: 'Cards' },
+  { value: 'case_study_grid', label: 'Dynamic Case Study Grid' },
   { value: 'tabs', label: 'Tabs' },
   { value: 'faq', label: 'FAQ' },
   { value: 'cta', label: 'CTA' },
@@ -154,6 +155,29 @@ const FlexiblePageBuilder = () => {
     () => (Array.isArray(layoutData.sections) ? layoutData.sections : []),
     [layoutData.sections],
   );
+  const listingCard = {
+    category: '',
+    excerpt: '',
+    image: '',
+    imageAlt: '',
+    metrics: [],
+    ...(layoutData.listingCard || {}),
+  };
+
+  const updateListingCard = (updates) => {
+    setLayoutData((prev) => ({
+      ...prev,
+      listingCard: {
+        category: '',
+        excerpt: '',
+        image: '',
+        imageAlt: '',
+        metrics: [],
+        ...(prev.listingCard || {}),
+        ...updates,
+      },
+    }));
+  };
 
   const fetchPage = async () => {
     try {
@@ -474,6 +498,60 @@ const FlexiblePageBuilder = () => {
               />
             </div>
           </div>
+
+          <div className={styles.sidebarCard}>
+            <h3>Dynamic Card Details</h3>
+            <p className={styles.sidebarHelp}>
+              Used when this page appears as a child inside a Dynamic Case Study Grid.
+            </p>
+            <div className={styles.field}>
+              <label>Category</label>
+              <input
+                value={listingCard.category}
+                onChange={(event) => updateListingCard({ category: event.target.value })}
+                placeholder="e.g. SEO"
+              />
+            </div>
+            <div className={styles.field}>
+              <label>Card Excerpt</label>
+              <textarea
+                value={listingCard.excerpt}
+                onChange={(event) => updateListingCard({ excerpt: event.target.value })}
+                placeholder="Short summary shown on the case-study card"
+              />
+            </div>
+            <ImageField
+              label="Card Image"
+              value={listingCard.image}
+              altValue={listingCard.imageAlt}
+              onChange={(value) => updateListingCard({ image: value })}
+              onAltChange={(value) => updateListingCard({ imageAlt: value })}
+            />
+            <div className={styles.field}>
+              <label>Card Metrics</label>
+              <textarea
+                value={(listingCard.metrics || [])
+                  .map((metric) => `${metric.value || ''} | ${metric.label || ''}`)
+                  .join('\n')}
+                onChange={(event) =>
+                  updateListingCard({
+                    metrics: event.target.value
+                      .split('\n')
+                      .map((line) => {
+                        const [value, ...labelParts] = line.split('|');
+                        return {
+                          value: value.trim(),
+                          label: labelParts.join('|').trim(),
+                        };
+                      })
+                      .filter((metric) => metric.value || metric.label),
+                  })
+                }
+                placeholder={'+126% | Organic Traffic\n+81% | Appointment Requests'}
+              />
+              <small className={styles.hint}>One metric per line: value | label</small>
+            </div>
+          </div>
         </aside>
       </div>
 
@@ -732,6 +810,35 @@ const SectionEditor = ({
             />
           </div>
         </>
+      )}
+
+      {section.type === 'case_study_grid' && (
+        <div className={styles.grid}>
+          <label className={styles.checkboxField}>
+            <input
+              type="checkbox"
+              checked={section.caseStudyShowFilters !== false}
+              onChange={(event) => onUpdate({ caseStudyShowFilters: event.target.checked })}
+            />
+            Show category filters
+          </label>
+          <div className={styles.field}>
+            <label>Card Button Text</label>
+            <input
+              value={section.caseStudyButtonText || ''}
+              onChange={(event) => onUpdate({ caseStudyButtonText: event.target.value })}
+              placeholder="View Case Study"
+            />
+          </div>
+          <div className={styles.field}>
+            <label>Empty State Text</label>
+            <input
+              value={section.caseStudyEmptyText || ''}
+              onChange={(event) => onUpdate({ caseStudyEmptyText: event.target.value })}
+              placeholder="No case studies are available yet."
+            />
+          </div>
+        </div>
       )}
 
       {section.type === 'tabs' && (

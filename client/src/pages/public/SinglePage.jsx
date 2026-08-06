@@ -109,7 +109,10 @@ const SinglePage = () => {
       />
 
       {flexiblePageData ? (
-        <FlexiblePageRenderer data={flexiblePageData} />
+        <FlexiblePageRenderer
+          data={flexiblePageData}
+          childPages={page.children || []}
+        />
       ) : (
         <section className="bussiness-block define_float seo-service-section">
           {hasPageTitle && (
