@@ -859,8 +859,19 @@ const SectionEditor = ({
             onDeleteItem={onDeleteItem}
             onUpdateItem={onUpdateItem}
           />
+          <div className={styles.field}>
+            <label>Chart Title</label>
+            <input
+              value={section.statisticsChartTitle || ''}
+              onChange={(event) => onUpdate({ statisticsChartTitle: event.target.value })}
+              placeholder="Monthly Inbound Growth Vector (6 Months)"
+            />
+            <small className={styles.hint}>
+              This text appears above the uploaded graph.
+            </small>
+          </div>
           <ImageField
-            label="Chart Image (optional)"
+            label="Graph Image (optional)"
             value={section.statisticsChart}
             altValue={section.statisticsChartAlt}
             onChange={(value) => onUpdate({ statisticsChart: value })}

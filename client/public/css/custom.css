@@ -1561,7 +1561,6 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
 }
 .our-strategic-main-section .heading-wrapper.heading-container-sm {
     flex-direction: row;
-    margin-bottom: 50px !important;
     gap: 60px;
 }
 .our-strategic-main-section .heading-wrapper.heading-container-sm div {
@@ -1585,7 +1584,7 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
 .our-strategic-main-section .flexible-card-has-numbers .disp-blk ul li {
     padding-left: 15px;
 }
-.the-challenges-section .white-box.flexible-card {
+.the-challenges-section .white-box, .key-takeways-study-section .white-box {
     padding: 30px;
     border-radius: 30px;
     box-shadow: 0px 4px 44px 0px rgba(0, 0, 0, 0.05);
@@ -1595,7 +1594,7 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     max-width: 920px;
     margin: 0 auto 40px;
 }
-.the-challenges-section .why-choose-ppc-box-wrapper {
+.the-challenges-section .why-choose-ppc-box-wrapper, .key-takeways-study-section .why-choose-ppc-box-wrapper {
     gap: 30px;
 }
 .the-challenges-section .white-box h4 {
@@ -1604,22 +1603,37 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     color: rgba(0, 0, 0, 1);
     position: relative;
 }
+.key-takeways-study-section .white-box h4{
+    font-size: 24px;
+    line-height: 31px;
+    color: rgba(0, 0, 0, 1);
+    margin: 0;
+}
 .the-challenges-section .white-box h4::before {
     content: "";
     position: absolute;
     width: 55px;
     height: 4px;
-    background: rgba(23, 55, 106, 1);
+    background: rgba(23, 55, 106, 1);   
     bottom: -20px;
 }
-.the-challenges-section .white-box .disp-blk span {
+.the-challenges-section .white-box .disp-blk span, .key-takeways-study-section .white-box .disp-blk span {
     font-size: 16px;
     line-height: 28px;
     color: rgba(89, 88, 93, 0.8);
 }
-
-
-
+.key-takeways-study-section .heading-wrapper {
+    margin-bottom: 40px;
+}
+.key-takeways-study-section .heading-wrapper .sub-h2 {
+    margin-left: 0;
+}
+.case-study-detail-page .flexible-section .heading-wrapper {
+    margin-bottom: 40px;
+}
+.main-top-heading-wrapper {
+    padding-bottom: 0 !important;
+}
 
 
 
@@ -1724,6 +1738,10 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
 .header-nav-col nav.navbar #navbarNav ul {
     gap: 10px;
 }
+.case-study-nationwide-service .ppc-inner-grid {
+    align-items: center;
+}
+
 }
 @media (max-width:1480px){
     .footer-botom-grid .container { padding-left: 15px; }
@@ -1800,7 +1818,9 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     .faq-outer-wrapper h3{ font-size: 36px; line-height: 46px; }
     section.about-really-section .heading-wrapper { margin: 0 auto 90px; }
     section.bussiness-block.local-business-sec { margin-bottom: 100px; }
-
+.case-study-nationwide-service .business-inner-grid .ryt-content-td {
+    gap: 30px;
+}
 
 
 }
