@@ -1517,7 +1517,6 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
 }
 .industrial-giants-main-section  .ppc-inner-grid {
     display: flex;
-    gap: 60px;
     flex-wrap: wrap;
 }
 .industrial-giants-main-section  .ryt-content-td {
@@ -1634,7 +1633,9 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
 .main-top-heading-wrapper {
     padding-bottom: 0 !important;
 }
-
+.our-strategic-main-section .heading-wrapper.heading-container-sm div h2 {
+    text-align: left;
+}
 
 
 
@@ -1821,7 +1822,24 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
 .case-study-nationwide-service .business-inner-grid .ryt-content-td {
     gap: 30px;
 }
-
+.case-study-detail-page .business-inner-grid .ryt-content-td .disp-blk span br {
+    display: none;
+}
+.our-strategic-main-section .flexible-card-has-numbers .circle-number h3 {
+    font-size: 25px;
+    line-height: 25px;
+}
+.our-strategic-main-section .flexible-card-has-numbers .circle-number {
+    width: 60px;
+    height: 60px;
+}
+.our-strategic-main-section .why-choose-ppc-box h4 {
+    font-size: 23px;
+    line-height: 30px;
+}
+.our-strategic-main-section .flexible-card-has-numbers .flexible-card {
+    gap: 15px;
+}
 
 }
 
@@ -1838,7 +1856,12 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     .footer-inner-btm-col { gap: 50px; }
     .footer-inner-btm-col .left-col-footer { width: calc(100% - 420px); }
 .main-tags-col .tags-name ul li { font-size: 18px; line-height: 28px; padding: 10px 15px; min-width: 190px; }
-
+.the-challenges-section .why-choose-ppc-box-wrapper, .key-takeways-study-section .why-choose-ppc-box-wrapper {
+    gap: 20px !important;
+}
+.rank-higher-section {
+    background-position: center;
+}
 }
 
 @media (max-width:1199px){
@@ -1969,8 +1992,39 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     width: 9px;
     height: 9px;
 }
-
+.our-strategic-main-section .flexible-card-grid.flexible-card-columns-auto.flexible-card-count-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
 }
+.the-challenges-section .white-box, .key-takeways-study-section .white-box {
+    border-radius: 20px;
+}
+.our-strategic-main-section .flexible-card-has-numbers .circle-number {
+    width: 58px;
+    height: 58px;
+    border-radius: 15px;
+    margin-bottom: 0;
+}
+.our-strategic-main-section .flexible-card-has-numbers .circle-number h3 {
+    font-size: 25px;
+    line-height: 25px;
+}
+.our-strategic-main-section .why-choose-ppc-box h4 {
+    font-size: 26px;
+    line-height: 34px;
+}
+.case-study-nationwide-service .business-inner-grid .ryt-content-td {
+    gap: 20px;
+}
+.case-study-detail-page .business-inner-grid .ryt-content-td .disp-blk {
+    gap: 20px;
+}
+.the-challenges-section .heading-wrapper {
+    margin: 0 auto 30px;
+    gap: 20px;
+}
+}
+
+
 
 @media (max-width:991px){
     .header-nav-col { gap: 20px; flex-direction: row-reverse; }
@@ -2071,6 +2125,28 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     .inner-page-banner-title .big-foot-logo img { max-width: 60px; }
     .inner-page-banner-title .big-foot-logo { bottom: 28%; left: 2%; }
     section.bussiness-block.local-business-sec { margin-bottom: 60px; }
+.key-takeways-study-section .heading-wrapper .sub-h2 {
+    margin-left: auto;
+}
+.case-study-nationwide-service .ppc-inner-grid {
+    grid-template-columns: 1fr;
+}
+.industrial-giants-main-section  .ryt-content-td {
+    width: 100% !important;
+}
+.industrial-giants-main-section .left-img-col-td.image-wrapper {
+    width: 100%;
+}
+.industrial-giants-main-section  .ppc-inner-grid {
+    flex-direction: column-reverse;
+}
+.our-strategic-main-section .flexible-card-has-numbers .flexible-card ul {
+    margin-top: 15px;
+}
+.case-study-nationwide-service .business-inner-grid .ryt-content-td {
+    gap: 15px;
+}
+
 
 
 }
@@ -2187,8 +2263,42 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
 .main-seo-leads-section .ryt-content-td {
     gap: 20px;
 }
-
-
+.our-strategic-main-section .heading-wrapper.heading-container-sm {
+    flex-direction: column;
+    gap: 15px;
+}
+.our-strategic-main-section .heading-wrapper.heading-container-sm div {
+    width: 100%;
+}
+.our-strategic-main-section .heading-wrapper.heading-container-sm div h2 {
+    text-align: center;
+}
+.our-strategic-main-section .heading-wrapper.heading-container-sm div .disp-blk {
+    text-align: center;
+}
+.our-strategic-main-section .flexible-card-grid.flexible-card-columns-auto.flexible-card-count-3 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 15px;
+}
+.our-strategic-main-section .why-choose-ppc-box h4 {
+    font-size: 24px;
+    line-height: 32px;
+}
+.our-strategic-main-section .flexible-card-has-numbers .circle-number {
+    width: 50px;
+    height: 50px;
+}
+.our-strategic-main-section .flexible-card-has-numbers .circle-number h3 {
+    font-size: 22px;
+    line-height: 22px;
+}
+.case-study-detail-page .business-inner-grid .ryt-content-td .disp-blk {
+    gap: 12px;
+}
+.the-challenges-section .heading-wrapper {
+    margin: 0 auto 20px;
+    gap: 15px;
+}
 }
 
 @media (max-width:575px){
@@ -2248,6 +2358,16 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     section.content-inner-1 .counter-reset .counter-increment {
     height: 100%;
 }
+.the-challenges-section .white-box h4 {
+    font-size: 22px;
+    line-height: 29px;
+}
+.our-strategic-main-section .why-choose-ppc-box h4 {
+    font-size: 22px;
+    line-height: 30px;
+}
+
+
 }
 
 @media (max-width:480px){
