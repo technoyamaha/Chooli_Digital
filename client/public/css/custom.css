@@ -1502,7 +1502,7 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
 .case-study-page .heading-wrapper {
     margin-bottom: 0 !important;
 }
-.case-study-detail-page .heading-wrapper {
+.main-heading-wrapper .heading-wrapper {
     margin-bottom: 0 !important;
 }
 .case-study-detail-page .business-inner-grid .ryt-content-td .disp-blk {
@@ -1543,10 +1543,11 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 20px;
 }
-.our-strategic-main-section .flexible-card-layout-service_grid.flexible-card-has-numbers .flexible-card {
+.our-strategic-main-section .flexible-card-has-numbers .flexible-card {
     padding: 30px;
     border-radius: 20px;
     gap: 20px;
+    background: rgba(255, 255, 255, 0.9);
 }
 .our-strategic-main-section .why-choose-ppc-box h4 {
     margin-bottom: 0;
@@ -1554,8 +1555,9 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     line-height: 36px;
     color: rgba(0, 0, 0, 1);
 }
-.our-strategic-main-section .flexible-card-layout-service_grid.flexible-card-has-numbers .flexible-card ul {
+.our-strategic-main-section .flexible-card-has-numbers .flexible-card ul {
     margin-top: 20px;
+    gap: 0;
 }
 .our-strategic-main-section .heading-wrapper.heading-container-sm {
     flex-direction: row;
@@ -1569,11 +1571,52 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     width: 100%;
     text-align: left;
 }
-
-
-
-
-
+.our-strategic-main-section .flexible-card-has-numbers .disp-blk span {
+    font-size: 16px;
+    line-height: 28px;
+}
+.our-strategic-main-section .flexible-card-has-numbers .flexible-card ul li:before {
+    background-image: none;
+    background-color: rgba(240, 112, 39, 1);
+    width: 8px;
+    height: 8px;
+    top: 10px;
+}
+.our-strategic-main-section .flexible-card-has-numbers .disp-blk ul li {
+    padding-left: 15px;
+}
+.the-challenges-section .white-box.flexible-card {
+    padding: 30px;
+    border-radius: 30px;
+    box-shadow: 0px 4px 44px 0px rgba(0, 0, 0, 0.05);
+    gap: 20px;
+}
+.the-challenges-section .heading-wrapper {
+    max-width: 920px;
+    margin: 0 auto 40px;
+}
+.the-challenges-section .why-choose-ppc-box-wrapper {
+    gap: 30px;
+}
+.the-challenges-section .white-box h4 {
+    font-size: 24px;
+    line-height: 31px;
+    color: rgba(0, 0, 0, 1);
+    position: relative;
+}
+.the-challenges-section .white-box h4::before {
+    content: "";
+    position: absolute;
+    width: 55px;
+    height: 4px;
+    background: rgba(23, 55, 106, 1);
+    bottom: -20px;
+}
+.the-challenges-section .white-box .disp-blk span {
+    font-size: 16px;
+    line-height: 28px;
+    color: rgba(89, 88, 93, 0.8);
+}
 
 
 

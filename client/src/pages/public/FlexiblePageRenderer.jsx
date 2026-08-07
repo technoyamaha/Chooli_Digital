@@ -345,7 +345,7 @@ const CardsSection = ({ section }) => {
               {hasImage(card.image) && (
                 <div
                   className={classNames(
-                    'image-wrapper',
+                    card.imageStyle === 'banner' && 'image-wrapper',
                     'flexible-card-image',
                     card.imageStyle === 'banner'
                       ? styles.flexibleCardImageBanner
