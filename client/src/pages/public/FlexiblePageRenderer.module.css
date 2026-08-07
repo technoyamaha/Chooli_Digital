@@ -16,6 +16,81 @@
     line-height: 34px;
 }
 
+/* Case study */
+
+.caseStudyCardContent {
+    padding: 40px 40px 20px;
+}
+.caseStudyCategory {
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 10px 22px;
+    border-radius: 40px;
+    color: rgba(0, 0, 0, 1);
+    font-size: 18px;
+    line-height: 32px;
+    background: rgba(238, 248, 255, 1);
+    border: 1px solid rgba(218, 240, 255, 1);
+    font-weight: 400;
+}
+.caseStudyCard h3 {
+    font-weight: 400;
+    font-size: 40px;
+    line-height: 50px;
+    text-transform: capitalize;
+    color: rgba(0, 0, 0, 1);
+    font-family: 'Cal Sans';
+}
+.caseStudyCard p {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 32px;
+    color: rgba(89, 88, 93, 0.9);
+    margin: 20px 0;
+}
+.caseStudyMetrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px 25px;
+    font-size: 16px;
+    line-height: 32px;
+    font-weight: 600;
+    color: rgba(0, 0, 0, 1);
+}
+.caseStudyMetrics strong {
+    color: rgba(240, 112, 39, 1);
+    font-weight: 600;
+}
+
+.caseStudyMetrics span:nth-child(2) strong {
+    color: rgba(0, 194, 47, 1);
+}
+.caseStudyImage img {
+    display: block;
+    border-radius: 30px;
+    width: 100%;
+}
+.caseStudyCard {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    overflow: hidden;
+    flex-direction: column;
+    border: 1px solid rgba(23, 55, 106, 0.5);
+    border-radius: 40px;
+    background: #fff;
+    justify-content: space-between;
+}
+.caseStudyImageBtn {
+    position: relative;
+    padding: 0 12px 12px;
+}
+
 .caseStudySection {
     padding-top: 80px;
     padding-bottom: 80px;
@@ -25,19 +100,19 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 8px;
-    margin: 28px 0 36px;
+    gap: 10px;
+    margin: 30px 0 60px;
 }
-
+.caseStudySection .heading-wrapper {
+    margin-bottom: 0;
+}
 .caseStudyFilters button {
-    padding: 8px 17px;
-    border: 1px solid #d8dfe8;
+    padding: 14px 24px;
+    border: 1px solid rgba(216, 216, 216, 1);
     border-radius: 999px;
     background: #fff;
-    color: #161616;
-    cursor: pointer;
-    font: inherit;
-    font-size: 13px;
+    font-size: 20px;
+    line-height: 32px;
     transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
 }
 
@@ -51,120 +126,53 @@
 .caseStudyGrid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 30px;
+    gap: 60px;
 }
-
-.caseStudyCard {
-    position: relative;
-    display: flex;
-    min-width: 0;
-    overflow: hidden;
-    flex-direction: column;
-    border: 1px solid #cbd6e5;
-    border-radius: 22px;
-    background: #fff;
-}
-
-.caseStudyCardContent {
-    padding: 26px 26px 20px;
-}
-
-.caseStudyCategory {
-    display: inline-flex;
-    align-items: center;
-    margin-bottom: 14px;
-    padding: 6px 11px;
-    border-radius: 999px;
-    background: #eef7ff;
-    color: #35506f;
-    font-size: 12px;
-    line-height: 1;
-}
-
 .caseStudyCategory::before {
-    width: 10px;
-    height: 8px;
-    margin-right: 6px;
-    border: 1px solid currentColor;
-    border-radius: 2px;
+    width: 20px;
+    height: 16px;
+    margin-right: 10px;
     content: '';
+    background-image: url('data:image/svg+xml,<svg width="22" height="18" viewBox="0 0 22 18" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0.75 2.75C0.75 2.21957 0.960714 1.71086 1.33579 1.33579C1.71086 0.960714 2.21957 0.75 2.75 0.75H4.495C4.98183 0.750213 5.45188 0.92799 5.817 1.25L8.089 3.25C8.45413 3.57201 8.92417 3.74979 9.411 3.75H18.75C19.2804 3.75 19.7891 3.96071 20.1642 4.33579C20.5393 4.71086 20.75 5.21957 20.75 5.75V14.75C20.75 15.2804 20.5393 15.7891 20.1642 16.1642C19.7891 16.5393 19.2804 16.75 18.75 16.75H2.75C2.21957 16.75 1.71086 16.5393 1.33579 16.1642C0.960714 15.7891 0.75 15.2804 0.75 14.75V2.75Z" stroke="%2317376A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+    background-repeat: no-repeat;
+    background-size: 20px;
 }
-
-.caseStudyCard h3 {
-    margin: 0 0 12px;
-    color: #111;
-    font-size: clamp(20px, 2vw, 28px);
-    line-height: 1.15;
-}
-
-.caseStudyCard p {
-    display: -webkit-box;
-    overflow: hidden;
-    margin: 0;
-    color: #69717c;
-    font-size: 14px;
-    line-height: 1.6;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-}
-
-.caseStudyMetrics {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 16px;
-    margin-top: 18px;
-    font-size: 11px;
-}
-
-.caseStudyMetrics strong {
-    color: #f07027;
-}
-
-.caseStudyImage {
-    min-height: 210px;
-    margin-top: auto;
-    overflow: hidden;
-}
-
-.caseStudyImage img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    min-height: 210px;
-    object-fit: cover;
-    transition: transform 0.35s ease;
-}
-
-.caseStudyCard:hover .caseStudyImage img {
-    transform: scale(1.035);
-}
-
 .caseStudyLink {
     position: absolute;
-    bottom: 22px;
+    top: 50%;
     left: 50%;
     display: inline-flex;
     align-items: center;
-    gap: 9px;
-    padding: 7px 8px 7px 18px;
+    gap: 22px;
+    padding: 5px 5px 5px 32px;
     border-radius: 999px;
     background: #fff;
     color: #111;
-    font-size: 12px;
+    font-size: 20px;
+    line-height: 24px;
     font-weight: 600;
-    text-decoration: none;
-    transform: translateX(-50%);
+    transform: translate(-50%, -50%);
     white-space: nowrap;
+    border: 1px solid rgba(0, 0, 0, 0.3);
+}
+.caseStudyLink:hover {
+    color: #fff;
+    background: #111;
+}
+.caseStudyLink:hover .caseStudyLinkIcon {
+    transform: rotate(
+45deg);
 }
 
 .caseStudyLinkIcon {
     display: inline-flex;
-    width: 28px;
-    height: 28px;
+    width: 52px;
+    height: 52px;
     align-items: center;
     justify-content: center;
     border-radius: 50%;
     background: #f07027;
+    transition: 0.3s all;
 }
 
 .caseStudyEmpty {
@@ -172,6 +180,142 @@
     color: #69717c;
     text-align: center;
 }
+
+
+
+
+
+
+
+@media (max-width:1480px) {
+
+.caseStudyGrid {
+    gap: 30px;
+}
+.caseStudyCard h3 {
+    font-size: 36px;
+    line-height: 46px;
+}
+.caseStudyCategory {
+    padding: 7px 20px;
+    font-size: 16px;
+    line-height: 30px;
+}
+.caseStudyCardContent {
+    padding: 30px 30px 20px;
+}
+.caseStudyCard {
+    border-radius: 30px;
+}
+.caseStudyFilters button {
+    padding: 10px 24px;
+    font-size: 18px;
+    line-height: 30px;
+}
+
+
+}
+
+
+
+@media (max-width: 1200px) {
+    .caseStudyGrid {
+    gap: 20px;
+}
+.caseStudyCardContent {
+    padding: 30px 20px 20px;
+}
+.caseStudyCard h3 {
+    font-size: 32px;
+    line-height: 42px;
+}
+.caseStudyCard p {
+    font-size: 18px;
+    line-height: 30px;
+    margin: 15px 0;
+}
+.caseStudyCategory {
+    margin-bottom: 15px;
+}
+.caseStudyImage img {
+    border-radius: 20px;
+}
+.caseStudyLink {
+    gap: 12px;
+    font-size: 18px;
+    line-height: 22px;
+}
+.caseStudyLinkIcon {
+    width: 45px;
+    height: 45px;
+}
+
+
+}
+
+@media (max-width: 1024px) {
+.caseStudyLink {
+    line-height: 20px;
+    padding: 5px 5px 5px 22px;
+    font-size: 16px;
+}
+.caseStudyLinkIcon {
+    width: 42px;
+    height: 42px;
+}
+.caseStudyCard h3 {
+    font-size: 30px;
+    line-height: 40px;
+}
+
+
+}
+
+
+@media (max-width: 991px) {
+    .caseStudyCategory {
+    padding: 5px 17px;
+    font-size: 14px;
+    line-height: 25px;
+}
+.caseStudyCard h3 {
+    font-size: 26px;
+    line-height: 36px;
+}
+.caseStudyFilters {
+    margin: 20px 0 40px;
+}
+.caseStudyFilters button {
+    padding: 8px 20px;
+    font-size: 16px;
+    line-height: 22px;
+}
+.caseStudyCardContent {
+    padding: 20px 20px 15px;
+}
+.caseStudyCard {
+    border-radius: 20px;
+}
+.caseStudyGrid {
+    gap: 15px;
+}
+.caseStudyCard p {
+    font-size: 16px;
+    line-height: 26px;
+    margin: 10px 0;
+}
+.caseStudyLinkIcon {
+    width: 40px;
+    height: 40px;
+}
+.caseStudyMetrics {
+    font-size: 14px;
+    line-height: 24px;
+    gap: 5px 20px;
+}
+
+}
+
 
 @media (max-width: 767px) {
     .caseStudySection {
@@ -197,4 +341,23 @@
         font-size: 18px;
         line-height: 24px;
     }
+.caseStudyLinkIcon {
+    width: 35px;
+    height: 35px;
+}
+.caseStudyCard h3 {
+    font-size: 24px;
+    line-height: 34px;
+}
+
+
+}
+
+
+@media (max-width: 480px) {
+.caseStudyLink {
+    padding: 5px 5px 5px 20px;
+    font-size: 15px;
+}
+
 }

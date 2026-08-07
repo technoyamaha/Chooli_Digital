@@ -1499,6 +1499,90 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
 .flexible-raw-html-content > *:last-child {
     margin-bottom: 0;
 }
+.case-study-page .heading-wrapper {
+    margin-bottom: 0 !important;
+}
+.case-study-detail-page .heading-wrapper {
+    margin-bottom: 0 !important;
+}
+.case-study-detail-page .business-inner-grid .ryt-content-td .disp-blk {
+    gap: 30px;
+}
+.industrial-giants-main-section .left-img-col-td.image-wrapper {
+    width: 487px;
+    height: 100%;
+}   
+.industrial-giants-main-section  .ryt-content-td {
+    width: calc(100% - 547px);
+}
+.industrial-giants-main-section  .ppc-inner-grid {
+    display: flex;
+    gap: 60px;
+    flex-wrap: wrap;
+}
+.industrial-giants-main-section  .ryt-content-td {
+    width: calc(100% - 547px) !important;
+}
+.our-strategic-main-section .flexible-card-has-numbers .circle-number {
+    position: relative;
+    width: 68px;
+    height: 68px;
+    border: 0;
+    border-radius: 20px;
+    top: 0;
+    left: 0;
+    margin-bottom: 10px;
+}
+.our-strategic-main-section .flexible-card-has-numbers .circle-number h3 {
+    font-size: 28px;
+    line-height: 28px;
+    font-weight: 600;
+    font-family: 'Golos Text';
+}
+.our-strategic-main-section .flexible-card-grid.flexible-card-columns-auto.flexible-card-count-3 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+.our-strategic-main-section .flexible-card-layout-service_grid.flexible-card-has-numbers .flexible-card {
+    padding: 30px;
+    border-radius: 20px;
+    gap: 20px;
+}
+.our-strategic-main-section .why-choose-ppc-box h4 {
+    margin-bottom: 0;
+    font-size: 28px;
+    line-height: 36px;
+    color: rgba(0, 0, 0, 1);
+}
+.our-strategic-main-section .flexible-card-layout-service_grid.flexible-card-has-numbers .flexible-card ul {
+    margin-top: 20px;
+}
+.our-strategic-main-section .heading-wrapper.heading-container-sm {
+    flex-direction: row;
+    margin-bottom: 50px !important;
+    gap: 60px;
+}
+.our-strategic-main-section .heading-wrapper.heading-container-sm div {
+        width: calc(50% - 30px);
+}
+.our-strategic-main-section .heading-wrapper.heading-container-sm div .disp-blk {
+    width: 100%;
+    text-align: left;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*==================----------------Resposnive-start-here---------------------=====================*/
 
 @media (max-width:1199px){
     .local-seo-page .left-content-td .disp-blk.disc h3 {
@@ -1545,9 +1629,6 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     }
 }
 
-
-
-/*==================----------------Resposnive-start-here---------------------=====================*/
 
 @media (max-width: 1800px) and (min-width: 1441px){
     .site-main-banner  .big-foot-logo { left: 1%; }
