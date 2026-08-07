@@ -40,6 +40,16 @@ export const createFlexibleSection = (type = 'text_media') => ({
   contentBoxEnabled: false,
   contentBoxTitle: '',
   contentBoxBottomContent: '',
+  textMediaMetrics: [],
+  textMediaMetricsPosition: 'below_content',
+  statisticsMetrics: [],
+  statisticsChart: '',
+  statisticsChartAlt: '',
+  testimonialQuote: '',
+  testimonialAuthor: '',
+  testimonialRole: '',
+  testimonialImage: '',
+  testimonialImageAlt: '',
   rawHtml: '',
   cardLayout: 'grid',
   cardColumns: 'auto',
@@ -65,6 +75,7 @@ export const createFlexibleCard = () => ({
   body: '',
   image: '',
   imageAlt: '',
+  imageStyle: 'icon',
   customClass: '',
 });
 
@@ -73,6 +84,13 @@ export const createFlexibleFaq = () => ({
   question: '',
   answer: '',
   customClass: '',
+});
+
+export const createFlexibleMetric = () => ({
+  id: createSectionId(),
+  value: '',
+  label: '',
+  detail: '',
 });
 
 export const parseFlexiblePageContent = (content) => {
@@ -132,6 +150,13 @@ export const getFlexiblePageText = (data) => {
     pieces.push(section.iconListTitle);
     (section.listItems || []).forEach((item) => pieces.push(item));
     (section.iconItems || []).forEach((item) => pieces.push(item));
+    (section.textMediaMetrics || []).forEach((item) =>
+      pieces.push(item.value, item.label, item.detail),
+    );
+    (section.statisticsMetrics || []).forEach((item) =>
+      pieces.push(item.value, item.label, item.detail),
+    );
+    pieces.push(section.testimonialQuote, section.testimonialAuthor, section.testimonialRole);
     (section.cards || []).forEach((item) => pieces.push(item.title, item.body));
     (section.tabs || []).forEach((item) => pieces.push(item.title, item.body));
     (section.faqs || []).forEach((item) => pieces.push(item.question, item.answer));

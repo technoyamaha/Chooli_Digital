@@ -162,6 +162,12 @@ const TextMediaSection = ({ section }) => {
   const headingPosition = getHeadingPosition(section);
   const heading = renderSectionHeading(section, { body: '', subtitle: section.subtitle });
   const shouldShowTopHeading = headingPosition === 'top';
+  const metrics = (section.textMediaMetrics || []).filter(
+    (metric) => hasPlainText(metric?.value) || hasPlainText(metric?.label),
+  );
+  const metricsPosition = section.textMediaMetricsPosition === 'above_content'
+    ? 'above_content'
+    : 'below_content';
 
   if (
     !heading &&
@@ -170,6 +176,7 @@ const TextMediaSection = ({ section }) => {
     !hasRichText(section.contentBoxTitle) &&
     !hasRichText(section.contentBoxBottomContent) &&
     !listItems.length &&
+    !metrics.length &&
     !hasPlainText(section.buttonText)
   ) {
     return null;
@@ -186,6 +193,7 @@ const TextMediaSection = ({ section }) => {
   const renderContentColumn = (columnHeading = null) => (
     <div className="ryt-content-td">
       {columnHeading}
+      {metricsPosition === 'above_content' && <TextMediaMetrics metrics={metrics} />}
       {!moveBodyWithImage && renderRichText(section.body, 'disp-blk disc')}
       {!showChecklistBox && listItems.length > 0 && (
         <ul className="seo-benefits-list">
@@ -207,6 +215,7 @@ const TextMediaSection = ({ section }) => {
           </a>
         </div>
       )}
+      {metricsPosition === 'below_content' && <TextMediaMetrics metrics={metrics} />}
     </div>
   );
 
@@ -279,6 +288,22 @@ const TextMediaSection = ({ section }) => {
   );
 };
 
+const TextMediaMetrics = ({ metrics }) => {
+  if (!metrics.length) return null;
+
+  return (
+    <div className={styles.textMediaMetrics}>
+      {metrics.map((metric, index) => (
+        <div className={styles.textMediaMetricCard} key={metric.id || `${metric.value}-${index}`}>
+          <strong>{metric.value}</strong>
+          <span>{metric.label}</span>
+          {metric.detail && <small>{metric.detail}</small>}
+        </div>
+      ))}
+    </div>
+  );
+};
+
 const CardsSection = ({ section }) => {
   const cards = (section.cards || []).filter(hasCardContent);
   const heading = renderSectionHeading(section, { className: 'heading-container-sm' });
@@ -318,7 +343,15 @@ const CardsSection = ({ section }) => {
               key={card.id}
             >
               {hasImage(card.image) && (
-                <div className="image-wrapper flexible-card-image">
+                <div
+                  className={classNames(
+                    'image-wrapper',
+                    'flexible-card-image',
+                    card.imageStyle === 'banner'
+                      ? styles.flexibleCardImageBanner
+                      : styles.flexibleCardImageIcon,
+                  )}
+                >
                   <img src={getImageUrl(card.image)} alt={card.imageAlt || ''} />
                 </div>
               )}
@@ -338,6 +371,68 @@ const CardsSection = ({ section }) => {
       {renderRichText(section.cardBottomContent, 'flexible-card-bottom-content')}
     </SectionHeadingLayout>
   </SectionShell>
+  );
+};
+
+const StatisticsSection = ({ section }) => {
+  const metrics = (section.statisticsMetrics || []).filter(
+    (metric) => hasPlainText(metric?.value) || hasPlainText(metric?.label),
+  );
+  const heading = renderSectionHeading(section, { className: 'heading-container-sm' });
+
+  if (!heading && !metrics.length && !hasImage(section.statisticsChart)) return null;
+
+  return (
+    <SectionShell section={section} baseClass={styles.statisticsSection}>
+      {heading}
+      <div
+        className={classNames(
+          styles.statisticsLayout,
+          hasImage(section.statisticsChart) && styles.statisticsWithChart,
+        )}
+      >
+        {metrics.length > 0 && (
+          <div className={styles.statisticsMetrics}>
+            {metrics.map((metric, index) => (
+              <div className={styles.statisticsMetricCard} key={metric.id || `${metric.value}-${index}`}>
+                <strong>{metric.value}</strong>
+                <span>{metric.label}</span>
+                {metric.detail && <small>{metric.detail}</small>}
+              </div>
+            ))}
+          </div>
+        )}
+        {hasImage(section.statisticsChart) && (
+          <div className={styles.statisticsChart}>
+            <img src={getImageUrl(section.statisticsChart)} alt={section.statisticsChartAlt || ''} />
+          </div>
+        )}
+      </div>
+    </SectionShell>
+  );
+};
+
+const TestimonialSection = ({ section }) => {
+  if (!hasRichText(section.testimonialQuote) && !hasPlainText(section.testimonialAuthor)) {
+    return null;
+  }
+
+  return (
+    <SectionShell section={section} baseClass={styles.testimonialSection}>
+      <figure className={styles.testimonialCard}>
+        <span className={styles.testimonialQuoteMark} aria-hidden="true">“</span>
+        {renderRichText(section.testimonialQuote, styles.testimonialQuote)}
+        <figcaption className={styles.testimonialAuthor}>
+          {hasImage(section.testimonialImage) && (
+            <img src={getImageUrl(section.testimonialImage)} alt={section.testimonialImageAlt || ''} />
+          )}
+          <div>
+            {section.testimonialAuthor && <strong>{section.testimonialAuthor}</strong>}
+            {section.testimonialRole && <span>{section.testimonialRole}</span>}
+          </div>
+        </figcaption>
+      </figure>
+    </SectionShell>
   );
 };
 
@@ -700,6 +795,10 @@ const renderSection = (section, childPages) => {
       return <IconListSection section={section} />;
     case 'cards':
       return <CardsSection section={section} />;
+    case 'statistics':
+      return <StatisticsSection section={section} />;
+    case 'testimonial':
+      return <TestimonialSection section={section} />;
     case 'case_study_grid':
       return <CaseStudyGridSection section={section} childPages={childPages} />;
     case 'tabs':

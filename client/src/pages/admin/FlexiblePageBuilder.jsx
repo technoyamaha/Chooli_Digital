@@ -9,6 +9,7 @@ import uploadService from '../../services/uploadService';
 import {
   createFlexibleCard,
   createFlexibleFaq,
+  createFlexibleMetric,
   createFlexiblePageData,
   createFlexibleSection,
   FLEXIBLE_PAGE_VERSION,
@@ -26,6 +27,8 @@ const SECTION_TYPES = [
   { value: 'faq', label: 'FAQ' },
   { value: 'cta', label: 'CTA' },
   { value: 'icon_list', label: 'Icon List' },
+  { value: 'statistics', label: 'Statistics' },
+  { value: 'testimonial', label: 'Testimonial' },
   // { value: 'raw_html', label: 'Raw HTML' },
 ];
 
@@ -73,6 +76,11 @@ const createDefaultSection = (type) => {
 
   if (type === 'text_media') {
     section.listItems = [];
+    section.textMediaMetrics = [];
+  }
+
+  if (type === 'statistics') {
+    section.statisticsMetrics = Array.from({ length: 6 }, () => createFlexibleMetric());
   }
 
   if (type === 'icon_list') {
@@ -264,7 +272,11 @@ const FlexiblePageBuilder = () => {
   };
 
   const addItem = (sectionIndex, collectionKey) => {
-    const item = collectionKey === 'faqs' ? createFlexibleFaq() : createFlexibleCard();
+    const item = collectionKey === 'faqs'
+      ? createFlexibleFaq()
+      : ['textMediaMetrics', 'statisticsMetrics'].includes(collectionKey)
+        ? createFlexibleMetric()
+        : createFlexibleCard();
     setLayoutData((prev) => ({
       ...prev,
       sections: prev.sections.map((section, index) =>
@@ -716,6 +728,30 @@ const SectionEditor = ({
             items={section.listItems || []}
             onChange={(listItems) => onUpdate({ listItems })}
           />
+          <div className={styles.grid}>
+            <div className={styles.field}>
+              <label>Metric Cards Position</label>
+              <select
+                value={section.textMediaMetricsPosition || 'below_content'}
+                onChange={(event) =>
+                  onUpdate({ textMediaMetricsPosition: event.target.value })
+                }
+              >
+                <option value="below_content">Below text content</option>
+                <option value="above_content">Above text content</option>
+              </select>
+              <small className={styles.hint}>
+                Cards stay in the text column beside the image.
+              </small>
+            </div>
+          </div>
+          <TextMediaMetricsEditor
+            items={section.textMediaMetrics || []}
+            sectionIndex={sectionIndex}
+            onAddItem={onAddItem}
+            onDeleteItem={onDeleteItem}
+            onUpdateItem={onUpdateItem}
+          />
           {section.contentBoxEnabled && (
             <>
               <div className={styles.field}>
@@ -809,6 +845,57 @@ const SectionEditor = ({
               minHeight={220}
             />
           </div>
+        </>
+      )}
+
+      {section.type === 'statistics' && (
+        <>
+          <TextMediaMetricsEditor
+            label="Statistic"
+            collectionKey="statisticsMetrics"
+            items={section.statisticsMetrics || []}
+            sectionIndex={sectionIndex}
+            onAddItem={onAddItem}
+            onDeleteItem={onDeleteItem}
+            onUpdateItem={onUpdateItem}
+          />
+          <ImageField
+            label="Chart Image (optional)"
+            value={section.statisticsChart}
+            altValue={section.statisticsChartAlt}
+            onChange={(value) => onUpdate({ statisticsChart: value })}
+            onAltChange={(value) => onUpdate({ statisticsChartAlt: value })}
+          />
+        </>
+      )}
+
+      {section.type === 'testimonial' && (
+        <>
+          <div className={styles.field}>
+            <label>Quote</label>
+            <FlexibleHtmlEditor
+              value={section.testimonialQuote || ''}
+              onChange={(value) => onUpdate({ testimonialQuote: value })}
+              minHeight={220}
+            />
+          </div>
+          <div className={styles.grid}>
+            <div className={styles.field}>
+              <label>Author Name</label>
+              <input value={section.testimonialAuthor || ''} onChange={(event) => onUpdate({ testimonialAuthor: event.target.value })} placeholder="Marcus Shelby" />
+            </div>
+            <div className={styles.field}>
+              <label>Role / Company</label>
+              <input value={section.testimonialRole || ''} onChange={(event) => onUpdate({ testimonialRole: event.target.value })} placeholder="Operations Director, Nationwide Services, LLC" />
+            </div>
+          </div>
+          <ImageField
+            label="Author Portrait (optional)"
+            value={section.testimonialImage}
+            altValue={section.testimonialImageAlt}
+            onChange={(value) => onUpdate({ testimonialImage: value })}
+            onAltChange={(value) => onUpdate({ testimonialImageAlt: value })}
+          />
         </>
       )}
 
@@ -964,7 +1051,7 @@ const SectionEditor = ({
 
 const CommonContentFields = ({ section, onUpdate }) => (
   <>
-    {section.type !== 'raw_html' && (
+    {!['raw_html', 'testimonial'].includes(section.type) && (
       <div className={styles.field}>
         <label>Title</label>
         <FlexibleHtmlEditor
@@ -984,7 +1071,7 @@ const CommonContentFields = ({ section, onUpdate }) => (
         />
       </div>
     )}
-    {!['faq', 'raw_html'].includes(section.type) && (
+    {!['faq', 'raw_html', 'testimonial'].includes(section.type) && (
       <div className={styles.field}>
         <label>Body</label>
         <FlexibleHtmlEditor
@@ -1053,6 +1140,57 @@ const ChecklistItemsEditor = ({ items, onChange }) => {
     </div>
   );
 };
+
+const TextMediaMetricsEditor = ({
+  label = 'Small Metric Card',
+  collectionKey = 'textMediaMetrics',
+  items,
+  sectionIndex,
+  onAddItem,
+  onDeleteItem,
+  onUpdateItem,
+}) => (
+  <div className={styles.repeaterSection}>
+    <div className={styles.itemToolbar}>
+      <h4>{label}s</h4>
+      <button
+        className={styles.addButton}
+        type="button"
+        onClick={() => onAddItem(sectionIndex, collectionKey)}
+      >
+        Add {label}
+      </button>
+    </div>
+    {items.map((item, itemIndex) => (
+      <div className={styles.itemCard} key={item.id}>
+        <div className={styles.itemToolbar}>
+          <h4>{label} {itemIndex + 1}</h4>
+          <button
+            className={styles.dangerButton}
+            type="button"
+            onClick={() => onDeleteItem(sectionIndex, collectionKey, itemIndex)}
+          >
+            Delete
+          </button>
+        </div>
+        <div className={styles.grid}>
+          <div className={styles.field}>
+            <label>Value</label>
+            <input value={item.value || ''} onChange={(event) => onUpdateItem(sectionIndex, collectionKey, itemIndex, { value: event.target.value })} placeholder="+220%" />
+          </div>
+          <div className={styles.field}>
+            <label>Label</label>
+            <input value={item.label || ''} onChange={(event) => onUpdateItem(sectionIndex, collectionKey, itemIndex, { label: event.target.value })} placeholder="Organic Traffic Growth" />
+          </div>
+          <div className={styles.field}>
+            <label>Detail (optional)</label>
+            <input value={item.detail || ''} onChange={(event) => onUpdateItem(sectionIndex, collectionKey, itemIndex, { detail: event.target.value })} />
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+);
 
 const RawHtmlEditor = ({ value, onChange }) => (
   <div className={styles.field}>
@@ -1149,6 +1287,22 @@ const RepeaterEditor = ({
             })
           }
         />
+        {collectionKey === 'cards' && (
+          <div className={styles.field}>
+            <label>Card Image Display</label>
+            <select
+              value={item.imageStyle || 'icon'}
+              onChange={(event) =>
+                onUpdateItem(sectionIndex, collectionKey, itemIndex, {
+                  imageStyle: event.target.value,
+                })
+              }
+            >
+              <option value="icon">Icon (small blue square)</option>
+              <option value="banner">Banner (full card width)</option>
+            </select>
+          </div>
+        )}
       </div>
     ))}
   </div>
