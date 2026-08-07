@@ -527,19 +527,20 @@ const CaseStudyGridSection = ({ section, childPages }) => {
                   </div>
                 )}
               </div>
+              <div className={styles.caseStudyImageBtn}>
+                {card.image && (
+                  <div className={styles.caseStudyImage}>
+                    <img src={getImageUrl(card.image)} alt={card.imageAlt} />
+                  </div>
+                )}
 
-              {card.image && (
-                <div className={styles.caseStudyImage}>
-                  <img src={getImageUrl(card.image)} alt={card.imageAlt} />
-                </div>
-              )}
-
-              <Link className={styles.caseStudyLink} to={`/${card.slug}`}>
-                <span>{buttonText}</span>
-                <span className={styles.caseStudyLinkIcon} aria-hidden="true">
-                  <ArrowIcon />
-                </span>
-              </Link>
+                <Link className={styles.caseStudyLink} to={`/${card.slug}`}>
+                  <span>{buttonText}</span>
+                  <span className={styles.caseStudyLinkIcon} aria-hidden="true">
+                    <ArrowIcon />
+                  </span>
+                </Link>
+              </div>
             </article>
           ))}
         </div>
