@@ -36,6 +36,11 @@ module.exports = (sequelize) => {
         defaultValue: "draft",
         allowNull: false,
       },
+      noindex: {
+        type: DataTypes.BOOLEAN,
+        defaultValue: false,
+        allowNull: false,
+      },
       metaTitle: {
         type: DataTypes.STRING(255),
         allowNull: true,

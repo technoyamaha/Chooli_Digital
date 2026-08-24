@@ -156,6 +156,7 @@ const createPage = async (req, res, next) => {
       slug,
       content,
       status = "draft",
+      noindex = false,
       menuLocation = "none",
       template = "normal",
       pageType = "none",
@@ -271,6 +272,7 @@ const createPage = async (req, res, next) => {
       slug: finalSlug,
       content,
       status,
+      noindex: Boolean(noindex),
       menuLocation,
       template,
       pageType,
@@ -310,6 +312,7 @@ const updatePage = async (req, res, next) => {
       slug,
       content,
       status,
+      noindex,
       menuLocation,
       template,
       pageType,
@@ -473,6 +476,11 @@ const updatePage = async (req, res, next) => {
     if (status !== undefined && status !== page.status) {
       updateData.status = status;
       fieldsToUpdate.push("status");
+    }
+
+    if (noindex !== undefined && Boolean(noindex) !== page.noindex) {
+      updateData.noindex = Boolean(noindex);
+      fieldsToUpdate.push("noindex");
     }
 
     if (menuLocation !== undefined && menuLocation !== page.menuLocation) {
@@ -711,6 +719,7 @@ const getAllPagesAdmin = async (req, res, next) => {
       template,
       pageType,
       slug,
+      search,
     } = req.query;
 
     const parsedPage = parseInt(page, 10) || 1;
@@ -722,6 +731,14 @@ const getAllPagesAdmin = async (req, res, next) => {
     if (template) where.template = template;
     if (pageType) where.pageType = pageType;
     if (slug) where.slug = slug;
+    if (search?.trim()) {
+      const searchTerm = `%${search.trim()}%`;
+      where[Op.or] = [
+        { title: { [Op.like]: searchTerm } },
+        { slug: { [Op.like]: searchTerm } },
+        { metaTitle: { [Op.like]: searchTerm } },
+      ];
+    }
 
     const { count, rows: pages } = await Page.findAndCountAll({
       where,

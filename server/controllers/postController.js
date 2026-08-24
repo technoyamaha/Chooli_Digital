@@ -1,5 +1,6 @@
 const { Post, User, Category, Tag, Comment } = require("../models");
 const { HomepageSection, HomepageSectionField } = require("../models");
+const { Op } = require("sequelize");
 const slugify = require("../utils/slugify");
 const { isRequired } = require("../utils/validators");
 
@@ -8,7 +9,7 @@ const { isRequired } = require("../utils/validators");
  */
 const getAllPosts = async (req, res, next) => {
   try {
-    const { page = 1, limit = 10, status, authorId } = req.query;
+    const { page = 1, limit = 10, status, authorId, search } = req.query;
     const offset = (page - 1) * limit;
 
     // Build where clause
@@ -18,6 +19,14 @@ const getAllPosts = async (req, res, next) => {
     }
     if (authorId) {
       where.authorId = authorId;
+    }
+    if (search?.trim()) {
+      const searchTerm = `%${search.trim()}%`;
+      where[Op.or] = [
+        { title: { [Op.like]: searchTerm } },
+        { slug: { [Op.like]: searchTerm } },
+        { metaTitle: { [Op.like]: searchTerm } },
+      ];
     }
 
     // Query posts with associations
@@ -291,6 +300,7 @@ const createPost = async (req, res, next) => {
       excerpt,
       featuredImage,
       status = "draft",
+      noindex = false,
       metaTitle,
       metaDescription,
       keywords,
@@ -336,6 +346,7 @@ const createPost = async (req, res, next) => {
       excerpt,
       featuredImage,
       status,
+      noindex: Boolean(noindex),
       metaTitle,
       metaDescription,
       keywords: keywords || null,
@@ -399,6 +410,7 @@ const updatePost = async (req, res, next) => {
       excerpt,
       featuredImage,
       status,
+      noindex,
       metaTitle,
       metaDescription,
       keywords,
@@ -457,6 +469,7 @@ const updatePost = async (req, res, next) => {
           : post.featuredImage,
       // featuredImage: featuredImage !== undefined ? featuredImage : post.featuredImage,
       status: status !== undefined ? status : post.status,
+      noindex: noindex !== undefined ? Boolean(noindex) : post.noindex,
       metaTitle: metaTitle !== undefined ? metaTitle : post.metaTitle,
       metaDescription:
         metaDescription !== undefined ? metaDescription : post.metaDescription,
