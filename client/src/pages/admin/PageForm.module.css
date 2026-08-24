@@ -144,6 +144,35 @@
   border-top: 1px solid #dee2e6;
 }
 
+.checkboxGroup {
+  margin: 1rem 0;
+}
+
+.checkboxLabel {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  cursor: pointer;
+  color: #495057;
+}
+
+.checkboxLabel input {
+  width: auto;
+  margin-top: 0.2rem;
+}
+
+.checkboxLabel strong,
+.checkboxLabel small {
+  display: block;
+}
+
+.checkboxLabel small {
+  margin-top: 0.2rem;
+  color: #6c757d;
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
 
 /* 11-03-2026 */
 .header button{

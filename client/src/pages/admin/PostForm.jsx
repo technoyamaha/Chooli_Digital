@@ -33,6 +33,7 @@ const PostForm = () => {
     content: "",
     featuredImage: "",
     status: "draft",
+    noindex: false,
     metaTitle: "",
     metaDescription: "",
     // sourav
@@ -135,6 +136,7 @@ const PostForm = () => {
         content: post.content || "",
         featuredImage: post.featuredImage || "",
         status: post.status || "draft",
+        noindex: Boolean(post.noindex),
         metaTitle: post.metaTitle || "",
         metaDescription: post.metaDescription || "",
 
@@ -320,6 +322,7 @@ const PostForm = () => {
         slug: formData.slug,
         content: formData.content,
         status: formData.status,
+        noindex: formData.noindex,
         metaTitle: formData.metaTitle,
         metaDescription: formData.metaDescription,
         categoryIds: formData.categoryIds,
@@ -568,6 +571,24 @@ const PostForm = () => {
                 <option value="draft">Draft</option>
                 <option value="published">Published</option>
               </select>
+            </div>
+            <div className={styles.checkboxGroup}>
+                          <label htmlFor="noindex"> <strong> Disable page for Google Indexing</strong></label>
+
+              <label className={styles.checkboxLabel} htmlFor="noindex">
+                <input
+                  id="noindex"
+                  type="checkbox"
+                  checked={formData.noindex}
+                  onChange={(e) =>
+                    setFormData((prev) => ({ ...prev, noindex: e.target.checked }))
+                  }
+                />
+                <span>
+                  <strong>No index, no follow</strong>
+                  <small>Keep this post out of search results and prevent crawlers from following its links.</small>
+                </span>
+              </label>
             </div>
             <div className={styles.formActions}>
               <Button type="submit" disabled={loading || uploadingImage}>

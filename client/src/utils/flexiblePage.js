@@ -43,6 +43,7 @@ export const createFlexibleSection = (type = 'text_media') => ({
   textMediaMetrics: [],
   textMediaMetricsPosition: 'below_content',
   statisticsMetrics: [],
+  statisticsChartTitle: '',
   statisticsChart: '',
   statisticsChartAlt: '',
   testimonialQuote: '',
@@ -153,6 +154,7 @@ export const getFlexiblePageText = (data) => {
     (section.textMediaMetrics || []).forEach((item) =>
       pieces.push(item.value, item.label, item.detail),
     );
+    pieces.push(section.statisticsChartTitle);
     (section.statisticsMetrics || []).forEach((item) =>
       pieces.push(item.value, item.label, item.detail),
     );

@@ -23,6 +23,7 @@ const PageList = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [statusFilter, setStatusFilter] = useState("all");
+  const [searchTerm, setSearchTerm] = useState("");
   const [deleteModal, setDeleteModal] = useState({
     isOpen: false,
     pageId: null,
@@ -43,8 +44,9 @@ const PageList = () => {
   const [priorityEdits, setPriorityEdits] = useState({});
 
   useEffect(() => {
-    fetchPages();
-  }, [currentPage, statusFilter]);
+    const timer = setTimeout(fetchPages, 250);
+    return () => clearTimeout(timer);
+  }, [currentPage, statusFilter, searchTerm]);
 
   useEffect(() => {
     fetchPageOptions();
@@ -71,6 +73,9 @@ const PageList = () => {
 
       if (statusFilter !== "all") {
         params.status = statusFilter;
+      }
+      if (searchTerm.trim()) {
+        params.search = searchTerm.trim();
       }
 
       const data = await pageService.getAllPagesAdmin(params);
@@ -489,6 +494,20 @@ const PageList = () => {
       )}
 
       <div className={styles.filters}>
+        <div className={styles.searchGroup}>
+          <label htmlFor="page-search">Search:</label>
+          <input
+            id="page-search"
+            type="search"
+            value={searchTerm}
+            onChange={(e) => {
+              setSearchTerm(e.target.value);
+              setCurrentPage(1);
+            }}
+            placeholder="Search title or slug"
+            className={styles.searchInput}
+          />
+        </div>
         <div className={styles.filterGroup}>
           <label htmlFor="status">Status:</label>
           <select
@@ -509,7 +528,7 @@ const PageList = () => {
 
       {pages.length === 0 ? (
         <div className={styles.emptyState}>
-          <p>No pages found. Create your first page to get started!</p>
+          <p>{searchTerm ? "No pages match your search." : "No pages found. Create your first page to get started!"}</p>
           <Button
             onClick={() =>
               setCreateModal({

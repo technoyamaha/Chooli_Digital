@@ -18,6 +18,7 @@ const PostList = () => {
   // Filters
   const [statusFilter, setStatusFilter] = useState('all');
   const [authorFilter, setAuthorFilter] = useState('all');
+  const [searchTerm, setSearchTerm] = useState('');
   
   // Pagination
   const [currentPage, setCurrentPage] = useState(1);
@@ -25,8 +26,9 @@ const PostList = () => {
   const limit = 10;
 
   useEffect(() => {
-    fetchPosts();
-  }, [currentPage, statusFilter, authorFilter]);
+    const timer = setTimeout(fetchPosts, 250);
+    return () => clearTimeout(timer);
+  }, [currentPage, statusFilter, authorFilter, searchTerm]);
 
   const fetchPosts = async () => {
     try {
@@ -41,6 +43,9 @@ const PostList = () => {
       // Add status filter if not 'all'
       if (statusFilter !== 'all') {
         params.status = statusFilter;
+      }
+      if (searchTerm.trim()) {
+        params.search = searchTerm.trim();
       }
       
       // For Authors, only show their own posts
@@ -112,6 +117,20 @@ const PostList = () => {
       {success && <Alert type="success" message={success} onClose={() => setSuccess(null)} autoClose={true} duration={3000} />}
 
       <div className={styles.filters}>
+        <div className={styles.searchGroup}>
+          <label htmlFor="post-search">Search:</label>
+          <input
+            id="post-search"
+            type="search"
+            value={searchTerm}
+            onChange={(e) => {
+              setSearchTerm(e.target.value);
+              setCurrentPage(1);
+            }}
+            placeholder="Search title or slug"
+            className={styles.searchInput}
+          />
+        </div>
         <div className={styles.filterGroup}>
           <label htmlFor="status-filter">Status:</label>
           <select
@@ -152,7 +171,7 @@ const PostList = () => {
         <Loading text="Loading posts..." />
       ) : posts.length === 0 ? (
         <div className={styles.empty}>
-          <p>No posts found.</p>
+          <p>{searchTerm ? 'No posts match your search.' : 'No posts found.'}</p>
           <Button onClick={handleCreate}>Create your first post</Button>
         </div>
       ) : (

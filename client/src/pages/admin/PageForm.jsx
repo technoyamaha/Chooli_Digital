@@ -20,6 +20,7 @@ const PageForm = () => {
     slug: "",
     content: "",
     status: "draft",
+    noindex: false,
     menuLocation: "none",
     metaTitle: "",
     metaDescription: "",
@@ -70,6 +71,7 @@ const PageForm = () => {
           slug: page.slug || "",
           content: page.content || "",
           status: page.status || "draft",
+          noindex: Boolean(page.noindex),
           menuLocation: page.menuLocation || "none",
           metaTitle: page.metaTitle || "",
           metaDescription: page.metaDescription || "",
@@ -164,6 +166,7 @@ const PageForm = () => {
         slug: formData.slug.trim(),
         content: formData.content,
         status: formData.status,
+        noindex: formData.noindex,
         menuLocation: formData.menuLocation,
         metaTitle: formData.metaTitle.trim() || null,
         metaDescription: formData.metaDescription.trim() || null,
@@ -340,6 +343,22 @@ const PageForm = () => {
                   { value: "published", label: "Published" },
                 ]}
               />
+            </div>
+            <div className={styles.checkboxGroup}>
+                          <label htmlFor="noindex"> <strong> Disable page for Google Indexing</strong></label>
+
+              <label className={styles.checkboxLabel} htmlFor="noindex">
+                <input
+                  id="noindex"
+                  type="checkbox"
+                  checked={formData.noindex}
+                  onChange={(e) => handleChange("noindex", e.target.checked)}
+                />
+                <span>
+                  <strong>No index, no follow</strong>
+                  <small>Keep this page out of search results and prevent crawlers from following its links.</small>
+                </span>
+              </label>
             </div>
             <div className={styles.formGroup}>
               <label htmlFor="menuLocation">Menu Location</label>

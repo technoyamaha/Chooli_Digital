@@ -37,6 +37,32 @@
   gap: 0.5rem;
 }
 
+.searchGroup {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.searchGroup label {
+  font-weight: 500;
+  color: #495057;
+}
+
+.searchInput {
+  min-width: 230px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  background: white;
+  font-size: 0.95rem;
+}
+
+.searchInput:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
 .filterGroup label {
   font-weight: 500;
   color: #495057;
@@ -416,6 +442,16 @@
   .filterGroup {
     width: 100%;
     justify-content: space-between;
+  }
+
+  .searchGroup {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .searchInput {
+    min-width: 0;
+    flex: 1;
   }
 
   .filterSelect {

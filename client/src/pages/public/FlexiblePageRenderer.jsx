@@ -57,13 +57,32 @@ const getRichTextClassName = (className = '') =>
       .filter((name) => name && name !== 'disc'),
   );
 
-const renderRichText = (html, className = 'disc') =>
-  hasRichText(html) ? (
+const removeEmptyEditorMarkup = (html) => {
+  let cleanedHtml = String(html || '');
+  const emptyElementPattern = /<(p|span)(?:\s[^>]*)?>(?:\s|&nbsp;|<br\s*\/?\s*>)*<\/\1>/gi;
+
+  // A visual editor can create nested empty spans before adding an empty paragraph.
+  // Repeat the cleanup until no empty editor markup remains.
+  while (emptyElementPattern.test(cleanedHtml)) {
+    emptyElementPattern.lastIndex = 0;
+    cleanedHtml = cleanedHtml.replace(emptyElementPattern, '');
+  }
+
+  return cleanedHtml;
+};
+
+const renderRichText = (html, className = 'disc') => {
+  const cleanedHtml = removeEmptyEditorMarkup(html);
+  if (!hasRichText(cleanedHtml)) return null;
+
+  const resolvedClassName = getRichTextClassName(className);
+  return (
     <div
-      className={getRichTextClassName(className)}
-      dangerouslySetInnerHTML={{ __html: html }}
+      {...(resolvedClassName ? { className: resolvedClassName } : {})}
+      dangerouslySetInnerHTML={{ __html: cleanedHtml }}
     />
-  ) : null;
+  );
+};
 
 const renderTitle = (html) =>
   hasRichText(html) ? (
@@ -295,8 +314,8 @@ const TextMediaMetrics = ({ metrics }) => {
     <div className={styles.textMediaMetrics}>
       {metrics.map((metric, index) => (
         <div className={styles.textMediaMetricCard} key={metric.id || `${metric.value}-${index}`}>
-          <strong>{metric.value}</strong>
-          <span>{metric.label}</span>
+          {hasPlainText(metric.value) && <strong>{metric.value}</strong>}
+          {hasPlainText(metric.label) && <span>{metric.label}</span>}
           {metric.detail && <small>{metric.detail}</small>}
         </div>
       ))}
@@ -345,7 +364,7 @@ const CardsSection = ({ section }) => {
               {hasImage(card.image) && (
                 <div
                   className={classNames(
-                    'image-wrapper',
+                    card.imageStyle === 'banner' && 'image-wrapper',
                     'flexible-card-image',
                     card.imageStyle === 'banner'
                       ? styles.flexibleCardImageBanner
@@ -380,7 +399,12 @@ const StatisticsSection = ({ section }) => {
   );
   const heading = renderSectionHeading(section, { className: 'heading-container-sm' });
 
-  if (!heading && !metrics.length && !hasImage(section.statisticsChart)) return null;
+  if (
+    !heading &&
+    !metrics.length &&
+    !hasPlainText(section.statisticsChartTitle) &&
+    !hasImage(section.statisticsChart)
+  ) return null;
 
   return (
     <SectionShell section={section} baseClass={styles.statisticsSection}>
@@ -388,23 +412,27 @@ const StatisticsSection = ({ section }) => {
       <div
         className={classNames(
           styles.statisticsLayout,
-          hasImage(section.statisticsChart) && styles.statisticsWithChart,
+          (hasPlainText(section.statisticsChartTitle) || hasImage(section.statisticsChart)) &&
+            styles.statisticsWithChart,
         )}
       >
         {metrics.length > 0 && (
           <div className={styles.statisticsMetrics}>
             {metrics.map((metric, index) => (
               <div className={styles.statisticsMetricCard} key={metric.id || `${metric.value}-${index}`}>
-                <strong>{metric.value}</strong>
-                <span>{metric.label}</span>
+                {hasPlainText(metric.value) && <strong>{metric.value}</strong>}
+                {hasPlainText(metric.label) && <span>{metric.label}</span>}
                 {metric.detail && <small>{metric.detail}</small>}
               </div>
             ))}
           </div>
         )}
-        {hasImage(section.statisticsChart) && (
+        {(hasPlainText(section.statisticsChartTitle) || hasImage(section.statisticsChart)) && (
           <div className={styles.statisticsChart}>
-            <img src={getImageUrl(section.statisticsChart)} alt={section.statisticsChartAlt || ''} />
+            {hasPlainText(section.statisticsChartTitle) && <h3>{section.statisticsChartTitle}</h3>}
+            {hasImage(section.statisticsChart) && (
+              <img src={getImageUrl(section.statisticsChart)} alt={section.statisticsChartAlt || ''} />
+            )}
           </div>
         )}
       </div>
@@ -422,15 +450,21 @@ const TestimonialSection = ({ section }) => {
       <figure className={styles.testimonialCard}>
         <span className={styles.testimonialQuoteMark} aria-hidden="true">“</span>
         {renderRichText(section.testimonialQuote, styles.testimonialQuote)}
-        <figcaption className={styles.testimonialAuthor}>
-          {hasImage(section.testimonialImage) && (
-            <img src={getImageUrl(section.testimonialImage)} alt={section.testimonialImageAlt || ''} />
-          )}
-          <div>
-            {section.testimonialAuthor && <strong>{section.testimonialAuthor}</strong>}
-            {section.testimonialRole && <span>{section.testimonialRole}</span>}
-          </div>
-        </figcaption>
+        {(hasImage(section.testimonialImage) ||
+          hasPlainText(section.testimonialAuthor) ||
+          hasPlainText(section.testimonialRole)) && (
+          <figcaption className={styles.testimonialAuthor}>
+            {hasImage(section.testimonialImage) && (
+              <img src={getImageUrl(section.testimonialImage)} alt={section.testimonialImageAlt || ''} />
+            )}
+            {(hasPlainText(section.testimonialAuthor) || hasPlainText(section.testimonialRole)) && (
+              <div>
+                {hasPlainText(section.testimonialAuthor) && <strong>{section.testimonialAuthor}</strong>}
+                {hasPlainText(section.testimonialRole) && <span>{section.testimonialRole}</span>}
+              </div>
+            )}
+          </figcaption>
+        )}
       </figure>
     </SectionShell>
   );

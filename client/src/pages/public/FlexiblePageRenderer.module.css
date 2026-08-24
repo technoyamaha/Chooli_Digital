@@ -20,6 +20,7 @@
 
 .caseStudyCardContent {
     padding: 40px 40px 20px;
+    position: relative;
 }
 .caseStudyCategory {
     display: inline-flex;
@@ -74,6 +75,7 @@
     display: block;
     border-radius: 30px;
     width: 100%;
+    aspect-ratio: 676/327;
 }
 .caseStudyCard {
     position: relative;
@@ -114,6 +116,7 @@
     font-size: 20px;
     line-height: 32px;
     transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    min-width: 94px;
 }
 
 .caseStudyFilters button:hover,
@@ -180,8 +183,233 @@
     color: #69717c;
     text-align: center;
 }
+.caseStudyCard::before {
+    content: "";
+    position: absolute;
+    background-image: url(https://choolidigitalmarketing.com/backend/uploads/circle-dotted-ast-1786097990070-625718434.png);
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: center;
+    width: 100%;
+    height: 100%;
+}
 
+.flexibleCardImageIcon {
+    display: flex;
+    width: 76px;
+    height: 76px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px;
+    background: rgba(23, 55, 106, 1);
+}
 
+.flexibleCardImageIcon img {
+    display: block;
+    width: auto;
+    height: auto;
+    border-radius: 0;
+}
+
+.flexibleCardImageBanner {
+    width: calc(100% + 80px);
+    height: 180px;
+    margin: -40px -40px 24px;
+    overflow: hidden;
+    border-radius: 20px 20px 0 0;
+}
+
+.flexibleCardImageBanner img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.statisticsLayout {
+    display: grid;
+    gap: 16px;
+}
+
+.statisticsWithChart {
+    grid-template-columns: minmax(0, 1.7fr) minmax(270px, .8fr);
+    align-items: stretch;
+}
+
+.statisticsMetrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.statisticsMetricCard {
+    padding: 30px;
+    border-radius: 20px;
+    background: rgba(241, 241, 241, 1);
+    color: rgba(0, 0, 0, 1);
+}
+
+.statisticsMetricCard strong,
+.statisticsMetricCard span,
+.statisticsMetricCard small {
+    display: block;
+}
+
+.statisticsMetricCard strong {
+    font-size: 30px;
+    line-height: 39px;
+    font-weight: 400;
+    font-family: Cal Sans;
+}
+
+.statisticsMetricCard span {
+    margin: 20px 0 10px;
+    font-weight: 600;
+    line-height: 22px;
+    font-size: 18px;
+}
+
+.statisticsMetricCard small {
+    font-size: 16px;
+    line-height: 19px;
+}
+
+.statisticsChart {
+    display: flex;
+    min-height: 100%;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 30px;
+    background: rgba(241, 241, 241, 1);
+    padding: 33px 30px;
+}
+
+.statisticsChart h3 {
+    color: rgba(0, 0, 0, 1);
+    font-family: Golos Text;
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 39px;
+    max-width: 398px;
+}
+
+.statisticsChart img {
+display: block;
+width: 100%;
+height: auto;
+margin-top: auto;
+object-fit: contain;    
+}
+
+.testimonialCard {
+    text-align: center;
+    margin: 0;
+}
+
+.testimonialQuoteMark {
+    display: flex;
+    width: 132px;
+    height: 132px;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto;
+    border-radius: 50%;
+    background-color: rgba(23, 55, 106, 0.1);
+    color: #1d4079;
+    background-image: url('data:image/svg+xml,<svg width="46" height="34" viewBox="0 0 46 34" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12.7343 0.568881C13.0356 0.344761 13.3785 0.181695 13.7433 0.0889912C14.1082 -0.00371238 14.4879 -0.0242378 14.8608 0.0285877C15.2337 0.0814131 15.5924 0.206555 15.9165 0.396867C16.2406 0.587179 16.5238 0.838936 16.7498 1.13776C16.9758 1.43659 17.1402 1.77663 17.2337 2.13848C17.3272 2.50032 17.3479 2.87688 17.2946 3.24666C17.2413 3.61644 17.1151 3.97219 16.9232 4.29361C16.7313 4.61502 16.4775 4.89581 16.1761 5.11993C11.6902 8.45357 9.12028 11.699 7.65461 14.5349C9.13722 14.1599 10.6866 14.1255 12.1846 14.4344C13.6826 14.7434 15.0898 15.3874 16.2987 16.3174C17.5077 17.2475 18.4865 18.439 19.1607 19.8011C19.8348 21.1633 20.1865 22.6601 20.1888 24.1774C20.1538 26.7793 19.093 29.2641 17.2334 31.0999C15.3739 32.9357 12.8636 33.9766 10.2398 33.9996C7.61605 34.0227 5.08747 33.0261 3.19545 31.2232C1.30344 29.4204 0.19839 26.9546 0.116899 24.3538C-0.249819 20.8563 0.249341 17.3228 1.57109 14.0599C3.28343 9.77906 6.63352 5.1057 12.7343 0.568881ZM38.5455 0.568881C38.8468 0.344761 39.1897 0.181695 39.5546 0.0889912C39.9194 -0.00371238 40.2992 -0.0242378 40.672 0.0285877C41.0449 0.0814131 41.4036 0.206555 41.7278 0.396867C42.0519 0.587179 42.335 0.838936 42.561 1.13776C42.787 1.43659 42.9514 1.77663 43.0449 2.13848C43.1384 2.50032 43.1591 2.87688 43.1058 3.24666C43.0525 3.61644 42.9264 3.97219 42.7344 4.29361C42.5425 4.61502 42.2887 4.89581 41.9874 5.11993C37.5014 8.45357 34.9315 11.699 33.4658 14.5349C34.9485 14.1593 36.498 14.1245 37.9963 14.4332C39.4946 14.7419 40.9019 15.3859 42.111 16.316C43.3201 17.2462 44.299 18.4379 44.973 19.8004C45.647 21.1628 45.9982 22.6599 46 24.1774C45.965 26.7793 44.9042 29.2641 43.0447 31.0999C41.1852 32.9357 38.6748 33.9766 36.051 33.9996C33.4273 34.0227 30.8987 33.0261 29.0067 31.2232C27.1147 29.4204 26.0096 26.9546 25.9281 24.3538C25.5614 20.8563 26.0606 17.3228 27.3823 14.0599C29.0946 9.77906 32.4447 5.1057 38.5455 0.568881Z" fill="%2317376A"/></svg>');
+    background-repeat: no-repeat;
+    background-size: 46px;
+    background-position: center;
+    font-size: 0;
+}
+
+.testimonialQuote {
+    margin: 30px 0;
+}
+
+.testimonialQuote h3 {
+    color: rgba(0, 0, 0, 1);
+    font-family: Cal Sans;
+    font-weight: 400;
+    font-size: 30px;
+    line-height: 45px;
+}
+
+.testimonialQuote p {
+    margin: 0;
+}
+
+.testimonialAuthor {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.testimonialAuthor img {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.testimonialAuthor strong,
+.testimonialAuthor span {
+    display: block;
+}
+
+.testimonialAuthor strong {
+    color: rgba(0, 0, 0, 1);
+    font-family: Golos Text;
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 24px;
+}
+
+.testimonialAuthor span {
+    margin-top: 10px;
+    color: rgba(89, 88, 93, 0.9);
+    font-size: 16px;
+    line-height: 28px;
+}
+
+.textMediaMetrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.textMediaMetricCard {
+    padding: 20px 30px;
+    border-radius: 20px;
+    background: rgba(23, 55, 106, 1);
+    color: rgba(255, 255, 255, 1);
+}
+
+.textMediaMetricCard strong,
+.textMediaMetricCard span,
+.textMediaMetricCard small {
+    display: block;
+}
+
+.textMediaMetricCard strong {
+    font-size: 40px;
+    line-height: 52px;
+    font-family: Cal Sans;
+    font-weight: 400;
+}
+
+.textMediaMetricCard span {
+    font-size: 20px;
+    line-height: 32px;
+}
+
+.textMediaMetricCard small {
+    margin-top: 4px;
+    color: rgba(255, 255, 255, .75);
+    font-size: 11px;
+}
 
 
 
@@ -212,13 +440,58 @@
     font-size: 18px;
     line-height: 30px;
 }
+.testimonialQuote h3 {
+    font-size: 26px;
+    line-height: 40px;
+}
+.testimonialQuoteMark {
+    width: 100px;
+    height: 100px;
+    background-size: 40px;
+}
+.statisticsMetricCard {
+    padding: 20px;
+}
+.statisticsMetricCard span {
+    margin: 15px 0 10px;
+    font-weight: 600;
+    line-height: 22px;
+    font-size: 18px;
+}
+.textMediaMetricCard strong {
+    font-size: 33px;
+    line-height: 45px;
+}
+.textMediaMetricCard span {
+    font-size: 18px;
+    line-height: 30px;
+}
+.textMediaMetricCard {
+    padding: 20px;
+}
+.flexibleCardImageIcon img {
+    max-width: 30px;
+    max-height: 30px;
+}
+.flexibleCardImageIcon {
+    width: 60px;
+    height: 60px;
+    border-radius: 15px;
+}
+.statisticsChart h3 {
+    font-size: 24px;
+    line-height: 35px;
+    max-width: 100%;
+}
+
+
 
 
 }
 
 
 
-@media (max-width: 1200px) {
+@media (max-width: 1199px) {
     .caseStudyGrid {
     gap: 20px;
 }
@@ -249,6 +522,17 @@
     width: 45px;
     height: 45px;
 }
+.textMediaMetrics {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+}
+.textMediaMetricCard strong {
+    font-size: 30px;
+    line-height: 42px;
+}
+.testimonialQuote h3 {
+    font-size: 22px;
+    line-height: 34px;
+}
 
 
 }
@@ -268,7 +552,11 @@
     line-height: 40px;
 }
 
-
+.testimonialQuoteMark {
+    width: 80px;
+    height: 80px;
+    background-size: 32px;
+}
 }
 
 
@@ -313,261 +601,52 @@
     line-height: 24px;
     gap: 5px 20px;
 }
+.statisticsMetrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.statisticsChart {
+    border-radius: 20px;
+    padding: 20px 20px;
+}
+.textMediaMetrics {
+    gap: 15px;
+}
+
+
+
 
 }
 
-.flexibleCardImageIcon {
-    display: flex;
-    width: 52px;
-    height: 52px;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 18px;
-    padding: 11px;
-    border-radius: 14px;
-    background: #1d4079;
+
+
+@media (max-width: 767px) {
+.caseStudySection {
+    padding-top: 50px;
+    padding-bottom: 50px;
 }
 
-.flexibleCardImageIcon img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
+.caseStudyGrid {
+    grid-template-columns: 1fr;
 }
 
-.flexibleCardImageBanner {
-    width: calc(100% + 80px);
-    height: 180px;
-    margin: -40px -40px 24px;
-    overflow: hidden;
-    border-radius: 20px 20px 0 0;
-}
-
-.flexibleCardImageBanner img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.statisticsSection {
-    padding: 80px 0;
-}
-
-.statisticsLayout {
-    display: grid;
-    gap: 16px;
+.caseStudyCardContent {
+    padding: 22px 20px 18px;
 }
 
 .statisticsWithChart {
-    grid-template-columns: minmax(0, 1.7fr) minmax(270px, .8fr);
-    align-items: stretch;
+    grid-template-columns: 1fr;
 }
 
-.statisticsMetrics {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
+.circleNumbercount {
+    width: 70px;
+    height: 70px;
+    border-width: 12px;
 }
 
-.statisticsMetricCard {
-    min-height: 108px;
-    padding: 20px;
-    border-radius: 14px;
-    background: #f1f1f1;
-    color: #050505;
+.circleNumbercount h3 {
+    font-size: 18px;
+    line-height: 24px;
 }
-
-.statisticsMetricCard strong,
-.statisticsMetricCard span,
-.statisticsMetricCard small {
-    display: block;
-}
-
-.statisticsMetricCard strong {
-    font-size: clamp(22px, 2.3vw, 32px);
-    line-height: 1;
-}
-
-.statisticsMetricCard span {
-    margin-top: 14px;
-    font-size: 13px;
-    font-weight: 700;
-    line-height: 1.2;
-}
-
-.statisticsMetricCard small {
-    margin-top: 5px;
-    font-size: 11px;
-    line-height: 1.25;
-}
-
-.statisticsChart {
-    min-height: 100%;
-    overflow: hidden;
-    border-radius: 16px;
-    background: #f1f1f1;
-}
-
-.statisticsChart img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    min-height: 225px;
-    object-fit: cover;
-}
-
-.testimonialSection {
-    padding: 78px 0;
-    background: #f1f1f1;
-}
-
-.testimonialCard {
-    max-width: 980px;
-    margin: 0 auto;
-    text-align: center;
-}
-
-.testimonialQuoteMark {
-    display: flex;
-    width: 84px;
-    height: 84px;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto 24px;
-    border-radius: 50%;
-    background: #dfe2e8;
-    color: #1d4079;
-    font-family: Georgia, serif;
-    font-size: 66px;
-    font-weight: 700;
-    line-height: 1;
-    padding-top: 19px;
-}
-
-.testimonialQuote {
-    color: #070707;
-    font-size: clamp(18px, 2vw, 26px);
-    font-weight: 700;
-    line-height: 1.35;
-}
-
-.testimonialQuote p {
-    margin: 0;
-}
-
-.testimonialAuthor {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    margin-top: 24px;
-}
-
-.testimonialAuthor img {
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    object-fit: cover;
-}
-
-.testimonialAuthor strong,
-.testimonialAuthor span {
-    display: block;
-}
-
-.testimonialAuthor strong {
-    color: #080808;
-    font-size: 14px;
-}
-
-.testimonialAuthor span {
-    margin-top: 6px;
-    color: #73757b;
-    font-size: 12px;
-}
-
-.textMediaMetrics {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-    margin-top: 22px;
-}
-
-.textMediaMetricCard {
-    padding: 17px 16px;
-    border-radius: 13px;
-    background: #1d4079;
-    color: #fff;
-}
-
-.textMediaMetricCard strong,
-.textMediaMetricCard span,
-.textMediaMetricCard small {
-    display: block;
-}
-
-.textMediaMetricCard strong {
-    font-size: clamp(22px, 2.5vw, 32px);
-    line-height: 1.05;
-}
-
-.textMediaMetricCard span {
-    margin-top: 7px;
-    font-size: 13px;
-    line-height: 1.25;
-}
-
-.textMediaMetricCard small {
-    margin-top: 4px;
-    color: rgba(255, 255, 255, .75);
-    font-size: 11px;
-}
-
-@media (max-width: 767px) {
-    .caseStudySection {
-        padding-top: 50px;
-        padding-bottom: 50px;
-    }
-
-    .caseStudyGrid {
-        grid-template-columns: 1fr;
-    }
-
-    .caseStudyCardContent {
-        padding: 22px 20px 18px;
-    }
-
-    .textMediaMetrics {
-        grid-template-columns: 1fr;
-    }
-
-    .statisticsSection {
-        padding: 50px 0;
-    }
-
-    .testimonialSection {
-        padding: 55px 0;
-    }
-
-    .statisticsWithChart {
-        grid-template-columns: 1fr;
-    }
-
-    .statisticsMetrics {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .circleNumbercount {
-        width: 70px;
-        height: 70px;
-        border-width: 12px;
-    }
-
-    .circleNumbercount h3 {
-        font-size: 18px;
-        line-height: 24px;
-    }
 .caseStudyLinkIcon {
     width: 35px;
     height: 35px;
@@ -575,6 +654,68 @@
 .caseStudyCard h3 {
     font-size: 24px;
     line-height: 34px;
+}
+.statisticsMetricCard strong {
+    font-size: 26px;
+    line-height: 35px;
+}
+.flexibleCardImageIcon {
+    width: 50px;
+    height: 50px;
+}
+.flexibleCardImageIcon img {
+    max-width: 25px;
+    max-height: 25px;
+}
+.textMediaMetricCard strong {
+    font-size: 26px;
+    line-height: 36px;
+}
+.textMediaMetrics {
+    grid-template-columns: 1fr 1fr;
+}
+.statisticsChart {
+    gap: 50px;
+}
+.statisticsChart h3 {
+    font-size: 22px;
+    line-height: 32px;
+    max-width: 100%;
+}
+.testimonialQuote {
+    margin: 20px 0;
+}
+.testimonialQuoteMark {
+    width: 70px;
+    height: 70px;
+    background-size: 28px;
+}
+.testimonialQuote h3 {
+    font-size: 20px;
+    line-height: 30px;
+}
+}
+
+@media (max-width: 575px) {
+    .textMediaMetricCard span {
+    font-size: 16px;
+    line-height: 26px;
+}
+.statisticsMetrics {
+    grid-template-columns: repeat(1,minmax(0,1fr));
+}
+.statisticsChart {
+    gap: 40px;
+}
+
+.testimonialAuthor strong {
+    font-size: 18px;
+    line-height: 22px;
+}
+.testimonialAuthor span {
+    margin-top: 5px;
+    font-size: 14px;
+    line-height: 26px;
 }
 
 
@@ -586,5 +727,14 @@
     padding: 5px 5px 5px 20px;
     font-size: 15px;
 }
-
+.statisticsMetrics {
+    grid-template-columns: repeat(1,minmax(0,1fr));
+}
+.textMediaMetrics{
+    grid-template-columns: 1fr;
+    gap: 12px;
+}
+.statisticsChart {
+    gap: 30px;
+}
 }

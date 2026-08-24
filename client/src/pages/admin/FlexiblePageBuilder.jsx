@@ -145,6 +145,7 @@ const FlexiblePageBuilder = () => {
     title: '',
     slug: '',
     status: 'draft',
+    noindex: false,
     menuLocation: 'none',
     metaTitle: '',
     metaDescription: '',
@@ -200,6 +201,7 @@ const FlexiblePageBuilder = () => {
         title: pageData?.title || '',
         slug: pageData?.slug || '',
         status: pageData?.status || 'draft',
+        noindex: Boolean(pageData?.noindex),
         menuLocation: pageData?.menuLocation || 'none',
         metaTitle: pageData?.metaTitle || '',
         metaDescription: pageData?.metaDescription || '',
@@ -315,6 +317,7 @@ const FlexiblePageBuilder = () => {
         title: formData.title.trim(),
         slug: formData.slug.trim(),
         status: formData.status,
+        noindex: formData.noindex,
         menuLocation: formData.menuLocation,
         metaTitle: formData.metaTitle.trim() || null,
         metaDescription: formData.metaDescription.trim() || null,
@@ -468,6 +471,21 @@ const FlexiblePageBuilder = () => {
                 <option value="published">Published</option>
               </select>
             </div>
+            <label htmlFor="noindex"> <strong> Disable page for Google Indexing</strong></label>
+            <label className={styles.checkboxField} htmlFor="noindex">
+              <input
+                id="noindex"
+                type="checkbox"
+                checked={formData.noindex}
+                onChange={(event) =>
+                  setFormData((prev) => ({ ...prev, noindex: event.target.checked }))
+                }
+              />
+              No index, no follow
+            </label>
+            <small className={styles.hint}>
+              Keep this page out of search results and prevent crawlers from following its links.
+            </small>
             <div className={styles.field}>
               <label>Menu Location</label>
               <select
@@ -859,8 +877,19 @@ const SectionEditor = ({
             onDeleteItem={onDeleteItem}
             onUpdateItem={onUpdateItem}
           />
+          <div className={styles.field}>
+            <label>Chart Title</label>
+            <input
+              value={section.statisticsChartTitle || ''}
+              onChange={(event) => onUpdate({ statisticsChartTitle: event.target.value })}
+              placeholder="Monthly Inbound Growth Vector (6 Months)"
+            />
+            <small className={styles.hint}>
+              This text appears above the uploaded graph.
+            </small>
+          </div>
           <ImageField
-            label="Chart Image (optional)"
+            label="Graph Image (optional)"
             value={section.statisticsChart}
             altValue={section.statisticsChartAlt}
             onChange={(value) => onUpdate({ statisticsChart: value })}
