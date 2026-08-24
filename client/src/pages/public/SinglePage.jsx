@@ -106,6 +106,7 @@ const SinglePage = () => {
         title={metaTitle}
         description={metaDescription}
         url={window.location.href}
+        noindex={page.noindex}
       />
 
       {flexiblePageData ? (

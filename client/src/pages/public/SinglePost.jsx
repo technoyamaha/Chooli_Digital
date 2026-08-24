@@ -158,6 +158,7 @@ const SinglePost = () => {
         description={metaDescription}
         image={metaImage}
         url={window.location.href}
+        noindex={post.noindex}
       />
 
       {/* Main Content Section */}

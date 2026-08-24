@@ -171,6 +171,30 @@
   overflow-y: auto;
 }
 
+.checkboxLabel {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  cursor: pointer;
+}
+
+.checkboxLabel input {
+  width: auto;
+  margin-top: 0.2rem;
+}
+
+.checkboxLabel strong,
+.checkboxLabel small {
+  display: block;
+}
+
+.checkboxLabel small {
+  margin-top: 0.2rem;
+  color: #6c757d;
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
 .checkbox {
   display: flex;
   align-items: center;

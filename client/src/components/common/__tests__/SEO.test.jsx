@@ -93,6 +93,12 @@ describe('SEO Component', () => {
     expect(twitterImage.getAttribute('content')).toBe(image);
   });
 
+  it('should add a noindex, nofollow robots tag when requested', () => {
+    render(<SEO noindex />);
+
+    expect(document.querySelector('meta[name="robots"]').getAttribute('content')).toBe('noindex, nofollow');
+  });
+
   it('should handle all props together', () => {
     const props = {
       title: 'Complete Test',

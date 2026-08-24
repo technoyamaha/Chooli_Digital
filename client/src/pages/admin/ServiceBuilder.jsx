@@ -295,6 +295,7 @@ const SubServiceBuilder = () => {
   // Page Model Settings
   const [pageSettings, setPageSettings] = useState({
     status: "draft",
+    noindex: false,
     menuLocation: "none",
     metaTitle: "",
     metaDescription: "",
@@ -580,6 +581,7 @@ const SubServiceBuilder = () => {
 
         setPageSettings({
           status: page.status || "draft",
+          noindex: Boolean(page.noindex),
           menuLocation: page.menuLocation || "none",
           metaTitle: page.metaTitle || "",
           metaDescription: page.metaDescription || "",
@@ -750,6 +752,7 @@ const SubServiceBuilder = () => {
       if (pageId) {
         await pageService.updatePage(pageId, {
           status: pageSettings.status,
+          noindex: pageSettings.noindex,
           menuLocation: pageSettings.menuLocation,
           metaTitle: pageSettings.metaTitle,
           metaDescription: pageSettings.metaDescription,
@@ -1777,6 +1780,25 @@ const SubServiceBuilder = () => {
               <option value="published">Published</option>
             </select>
           </div>
+            <label htmlFor="noindex"> <strong> Disable page for Google Indexing</strong></label>
+
+          <label className={styles.checkboxLabel} htmlFor="noindex">
+            <input
+              id="noindex"
+              type="checkbox"
+              checked={pageSettings.noindex}
+              onChange={(e) =>
+                setPageSettings((prev) => ({
+                  ...prev,
+                  noindex: e.target.checked,
+                }))
+              }
+            />
+            <span>
+              <strong>No index, no follow</strong>
+              <small>Keep this page out of search results and prevent crawlers from following its links.</small>
+            </span>
+          </label>
 
           <div className={styles.formGroup}>
             <label>Menu Location</label>

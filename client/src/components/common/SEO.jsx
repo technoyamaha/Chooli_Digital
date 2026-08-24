@@ -11,7 +11,8 @@ const SEO = ({
   title = 'SEO Digital', 
   description = '', 
   image = '', 
-  url = '' 
+  url = '',
+  noindex = false,
 }) => {
   useEffect(() => {
     // Update document title
@@ -53,11 +54,15 @@ const SEO = ({
     updateMetaTag('meta[name="twitter:description"]', 'content', description);
     updateMetaTag('meta[name="twitter:image"]', 'content', image);
 
+    // Keep unpublished-from-search content out of search results and prevent
+    // crawlers from following links from that page.
+    updateMetaTag('meta[name="robots"]', 'content', noindex ? 'noindex, nofollow' : 'index, follow');
+
     // Cleanup function to reset title on unmount (optional)
     return () => {
       document.title = 'Chooli Digital';
     };
-  }, [title, description, image, url]);
+  }, [title, description, image, url, noindex]);
 
   // This component doesn't render anything
   return null;
@@ -68,6 +73,7 @@ SEO.propTypes = {
   description: PropTypes.string,
   image: PropTypes.string,
   url: PropTypes.string,
+  noindex: PropTypes.bool,
 };
 
 export default SEO;
