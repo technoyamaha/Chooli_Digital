@@ -27,6 +27,11 @@ module.exports = (sequelize) => {
         defaultValue: "draft",
         allowNull: false,
       },
+      noindex: {
+        type: DataTypes.BOOLEAN,
+        defaultValue: false,
+        allowNull: false,
+      },
       menuLocation: {
         type: DataTypes.ENUM("none", "header", "footer"),
         defaultValue: "none",
