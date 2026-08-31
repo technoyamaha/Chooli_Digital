@@ -45,6 +45,33 @@ describe('SEO Component', () => {
     expect(ogDescription.getAttribute('content')).toBe(description);
   });
 
+  it('should use dedicated Open Graph values when provided', () => {
+    render(
+      <SEO
+        title="Search Title"
+        description="Search description"
+        image="https://example.com/search.jpg"
+        ogTitle="Social Title"
+        ogDescription="Social description"
+        ogImage="https://example.com/social.jpg"
+      />
+    );
+
+    expect(document.title).toBe('Search Title');
+    expect(document.querySelector('meta[name="description"]').getAttribute('content')).toBe(
+      'Search description',
+    );
+    expect(document.querySelector('meta[property="og:title"]').getAttribute('content')).toBe(
+      'Social Title',
+    );
+    expect(document.querySelector('meta[property="og:description"]').getAttribute('content')).toBe(
+      'Social description',
+    );
+    expect(document.querySelector('meta[property="og:image"]').getAttribute('content')).toBe(
+      'https://example.com/social.jpg',
+    );
+  });
+
   it('should add Open Graph image tag', () => {
     const image = 'https://example.com/image.jpg';
     render(<SEO image={image} />);

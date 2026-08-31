@@ -149,6 +149,11 @@ const FlexiblePageBuilder = () => {
     menuLocation: 'none',
     metaTitle: '',
     metaDescription: '',
+    ogTitle: '',
+    ogDescription: '',
+    ogImage: '',
+    primaryKeyword: '',
+    secondaryKeywords: '',
   });
   const [layoutData, setLayoutData] = useState(createFlexiblePageData());
   const [loading, setLoading] = useState(true);
@@ -205,6 +210,11 @@ const FlexiblePageBuilder = () => {
         menuLocation: pageData?.menuLocation || 'none',
         metaTitle: pageData?.metaTitle || '',
         metaDescription: pageData?.metaDescription || '',
+        ogTitle: pageData?.ogTitle || '',
+        ogDescription: pageData?.ogDescription || '',
+        ogImage: pageData?.ogImage || '',
+        primaryKeyword: pageData?.primaryKeyword || '',
+        secondaryKeywords: pageData?.secondaryKeywords || '',
       });
       setLayoutData(parsedContent);
     } catch (error) {
@@ -321,6 +331,11 @@ const FlexiblePageBuilder = () => {
         menuLocation: formData.menuLocation,
         metaTitle: formData.metaTitle.trim() || null,
         metaDescription: formData.metaDescription.trim() || null,
+        ogTitle: formData.ogTitle.trim() || null,
+        ogDescription: formData.ogDescription.trim() || null,
+        ogImage: formData.ogImage.trim() || null,
+        primaryKeyword: formData.primaryKeyword.trim() || null,
+        secondaryKeywords: formData.secondaryKeywords.trim() || null,
         template: page?.template || 'normal',
         content: serializeFlexiblePageContent(layoutData),
       });
@@ -525,6 +540,68 @@ const FlexiblePageBuilder = () => {
                     metaDescription: event.target.value,
                   }))
                 }
+              />
+            </div>
+            <div className={styles.field}>
+              <label>Primary Keyword</label>
+              <input
+                value={formData.primaryKeyword}
+                onChange={(event) =>
+                  setFormData((prev) => ({
+                    ...prev,
+                    primaryKeyword: event.target.value,
+                  }))
+                }
+                placeholder="e.g. SEO for dentists"
+              />
+              <small className={styles.hint}>
+                Editorial guidance only; not rendered as a meta keywords tag.
+              </small>
+            </div>
+            <div className={styles.field}>
+              <label>Secondary Keywords</label>
+              <textarea
+                value={formData.secondaryKeywords}
+                onChange={(event) =>
+                  setFormData((prev) => ({
+                    ...prev,
+                    secondaryKeywords: event.target.value,
+                  }))
+                }
+                placeholder="Comma-separated related keywords"
+              />
+            </div>
+            <div className={styles.field}>
+              <label>OG Title</label>
+              <input
+                value={formData.ogTitle}
+                onChange={(event) =>
+                  setFormData((prev) => ({ ...prev, ogTitle: event.target.value }))
+                }
+                placeholder="Defaults to Meta Title"
+              />
+            </div>
+            <div className={styles.field}>
+              <label>OG Description</label>
+              <textarea
+                value={formData.ogDescription}
+                onChange={(event) =>
+                  setFormData((prev) => ({
+                    ...prev,
+                    ogDescription: event.target.value,
+                  }))
+                }
+                placeholder="Defaults to Meta Description"
+              />
+            </div>
+            <div className={styles.field}>
+              <label>OG Image URL</label>
+              <input
+                value={formData.ogImage}
+                onChange={(event) =>
+                  setFormData((prev) => ({ ...prev, ogImage: event.target.value }))
+                }
+                placeholder="https://example.com/image.jpg or /uploads/image.jpg"
               />
             </div>
           </div>

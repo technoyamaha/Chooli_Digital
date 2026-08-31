@@ -19,8 +19,8 @@ vi.mock('react-router-dom', async () => {
   };
 });
 
-// Mock ReactQuill
-vi.mock('react-quill', () => ({
+// Mock the page editor so form behavior can be tested without loading CKEditor.
+vi.mock('../../../components/admin/CKEditorField', () => ({
   default: ({ value, onChange, placeholder }) => (
     <textarea
       data-testid="quill-editor"
@@ -132,14 +132,19 @@ describe('PageForm', () => {
     fireEvent.click(submitButton);
 
     await waitFor(() => {
-      expect(pageService.createPage).toHaveBeenCalledWith({
+      expect(pageService.createPage).toHaveBeenCalledWith(expect.objectContaining({
         title: 'Test Page',
         slug: 'test-page',
         content: '<p>Test content</p>',
         status: 'draft',
         metaTitle: null,
         metaDescription: null,
-      });
+        ogTitle: null,
+        ogDescription: null,
+        ogImage: null,
+        primaryKeyword: null,
+        secondaryKeywords: null,
+      }));
     });
   });
 });

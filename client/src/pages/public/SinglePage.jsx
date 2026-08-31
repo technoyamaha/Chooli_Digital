@@ -64,6 +64,15 @@ const SinglePage = () => {
     return html.replace(/src="(\/uploads\/[^"]+)"/g, `src="${baseUrl}$1"`)
   };
 
+  const getAbsoluteImageUrl = (imageUrl) => {
+    if (!imageUrl || /^https?:\/\//i.test(imageUrl)) return imageUrl || '';
+    if (imageUrl.startsWith('/uploads/')) {
+      const apiBaseUrl = import.meta.env.VITE_API_URL?.replace('/api', '') || 'http://localhost:5001';
+      return `${apiBaseUrl}${imageUrl}`;
+    }
+    return `${window.location.origin}${imageUrl.startsWith('/') ? '' : '/'}${imageUrl}`;
+  };
+
   if (loading) return <Loading />;
 
   if (error) {
@@ -99,12 +108,16 @@ const SinglePage = () => {
     (flexiblePageData
       ? generateDescription(getFlexiblePageText(flexiblePageData))
       : generateDescription(page.content));
+  const ogImage = getAbsoluteImageUrl(page.ogImage);
 
   return (
     <>
       <SEO 
         title={metaTitle}
         description={metaDescription}
+        ogTitle={page.ogTitle || metaTitle}
+        ogDescription={page.ogDescription || metaDescription}
+        ogImage={ogImage}
         url={window.location.href}
         noindex={page.noindex}
       />

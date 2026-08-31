@@ -163,6 +163,11 @@ const createPage = async (req, res, next) => {
       parentId = null,
       metaTitle,
       metaDescription,
+      ogTitle,
+      ogDescription,
+      ogImage,
+      primaryKeyword,
+      secondaryKeywords,
       faq,
     } = req.body;
 
@@ -280,6 +285,11 @@ const createPage = async (req, res, next) => {
       priority: maxPriority + 1,
       metaTitle,
       metaDescription,
+      ogTitle,
+      ogDescription,
+      ogImage,
+      primaryKeyword,
+      secondaryKeywords,
       faq: faq ? JSON.stringify(faq) : null,
     });
 
@@ -320,6 +330,11 @@ const updatePage = async (req, res, next) => {
       priority,
       metaTitle,
       metaDescription,
+      ogTitle,
+      ogDescription,
+      ogImage,
+      primaryKeyword,
+      secondaryKeywords,
       faq,
     } = req.body;
 
@@ -519,6 +534,34 @@ const updatePage = async (req, res, next) => {
     ) {
       updateData.metaDescription = metaDescription;
       fieldsToUpdate.push("metaDescription");
+    }
+
+    if (ogTitle !== undefined && ogTitle !== page.ogTitle) {
+      updateData.ogTitle = ogTitle;
+      fieldsToUpdate.push("ogTitle");
+    }
+
+    if (ogDescription !== undefined && ogDescription !== page.ogDescription) {
+      updateData.ogDescription = ogDescription;
+      fieldsToUpdate.push("ogDescription");
+    }
+
+    if (ogImage !== undefined && ogImage !== page.ogImage) {
+      updateData.ogImage = ogImage;
+      fieldsToUpdate.push("ogImage");
+    }
+
+    if (primaryKeyword !== undefined && primaryKeyword !== page.primaryKeyword) {
+      updateData.primaryKeyword = primaryKeyword;
+      fieldsToUpdate.push("primaryKeyword");
+    }
+
+    if (
+      secondaryKeywords !== undefined &&
+      secondaryKeywords !== page.secondaryKeywords
+    ) {
+      updateData.secondaryKeywords = secondaryKeywords;
+      fieldsToUpdate.push("secondaryKeywords");
     }
 
     if (faq !== undefined) {
@@ -737,6 +780,7 @@ const getAllPagesAdmin = async (req, res, next) => {
         { title: { [Op.like]: searchTerm } },
         { slug: { [Op.like]: searchTerm } },
         { metaTitle: { [Op.like]: searchTerm } },
+        { primaryKeyword: { [Op.like]: searchTerm } },
       ];
     }
 
@@ -753,6 +797,11 @@ const getAllPagesAdmin = async (req, res, next) => {
         "priority",
         "metaTitle",
         "metaDescription",
+        "ogTitle",
+        "ogDescription",
+        "ogImage",
+        "primaryKeyword",
+        "secondaryKeywords",
         "createdAt",
         "updatedAt",
       ],

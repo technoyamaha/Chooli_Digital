@@ -476,11 +476,21 @@ describe('Page Management - Unit Tests', () => {
         title: 'SEO Page',
         content: 'Content',
         metaTitle: 'Custom SEO Title',
-        metaDescription: 'Custom SEO description for search engines'
+        metaDescription: 'Custom SEO description for search engines',
+        ogTitle: 'Custom social title',
+        ogDescription: 'Custom social description',
+        ogImage: 'https://example.com/social.jpg',
+        primaryKeyword: 'SEO for dentists',
+        secondaryKeywords: 'dental SEO services, local SEO for dentists'
       });
 
     expect(response.status).toBe(201);
     expect(response.body.page.metaTitle).toBe('Custom SEO Title');
     expect(response.body.page.metaDescription).toBe('Custom SEO description for search engines');
+    expect(response.body.page.ogTitle).toBe('Custom social title');
+    expect(response.body.page.ogDescription).toBe('Custom social description');
+    expect(response.body.page.ogImage).toBe('https://example.com/social.jpg');
+    expect(response.body.page.primaryKeyword).toBe('SEO for dentists');
+    expect(response.body.page.secondaryKeywords).toBe('dental SEO services, local SEO for dentists');
   });
 });
