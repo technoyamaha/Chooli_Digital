@@ -71,8 +71,7 @@
 }
 
 .mainColumn,
-.sidebarCard,
-.sectionCard {
+.sidebarCard {
   background: #fff;
   border-radius: 8px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
@@ -88,17 +87,119 @@
   gap: 1.5rem;
 }
 
-.sidebarCard,
-.sectionCard {
+.sidebarCard {
   padding: 1.5rem;
 }
 
-.sidebarCard h3,
-.sectionCard h3 {
+.sectionCard {
+  background: #fff;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sectionCard:hover {
+  border-color: #cbd5e1;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: #f8fafc;
+  border-bottom: 1px solid transparent;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s ease;
+}
+
+.sectionHeaderOpen {
+  border-bottom-color: #edf0f2;
+  background: #f1f5f9;
+}
+
+.sectionHeader:hover {
+  background: #eef2f6;
+}
+
+.sectionHeaderLeft {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  min-width: 0;
+  flex: 1;
+}
+
+.sectionHeaderLeft h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1e293b;
+  white-space: nowrap;
+}
+
+.sectionTypeBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+  background: #e2e8f0;
+  color: #334155;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.sectionPreviewText {
+  color: #64748b;
+  font-size: 0.85rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 320px;
+}
+
+.sectionBody {
+  padding: 1.5rem;
+}
+
+.collapseToggleBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  padding: 0.45rem 0.75rem;
+  background: #fff;
+  color: #334155;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.collapseToggleBtn:hover {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+}
+
+.accordionGlobalControls {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.sidebarCard h3 {
   margin: 0 0 1rem;
   color: #1a1a1a;
   font-size: 1.1rem;
 }
+
 
 .field {
   margin-bottom: 1rem;
