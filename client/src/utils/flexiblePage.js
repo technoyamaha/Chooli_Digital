@@ -37,6 +37,7 @@ export const createFlexibleSection = (type = 'text_media') => ({
   buttonText: '',
   buttonUrl: '',
   listItems: [],
+  listItemsDirection: 'vertical',
   contentBoxEnabled: false,
   contentBoxTitle: '',
   contentBoxBottomContent: '',
@@ -54,6 +55,7 @@ export const createFlexibleSection = (type = 'text_media') => ({
   rawHtml: '',
   cardLayout: 'grid',
   cardColumns: 'auto',
+  cardIconBg: 'orange',
   cardNumbering: false,
   cardBottomContent: '',
   caseStudyShowFilters: true,
@@ -77,6 +79,7 @@ export const createFlexibleCard = () => ({
   image: '',
   imageAlt: '',
   imageStyle: 'icon',
+  iconBg: '',
   customClass: '',
 });
 

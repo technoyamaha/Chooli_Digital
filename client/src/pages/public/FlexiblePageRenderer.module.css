@@ -196,20 +196,27 @@
 
 .flexibleCardImageIcon {
     display: flex;
-    width: 76px;
-    height: 76px;
+    width: 52px;
+    height: 52px;
     align-items: center;
     justify-content: center;
-    border-radius: 20px;
-    background: rgba(23, 55, 106, 1);
+    border-radius: 14px;
+    background: #F07027;
+    margin-bottom: 20px;
+    flex-shrink: 0;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .flexibleCardImageIcon img {
     display: block;
+    max-width: 24px;
+    max-height: 24px;
     width: auto;
     height: auto;
+    object-fit: contain;
     border-radius: 0;
 }
+
 
 .flexibleCardImageBanner {
     width: calc(100% + 80px);

@@ -48,6 +48,31 @@ module.exports = (sequelize) => {
         allowNull: true,
         field: "meta_description",
       },
+      ogTitle: {
+        type: DataTypes.STRING(255),
+        allowNull: true,
+        field: "og_title",
+      },
+      ogDescription: {
+        type: DataTypes.TEXT,
+        allowNull: true,
+        field: "og_description",
+      },
+      ogImage: {
+        type: DataTypes.TEXT,
+        allowNull: true,
+        field: "og_image",
+      },
+      primaryKeyword: {
+        type: DataTypes.STRING(255),
+        allowNull: true,
+        field: "primary_keyword",
+      },
+      secondaryKeywords: {
+        type: DataTypes.TEXT,
+        allowNull: true,
+        field: "secondary_keywords",
+      },
       template: {
         type: DataTypes.ENUM("normal", "service"),
         allowNull: false,

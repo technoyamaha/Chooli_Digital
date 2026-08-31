@@ -93,8 +93,9 @@ const errorHandler = (err, req, res, next) => {
   // Default server error (500)
   res.status(500).json({
     error: 'Internal Server Error',
-    message: 'An unexpected error occurred'
+    message: err.message || 'An unexpected error occurred'
   });
 };
+
 
 module.exports = errorHandler;

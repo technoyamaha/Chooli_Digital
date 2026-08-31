@@ -8,13 +8,20 @@ import PropTypes from 'prop-types';
  * Requirements: 17.5-17.8
  */
 const SEO = ({ 
-  title = 'SEO Digital', 
+  title = 'Chooli Digital',
   description = '', 
   image = '', 
+  ogTitle = '',
+  ogDescription = '',
+  ogImage = '',
   url = '',
   noindex = false,
 }) => {
   useEffect(() => {
+    const socialTitle = ogTitle || title;
+    const socialDescription = ogDescription || description;
+    const socialImage = ogImage || image;
+
     // Update document title
     if (title) {
       document.title = title;
@@ -42,17 +49,17 @@ const SEO = ({
     updateMetaTag('meta[name="description"]', 'content', description);
 
     // Update Open Graph tags for social sharing
-    updateMetaTag('meta[property="og:title"]', 'content', title);
-    updateMetaTag('meta[property="og:description"]', 'content', description);
-    updateMetaTag('meta[property="og:image"]', 'content', image);
+    updateMetaTag('meta[property="og:title"]', 'content', socialTitle);
+    updateMetaTag('meta[property="og:description"]', 'content', socialDescription);
+    updateMetaTag('meta[property="og:image"]', 'content', socialImage);
     updateMetaTag('meta[property="og:url"]', 'content', url);
     updateMetaTag('meta[property="og:type"]', 'content', 'website');
 
     // Update Twitter Card tags
     updateMetaTag('meta[name="twitter:card"]', 'content', 'summary_large_image');
-    updateMetaTag('meta[name="twitter:title"]', 'content', title);
-    updateMetaTag('meta[name="twitter:description"]', 'content', description);
-    updateMetaTag('meta[name="twitter:image"]', 'content', image);
+    updateMetaTag('meta[name="twitter:title"]', 'content', socialTitle);
+    updateMetaTag('meta[name="twitter:description"]', 'content', socialDescription);
+    updateMetaTag('meta[name="twitter:image"]', 'content', socialImage);
 
     // Keep unpublished-from-search content out of search results and prevent
     // crawlers from following links from that page.
@@ -62,7 +69,7 @@ const SEO = ({
     return () => {
       document.title = 'Chooli Digital';
     };
-  }, [title, description, image, url, noindex]);
+  }, [title, description, image, ogTitle, ogDescription, ogImage, url, noindex]);
 
   // This component doesn't render anything
   return null;
@@ -72,6 +79,9 @@ SEO.propTypes = {
   title: PropTypes.string,
   description: PropTypes.string,
   image: PropTypes.string,
+  ogTitle: PropTypes.string,
+  ogDescription: PropTypes.string,
+  ogImage: PropTypes.string,
   url: PropTypes.string,
   noindex: PropTypes.bool,
 };

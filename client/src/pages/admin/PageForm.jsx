@@ -24,6 +24,11 @@ const PageForm = () => {
     menuLocation: "none",
     metaTitle: "",
     metaDescription: "",
+    ogTitle: "",
+    ogDescription: "",
+    ogImage: "",
+    primaryKeyword: "",
+    secondaryKeywords: "",
     template: "normal",
   });
 
@@ -75,6 +80,11 @@ const PageForm = () => {
           menuLocation: page.menuLocation || "none",
           metaTitle: page.metaTitle || "",
           metaDescription: page.metaDescription || "",
+          ogTitle: page.ogTitle || "",
+          ogDescription: page.ogDescription || "",
+          ogImage: page.ogImage || "",
+          primaryKeyword: page.primaryKeyword || "",
+          secondaryKeywords: page.secondaryKeywords || "",
           template: page.template || "normal",
         });
 
@@ -170,6 +180,11 @@ const PageForm = () => {
         menuLocation: formData.menuLocation,
         metaTitle: formData.metaTitle.trim() || null,
         metaDescription: formData.metaDescription.trim() || null,
+        ogTitle: formData.ogTitle.trim() || null,
+        ogDescription: formData.ogDescription.trim() || null,
+        ogImage: formData.ogImage.trim() || null,
+        primaryKeyword: formData.primaryKeyword.trim() || null,
+        secondaryKeywords: formData.secondaryKeywords.trim() || null,
         template: formData.template,
         faq: faqItems,
       };
@@ -439,6 +454,71 @@ const PageForm = () => {
               />
               <small className={styles.hint}>
                 Recommended: 150-160 characters
+              </small>
+            </div>
+
+            <div className={styles.formGroup}>
+              <label htmlFor="primaryKeyword">Primary Keyword</label>
+              <Input
+                id="primaryKeyword"
+                type="text"
+                value={formData.primaryKeyword}
+                onChange={(e) => handleChange("primaryKeyword", e.target.value)}
+                placeholder="e.g. SEO for dentists"
+              />
+              <small className={styles.hint}>
+                Used for editorial SEO planning; it is not rendered as a meta keywords tag.
+              </small>
+            </div>
+
+            <div className={styles.formGroup}>
+              <label htmlFor="secondaryKeywords">Secondary Keywords</label>
+              <textarea
+                id="secondaryKeywords"
+                value={formData.secondaryKeywords}
+                onChange={(e) => handleChange("secondaryKeywords", e.target.value)}
+                placeholder="Comma-separated related keywords"
+                rows="4"
+                className={styles.textarea}
+              />
+            </div>
+
+            <div className={styles.formGroup}>
+              <label htmlFor="ogTitle">OG Title</label>
+              <Input
+                id="ogTitle"
+                type="text"
+                value={formData.ogTitle}
+                onChange={(e) => handleChange("ogTitle", e.target.value)}
+                placeholder="Title used when this page is shared"
+              />
+              <small className={styles.hint}>Leave empty to use the Meta Title.</small>
+            </div>
+
+            <div className={styles.formGroup}>
+              <label htmlFor="ogDescription">OG Description</label>
+              <textarea
+                id="ogDescription"
+                value={formData.ogDescription}
+                onChange={(e) => handleChange("ogDescription", e.target.value)}
+                placeholder="Description used in social link previews"
+                rows="4"
+                className={styles.textarea}
+              />
+              <small className={styles.hint}>Leave empty to use the Meta Description.</small>
+            </div>
+
+            <div className={styles.formGroup}>
+              <label htmlFor="ogImage">OG Image URL</label>
+              <Input
+                id="ogImage"
+                type="text"
+                value={formData.ogImage}
+                onChange={(e) => handleChange("ogImage", e.target.value)}
+                placeholder="https://example.com/images/social-preview.jpg"
+              />
+              <small className={styles.hint}>
+                Use an absolute URL or an uploaded-media path such as /uploads/image.jpg.
               </small>
             </div>
           </div>

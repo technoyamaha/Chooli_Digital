@@ -1,4 +1,5 @@
-import { Fragment, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
+
 import { Link } from 'react-router-dom';
 import {
   getFlexiblePageText,
@@ -98,16 +99,28 @@ const hasCardContent = (card) =>
 
 const hasFaqContent = (item) => hasPlainText(item?.question) && hasPlainText(item?.answer);
 
+const resolveIconBgColor = (colorKey) => {
+  if (colorKey === 'navy') return '#17376A';
+  return '#F07027';
+};
+
+
 const getCardLayout = (section) =>
-  ['boxed', 'service_grid'].includes(section?.cardLayout) ? section.cardLayout : 'grid';
+  ['boxed', 'service_grid', 'ghost_grid', 'intent_checklist', 'process_flow'].includes(
+    section?.cardLayout,
+  )
+    ? section.cardLayout
+    : 'grid';
+
 
 const getCardColumns = (section) =>
-  ['auto', 'one', 'two', 'three'].includes(section?.cardColumns)
+  ['auto', 'one', 'two', 'three', 'four'].includes(section?.cardColumns)
     ? section.cardColumns
     : 'auto';
 
+
 const getHeadingPosition = (section) =>
-  ['left', 'right'].includes(section?.headingPosition) ? section.headingPosition : 'top';
+  ['left', 'right', 'split'].includes(section?.headingPosition) ? section.headingPosition : 'top';
 
 const renderSectionHeading = (section, options = {}) => {
   const title = options.title ?? section.title;
@@ -115,6 +128,22 @@ const renderSectionHeading = (section, options = {}) => {
   const subtitle = options.subtitle ?? section.subtitle;
 
   if (!hasRichText(title) && !hasRichText(body) && !hasRichText(subtitle)) return null;
+
+  const headingPosition = getHeadingPosition(section);
+
+  if (headingPosition === 'split') {
+    return (
+      <div className={classNames('ds-heading ds-heading--split', options.className)}>
+        <div className="sub-h2">{renderTitle(title)}</div>
+        {hasRichText(body || subtitle) && (
+          <div className="disp-blk disc">
+            {renderRichText(subtitle)}
+            {renderRichText(body)}
+          </div>
+        )}
+      </div>
+    );
+  }
 
   return (
     <div className={classNames('heading-wrapper text-center', options.className)}>
@@ -128,7 +157,7 @@ const renderSectionHeading = (section, options = {}) => {
 const SectionHeadingLayout = ({ section, heading, children }) => {
   const headingPosition = getHeadingPosition(section);
 
-  if (!heading || headingPosition === 'top') {
+  if (!heading || headingPosition === 'top' || headingPosition === 'split') {
     return (
       <>
         {heading}
@@ -136,6 +165,7 @@ const SectionHeadingLayout = ({ section, heading, children }) => {
       </>
     );
   }
+
 
   return (
     <div
@@ -215,7 +245,12 @@ const TextMediaSection = ({ section }) => {
       {metricsPosition === 'above_content' && <TextMediaMetrics metrics={metrics} />}
       {!moveBodyWithImage && renderRichText(section.body, 'disp-blk disc')}
       {!showChecklistBox && listItems.length > 0 && (
-        <ul className="seo-benefits-list">
+        <ul
+          className={classNames(
+            'seo-benefits-list',
+            section.listItemsDirection === 'horizontal' && 'seo-benefits-list--horizontal',
+          )}
+        >
           {listItems.map((item, index) => (
             <li key={`${item}-${index}`}>
               <CheckIcon />
@@ -243,7 +278,12 @@ const TextMediaSection = ({ section }) => {
       {columnHeading}
       <div className="flexible-checklist-box white-box">
         {renderRichText(section.contentBoxTitle, 'flexible-checklist-box-title')}
-        <ul className="seo-benefits-list">
+        <ul
+          className={classNames(
+            'seo-benefits-list',
+            section.listItemsDirection === 'horizontal' && 'seo-benefits-list--horizontal',
+          )}
+        >
           {listItems.map((item, index) => (
             <li key={`${item}-${index}`}>
               <CheckIcon />
@@ -354,38 +394,60 @@ const CardsSection = ({ section }) => {
           )}
         >
           {cards.map((card, index) => (
-            <div
-              className={classNames(
-                'why-choose-ppc-box white-box flexible-card',
-                sanitizeClassNames(card.customClass),
-              )}
-              key={card.id}
-            >
-              {hasImage(card.image) && (
-                <div
-                  className={classNames(
-                    card.imageStyle === 'banner' && 'image-wrapper',
-                    'flexible-card-image',
-                    card.imageStyle === 'banner'
-                      ? styles.flexibleCardImageBanner
-                      : styles.flexibleCardImageIcon,
-                  )}
-                >
-                  <img src={getImageUrl(card.image)} alt={card.imageAlt || ''} />
+            <Fragment key={card.id || index}>
+              <div
+                className={classNames(
+                  'why-choose-ppc-box white-box flexible-card',
+                  sanitizeClassNames(card.customClass),
+                )}
+              >
+                {hasImage(card.image) && (
+                  <div
+                    className={classNames(
+                      card.imageStyle === 'banner' && 'image-wrapper',
+                      'flexible-card-image',
+                      card.imageStyle === 'banner'
+                        ? styles.flexibleCardImageBanner
+                        : styles.flexibleCardImageIcon,
+                    )}
+                    style={
+                      card.imageStyle !== 'banner'
+                        ? { backgroundColor: resolveIconBgColor(card.iconBg || section.cardIconBg) }
+                        : undefined
+                    }
+                  >
+                    <img src={getImageUrl(card.image)} alt={card.imageAlt || ''} />
+                  </div>
+                )}
+
+                {cardLayout === 'ghost_grid' && (
+                  <span className="ds-grow__num">{String(index + 1).padStart(2, '0')}</span>
+                )}
+
+                {showNumbers && cardLayout !== 'ghost_grid' && (
+                  <div className={`circle-number ${styles.circleNumbercount}`}>
+                    <h3>{String(index + 1).padStart(2, '0')}</h3>
+                  </div>
+                )}
+
+                {hasRichText(card.title) && (
+                  <h4 dangerouslySetInnerHTML={{ __html: card.title }} />
+                )}
+                {renderRichText(card.body)}
+              </div>
+
+              {cardLayout === 'process_flow' && index < cards.length - 1 && (
+                <div className="ds-approach__arrow" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
                 </div>
               )}
-              {showNumbers && (
-                <div className={`circle-number ${styles.circleNumbercount}`}>
-                  <h3>{String(index + 1).padStart(2, '0')}</h3>
-                </div>
-              )}
-              {hasRichText(card.title) && (
-                <h4 dangerouslySetInnerHTML={{ __html: card.title }} />
-              )}
-              {renderRichText(card.body)}
-            </div>
+            </Fragment>
           ))}
         </div>
+
       )}
       {renderRichText(section.cardBottomContent, 'flexible-card-bottom-content')}
     </SectionHeadingLayout>
@@ -821,10 +883,207 @@ const RawHtmlSection = ({ section }) => {
   );
 };
 
+const CarouselSection = ({ section }) => {
+  const cards = (section.cards || []).filter(
+    (card) =>
+      hasRichText(card.title) ||
+      hasRichText(card.body) ||
+      hasImage(card.image)
+  );
+
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const [itemsPerView, setItemsPerView] = useState(3);
+  const trackRef = useRef(null);
+  const touchStartX = useRef(null);
+
+  const count = cards.length;
+  const maxIndex = Math.max(0, count - itemsPerView);
+
+  // Responsive items per view
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth < 640) {
+        setItemsPerView(1);
+      } else if (window.innerWidth < 992) {
+        setItemsPerView(2);
+      } else {
+        setItemsPerView(3);
+      }
+    };
+    handleResize();
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  // Autoplay timer
+  useEffect(() => {
+    if (isPaused || count <= itemsPerView) return;
+    const interval = setInterval(() => {
+      setCurrentIndex((prev) => (prev >= maxIndex ? 0 : prev + 1));
+    }, 4000);
+    return () => clearInterval(interval);
+  }, [isPaused, count, itemsPerView, maxIndex]);
+
+  const heading = renderSectionHeading(section);
+  if (!heading && !cards.length) return null;
+
+  const handleTouchStart = (e) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+
+  const handleTouchEnd = (e) => {
+    if (touchStartX.current === null) return;
+    const diff = touchStartX.current - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 40) {
+      if (diff > 0) {
+        setCurrentIndex((prev) => (prev >= maxIndex ? 0 : prev + 1));
+      } else {
+        setCurrentIndex((prev) => (prev <= 0 ? maxIndex : prev - 1));
+      }
+    }
+    touchStartX.current = null;
+  };
+
+  const getTransform = () => {
+    const gap = 28;
+    return `translateX(calc(-${currentIndex} * ((100% + ${gap}px) / ${itemsPerView})))`;
+  };
+
+  return (
+    <SectionShell
+      section={section}
+      baseClass="ds-sec ds-challenges flexible-carousel-section"
+    >
+      <SectionHeadingLayout section={section} heading={heading}>
+        <div
+          className="ds-challenges__viewport"
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+        >
+          <div
+            className="ds-challenges__track"
+            ref={trackRef}
+            style={{
+              transform: getTransform(),
+              transition: 'transform 0.5s ease',
+            }}
+          >
+            {cards.map((card, idx) => (
+              <div
+                className={classNames(
+                  'ds-challenge flexible-carousel-card',
+                  sanitizeClassNames(card.customClass)
+                )}
+                key={card.id || idx}
+              >
+                {hasImage(card.image) && (
+                  <div className="ds-challenge__media">
+                    <img
+                      src={getImageUrl(card.image)}
+                      alt={card.imageAlt || card.title || ''}
+                    />
+                  </div>
+                )}
+                {hasRichText(card.title) && (
+                  <h3 dangerouslySetInnerHTML={{ __html: card.title }} />
+                )}
+                {hasRichText(card.body) && (
+                  <p dangerouslySetInnerHTML={{ __html: card.body }} />
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {count > itemsPerView && (
+          <div className="ds-dots" id="challengeDots">
+            {Array.from({ length: maxIndex + 1 }).map((_, idx) => (
+              <button
+                key={idx}
+                type="button"
+                className={classNames(
+                  'ds-dot',
+                  currentIndex === idx && 'ds-dot--active'
+                )}
+                onClick={() => setCurrentIndex(idx)}
+                aria-label={`Go to slide ${idx + 1}`}
+              />
+            ))}
+          </div>
+        )}
+      </SectionHeadingLayout>
+    </SectionShell>
+  );
+};
+
+const NumberedStepsSection = ({ section }) => {
+  const steps = (section.cards || section.steps || []).filter(
+    (item) => hasRichText(item.title) || hasRichText(item.body)
+  );
+  const isImageLeft = section.imagePosition === 'left';
+  const heading = renderSectionHeading(section);
+
+  if (!heading && !steps.length && !hasImage(section.image)) return null;
+
+  return (
+    <SectionShell
+      section={section}
+      baseClass="ds-sec ds-actions-sec flexible-numbered-steps-section"
+    >
+      <SectionHeadingLayout section={section} heading={heading}>
+        <div
+          className={classNames(
+            'ds-actions-sec__grid flexible-numbered-steps-grid',
+            isImageLeft && 'flexible-numbered-steps-grid-reverse'
+          )}
+        >
+          {isImageLeft && hasImage(section.image) && (
+            <div className="ds-actions-sec__media">
+              <img src={getImageUrl(section.image)} alt={section.imageAlt || ''} />
+            </div>
+          )}
+
+          <div className="list-main-col">
+            <ol className="ds-actions-list">
+              {steps.map((step, idx) => (
+                <li key={step.id || idx} className={sanitizeClassNames(step.customClass)}>
+                  <span className="ds-num">{String(idx + 1).padStart(2, '0')}</span>
+                  <div>
+                    {hasRichText(step.title) && (
+                      <h3 dangerouslySetInnerHTML={{ __html: step.title }} />
+                    )}
+                    {hasRichText(step.body) && (
+                      <p dangerouslySetInnerHTML={{ __html: step.body }} />
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          {!isImageLeft && hasImage(section.image) && (
+            <div className="ds-actions-sec__media">
+              <img src={getImageUrl(section.image)} alt={section.imageAlt || ''} />
+            </div>
+          )}
+        </div>
+      </SectionHeadingLayout>
+    </SectionShell>
+  );
+};
+
 const renderSection = (section, childPages) => {
   switch (section.type) {
     case 'raw_html':
       return <RawHtmlSection section={section} />;
+    case 'carousel':
+    case 'slider':
+      return <CarouselSection section={section} />;
+    case 'numbered_steps':
+      return <NumberedStepsSection section={section} />;
     case 'icon_list':
       return <IconListSection section={section} />;
     case 'cards':
@@ -846,6 +1105,8 @@ const renderSection = (section, childPages) => {
       return <TextMediaSection section={section} />;
   }
 };
+
+
 
 const FlexiblePageRenderer = ({ data, childPages = [] }) => (
   <div className={classNames('flexible-page', sanitizeClassNames(data?.pageClass))}>

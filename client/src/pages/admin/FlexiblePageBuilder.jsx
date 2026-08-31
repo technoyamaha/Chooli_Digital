@@ -16,12 +16,31 @@ import {
   getImageUrl,
   parseFlexiblePageContent,
   serializeFlexiblePageContent,
+  stripHtml,
 } from '../../utils/flexiblePage';
 import styles from './FlexiblePageBuilder.module.css';
+
+const classNames = (...classes) => classes.filter(Boolean).join(' ');
+
+const getSectionTypeLabel = (type) =>
+  SECTION_TYPES.find((t) => t.value === type)?.label || type;
+
+const getSectionPreview = (section) => {
+  if (section.title) return stripHtml(section.title);
+  if (section.subtitle) return stripHtml(section.subtitle);
+  if (section.body) return stripHtml(section.body);
+  if (section.cards?.[0]?.title) return `Card: ${stripHtml(section.cards[0].title)}`;
+  if (section.steps?.[0]?.title) return `Step: ${stripHtml(section.steps[0].title)}`;
+  if (section.sliderCards?.[0]?.title) return `Slide: ${stripHtml(section.sliderCards[0].title)}`;
+  if (section.rawHtml) return 'Custom HTML Content';
+  return '';
+};
 
 const SECTION_TYPES = [
   { value: 'text_media', label: 'Text / Image' },
   { value: 'cards', label: 'Cards' },
+  { value: 'numbered_steps', label: 'Numbered Steps + Image' },
+  { value: 'carousel', label: 'Carousel / Slider' },
   { value: 'case_study_grid', label: 'Dynamic Case Study Grid' },
   { value: 'tabs', label: 'Tabs' },
   { value: 'faq', label: 'FAQ' },
@@ -38,22 +57,34 @@ const BACKGROUNDS = [
 ];
 
 const HEADING_POSITIONS = [
-  { value: 'top', label: 'Top' },
-  { value: 'left', label: 'Left' },
-  { value: 'right', label: 'Right' },
+  { value: 'top', label: 'Top (Centered)' },
+  { value: 'split', label: 'Split Header (Title Left, Text Right on Top)' },
+  { value: 'left', label: 'Sidebar Left (2-Column Side-by-Side)' },
+  { value: 'right', label: 'Sidebar Right (2-Column Side-by-Side)' },
 ];
 
 const CARD_LAYOUTS = [
   { value: 'grid', label: 'Simple Grid' },
   { value: 'boxed', label: 'Bordered Boxes' },
   { value: 'service_grid', label: 'Service Cards' },
+  { value: 'ghost_grid', label: 'Ghost Number Grid (Outline Numbers)' },
+  { value: 'intent_checklist', label: 'Intent / Checklist Gradient Cards' },
+  { value: 'process_flow', label: 'Process Flow (Cards with Arrows)' },
 ];
 
+
 const CARD_COLUMNS = [
-  { value: 'auto', label: 'Auto (Max 3)' },
-  { value: 'two', label: 'Two Columns' },
+  { value: 'auto', label: 'Auto (Max 3 / 4)' },
+  { value: 'four', label: 'Four Columns' },
   { value: 'three', label: 'Three Columns' },
+  { value: 'two', label: 'Two Columns' },
   { value: 'one', label: 'One Column' },
+];
+
+
+const CARD_ICON_BG_OPTIONS = [
+  { value: 'orange', label: 'Orange (Theme Accent)' },
+  { value: 'navy', label: 'Dark Blue (Theme Accent)' },
 ];
 
 const createDefaultSection = (type) => {
@@ -65,6 +96,27 @@ const createDefaultSection = (type) => {
     section.cardNumbering = false;
     section.cards = [createFlexibleCard(), createFlexibleCard(), createFlexibleCard()];
   }
+
+  if (type === 'numbered_steps') {
+    section.headingPosition = 'split';
+    section.imagePosition = 'right';
+    section.cards = [
+      createFlexibleCard(),
+      createFlexibleCard(),
+      createFlexibleCard(),
+      createFlexibleCard(),
+    ];
+  }
+
+  if (type === 'carousel') {
+    section.cards = [
+      { ...createFlexibleCard(), imageStyle: 'banner' },
+      { ...createFlexibleCard(), imageStyle: 'banner' },
+      { ...createFlexibleCard(), imageStyle: 'banner' },
+    ];
+  }
+
+
 
   if (type === 'tabs') {
     section.tabs = [createFlexibleCard(), createFlexibleCard()];
@@ -149,6 +201,11 @@ const FlexiblePageBuilder = () => {
     menuLocation: 'none',
     metaTitle: '',
     metaDescription: '',
+    ogTitle: '',
+    ogDescription: '',
+    ogImage: '',
+    primaryKeyword: '',
+    secondaryKeywords: '',
   });
   const [layoutData, setLayoutData] = useState(createFlexiblePageData());
   const [loading, setLoading] = useState(true);
@@ -205,6 +262,11 @@ const FlexiblePageBuilder = () => {
         menuLocation: pageData?.menuLocation || 'none',
         metaTitle: pageData?.metaTitle || '',
         metaDescription: pageData?.metaDescription || '',
+        ogTitle: pageData?.ogTitle || '',
+        ogDescription: pageData?.ogDescription || '',
+        ogImage: pageData?.ogImage || '',
+        primaryKeyword: pageData?.primaryKeyword || '',
+        secondaryKeywords: pageData?.secondaryKeywords || '',
       });
       setLayoutData(parsedContent);
     } catch (error) {
@@ -215,8 +277,30 @@ const FlexiblePageBuilder = () => {
     }
   };
 
+  const [collapsedSectionIds, setCollapsedSectionIds] = useState(new Set());
+
   const updateLayout = (updates) => {
     setLayoutData((prev) => ({ ...prev, ...updates }));
+  };
+
+  const toggleSectionCollapse = (sectionId) => {
+    setCollapsedSectionIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(sectionId)) {
+        next.delete(sectionId);
+      } else {
+        next.add(sectionId);
+      }
+      return next;
+    });
+  };
+
+  const expandAllSections = () => {
+    setCollapsedSectionIds(new Set());
+  };
+
+  const collapseAllSections = () => {
+    setCollapsedSectionIds(new Set((layoutData.sections || []).map((s) => s.id)));
   };
 
   const updateSection = (sectionIndex, updates) => {
@@ -245,10 +329,16 @@ const FlexiblePageBuilder = () => {
   };
 
   const addSection = (type) => {
+    const newSection = createDefaultSection(type);
     setLayoutData((prev) => ({
       ...prev,
-      sections: [...(prev.sections || []), createDefaultSection(type)],
+      sections: [...(prev.sections || []), newSection],
     }));
+    setCollapsedSectionIds((prev) => {
+      const next = new Set(prev);
+      next.delete(newSection.id);
+      return next;
+    });
   };
 
   const deleteSection = (sectionIndex) => {
@@ -295,18 +385,21 @@ const FlexiblePageBuilder = () => {
       sections: prev.sections.map((section, index) =>
         index === sectionIndex
           ? {
-              ...section,
-              [collectionKey]: (section[collectionKey] || []).filter(
-                (_, childIndex) => childIndex !== itemIndex,
-              ),
-            }
+            ...section,
+            [collectionKey]: (section[collectionKey] || []).filter(
+              (_, childIndex) => childIndex !== itemIndex,
+            ),
+          }
           : section,
       ),
     }));
   };
 
   const handleSave = async () => {
-    if (!formData.title.trim() || !formData.slug.trim()) {
+    const title = (formData.title || '').trim();
+    const slug = (formData.slug || '').trim();
+
+    if (!title || !slug) {
       setAlert({ type: 'error', message: 'Title and slug are required' });
       return;
     }
@@ -314,13 +407,18 @@ const FlexiblePageBuilder = () => {
     try {
       setSaving(true);
       await pageService.updatePage(id, {
-        title: formData.title.trim(),
-        slug: formData.slug.trim(),
-        status: formData.status,
-        noindex: formData.noindex,
-        menuLocation: formData.menuLocation,
-        metaTitle: formData.metaTitle.trim() || null,
-        metaDescription: formData.metaDescription.trim() || null,
+        title,
+        slug,
+        status: formData.status || 'draft',
+        noindex: Boolean(formData.noindex),
+        menuLocation: formData.menuLocation || 'none',
+        metaTitle: (formData.metaTitle || '').trim() || null,
+        metaDescription: (formData.metaDescription || '').trim() || null,
+        ogTitle: (formData.ogTitle || '').trim() || null,
+        ogDescription: (formData.ogDescription || '').trim() || null,
+        ogImage: (formData.ogImage || '').trim() || null,
+        primaryKeyword: (formData.primaryKeyword || '').trim() || null,
+        secondaryKeywords: (formData.secondaryKeywords || '').trim() || null,
         template: page?.template || 'normal',
         content: serializeFlexiblePageContent(layoutData),
       });
@@ -329,12 +427,13 @@ const FlexiblePageBuilder = () => {
       console.error('Failed to save flexible page:', error);
       setAlert({
         type: 'error',
-        message: error.response?.data?.message || 'Failed to save page',
+        message: error.response?.data?.message || error.message || 'Failed to save page',
       });
     } finally {
       setSaving(false);
     }
   };
+
 
   if (loading) {
     return (
@@ -371,7 +470,29 @@ const FlexiblePageBuilder = () => {
       <div className={styles.layout}>
         <div className={styles.mainColumn}>
           <div className={styles.sectionToolbar}>
-            <h3>Sections</h3>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
+              <h3>Sections ({sortedSections.length})</h3>
+              {sortedSections.length > 1 && (
+                <div className={styles.accordionGlobalControls}>
+                  <button
+                    type="button"
+                    className={styles.collapseToggleBtn}
+                    onClick={expandAllSections}
+                    title="Expand all sections"
+                  >
+                    ▼ Expand All
+                  </button>
+                  <button
+                    type="button"
+                    className={styles.collapseToggleBtn}
+                    onClick={collapseAllSections}
+                    title="Collapse all sections"
+                  >
+                    ▲ Collapse All
+                  </button>
+                </div>
+              )}
+            </div>
             <div className={styles.addButtons}>
               {SECTION_TYPES.map((type) => (
                 <button
@@ -399,6 +520,11 @@ const FlexiblePageBuilder = () => {
                   sectionIndex={sectionIndex}
                   isFirst={sectionIndex === 0}
                   isLast={sectionIndex === sortedSections.length - 1}
+                  isCollapsed={collapsedSectionIds.has(section.id)}
+                  onToggleCollapse={() => toggleSectionCollapse(section.id)}
+                  onCloseSection={() => {
+                    setCollapsedSectionIds((prev) => new Set([...prev, section.id]));
+                  }}
                   onUpdate={(updates) => updateSection(sectionIndex, updates)}
                   onDelete={() => deleteSection(sectionIndex)}
                   onMove={moveSection}
@@ -527,6 +653,68 @@ const FlexiblePageBuilder = () => {
                 }
               />
             </div>
+            <div className={styles.field}>
+              <label>Primary Keyword</label>
+              <input
+                value={formData.primaryKeyword}
+                onChange={(event) =>
+                  setFormData((prev) => ({
+                    ...prev,
+                    primaryKeyword: event.target.value,
+                  }))
+                }
+                placeholder="e.g. SEO for dentists"
+              />
+              <small className={styles.hint}>
+                Editorial guidance only; not rendered as a meta keywords tag.
+              </small>
+            </div>
+            <div className={styles.field}>
+              <label>Secondary Keywords</label>
+              <textarea
+                value={formData.secondaryKeywords}
+                onChange={(event) =>
+                  setFormData((prev) => ({
+                    ...prev,
+                    secondaryKeywords: event.target.value,
+                  }))
+                }
+                placeholder="Comma-separated related keywords"
+              />
+            </div>
+            <div className={styles.field}>
+              <label>OG Title</label>
+              <input
+                value={formData.ogTitle}
+                onChange={(event) =>
+                  setFormData((prev) => ({ ...prev, ogTitle: event.target.value }))
+                }
+                placeholder="Defaults to Meta Title"
+              />
+            </div>
+            <div className={styles.field}>
+              <label>OG Description</label>
+              <textarea
+                value={formData.ogDescription}
+                onChange={(event) =>
+                  setFormData((prev) => ({
+                    ...prev,
+                    ogDescription: event.target.value,
+                  }))
+                }
+                placeholder="Defaults to Meta Description"
+              />
+            </div>
+            <div className={styles.field}>
+              <label>OG Image URL</label>
+              <input
+                value={formData.ogImage}
+                onChange={(event) =>
+                  setFormData((prev) => ({ ...prev, ogImage: event.target.value }))
+                }
+                placeholder="https://example.com/image.jpg or /uploads/image.jpg"
+              />
+            </div>
           </div>
 
           <div className={styles.sidebarCard}>
@@ -602,6 +790,9 @@ const SectionEditor = ({
   sectionIndex,
   isFirst,
   isLast,
+  isCollapsed,
+  onToggleCollapse,
+  onCloseSection,
   onUpdate,
   onDelete,
   onMove,
@@ -610,17 +801,35 @@ const SectionEditor = ({
   onUpdateItem,
 }) => {
   const iconItemsText = (section.iconItems || []).join('\n');
+  const sectionPreview = getSectionPreview(section);
+  const typeLabel = getSectionTypeLabel(section.type);
 
   return (
     <div className={styles.sectionCard}>
-      <div className={styles.sectionToolbar}>
-        <h3>Section {sectionIndex + 1}</h3>
-        <div className={styles.toolbarButtons}>
+      <div
+        className={classNames(
+          styles.sectionHeader,
+          !isCollapsed && styles.sectionHeaderOpen,
+        )}
+        onClick={onToggleCollapse}
+      >
+        <div className={styles.sectionHeaderLeft}>
+          <h3>Section {sectionIndex + 1}</h3>
+          <span className={styles.sectionTypeBadge}>{typeLabel}</span>
+          {sectionPreview && (
+            <span className={styles.sectionPreviewText} title={sectionPreview}>
+              — {sectionPreview}
+            </span>
+          )}
+        </div>
+
+        <div className={styles.toolbarButtons} onClick={(e) => e.stopPropagation()}>
           <button
             className={styles.smallButton}
             type="button"
             disabled={isFirst}
             onClick={() => onMove(sectionIndex, -1)}
+            title="Move Section Up"
           >
             Up
           </button>
@@ -629,454 +838,564 @@ const SectionEditor = ({
             type="button"
             disabled={isLast}
             onClick={() => onMove(sectionIndex, 1)}
+            title="Move Section Down"
           >
             Down
           </button>
-          <button className={styles.dangerButton} type="button" onClick={onDelete}>
+          <button
+            className={styles.dangerButton}
+            type="button"
+            onClick={onDelete}
+            title="Delete Section"
+          >
             Delete
+          </button>
+          <button
+            className={styles.collapseToggleBtn}
+            type="button"
+            onClick={onToggleCollapse}
+          >
+            {isCollapsed ? '▼ Expand' : '▲ Collapse'}
           </button>
         </div>
       </div>
 
-      <div className={styles.grid}>
-        <div className={styles.field}>
-          <label>Section Type</label>
-          <select
-            value={section.type}
-            onChange={(event) => onUpdate(createDefaultSection(event.target.value))}
-          >
-            {SECTION_TYPES.map((type) => (
-              <option key={type.value} value={type.value}>
-                {type.label}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div className={styles.field}>
-          <label>Background</label>
-          <select
-            value={section.background || 'white'}
-            onChange={(event) => onUpdate({ background: event.target.value })}
-          >
-            {BACKGROUNDS.map((background) => (
-              <option key={background.value} value={background.value}>
-                {background.label}
-              </option>
-            ))}
-          </select>
-        </div>
-        <div className={styles.field}>
-          <label>Main Heading Position</label>
-          <select
-            value={section.headingPosition || 'top'}
-            onChange={(event) => onUpdate({ headingPosition: event.target.value })}
-          >
-            {HEADING_POSITIONS.map((position) => (
-              <option key={position.value} value={position.value}>
-                {position.label}
-              </option>
-            ))}
-          </select>
-          <small className={styles.hint}>
-            For Text / Image sections, Left and Right place the title on that visual side.
-          </small>
-        </div>
-        <div className={styles.field}>
-          <label>Section CSS Class</label>
-          <input
-            value={section.customClass || ''}
-            onChange={(event) => onUpdate({ customClass: event.target.value })}
-            placeholder="e.g. local-service-section"
-          />
-        </div>
-        <div className={styles.field}>
-          <label>Container CSS Class</label>
-          <input
-            value={section.containerClass || ''}
-            onChange={(event) => onUpdate({ containerClass: event.target.value })}
-            placeholder="e.g. narrow-container"
-          />
-        </div>
-      </div>
-
-      <CommonContentFields section={section} onUpdate={onUpdate} />
-
-      {section.type === 'text_media' && (
-        <>
+      {!isCollapsed && (
+        <div className={styles.sectionBody}>
           <div className={styles.grid}>
             <div className={styles.field}>
-              <label>Image Position</label>
+              <label>Section Type</label>
               <select
-                value={section.imagePosition || 'left'}
-                onChange={(event) => onUpdate({ imagePosition: event.target.value })}
+                value={section.type}
+                onChange={(event) => onUpdate(createDefaultSection(event.target.value))}
               >
-                <option value="left">Image Left</option>
-                <option value="right">Image Right</option>
-                <option value="none">No Image</option>
+                {SECTION_TYPES.map((type) => (
+                  <option key={type.value} value={type.value}>
+                    {type.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className={styles.field}>
+              <label>Background</label>
+              <select
+                value={section.background || 'white'}
+                onChange={(event) => onUpdate({ background: event.target.value })}
+              >
+                {BACKGROUNDS.map((background) => (
+                  <option key={background.value} value={background.value}>
+                    {background.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className={styles.field}>
+              <label>Main Heading Position</label>
+              <select
+                value={section.headingPosition || 'top'}
+                onChange={(event) => onUpdate({ headingPosition: event.target.value })}
+              >
+                {HEADING_POSITIONS.map((position) => (
+                  <option key={position.value} value={position.value}>
+                    {position.label}
+                  </option>
+                ))}
               </select>
               <small className={styles.hint}>
-                Image Right shows the text column first and the image column second.
+                For Text / Image sections, Left and Right place the title on that visual side.
               </small>
             </div>
             <div className={styles.field}>
-              <label>Button Text</label>
+              <label>Section CSS Class</label>
               <input
-                value={section.buttonText || ''}
-                onChange={(event) => onUpdate({ buttonText: event.target.value })}
+                value={section.customClass || ''}
+                onChange={(event) => onUpdate({ customClass: event.target.value })}
+                placeholder="e.g. local-service-section"
               />
             </div>
             <div className={styles.field}>
-              <label>Button URL</label>
+              <label>Container CSS Class</label>
               <input
-                value={section.buttonUrl || ''}
-                onChange={(event) => onUpdate({ buttonUrl: event.target.value })}
-                placeholder="/contact"
+                value={section.containerClass || ''}
+                onChange={(event) => onUpdate({ containerClass: event.target.value })}
+                placeholder="e.g. narrow-container"
               />
             </div>
-            <label className={styles.checkboxField}>
-              <input
-                type="checkbox"
-                checked={Boolean(section.contentBoxEnabled)}
-                onChange={(event) => onUpdate({ contentBoxEnabled: event.target.checked })}
-              />
-              Show checklist in white box
-            </label>
           </div>
-          <ChecklistItemsEditor
-            items={section.listItems || []}
-            onChange={(listItems) => onUpdate({ listItems })}
-          />
-          <div className={styles.grid}>
-            <div className={styles.field}>
-              <label>Metric Cards Position</label>
-              <select
-                value={section.textMediaMetricsPosition || 'below_content'}
-                onChange={(event) =>
-                  onUpdate({ textMediaMetricsPosition: event.target.value })
-                }
-              >
-                <option value="below_content">Below text content</option>
-                <option value="above_content">Above text content</option>
-              </select>
-              <small className={styles.hint}>
-                Cards stay in the text column beside the image.
-              </small>
-            </div>
-          </div>
-          <TextMediaMetricsEditor
-            items={section.textMediaMetrics || []}
-            sectionIndex={sectionIndex}
-            onAddItem={onAddItem}
-            onDeleteItem={onDeleteItem}
-            onUpdateItem={onUpdateItem}
-          />
-          {section.contentBoxEnabled && (
+
+          <CommonContentFields section={section} onUpdate={onUpdate} />
+
+          {section.type === 'text_media' && (
             <>
+              <div className={styles.grid}>
+                <div className={styles.field}>
+                  <label>Image Position</label>
+                  <select
+                    value={section.imagePosition || 'left'}
+                    onChange={(event) => onUpdate({ imagePosition: event.target.value })}
+                  >
+                    <option value="left">Image Left</option>
+                    <option value="right">Image Right</option>
+                    <option value="none">No Image</option>
+                  </select>
+                  <small className={styles.hint}>
+                    Image Right shows the text column first and the image column second.
+                  </small>
+                </div>
+                <div className={styles.field}>
+                  <label>Button Text</label>
+                  <input
+                    value={section.buttonText || ''}
+                    onChange={(event) => onUpdate({ buttonText: event.target.value })}
+                  />
+                </div>
+                <div className={styles.field}>
+                  <label>Button URL</label>
+                  <input
+                    value={section.buttonUrl || ''}
+                    onChange={(event) => onUpdate({ buttonUrl: event.target.value })}
+                    placeholder="/contact"
+                  />
+                </div>
+                <label className={styles.checkboxField}>
+                  <input
+                    type="checkbox"
+                    checked={Boolean(section.contentBoxEnabled)}
+                    onChange={(event) => onUpdate({ contentBoxEnabled: event.target.checked })}
+                  />
+                  Show checklist in white box
+                </label>
+              </div>
+              <ChecklistItemsEditor
+                items={section.listItems || []}
+                onChange={(listItems) => onUpdate({ listItems })}
+              />
+              {(section.listItems || []).length > 0 && (
+                <div className={styles.grid}>
+                  <div className={styles.field}>
+                    <label>Checklist Direction</label>
+                    <select
+                      value={section.listItemsDirection || 'vertical'}
+                      onChange={(event) => onUpdate({ listItemsDirection: event.target.value })}
+                    >
+                      <option value="vertical">Vertical (stacked)</option>
+                      <option value="horizontal">Horizontal (side-by-side on desktop)</option>
+                    </select>
+                    <small className={styles.hint}>
+                      Horizontal collapses to vertical on mobile automatically.
+                    </small>
+                  </div>
+                </div>
+              )}
+              <div className={styles.grid}>
+                <div className={styles.field}>
+                  <label>Metric Cards Position</label>
+                  <select
+                    value={section.textMediaMetricsPosition || 'below_content'}
+                    onChange={(event) =>
+                      onUpdate({ textMediaMetricsPosition: event.target.value })
+                    }
+                  >
+                    <option value="below_content">Below text content</option>
+                    <option value="above_content">Above text content</option>
+                  </select>
+                  <small className={styles.hint}>
+                    Cards stay in the text column beside the image.
+                  </small>
+                </div>
+              </div>
+              <TextMediaMetricsEditor
+                items={section.textMediaMetrics || []}
+                sectionIndex={sectionIndex}
+                onAddItem={onAddItem}
+                onDeleteItem={onDeleteItem}
+                onUpdateItem={onUpdateItem}
+              />
+              {section.contentBoxEnabled && (
+                <>
+                  <div className={styles.field}>
+                    <label>White Box Title</label>
+                    <FlexibleHtmlEditor
+                      value={section.contentBoxTitle || ''}
+                      onChange={(value) => onUpdate({ contentBoxTitle: value })}
+                      minHeight={220}
+                    />
+                    <small className={styles.hint}>
+                      Used above the checklist. With an image, the body text stays beside the image.
+                    </small>
+                  </div>
+                  <div className={styles.field}>
+                    <label>Checklist Bottom Content</label>
+                    <FlexibleHtmlEditor
+                      value={section.contentBoxBottomContent || ''}
+                      onChange={(value) => onUpdate({ contentBoxBottomContent: value })}
+                      minHeight={220}
+                    />
+                    <small className={styles.hint}>
+                      Used below the checklist items inside the white box.
+                    </small>
+                  </div>
+                </>
+              )}
+              {section.imagePosition !== 'none' && (
+                <ImageField
+                  label="Section Image"
+                  value={section.image}
+                  altValue={section.imageAlt}
+                  onChange={(value) => onUpdate({ image: value })}
+                  onAltChange={(value) => onUpdate({ imageAlt: value })}
+                />
+              )}
+            </>
+          )}
+
+          {section.type === 'cards' && (
+            <>
+              <div className={styles.grid}>
+                <div className={styles.field}>
+                  <label>Card Layout</label>
+                  <select
+                    value={section.cardLayout || 'grid'}
+                    onChange={(event) => onUpdate({ cardLayout: event.target.value })}
+                  >
+                    {CARD_LAYOUTS.map((layout) => (
+                      <option key={layout.value} value={layout.value}>
+                        {layout.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div className={styles.field}>
+                  <label>Card Columns</label>
+                  <select
+                    value={section.cardColumns || 'auto'}
+                    onChange={(event) => onUpdate({ cardColumns: event.target.value })}
+                  >
+                    {CARD_COLUMNS.map((column) => (
+                      <option key={column.value} value={column.value}>
+                        {column.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div className={styles.field}>
+                  <label>Icon Background Color</label>
+                  <select
+                    value={section.cardIconBg === 'navy' ? 'navy' : 'orange'}
+                    onChange={(event) => onUpdate({ cardIconBg: event.target.value })}
+                  >
+                    {CARD_ICON_BG_OPTIONS.map((opt) => (
+                      <option key={opt.value} value={opt.value}>
+                        {opt.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <label className={styles.checkboxField}>
+                  <input
+                    type="checkbox"
+                    checked={Boolean(section.cardNumbering)}
+                    onChange={(event) => onUpdate({ cardNumbering: event.target.checked })}
+                  />
+                  Show number badges
+                </label>
+              </div>
+              <RepeaterEditor
+                label="Card"
+                collectionKey="cards"
+                items={section.cards || []}
+                sectionIndex={sectionIndex}
+                onAddItem={onAddItem}
+                onDeleteItem={onDeleteItem}
+                onUpdateItem={onUpdateItem}
+              />
               <div className={styles.field}>
-                <label>White Box Title</label>
+                <label>Bottom Content</label>
                 <FlexibleHtmlEditor
-                  value={section.contentBoxTitle || ''}
-                  onChange={(value) => onUpdate({ contentBoxTitle: value })}
+                  value={section.cardBottomContent || ''}
+                  onChange={(value) => onUpdate({ cardBottomContent: value })}
                   minHeight={220}
                 />
+              </div>
+            </>
+          )}
+
+          {section.type === 'numbered_steps' && (
+            <>
+              <div className={styles.grid}>
+                <div className={styles.field}>
+                  <label>Image Position</label>
+                  <select
+                    value={section.imagePosition || 'right'}
+                    onChange={(event) => onUpdate({ imagePosition: event.target.value })}
+                  >
+                    <option value="right">Right (Steps on Left, Image on Right)</option>
+                    <option value="left">Left (Image on Left, Steps on Right)</option>
+                  </select>
+                </div>
+              </div>
+              <ImageField
+                label="Side Image"
+                value={section.image}
+                altValue={section.imageAlt}
+                onChange={(value) => onUpdate({ image: value })}
+                onAltChange={(value) => onUpdate({ imageAlt: value })}
+              />
+              <RepeaterEditor
+                label="Step"
+                collectionKey="cards"
+                items={section.cards || []}
+                sectionIndex={sectionIndex}
+                onAddItem={onAddItem}
+                onDeleteItem={onDeleteItem}
+                onUpdateItem={onUpdateItem}
+              />
+            </>
+          )}
+
+          {section.type === 'carousel' && (
+            <>
+              <RepeaterEditor
+                label="Slide"
+                collectionKey="cards"
+                items={section.cards || []}
+                sectionIndex={sectionIndex}
+                onAddItem={onAddItem}
+                onDeleteItem={onDeleteItem}
+                onUpdateItem={onUpdateItem}
+              />
+            </>
+          )}
+
+
+
+          {section.type === 'statistics' && (
+            <>
+              <TextMediaMetricsEditor
+                label="Statistic"
+                collectionKey="statisticsMetrics"
+                items={section.statisticsMetrics || []}
+                sectionIndex={sectionIndex}
+                onAddItem={onAddItem}
+                onDeleteItem={onDeleteItem}
+                onUpdateItem={onUpdateItem}
+              />
+              <div className={styles.field}>
+                <label>Chart Title</label>
+                <input
+                  value={section.statisticsChartTitle || ''}
+                  onChange={(event) => onUpdate({ statisticsChartTitle: event.target.value })}
+                  placeholder="Monthly Inbound Growth Vector (6 Months)"
+                />
                 <small className={styles.hint}>
-                  Used above the checklist. With an image, the body text stays beside the image.
+                  This text appears above the uploaded graph.
                 </small>
               </div>
+              <ImageField
+                label="Graph Image (optional)"
+                value={section.statisticsChart}
+                altValue={section.statisticsChartAlt}
+                onChange={(value) => onUpdate({ statisticsChart: value })}
+                onAltChange={(value) => onUpdate({ statisticsChartAlt: value })}
+              />
+            </>
+          )}
+
+          {section.type === 'testimonial' && (
+            <>
               <div className={styles.field}>
-                <label>Checklist Bottom Content</label>
+                <label>Quote</label>
                 <FlexibleHtmlEditor
-                  value={section.contentBoxBottomContent || ''}
-                  onChange={(value) => onUpdate({ contentBoxBottomContent: value })}
+                  value={section.testimonialQuote || ''}
+                  onChange={(value) => onUpdate({ testimonialQuote: value })}
+                  minHeight={220}
+                />
+              </div>
+              <div className={styles.grid}>
+                <div className={styles.field}>
+                  <label>Author Name</label>
+                  <input value={section.testimonialAuthor || ''} onChange={(event) => onUpdate({ testimonialAuthor: event.target.value })} placeholder="Marcus Shelby" />
+                </div>
+                <div className={styles.field}>
+                  <label>Role / Company</label>
+                  <input value={section.testimonialRole || ''} onChange={(event) => onUpdate({ testimonialRole: event.target.value })} placeholder="Operations Director, Nationwide Services, LLC" />
+                </div>
+              </div>
+              <ImageField
+                label="Author Portrait (optional)"
+                value={section.testimonialImage}
+                altValue={section.testimonialImageAlt}
+                onChange={(value) => onUpdate({ testimonialImage: value })}
+                onAltChange={(value) => onUpdate({ testimonialImageAlt: value })}
+              />
+            </>
+          )}
+
+          {section.type === 'case_study_grid' && (
+            <div className={styles.grid}>
+              <label className={styles.checkboxField}>
+                <input
+                  type="checkbox"
+                  checked={section.caseStudyShowFilters !== false}
+                  onChange={(event) => onUpdate({ caseStudyShowFilters: event.target.checked })}
+                />
+                Show category filters
+              </label>
+              <div className={styles.field}>
+                <label>Card Button Text</label>
+                <input
+                  value={section.caseStudyButtonText || ''}
+                  onChange={(event) => onUpdate({ caseStudyButtonText: event.target.value })}
+                  placeholder="View Case Study"
+                />
+              </div>
+              <div className={styles.field}>
+                <label>Empty State Text</label>
+                <input
+                  value={section.caseStudyEmptyText || ''}
+                  onChange={(event) => onUpdate({ caseStudyEmptyText: event.target.value })}
+                  placeholder="No case studies are available yet."
+                />
+              </div>
+            </div>
+          )}
+
+          {section.type === 'tabs' && (
+            <RepeaterEditor
+              label="Tab"
+              collectionKey="tabs"
+              items={section.tabs || []}
+              sectionIndex={sectionIndex}
+              onAddItem={onAddItem}
+              onDeleteItem={onDeleteItem}
+              onUpdateItem={onUpdateItem}
+            />
+          )}
+
+          {section.type === 'faq' && (
+            <FaqEditor
+              items={section.faqs || []}
+              sectionIndex={sectionIndex}
+              onAddItem={onAddItem}
+              onDeleteItem={onDeleteItem}
+              onUpdateItem={onUpdateItem}
+            />
+          )}
+
+          {section.type === 'cta' && (
+            <div className={styles.grid}>
+              <div className={styles.field}>
+                <label>Button Text</label>
+                <input
+                  value={section.buttonText || ''}
+                  onChange={(event) => onUpdate({ buttonText: event.target.value })}
+                />
+              </div>
+              <div className={styles.field}>
+                <label>Button URL</label>
+                <input
+                  value={section.buttonUrl || ''}
+                  onChange={(event) => onUpdate({ buttonUrl: event.target.value })}
+                  placeholder="/contact"
+                />
+              </div>
+            </div>
+          )}
+
+          {section.type === 'icon_list' && (
+            <>
+              <div className={styles.grid}>
+                <div className={styles.field}>
+                  <label>List Layout</label>
+                  <select
+                    value={section.iconListLayout || 'full'}
+                    onChange={(event) => onUpdate({ iconListLayout: event.target.value })}
+                  >
+                    <option value="full">Full Width</option>
+                    <option value="two_column">Two Column</option>
+                  </select>
+                </div>
+                <div className={styles.field}>
+                  <label>List Position</label>
+                  <select
+                    value={section.iconListPosition || 'right'}
+                    onChange={(event) => onUpdate({ iconListPosition: event.target.value })}
+                  >
+                    <option value="right">Right</option>
+                    <option value="left">Left</option>
+                  </select>
+                </div>
+                <label className={styles.checkboxField}>
+                  <input
+                    type="checkbox"
+                    checked={section.iconListBoxed !== false}
+                    onChange={(event) => onUpdate({ iconListBoxed: event.target.checked })}
+                  />
+                  Show list in white box
+                </label>
+              </div>
+              <div className={styles.field}>
+                <label>List Title</label>
+                <FlexibleHtmlEditor
+                  value={section.iconListTitle || ''}
+                  onChange={(value) => onUpdate({ iconListTitle: value })}
+                  minHeight={280}
+                />
+              </div>
+              <div className={styles.field}>
+                <label>List Items</label>
+                <textarea
+                  value={iconItemsText}
+                  onChange={(event) =>
+                    onUpdate({
+                      iconItems: event.target.value
+                        .split('\n')
+                        .map((item) => item.trim())
+                        .filter(Boolean),
+                    })
+                  }
+                  placeholder={'One item per line'}
+                />
+              </div>
+              <div className={styles.field}>
+                <label>List Bottom Content</label>
+                <FlexibleHtmlEditor
+                  value={section.iconListBottomContent || ''}
+                  onChange={(value) => onUpdate({ iconListBottomContent: value })}
                   minHeight={220}
                 />
                 <small className={styles.hint}>
-                  Used below the checklist items inside the white box.
+                  Used below the icon list inside the list panel.
                 </small>
               </div>
             </>
           )}
-          {section.imagePosition !== 'none' && (
-            <ImageField
-              label="Section Image"
-              value={section.image}
-              altValue={section.imageAlt}
-              onChange={(value) => onUpdate({ image: value })}
-              onAltChange={(value) => onUpdate({ imageAlt: value })}
+
+          {section.type === 'raw_html' && (
+            <RawHtmlEditor
+              value={section.rawHtml || ''}
+              onChange={(value) => onUpdate({ rawHtml: value })}
             />
           )}
-        </>
-      )}
 
-      {section.type === 'cards' && (
-        <>
-          <div className={styles.grid}>
-            <div className={styles.field}>
-              <label>Card Layout</label>
-              <select
-                value={section.cardLayout || 'grid'}
-                onChange={(event) => onUpdate({ cardLayout: event.target.value })}
-              >
-                {CARD_LAYOUTS.map((layout) => (
-                  <option key={layout.value} value={layout.value}>
-                    {layout.label}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className={styles.field}>
-              <label>Card Columns</label>
-              <select
-                value={section.cardColumns || 'auto'}
-                onChange={(event) => onUpdate({ cardColumns: event.target.value })}
-              >
-                {CARD_COLUMNS.map((column) => (
-                  <option key={column.value} value={column.value}>
-                    {column.label}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <label className={styles.checkboxField}>
-              <input
-                type="checkbox"
-                checked={Boolean(section.cardNumbering)}
-                onChange={(event) => onUpdate({ cardNumbering: event.target.checked })}
-              />
-              Show number badges
-            </label>
-          </div>
-          <RepeaterEditor
-            label="Card"
-            collectionKey="cards"
-            items={section.cards || []}
-            sectionIndex={sectionIndex}
-            onAddItem={onAddItem}
-            onDeleteItem={onDeleteItem}
-            onUpdateItem={onUpdateItem}
-          />
-          <div className={styles.field}>
-            <label>Bottom Content</label>
-            <FlexibleHtmlEditor
-              value={section.cardBottomContent || ''}
-              onChange={(value) => onUpdate({ cardBottomContent: value })}
-              minHeight={220}
-            />
-          </div>
-        </>
-      )}
-
-      {section.type === 'statistics' && (
-        <>
-          <TextMediaMetricsEditor
-            label="Statistic"
-            collectionKey="statisticsMetrics"
-            items={section.statisticsMetrics || []}
-            sectionIndex={sectionIndex}
-            onAddItem={onAddItem}
-            onDeleteItem={onDeleteItem}
-            onUpdateItem={onUpdateItem}
-          />
-          <div className={styles.field}>
-            <label>Chart Title</label>
-            <input
-              value={section.statisticsChartTitle || ''}
-              onChange={(event) => onUpdate({ statisticsChartTitle: event.target.value })}
-              placeholder="Monthly Inbound Growth Vector (6 Months)"
-            />
-            <small className={styles.hint}>
-              This text appears above the uploaded graph.
-            </small>
-          </div>
-          <ImageField
-            label="Graph Image (optional)"
-            value={section.statisticsChart}
-            altValue={section.statisticsChartAlt}
-            onChange={(value) => onUpdate({ statisticsChart: value })}
-            onAltChange={(value) => onUpdate({ statisticsChartAlt: value })}
-          />
-        </>
-      )}
-
-      {section.type === 'testimonial' && (
-        <>
-          <div className={styles.field}>
-            <label>Quote</label>
-            <FlexibleHtmlEditor
-              value={section.testimonialQuote || ''}
-              onChange={(value) => onUpdate({ testimonialQuote: value })}
-              minHeight={220}
-            />
-          </div>
-          <div className={styles.grid}>
-            <div className={styles.field}>
-              <label>Author Name</label>
-              <input value={section.testimonialAuthor || ''} onChange={(event) => onUpdate({ testimonialAuthor: event.target.value })} placeholder="Marcus Shelby" />
-            </div>
-            <div className={styles.field}>
-              <label>Role / Company</label>
-              <input value={section.testimonialRole || ''} onChange={(event) => onUpdate({ testimonialRole: event.target.value })} placeholder="Operations Director, Nationwide Services, LLC" />
-            </div>
-          </div>
-          <ImageField
-            label="Author Portrait (optional)"
-            value={section.testimonialImage}
-            altValue={section.testimonialImageAlt}
-            onChange={(value) => onUpdate({ testimonialImage: value })}
-            onAltChange={(value) => onUpdate({ testimonialImageAlt: value })}
-          />
-        </>
-      )}
-
-      {section.type === 'case_study_grid' && (
-        <div className={styles.grid}>
-          <label className={styles.checkboxField}>
-            <input
-              type="checkbox"
-              checked={section.caseStudyShowFilters !== false}
-              onChange={(event) => onUpdate({ caseStudyShowFilters: event.target.checked })}
-            />
-            Show category filters
-          </label>
-          <div className={styles.field}>
-            <label>Card Button Text</label>
-            <input
-              value={section.caseStudyButtonText || ''}
-              onChange={(event) => onUpdate({ caseStudyButtonText: event.target.value })}
-              placeholder="View Case Study"
-            />
-          </div>
-          <div className={styles.field}>
-            <label>Empty State Text</label>
-            <input
-              value={section.caseStudyEmptyText || ''}
-              onChange={(event) => onUpdate({ caseStudyEmptyText: event.target.value })}
-              placeholder="No case studies are available yet."
-            />
+          <div style={{ marginTop: '1.5rem', paddingTop: '1rem', borderTop: '1px solid #edf0f2', display: 'flex', justifyContent: 'flex-end' }}>
+            <button
+              type="button"
+              className={styles.collapseToggleBtn}
+              onClick={onCloseSection}
+              title="Collapse this section"
+            >
+              ▲ Done Editing Section (Collapse)
+            </button>
           </div>
         </div>
-      )}
-
-      {section.type === 'tabs' && (
-        <RepeaterEditor
-          label="Tab"
-          collectionKey="tabs"
-          items={section.tabs || []}
-          sectionIndex={sectionIndex}
-          onAddItem={onAddItem}
-          onDeleteItem={onDeleteItem}
-          onUpdateItem={onUpdateItem}
-        />
-      )}
-
-      {section.type === 'faq' && (
-        <FaqEditor
-          items={section.faqs || []}
-          sectionIndex={sectionIndex}
-          onAddItem={onAddItem}
-          onDeleteItem={onDeleteItem}
-          onUpdateItem={onUpdateItem}
-        />
-      )}
-
-      {section.type === 'cta' && (
-        <div className={styles.grid}>
-          <div className={styles.field}>
-            <label>Button Text</label>
-            <input
-              value={section.buttonText || ''}
-              onChange={(event) => onUpdate({ buttonText: event.target.value })}
-            />
-          </div>
-          <div className={styles.field}>
-            <label>Button URL</label>
-            <input
-              value={section.buttonUrl || ''}
-              onChange={(event) => onUpdate({ buttonUrl: event.target.value })}
-              placeholder="/contact"
-            />
-          </div>
-        </div>
-      )}
-
-      {section.type === 'icon_list' && (
-        <>
-          <div className={styles.grid}>
-            <div className={styles.field}>
-              <label>List Layout</label>
-              <select
-                value={section.iconListLayout || 'full'}
-                onChange={(event) => onUpdate({ iconListLayout: event.target.value })}
-              >
-                <option value="full">Full Width</option>
-                <option value="two_column">Two Column</option>
-              </select>
-            </div>
-            <div className={styles.field}>
-              <label>List Position</label>
-              <select
-                value={section.iconListPosition || 'right'}
-                onChange={(event) => onUpdate({ iconListPosition: event.target.value })}
-              >
-                <option value="right">Right</option>
-                <option value="left">Left</option>
-              </select>
-            </div>
-            <label className={styles.checkboxField}>
-              <input
-                type="checkbox"
-                checked={section.iconListBoxed !== false}
-                onChange={(event) => onUpdate({ iconListBoxed: event.target.checked })}
-              />
-              Show list in white box
-            </label>
-          </div>
-          <div className={styles.field}>
-            <label>List Title</label>
-            <FlexibleHtmlEditor
-              value={section.iconListTitle || ''}
-              onChange={(value) => onUpdate({ iconListTitle: value })}
-              minHeight={280}
-            />
-          </div>
-          <div className={styles.field}>
-            <label>List Items</label>
-            <textarea
-              value={iconItemsText}
-              onChange={(event) =>
-                onUpdate({
-                  iconItems: event.target.value
-                    .split('\n')
-                    .map((item) => item.trim())
-                    .filter(Boolean),
-                })
-              }
-              placeholder={'One item per line'}
-            />
-          </div>
-          <div className={styles.field}>
-            <label>List Bottom Content</label>
-            <FlexibleHtmlEditor
-              value={section.iconListBottomContent || ''}
-              onChange={(value) => onUpdate({ iconListBottomContent: value })}
-              minHeight={220}
-            />
-            <small className={styles.hint}>
-              Used below the icon list inside the list panel.
-            </small>
-          </div>
-        </>
-      )}
-
-      {section.type === 'raw_html' && (
-        <RawHtmlEditor
-          value={section.rawHtml || ''}
-          onChange={(value) => onUpdate({ rawHtml: value })}
-        />
       )}
     </div>
   );
 };
+
 
 const CommonContentFields = ({ section, onUpdate }) => (
   <>
@@ -1317,21 +1636,45 @@ const RepeaterEditor = ({
           }
         />
         {collectionKey === 'cards' && (
-          <div className={styles.field}>
-            <label>Card Image Display</label>
-            <select
-              value={item.imageStyle || 'icon'}
-              onChange={(event) =>
-                onUpdateItem(sectionIndex, collectionKey, itemIndex, {
-                  imageStyle: event.target.value,
-                })
-              }
-            >
-              <option value="icon">Icon (small blue square)</option>
-              <option value="banner">Banner (full card width)</option>
-            </select>
+          <div className={styles.grid}>
+            <div className={styles.field}>
+              <label>Card Image Display</label>
+              <select
+                value={item.imageStyle || 'icon'}
+                onChange={(event) =>
+                  onUpdateItem(sectionIndex, collectionKey, itemIndex, {
+                    imageStyle: event.target.value,
+                  })
+                }
+              >
+                <option value="icon">Icon Box (with background)</option>
+                <option value="banner">Banner (full card width)</option>
+              </select>
+            </div>
+            {item.imageStyle !== 'banner' && (
+              <div className={styles.field}>
+                <label>Card Icon Background (Optional Override)</label>
+                <select
+                  value={item.iconBg || ''}
+                  onChange={(event) =>
+                    onUpdateItem(sectionIndex, collectionKey, itemIndex, {
+                      iconBg: event.target.value,
+                    })
+                  }
+                >
+                  <option value="">Default (from section settings)</option>
+                  {CARD_ICON_BG_OPTIONS.map((opt) => (
+                    <option key={opt.value} value={opt.value}>
+                      {opt.label}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
+
           </div>
         )}
+
       </div>
     ))}
   </div>
