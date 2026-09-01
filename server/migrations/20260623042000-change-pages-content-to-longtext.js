@@ -15,3 +15,5 @@ module.exports = {
     });
   },
 };
+// ALTER TABLE `pages`
+// MODIFY COLUMN `content` LONGTEXT NULL;

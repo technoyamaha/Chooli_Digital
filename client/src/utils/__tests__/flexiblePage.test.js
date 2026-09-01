@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { getImageUrl, hasDisplayContent } from '../flexiblePage';
+import {
+  createFlexibleCard,
+  createFlexibleBenchmark,
+  createFlexibleComparisonItem,
+  createFlexibleSection,
+  createFlexibleTestimonial,
+  getFlexiblePageText,
+  getImageUrl,
+  hasDisplayContent,
+} from '../flexiblePage';
 
 describe('flexible page display guards', () => {
   it.each(['', '   ', '&nbsp;', '<p><br></p>', '<div> &nbsp; </div>'])(
@@ -12,5 +21,161 @@ describe('flexible page display guards', () => {
   it('accepts visible text and ignores whitespace-only image values', () => {
     expect(hasDisplayContent('<p>Visible content</p>')).toBe(true);
     expect(getImageUrl('  ')).toBe('');
+  });
+
+  it('creates agency card fields and includes their labels in searchable page text', () => {
+    expect(createFlexibleCard()).toMatchObject({
+      badge: '',
+      footerLabel: '',
+      linkUrl: '',
+      calloutTitle: '',
+      calloutBody: '',
+      subtitle: '',
+      deliverablesTitle: '',
+      deliverables: [],
+      footerMeta: '',
+      idealFor: '',
+      planButtonText: '',
+      planButtonUrl: '',
+      planFooterNote: '',
+      featured: false,
+    });
+
+    expect(
+      getFlexiblePageText({
+        sections: [{ cards: [{ badge: 'Confidentiality First', footerLabel: 'Agency Pillar 01' }] }],
+      }),
+    ).toContain('Confidentiality First Agency Pillar 01');
+  });
+
+  it('includes workflow callout content in searchable page text', () => {
+    expect(
+      getFlexiblePageText({
+        sections: [{ cards: [{ calloutTitle: 'Deliverable Action', calloutBody: 'Clean files' }] }],
+      }),
+    ).toContain('Deliverable Action Clean files');
+  });
+
+  it('includes structured service scope content in searchable page text', () => {
+    expect(
+      getFlexiblePageText({
+        sections: [{
+          cards: [{
+            subtitle: 'Organic Search Fulfillment',
+            deliverablesTitle: 'Core Deliverables',
+            deliverables: ['Technical audits', 'Keyword research'],
+            footerMeta: '5-Day Sprints',
+          }],
+        }],
+      }),
+    ).toContain(
+      'Organic Search Fulfillment Core Deliverables 5-Day Sprints Technical audits Keyword research',
+    );
+  });
+
+  it('creates and indexes the managed service scope CTA fields', () => {
+    expect(createFlexibleSection('cards')).toMatchObject({
+      serviceCtaTitle: '',
+      serviceCtaText: '',
+      serviceCtaButtonText: '',
+      serviceCtaButtonUrl: '',
+    });
+
+    expect(
+      getFlexiblePageText({
+        sections: [{
+          serviceCtaTitle: 'Need a custom scope?',
+          serviceCtaText: 'We customize deliverables.',
+          serviceCtaButtonText: 'Request Scope',
+        }],
+      }),
+    ).toContain('Need a custom scope? We customize deliverables. Request Scope');
+  });
+
+  it('creates comparison rows and includes comparison content in searchable page text', () => {
+    expect(createFlexibleComparisonItem()).toMatchObject({ title: '', body: '' });
+
+    expect(
+      getFlexiblePageText({
+        sections: [{
+          comparisonLeftTitle: 'Without a partner',
+          comparisonRightItems: [{ title: 'Increase capacity', body: 'Scale delivery' }],
+        }],
+      }),
+    ).toContain('Without a partner Increase capacity Scale delivery');
+  });
+
+  it('includes specialist tab labels and experience in searchable page text', () => {
+    expect(
+      getFlexiblePageText({
+        sections: [{
+          tabs: [{
+            title: 'SEO Specialist',
+            subtitle: 'Dedicated Pod',
+            body: 'Technical audits',
+            footerMeta: '6+ Years Experience',
+          }],
+        }],
+      }),
+    ).toContain('SEO Specialist Dedicated Pod Technical audits 6+ Years Experience');
+  });
+
+  it('creates and indexes generic SLA benchmarks', () => {
+    expect(createFlexibleBenchmark()).toMatchObject({
+      label: '',
+      value: '',
+      progress: 100,
+      color: 'orange',
+    });
+
+    expect(
+      getFlexiblePageText({
+        sections: [{
+          slaPanelTitle: 'Service Benchmarks',
+          slaBadge: '99% On Time',
+          slaButtonText: 'Start a Project',
+          slaBenchmarks: [{ label: 'Average Response', value: '< 15 Minutes' }],
+        }],
+      }),
+    ).toContain('Service Benchmarks 99% On Time Start a Project Average Response < 15 Minutes');
+  });
+
+  it('includes subscription plan content in searchable page text', () => {
+    expect(
+      getFlexiblePageText({
+        sections: [{
+          cards: [{
+            idealFor: 'Growing teams',
+            planButtonText: 'Discuss Requirements',
+            planFooterNote: 'Custom quote',
+            deliverables: ['Dedicated support'],
+          }],
+        }],
+      }),
+    ).toContain('Growing teams Discuss Requirements Custom quote Dedicated support');
+  });
+
+  it('creates and indexes testimonial cards', () => {
+    expect(createFlexibleTestimonial()).toMatchObject({
+      quote: '',
+      author: '',
+      rating: 5,
+      metric: '',
+    });
+
+    expect(
+      getFlexiblePageText({
+        sections: [{
+          testimonials: [{
+            quote: 'Excellent support',
+            author: 'Alex Smith',
+            role: 'Founder',
+            company: 'Example Co',
+            industry: 'Technology',
+            metric: '+20% Growth',
+          }],
+        }],
+      }),
+    ).toContain('Excellent support Alex Smith Founder Example Co Technology +20% Growth');
   });
 });

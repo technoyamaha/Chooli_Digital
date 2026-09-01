@@ -52,12 +52,42 @@ export const createFlexibleSection = (type = 'text_media') => ({
   testimonialRole: '',
   testimonialImage: '',
   testimonialImageAlt: '',
+  testimonialLayout: 'single',
+  testimonials: [],
   rawHtml: '',
   cardLayout: 'grid',
   cardColumns: 'auto',
   cardIconBg: 'orange',
   cardNumbering: false,
   cardBottomContent: '',
+  serviceCtaTitle: '',
+  serviceCtaText: '',
+  serviceCtaButtonText: '',
+  serviceCtaButtonUrl: '',
+  slaPanelTitle: '',
+  slaBadge: '',
+  slaButtonText: '',
+  slaButtonUrl: '',
+  slaBenchmarks: [],
+  comparisonLeftTitle: '',
+  comparisonLeftSubtitle: '',
+  comparisonLeftBadge: '',
+  comparisonLeftResult: '',
+  comparisonLeftResultDetail: '',
+  comparisonRightTitle: '',
+  comparisonRightSubtitle: '',
+  comparisonRightBadge: '',
+  comparisonRightResult: '',
+  comparisonRightResultDetail: '',
+  comparisonButtonText: '',
+  comparisonButtonUrl: '',
+  comparisonContactTitle: '',
+  comparisonPhoneLabel: '',
+  comparisonPhone: '',
+  comparisonEmailLabel: '',
+  comparisonEmail: '',
+  comparisonLeftItems: [],
+  comparisonRightItems: [],
   caseStudyShowFilters: true,
   caseStudyButtonText: 'View Case Study',
   caseStudyEmptyText: 'No case studies are available yet.',
@@ -76,11 +106,52 @@ export const createFlexibleCard = () => ({
   id: createSectionId(),
   title: '',
   body: '',
+  badge: '',
+  footerLabel: '',
+  linkUrl: '',
+  calloutTitle: '',
+  calloutBody: '',
+  subtitle: '',
+  deliverablesTitle: '',
+  deliverables: [],
+  footerMeta: '',
+  idealFor: '',
+  planButtonText: '',
+  planButtonUrl: '',
+  planFooterNote: '',
+  featured: false,
   image: '',
   imageAlt: '',
   imageStyle: 'icon',
   iconBg: '',
   customClass: '',
+});
+
+export const createFlexibleComparisonItem = () => ({
+  id: createSectionId(),
+  title: '',
+  body: '',
+});
+
+export const createFlexibleBenchmark = () => ({
+  id: createSectionId(),
+  label: '',
+  value: '',
+  progress: 100,
+  color: 'orange',
+});
+
+export const createFlexibleTestimonial = () => ({
+  id: createSectionId(),
+  quote: '',
+  author: '',
+  role: '',
+  company: '',
+  industry: '',
+  metric: '',
+  rating: 5,
+  image: '',
+  imageAlt: '',
 });
 
 export const createFlexibleFaq = () => ({
@@ -149,6 +220,15 @@ export const getFlexiblePageText = (data) => {
 
   (data?.sections || []).forEach((section) => {
     pieces.push(section.title, section.subtitle, section.body);
+    pieces.push(
+      section.cardBottomContent,
+      section.serviceCtaTitle,
+      section.serviceCtaText,
+      section.serviceCtaButtonText,
+      section.slaPanelTitle,
+      section.slaBadge,
+      section.slaButtonText,
+    );
     pieces.push(section.contentBoxTitle);
     pieces.push(section.rawHtml);
     pieces.push(section.iconListTitle);
@@ -161,9 +241,59 @@ export const getFlexiblePageText = (data) => {
     (section.statisticsMetrics || []).forEach((item) =>
       pieces.push(item.value, item.label, item.detail),
     );
+    (section.slaBenchmarks || []).forEach((item) => pieces.push(item.label, item.value));
     pieces.push(section.testimonialQuote, section.testimonialAuthor, section.testimonialRole);
-    (section.cards || []).forEach((item) => pieces.push(item.title, item.body));
-    (section.tabs || []).forEach((item) => pieces.push(item.title, item.body));
+    (section.testimonials || []).forEach((item) =>
+      pieces.push(
+        item.quote,
+        item.author,
+        item.role,
+        item.company,
+        item.industry,
+        item.metric,
+      ),
+    );
+    (section.cards || []).forEach((item) =>
+      pieces.push(
+        item.title,
+        item.body,
+        item.badge,
+        item.footerLabel,
+        item.calloutTitle,
+        item.calloutBody,
+        item.subtitle,
+        item.deliverablesTitle,
+        item.footerMeta,
+        item.idealFor,
+        item.planButtonText,
+        item.planFooterNote,
+      ),
+    );
+    (section.cards || []).forEach((item) =>
+      (item.deliverables || []).forEach((deliverable) => pieces.push(deliverable)),
+    );
+    pieces.push(
+      section.comparisonLeftTitle,
+      section.comparisonLeftSubtitle,
+      section.comparisonLeftBadge,
+      section.comparisonLeftResult,
+      section.comparisonLeftResultDetail,
+      section.comparisonRightTitle,
+      section.comparisonRightSubtitle,
+      section.comparisonRightBadge,
+      section.comparisonRightResult,
+      section.comparisonRightResultDetail,
+      section.comparisonContactTitle,
+      section.comparisonPhoneLabel,
+      section.comparisonPhone,
+      section.comparisonEmailLabel,
+      section.comparisonEmail,
+    );
+    (section.comparisonLeftItems || []).forEach((item) => pieces.push(item.title, item.body));
+    (section.comparisonRightItems || []).forEach((item) => pieces.push(item.title, item.body));
+    (section.tabs || []).forEach((item) =>
+      pieces.push(item.title, item.subtitle, item.body, item.footerMeta),
+    );
     (section.faqs || []).forEach((item) => pieces.push(item.question, item.answer));
   });
 

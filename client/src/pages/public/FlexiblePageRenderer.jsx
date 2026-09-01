@@ -105,18 +105,53 @@ const resolveIconBgColor = (colorKey) => {
 };
 
 
-const getCardLayout = (section) =>
-  ['boxed', 'service_grid', 'ghost_grid', 'intent_checklist', 'process_flow'].includes(
-    section?.cardLayout,
-  )
-    ? section.cardLayout
+const getCardLayout = (section) => {
+  const savedLayout = section?.cardLayout;
+  const hasServiceScopeFields = (section?.cards || []).some(
+    (card) =>
+      hasPlainText(card?.subtitle) ||
+      hasPlainText(card?.deliverablesTitle) ||
+      (Array.isArray(card?.deliverables) && card.deliverables.some(hasPlainText)) ||
+      hasPlainText(card?.footerMeta),
+  );
+
+  // Pages created before the dedicated layout existed saved these fields under
+  // agency_features. Render them correctly without requiring a manual re-save.
+  if (savedLayout === 'agency_features' && hasServiceScopeFields) return 'service_scope';
+
+  return [
+    'boxed',
+    'service_grid',
+    'ghost_grid',
+    'intent_checklist',
+    'process_flow',
+    'agency_features',
+    'agency_workflow',
+    'service_scope',
+  ].includes(savedLayout)
+    ? savedLayout
     : 'grid';
+};
 
 
 const getCardColumns = (section) =>
   ['auto', 'one', 'two', 'three', 'four'].includes(section?.cardColumns)
     ? section.cardColumns
     : 'auto';
+
+const getServiceScopeCta = (section) => {
+  const legacyParts = String(section?.cardBottomContent || '')
+    .split(/<br\s*\/?>/i)
+    .map(stripHtml)
+    .filter(Boolean);
+
+  return {
+    title: String(section?.serviceCtaTitle || legacyParts[0] || '').trim(),
+    buttonText: String(section?.serviceCtaButtonText || legacyParts[1] || '').trim(),
+    text: String(section?.serviceCtaText || legacyParts[2] || '').trim(),
+    buttonUrl: String(section?.serviceCtaButtonUrl || '/contact').trim(),
+  };
+};
 
 
 const getHeadingPosition = (section) =>
@@ -371,13 +406,19 @@ const CardsSection = ({ section }) => {
   const showNumbers = Boolean(section.cardNumbering || cardLayout === 'service_grid');
   const cardCount = Math.min(cards.length, 3);
   const hasBottomContent = hasRichText(section.cardBottomContent);
+  const serviceScopeCta = getServiceScopeCta(section);
+  const hasServiceScopeCta = cardLayout === 'service_scope' && [
+    serviceScopeCta.title,
+    serviceScopeCta.text,
+    serviceScopeCta.buttonText,
+  ].some(hasPlainText);
 
-  if (!heading && !cards.length && !hasBottomContent) return null;
+  if (!heading && !cards.length && !hasBottomContent && !hasServiceScopeCta) return null;
 
   return (
     <SectionShell
       section={section}
-      baseClass={`ppc-strategy-section flexible-cards ${styles.localSeoServiceSection || ''}`}
+      baseClass={`ppc-strategy-section flexible-cards flexible-cards-layout-${cardLayout} ${styles.localSeoServiceSection || ''}`}
     >
     <SectionHeadingLayout
       section={section}
@@ -420,6 +461,20 @@ const CardsSection = ({ section }) => {
                   </div>
                 )}
 
+                {cardLayout === 'agency_features' && hasPlainText(card.badge) && (
+                  <span className="flexible-card-badge">{card.badge}</span>
+                )}
+
+                {cardLayout === 'service_scope' && hasPlainText(card.badge) && (
+                  <span className="flexible-service-scope-badge">{card.badge}</span>
+                )}
+
+                {cardLayout === 'agency_workflow' && (
+                  <span className="flexible-card-workflow-number" aria-hidden="true">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                )}
+
                 {cardLayout === 'ghost_grid' && (
                   <span className="ds-grow__num">{String(index + 1).padStart(2, '0')}</span>
                 )}
@@ -433,7 +488,69 @@ const CardsSection = ({ section }) => {
                 {hasRichText(card.title) && (
                   <h4 dangerouslySetInnerHTML={{ __html: card.title }} />
                 )}
-                {renderRichText(card.body)}
+                {cardLayout === 'service_scope' && hasPlainText(card.subtitle) && (
+                  <span className="flexible-service-scope-subtitle">{card.subtitle}</span>
+                )}
+                {renderRichText(
+                  card.body,
+                  cardLayout === 'agency_workflow'
+                    ? 'workflow-card-description'
+                    : cardLayout === 'service_scope'
+                      ? 'service-scope-description'
+                      : 'disc',
+                )}
+
+                {cardLayout === 'service_scope' &&
+                  (hasPlainText(card.deliverablesTitle) || card.deliverables?.length > 0) && (
+                    <div className="flexible-service-scope-deliverables">
+                      {hasPlainText(card.deliverablesTitle) && <h5>{card.deliverablesTitle}</h5>}
+                      {card.deliverables?.length > 0 && (
+                        <ul>
+                          {card.deliverables.filter(hasPlainText).map((item, deliverableIndex) => (
+                            <li key={`${card.id || index}-deliverable-${deliverableIndex}`}>{item}</li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  )}
+
+                {cardLayout === 'agency_workflow' &&
+                  (hasPlainText(card.calloutTitle) || hasPlainText(card.calloutBody)) && (
+                    <div className="flexible-card-workflow-callout">
+                      {hasPlainText(card.calloutTitle) && <strong>{card.calloutTitle}</strong>}
+                      {hasPlainText(card.calloutBody) && <p>{card.calloutBody}</p>}
+                    </div>
+                  )}
+
+                {cardLayout === 'agency_features' &&
+                  (hasPlainText(card.footerLabel) || hasPlainText(card.linkUrl)) && (
+                    card.linkUrl ? (
+                      <a
+                        className="flexible-card-footer"
+                        href={card.linkUrl}
+                        aria-label={stripHtml(card.footerLabel || card.title || 'View details')}
+                      >
+                        <span>{card.footerLabel || 'Learn more'}</span>
+                        <span className="flexible-card-footer-arrow" aria-hidden="true">↗</span>
+                      </a>
+                    ) : (
+                      <div className="flexible-card-footer">
+                        <span>{card.footerLabel}</span>
+                      </div>
+                    )
+                  )}
+
+                {cardLayout === 'service_scope' &&
+                  (hasPlainText(card.footerLabel) || hasPlainText(card.footerMeta)) && (
+                    <div className="flexible-service-scope-footer">
+                      {card.linkUrl ? (
+                        <a href={card.linkUrl}>{card.footerLabel || 'Learn more'}</a>
+                      ) : (
+                        <span>{card.footerLabel}</span>
+                      )}
+                      {hasPlainText(card.footerMeta) && <small>{card.footerMeta}</small>}
+                    </div>
+                  )}
               </div>
 
               {cardLayout === 'process_flow' && index < cards.length - 1 && (
@@ -449,9 +566,328 @@ const CardsSection = ({ section }) => {
         </div>
 
       )}
-      {renderRichText(section.cardBottomContent, 'flexible-card-bottom-content')}
+      {hasServiceScopeCta && (
+        <div className="flexible-service-scope-cta">
+          <span className="flexible-service-scope-cta-icon" aria-hidden="true">+</span>
+          <div className="flexible-service-scope-cta-copy">
+            {hasPlainText(serviceScopeCta.title) && <h3>{serviceScopeCta.title}</h3>}
+            {hasPlainText(serviceScopeCta.text) && <p>{serviceScopeCta.text}</p>}
+          </div>
+          {hasPlainText(serviceScopeCta.buttonText) && (
+            <a href={serviceScopeCta.buttonUrl || '/contact'}>
+              {serviceScopeCta.buttonText}
+              <span aria-hidden="true">→</span>
+            </a>
+          )}
+        </div>
+      )}
+      {cardLayout !== 'service_scope' &&
+        renderRichText(section.cardBottomContent, 'flexible-card-bottom-content')}
     </SectionHeadingLayout>
   </SectionShell>
+  );
+};
+
+const ComparisonStatusIcon = ({ positive = false, large = false }) => (
+  <span
+    className={classNames(
+      'flexible-comparison-status-icon',
+      positive && 'is-positive',
+      large && 'is-large',
+    )}
+    aria-hidden="true"
+  >
+    {positive ? '✓' : '×'}
+  </span>
+);
+
+const ComparisonColumn = ({ section, side, positive }) => {
+  const prefix = `comparison${side}`;
+  const items = (section[`${prefix}Items`] || []).filter(
+    (item) => hasRichText(item?.title) || hasRichText(item?.body),
+  );
+  const title = section[`${prefix}Title`];
+  const subtitle = section[`${prefix}Subtitle`];
+  const badge = section[`${prefix}Badge`];
+  const result = section[`${prefix}Result`];
+  const resultDetail = section[`${prefix}ResultDetail`];
+  const showButton = positive && hasPlainText(section.comparisonButtonText);
+
+  return (
+    <article
+      className={classNames(
+        'flexible-comparison-column',
+        positive ? 'is-positive' : 'is-negative',
+      )}
+    >
+      <header className="flexible-comparison-column-header">
+        <ComparisonStatusIcon positive={positive} large />
+        <div className="flexible-comparison-column-heading">
+          {hasRichText(title) && <h3 dangerouslySetInnerHTML={{ __html: title }} />}
+          {hasPlainText(subtitle) && <p>{subtitle}</p>}
+        </div>
+        {hasPlainText(badge) && <span className="flexible-comparison-badge">{badge}</span>}
+      </header>
+
+      {items.length > 0 && (
+        <div className="flexible-comparison-items">
+          {items.map((item, index) => (
+            <div className="flexible-comparison-item" key={item.id || `${side}-${index}`}>
+              <ComparisonStatusIcon positive={positive} />
+              <div>
+                {hasRichText(item.title) && (
+                  <h4 dangerouslySetInnerHTML={{ __html: item.title }} />
+                )}
+                {renderRichText(item.body)}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {(hasPlainText(result) || hasPlainText(resultDetail) || showButton) && (
+        <footer className="flexible-comparison-column-footer">
+          <div>
+            {hasPlainText(result) && <strong>{result}</strong>}
+            {hasPlainText(resultDetail) && <small>{resultDetail}</small>}
+          </div>
+          {showButton && (
+            <a href={section.comparisonButtonUrl || '/contact'}>
+              {section.comparisonButtonText}
+              <span aria-hidden="true">→</span>
+            </a>
+          )}
+        </footer>
+      )}
+    </article>
+  );
+};
+
+const ComparisonSection = ({ section }) => {
+  const heading = renderSectionHeading(section, { className: 'heading-container-sm' });
+  const leftItems = section.comparisonLeftItems || [];
+  const rightItems = section.comparisonRightItems || [];
+  const hasColumns = [
+    section.comparisonLeftTitle,
+    section.comparisonRightTitle,
+    ...leftItems.flatMap((item) => [item?.title, item?.body]),
+    ...rightItems.flatMap((item) => [item?.title, item?.body]),
+  ].some(hasDisplayContent);
+  const hasContact = [
+    section.comparisonContactTitle,
+    section.comparisonPhone,
+    section.comparisonEmail,
+  ].some(hasPlainText);
+  const phoneHref = String(section.comparisonPhone || '').replace(/[^+\d]/g, '');
+
+  if (!heading && !hasColumns && !hasContact) return null;
+
+  return (
+    <SectionShell section={section} baseClass="flexible-comparison-section">
+      {heading}
+      {hasColumns && (
+        <div className="flexible-comparison-grid">
+          <ComparisonColumn section={section} side="Left" positive={false} />
+          <ComparisonColumn section={section} side="Right" positive />
+        </div>
+      )}
+      {hasContact && (
+        <div className="flexible-comparison-contact">
+          {hasPlainText(section.comparisonContactTitle) && (
+            <strong>{section.comparisonContactTitle}</strong>
+          )}
+          <div className="flexible-comparison-contact-links">
+            {hasPlainText(section.comparisonPhone) && (
+              <a href={`tel:${phoneHref}`}>
+                <span aria-hidden="true">☎</span>
+                <span>
+                  {hasPlainText(section.comparisonPhoneLabel) && (
+                    <small>{section.comparisonPhoneLabel}</small>
+                  )}
+                  {section.comparisonPhone}
+                </span>
+              </a>
+            )}
+            {hasPlainText(section.comparisonEmail) && (
+              <a href={`mailto:${section.comparisonEmail}`}>
+                <span aria-hidden="true">✉</span>
+                <span>
+                  {hasPlainText(section.comparisonEmailLabel) && (
+                    <small>{section.comparisonEmailLabel}</small>
+                  )}
+                  {section.comparisonEmail}
+                </span>
+              </a>
+            )}
+          </div>
+        </div>
+      )}
+    </SectionShell>
+  );
+};
+
+const ExpertiseSlaSection = ({ section }) => {
+  const benchmarks = (section.slaBenchmarks || []).filter(
+    (item) => hasPlainText(item?.label) || hasPlainText(item?.value),
+  );
+  const expertiseItems = (section.cards || []).filter(hasCardContent);
+  const hasIntro = hasRichText(section.title) || hasRichText(section.subtitle) || hasRichText(section.body);
+  const hasPanel = benchmarks.length > 0 || [
+    section.slaPanelTitle,
+    section.slaBadge,
+    section.slaButtonText,
+  ].some(hasPlainText);
+
+  if (!hasIntro && !hasPanel && !expertiseItems.length) return null;
+
+  return (
+    <SectionShell section={section} baseClass="flexible-expertise-sla-section">
+      <div className="flexible-expertise-sla-grid">
+        <div className="flexible-expertise-sla-left">
+          {renderTitle(section.title)}
+          {renderRichText(section.subtitle, 'flexible-expertise-sla-subtitle')}
+          {renderRichText(section.body, 'flexible-expertise-sla-intro')}
+
+          {hasPanel && (
+            <div className="flexible-sla-panel">
+              <div className="flexible-sla-panel-header">
+                {hasPlainText(section.slaPanelTitle) && <h3>{section.slaPanelTitle}</h3>}
+                {hasPlainText(section.slaBadge) && <span>{section.slaBadge}</span>}
+              </div>
+              {benchmarks.length > 0 && (
+                <div className="flexible-sla-benchmarks">
+                  {benchmarks.map((benchmark, index) => {
+                    const progress = Math.min(100, Math.max(0, Number(benchmark.progress) || 0));
+                    const color = ['orange', 'yellow', 'green', 'navy'].includes(benchmark.color)
+                      ? benchmark.color
+                      : 'orange';
+
+                    return (
+                      <div className="flexible-sla-benchmark" key={benchmark.id || index}>
+                        <div>
+                          <span>{benchmark.label}</span>
+                          <strong>{benchmark.value}</strong>
+                        </div>
+                        <span className="flexible-sla-track" aria-hidden="true">
+                          <span
+                            className={`flexible-sla-progress is-${color}`}
+                            style={{ width: `${progress}%` }}
+                          />
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+              {hasPlainText(section.slaButtonText) && (
+                <a className="flexible-sla-button" href={section.slaButtonUrl || '/contact'}>
+                  <span>{section.slaButtonText}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              )}
+            </div>
+          )}
+        </div>
+
+        {expertiseItems.length > 0 && (
+          <div className="flexible-expertise-list">
+            {expertiseItems.map((item, index) => (
+              <article className="flexible-expertise-item" key={item.id || index}>
+                <div className="flexible-expertise-item-index">
+                  {hasImage(item.image) ? (
+                    <span className="flexible-expertise-item-icon">
+                      <img src={getImageUrl(item.image)} alt={item.imageAlt || ''} />
+                    </span>
+                  ) : (
+                    <span className="flexible-expertise-item-icon" aria-hidden="true">+</span>
+                  )}
+                  <small>{String(index + 1).padStart(2, '0')}</small>
+                </div>
+                <div>
+                  {hasRichText(item.title) && (
+                    <h3 dangerouslySetInnerHTML={{ __html: item.title }} />
+                  )}
+                  {renderRichText(item.body, 'flexible-expertise-item-body')}
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+      </div>
+    </SectionShell>
+  );
+};
+
+const SubscriptionPlansSection = ({ section }) => {
+  const plans = (section.cards || []).filter(
+    (plan) =>
+      hasRichText(plan?.title) ||
+      hasRichText(plan?.body) ||
+      hasPlainText(plan?.idealFor) ||
+      (Array.isArray(plan?.deliverables) && plan.deliverables.some(hasPlainText)),
+  );
+  const heading = renderSectionHeading(section, { className: 'heading-container-sm' });
+
+  if (!heading && !plans.length) return null;
+
+  return (
+    <SectionShell section={section} baseClass="flexible-subscription-plans-section">
+      {heading}
+      {plans.length > 0 && (
+        <div className="flexible-subscription-plan-grid">
+          {plans.map((plan, index) => (
+            <article
+              className={classNames(
+                'flexible-subscription-plan',
+                plan.featured && 'is-featured',
+              )}
+              key={plan.id || index}
+            >
+              {hasPlainText(plan.badge) && (
+                <span className="flexible-subscription-plan-badge">
+                  ★ {plan.badge}
+                </span>
+              )}
+              {hasRichText(plan.title) && (
+                <h3 dangerouslySetInnerHTML={{ __html: plan.title }} />
+              )}
+              {renderRichText(plan.body, 'flexible-subscription-plan-description')}
+
+              {hasPlainText(plan.idealFor) && (
+                <div className="flexible-subscription-plan-ideal">
+                  <strong>Ideal For:</strong>
+                  <p>{plan.idealFor}</p>
+                </div>
+              )}
+
+              {plan.deliverables?.some(hasPlainText) && (
+                <div className="flexible-subscription-plan-capabilities">
+                  <h4>Included Capabilities:</h4>
+                  <ul>
+                    {plan.deliverables.filter(hasPlainText).map((capability, capabilityIndex) => (
+                      <li key={`${plan.id || index}-capability-${capabilityIndex}`}>
+                        <span aria-hidden="true">✓</span>
+                        {capability}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              <div className="flexible-subscription-plan-footer">
+                {hasPlainText(plan.planButtonText) && (
+                  <a href={plan.planButtonUrl || '/contact'}>
+                    {plan.planButtonText}
+                    <span aria-hidden="true">→</span>
+                  </a>
+                )}
+                {hasPlainText(plan.planFooterNote) && <small>{plan.planFooterNote}</small>}
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+    </SectionShell>
   );
 };
 
@@ -503,6 +939,71 @@ const StatisticsSection = ({ section }) => {
 };
 
 const TestimonialSection = ({ section }) => {
+  if (section.testimonialLayout === 'cards') {
+    const testimonials = (section.testimonials || []).filter(
+      (item) => hasRichText(item?.quote) || hasPlainText(item?.author),
+    );
+    const heading = renderSectionHeading(section, { className: 'heading-container-sm' });
+
+    if (!heading && !testimonials.length) return null;
+
+    return (
+      <SectionShell section={section} baseClass="flexible-testimonial-cards-section">
+        {heading}
+        {testimonials.length > 0 && (
+          <div className="flexible-testimonial-card-grid">
+            {testimonials.map((testimonial, index) => {
+              const rating = Math.min(5, Math.max(1, Number(testimonial.rating) || 5));
+              const initials = String(testimonial.author || '')
+                .split(/\s+/)
+                .filter(Boolean)
+                .slice(0, 2)
+                .map((part) => part.charAt(0).toUpperCase())
+                .join('');
+
+              return (
+                <figure className="flexible-testimonial-list-card" key={testimonial.id || index}>
+                  <div className="flexible-testimonial-card-topline">
+                    <span className="flexible-testimonial-stars" aria-label={`${rating} out of 5 stars`}>
+                      {'★'.repeat(rating)}
+                    </span>
+                    {hasPlainText(testimonial.metric) && (
+                      <span className="flexible-testimonial-metric">{testimonial.metric}</span>
+                    )}
+                  </div>
+                  <span className="flexible-testimonial-card-quote-mark" aria-hidden="true">“</span>
+                  <blockquote>
+                    {renderRichText(testimonial.quote, 'flexible-testimonial-card-quote')}
+                  </blockquote>
+                  <figcaption className="flexible-testimonial-card-author">
+                    {hasImage(testimonial.image) ? (
+                      <img src={getImageUrl(testimonial.image)} alt={testimonial.imageAlt || ''} />
+                    ) : (
+                      <span className="flexible-testimonial-initials" aria-hidden="true">
+                        {initials || '—'}
+                      </span>
+                    )}
+                    <div>
+                      {hasPlainText(testimonial.author) && <strong>{testimonial.author}</strong>}
+                      {(hasPlainText(testimonial.role) || hasPlainText(testimonial.company)) && (
+                        <span>
+                          {testimonial.role}
+                          {testimonial.role && testimonial.company ? ', ' : ''}
+                          {testimonial.company && <em>{testimonial.company}</em>}
+                        </span>
+                      )}
+                      {hasPlainText(testimonial.industry) && <small>{testimonial.industry}</small>}
+                    </div>
+                  </figcaption>
+                </figure>
+              );
+            })}
+          </div>
+        )}
+      </SectionShell>
+    );
+  }
+
   if (!hasRichText(section.testimonialQuote) && !hasPlainText(section.testimonialAuthor)) {
     return null;
   }
@@ -701,6 +1202,76 @@ const TabsSection = ({ section }) => {
           </div>
         )}
       </SectionHeadingLayout>
+    </SectionShell>
+  );
+};
+
+const SpecialistTabsSection = ({ section }) => {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const specialists = (section.tabs || []).filter(hasCardContent);
+  const activeSpecialist = specialists[activeIndex] || specialists[0];
+  const heading = renderSectionHeading(section, { className: 'heading-container-sm' });
+
+  useEffect(() => {
+    if (activeIndex >= specialists.length) setActiveIndex(0);
+  }, [activeIndex, specialists.length]);
+
+  if (!heading && !specialists.length) return null;
+
+  return (
+    <SectionShell section={section} baseClass="flexible-specialist-tabs-section">
+      {heading}
+      {specialists.length > 0 && (
+        <>
+          <div className="flexible-specialist-tab-list" role="tablist">
+            {specialists.map((specialist, index) => (
+              <button
+                className={classNames(
+                  'flexible-specialist-tab',
+                  activeIndex === index && 'is-active',
+                )}
+                type="button"
+                role="tab"
+                aria-selected={activeIndex === index}
+                key={specialist.id || index}
+                onClick={() => setActiveIndex(index)}
+              >
+                <span className="flexible-specialist-tab-topline">
+                  {hasImage(specialist.image) ? (
+                    <span className="flexible-specialist-icon">
+                      <img src={getImageUrl(specialist.image)} alt={specialist.imageAlt || ''} />
+                    </span>
+                  ) : (
+                    <span className="flexible-specialist-icon" aria-hidden="true">•</span>
+                  )}
+                  <span className="flexible-specialist-active-dot" aria-hidden="true" />
+                </span>
+                <strong>{stripHtml(specialist.title) || `Specialist ${index + 1}`}</strong>
+                {hasPlainText(specialist.subtitle) && <small>{specialist.subtitle}</small>}
+              </button>
+            ))}
+          </div>
+
+          {activeSpecialist && (
+            <div className="flexible-specialist-scope" role="tabpanel">
+              <span className="flexible-specialist-scope-icon" aria-hidden="true">
+                ⚙
+              </span>
+              <div className="flexible-specialist-scope-copy">
+                <h3>
+                  Active Specialist Scope <span>• {stripHtml(activeSpecialist.title)}</span>
+                </h3>
+                {renderRichText(activeSpecialist.body, 'flexible-specialist-scope-body')}
+              </div>
+              {hasPlainText(activeSpecialist.footerMeta) && (
+                <span className="flexible-specialist-experience">
+                  {activeSpecialist.footerMeta}
+                </span>
+              )}
+            </div>
+          )}
+        </>
+      )}
     </SectionShell>
   );
 };
@@ -987,12 +1558,15 @@ const CarouselSection = ({ section }) => {
                     />
                   </div>
                 )}
-                {hasRichText(card.title) && (
-                  <h3 dangerouslySetInnerHTML={{ __html: card.title }} />
-                )}
-                {hasRichText(card.body) && (
-                  <p dangerouslySetInnerHTML={{ __html: card.body }} />
-                )}
+                <div className="ds-challenge__content">
+                    {hasRichText(card.title) && (
+                      <h3 dangerouslySetInnerHTML={{ __html: card.title }} />
+                    )}
+                    {hasRichText(card.body) && (
+                      <p dangerouslySetInnerHTML={{ __html: card.body }} />
+                    )}
+                </div>
+                
               </div>
             ))}
           </div>
@@ -1088,6 +1662,12 @@ const renderSection = (section, childPages) => {
       return <IconListSection section={section} />;
     case 'cards':
       return <CardsSection section={section} />;
+    case 'comparison':
+      return <ComparisonSection section={section} />;
+    case 'expertise_sla':
+      return <ExpertiseSlaSection section={section} />;
+    case 'subscription_plans':
+      return <SubscriptionPlansSection section={section} />;
     case 'statistics':
       return <StatisticsSection section={section} />;
     case 'testimonial':
@@ -1096,6 +1676,8 @@ const renderSection = (section, childPages) => {
       return <CaseStudyGridSection section={section} childPages={childPages} />;
     case 'tabs':
       return <TabsSection section={section} />;
+    case 'specialist_tabs':
+      return <SpecialistTabsSection section={section} />;
     case 'faq':
       return <FaqSection section={section} />;
     case 'cta':

@@ -8,8 +8,11 @@ import pageService from '../../services/pageService';
 import uploadService from '../../services/uploadService';
 import {
   createFlexibleCard,
+  createFlexibleBenchmark,
+  createFlexibleComparisonItem,
   createFlexibleFaq,
   createFlexibleMetric,
+  createFlexibleTestimonial,
   createFlexiblePageData,
   createFlexibleSection,
   FLEXIBLE_PAGE_VERSION,
@@ -39,10 +42,14 @@ const getSectionPreview = (section) => {
 const SECTION_TYPES = [
   { value: 'text_media', label: 'Text / Image' },
   { value: 'cards', label: 'Cards' },
+  { value: 'comparison', label: 'Comparison' },
   { value: 'numbered_steps', label: 'Numbered Steps + Image' },
   { value: 'carousel', label: 'Carousel / Slider' },
   { value: 'case_study_grid', label: 'Dynamic Case Study Grid' },
   { value: 'tabs', label: 'Tabs' },
+  { value: 'specialist_tabs', label: 'Specialist Tabs' },
+  { value: 'expertise_sla', label: 'Expertise & SLA' },
+  { value: 'subscription_plans', label: 'Subscription Plans' },
   { value: 'faq', label: 'FAQ' },
   { value: 'cta', label: 'CTA' },
   { value: 'icon_list', label: 'Icon List' },
@@ -70,6 +77,9 @@ const CARD_LAYOUTS = [
   { value: 'ghost_grid', label: 'Ghost Number Grid (Outline Numbers)' },
   { value: 'intent_checklist', label: 'Intent / Checklist Gradient Cards' },
   { value: 'process_flow', label: 'Process Flow (Cards with Arrows)' },
+  { value: 'agency_features', label: 'Agency Feature Cards' },
+  { value: 'agency_workflow', label: 'Agency Workflow Cards' },
+  { value: 'service_scope', label: 'Service Scope Cards' },
 ];
 
 
@@ -97,6 +107,11 @@ const createDefaultSection = (type) => {
     section.cards = [createFlexibleCard(), createFlexibleCard(), createFlexibleCard()];
   }
 
+  if (type === 'comparison') {
+    section.comparisonLeftItems = Array.from({ length: 3 }, () => createFlexibleComparisonItem());
+    section.comparisonRightItems = Array.from({ length: 3 }, () => createFlexibleComparisonItem());
+  }
+
   if (type === 'numbered_steps') {
     section.headingPosition = 'split';
     section.imagePosition = 'right';
@@ -120,6 +135,24 @@ const createDefaultSection = (type) => {
 
   if (type === 'tabs') {
     section.tabs = [createFlexibleCard(), createFlexibleCard()];
+  }
+
+  if (type === 'specialist_tabs') {
+    section.tabs = Array.from({ length: 6 }, () => createFlexibleCard());
+  }
+
+  if (type === 'expertise_sla') {
+    section.background = 'gray';
+    section.slaBenchmarks = Array.from({ length: 3 }, () => createFlexibleBenchmark());
+    section.cards = Array.from({ length: 6 }, () => createFlexibleCard());
+  }
+
+  if (type === 'subscription_plans') {
+    section.cards = Array.from({ length: 3 }, () => createFlexibleCard());
+  }
+
+  if (type === 'testimonial') {
+    section.testimonials = Array.from({ length: 3 }, () => createFlexibleTestimonial());
   }
 
   if (type === 'faq') {
@@ -366,6 +399,12 @@ const FlexiblePageBuilder = () => {
   const addItem = (sectionIndex, collectionKey) => {
     const item = collectionKey === 'faqs'
       ? createFlexibleFaq()
+      : collectionKey === 'testimonials'
+        ? createFlexibleTestimonial()
+      : ['comparisonLeftItems', 'comparisonRightItems'].includes(collectionKey)
+        ? createFlexibleComparisonItem()
+      : collectionKey === 'slaBenchmarks'
+        ? createFlexibleBenchmark()
       : ['textMediaMetrics', 'statisticsMetrics'].includes(collectionKey)
         ? createFlexibleMetric()
         : createFlexibleCard();
@@ -1119,7 +1158,57 @@ const SectionEditor = ({
                   minHeight={220}
                 />
               </div>
+              <div className={styles.itemCard}>
+                <h4>Service Scope Bottom CTA</h4>
+                <small className={styles.hint}>
+                  Used by the Service Scope Cards layout below the card grid.
+                </small>
+                <div className={styles.grid}>
+                  <div className={styles.field}>
+                    <label>CTA Title</label>
+                    <input
+                      value={section.serviceCtaTitle || ''}
+                      onChange={(event) => onUpdate({ serviceCtaTitle: event.target.value })}
+                      placeholder="Need a Custom Deliverable Matrix or Hybrid Scope?"
+                    />
+                  </div>
+                  <div className={styles.field}>
+                    <label>CTA Supporting Text</label>
+                    <input
+                      value={section.serviceCtaText || ''}
+                      onChange={(event) => onUpdate({ serviceCtaText: event.target.value })}
+                    />
+                  </div>
+                  <div className={styles.field}>
+                    <label>CTA Button Text</label>
+                    <input
+                      value={section.serviceCtaButtonText || ''}
+                      onChange={(event) => onUpdate({ serviceCtaButtonText: event.target.value })}
+                      placeholder="Request Custom Scope"
+                    />
+                  </div>
+                  <div className={styles.field}>
+                    <label>CTA Button URL</label>
+                    <input
+                      value={section.serviceCtaButtonUrl || ''}
+                      onChange={(event) => onUpdate({ serviceCtaButtonUrl: event.target.value })}
+                      placeholder="/contact"
+                    />
+                  </div>
+                </div>
+              </div>
             </>
+          )}
+
+          {section.type === 'comparison' && (
+            <ComparisonEditor
+              section={section}
+              sectionIndex={sectionIndex}
+              onUpdate={onUpdate}
+              onAddItem={onAddItem}
+              onDeleteItem={onDeleteItem}
+              onUpdateItem={onUpdateItem}
+            />
           )}
 
           {section.type === 'numbered_steps' && (
@@ -1206,30 +1295,78 @@ const SectionEditor = ({
           {section.type === 'testimonial' && (
             <>
               <div className={styles.field}>
-                <label>Quote</label>
-                <FlexibleHtmlEditor
-                  value={section.testimonialQuote || ''}
-                  onChange={(value) => onUpdate({ testimonialQuote: value })}
-                  minHeight={220}
+                <label>Testimonial Layout</label>
+                <select
+                  value={section.testimonialLayout || 'single'}
+                  onChange={(event) => onUpdate({ testimonialLayout: event.target.value })}
+                >
+                  <option value="single">Single Testimonial</option>
+                  <option value="cards">Testimonial Cards</option>
+                </select>
+              </div>
+              {section.testimonialLayout === 'cards' && (
+                <>
+                  <div className={styles.field}>
+                    <label>Cards Main Heading</label>
+                    <FlexibleHtmlEditor
+                      value={section.title || ''}
+                      onChange={(value) => onUpdate({ title: value })}
+                      minHeight={220}
+                    />
+                    <small className={styles.hint}>
+                      Use the rich-text color tool to highlight part of the heading in orange.
+                    </small>
+                  </div>
+                  <div className={styles.field}>
+                    <label>Cards Supporting Text</label>
+                    <FlexibleHtmlEditor
+                      value={section.body || ''}
+                      onChange={(value) => onUpdate({ body: value })}
+                      minHeight={180}
+                    />
+                    <small className={styles.hint}>
+                      With Split Header, this appears on the right side of the heading.
+                    </small>
+                  </div>
+                </>
+              )}
+              {section.testimonialLayout === 'cards' ? (
+                <TestimonialCardsEditor
+                  items={section.testimonials || []}
+                  sectionIndex={sectionIndex}
+                  onAddItem={onAddItem}
+                  onDeleteItem={onDeleteItem}
+                  onUpdateItem={onUpdateItem}
                 />
-              </div>
-              <div className={styles.grid}>
-                <div className={styles.field}>
-                  <label>Author Name</label>
-                  <input value={section.testimonialAuthor || ''} onChange={(event) => onUpdate({ testimonialAuthor: event.target.value })} placeholder="Marcus Shelby" />
-                </div>
-                <div className={styles.field}>
-                  <label>Role / Company</label>
-                  <input value={section.testimonialRole || ''} onChange={(event) => onUpdate({ testimonialRole: event.target.value })} placeholder="Operations Director, Nationwide Services, LLC" />
-                </div>
-              </div>
-              <ImageField
-                label="Author Portrait (optional)"
-                value={section.testimonialImage}
-                altValue={section.testimonialImageAlt}
-                onChange={(value) => onUpdate({ testimonialImage: value })}
-                onAltChange={(value) => onUpdate({ testimonialImageAlt: value })}
-              />
+              ) : (
+                <>
+                  <div className={styles.field}>
+                    <label>Quote</label>
+                    <FlexibleHtmlEditor
+                      value={section.testimonialQuote || ''}
+                      onChange={(value) => onUpdate({ testimonialQuote: value })}
+                      minHeight={220}
+                    />
+                  </div>
+                  <div className={styles.grid}>
+                    <div className={styles.field}>
+                      <label>Author Name</label>
+                      <input value={section.testimonialAuthor || ''} onChange={(event) => onUpdate({ testimonialAuthor: event.target.value })} placeholder="Marcus Shelby" />
+                    </div>
+                    <div className={styles.field}>
+                      <label>Role / Company</label>
+                      <input value={section.testimonialRole || ''} onChange={(event) => onUpdate({ testimonialRole: event.target.value })} placeholder="Operations Director, Nationwide Services, LLC" />
+                    </div>
+                  </div>
+                  <ImageField
+                    label="Author Portrait (optional)"
+                    value={section.testimonialImage}
+                    altValue={section.testimonialImageAlt}
+                    onChange={(value) => onUpdate({ testimonialImage: value })}
+                    onAltChange={(value) => onUpdate({ testimonialImageAlt: value })}
+                  />
+                </>
+              )}
             </>
           )}
 
@@ -1267,6 +1404,37 @@ const SectionEditor = ({
               label="Tab"
               collectionKey="tabs"
               items={section.tabs || []}
+              sectionIndex={sectionIndex}
+              onAddItem={onAddItem}
+              onDeleteItem={onDeleteItem}
+              onUpdateItem={onUpdateItem}
+            />
+          )}
+
+          {section.type === 'specialist_tabs' && (
+            <SpecialistTabsEditor
+              items={section.tabs || []}
+              sectionIndex={sectionIndex}
+              onAddItem={onAddItem}
+              onDeleteItem={onDeleteItem}
+              onUpdateItem={onUpdateItem}
+            />
+          )}
+
+          {section.type === 'expertise_sla' && (
+            <ExpertiseSlaEditor
+              section={section}
+              sectionIndex={sectionIndex}
+              onUpdate={onUpdate}
+              onAddItem={onAddItem}
+              onDeleteItem={onDeleteItem}
+              onUpdateItem={onUpdateItem}
+            />
+          )}
+
+          {section.type === 'subscription_plans' && (
+            <SubscriptionPlansEditor
+              items={section.cards || []}
               sectionIndex={sectionIndex}
               onAddItem={onAddItem}
               onDeleteItem={onDeleteItem}
@@ -1540,6 +1708,707 @@ const TextMediaMetricsEditor = ({
   </div>
 );
 
+const ComparisonItemsEditor = ({
+  label,
+  collectionKey,
+  items,
+  sectionIndex,
+  onAddItem,
+  onDeleteItem,
+  onUpdateItem,
+}) => (
+  <div className={styles.repeaterSection}>
+    <div className={styles.itemToolbar}>
+      <h4>{label} Rows</h4>
+      <button
+        className={styles.addButton}
+        type="button"
+        onClick={() => onAddItem(sectionIndex, collectionKey)}
+      >
+        + Add Row
+      </button>
+    </div>
+    {items.map((item, itemIndex) => (
+      <div className={styles.itemCard} key={item.id || `${collectionKey}-${itemIndex}`}>
+        <div className={styles.itemToolbar}>
+          <h4>{label} Row {itemIndex + 1}</h4>
+          <button
+            className={styles.dangerButton}
+            type="button"
+            onClick={() => onDeleteItem(sectionIndex, collectionKey, itemIndex)}
+          >
+            Delete
+          </button>
+        </div>
+        <div className={styles.field}>
+          <label>Row Title</label>
+          <input
+            value={item.title || ''}
+            onChange={(event) =>
+              onUpdateItem(sectionIndex, collectionKey, itemIndex, { title: event.target.value })
+            }
+          />
+        </div>
+        <div className={styles.field}>
+          <label>Row Description</label>
+          <FlexibleHtmlEditor
+            value={item.body || ''}
+            onChange={(value) =>
+              onUpdateItem(sectionIndex, collectionKey, itemIndex, { body: value })
+            }
+            minHeight={140}
+          />
+        </div>
+      </div>
+    ))}
+  </div>
+);
+
+const SpecialistTabsEditor = ({
+  items,
+  sectionIndex,
+  onAddItem,
+  onDeleteItem,
+  onUpdateItem,
+}) => (
+  <div className={styles.repeaterSection}>
+    <div className={styles.itemToolbar}>
+      <h4>Specialists</h4>
+      <button
+        className={styles.addButton}
+        type="button"
+        onClick={() => onAddItem(sectionIndex, 'tabs')}
+      >
+        + Add Specialist
+      </button>
+    </div>
+    {items.map((item, itemIndex) => (
+      <div className={styles.itemCard} key={item.id || `specialist-${itemIndex}`}>
+        <div className={styles.itemToolbar}>
+          <h4>Specialist {itemIndex + 1}</h4>
+          <button
+            className={styles.dangerButton}
+            type="button"
+            onClick={() => onDeleteItem(sectionIndex, 'tabs', itemIndex)}
+          >
+            Delete
+          </button>
+        </div>
+        <div className={styles.grid}>
+          <div className={styles.field}>
+            <label>Specialist Role</label>
+            <input
+              value={item.title || ''}
+              onChange={(event) =>
+                onUpdateItem(sectionIndex, 'tabs', itemIndex, { title: event.target.value })
+              }
+              placeholder="SEO Specialist"
+            />
+          </div>
+          <div className={styles.field}>
+            <label>Pod Label</label>
+            <input
+              value={item.subtitle || ''}
+              onChange={(event) =>
+                onUpdateItem(sectionIndex, 'tabs', itemIndex, { subtitle: event.target.value })
+              }
+              placeholder="Dedicated Pod"
+            />
+          </div>
+          <div className={styles.field}>
+            <label>Experience Badge</label>
+            <input
+              value={item.footerMeta || ''}
+              onChange={(event) =>
+                onUpdateItem(sectionIndex, 'tabs', itemIndex, { footerMeta: event.target.value })
+              }
+              placeholder="6+ Years Senior Search Experience"
+            />
+          </div>
+        </div>
+        <div className={styles.field}>
+          <label>Active Scope Details</label>
+          <FlexibleHtmlEditor
+            value={item.body || ''}
+            onChange={(value) => onUpdateItem(sectionIndex, 'tabs', itemIndex, { body: value })}
+            minHeight={150}
+          />
+        </div>
+        <ImageField
+          label="Specialist Icon"
+          value={item.image}
+          altValue={item.imageAlt}
+          onChange={(value) => onUpdateItem(sectionIndex, 'tabs', itemIndex, { image: value })}
+          onAltChange={(value) =>
+            onUpdateItem(sectionIndex, 'tabs', itemIndex, { imageAlt: value })
+          }
+        />
+      </div>
+    ))}
+  </div>
+);
+
+const ExpertiseSlaEditor = ({
+  section,
+  sectionIndex,
+  onUpdate,
+  onAddItem,
+  onDeleteItem,
+  onUpdateItem,
+}) => (
+  <>
+    <div className={styles.itemCard}>
+      <h4>SLA Panel</h4>
+      <div className={styles.grid}>
+        <div className={styles.field}>
+          <label>Panel Title</label>
+          <input
+            value={section.slaPanelTitle || ''}
+            onChange={(event) => onUpdate({ slaPanelTitle: event.target.value })}
+            placeholder="Partner SLA Benchmarks"
+          />
+        </div>
+        <div className={styles.field}>
+          <label>Panel Badge</label>
+          <input
+            value={section.slaBadge || ''}
+            onChange={(event) => onUpdate({ slaBadge: event.target.value })}
+            placeholder="99.4% On-Time SLA"
+          />
+        </div>
+        <div className={styles.field}>
+          <label>Button Text</label>
+          <input
+            value={section.slaButtonText || ''}
+            onChange={(event) => onUpdate({ slaButtonText: event.target.value })}
+          />
+        </div>
+        <div className={styles.field}>
+          <label>Button URL</label>
+          <input
+            value={section.slaButtonUrl || ''}
+            onChange={(event) => onUpdate({ slaButtonUrl: event.target.value })}
+            placeholder="/contact"
+          />
+        </div>
+      </div>
+    </div>
+
+    <div className={styles.repeaterSection}>
+      <div className={styles.itemToolbar}>
+        <h4>SLA Benchmarks</h4>
+        <button
+          className={styles.addButton}
+          type="button"
+          onClick={() => onAddItem(sectionIndex, 'slaBenchmarks')}
+        >
+          + Add Benchmark
+        </button>
+      </div>
+      {(section.slaBenchmarks || []).map((item, itemIndex) => (
+        <div className={styles.itemCard} key={item.id || `benchmark-${itemIndex}`}>
+          <div className={styles.itemToolbar}>
+            <h4>Benchmark {itemIndex + 1}</h4>
+            <button
+              className={styles.dangerButton}
+              type="button"
+              onClick={() => onDeleteItem(sectionIndex, 'slaBenchmarks', itemIndex)}
+            >
+              Delete
+            </button>
+          </div>
+          <div className={styles.grid}>
+            <div className={styles.field}>
+              <label>Label</label>
+              <input
+                value={item.label || ''}
+                onChange={(event) =>
+                  onUpdateItem(sectionIndex, 'slaBenchmarks', itemIndex, {
+                    label: event.target.value,
+                  })
+                }
+              />
+            </div>
+            <div className={styles.field}>
+              <label>Displayed Value</label>
+              <input
+                value={item.value || ''}
+                onChange={(event) =>
+                  onUpdateItem(sectionIndex, 'slaBenchmarks', itemIndex, {
+                    value: event.target.value,
+                  })
+                }
+                placeholder="< 15 Minutes"
+              />
+            </div>
+            <div className={styles.field}>
+              <label>Progress Percentage</label>
+              <input
+                type="number"
+                min="0"
+                max="100"
+                value={item.progress ?? 100}
+                onChange={(event) =>
+                  onUpdateItem(sectionIndex, 'slaBenchmarks', itemIndex, {
+                    progress: event.target.value,
+                  })
+                }
+              />
+            </div>
+            <div className={styles.field}>
+              <label>Bar Color</label>
+              <select
+                value={item.color || 'orange'}
+                onChange={(event) =>
+                  onUpdateItem(sectionIndex, 'slaBenchmarks', itemIndex, {
+                    color: event.target.value,
+                  })
+                }
+              >
+                <option value="orange">Orange</option>
+                <option value="yellow">Yellow</option>
+                <option value="green">Green</option>
+                <option value="navy">Navy</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div className={styles.repeaterSection}>
+      <div className={styles.itemToolbar}>
+        <h4>Expertise Items</h4>
+        <button
+          className={styles.addButton}
+          type="button"
+          onClick={() => onAddItem(sectionIndex, 'cards')}
+        >
+          + Add Expertise Item
+        </button>
+      </div>
+      {(section.cards || []).map((item, itemIndex) => (
+        <div className={styles.itemCard} key={item.id || `expertise-${itemIndex}`}>
+          <div className={styles.itemToolbar}>
+            <h4>Expertise Item {itemIndex + 1}</h4>
+            <button
+              className={styles.dangerButton}
+              type="button"
+              onClick={() => onDeleteItem(sectionIndex, 'cards', itemIndex)}
+            >
+              Delete
+            </button>
+          </div>
+          <div className={styles.field}>
+            <label>Title</label>
+            <input
+              value={item.title || ''}
+              onChange={(event) =>
+                onUpdateItem(sectionIndex, 'cards', itemIndex, { title: event.target.value })
+              }
+            />
+          </div>
+          <div className={styles.field}>
+            <label>Description</label>
+            <FlexibleHtmlEditor
+              value={item.body || ''}
+              onChange={(value) =>
+                onUpdateItem(sectionIndex, 'cards', itemIndex, { body: value })
+              }
+              minHeight={140}
+            />
+          </div>
+          <ImageField
+            label="Item Icon"
+            value={item.image}
+            altValue={item.imageAlt}
+            onChange={(value) =>
+              onUpdateItem(sectionIndex, 'cards', itemIndex, { image: value })
+            }
+            onAltChange={(value) =>
+              onUpdateItem(sectionIndex, 'cards', itemIndex, { imageAlt: value })
+            }
+          />
+        </div>
+      ))}
+    </div>
+  </>
+);
+
+const SubscriptionPlansEditor = ({
+  items,
+  sectionIndex,
+  onAddItem,
+  onDeleteItem,
+  onUpdateItem,
+}) => (
+  <div className={styles.repeaterSection}>
+    <div className={styles.itemToolbar}>
+      <h4>Subscription Plans</h4>
+      <button
+        className={styles.addButton}
+        type="button"
+        onClick={() => onAddItem(sectionIndex, 'cards')}
+      >
+        + Add Plan
+      </button>
+    </div>
+    {items.map((item, itemIndex) => (
+      <div className={styles.itemCard} key={item.id || `plan-${itemIndex}`}>
+        <div className={styles.itemToolbar}>
+          <h4>Plan {itemIndex + 1}</h4>
+          <button
+            className={styles.dangerButton}
+            type="button"
+            onClick={() => onDeleteItem(sectionIndex, 'cards', itemIndex)}
+          >
+            Delete
+          </button>
+        </div>
+        <div className={styles.grid}>
+          <div className={styles.field}>
+            <label>Plan Name</label>
+            <input
+              value={item.title || ''}
+              onChange={(event) =>
+                onUpdateItem(sectionIndex, 'cards', itemIndex, { title: event.target.value })
+              }
+              placeholder="Ongoing Support"
+            />
+          </div>
+          <div className={styles.field}>
+            <label>Featured Badge</label>
+            <input
+              value={item.badge || ''}
+              onChange={(event) =>
+                onUpdateItem(sectionIndex, 'cards', itemIndex, { badge: event.target.value })
+              }
+              placeholder="Most Popular"
+            />
+          </div>
+          <label className={styles.checkboxField}>
+            <input
+              type="checkbox"
+              checked={Boolean(item.featured)}
+              onChange={(event) =>
+                onUpdateItem(sectionIndex, 'cards', itemIndex, { featured: event.target.checked })
+              }
+            />
+            Highlight this plan
+          </label>
+        </div>
+        <div className={styles.field}>
+          <label>Plan Description</label>
+          <FlexibleHtmlEditor
+            value={item.body || ''}
+            onChange={(value) => onUpdateItem(sectionIndex, 'cards', itemIndex, { body: value })}
+            minHeight={140}
+          />
+        </div>
+        <div className={styles.field}>
+          <label>Ideal For</label>
+          <textarea
+            value={item.idealFor || ''}
+            onChange={(event) =>
+              onUpdateItem(sectionIndex, 'cards', itemIndex, { idealFor: event.target.value })
+            }
+          />
+        </div>
+        <div className={styles.field}>
+          <label>Included Capabilities (one per line)</label>
+          <textarea
+            value={(item.deliverables || []).join('\n')}
+            onChange={(event) =>
+              onUpdateItem(sectionIndex, 'cards', itemIndex, {
+                deliverables: event.target.value
+                  .split('\n')
+                  .map((value) => value.trim())
+                  .filter(Boolean),
+              })
+            }
+          />
+        </div>
+        <div className={styles.grid}>
+          <div className={styles.field}>
+            <label>Button Text</label>
+            <input
+              value={item.planButtonText || ''}
+              onChange={(event) =>
+                onUpdateItem(sectionIndex, 'cards', itemIndex, {
+                  planButtonText: event.target.value,
+                })
+              }
+              placeholder="Discuss Your Requirements"
+            />
+          </div>
+          <div className={styles.field}>
+            <label>Button URL</label>
+            <input
+              value={item.planButtonUrl || ''}
+              onChange={(event) =>
+                onUpdateItem(sectionIndex, 'cards', itemIndex, {
+                  planButtonUrl: event.target.value,
+                })
+              }
+              placeholder="/contact"
+            />
+          </div>
+          <div className={styles.field}>
+            <label>Footer Note</label>
+            <input
+              value={item.planFooterNote || ''}
+              onChange={(event) =>
+                onUpdateItem(sectionIndex, 'cards', itemIndex, {
+                  planFooterNote: event.target.value,
+                })
+              }
+              placeholder="Custom quote during intro call"
+            />
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+);
+
+const TestimonialCardsEditor = ({
+  items,
+  sectionIndex,
+  onAddItem,
+  onDeleteItem,
+  onUpdateItem,
+}) => (
+  <div className={styles.repeaterSection}>
+    <div className={styles.itemToolbar}>
+      <h4>Testimonial Cards</h4>
+      <button
+        className={styles.addButton}
+        type="button"
+        onClick={() => onAddItem(sectionIndex, 'testimonials')}
+      >
+        + Add Testimonial
+      </button>
+    </div>
+    {items.map((item, itemIndex) => (
+      <div className={styles.itemCard} key={item.id || `testimonial-${itemIndex}`}>
+        <div className={styles.itemToolbar}>
+          <h4>Testimonial {itemIndex + 1}</h4>
+          <button
+            className={styles.dangerButton}
+            type="button"
+            onClick={() => onDeleteItem(sectionIndex, 'testimonials', itemIndex)}
+          >
+            Delete
+          </button>
+        </div>
+        <div className={styles.grid}>
+          <div className={styles.field}>
+            <label>Author Name</label>
+            <input
+              value={item.author || ''}
+              onChange={(event) =>
+                onUpdateItem(sectionIndex, 'testimonials', itemIndex, {
+                  author: event.target.value,
+                })
+              }
+            />
+          </div>
+          <div className={styles.field}>
+            <label>Role</label>
+            <input
+              value={item.role || ''}
+              onChange={(event) =>
+                onUpdateItem(sectionIndex, 'testimonials', itemIndex, {
+                  role: event.target.value,
+                })
+              }
+            />
+          </div>
+          <div className={styles.field}>
+            <label>Company</label>
+            <input
+              value={item.company || ''}
+              onChange={(event) =>
+                onUpdateItem(sectionIndex, 'testimonials', itemIndex, {
+                  company: event.target.value,
+                })
+              }
+            />
+          </div>
+          <div className={styles.field}>
+            <label>Industry</label>
+            <input
+              value={item.industry || ''}
+              onChange={(event) =>
+                onUpdateItem(sectionIndex, 'testimonials', itemIndex, {
+                  industry: event.target.value,
+                })
+              }
+            />
+          </div>
+          <div className={styles.field}>
+            <label>Result Metric</label>
+            <input
+              value={item.metric || ''}
+              onChange={(event) =>
+                onUpdateItem(sectionIndex, 'testimonials', itemIndex, {
+                  metric: event.target.value,
+                })
+              }
+              placeholder="+8 New Retainers in 4 Months"
+            />
+          </div>
+          <div className={styles.field}>
+            <label>Star Rating</label>
+            <input
+              type="number"
+              min="1"
+              max="5"
+              value={item.rating ?? 5}
+              onChange={(event) =>
+                onUpdateItem(sectionIndex, 'testimonials', itemIndex, {
+                  rating: event.target.value,
+                })
+              }
+            />
+          </div>
+        </div>
+        <div className={styles.field}>
+          <label>Quote</label>
+          <FlexibleHtmlEditor
+            value={item.quote || ''}
+            onChange={(value) =>
+              onUpdateItem(sectionIndex, 'testimonials', itemIndex, { quote: value })
+            }
+            minHeight={170}
+          />
+        </div>
+        <ImageField
+          label="Author Avatar (optional)"
+          value={item.image}
+          altValue={item.imageAlt}
+          onChange={(value) =>
+            onUpdateItem(sectionIndex, 'testimonials', itemIndex, { image: value })
+          }
+          onAltChange={(value) =>
+            onUpdateItem(sectionIndex, 'testimonials', itemIndex, { imageAlt: value })
+          }
+        />
+      </div>
+    ))}
+  </div>
+);
+
+const ComparisonEditor = ({
+  section,
+  sectionIndex,
+  onUpdate,
+  onAddItem,
+  onDeleteItem,
+  onUpdateItem,
+}) => {
+  const renderColumnFields = (side, label) => (
+    <div className={styles.itemCard}>
+      <h4>{label} Column</h4>
+      <div className={styles.grid}>
+        <div className={styles.field}>
+          <label>Column Title</label>
+          <input
+            value={section[`comparison${side}Title`] || ''}
+            onChange={(event) => onUpdate({ [`comparison${side}Title`]: event.target.value })}
+          />
+        </div>
+        <div className={styles.field}>
+          <label>Column Badge</label>
+          <input
+            value={section[`comparison${side}Badge`] || ''}
+            onChange={(event) => onUpdate({ [`comparison${side}Badge`]: event.target.value })}
+          />
+        </div>
+        <div className={styles.field}>
+          <label>Column Subtitle</label>
+          <input
+            value={section[`comparison${side}Subtitle`] || ''}
+            onChange={(event) => onUpdate({ [`comparison${side}Subtitle`]: event.target.value })}
+          />
+        </div>
+        <div className={styles.field}>
+          <label>{side === 'Left' ? 'Result' : 'Outcome'} Text</label>
+          <input
+            value={section[`comparison${side}Result`] || ''}
+            onChange={(event) => onUpdate({ [`comparison${side}Result`]: event.target.value })}
+          />
+        </div>
+        <div className={styles.field}>
+          <label>Footer Detail</label>
+          <input
+            value={section[`comparison${side}ResultDetail`] || ''}
+            onChange={(event) =>
+              onUpdate({ [`comparison${side}ResultDetail`]: event.target.value })
+            }
+          />
+        </div>
+      </div>
+      <ComparisonItemsEditor
+        label={label}
+        collectionKey={`comparison${side}Items`}
+        items={section[`comparison${side}Items`] || []}
+        sectionIndex={sectionIndex}
+        onAddItem={onAddItem}
+        onDeleteItem={onDeleteItem}
+        onUpdateItem={onUpdateItem}
+      />
+    </div>
+  );
+
+  return (
+    <>
+      {renderColumnFields('Left', 'Left / Challenge')}
+      {renderColumnFields('Right', 'Right / Solution')}
+      <div className={styles.itemCard}>
+        <h4>Solution Button</h4>
+        <div className={styles.grid}>
+          <div className={styles.field}>
+            <label>Button Text</label>
+            <input
+              value={section.comparisonButtonText || ''}
+              onChange={(event) => onUpdate({ comparisonButtonText: event.target.value })}
+            />
+          </div>
+          <div className={styles.field}>
+            <label>Button URL</label>
+            <input
+              value={section.comparisonButtonUrl || ''}
+              onChange={(event) => onUpdate({ comparisonButtonUrl: event.target.value })}
+              placeholder="/contact"
+            />
+          </div>
+        </div>
+      </div>
+      <div className={styles.itemCard}>
+        <h4>Optional Contact Strip</h4>
+        <div className={styles.grid}>
+          {[
+            ['comparisonContactTitle', 'Contact Strip Title'],
+            ['comparisonPhoneLabel', 'Phone Label'],
+            ['comparisonPhone', 'Phone Number'],
+            ['comparisonEmailLabel', 'Email Label'],
+            ['comparisonEmail', 'Email Address'],
+          ].map(([key, label]) => (
+            <div className={styles.field} key={key}>
+              <label>{label}</label>
+              <input
+                value={section[key] || ''}
+                onChange={(event) => onUpdate({ [key]: event.target.value })}
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+    </>
+  );
+};
+
 const RawHtmlEditor = ({ value, onChange }) => (
   <div className={styles.field}>
     <label>Visual HTML Builder</label>
@@ -1636,43 +2505,160 @@ const RepeaterEditor = ({
           }
         />
         {collectionKey === 'cards' && (
-          <div className={styles.grid}>
-            <div className={styles.field}>
-              <label>Card Image Display</label>
-              <select
-                value={item.imageStyle || 'icon'}
-                onChange={(event) =>
-                  onUpdateItem(sectionIndex, collectionKey, itemIndex, {
-                    imageStyle: event.target.value,
-                  })
-                }
-              >
-                <option value="icon">Icon Box (with background)</option>
-                <option value="banner">Banner (full card width)</option>
-              </select>
-            </div>
-            {item.imageStyle !== 'banner' && (
+          <>
+            <div className={styles.grid}>
               <div className={styles.field}>
-                <label>Card Icon Background (Optional Override)</label>
+                <label>Card Image Display</label>
                 <select
-                  value={item.iconBg || ''}
+                  value={item.imageStyle || 'icon'}
                   onChange={(event) =>
                     onUpdateItem(sectionIndex, collectionKey, itemIndex, {
-                      iconBg: event.target.value,
+                      imageStyle: event.target.value,
                     })
                   }
                 >
-                  <option value="">Default (from section settings)</option>
-                  {CARD_ICON_BG_OPTIONS.map((opt) => (
-                    <option key={opt.value} value={opt.value}>
-                      {opt.label}
-                    </option>
-                  ))}
+                  <option value="icon">Icon Box (with background)</option>
+                  <option value="banner">Banner (full card width)</option>
                 </select>
               </div>
-            )}
-
-          </div>
+              {item.imageStyle !== 'banner' && (
+                <div className={styles.field}>
+                  <label>Card Icon Background (Optional Override)</label>
+                  <select
+                    value={item.iconBg || ''}
+                    onChange={(event) =>
+                      onUpdateItem(sectionIndex, collectionKey, itemIndex, {
+                        iconBg: event.target.value,
+                      })
+                    }
+                  >
+                    <option value="">Default (from section settings)</option>
+                    {CARD_ICON_BG_OPTIONS.map((opt) => (
+                      <option key={opt.value} value={opt.value}>
+                        {opt.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
+            </div>
+            <div className={styles.grid}>
+              <div className={styles.field}>
+                <label>Service Subtitle</label>
+                <input
+                  value={item.subtitle || ''}
+                  onChange={(event) =>
+                    onUpdateItem(sectionIndex, collectionKey, itemIndex, {
+                      subtitle: event.target.value,
+                    })
+                  }
+                  placeholder="e.g. Comprehensive Organic Search Fulfillment"
+                />
+              </div>
+              <div className={styles.field}>
+                <label>Deliverables Heading</label>
+                <input
+                  value={item.deliverablesTitle || ''}
+                  onChange={(event) =>
+                    onUpdateItem(sectionIndex, collectionKey, itemIndex, {
+                      deliverablesTitle: event.target.value,
+                    })
+                  }
+                  placeholder="Core Deliverables Included:"
+                />
+              </div>
+              <div className={styles.field}>
+                <label>Deliverables (one per line)</label>
+                <textarea
+                  value={(item.deliverables || []).join('\n')}
+                  onChange={(event) =>
+                    onUpdateItem(sectionIndex, collectionKey, itemIndex, {
+                      deliverables: event.target.value
+                        .split('\n')
+                        .map((value) => value.trim())
+                        .filter(Boolean),
+                    })
+                  }
+                />
+              </div>
+              <div className={styles.field}>
+                <label>Footer Meta</label>
+                <input
+                  value={item.footerMeta || ''}
+                  onChange={(event) =>
+                    onUpdateItem(sectionIndex, collectionKey, itemIndex, {
+                      footerMeta: event.target.value,
+                    })
+                  }
+                  placeholder="e.g. 5-Day Sprints or Turnkey"
+                />
+              </div>
+            </div>
+            <div className={styles.grid}>
+              <div className={styles.field}>
+                <label>Top Badge</label>
+                <input
+                  value={item.badge || ''}
+                  onChange={(event) =>
+                    onUpdateItem(sectionIndex, collectionKey, itemIndex, {
+                      badge: event.target.value,
+                    })
+                  }
+                  placeholder="e.g. Confidentiality First"
+                />
+              </div>
+              <div className={styles.field}>
+                <label>Footer Label</label>
+                <input
+                  value={item.footerLabel || ''}
+                  onChange={(event) =>
+                    onUpdateItem(sectionIndex, collectionKey, itemIndex, {
+                      footerLabel: event.target.value,
+                    })
+                  }
+                  placeholder="e.g. Agency Pillar 01"
+                />
+              </div>
+              <div className={styles.field}>
+                <label>Card Link URL</label>
+                <input
+                  value={item.linkUrl || ''}
+                  onChange={(event) =>
+                    onUpdateItem(sectionIndex, collectionKey, itemIndex, {
+                      linkUrl: event.target.value,
+                    })
+                  }
+                  placeholder="e.g. /services/white-label"
+                />
+              </div>
+            </div>
+            <div className={styles.grid}>
+              <div className={styles.field}>
+                <label>Callout Title</label>
+                <input
+                  value={item.calloutTitle || ''}
+                  onChange={(event) =>
+                    onUpdateItem(sectionIndex, collectionKey, itemIndex, {
+                      calloutTitle: event.target.value,
+                    })
+                  }
+                  placeholder="e.g. Deliverable Action"
+                />
+              </div>
+              <div className={styles.field}>
+                <label>Callout Description</label>
+                <textarea
+                  value={item.calloutBody || ''}
+                  onChange={(event) =>
+                    onUpdateItem(sectionIndex, collectionKey, itemIndex, {
+                      calloutBody: event.target.value,
+                    })
+                  }
+                  placeholder="Describe the output from this step"
+                />
+              </div>
+            </div>
+          </>
         )}
 
       </div>

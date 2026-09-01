@@ -864,9 +864,9 @@ const getAvailableParentPages = async (req, res, next) => {
 
     const currentParent = currentPage.parentId
       ? await Page.findByPk(currentPage.parentId, {
-          attributes: ["id", "title", "slug"],
-          raw: true,
-        })
+        attributes: ["id", "title", "slug"],
+        raw: true,
+      })
       : null;
 
     return res.status(200).json({
