@@ -5641,7 +5641,7 @@ margin-top: 0;
     gap: 20px;
 }
 .ds-opportunities .business-inner-grid.ppc-inner-grid .heading-wrapper {
-    margin-bottom: 0;
+    margin-bottom: 0 !important;
 }
 .seo-service-practice-grow-sec .why-choose-ppc-box-wrapper.flexible-card-grid {
     gap: 0;
@@ -5727,6 +5727,16 @@ margin-top: 0;
 .seo-result-that-matter-sec .flexible-card-grid.flexible-card-columns-auto.flexible-card-count-3 {
     gap: 30px;
 }
+.straightforward-seo-built-sec .ds-heading.ds-heading--split .sub-h2 > .sub-h2 {
+    width: 100%;
+}
+.practical-action-dental-search-sec .ds-heading--split .sub-h2 > .sub-h2 {
+    width: 100%;
+}
+.practical-action-dental-search-sec .ds-heading--split .disp-blk.disc {
+    max-width: 100%;
+}
+
 
 
 /*==================----------------Resposnive-start-here---------------------=====================*/
@@ -5741,6 +5751,31 @@ margin-top: 0;
         font-size: 16px;
         line-height: 26px;
     }
+    .build-a-stronger-search-section .flexible-card-grid.flexible-card-columns-auto.flexible-card-count-3 {
+    gap: 30px;
+}
+.ds-opportunities .ryt-content-td {
+    padding: 30px;
+}
+.seo-service-practice-grow-sec .why-choose-ppc-box-wrapper.flexible-card-grid .white-box.flexible-card:nth-child(3n) {
+    border-right: 1px solid rgba(240, 112, 39, 0.18) !important;
+}
+.seo-service-practice-grow-sec .why-choose-ppc-box-wrapper.flexible-card-grid .white-box.flexible-card:nth-child(4n), .seo-service-practice-grow-sec .why-choose-ppc-box-wrapper.flexible-card-grid .white-box.flexible-card:last-child {
+    border-right: 0 !important;
+}
+.ds-challenges__track {
+    gap: 30px;
+}
+.flexible-card-grid.flexible-card-layout-intent_checklist {
+    gap: 30px;
+}
+.dental-seo-louisville-indiana-sec .flexible-card-has-numbers .circle-number {
+    top: -32px;
+}
+.flexible-card-layout-process_flow .flexible-card {
+    padding: 20px;
+}
+
 }
 
 @media (max-width:767px) {
@@ -5884,7 +5919,9 @@ margin-top: 0;
     .case-study-nationwide-service .ppc-inner-grid {
         align-items: center;
     }
-
+    .flexible-card-grid.flexible-card-layout-process_flow {
+    gap: 30px;
+}
 }
 
 @media (max-width:1480px) {
@@ -6262,6 +6299,9 @@ margin-top: 0;
     .site-main-banner .big-foot-logo {
         left: 1%;
     }
+    .flexible-card-grid.flexible-card-layout-process_flow {
+    gap: 10px;
+}
 }
 
 
@@ -6866,6 +6906,14 @@ margin-top: 0;
 }
 
 
+@media (max-width: 1024px) {
+.dental-seo-louisville-indiana-sec .flexible-card-has-numbers .circle-number {
+    top: -20px;
+    width: 58px;
+    height: 58px;
+}
+}
+
 
 @media (max-width:991px) {
     .header-nav-col {
@@ -7387,8 +7435,58 @@ margin-top: 0;
     .case-study-nationwide-service .business-inner-grid .ryt-content-td {
         gap: 15px;
     }
-
-
+.dental-practice-section .ppc-inner-grid {
+    grid-template-columns: 1fr;
+}
+.build-a-stronger-search-section .flexible-card-image {
+    width: 58px;
+    height: 58px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+.build-a-stronger-search-section .flexible-card-image img {
+    max-width: 30px;
+    max-height: 30px;
+}
+.ds-opportunities .business-inner-grid.ppc-inner-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+}
+.seo-service-practice-grow-sec  .heading-wrapper {
+    flex-direction: column;
+    gap: 20px;
+}
+.seo-service-practice-grow-sec .heading-wrapper .sub-h2, .seo-service-practice-grow-sec .heading-wrapper > div {
+    text-align: center;
+    width: 100%;
+}
+.ds-heading--split .disp-blk, .ds-heading--split .disc, .ds-heading--split p {
+    max-width: 100%;
+}
+.ds-heading--split .disp-blk, .ds-heading--split .disc, .ds-heading--split p {
+    text-align: center;
+}
+.practical-action-dental-search-sec .ds-heading--split .sub-h2, .practical-action-dental-search-sec .ds-heading--split .disp-blk.disc {
+    width: 100%;
+    text-align: center;
+}
+.straightforward-seo-built-sec .ds-heading.ds-heading--split .sub-h2, .straightforward-seo-built-sec .ds-heading.ds-heading--split .disp-blk.disc {
+    width: 100%;
+    max-width: 100%;
+    text-align: center;
+}
+.straightforward-seo-built-sec .ds-heading.ds-heading--split {
+    gap: 20px;
+}
+.heading-wrapper {
+    gap: 20px;
+}
+.dental-seo-louisville-indiana-sec .flexible-card-has-numbers .circle-number {
+    top: -40px;
+}
+.ds-actions-sec__grid {
+    gap: 30px;
+}
 
 }
 
@@ -7853,6 +7951,40 @@ margin-top: 0;
         height: auto;
         min-height: auto;
     }
+    .dental-seo-louisville-indiana-sec .why-choose-ppc-box-wrapper.flexible-card-grid {
+    gap: 60px;
+}
+.dental-seo-louisville-indiana-sec .flexible-card-has-numbers .circle-number {
+    top: 0;
+    border: 0;
+    width: 50px;
+    height: 50px;
+    position: relative;
+}
+.flexible-card-grid, .flexible-card-grid.flexible-card-columns-auto, .flexible-card-grid.flexible-card-columns-auto.flexible-card-count-2, .flexible-card-grid.flexible-card-columns-auto.flexible-card-count-3, .flexible-card-grid.flexible-card-columns-three {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+.seo-result-that-matter-sec .flexible-card-grid.flexible-card-columns-auto.flexible-card-count-3 {
+    gap: 20px;
+}
+.build-a-stronger-search-section .flexible-card-grid.flexible-card-columns-auto.flexible-card-count-3 {
+    gap: 20px;
+}
+.ds-opportunities .ryt-content-td {
+    padding: 20px;
+}
+.ds-heading--split {
+    margin-bottom: 20px;
+}
+.seo-result-that-matter-sec .flexible-card-layout-boxed .flexible-card h4 {
+    line-height: 29px;
+    font-size: 22px;
+}
+.dental-seo-comes-challenges-sec.flexible-carousel-section .heading-wrapper {
+    margin-bottom: 10px !important;
+}
+
 }
 
 @media (max-width:575px) {
@@ -7860,11 +7992,39 @@ margin-top: 0;
         font-size: 44px;
         line-height: 54px;
     }
-
+.flexible-card-grid, .flexible-card-grid.flexible-card-columns-auto, .flexible-card-grid.flexible-card-columns-auto.flexible-card-count-2, .flexible-card-grid.flexible-card-columns-auto.flexible-card-count-3, .flexible-card-grid.flexible-card-columns-three {
+    grid-template-columns: 1fr;
+}
     .banner-content {
         gap: 30px;
     }
-
+.ds-actions-list li {
+    gap: 15px;
+    flex-direction: column;
+    padding: 20px;
+}
+.ds-actions-sec__grid {
+    gap: 20px;
+}
+    .ds-opportunities .business-inner-grid .ryt-content-td .disp-blk .ds-actions {
+    grid-template-columns: 1fr;
+}
+.ds-opportunities .ryt-content-td {
+    padding: 15px;
+}
+.seo-service-practice-grow-sec .why-choose-ppc-box-wrapper.flexible-card-grid .white-box.flexible-card:nth-child(3n) {
+    border-right: 0 !important;
+}
+.seo-service-practice-grow-sec .why-choose-ppc-box-wrapper.flexible-card-grid .white-box.flexible-card {
+    padding: 0 0 30px !important;
+    gap: 0;
+}
+.seo-result-that-matter-sec .sub-h2 {
+    text-align: center;
+}
+.ds-heading--split {
+    margin-bottom: 20px;
+}
     .site-main-banner:before,
     .why-choose-blk:before,
     section.lets-start-blk:before {
