@@ -460,7 +460,7 @@ section.faq-section-seo {
 }
 @media (max-width:1480px){
     .heading-wrapper { margin-bottom: 90px; }
-    .rank-higher-wrapper { padding: 60px; border-radius: 50px; }
+    .rank-higher-wrapper { padding: 60px !important; border-radius: 50px !important; }
     section.ready-to-work-sec .rank-higher-wrapper {
     padding: 60px;
     border-radius: 50px;
@@ -479,7 +479,7 @@ section.faq-section-seo {
     .image-wrapper { border-radius: 20px; }
     .seo-services-nav .seo-service-nav-tabs .nav-link { font-size: 18px; padding: 16px 26px; }
     .about-banner-content h1 { font-size: 60px; line-height: 74px; }
-    .rank-higher-wrapper { padding: 40px; border-radius: 30px; }
+    .rank-higher-wrapper { padding: 40px !important; border-radius: 30px !important; }
     .rank-higher-inner-content { gap: 30px; }
     .commitment-box { padding: 30px; }
     .why-choose-ppc-box-wrapper { grid-template-columns: repeat(2, 1fr); gap: 30px; }
@@ -505,8 +505,7 @@ section.faq-section-seo {
         line-height: 28px !important;
     }
     section.ready-to-work-sec .rank-higher-wrapper {
-    padding: 40px;
-    border-radius: 30px;
+    padding: 40px !important;
 }
 .local-seo-services-cards .flexible-card-has-numbers .circle-number {
     top: -48px;
@@ -525,7 +524,7 @@ section.faq-section-seo {
     .seo-digital-wrapper .seo-digital-left-box { order: 1; }
     .seo-digital-wrapper .seo-digital-middle-box { grid-column: -1/1; order: 3; }
     .seo-digital-wrapper .seo-digital-right-box { order: 2; }
-    .rank-higher-wrapper { padding: 20px; }
+    .rank-higher-wrapper { padding: 20px !important; }
     .rank-higher-inner-content { margin-bottom: 30px; }
     .heading-wrapper { margin-bottom: 40px !important;}
     .seo-services-nav { text-align: center; overflow: scroll; }
@@ -729,8 +728,7 @@ section.main-contact-page-sec .contact-wrapper  .form-main-ryt {
     gap: 30px;
 }
 .ready-to-improve-sec .rank-higher-wrapper {
-    padding: 40px 20px;
-    border-radius: 40px;
+    padding: 40px 20px !important;
 }
 .ready-to-improve-sec {
     padding: 0;
@@ -774,7 +772,7 @@ section.web-dev-icon.built-for-louisville-sec {
     .seo-benefits-list li { font-size: 16px; line-height: 26px;}
     .seo-strategy-grid h4, .why-choose-ppc-box h4 { font-size: 22px; }
     .seo-comprehensive-section .heading-wrapper { margin-bottom: 30px; gap: 20px; }
-    .rank-higher-wrapper { border-radius: 20px; }
+    .rank-higher-wrapper { border-radius: 20px !important; }
     .seo-service-tab-content { border-radius: 15px; }
     .seo-strategy-grid h3 { font-size: 28px; }
     section.bussiness-block.define_float.seo-service-section + section.bussiness-block.define_float.bg-grey form + div p { font-size: 16px; line-height: 26px; }
