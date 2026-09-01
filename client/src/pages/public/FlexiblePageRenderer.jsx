@@ -1558,12 +1558,15 @@ const CarouselSection = ({ section }) => {
                     />
                   </div>
                 )}
-                {hasRichText(card.title) && (
-                  <h3 dangerouslySetInnerHTML={{ __html: card.title }} />
-                )}
-                {hasRichText(card.body) && (
-                  <p dangerouslySetInnerHTML={{ __html: card.body }} />
-                )}
+                <div className="ds-challenge__content">
+                    {hasRichText(card.title) && (
+                      <h3 dangerouslySetInnerHTML={{ __html: card.title }} />
+                    )}
+                    {hasRichText(card.body) && (
+                      <p dangerouslySetInnerHTML={{ __html: card.body }} />
+                    )}
+                </div>
+                
               </div>
             ))}
           </div>

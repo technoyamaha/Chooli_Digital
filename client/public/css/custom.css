@@ -3097,11 +3097,12 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     gap: 40px;
 }
 
-.ds-opportunities .business-inner-grid .ryt-content-td .disp-blk .ds-actions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    margin-top: 30px;
+.ds-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    margin-top: 45px;
 }
 .dental-practice-section .seo-benefits-list.seo-benefits-list--horizontal, .seo-benefits-list.seo-benefits-list--horizontal {
     margin-bottom: 0;
@@ -5619,7 +5620,84 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
 .our-strategic-main-section .heading-wrapper.heading-container-sm div h2 {
     text-align: left;
 }
+.ds-opportunities .ryt-content-td {
+    padding: 40px;
+    background: rgba(255, 255, 255, 1);
+    border: 1px solid rgba(240, 112, 39, 0.3);
+    border-radius: 20px;
+    gap: 20px;
+}
+.ds-opportunities .business-inner-grid .ryt-content-td .disp-blk .ds-actions {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 20px;
+margin-top: 0;
+}
+.build-a-stronger-search-section .white-box.flexible-card h4 {
+    color: #000;
+    font-size: 28px;
+    line-height: 36px;
+}
+.ds-opportunities .business-inner-grid .ryt-content-td .disp-blk {
+    gap: 20px;
+}
+.ds-opportunities .business-inner-grid.ppc-inner-grid .heading-wrapper {
+    margin-bottom: 0;
+}
+.seo-service-practice-grow-sec .why-choose-ppc-box-wrapper.flexible-card-grid {
+    gap: 0;
+}
+.seo-service-practice-grow-sec .why-choose-ppc-box-wrapper.flexible-card-grid .white-box.flexible-card {
+    padding: 30px;
+    gap: 0;
+}
+.seo-service-practice-grow-sec .why-choose-ppc-box-wrapper.flexible-card-grid .white-box.flexible-card h4 {
+    margin-bottom: 20px;
+    margin-top: -30px;
+    line-height: 31px;
+}
+.seo-service-practice-grow-sec .why-choose-ppc-box-wrapper.flexible-card-grid .white-box.flexible-card span.ds-grow__num {
+    margin-bottom: 0;
+    -webkit-text-stroke: 1px var(--ds-orange, #F07027);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 25%, rgba(0, 0, 0, 0.15) 65%, transparent 100%);
+}
+.seo-service-practice-grow-sec  .heading-wrapper {
+    flex-direction: row;
+}
+.seo-service-practice-grow-sec .heading-wrapper .sub-h2, .seo-service-practice-grow-sec .heading-wrapper > div {
+    text-align: left;
+    width: calc(50% - 15px);
+}
 
+.ds-bullets li {
+    position: relative;
+    padding-left: 15px;
+    font-size: 16px;
+    color: rgb(89 88 93 / 90%);
+    margin-bottom: 8px;
+}
+ 
+.ds-bullets li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(242, 101, 34, 1);
+}
+.ds-card  p {
+    margin-bottom: 20px;
+    font-family: Golos Text;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.7;
+    color: rgba(89, 88, 93, 0.9);
+}
+.ds-bullets li:last-child {
+    margin-bottom: 0;
+}
 
 
 
@@ -8528,17 +8606,17 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     will-change: transform;
 }
 
-.ds-challenge,
-.flexible-carousel-card {
+.ds-challenge, .flexible-carousel-card {
     flex: 0 0 calc((100% - 56px) / 3);
     box-sizing: border-box;
     background: #fff;
-    border: 1px solid rgba(240, 112, 39, 0.25);
+    border: 1px solid #F0702733;
     border-radius: 20px;
-    padding: 18px;
     transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
-
+.ds-challenge__content {
+    padding: 30px;
+}
 .ds-challenge:hover,
 .flexible-carousel-card:hover {
     transform: translateY(-6px);
@@ -8547,10 +8625,9 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
 }
 
 .ds-challenge__media {
-    border-radius: 14px;
+    border-radius: 20px 20px 0 0;
     overflow: hidden;
-    margin-bottom: 20px;
-    height: 200px;
+    height: 230px;
 }
 
 .ds-challenge__media img {
@@ -8565,15 +8642,14 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     transform: scale(1.06);
 }
 
-.ds-challenge h3,
-.flexible-carousel-card h3 {
+.ds-challenge h3, .flexible-carousel-card h3 {
     font-size: 24px;
     font-family: 'Cal Sans', sans-serif;
     font-weight: 400;
-    margin-bottom: 8px;
-    padding: 0 4px;
+    margin-bottom: 14px;
     color: #1c1c28;
     transition: color 0.25s ease;
+    line-height: 40px;
 }
 
 .ds-challenge:hover h3,
@@ -8584,7 +8660,6 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
 .ds-challenge p,
 .flexible-carousel-card p {
     font-size: 16px;
-    padding: 0 4px 6px;
     color: rgba(89, 88, 93, 0.9);
     line-height: 1.5;
     margin-bottom: 0;
