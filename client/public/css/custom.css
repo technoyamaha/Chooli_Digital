@@ -3073,10 +3073,6 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     gap: 30px;
     margin-bottom: 40px;
 }
-.practical-action-dental-search-sec .ds-heading--split .sub-h2, .practical-action-dental-search-sec .ds-heading--split .disp-blk.disc {
-    width: calc(50% - 15px);
-}
-
 
 .ds-heading--split .sub-h2,
 .ds-heading--split .sub-h2 h2,
@@ -3114,7 +3110,7 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     will-change: transform;
 }
 .dental-practice-section .seo-benefits-list.seo-benefits-list--horizontal, .seo-benefits-list.seo-benefits-list--horizontal {
-    margin-bottom: 0;
+    margin-bottom: 0 !important;
 }
 .build-a-stronger-search-section.flexible-section .heading-wrapper {
     margin-bottom: 50px;
@@ -5736,7 +5732,9 @@ margin-top: 0;
 .practical-action-dental-search-sec .ds-heading--split .disp-blk.disc {
     max-width: 100%;
 }
-
+.dental-seo-louisville-indiana-sec .why-choose-ppc-box h4 {
+    margin-bottom: 0;
+}
 
 
 /*==================----------------Resposnive-start-here---------------------=====================*/
@@ -7467,7 +7465,7 @@ margin-top: 0;
     text-align: center;
 }
 .practical-action-dental-search-sec .ds-heading--split .sub-h2, .practical-action-dental-search-sec .ds-heading--split .disp-blk.disc {
-    width: 100%;
+    width: 100% !important;
     text-align: center;
 }
 .straightforward-seo-built-sec .ds-heading.ds-heading--split .sub-h2, .straightforward-seo-built-sec .ds-heading.ds-heading--split .disp-blk.disc {
@@ -7485,7 +7483,7 @@ margin-top: 0;
     top: -40px;
 }
 .ds-actions-sec__grid {
-    gap: 30px;
+    gap: 30px !important;
 }
 
 }
@@ -7984,7 +7982,14 @@ margin-top: 0;
 .dental-seo-comes-challenges-sec.flexible-carousel-section .heading-wrapper {
     margin-bottom: 10px !important;
 }
-
+.build-a-stronger-search-section .white-box.flexible-card h4 {
+    font-size: 22px;
+    line-height: 32px;
+}
+.seo-strategy-grid h4, .why-choose-ppc-box h4 {
+    font-size: 24px;
+    line-height: 31px;
+}
 }
 
 @media (max-width:575px) {
@@ -7999,12 +8004,15 @@ margin-top: 0;
         gap: 30px;
     }
 .ds-actions-list li {
-    gap: 15px;
+    gap: 15px !important;
     flex-direction: column;
-    padding: 20px;
+    padding: 20px !important;
 }
 .ds-actions-sec__grid {
-    gap: 20px;
+    gap: 20px !important;
+}
+.seo-service-practice-grow-sec .why-choose-ppc-box-wrapper.flexible-card-grid .white-box.flexible-card:first-child {
+    padding-top: 30px !important;
 }
     .ds-opportunities .business-inner-grid .ryt-content-td .disp-blk .ds-actions {
     grid-template-columns: 1fr;
