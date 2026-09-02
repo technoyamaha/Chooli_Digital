@@ -442,28 +442,31 @@ const CardsSection = ({ section }) => {
                   sanitizeClassNames(card.customClass),
                 )}
               >
-                {hasImage(card.image) && (
-                  <div
-                    className={classNames(
-                      card.imageStyle === 'banner' && 'image-wrapper',
-                      'flexible-card-image',
-                      card.imageStyle === 'banner'
-                        ? styles.flexibleCardImageBanner
-                        : styles.flexibleCardImageIcon,
-                    )}
-                    style={
-                      card.imageStyle !== 'banner'
-                        ? { backgroundColor: resolveIconBgColor(card.iconBg || section.cardIconBg) }
-                        : undefined
-                    }
-                  >
-                    <img src={getImageUrl(card.image)} alt={card.imageAlt || ''} />
-                  </div>
-                )}
+                <div className='flexi-card-top-icon-title'>
+                  {hasImage(card.image) && (
+                    <div
+                      className={classNames(
+                        card.imageStyle === 'banner' && 'image-wrapper',
+                        'flexible-card-image',
+                        card.imageStyle === 'banner'
+                          ? styles.flexibleCardImageBanner
+                          : styles.flexibleCardImageIcon,
+                      )}
+                      style={
+                        card.imageStyle !== 'banner'
+                          ? { backgroundColor: resolveIconBgColor(card.iconBg || section.cardIconBg) }
+                          : undefined
+                      }
+                    >
+                      <img src={getImageUrl(card.image)} alt={card.imageAlt || ''} />
+                    </div>
+                  )}
 
-                {cardLayout === 'agency_features' && hasPlainText(card.badge) && (
-                  <span className="flexible-card-badge">{card.badge}</span>
-                )}
+                  {cardLayout === 'agency_features' && hasPlainText(card.badge) && (
+                    <span className="flexible-card-badge">{card.badge}</span>
+                  )}
+
+                </div>
 
                 {cardLayout === 'service_scope' && hasPlainText(card.badge) && (
                   <span className="flexible-service-scope-badge">{card.badge}</span>
@@ -588,6 +591,19 @@ const CardsSection = ({ section }) => {
   );
 };
 
+// const ComparisonStatusIcon = ({ positive = false, large = false }) => (
+//   <span
+//     className={classNames(
+//       'flexible-comparison-status-icon',
+//       positive && 'is-positive',
+//       large && 'is-large',
+//     )}
+//     aria-hidden="true"
+//   >
+//     {positive ? '✓' : '×'}
+//   </span>
+// );
+
 const ComparisonStatusIcon = ({ positive = false, large = false }) => (
   <span
     className={classNames(
@@ -597,7 +613,10 @@ const ComparisonStatusIcon = ({ positive = false, large = false }) => (
     )}
     aria-hidden="true"
   >
-    {positive ? '✓' : '×'}
+    <img
+      src={positive ? '/images/check.png' : '/images/cross.png'}
+      alt=""
+    />
   </span>
 );
 
