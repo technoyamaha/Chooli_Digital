@@ -452,11 +452,6 @@ const CardsSection = ({ section }) => {
                           ? styles.flexibleCardImageBanner
                           : styles.flexibleCardImageIcon,
                       )}
-                      style={
-                        card.imageStyle !== 'banner'
-                          ? { backgroundColor: resolveIconBgColor(card.iconBg || section.cardIconBg) }
-                          : undefined
-                      }
                     >
                       <img src={getImageUrl(card.image)} alt={card.imageAlt || ''} />
                     </div>
