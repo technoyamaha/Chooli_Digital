@@ -131,6 +131,8 @@ export const createFlexibleComparisonItem = () => ({
   id: createSectionId(),
   title: '',
   body: '',
+  icon: '',
+  iconAlt: '',
 });
 
 export const createFlexibleBenchmark = () => ({

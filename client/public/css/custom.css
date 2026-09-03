@@ -4271,6 +4271,13 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     border: 1px solid rgba(255, 204, 211, 1);
 }
 
+.flexible-comparison-status-icon img {
+    width: 70%;
+    height: 70%;
+    object-fit: contain;
+    display: block;
+}
+
 .flexible-comparison-status-icon.is-positive {
     color: #f07027;
     background: #fff4ed;

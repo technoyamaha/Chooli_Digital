@@ -599,7 +599,7 @@ const CardsSection = ({ section }) => {
 //   </span>
 // );
 
-const ComparisonStatusIcon = ({ positive = false, large = false }) => (
+const ComparisonStatusIcon = ({ positive = false, large = false, icon = '', alt = '' }) => (
   <span
     className={classNames(
       'flexible-comparison-status-icon',
@@ -608,10 +608,7 @@ const ComparisonStatusIcon = ({ positive = false, large = false }) => (
     )}
     aria-hidden="true"
   >
-    <img
-      src={positive ? '/images/check.png' : '/images/cross.png'}
-      alt=""
-    />
+    <img src={getImageUrl(icon) || (positive ? '/images/check.png' : '/images/cross.png')} alt={alt} />
   </span>
 );
 
@@ -625,6 +622,8 @@ const ComparisonColumn = ({ section, side, positive }) => {
   const badge = section[`${prefix}Badge`];
   const result = section[`${prefix}Result`];
   const resultDetail = section[`${prefix}ResultDetail`];
+  const columnIcon = section[`${prefix}Icon`];
+  const columnIconAlt = section[`${prefix}IconAlt`] || `${side} comparison icon`;
   const showButton = positive && hasPlainText(section.comparisonButtonText);
 
   return (
@@ -635,7 +634,7 @@ const ComparisonColumn = ({ section, side, positive }) => {
       )}
     >
       <header className="flexible-comparison-column-header">
-        <ComparisonStatusIcon positive={positive} large />
+        <ComparisonStatusIcon positive={positive} large icon={columnIcon} alt={columnIconAlt} />
         <div className="flexible-comparison-column-heading">
           {hasRichText(title) && <h3 dangerouslySetInnerHTML={{ __html: title }} />}
           {hasPlainText(subtitle) && <p>{subtitle}</p>}
@@ -647,7 +646,11 @@ const ComparisonColumn = ({ section, side, positive }) => {
         <div className="flexible-comparison-items">
           {items.map((item, index) => (
             <div className="flexible-comparison-item" key={item.id || `${side}-${index}`}>
-              <ComparisonStatusIcon positive={positive} />
+              <ComparisonStatusIcon
+                positive={positive}
+                icon={item.icon}
+                alt={item.iconAlt || `${side} row icon`}
+              />
               <div>
                 {hasRichText(item.title) && (
                   <h4 dangerouslySetInnerHTML={{ __html: item.title }} />
