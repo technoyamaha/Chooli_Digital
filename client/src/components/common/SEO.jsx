@@ -16,6 +16,7 @@ const SEO = ({
   ogImage = '',
   url = '',
   noindex = false,
+  schema = '',
 }) => {
   useEffect(() => {
     const socialTitle = ogTitle || title;
@@ -65,11 +66,32 @@ const SEO = ({
     // crawlers from following links from that page.
     updateMetaTag('meta[name="robots"]', 'content', noindex ? 'noindex, nofollow' : 'index, follow');
 
+    // Add page-specific JSON-LD structured data to the document head.
+    document.querySelectorAll('script[data-page-schema="true"]').forEach((node) => node.remove());
+    const schemaItems = Array.isArray(schema) ? schema : [schema];
+    schemaItems.filter(Boolean).forEach((schemaItem) => {
+      try {
+        const source = typeof schemaItem === 'string'
+          ? schemaItem.trim().replace(/^<script[^>]*>/i, '').replace(/<\/script>$/i, '').trim()
+          : schemaItem;
+        const parsed = typeof source === 'string' ? JSON.parse(source) : source;
+        if (!parsed || typeof parsed !== 'object') return;
+        const script = document.createElement('script');
+        script.type = 'application/ld+json';
+        script.dataset.pageSchema = 'true';
+        script.textContent = JSON.stringify(parsed);
+        document.head.appendChild(script);
+      } catch (error) {
+        console.warn('Invalid JSON-LD schema skipped:', error);
+      }
+    });
+
     // Cleanup function to reset title on unmount (optional)
     return () => {
       document.title = 'Chooli Digital';
+      document.querySelectorAll('script[data-page-schema="true"]').forEach((node) => node.remove());
     };
-  }, [title, description, image, ogTitle, ogDescription, ogImage, url, noindex]);
+  }, [title, description, image, ogTitle, ogDescription, ogImage, url, noindex, schema]);
 
   // This component doesn't render anything
   return null;
@@ -84,6 +106,11 @@ SEO.propTypes = {
   ogImage: PropTypes.string,
   url: PropTypes.string,
   noindex: PropTypes.bool,
+  schema: PropTypes.oneOfType([
+    PropTypes.string,
+    PropTypes.object,
+    PropTypes.arrayOf(PropTypes.object),
+  ]),
 };
 
 export default SEO;
