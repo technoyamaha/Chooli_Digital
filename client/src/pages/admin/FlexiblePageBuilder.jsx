@@ -1759,6 +1759,17 @@ const ComparisonItemsEditor = ({
             minHeight={140}
           />
         </div>
+        <ImageField
+          label="Row Icon (optional)"
+          value={item.icon}
+          altValue={item.iconAlt}
+          onChange={(value) =>
+            onUpdateItem(sectionIndex, collectionKey, itemIndex, { icon: value })
+          }
+          onAltChange={(value) =>
+            onUpdateItem(sectionIndex, collectionKey, itemIndex, { iconAlt: value })
+          }
+        />
       </div>
     ))}
   </div>
@@ -2332,6 +2343,13 @@ const ComparisonEditor = ({
             onChange={(event) => onUpdate({ [`comparison${side}Subtitle`]: event.target.value })}
           />
         </div>
+        <ImageField
+          label="Column Icon (optional)"
+          value={section[`comparison${side}Icon`]}
+          altValue={section[`comparison${side}IconAlt`]}
+          onChange={(value) => onUpdate({ [`comparison${side}Icon`]: value })}
+          onAltChange={(value) => onUpdate({ [`comparison${side}IconAlt`]: value })}
+        />
         <div className={styles.field}>
           <label>{side === 'Left' ? 'Result' : 'Outcome'} Text</label>
           <input
