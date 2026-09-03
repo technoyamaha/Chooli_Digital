@@ -4744,6 +4744,9 @@ span.flexible-testimonial-initials {
     .flexible-testimonial-card-grid {
         grid-template-columns: 1fr;
     }
+    .flexible-testimonial-cards-section .ds-heading--split {
+    margin-bottom: 30px;
+}
 }
 
 @media (max-width: 640px) {
@@ -4752,9 +4755,10 @@ span.flexible-testimonial-initials {
         padding-bottom: 60px;
     }
 
-    .flexible-testimonial-list-card {
-        padding: 22px;
-    }
+.flexible-testimonial-list-card {
+    padding: 20px 15px;
+    border-radius: 20px;
+}
 }
 
 /* Generic subscription / support plan cards. */
@@ -5189,6 +5193,10 @@ span.flexible-testimonial-initials {
         grid-template-columns: 1fr;
         gap: 45px;
     }
+    .flexible-expertise-sla-intro {
+    margin-top: 20px;
+}
+
 }
 
 @media (max-width: 640px) {
@@ -5197,9 +5205,9 @@ span.flexible-testimonial-initials {
         padding-bottom: 60px;
     }
 
-    .flexible-sla-panel {
-        padding: 20px;
-    }
+.flexible-sla-panel {
+    padding: 20px 15px;
+}
 
     .flexible-expertise-item {
         padding: 17px;
@@ -5406,7 +5414,11 @@ span.flexible-testimonial-initials {
         padding-top: 60px;
         padding-bottom: 60px;
     }
-
+.flexible-sla-button {
+    font-size: 16px;
+    line-height: 20px;
+    padding: 5px 5px 5px 20px;
+}
     .flexible-specialist-tab-list {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -5806,8 +5818,22 @@ margin-top: 0;
     .local-seo-process-list {
         grid-template-columns: 1fr;
     }
+    .flexible-sla-panel-header h3 {
+    font-size: 14px;
+    line-height: 1.5;
+}
+    .flexible-sla-panel {
+    margin-top: 20px;
+}
 .everything-needs-deliver-sec .flexible-card-grid.flexible-card-layout-service_scope {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr !important;
+}
+    .flexible-testimonial-cards-section .ds-heading--split {
+    margin-bottom: 20px;
+}
+.flexible-expertise-item, .flexible-subscription-plan, .flexible-specialist-tab, .flexible-service-scope-cta, .flexible-comparison-column {
+    padding: 20px 15px;
+    border-radius: 20px;
 }
     .local-seo-card-index {
         width: 48px;
@@ -8057,6 +8083,12 @@ margin-top: 0;
 .flexible-specialist-tab-list {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
 }
+.heading-wrapper {
+    gap: 20px;
+}
+.flexible-cards-layout-service_scope .flexible-card-layout-service_scope .flexible-card h4, .flexible-card-layout-agency_workflow .flexible-card h4, .flexible-comparison-item h4, .flexible-comparison-column-heading h3, .flexible-card-layout-agency_features .flexible-card h4 {
+    font-size: 22px;
+}
 }
 
 @media (max-width:575px) {
@@ -8064,6 +8096,10 @@ margin-top: 0;
         font-size: 44px;
         line-height: 54px;
     }
+    .flexible-service-scope-footer a, .flexible-service-scope-footer > span {
+    font-size: 12px;
+    line-height: 14px;
+}
     .flexible-specialist-tab-list {
     grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
 }
@@ -8367,7 +8403,10 @@ margin-top: 0;
         font-size: 36px;
         line-height: 44px;
     }
-
+.flexible-sla-panel-header > span {
+    font-size: 10px;
+    line-height: 15px;
+}
     .awesome-btn .btn-text {
         font-size: 16px;
         line-height: 20px;
