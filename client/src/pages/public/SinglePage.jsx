@@ -120,6 +120,7 @@ const SinglePage = () => {
         ogImage={ogImage}
         url={window.location.href}
         noindex={page.noindex}
+        schema={flexiblePageData?.schemaMarkup || ''}
       />
 
       {flexiblePageData ? (
