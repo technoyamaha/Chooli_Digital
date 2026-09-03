@@ -3621,6 +3621,7 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     border-radius: 20px;
     transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     box-shadow: 0px 1px 3px 0px rgba(0, 0, 0, 0.1);
+    height: fit-content;
 }
 
 .flexible-card-layout-agency_features .flexible-card:hover {
@@ -3760,6 +3761,7 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     border: 1px solid rgba(0, 0, 0, 0.05);
     border-radius: 20px;
     box-shadow: 0px 1px 3px 0px rgba(0, 0, 0, 0.1);
+    height: fit-content;
 }
 
 .flexible-card-layout-service_scope .flexible-card-image {
@@ -4058,6 +4060,7 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     border-radius: 20px;
     transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     box-shadow: 0px 1px 3px 0px rgba(0, 0, 0, 0.1);
+    height: fit-content;
 }
 
 .flexible-card-layout-agency_workflow .flexible-card:hover {
@@ -4618,6 +4621,7 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     border-radius: 24px;
     border: 1px solid rgba(255, 255, 255, 0.8);
     backdrop-filter: blur(12px);
+    height: fit-content;
 }
 
 .flexible-testimonial-card-topline {
@@ -4793,6 +4797,7 @@ span.flexible-testimonial-initials {
     border: 1px solid transparent;
     border-radius: 24px;
     position: relative;
+    height: fit-content;
 }
 
 .flexible-subscription-plan.is-featured {

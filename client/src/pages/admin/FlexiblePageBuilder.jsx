@@ -2625,7 +2625,7 @@ const RepeaterEditor = ({
                       deliverablesTitle: event.target.value,
                     })
                   }
-                  placeholder="Core Deliverables Included:"
+                  placeholder="Core Deliverables Support:"
                 />
               </div>
               <div className={styles.field}>

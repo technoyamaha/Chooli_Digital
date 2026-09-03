@@ -879,7 +879,7 @@ const SubscriptionPlansSection = ({ section }) => {
 
               {plan.deliverables?.some(hasPlainText) && (
                 <div className="flexible-subscription-plan-capabilities">
-                  <h4>Included Capabilities:</h4>
+                  <h4>Included Support:</h4>
                   <ul>
                     {plan.deliverables.filter(hasPlainText).map((capability, capabilityIndex) => (
                       <li key={`${plan.id || index}-capability-${capabilityIndex}`}>
