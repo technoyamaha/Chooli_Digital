@@ -241,6 +241,7 @@ const FlexiblePageBuilder = () => {
     secondaryKeywords: '',
   });
   const [layoutData, setLayoutData] = useState(createFlexiblePageData());
+  const [parentPages, setParentPages] = useState([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [alert, setAlert] = useState(null);
@@ -300,8 +301,16 @@ const FlexiblePageBuilder = () => {
         ogImage: pageData?.ogImage || '',
         primaryKeyword: pageData?.primaryKeyword || '',
         secondaryKeywords: pageData?.secondaryKeywords || '',
+        parentId: pageData?.parentId || '',
       });
       setLayoutData(parsedContent);
+      try {
+        const parentOptions = await pageService.getParentPageOptions(id);
+        setParentPages(parentOptions?.pages || []);
+      } catch (parentError) {
+        console.warn('Failed to load parent page options:', parentError);
+        setParentPages([]);
+      }
     } catch (error) {
       console.error('Failed to load flexible page:', error);
       setAlert({ type: 'error', message: 'Failed to load page' });
@@ -458,6 +467,7 @@ const FlexiblePageBuilder = () => {
         ogImage: (formData.ogImage || '').trim() || null,
         primaryKeyword: (formData.primaryKeyword || '').trim() || null,
         secondaryKeywords: (formData.secondaryKeywords || '').trim() || null,
+        parentId: formData.parentId ? Number(formData.parentId) : null,
         template: page?.template || 'normal',
         content: serializeFlexiblePageContent(layoutData),
       });
@@ -625,6 +635,25 @@ const FlexiblePageBuilder = () => {
               </small>
             </div>
             <div className={styles.field}>
+              <label>Parent Page</label>
+              <select
+                value={formData.parentId || ''}
+                onChange={(event) =>
+                  setFormData((prev) => ({ ...prev, parentId: event.target.value }))
+                }
+              >
+                <option value="">No Parent (Top-level Page)</option>
+                {parentPages.map((parent) => (
+                  <option key={parent.id} value={parent.id}>
+                    {parent.title} ({parent.slug})
+                  </option>
+                ))}
+              </select>
+              <small className={styles.hint}>
+                Choose the page under which this flexible page should appear.
+              </small>
+            </div>
+            <div className={styles.field}>
               <label>Status</label>
               <select
                 value={formData.status}
@@ -671,6 +700,20 @@ const FlexiblePageBuilder = () => {
 
           <div className={styles.sidebarCard}>
             <h3>SEO</h3>
+            <div className={styles.field}>
+              <label>Schema JSON-LD (optional)</label>
+              <textarea
+                value={layoutData.schemaMarkup || ''}
+                onChange={(event) =>
+                  setLayoutData((prev) => ({ ...prev, schemaMarkup: event.target.value }))
+                }
+                placeholder={'Paste a JSON-LD object or array, without &lt;script&gt; tags'}
+                rows={12}
+              />
+              <small className={styles.hint}>
+                Add Breadcrumb, Service, FAQPage, or other schema for this flexible page. Use valid JSON only.
+              </small>
+            </div>
             <div className={styles.field}>
               <label>Meta Title</label>
               <input
