@@ -3621,6 +3621,7 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     border-radius: 20px;
     transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     box-shadow: 0px 1px 3px 0px rgba(0, 0, 0, 0.1);
+    height: fit-content;
 }
 
 .flexible-card-layout-agency_features .flexible-card:hover {
@@ -3760,6 +3761,7 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     border: 1px solid rgba(0, 0, 0, 0.05);
     border-radius: 20px;
     box-shadow: 0px 1px 3px 0px rgba(0, 0, 0, 0.1);
+    height: fit-content;
 }
 
 .flexible-card-layout-service_scope .flexible-card-image {
@@ -4058,6 +4060,7 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     border-radius: 20px;
     transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     box-shadow: 0px 1px 3px 0px rgba(0, 0, 0, 0.1);
+    height: fit-content;
 }
 
 .flexible-card-layout-agency_workflow .flexible-card:hover {
@@ -4618,6 +4621,7 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     border-radius: 24px;
     border: 1px solid rgba(255, 255, 255, 0.8);
     backdrop-filter: blur(12px);
+    height: fit-content;
 }
 
 .flexible-testimonial-card-topline {
@@ -4793,6 +4797,7 @@ span.flexible-testimonial-initials {
     border: 1px solid transparent;
     border-radius: 24px;
     position: relative;
+    height: fit-content;
 }
 
 .flexible-subscription-plan.is-featured {
@@ -5838,10 +5843,7 @@ margin-top: 0;
     .flexible-testimonial-cards-section .ds-heading--split {
     margin-bottom: 20px;
 }
-.flexible-expertise-item, .flexible-subscription-plan, .flexible-specialist-tab, .flexible-service-scope-cta, .flexible-comparison-column {
-    padding: 20px 15px;
-    border-radius: 20px;
-}
+
     .local-seo-card-index {
         width: 48px;
         height: 48px;
@@ -5887,6 +5889,11 @@ margin-top: 0;
 }
 }
 
+@media (max-width: 1890px) and (min-width: 1701px) {
+    .footer-copyright-blok span.blnk {
+    width: 230px;
+}
+}
 
 @media (max-width: 1800px) and (min-width: 1441px) {
     .site-main-banner .big-foot-logo {
@@ -5898,12 +5905,18 @@ margin-top: 0;
     .site-main-banner .banner-content {
         padding-left: 60px;
     }
+        .footer-copyright-blok span.blnk {
+    width: 180px;
+}
 }
 
 @media (max-width: 1600px) and (min-width: 1441px) {
     .site-main-banner .banner-content {
         padding-left: 120px;
     }
+        .footer-copyright-blok span.blnk {
+    width: 180px;
+}
 }
 
 @media (max-width: 1400px) and (min-width: 1200px) {
@@ -5944,10 +5957,6 @@ margin-top: 0;
 
     .footer-inner-btm-col .left-col-footer {
         width: calc(100% - 520px);
-    }
-
-    .footer-copyright-blok span.blnk {
-        width: 240px;
     }
 
     .banner-content h1 {
@@ -6186,10 +6195,6 @@ margin-top: 0;
         gap: 40px;
     }
 
-    .footer-copyright-blok span.blnk {
-        width: 100px;
-    }
-
     .footer-inner-btm-col .left-col-footer .footer-copyright-blok {
         padding: 20px 0;
     }
@@ -6373,8 +6378,18 @@ margin-top: 0;
 .flexible-specialist-tab-list {
     grid-template-columns: repeat(4, minmax(0, 1fr));
 }
+        .footer-copyright-blok span.blnk {
+    width: 160px;
 }
 
+}
+
+
+@media (max-width: 1366px) {
+    .footer-copyright-blok span.blnk {
+    width: 100px;
+}
+}
 
 
 @media (max-width:1300px) {
@@ -8104,6 +8119,13 @@ margin-top: 0;
 }
 .flexible-cards-layout-service_scope .flexible-card-layout-service_scope .flexible-card h4, .flexible-card-layout-agency_workflow .flexible-card h4, .flexible-comparison-item h4, .flexible-comparison-column-heading h3, .flexible-card-layout-agency_features .flexible-card h4 {
     font-size: 22px;
+}
+.flexible-expertise-item, .flexible-subscription-plan, .flexible-specialist-tab, .flexible-service-scope-cta, .flexible-comparison-column {
+    padding: 20px 15px !important;
+    border-radius: 20px;
+}
+.flexsible-page-main .flexible-card {
+    padding: 20px 15px !important;
 }
 }
 
