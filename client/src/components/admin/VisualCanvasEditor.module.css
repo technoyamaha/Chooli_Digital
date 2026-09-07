@@ -1,0 +1,409 @@
+.visualCanvasContainer {
+  position: relative;
+  background: #f1f5f9;
+  min-height: calc(100vh - 220px);
+  padding: 1.5rem 0 5rem 0;
+  border-radius: 12px;
+  overflow-x: hidden;
+}
+
+.canvasTopBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.5rem;
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  margin: -1.5rem 0 1.5rem 0;
+  border-radius: 12px 12px 0 0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.canvasModeIndicator {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.canvasLivePulse {
+  width: 9px;
+  height: 9px;
+  background: #10b981;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+  animation: pulseDot 2s infinite;
+}
+
+@keyframes pulseDot {
+  0% { transform: scale(0.95); opacity: 0.8; }
+  50% { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(0.95); opacity: 0.8; }
+}
+
+.canvasHelpTip {
+  font-size: 0.8125rem;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.canvasWrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  background: #ffffff;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.03);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #cbd5e1;
+  transition: max-width 0.25s ease;
+}
+
+.canvasWrapper.viewportTablet {
+  max-width: 768px;
+}
+
+.canvasWrapper.viewportMobile {
+  max-width: 400px;
+}
+
+.canvasSectionBlock {
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.canvasSectionBlock:hover {
+  outline: 2px dashed #93c5fd;
+  outline-offset: -2px;
+}
+
+.canvasSectionBlock.isSelected {
+  outline: 2px solid #2563eb !important;
+  outline-offset: -2px;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+}
+
+/* Floating Section Action Bar */
+.sectionFloatingBar {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: #1e293b;
+  padding: 4px 8px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.canvasSectionBlock:hover .sectionFloatingBar,
+.canvasSectionBlock.isSelected .sectionFloatingBar {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.sectionBadge {
+  color: #94a3b8;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 2px 6px;
+  margin-right: 4px;
+  border-right: 1px solid #334155;
+}
+
+.floatingActionBtn {
+  background: transparent;
+  border: none;
+  color: #f8fafc;
+  padding: 4px 6px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.15s ease;
+}
+
+.floatingActionBtn:hover {
+  background: #334155;
+  color: #38bdf8;
+}
+
+.floatingActionBtn.btnDanger:hover {
+  background: #ef4444;
+  color: #ffffff;
+}
+
+.floatingActionBtn.btnPrimary {
+  background: #2563eb;
+  color: #ffffff;
+  padding: 4px 8px;
+}
+
+.floatingActionBtn.btnPrimary:hover {
+  background: #1d4ed8;
+}
+
+/* Inline Editable Text Elements */
+.editableText {
+  position: relative;
+  outline: none;
+  border-radius: 4px;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+  min-height: 1.2em;
+  cursor: text;
+}
+
+.editableText:hover {
+  background: rgba(59, 130, 246, 0.06);
+  box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.35);
+}
+
+.editableText:focus {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  box-shadow: 0 0 0 2px #2563eb, 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+  z-index: 10;
+}
+
+.editableTextEmpty {
+  color: #94a3b8 !important;
+  font-style: italic;
+}
+
+/* Image Inline Hover Overlay */
+.imageWrapper {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.imageOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.65);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  z-index: 20;
+}
+
+.imageWrapper:hover .imageOverlay {
+  opacity: 1;
+}
+
+.imageOverlayBtn {
+  background: #ffffff;
+  color: #0f172a;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.imageOverlayBtn:hover {
+  background: #f8fafc;
+  transform: scale(1.04);
+}
+
+/* Inline Card & Item Controls */
+.itemCardWrapper {
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.itemCardWrapper:hover {
+  box-shadow: 0 0 0 2px #93c5fd !important;
+}
+
+.itemActionsBar {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  z-index: 30;
+}
+
+.itemCardWrapper:hover .itemActionsBar {
+  opacity: 1;
+}
+
+.itemActionBtn {
+  background: #1e293b;
+  color: #f8fafc;
+  border: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+  transition: background 0.15s ease;
+}
+
+.itemActionBtn:hover {
+  background: #ef4444;
+}
+
+.inlineAddBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 16px;
+  background: #eff6ff;
+  border: 1.5px dashed #3b82f6;
+  color: #2563eb;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 1rem;
+  transition: all 0.15s ease;
+}
+
+.inlineAddBtn:hover {
+  background: #dbeafe;
+  border-style: solid;
+  transform: translateY(-1px);
+}
+
+/* Insert Section Divider on Canvas */
+.canvasInsertDivider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  position: relative;
+  z-index: 40;
+  margin: -12px 0;
+}
+
+.canvasInsertBtn {
+  opacity: 0;
+  transform: scale(0.9);
+  background: #2563eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 20px;
+  padding: 3px 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(37, 99, 235, 0.35);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.18s ease;
+}
+
+.canvasInsertDivider:hover .canvasInsertBtn {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Settings Drawer / Flyout */
+.settingsDrawerBackdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.4);
+  backdrop-filter: blur(2px);
+  z-index: 1000;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.settingsDrawer {
+  width: 440px;
+  max-width: 90vw;
+  background: #ffffff;
+  height: 100%;
+  box-shadow: -8px 0 25px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  animation: slideDrawer 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideDrawer {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+.drawerHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.drawerHeader h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.drawerCloseBtn {
+  background: transparent;
+  border: none;
+  font-size: 1.3rem;
+  color: #64748b;
+  cursor: pointer;
+  line-height: 1;
+  padding: 4px;
+  border-radius: 4px;
+}
+
+.drawerCloseBtn:hover {
+  color: #0f172a;
+  background: #e2e8f0;
+}
+
+.drawerBody {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.5rem;
+}
+
+.drawerFooter {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid #e2e8f0;
+  background: #f8fafc;
+  display: flex;
+  justify-content: flex-end;
+}
