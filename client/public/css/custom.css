@@ -3680,7 +3680,7 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
 
 .flexible-cards-layout-service_scope .flexible-card-grid.flexible-card-layout-service_scope {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 40px;
+    gap: 30px;
 }
 
 .flexible-cards-layout-service_scope .flexible-card-layout-service_scope .flexible-card {
@@ -3689,7 +3689,7 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     grid-template-rows: auto auto auto auto 1fr auto;
     gap: 0 14px;
     min-width: 0;
-    padding: 30px;
+    padding: 25px;
     overflow: hidden;
     background: #fff;
     border: 1px solid rgba(0, 0, 0, 0.05);
@@ -3736,7 +3736,7 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
 .flexible-cards-layout-service_scope .flexible-card-layout-service_scope .flexible-card h4 {
     grid-column: 1 / -1;
     grid-row: 2;
-    margin: 20px 0 8px;
+    margin: 0px 0 8px;
     color: rgba(15, 23, 43, 1);
     font-family: 'Cal Sans';
     font-size: 24px;
@@ -3770,7 +3770,7 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
 .flexible-service-scope-deliverables {
     grid-column: 1 / -1;
     grid-row: 5;
-    padding: 20px 0;
+    padding: 20px 0 0;
 }
 
 .flexible-service-scope-deliverables h5 {
@@ -5473,7 +5473,7 @@ section.bussiness-block.seo-service-section .heading-wrapper, .web-developement-
 .flexible-card-grid.flexible-card-layout-intent_checklist { gap: 30px; }
 .dental-seo-louisville-indiana-sec .flexible-card-has-numbers .circle-number { top: -32px; }
 .flexible-card-layout-process_flow .flexible-card { padding: 20px; }
-.flexible-cards-layout-service_scope .flexible-card-grid.flexible-card-layout-service_scope { gap: 30px; }
+.flexible-cards-layout-service_scope .flexible-card-grid.flexible-card-layout-service_scope { gap: 20px; }
 .flexible-specialist-tab-list { gap: 30px; }
 .flexible-expertise-sla-grid { gap: 30px; }
 .flexible-specialist-tab-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
