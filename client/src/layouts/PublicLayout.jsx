@@ -7,26 +7,30 @@ import Banner from "../components/layout/Banner";
 import Footer from "../components/layout/Footer";
 import Loading from "../components/common/Loading";
 import { getAssetPath } from "../utils/assetPath";
+import { useInitialData } from "../context/InitialDataContext";
 
 const PublicLayout = () => {
-  const [headerPages, setHeaderPages] = useState([]);
-  const [footerPages, setFooterPages] = useState([]);
-  const [settings, setSettings] = useState(null);
-  const [socialLinks, setSocialLinks] = useState([]);
-  const [homepageData, setHomepageData] = useState(null);
+  const initialData = useInitialData();
+  const initialLayout = initialData.layout || {};
+  const [headerPages, setHeaderPages] = useState(initialLayout.headerPages || []);
+  const [footerPages, setFooterPages] = useState(initialLayout.footerPages || []);
+  const [settings, setSettings] = useState(initialLayout.settings || null);
+  const [socialLinks, setSocialLinks] = useState(initialLayout.socialLinks || []);
+  const [homepageData, setHomepageData] = useState(initialLayout.homepageData || null);
   const [dynamicBannerTitle, setDynamicBannerTitle] = useState(null);
   const [dynamicBannerImage, setDynamicBannerImage] = useState(null);
-  const [layoutReady, setLayoutReady] = useState(false);
+  const [layoutReady, setLayoutReady] = useState(Boolean(initialData.layout));
   const location = useLocation();
 
   useEffect(() => {
+    if (initialData.layout) return;
     Promise.all([
       fetchPages(),
       fetchSettings(),
       fetchSocialLinks(),
       fetchHomepageData(),
     ]).finally(() => setLayoutReady(true));
-  }, []);
+  }, [initialData.layout]);
 
   // Inject banner image as preload for LCP improvement
   useEffect(() => {
@@ -46,9 +50,14 @@ const PublicLayout = () => {
 
   // Inject headerScripts into document head
   useEffect(() => {
-    if (!settings?.headerScripts?.length) return;
+    const headerScripts = Array.isArray(settings?.headerScripts)
+      ? settings.headerScripts
+      : typeof settings?.headerScripts === "string"
+        ? [settings.headerScripts]
+        : [];
+    if (!headerScripts.length) return;
     const injected = [];
-    settings.headerScripts.forEach((scriptStr) => {
+    headerScripts.forEach((scriptStr) => {
       const div = document.createElement("div");
       div.innerHTML = scriptStr;
       div.querySelectorAll("script").forEach((oldScript) => {

@@ -1,6 +1,22 @@
 import { useEffect } from 'react';
 import PropTypes from 'prop-types';
 
+const getCanonicalUrl = (canonical, url) => {
+  const sourceUrl = canonical || url || window.location.href;
+
+  try {
+    const parsedUrl = new URL(sourceUrl, window.location.origin);
+    if (parsedUrl.pathname === '/paid-ads' || parsedUrl.pathname === '/ppc-advertising') {
+      parsedUrl.pathname = '/pay-per-click';
+    }
+    parsedUrl.search = '';
+    parsedUrl.hash = '';
+    return parsedUrl.toString();
+  } catch {
+    return sourceUrl;
+  }
+};
+
 /**
  * SEO Component
  * Manages document title and meta tags for SEO and social sharing
@@ -15,6 +31,8 @@ const SEO = ({
   ogDescription = '',
   ogImage = '',
   url = '',
+  canonical = '',
+  type = 'website',
   noindex = false,
   schema = '',
 }) => {
@@ -22,6 +40,7 @@ const SEO = ({
     const socialTitle = ogTitle || title;
     const socialDescription = ogDescription || description;
     const socialImage = ogImage || image;
+    const canonicalUrl = getCanonicalUrl(canonical, url);
 
     // Update document title
     if (title) {
@@ -46,18 +65,34 @@ const SEO = ({
       element.setAttribute(attribute, value);
     };
 
+    const updateLinkTag = (rel, href) => {
+      if (!href) return;
+
+      let element = document.querySelector(`link[rel="${rel}"]`);
+
+      if (!element) {
+        element = document.createElement('link');
+        element.setAttribute('rel', rel);
+        document.head.appendChild(element);
+      }
+
+      element.setAttribute('href', href);
+    };
+
     // Update meta description
     updateMetaTag('meta[name="description"]', 'content', description);
+    updateLinkTag('canonical', canonicalUrl);
 
     // Update Open Graph tags for social sharing
     updateMetaTag('meta[property="og:title"]', 'content', socialTitle);
     updateMetaTag('meta[property="og:description"]', 'content', socialDescription);
     updateMetaTag('meta[property="og:image"]', 'content', socialImage);
-    updateMetaTag('meta[property="og:url"]', 'content', url);
-    updateMetaTag('meta[property="og:type"]', 'content', 'website');
+    updateMetaTag('meta[property="og:url"]', 'content', canonicalUrl);
+    updateMetaTag('meta[property="og:type"]', 'content', type);
+    updateMetaTag('meta[property="og:site_name"]', 'content', 'Chooli Digital');
 
     // Update Twitter Card tags
-    updateMetaTag('meta[name="twitter:card"]', 'content', 'summary_large_image');
+    updateMetaTag('meta[name="twitter:card"]', 'content', socialImage ? 'summary_large_image' : 'summary');
     updateMetaTag('meta[name="twitter:title"]', 'content', socialTitle);
     updateMetaTag('meta[name="twitter:description"]', 'content', socialDescription);
     updateMetaTag('meta[name="twitter:image"]', 'content', socialImage);
@@ -91,7 +126,7 @@ const SEO = ({
       document.title = 'Chooli Digital';
       document.querySelectorAll('script[data-page-schema="true"]').forEach((node) => node.remove());
     };
-  }, [title, description, image, ogTitle, ogDescription, ogImage, url, noindex, schema]);
+  }, [title, description, image, ogTitle, ogDescription, ogImage, url, canonical, type, noindex, schema]);
 
   // This component doesn't render anything
   return null;
@@ -105,6 +140,8 @@ SEO.propTypes = {
   ogDescription: PropTypes.string,
   ogImage: PropTypes.string,
   url: PropTypes.string,
+  canonical: PropTypes.string,
+  type: PropTypes.string,
   noindex: PropTypes.bool,
   schema: PropTypes.oneOfType([
     PropTypes.string,

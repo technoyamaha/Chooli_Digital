@@ -4,20 +4,24 @@ import api from '../../services/api';
 import { getAssetPath } from '../../utils/assetPath';
 import Loading from '../../components/common/Loading';
 import SEO from '../../components/common/SEO';
+import { useInitialData } from '../../context/InitialDataContext';
 
 const ServiceDetail = () => {
+  const initialData = useInitialData();
+  const initialService = initialData.route?.type === 'web-dev' ? initialData.route : null;
   const { slug } = useParams();
   const { setBannerTitle } = useOutletContext() || {};
-  const [apiData, setApiData] = useState(null);
-  const [metaData, setMetaData] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [apiData, setApiData] = useState(initialService?.apiData || null);
+  const [metaData, setMetaData] = useState(initialService?.metaData || null);
+  const [loading, setLoading] = useState(!initialService);
   const [error, setError] = useState(null);
   const [activeTab, setActiveTab] = useState(0);
   const [openFaq, setOpenFaq] = useState(null);
 
   useEffect(() => {
+    if (initialService) return;
     fetchServiceData();
-  }, [slug]);
+  }, [slug, initialService]);
 
   const fetchServiceData = async () => {
     try {
@@ -146,7 +150,7 @@ const ServiceDetail = () => {
         <SEO
           title={metaData?.meta_title || ''}
           description={metaData?.meta_description || ''}
-          url={window.location.href}
+          url={typeof window !== 'undefined' ? window.location.href : ''}
         />
 
         {/* Hero */}
@@ -414,7 +418,7 @@ const ServiceDetail = () => {
       <SEO
         title={metaData?.meta_title || ''}
         description={metaData?.meta_description || ''}
-        url={window.location.href}
+          url={typeof window !== 'undefined' ? window.location.href : ''}
       />
 
       {(hasValue(getField(heroSection, 'section_title')) || hasValue(getField(whyChooseSection, 'section_description'))) && (

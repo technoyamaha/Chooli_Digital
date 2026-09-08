@@ -5,23 +5,33 @@ import settingService from '../../services/settingService';
 import Loading from '../../components/common/Loading';
 import SEO from '../../components/common/SEO';
 import styles from './CategoryPosts.module.css';
+import { useInitialData } from '../../context/InitialDataContext';
 
 const CategoryPosts = () => {
+  const initialData = useInitialData();
   const { slug } = useParams();
+  const initialCategory = initialData.route?.type === 'category' && initialData.route.category?.slug === slug
+    ? initialData.route
+    : null;
   const navigate = useNavigate();
-  const [category, setCategory] = useState(null);
-  const [posts, setPosts] = useState([]);
-  const [settings, setSettings] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [category, setCategory] = useState(initialCategory?.category || null);
+  const [posts, setPosts] = useState(initialCategory?.posts || []);
+  const [settings, setSettings] = useState(initialData.layout?.settings || null);
+  const [loading, setLoading] = useState(!initialCategory);
   const [error, setError] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
+  const [totalPages, setTotalPages] = useState(initialCategory?.totalPages || 1);
   const postsPerPage = 10;
 
   useEffect(() => {
+    if (initialCategory && currentPage === 1) return;
     fetchCategoryPosts();
+  }, [slug, currentPage, initialCategory]);
+
+  useEffect(() => {
+    if (initialData.layout?.settings) return;
     fetchSettings();
-  }, [slug, currentPage]);
+  }, [initialData.layout?.settings]);
 
   const fetchCategoryPosts = async () => {
     try {
@@ -97,7 +107,7 @@ const CategoryPosts = () => {
       <SEO 
         title={pageTitle}
         description={pageDescription}
-        url={window.location.href}
+        url={typeof window !== 'undefined' ? window.location.href : ''}
       />
       <div className={styles.header}>
         <h1>Category: {category?.name}</h1>

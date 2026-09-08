@@ -1,6 +1,7 @@
 import { useEffect, useState, lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useParams } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
+import { InitialDataProvider } from './context/InitialDataContext';
 import ScrollToTop from './components/common/ScrollToTop';
 import api from './services/api';
 import Loading from './components/common/Loading';
@@ -9,18 +10,24 @@ import PublicLayout from './layouts/PublicLayout';
 import ProtectedRoute from './components/common/ProtectedRoute';
 import { loadTheme } from './utils/themeLoader';
 import settingService from './services/settingService';
+import { useInitialData } from './context/InitialDataContext';
 
-// Public pages - eager load critical ones
-import { Home, BlogList, SinglePost, SinglePage, CategoryPosts } from './pages/public';
+// Public pages - eager loaded so server rendering can output real page HTML.
+import {
+  Home,
+  BlogList,
+  SinglePost,
+  SinglePage,
+  CategoryPosts,
+  Services,
+  ServiceDetail,
+  About,
+  Contact,
+  PPCPage,
+  GivingBack,
+} from './pages/public';
 import { Login, Register } from './pages/auth';
 
-// Public pages - lazy load
-const Services = lazy(() => import('./pages/public/Services'));
-const ServiceDetail = lazy(() => import('./pages/public/ServiceDetail'));
-const About = lazy(() => import('./pages/public/About'));
-const Contact = lazy(() => import('./pages/public/Contact'));
-const PPCPage = lazy(() => import('./pages/public/PPCPage'));
-const GivingBack = lazy(() => import('./pages/public/GivingBack'));
 const LocalSEO = lazy(() => import('./pages/public/LocalSEO'));
 
 // Admin pages - all lazy loaded
@@ -50,10 +57,15 @@ const ServiceBuilder = lazy(() => import('./pages/admin/ServiceBuilder'));
 const GivingBackBuilder = lazy(() => import('./pages/admin/GivingBack'));
 
 const SlugRouter = () => {
+  const initialData = useInitialData();
   const { slug } = useParams();
-  const [type, setType] = useState(null);
+  const initialType = initialData.route?.slug === slug && ['post', 'page'].includes(initialData.route?.type)
+    ? initialData.route.type
+    : null;
+  const [type, setType] = useState(initialType);
 
   useEffect(() => {
+    if (initialType) return;
     setType(null);
     api.get(`/public/posts/slug/${slug}`)
       .then(() => setType('post'))
@@ -62,7 +74,7 @@ const SlugRouter = () => {
           .then(() => setType('page'))
           .catch(() => setType('notfound'))
       );
-  }, [slug]);
+  }, [slug, initialType]);
 
   if (type === null) return <Loading />;
   if (type === 'post') return <SinglePost />;
@@ -78,7 +90,8 @@ const SlugRouter = () => {
   );
 };
 
-function App() {
+function App({ router: RouterComponent = Router, location, initialData = {} }) {
+  const isSsrRender = RouterComponent !== Router;
   useEffect(() => {
     const initializeTheme = async () => {
       try {
@@ -94,14 +107,15 @@ function App() {
   }, []);
 
   return (
-    <Router basename="/">
-      <AuthProvider>
+    <RouterComponent basename="/" location={location}>
+      <InitialDataProvider data={initialData}>
+        <AuthProvider>
         <ScrollToTop />
         <Suspense fallback={<Loading />}>
           <Routes>
             <Route element={<PublicLayout />}>
               <Route path="/" element={<Home />} />
-              <Route path="/homepage" element={<Navigate to="/" replace />} />
+              <Route path="/homepage" element={isSsrRender ? <Home /> : <Navigate to="/" replace />} />
               <Route path="/blog" element={<BlogList />} />
               <Route path="/post/:slug" element={<SinglePost />} />
               <Route path="/page/:slug" element={<SinglePage />} />
@@ -129,7 +143,7 @@ function App() {
                 </ProtectedRoute>
               }
             >
-              <Route index element={<Navigate to="/admin/dashboard" replace />} />
+                <Route index element={isSsrRender ? <Dashboard /> : <Navigate to="/admin/dashboard" replace />} />
               <Route path="dashboard" element={<Dashboard />} />
               <Route path="posts" element={<PostList />} />
               <Route path="posts/new" element={<PostForm />} />
@@ -160,11 +174,12 @@ function App() {
               <Route path="giving-back" element={<GivingBackBuilder />} />
             </Route>
 
-            <Route path="*" element={<Navigate to="/" replace />} />
+            <Route path="*" element={isSsrRender ? <Home /> : <Navigate to="/" replace />} />
           </Routes>
         </Suspense>
-      </AuthProvider>
-    </Router>
+        </AuthProvider>
+      </InitialDataProvider>
+    </RouterComponent>
   );
 }
 

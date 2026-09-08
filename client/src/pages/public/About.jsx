@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useOutletContext } from 'react-router-dom';
 import Loading from '../../components/common/Loading';
 import api from '../../services/api';
+import { useInitialData } from '../../context/InitialDataContext';
 
 const DEFAULT_WHY_CHOOLI_STORY = {
   section_title: '<h2>Why Chooli Exists</h2>',
@@ -131,13 +132,16 @@ const CheckedList = ({ html, fallbackHtml }) => {
 };
 
 function About() {
+  const initialData = useInitialData();
+  const initialAbout = initialData.route?.type === 'about' ? initialData.route : null;
   const { setBannerTitle } = useOutletContext();
-  const [aboutData, setAboutData] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [aboutData, setAboutData] = useState(initialAbout?.aboutData || null);
+  const [loading, setLoading] = useState(!initialAbout);
 
   useEffect(() => {
+    if (initialAbout) return;
     fetchAboutData();
-  }, []);
+  }, [initialAbout]);
 
   const fetchAboutData = async () => {
     try {

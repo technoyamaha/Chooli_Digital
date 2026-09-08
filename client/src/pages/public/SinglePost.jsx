@@ -5,15 +5,20 @@ import api from '../../services/api';
 import Loading from '../../components/common/Loading';
 import Alert from '../../components/common/Alert';
 import SEO from '../../components/common/SEO';
+import { useInitialData } from '../../context/InitialDataContext';
 
 const SinglePost = () => {
+  const initialData = useInitialData();
   const { slug } = useParams();
+  const initialPost = initialData.route?.type === 'post' && initialData.route.post?.slug === slug
+    ? initialData.route.post
+    : null;
   const navigate = useNavigate();
   const { user } = useAuth();
   const { setBannerTitle, setBannerImage } = useOutletContext();
-  const [post, setPost] = useState(null);
-  const [comments, setComments] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [post, setPost] = useState(initialPost);
+  const [comments, setComments] = useState(initialPost?.comments || []);
+  const [loading, setLoading] = useState(!initialPost);
   const [error, setError] = useState(null);
   const [commentContent, setCommentContent] = useState('');
   const [guestName, setGuestName] = useState('');
@@ -24,8 +29,9 @@ const SinglePost = () => {
   const [openFaq, setOpenFaq] = useState(0);
 
   useEffect(() => {
+    if (initialPost) return;
     fetchPost();
-  }, [slug]);
+  }, [slug, initialPost]);
 
   // Update banner image when post is loaded (no title)
   useEffect(() => {
@@ -157,7 +163,8 @@ const SinglePost = () => {
         title={metaTitle}
         description={metaDescription}
         image={metaImage}
-        url={window.location.href}
+        url={typeof window !== 'undefined' ? window.location.href : ''}
+        type="article"
         noindex={post.noindex}
       />
 

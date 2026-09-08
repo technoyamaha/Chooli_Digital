@@ -1,6 +1,7 @@
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
+const fs = require('fs/promises');
 const authRoutes = require('./routes/authRoutes');
 const postRoutes = require('./routes/postRoutes');
 const pageRoutes = require('./routes/pageRoutes');
@@ -26,6 +27,9 @@ const contactPageRoutes = require("./routes/contactPageRoutes");
 // 09-03-2026
 const servicePageRoutes = require("./routes/subServicePageRoutes");
 const givingBackPageRoutes = require("./routes/givingBackPageRoutes");
+const seoRoutes = require("./routes/seoRoutes");
+const { findPublicPageMeta, injectSeoIntoHtml } = require("./utils/seo");
+const { loadSsrData } = require("./utils/ssrData");
 
 const { verifyToken } = require('./middleware/authMiddleware');
 const errorHandler = require('./middleware/errorHandler');
@@ -73,6 +77,8 @@ app.use("/api/services", servicePageRoutes);
 app.use("/api/contact-page", contactPageRoutes);
 app.use("/api/giving-back-page", givingBackPageRoutes);
 
+app.use('/', seoRoutes);
+
 
 // Health check route
 app.get('/api/health', (req, res) => {
@@ -86,6 +92,72 @@ app.get('/api/protected', verifyToken, (req, res) => {
     message: 'Access granted',
     user: req.user
   });
+});
+
+const clientDistPath = process.env.CLIENT_BUILD_PATH
+  ? path.resolve(process.env.CLIENT_BUILD_PATH)
+  : path.resolve(__dirname, '../client/dist');
+const liveRootPath = path.resolve(__dirname, '..');
+const clientIndexPath = path.join(clientDistPath, 'index.html');
+const ssrEntryPath = path.join(clientDistPath, 'server/entry-server.js');
+const liveRootIndexPath = path.join(liveRootPath, 'index.html');
+const liveRootSsrEntryPath = path.join(liveRootPath, 'server/entry-server.js');
+
+app.use(express.static(clientDistPath, { index: false }));
+['assets', 'css', 'fonts', 'images', 'js'].forEach((assetDir) => {
+  app.use(`/${assetDir}`, express.static(path.join(liveRootPath, assetDir), { index: false }));
+});
+
+app.get('*', async (req, res, next) => {
+  if (req.path.startsWith('/api/')) {
+    return next();
+  }
+
+  try {
+    let indexHtml;
+    try {
+      indexHtml = await fs.readFile(clientIndexPath, 'utf8');
+    } catch (error) {
+      if (error.code !== 'ENOENT') throw error;
+      indexHtml = await fs.readFile(liveRootIndexPath, 'utf8');
+    }
+    const meta = await findPublicPageMeta(req);
+    let appHtml = meta.snapshotHtml || '';
+    let initialData = {};
+    let ssrRendered = false;
+
+    try {
+      let activeSsrEntryPath = ssrEntryPath;
+      try {
+        await fs.access(activeSsrEntryPath);
+      } catch (error) {
+        if (error.code !== 'ENOENT') throw error;
+        activeSsrEntryPath = liveRootSsrEntryPath;
+        await fs.access(activeSsrEntryPath);
+      }
+      initialData = await loadSsrData(req.path);
+      const ssrModule = await import(`file://${activeSsrEntryPath}`);
+      appHtml = ssrModule.render({
+        url: req.originalUrl,
+        initialData,
+      });
+      ssrRendered = true;
+    } catch (error) {
+      if (error.code !== 'ENOENT') {
+        console.error('SSR render failed, using SEO snapshot fallback:', error);
+      }
+    }
+
+    res.type('html').send(injectSeoIntoHtml(indexHtml, {
+      ...meta,
+      snapshotHtml: appHtml,
+      initialData,
+      ssrRendered,
+    }));
+  } catch (error) {
+    if (error.code === 'ENOENT') return next();
+    next(error);
+  }
 });
 
 // 404 handler

@@ -35,4 +35,7 @@ export default defineConfig({
   define: {
     'global': 'globalThis',
   },
+  ssr: {
+    noExternal: true,
+  },
 })

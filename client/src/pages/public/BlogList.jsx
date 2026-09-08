@@ -5,19 +5,23 @@ import Loading from '../../components/common/Loading';
 import Alert from '../../components/common/Alert';
 import SEO from '../../components/common/SEO';
 import { getAssetPath } from '../../utils/assetPath';
+import { useInitialData } from '../../context/InitialDataContext';
 
 const BlogList = () => {
-  const [posts, setPosts] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const initialData = useInitialData();
+  const initialBlog = initialData.route?.type === 'blog' ? initialData.route : null;
+  const [posts, setPosts] = useState(initialBlog?.posts || []);
+  const [loading, setLoading] = useState(!initialBlog);
   const [loadingMore, setLoadingMore] = useState(false);
   const [error, setError] = useState(null);
-  const [currentPage, setCurrentPage] = useState(1);
-  const [hasMore, setHasMore] = useState(true);
+  const [currentPage, setCurrentPage] = useState(initialBlog?.currentPage || 1);
+  const [hasMore, setHasMore] = useState(initialBlog ? initialBlog.currentPage < initialBlog.totalPages : true);
   const postsPerPage = 9; // 3 posts per row, multiple rows
 
   useEffect(() => {
+    if (initialBlog) return;
     fetchPosts();
-  }, []);
+  }, [initialBlog]);
 
   const fetchPosts = async (page = 1) => {
     try {
@@ -102,7 +106,7 @@ const BlogList = () => {
       <SEO 
         title="Blog - Chooli Digital Marketing"
         description="Latest News & Marketing Tips"
-        url={window.location.href}
+        url={typeof window !== 'undefined' ? window.location.href : ''}
       />
 
       {error && (

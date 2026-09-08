@@ -13,6 +13,7 @@ import BlogSection from '../../components/home/BlogSection';
 import ClimbingSection from '../../components/home/ClimbingSection';
 import ContactForm from '../../components/home/ContactForm';
 import contactService from '../../services/contactService';
+import { useInitialData } from '../../context/InitialDataContext';
 
 import styles from './Home.module.css';
 
@@ -61,14 +62,17 @@ const HomeFaqSection = ({ faqItems }) => {
 }
 
 const Home = () => {
+  const initialData = useInitialData();
+  const initialHome = initialData.route?.type === 'home' ? initialData.route : null;
   const { settings, homepageData } = useOutletContext() || {};
-  const [posts, setPosts] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [posts, setPosts] = useState(initialHome?.posts || []);
+  const [loading, setLoading] = useState(!initialHome);
   const [error, setError] = useState(null);
 
   useEffect(() => {
+    if (initialHome) return;
     fetchPosts();
-  }, []);
+  }, [initialHome]);
 
   const fetchPosts = async () => {
     try {
@@ -226,7 +230,7 @@ const Home = () => {
       <SEO 
         title={siteTitle}
         description={siteDescription}
-        url={window.location.href}
+        url={typeof window !== 'undefined' ? window.location.href : ''}
       />
 
       {error && (
