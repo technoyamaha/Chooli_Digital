@@ -90,6 +90,33 @@ describe('SEO Component', () => {
     expect(ogUrl.getAttribute('content')).toBe(url);
   });
 
+  it('should add canonical link tag', () => {
+    const canonical = 'https://example.com/canonical-page';
+    render(<SEO canonical={canonical} />);
+
+    const canonicalLink = document.querySelector('link[rel="canonical"]');
+    expect(canonicalLink).toBeTruthy();
+    expect(canonicalLink.getAttribute('href')).toBe(canonical);
+  });
+
+  it('should canonicalize PPC alias routes', () => {
+    render(<SEO url="https://example.com/paid-ads?utm_source=test" />);
+
+    const canonicalLink = document.querySelector('link[rel="canonical"]');
+    expect(canonicalLink.getAttribute('href')).toBe('https://example.com/pay-per-click');
+    expect(document.querySelector('meta[property="og:url"]').getAttribute('content')).toBe(
+      'https://example.com/pay-per-click',
+    );
+  });
+
+  it('should allow a custom Open Graph type', () => {
+    render(<SEO title="Article" type="article" />);
+
+    const ogType = document.querySelector('meta[property="og:type"]');
+    expect(ogType).toBeTruthy();
+    expect(ogType.getAttribute('content')).toBe('article');
+  });
+
   it('should add Open Graph type tag', () => {
     render(<SEO title="Test" />);
     

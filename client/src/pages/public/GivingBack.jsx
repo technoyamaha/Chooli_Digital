@@ -4,13 +4,19 @@ import api from '../../services/api';
 import { getAssetPath } from '../../utils/assetPath';
 import Loading from '../../components/common/Loading';
 import SEO from '../../components/common/SEO';
+import { useInitialData } from '../../context/InitialDataContext';
 
 const GivingBack = () => {
+  const initialData = useInitialData();
+  const initialGivingBack = initialData.route?.type === 'giving-back' ? initialData.route : null;
   const { setBannerTitle } = useOutletContext();
-  const [pageData, setPageData] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [pageData, setPageData] = useState(initialGivingBack?.pageData || null);
+  const [loading, setLoading] = useState(!initialGivingBack);
 
-  useEffect(() => { fetchPageData(); }, []);
+  useEffect(() => {
+    if (initialGivingBack) return;
+    fetchPageData();
+  }, [initialGivingBack]);
 
   useEffect(() => {
     if (pageData) {

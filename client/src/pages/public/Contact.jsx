@@ -2,11 +2,14 @@ import { useState, useEffect } from 'react';
 import { useOutletContext } from 'react-router-dom';
 import api from '../../services/api';
 import Loading from '../../components/common/Loading';
+import { useInitialData } from '../../context/InitialDataContext';
 
 function Contact() {
+  const initialData = useInitialData();
+  const initialContact = initialData.route?.type === 'contact' ? initialData.route : null;
   const { setBannerTitle } = useOutletContext();
-  const [contactPageData, setContactPageData] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [contactPageData, setContactPageData] = useState(initialContact?.contactPageData || null);
+  const [loading, setLoading] = useState(!initialContact);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -16,8 +19,9 @@ function Contact() {
   const [submitMessage, setSubmitMessage] = useState('');
 
   useEffect(() => {
+    if (initialContact) return;
     fetchContactPageData();
-  }, []);
+  }, [initialContact]);
 
   const fetchContactPageData = async () => {
     try {

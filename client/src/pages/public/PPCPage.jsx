@@ -4,16 +4,20 @@ import api from '../../services/api';
 import { getAssetPath } from '../../utils/assetPath';
 import Loading from '../../components/common/Loading';
 import SEO from '../../components/common/SEO';
+import { useInitialData } from '../../context/InitialDataContext';
 
 const PPCPage = () => {
+  const initialData = useInitialData();
+  const initialPpc = initialData.route?.type === 'ppc' ? initialData.route : null;
   const { setBannerTitle } = useOutletContext();
-  const [pageData, setPageData] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [pageData, setPageData] = useState(initialPpc?.pageData || null);
+  const [loading, setLoading] = useState(!initialPpc);
   const [openFaq, setOpenFaq] = useState(0);
 
   useEffect(() => {
+    if (initialPpc) return;
     fetchPageData();
-  }, []);
+  }, [initialPpc]);
 
   useEffect(() => {
     if (pageData) {

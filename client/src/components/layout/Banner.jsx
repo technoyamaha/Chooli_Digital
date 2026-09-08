@@ -16,9 +16,14 @@ const Banner = ({
   
 
   
-  const [isMobile, setIsMobile] = useState(window.innerWidth <= 767);
+  // `window` is unavailable during server rendering. Start with the desktop
+  // layout and let the browser update this after hydration.
+  // Keep the first render identical on the server and browser so hydration
+  // can reuse the SSR markup. The browser-specific value is applied below.
+  const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
+    setIsMobile(window.innerWidth <= 767);
     const handleResize = () => {
       setIsMobile(window.innerWidth <= 650);
     };

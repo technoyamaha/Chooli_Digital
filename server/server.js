@@ -1,4 +1,8 @@
-require('dotenv').config();
+const path = require('path');
+
+// Resolve the environment file next to the backend entry point. cPanel may
+// start this application with a working directory different from `server/`.
+require('dotenv').config({ path: path.join(__dirname, '.env') });
 const app = require('./app');
 const { sequelize } = require('./models');
 

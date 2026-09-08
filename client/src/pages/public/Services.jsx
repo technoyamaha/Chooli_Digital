@@ -3,6 +3,7 @@ import { useOutletContext } from 'react-router-dom'
 import api from '../../services/api'
 import Loading from '../../components/common/Loading'
 import SEO from '../../components/common/SEO'
+import { useInitialData } from '../../context/InitialDataContext'
 
 // FAQ accordion for SEO page
 const SeoFaqSection = ({ faqItems }) => {
@@ -50,15 +51,18 @@ const SeoFaqSection = ({ faqItems }) => {
 }
 
 const Services = () => {
+  const initialData = useInitialData()
+  const initialServices = initialData.route?.type === 'services' ? initialData.route : null
   const { setBannerTitle } = useOutletContext() || {}
-  const [servicesData, setServicesData] = useState(null)
-  const [metaData, setMetaData] = useState({ meta_title: '', meta_description: '' })
-  const [loading, setLoading] = useState(true)
+  const [servicesData, setServicesData] = useState(initialServices?.servicesData || null)
+  const [metaData, setMetaData] = useState(initialServices?.metaData || { meta_title: '', meta_description: '' })
+  const [loading, setLoading] = useState(!initialServices)
   const [activeTab, setActiveTab] = useState('tab-content-1')
 
   useEffect(() => {
+    if (initialServices) return
     fetchServicesData()
-  }, [])
+  }, [initialServices])
 
   const fetchServicesData = async () => {
     try {
@@ -153,7 +157,7 @@ const subTitle = getFieldValue(subHeadingSection, 'sub_title');
       <SEO 
         title={metaData.meta_title}
         description={metaData.meta_description}
-        url={window.location.href}
+        url={typeof window !== 'undefined' ? window.location.href : ''}
       />
       
       {/* SEO Service Section */}

@@ -9,19 +9,25 @@ import {
   hasDisplayContent,
   parseFlexiblePageContent,
 } from '../../utils/flexiblePage';
+import { useInitialData } from '../../context/InitialDataContext';
 
 const SinglePage = () => {
+  const initialData = useInitialData();
   const { slug } = useParams();
+  const initialPage = initialData.route?.type === 'page' && initialData.route.page?.slug === slug
+    ? initialData.route.page
+    : null;
   const navigate = useNavigate();
   const { setBannerTitle } = useOutletContext();
-  const [page, setPage] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [page, setPage] = useState(initialPage);
+  const [loading, setLoading] = useState(!initialPage);
   const [error, setError] = useState(null);
   const [openFaq, setOpenFaq] = useState(0);
 
   useEffect(() => {
+    if (initialPage) return;
     fetchPage();
-  }, [slug]);
+  }, [slug, initialPage]);
 
   // Update banner title when page is loaded
   useEffect(() => {
@@ -70,7 +76,8 @@ const SinglePage = () => {
       const apiBaseUrl = import.meta.env.VITE_API_URL?.replace('/api', '') || 'http://localhost:5001';
       return `${apiBaseUrl}${imageUrl}`;
     }
-    return `${window.location.origin}${imageUrl.startsWith('/') ? '' : '/'}${imageUrl}`;
+    const origin = typeof window !== 'undefined' ? window.location.origin : '';
+    return `${origin}${imageUrl.startsWith('/') ? '' : '/'}${imageUrl}`;
   };
 
   if (loading) return <Loading />;
@@ -118,7 +125,7 @@ const SinglePage = () => {
         ogTitle={page.ogTitle || metaTitle}
         ogDescription={page.ogDescription || metaDescription}
         ogImage={ogImage}
-        url={window.location.href}
+        url={typeof window !== 'undefined' ? window.location.href : ''}
         noindex={page.noindex}
         schema={flexiblePageData?.schemaMarkup || ''}
       />
