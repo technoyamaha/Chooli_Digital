@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { BrowserRouter } from 'react-router-dom';
 import PageList from '../PageList';
 import pageService from '../../../services/pageService';
@@ -20,6 +21,7 @@ vi.mock('react-router-dom', async () => {
 describe('PageList', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    pageService.getAllPagesAdmin.mockResolvedValue({ pages: [], totalPages: 1 });
   });
 
   it('should render loading state initially', () => {
@@ -104,6 +106,25 @@ describe('PageList', () => {
 
     await waitFor(() => {
       expect(screen.getByText('Failed to fetch pages')).toBeInTheDocument();
+    });
+  });
+
+  it('filters pages marked noindex, nofollow', async () => {
+    const user = userEvent.setup();
+    pageService.getAllPages.mockResolvedValue({ pages: [] });
+
+    render(
+      <BrowserRouter>
+        <PageList />
+      </BrowserRouter>
+    );
+
+    await user.selectOptions(screen.getByLabelText('Indexing:'), 'true');
+
+    await waitFor(() => {
+      expect(pageService.getAllPagesAdmin).toHaveBeenLastCalledWith(
+        expect.objectContaining({ noindex: 'true' }),
+      );
     });
   });
 });
