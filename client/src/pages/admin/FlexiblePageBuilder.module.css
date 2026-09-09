@@ -82,6 +82,34 @@
   transform: translateY(-1px);
 }
 
+button.savePageBtn {
+    color: rgba(0, 122, 85, 1);
+    background: rgba(236, 253, 245, 1);
+    border: 1px solid rgb(0 122 85 / 60%);
+}
+button.backPageBtn, button.savePageBtn  {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .55rem 1rem;
+    border-radius: 6px;
+    font-size: .9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .15s ease;
+}
+button.backPageBtn {
+    color: #fff;
+    border: 1px solid #f07027;
+    background: #f07027;
+}
+button.backPageBtn:hover {
+    color: #f07027;
+}
+button.backPageBtn:hover, button.savePageBtn:hover {
+    transform: translateY(-1px);
+}
+
 .addSectionPrimaryBtn {
   display: inline-flex;
   align-items: center;

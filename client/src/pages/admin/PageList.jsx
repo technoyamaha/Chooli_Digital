@@ -23,6 +23,7 @@ const PageList = () => {
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [statusFilter, setStatusFilter] = useState("all");
+  const [indexingFilter, setIndexingFilter] = useState("all");
   const [searchTerm, setSearchTerm] = useState("");
   const [deleteModal, setDeleteModal] = useState({
     isOpen: false,
@@ -46,7 +47,7 @@ const PageList = () => {
   useEffect(() => {
     const timer = setTimeout(fetchPages, 250);
     return () => clearTimeout(timer);
-  }, [currentPage, statusFilter, searchTerm]);
+  }, [currentPage, statusFilter, indexingFilter, searchTerm]);
 
   useEffect(() => {
     fetchPageOptions();
@@ -73,6 +74,9 @@ const PageList = () => {
 
       if (statusFilter !== "all") {
         params.status = statusFilter;
+      }
+      if (indexingFilter !== "all") {
+        params.noindex = indexingFilter;
       }
       if (searchTerm.trim()) {
         params.search = searchTerm.trim();
@@ -522,6 +526,22 @@ const PageList = () => {
             <option value="all">All</option>
             <option value="draft">Draft</option>
             <option value="published">Published</option>
+          </select>
+        </div>
+        <div className={styles.filterGroup}>
+          <label htmlFor="indexing">Indexing:</label>
+          <select
+            id="indexing"
+            value={indexingFilter}
+            onChange={(e) => {
+              setIndexingFilter(e.target.value);
+              setCurrentPage(1);
+            }}
+            className={styles.filterSelect}
+          >
+            <option value="all">All</option>
+            <option value="true">Noindex, nofollow</option>
+            <option value="false">Index, follow</option>
           </select>
         </div>
       </div>

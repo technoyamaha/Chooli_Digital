@@ -763,6 +763,7 @@ const getAllPagesAdmin = async (req, res, next) => {
       pageType,
       slug,
       search,
+      noindex,
     } = req.query;
 
     const parsedPage = parseInt(page, 10) || 1;
@@ -774,6 +775,8 @@ const getAllPagesAdmin = async (req, res, next) => {
     if (template) where.template = template;
     if (pageType) where.pageType = pageType;
     if (slug) where.slug = slug;
+    if (noindex === "true") where.noindex = true;
+    if (noindex === "false") where.noindex = false;
     if (search?.trim()) {
       const searchTerm = `%${search.trim()}%`;
       where[Op.or] = [
@@ -802,6 +805,7 @@ const getAllPagesAdmin = async (req, res, next) => {
         "ogImage",
         "primaryKeyword",
         "secondaryKeywords",
+        "noindex",
         "createdAt",
         "updatedAt",
       ],

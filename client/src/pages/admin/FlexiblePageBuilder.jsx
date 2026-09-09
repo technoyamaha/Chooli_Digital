@@ -712,10 +712,11 @@ const FlexiblePageBuilder = () => {
             </svg>
             Live Page Preview
           </button>
-          <Button variant="secondary" onClick={() => navigate('/admin/pages')}>
+          
+          <Button  className={styles.backPageBtn} variant="secondary" onClick={() => navigate('/admin/pages')}>
             Back to Pages
           </Button>
-          <Button onClick={handleSave} disabled={saving}>
+          <Button className={styles.savePageBtn} onClick={handleSave} disabled={saving}>
             {saveButtonText}
           </Button>
         </div>
@@ -937,7 +938,7 @@ const FlexiblePageBuilder = () => {
               <strong>v{layoutData.version || FLEXIBLE_PAGE_VERSION}</strong>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem', marginTop: '1rem' }}>
-              <Button onClick={handleSave} disabled={saving} className={styles.fullWidthButton}>
+              <Button onClick={handleSave} disabled={saving} className={styles.savePageBtn}>
                 {saveButtonText}
               </Button>
               <button
@@ -1221,7 +1222,7 @@ const FlexiblePageBuilder = () => {
             >
               + Add Section
             </button>
-            <Button onClick={handleSave} disabled={saving}>
+            <Button className={styles.savePageBtn} onClick={handleSave} disabled={saving}>
               {saveButtonText}
             </Button>
           </div>

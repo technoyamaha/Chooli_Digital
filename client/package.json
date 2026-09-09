@@ -8,6 +8,7 @@
     "build": "vite build",
     "build:ssr": "vite build && vite build --ssr src/entry-server.jsx --outDir dist/server",
     "build:ssr:local": "vite build --mode development && vite build --ssr src/entry-server.jsx --outDir dist/server --mode development",
+    "build:ssr:live": "npm run build:ssr && node scripts/publish-dist.cjs",
     "preview": "vite preview",
     "test": "vitest",
     "test:ui": "vitest --ui",
