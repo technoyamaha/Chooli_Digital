@@ -28,6 +28,25 @@ const toJson = (value) => {
   return value;
 };
 
+const normalizeFaqs = (faq) => {
+  let parsedFaq = faq;
+
+  while (typeof parsedFaq === "string") {
+    try {
+      parsedFaq = JSON.parse(parsedFaq);
+    } catch {
+      return [];
+    }
+  }
+
+  if (Array.isArray(parsedFaq)) return parsedFaq;
+  if (!parsedFaq || typeof parsedFaq !== "object") return [];
+  if (Array.isArray(parsedFaq.faqs)) return parsedFaq.faqs;
+  if (Array.isArray(parsedFaq.items)) return parsedFaq.items;
+  if (parsedFaq.question || parsedFaq.answer) return [parsedFaq];
+  return [];
+};
+
 const normalizePath = (path = "/") => {
   const pathname = path.split("?")[0].split("#")[0] || "/";
   if (pathname.length > 1) return pathname.replace(/\/+$/, "");
@@ -76,8 +95,8 @@ const loadLayoutData = async () => {
   };
 };
 
-const loadPost = (slug) =>
-  Post.findOne({
+const loadPost = async (slug) => {
+  const post = await Post.findOne({
     where: { slug, status: "published" },
     include: [
       { model: User, as: "author", attributes: ["id", "name", "email"] },
@@ -92,6 +111,11 @@ const loadPost = (slug) =>
       },
     ],
   });
+
+  if (!post) return null;
+  const postData = toJson(post);
+  return { ...postData, faq: normalizeFaqs(postData.faq) };
+};
 
 const loadPage = (slug) =>
   Page.findOne({
