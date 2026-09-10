@@ -7,12 +7,15 @@ import Alert from '../../components/common/Alert';
 import SEO from '../../components/common/SEO';
 import { useInitialData } from '../../context/InitialDataContext';
 
-const SinglePost = () => {
+const SinglePost = ({ initialPost: resolvedPost = null }) => {
   const initialData = useInitialData();
   const { slug } = useParams();
-  const initialPost = initialData.route?.type === 'post' && initialData.route.post?.slug === slug
+  const ssrPost = initialData.route?.type === 'post' && initialData.route.post?.slug === slug
     ? initialData.route.post
     : null;
+  // Root-level blog URLs are loaded by SlugRouter with the post endpoint.
+  // The explicit /post/:slug route continues to use SSR data or fetch below.
+  const initialPost = resolvedPost?.slug === slug ? resolvedPost : ssrPost;
   const navigate = useNavigate();
   const { user } = useAuth();
   const { setBannerTitle, setBannerImage } = useOutletContext();
