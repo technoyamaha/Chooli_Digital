@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useId, useRef, useState } from 'react';
 
 import { Link } from 'react-router-dom';
 import {
@@ -400,6 +400,10 @@ const TextMediaMetrics = ({ metrics }) => {
 
 const CardsSection = ({ section }) => {
   const cards = (section.cards || []).filter(hasCardContent);
+  const cardsGridRef = useRef(null);
+  const cardsGridId = useId();
+  const [collapsedCardCount, setCollapsedCardCount] = useState(null);
+  const [showAllCards, setShowAllCards] = useState(false);
   const heading = renderSectionHeading(section, { className: 'heading-container-sm' });
   const cardLayout = getCardLayout(section);
   const cardColumns = getCardColumns(section);
@@ -412,6 +416,48 @@ const CardsSection = ({ section }) => {
     serviceScopeCta.text,
     serviceScopeCta.buttonText,
   ].some(hasPlainText);
+
+  useEffect(() => {
+    let animationFrame;
+    const scheduleFrame = window.requestAnimationFrame || ((callback) => window.setTimeout(callback, 0));
+    const cancelFrame = window.cancelAnimationFrame || window.clearTimeout;
+
+    const measureRows = () => {
+      const cardElements = Array.from(cardsGridRef.current?.children || []).filter(
+        (element) => element.classList.contains('flexible-card'),
+      );
+      const rowOffsets = [];
+      let cardsInFirstTwoRows = cardElements.length;
+
+      cardElements.forEach((card, index) => {
+        if (!rowOffsets.some((offset) => Math.abs(offset - card.offsetTop) < 2)) {
+          rowOffsets.push(card.offsetTop);
+          if (rowOffsets.length === 3) cardsInFirstTwoRows = index;
+        }
+      });
+
+      setCollapsedCardCount(
+        rowOffsets.length > 2 ? cardsInFirstTwoRows : null,
+      );
+    };
+
+    const queueMeasurement = () => {
+      // Show every card briefly in the layout before measuring a resized grid.
+      setCollapsedCardCount(null);
+      cancelFrame(animationFrame);
+      animationFrame = scheduleFrame(measureRows);
+    };
+
+    queueMeasurement();
+    window.addEventListener('resize', queueMeasurement);
+
+    return () => {
+      window.removeEventListener('resize', queueMeasurement);
+      cancelFrame(animationFrame);
+    };
+  }, [cards.length, cardColumns, cardLayout]);
+
+  const hasHiddenCards = !showAllCards && collapsedCardCount !== null;
 
   if (!heading && !cards.length && !hasBottomContent && !hasServiceScopeCta) return null;
 
@@ -426,6 +472,8 @@ const CardsSection = ({ section }) => {
     >
       {cards.length > 0 && (
         <div
+          id={cardsGridId}
+          ref={cardsGridRef}
           className={classNames(
             'why-choose-ppc-box-wrapper flexible-card-grid',
             `flexible-card-layout-${cardLayout}`,
@@ -437,6 +485,7 @@ const CardsSection = ({ section }) => {
           {cards.map((card, index) => (
             <Fragment key={card.id || index}>
               <div
+                hidden={hasHiddenCards && index >= collapsedCardCount}
                 className={classNames(
                   'why-choose-ppc-box white-box flexible-card',
                   sanitizeClassNames(card.customClass),
@@ -563,6 +612,19 @@ const CardsSection = ({ section }) => {
           ))}
         </div>
 
+      )}
+      {collapsedCardCount !== null && (
+        <div className={styles.cardsToggle}>
+          <button
+            type="button"
+            className={styles.cardsToggleButton}
+            onClick={() => setShowAllCards((current) => !current)}
+            aria-expanded={showAllCards}
+            aria-controls={cardsGridId}
+          >
+            {showAllCards ? 'View Less' : 'View All Services'}
+          </button>
+        </div>
       )}
       {hasServiceScopeCta && (
         <div className="flexible-service-scope-cta">
@@ -872,14 +934,14 @@ const SubscriptionPlansSection = ({ section }) => {
 
               {hasPlainText(plan.idealFor) && (
                 <div className="flexible-subscription-plan-ideal">
-                  <strong>Ideal For:</strong>
+                  <strong>{plan.idealForLabel || 'Ideal For:'}</strong>
                   <p>{plan.idealFor}</p>
                 </div>
               )}
 
               {plan.deliverables?.some(hasPlainText) && (
                 <div className="flexible-subscription-plan-capabilities">
-                  <h4>Included Support:</h4>
+                  <h4>{plan.includedSupportTitle || 'Included Support:'}</h4>
                   <ul>
                     {plan.deliverables.filter(hasPlainText).map((capability, capabilityIndex) => (
                       <li key={`${plan.id || index}-capability-${capabilityIndex}`}>
@@ -888,6 +950,15 @@ const SubscriptionPlansSection = ({ section }) => {
                       </li>
                     ))}
                   </ul>
+                </div>
+              )}
+
+              {hasRichText(plan.planAdditionalContent) && (
+                <div className="flexible-subscription-plan-additional">
+                  {renderRichText(
+                    plan.planAdditionalContent,
+                    'flexible-subscription-plan-additional-content',
+                  )}
                 </div>
               )}
 

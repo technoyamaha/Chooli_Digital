@@ -4537,7 +4537,7 @@ span.flexible-testimonial-initials { font-size: 14px; font-weight: 600; color: #
 
 .flexible-subscription-plan-ideal p { color: rgba(89, 88, 93, 0.9); font-size: 15px; line-height: 18px; }
 
-.flexible-subscription-plan-capabilities { padding: 20px 0 32px; flex: 1; }
+.flexible-subscription-plan-capabilities { padding: 20px 0; flex: 1; }
 
 .flexible-subscription-plan-capabilities h4 { margin: 0 0 12px; color: rgba(0, 0, 0, 1); font-family: 'Golos Text'; font-size: 16px; font-weight: 600; line-height: 28px; }
 
@@ -4908,7 +4908,23 @@ span.flexible-testimonial-initials { font-size: 14px; font-weight: 600; color: #
 
 .ds-actions-sec__media:hover img { transform: translateY(-4px); }
 
-
+.flexible-subscription-plan-description-bottom {
+    padding-bottom: 25px;
+}
+.flexible-subscription-plan-additional b span {
+    margin: 0 0 5px;
+    color: rgba(0, 0, 0, 1);
+    font-family: 'Golos Text';
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 28px;
+    display: block;
+}
+span.bottom-para-text {
+    color: rgba(89, 88, 93, 0.9);
+    font-size: 15px;
+    line-height: 18px;
+}
 
 
 /*==================----------------Resposnive-start-here---------------------=====================*/

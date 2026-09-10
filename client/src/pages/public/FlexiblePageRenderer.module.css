@@ -233,6 +233,36 @@
     object-fit: cover;
 }
 
+.cardsToggle {
+  display: flex;
+  justify-content: center;
+  margin-top: 32px;
+}
+
+.cardsToggleButton {
+  border: 1px solid #f07027;
+  border-radius: 999px;
+  background: #f07027;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  padding: 13px 26px;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.cardsToggleButton:hover,
+.cardsToggleButton:focus-visible {
+  border-color: #17376a;
+  background: #17376a;
+  color: #fff;
+}
+
+.cardsToggleButton:focus-visible {
+  outline: 3px solid rgba(240, 112, 39, 0.3);
+  outline-offset: 3px;
+}
+
 .statisticsLayout {
     display: grid;
     gap: 16px;

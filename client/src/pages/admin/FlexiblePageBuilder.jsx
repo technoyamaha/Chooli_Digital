@@ -2635,7 +2635,7 @@ const SubscriptionPlansEditor = ({
           />
         </div>
         <div className={styles.field}>
-          <label>Ideal For</label>
+          <label>Ideal For Text</label>
           <textarea
             value={item.idealFor || ''}
             onChange={(event) =>
@@ -2644,7 +2644,31 @@ const SubscriptionPlansEditor = ({
           />
         </div>
         <div className={styles.field}>
-          <label>Included Capabilities (one per line)</label>
+          <label>Ideal For Heading</label>
+          <input
+            value={item.idealForLabel || ''}
+            onChange={(event) =>
+              onUpdateItem(sectionIndex, 'cards', itemIndex, {
+                idealForLabel: event.target.value,
+              })
+            }
+            placeholder="Ideal For:"
+          />
+        </div>
+        <div className={styles.field}>
+          <label>Included Support Heading</label>
+          <input
+            value={item.includedSupportTitle || ''}
+            onChange={(event) =>
+              onUpdateItem(sectionIndex, 'cards', itemIndex, {
+                includedSupportTitle: event.target.value,
+              })
+            }
+            placeholder="Included Support:"
+          />
+        </div>
+        <div className={styles.field}>
+          <label>Included Support Items (one per line)</label>
           <textarea
             value={(item.deliverables || []).join('\n')}
             onChange={(event) =>
@@ -2656,6 +2680,21 @@ const SubscriptionPlansEditor = ({
               })
             }
           />
+        </div>
+        <div className={styles.field}>
+          <label>Additional Highlight Box (after Included Support)</label>
+          <FlexibleHtmlEditor
+            value={item.planAdditionalContent || ''}
+            onChange={(value) =>
+              onUpdateItem(sectionIndex, 'cards', itemIndex, {
+                planAdditionalContent: value,
+              })
+            }
+            minHeight={140}
+          />
+          <small className={styles.hint}>
+            This appears in a highlighted box below the Included Support list.
+          </small>
         </div>
         <div className={styles.grid}>
           <div className={styles.field}>
