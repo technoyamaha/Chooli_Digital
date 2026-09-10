@@ -22,6 +22,32 @@ const PublicLayout = () => {
   const [layoutReady, setLayoutReady] = useState(Boolean(initialData.layout));
   const location = useLocation();
 
+  // Links added through the CMS can contain target="_blank". Keep links to
+  // this site in the current tab while leaving genuinely external links alone.
+  useEffect(() => {
+    const keepInternalLinksInCurrentTab = (event) => {
+      const link = event.target.closest("a[href]");
+      if (!link || link.target.toLowerCase() !== "_blank") return;
+
+      let url;
+      try {
+        url = new URL(link.href, window.location.href);
+      } catch {
+        return;
+      }
+
+      const currentHost = window.location.hostname.replace(/^www\./, "");
+      const linkHost = url.hostname.replace(/^www\./, "");
+      if (linkHost !== currentHost) return;
+
+      event.preventDefault();
+      window.location.assign(`${url.pathname}${url.search}${url.hash}`);
+    };
+
+    document.addEventListener("click", keepInternalLinksInCurrentTab);
+    return () => document.removeEventListener("click", keepInternalLinksInCurrentTab);
+  }, []);
+
   useEffect(() => {
     if (initialData.layout) return;
     Promise.all([
