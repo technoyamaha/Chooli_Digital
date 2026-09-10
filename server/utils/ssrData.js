@@ -17,8 +17,6 @@ const {
   Setting,
   SocialLink,
   Tag,
-  WebDevelopmentPageSection,
-  WebDevelopmentPageSectionField,
   User,
   Comment,
 } = require("../models");
@@ -229,8 +227,30 @@ const loadRouteData = async (path) => {
   }
 
   if (pathname === "/web-dev") {
-    const apiData = await loadSections(WebDevelopmentPageSection, WebDevelopmentPageSectionField).catch(() => []);
-    return { type: "web-dev", apiData: toJson(apiData) || [], metaData: {} };
+    // The public Web Development page is stored with the other sub-service
+    // pages under the `web-development` slug. Keep SSR in sync with the API
+    // endpoint used by ServiceDetail so navigation does not hydrate with an
+    // empty, legacy payload.
+    const [apiData, page] = await Promise.all([
+      loadSections(SubServicePageSection, SubServicePageSectionField, {
+        page_slug: "web-development",
+        is_active: true,
+      }).catch(() => []),
+      Page.findOne({
+        where: { slug: "web-development" },
+        attributes: ["metaTitle", "metaDescription"],
+        raw: true,
+      }).catch(() => null),
+    ]);
+
+    return {
+      type: "web-dev",
+      apiData: toJson(apiData) || [],
+      metaData: {
+        meta_title: page?.metaTitle || "",
+        meta_description: page?.metaDescription || "",
+      },
+    };
   }
 
   if (slug && !pathname.startsWith("/admin")) {
