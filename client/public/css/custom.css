@@ -4925,6 +4925,12 @@ span.bottom-para-text {
     font-size: 15px;
     line-height: 18px;
 }
+section.main-blog-details-section p a, section.main-blog-details-section li a {
+    color: #f07027;
+}
+article.flexible-comparison-column.is-negative footer.flexible-comparison-column-footer strong {
+    color: rgba(236, 0, 63, 1);
+}
 
 
 /*==================----------------Resposnive-start-here---------------------=====================*/
