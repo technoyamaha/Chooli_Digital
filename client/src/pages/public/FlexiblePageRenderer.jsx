@@ -244,14 +244,13 @@ const HeroAction = ({ text, url, secondary = false }) => {
 };
 
 const HeroSection = ({ section, heroDefaults, heroViewport }) => {
-  // Desktop image: page-level hero image → inner-pages banner from Settings → homepage banner → static fallback
+  // Desktop and default mobile image: page-level hero image → inner-pages banner from Settings → homepage banner → static fallback
   const desktopImage = getImageUrl(
     section.heroBackgroundImage || heroDefaults?.innerPagesBanner || heroDefaults?.bannerImage || '/images/main-banner.png',
   ) || '';
 
-  // Mobile image: page-level mobile hero image → mobile banner from Settings (only if explicitly set)
-  const rawMobileSource = section.heroMobileBackgroundImage || heroDefaults?.mobileInnerBanner || '';
-  const mobileImage = rawMobileSource ? getImageUrl(rawMobileSource) : '';
+  // Page-level mobile override (only if explicitly uploaded in flexible page)
+  const mobileImage = getImageUrl(section.heroMobileBackgroundImage) || '';
 
   // For admin preview viewport switching; on the public site heroViewport is undefined
   const previewImage = heroViewport === 'mobile' ? (mobileImage || desktopImage) : desktopImage;

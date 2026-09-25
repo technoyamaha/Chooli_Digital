@@ -88,20 +88,20 @@ describe('FlexiblePageRenderer hero', () => {
     );
 
     expect(container.querySelector('picture img')).toHaveAttribute('src', 'http://localhost:5001/uploads/default-hero.jpg');
-    expect(container.querySelector('picture source')).toHaveAttribute('srcset', 'http://localhost:5001/uploads/default-mobile.jpg');
-    expect(container.querySelector('picture source')).toHaveAttribute('media', '(max-width: 767px)');
+    expect(container.querySelector('picture source')).toBeNull();
 
     rerender(
       <MemoryRouter>
         <FlexiblePageRenderer
-          data={createFlexiblePageData({ sections: [{ ...section, heroBackgroundImage: '/uploads/page-hero.jpg' }] })}
+          data={createFlexiblePageData({ sections: [{ ...section, heroBackgroundImage: '/uploads/page-hero.jpg', heroMobileBackgroundImage: '/uploads/page-mobile.jpg' }] })}
           heroDefaults={heroDefaults}
         />
       </MemoryRouter>,
     );
 
     expect(container.querySelector('picture img')).toHaveAttribute('src', 'http://localhost:5001/uploads/page-hero.jpg');
-    expect(container.querySelector('picture source')).toHaveAttribute('srcset', 'http://localhost:5001/uploads/default-mobile.jpg');
+    expect(container.querySelector('picture source')).toHaveAttribute('srcset', 'http://localhost:5001/uploads/page-mobile.jpg');
+    expect(container.querySelector('picture source')).toHaveAttribute('media', '(max-width: 767px)');
 
     rerender(
       <MemoryRouter>
@@ -113,10 +113,14 @@ describe('FlexiblePageRenderer hero', () => {
 
     rerender(
       <MemoryRouter>
-        <FlexiblePageRenderer data={createFlexiblePageData({ sections: [section] })} heroDefaults={heroDefaults} heroViewport="mobile" />
+        <FlexiblePageRenderer
+          data={createFlexiblePageData({ sections: [{ ...section, heroMobileBackgroundImage: '/uploads/page-mobile.jpg' }] })}
+          heroDefaults={heroDefaults}
+          heroViewport="mobile"
+        />
       </MemoryRouter>,
     );
-    expect(container.querySelector('picture img')).toHaveAttribute('src', 'http://localhost:5001/uploads/default-mobile.jpg');
+    expect(container.querySelector('picture img')).toHaveAttribute('src', 'http://localhost:5001/uploads/page-mobile.jpg');
     expect(container.querySelector('picture source')).toBeNull();
   });
 
