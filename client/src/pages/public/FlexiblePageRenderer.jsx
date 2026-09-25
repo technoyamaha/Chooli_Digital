@@ -243,14 +243,18 @@ const HeroAction = ({ text, url, secondary = false }) => {
     : <Link className={className} to={url}>{content}</Link>;
 };
 
-const HeroSection = ({ section, heroDefaults }) => {
-  const hasCustomBackground = Boolean(getImageUrl(section.heroBackgroundImage));
+const HeroSection = ({ section, heroDefaults, heroViewport }) => {
+  // Desktop image: page-level hero image → inner-pages banner from Settings → homepage banner → static fallback
   const desktopImage = getImageUrl(
     section.heroBackgroundImage || heroDefaults?.innerPagesBanner || heroDefaults?.bannerImage || '/images/main-banner.png',
-  );
-  const mobileImage = getImageUrl(
-    section.heroMobileBackgroundImage || (!hasCustomBackground ? heroDefaults?.mobileInnerBanner : ''),
-  );
+  ) || '';
+
+  // Mobile image: page-level mobile hero image → mobile banner from Settings (only if explicitly set)
+  const rawMobileSource = section.heroMobileBackgroundImage || heroDefaults?.mobileInnerBanner || '';
+  const mobileImage = rawMobileSource ? getImageUrl(rawMobileSource) : '';
+
+  // For admin preview viewport switching; on the public site heroViewport is undefined
+  const previewImage = heroViewport === 'mobile' ? (mobileImage || desktopImage) : desktopImage;
   const logo = getImageUrl(section.heroLogo);
   const trustPoints = Array.isArray(section.heroTrustPoints)
     ? section.heroTrustPoints.filter(hasPlainText)
@@ -260,8 +264,8 @@ const HeroSection = ({ section, heroDefaults }) => {
     <section className={classNames(styles.hero, sanitizeClassNames(section.customClass))}>
       {desktopImage && (
         <picture className={styles.heroBackground}>
-          {mobileImage && <source media="(max-width: 640px)" srcSet={mobileImage} />}
-          <img src={desktopImage} alt="" fetchpriority="high" />
+          {!heroViewport && mobileImage && <source media="(max-width: 767px)" srcSet={mobileImage} />}
+          <img src={previewImage} alt="" fetchpriority="high" />
         </picture>
       )}
       <div className={styles.heroOverlay} />
@@ -1799,10 +1803,10 @@ const NumberedStepsSection = ({ section }) => {
   );
 };
 
-const renderSection = (section, childPages, heroDefaults) => {
+const renderSection = (section, childPages, heroDefaults, heroViewport) => {
   switch (section.type) {
     case 'hero':
-      return <HeroSection section={section} heroDefaults={heroDefaults} />;
+      return <HeroSection section={section} heroDefaults={heroDefaults} heroViewport={heroViewport} />;
     case 'raw_html':
       return <RawHtmlSection section={section} />;
     case 'carousel':
@@ -1842,10 +1846,10 @@ const renderSection = (section, childPages, heroDefaults) => {
 
 
 
-const FlexiblePageRenderer = ({ data, childPages = [], heroDefaults = {} }) => (
+const FlexiblePageRenderer = ({ data, childPages = [], heroDefaults = {}, heroViewport }) => (
   <div className={classNames('flexible-page', sanitizeClassNames(data?.pageClass))}>
     {(data?.sections || []).map((section) => {
-      const renderedSection = renderSection(section, childPages, heroDefaults);
+      const renderedSection = renderSection(section, childPages, heroDefaults, heroViewport);
       return renderedSection ? (
         <div className="flexible-section-wrap" key={section.id}>
           {renderedSection}

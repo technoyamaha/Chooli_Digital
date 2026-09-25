@@ -42,10 +42,6 @@
 .heroContainer {
     position: relative;
     z-index: 1;
-    display: grid;
-    grid-template-columns: 175px minmax(0, 1fr);
-    gap: 24px;
-    align-items: start;
     padding-top: 165px;
     padding-bottom: 95px;
 }
@@ -59,6 +55,7 @@
 
 .heroContent {
     max-width: 850px;
+    margin: 0 auto;
 }
 
 .heroTitle {
@@ -66,7 +63,7 @@
     color: #102d51;
     font-size: clamp(35px, 4.1vw, 54px);
     line-height: 1.06;
-    font-weight: 800;
+    font-weight: 600;
     letter-spacing: -.025em;
     text-transform: none;
 }
@@ -108,7 +105,7 @@
     color: #fff;
     font-size: 18px;
     line-height: 1.2;
-    font-weight: 700;
+    font-weight: 500;
     text-decoration: none;
     box-shadow: 0 5px 14px rgba(255, 103, 27, .2);
     transition: transform .2s ease, box-shadow .2s ease;
@@ -124,6 +121,7 @@
 .heroButton span {
     font-size: 23px;
     line-height: 1;
+    font-weight: 400;
 }
 
 .heroButtonSecondary {

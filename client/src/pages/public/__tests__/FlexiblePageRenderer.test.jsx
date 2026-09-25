@@ -89,6 +89,7 @@ describe('FlexiblePageRenderer hero', () => {
 
     expect(container.querySelector('picture img')).toHaveAttribute('src', 'http://localhost:5001/uploads/default-hero.jpg');
     expect(container.querySelector('picture source')).toHaveAttribute('srcset', 'http://localhost:5001/uploads/default-mobile.jpg');
+    expect(container.querySelector('picture source')).toHaveAttribute('media', '(max-width: 767px)');
 
     rerender(
       <MemoryRouter>
@@ -100,6 +101,22 @@ describe('FlexiblePageRenderer hero', () => {
     );
 
     expect(container.querySelector('picture img')).toHaveAttribute('src', 'http://localhost:5001/uploads/page-hero.jpg');
+    expect(container.querySelector('picture source')).toHaveAttribute('srcset', 'http://localhost:5001/uploads/default-mobile.jpg');
+
+    rerender(
+      <MemoryRouter>
+        <FlexiblePageRenderer data={createFlexiblePageData({ sections: [section] })} heroDefaults={heroDefaults} heroViewport="desktop" />
+      </MemoryRouter>,
+    );
+    expect(container.querySelector('picture img')).toHaveAttribute('src', 'http://localhost:5001/uploads/default-hero.jpg');
+    expect(container.querySelector('picture source')).toBeNull();
+
+    rerender(
+      <MemoryRouter>
+        <FlexiblePageRenderer data={createFlexiblePageData({ sections: [section] })} heroDefaults={heroDefaults} heroViewport="mobile" />
+      </MemoryRouter>,
+    );
+    expect(container.querySelector('picture img')).toHaveAttribute('src', 'http://localhost:5001/uploads/default-mobile.jpg');
     expect(container.querySelector('picture source')).toBeNull();
   });
 
