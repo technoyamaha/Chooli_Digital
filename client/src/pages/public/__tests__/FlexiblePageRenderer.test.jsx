@@ -87,9 +87,7 @@ describe('FlexiblePageRenderer hero', () => {
       </MemoryRouter>,
     );
 
-    expect(container.querySelector('picture img')).toHaveAttribute('src', 'http://localhost:5001/uploads/default-hero.jpg');
-    expect(container.querySelector('picture source')).toHaveAttribute('srcset', 'http://localhost:5001/uploads/default-mobile.jpg');
-    expect(container.querySelector('picture source')).toHaveAttribute('media', '(max-width: 767px)');
+    expect(container.querySelector('img')).toHaveAttribute('src', 'http://localhost:5001/uploads/default-hero.jpg');
 
     rerender(
       <MemoryRouter>
@@ -100,25 +98,7 @@ describe('FlexiblePageRenderer hero', () => {
       </MemoryRouter>,
     );
 
-    expect(container.querySelector('picture img')).toHaveAttribute('src', 'http://localhost:5001/uploads/page-hero.jpg');
-    expect(container.querySelector('picture source')).toHaveAttribute('srcset', 'http://localhost:5001/uploads/page-mobile.jpg');
-    expect(container.querySelector('picture source')).toHaveAttribute('media', '(max-width: 767px)');
-
-    rerender(
-      <MemoryRouter>
-        <FlexiblePageRenderer data={createFlexiblePageData({ sections: [section] })} heroDefaults={heroDefaults} heroViewport="desktop" />
-      </MemoryRouter>,
-    );
-    expect(container.querySelector('picture img')).toHaveAttribute('src', 'http://localhost:5001/uploads/default-hero.jpg');
-    expect(container.querySelector('picture source')).toBeNull();
-
-    rerender(
-      <MemoryRouter>
-        <FlexiblePageRenderer data={createFlexiblePageData({ sections: [section] })} heroDefaults={heroDefaults} heroViewport="mobile" />
-      </MemoryRouter>,
-    );
-    expect(container.querySelector('picture img')).toHaveAttribute('src', 'http://localhost:5001/uploads/default-mobile.jpg');
-    expect(container.querySelector('picture source')).toBeNull();
+    expect(container.querySelector('img')).toHaveAttribute('src', 'http://localhost:5001/uploads/page-hero.jpg');
   });
 
   test('renders the two editable actions and optional trust points', () => {

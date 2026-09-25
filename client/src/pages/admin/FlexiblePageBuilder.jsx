@@ -2045,7 +2045,6 @@ const SectionEditor = ({
         <FlexiblePageRenderer
           data={{ pageClass: pageClass || '', sections: [section] }}
           heroDefaults={heroDefaults}
-          heroViewport="desktop"
           childPages={parentPages}
         />
       </div>
