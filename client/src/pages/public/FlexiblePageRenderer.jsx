@@ -234,6 +234,68 @@ const SectionShell = ({ section, children, baseClass = '' }) => {
   );
 };
 
+const HeroAction = ({ text, url, secondary = false }) => {
+  if (!hasPlainText(text) || !hasPlainText(url)) return null;
+  const className = classNames(styles.heroButton, secondary && styles.heroButtonSecondary);
+  const content = <>{text}<span aria-hidden="true">→</span></>;
+  return /^(https?:)?\/\//i.test(url)
+    ? <a className={className} href={url}>{content}</a>
+    : <Link className={className} to={url}>{content}</Link>;
+};
+
+const HeroSection = ({ section, heroDefaults }) => {
+  const hasCustomBackground = Boolean(getImageUrl(section.heroBackgroundImage));
+  const desktopImage = getImageUrl(
+    section.heroBackgroundImage || heroDefaults?.innerPagesBanner || heroDefaults?.bannerImage || '/images/main-banner.png',
+  );
+  const mobileImage = getImageUrl(
+    section.heroMobileBackgroundImage || (!hasCustomBackground ? heroDefaults?.mobileInnerBanner : ''),
+  );
+  const logo = getImageUrl(section.heroLogo);
+  const trustPoints = Array.isArray(section.heroTrustPoints)
+    ? section.heroTrustPoints.filter(hasPlainText)
+    : [];
+
+  return (
+    <section className={classNames(styles.hero, sanitizeClassNames(section.customClass))}>
+      {desktopImage && (
+        <picture className={styles.heroBackground}>
+          {mobileImage && <source media="(max-width: 640px)" srcSet={mobileImage} />}
+          <img src={desktopImage} alt="" fetchpriority="high" />
+        </picture>
+      )}
+      <div className={styles.heroOverlay} />
+      <div className={classNames('container', styles.heroContainer, sanitizeClassNames(section.containerClass))}>
+        {logo && <div className={styles.heroLogo}><img src={logo} alt={section.heroLogoAlt || ''} /></div>}
+        <div className={styles.heroContent}>
+          {(hasPlainText(section.title) || hasPlainText(section.heroAccentTitle)) && (
+            <h1 className={styles.heroTitle}>
+              {hasPlainText(section.title) && <span>{stripHtml(section.title)}</span>}
+              {' '}
+              {hasPlainText(section.heroAccentTitle) && <span className={styles.heroAccent}>{stripHtml(section.heroAccentTitle)}</span>}
+            </h1>
+          )}
+          {hasPlainText(section.body) && <p className={styles.heroDescription}>{stripHtml(section.body)}</p>}
+          <div className={styles.heroActions}>
+            <HeroAction text={section.buttonText} url={section.buttonUrl} />
+            <HeroAction text={section.heroSecondaryButtonText} url={section.heroSecondaryButtonUrl} secondary />
+          </div>
+          {trustPoints.length > 0 && (
+            <ul className={styles.heroTrust}>
+              {trustPoints.map((point, index) => (
+                <li key={`${point}-${index}`}>
+                  <span className={styles.heroTrustIcon} aria-hidden="true">{index === 0 ? '✓' : '▥'}</span>
+                  {point}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+};
+
 const TextMediaSection = ({ section }) => {
   const imageUrl = getImageUrl(section.image);
   const showImage = imageUrl && section.imagePosition !== 'none';
@@ -1737,8 +1799,10 @@ const NumberedStepsSection = ({ section }) => {
   );
 };
 
-const renderSection = (section, childPages) => {
+const renderSection = (section, childPages, heroDefaults) => {
   switch (section.type) {
+    case 'hero':
+      return <HeroSection section={section} heroDefaults={heroDefaults} />;
     case 'raw_html':
       return <RawHtmlSection section={section} />;
     case 'carousel':
@@ -1778,10 +1842,10 @@ const renderSection = (section, childPages) => {
 
 
 
-const FlexiblePageRenderer = ({ data, childPages = [] }) => (
+const FlexiblePageRenderer = ({ data, childPages = [], heroDefaults = {} }) => (
   <div className={classNames('flexible-page', sanitizeClassNames(data?.pageClass))}>
     {(data?.sections || []).map((section) => {
-      const renderedSection = renderSection(section, childPages);
+      const renderedSection = renderSection(section, childPages, heroDefaults);
       return renderedSection ? (
         <div className="flexible-section-wrap" key={section.id}>
           {renderedSection}

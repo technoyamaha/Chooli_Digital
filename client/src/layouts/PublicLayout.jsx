@@ -8,6 +8,7 @@ import Footer from "../components/layout/Footer";
 import Loading from "../components/common/Loading";
 import { getAssetPath } from "../utils/assetPath";
 import { useInitialData } from "../context/InitialDataContext";
+import { hasLeadingHero, parseFlexiblePageContent } from "../utils/flexiblePage";
 
 const PublicLayout = () => {
   const initialData = useInitialData();
@@ -19,6 +20,7 @@ const PublicLayout = () => {
   const [homepageData, setHomepageData] = useState(initialLayout.homepageData || null);
   const [dynamicBannerTitle, setDynamicBannerTitle] = useState(null);
   const [dynamicBannerImage, setDynamicBannerImage] = useState(null);
+  const [heroBannerState, setHeroBannerState] = useState(null);
   const [layoutReady, setLayoutReady] = useState(Boolean(initialData.layout));
   const location = useLocation();
 
@@ -321,6 +323,14 @@ const PublicLayout = () => {
   };
 
   const bannerContent = getBannerContent();
+  const initialPage = initialData.route?.type === "page" ? initialData.route.page : null;
+  const initialPagePathMatches = initialPage?.slug && (
+    location.pathname === `/page/${initialPage.slug}` ||
+    location.pathname === `/${initialPage.slug}`
+  );
+  const hideBanner = heroBannerState?.pathname === location.pathname
+    ? heroBannerState.hidden
+    : initialPagePathMatches && hasLeadingHero(parseFlexiblePageContent(initialPage.content));
 
   if (!layoutReady) {
     return (
@@ -354,13 +364,14 @@ const PublicLayout = () => {
             stickyOnScroll={true}
           />
 
-          <Banner {...bannerContent} />
+          {!hideBanner && <Banner {...bannerContent} />}
 
           <main key={location.pathname} className="page-transition">
             <Outlet
               context={{
                 setBannerTitle: setDynamicBannerTitle,
                 setBannerImage: setDynamicBannerImage,
+                setHeroBannerHidden: setHeroBannerState,
                 settings,
                 homepageData,
               }}

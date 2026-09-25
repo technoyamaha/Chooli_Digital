@@ -37,6 +37,14 @@ export const createFlexibleSection = (type = 'text_media') => ({
   imagePosition: 'left',
   buttonText: '',
   buttonUrl: '',
+  heroAccentTitle: '',
+  heroSecondaryButtonText: '',
+  heroSecondaryButtonUrl: '',
+  heroBackgroundImage: '',
+  heroMobileBackgroundImage: '',
+  heroLogo: '',
+  heroLogoAlt: '',
+  heroTrustPoints: [],
   listItems: [],
   listItemsDirection: 'vertical',
   contentBoxEnabled: false,
@@ -179,7 +187,17 @@ export const parseFlexiblePageContent = (content) => {
 
   try {
     const parsed = JSON.parse(content);
-    return parsed?.layout === FLEXIBLE_PAGE_LAYOUT ? parsed : null;
+    if (parsed?.layout !== FLEXIBLE_PAGE_LAYOUT) return null;
+    return {
+      ...parsed,
+      sections: Array.isArray(parsed.sections)
+        ? parsed.sections.map((section) =>
+            section.type === 'hero' && section.heroBackgroundImage === '/images/main-banner.png'
+              ? { ...section, heroBackgroundImage: '' }
+              : section,
+          )
+        : parsed.sections,
+    };
   } catch {
     return null;
   }
@@ -187,6 +205,8 @@ export const parseFlexiblePageContent = (content) => {
 
 export const isFlexiblePageContent = (content) =>
   Boolean(parseFlexiblePageContent(content));
+
+export const hasLeadingHero = (data) => data?.sections?.[0]?.type === 'hero';
 
 export const serializeFlexiblePageContent = (data) =>
   JSON.stringify(
@@ -225,7 +245,8 @@ export const getFlexiblePageText = (data) => {
   const pieces = [data?.listingCard?.excerpt];
 
   (data?.sections || []).forEach((section) => {
-    pieces.push(section.title, section.subtitle, section.body);
+    pieces.push(section.title, section.heroAccentTitle, section.subtitle, section.body);
+    (section.heroTrustPoints || []).forEach((point) => pieces.push(point));
     pieces.push(
       section.cardBottomContent,
       section.serviceCtaTitle,

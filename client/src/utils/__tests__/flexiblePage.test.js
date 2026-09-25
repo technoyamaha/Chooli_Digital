@@ -7,10 +7,35 @@ import {
   createFlexibleTestimonial,
   getFlexiblePageText,
   getImageUrl,
+  hasLeadingHero,
   hasDisplayContent,
+  parseFlexiblePageContent,
 } from '../flexiblePage';
 
 describe('flexible page display guards', () => {
+  it('recognizes a hero only when it leads the page', () => {
+    expect(hasLeadingHero({ sections: [{ type: 'hero' }, { type: 'cards' }] })).toBe(true);
+    expect(hasLeadingHero({ sections: [{ type: 'cards' }, { type: 'hero' }] })).toBe(false);
+    expect(hasLeadingHero({ sections: [] })).toBe(false);
+  });
+
+  it('clears the previously prefilled hero image when loading older flexible pages', () => {
+    const data = parseFlexiblePageContent(JSON.stringify({
+      layout: 'flexible',
+      sections: [{ id: 'hero', type: 'hero', heroBackgroundImage: '/images/main-banner.png' }],
+    }));
+    expect(data.sections[0].heroBackgroundImage).toBe('');
+  });
+
+  it('includes hero headline and trust points in page text', () => {
+    expect(getFlexiblePageText({ sections: [{
+      type: 'hero',
+      title: 'Ready to scale',
+      heroAccentTitle: 'Your agency?',
+      heroTrustPoints: ['Confidential support'],
+    }] })).toContain('Ready to scale Your agency? Confidential support');
+  });
+
   it.each(['', '   ', '&nbsp;', '<p><br></p>', '<div> &nbsp; </div>'])(
     'treats %j as empty content',
     (value) => {

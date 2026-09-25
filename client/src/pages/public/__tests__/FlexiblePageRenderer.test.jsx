@@ -73,3 +73,58 @@ describe('FlexiblePageRenderer dynamic case-study grid', () => {
     expect(screen.queryByText('Targeted Campaign')).not.toBeInTheDocument();
   });
 });
+
+describe('FlexiblePageRenderer hero', () => {
+  test('uses the uploaded site image until a page image is provided', () => {
+    const section = { id: 'hero', type: 'hero', title: 'Agency support', heroBackgroundImage: '' };
+    const heroDefaults = {
+      innerPagesBanner: '/uploads/default-hero.jpg',
+      mobileInnerBanner: '/uploads/default-mobile.jpg',
+    };
+    const { container, rerender } = render(
+      <MemoryRouter>
+        <FlexiblePageRenderer data={createFlexiblePageData({ sections: [section] })} heroDefaults={heroDefaults} />
+      </MemoryRouter>,
+    );
+
+    expect(container.querySelector('picture img')).toHaveAttribute('src', 'http://localhost:5001/uploads/default-hero.jpg');
+    expect(container.querySelector('picture source')).toHaveAttribute('srcset', 'http://localhost:5001/uploads/default-mobile.jpg');
+
+    rerender(
+      <MemoryRouter>
+        <FlexiblePageRenderer
+          data={createFlexiblePageData({ sections: [{ ...section, heroBackgroundImage: '/uploads/page-hero.jpg' }] })}
+          heroDefaults={heroDefaults}
+        />
+      </MemoryRouter>,
+    );
+
+    expect(container.querySelector('picture img')).toHaveAttribute('src', 'http://localhost:5001/uploads/page-hero.jpg');
+    expect(container.querySelector('picture source')).toBeNull();
+  });
+
+  test('renders the two editable actions and optional trust points', () => {
+    render(
+      <MemoryRouter>
+        <FlexiblePageRenderer data={createFlexiblePageData({ sections: [{
+          id: 'hero',
+          type: 'hero',
+          title: 'Ready to Scale',
+          heroAccentTitle: 'Your Agency?',
+          body: 'White label support behind your brand.',
+          buttonText: 'Book a Call',
+          buttonUrl: '/contact',
+          heroSecondaryButtonText: 'Explore Services',
+          heroSecondaryButtonUrl: '/services',
+          heroTrustPoints: ['Confidential support'],
+          heroBackgroundImage: '/images/main-banner.png',
+        }] })} />
+      </MemoryRouter>,
+    );
+
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Ready to Scale Your Agency?');
+    expect(screen.getByRole('link', { name: /Book a Call/i })).toHaveAttribute('href', '/contact');
+    expect(screen.getByRole('link', { name: /Explore Services/i })).toHaveAttribute('href', '/services');
+    expect(screen.getByText('Confidential support')).toBeInTheDocument();
+  });
+});
