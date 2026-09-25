@@ -244,16 +244,18 @@ const HeroAction = ({ text, url, secondary = false }) => {
 };
 
 const HeroSection = ({ section, heroDefaults, heroViewport }) => {
-  // Desktop and default mobile image: page-level hero image → inner-pages banner from Settings → homepage banner → static fallback
+  // Desktop image: Page-level hero image → inner-pages banner from Settings → homepage banner → static fallback
   const desktopImage = getImageUrl(
     section.heroBackgroundImage || heroDefaults?.innerPagesBanner || heroDefaults?.bannerImage || '/images/main-banner.png',
   ) || '';
 
-  // Page-level mobile override (only if explicitly uploaded in flexible page)
-  const mobileImage = getImageUrl(section.heroMobileBackgroundImage) || '';
+  // Mobile image: Page-level mobile hero image → mobile inner-pages banner from Settings → desktop image fallback
+  const mobileImage = getImageUrl(
+    section.heroMobileBackgroundImage || heroDefaults?.mobileInnerBanner || desktopImage,
+  ) || '';
 
   // For admin preview viewport switching; on the public site heroViewport is undefined
-  const previewImage = heroViewport === 'mobile' ? (mobileImage || desktopImage) : desktopImage;
+  const previewImage = heroViewport === 'mobile' ? mobileImage : desktopImage;
   const logo = getImageUrl(section.heroLogo);
   const trustPoints = Array.isArray(section.heroTrustPoints)
     ? section.heroTrustPoints.filter(hasPlainText)
@@ -263,7 +265,9 @@ const HeroSection = ({ section, heroDefaults, heroViewport }) => {
     <section className={classNames(styles.hero, sanitizeClassNames(section.customClass))}>
       {desktopImage && (
         <picture className={styles.heroBackground}>
-          {!heroViewport && mobileImage && <source media="(max-width: 767px)" srcSet={mobileImage} />}
+          {!heroViewport && mobileImage && mobileImage !== desktopImage && (
+            <source media="(max-width: 767px)" srcSet={mobileImage} />
+          )}
           <img src={previewImage} alt="" fetchpriority="high" />
         </picture>
       )}
