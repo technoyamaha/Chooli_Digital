@@ -32,7 +32,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center;
+    object-position: left;
 }
 
 .heroOverlay {
@@ -42,8 +42,8 @@
 .heroContainer {
     position: relative;
     z-index: 1;
-    padding-top: 165px;
-    padding-bottom: 95px;
+    padding-top: 200px;
+    padding-bottom: 80px;
 }
 
 .heroLogo img {
@@ -54,15 +54,16 @@
 }
 
 .heroContent {
-    max-width: 850px;
+    max-width: 950px;
     margin: 0 auto;
+    text-align: center;
 }
 
 .heroTitle {
-    margin: 0 0 12px;
+    margin: 0 0 30px;
     color: #102d51;
-    font-size: clamp(35px, 4.1vw, 54px);
-    line-height: 1.06;
+    font-size: 65px;
+    line-height: 75px;
     font-weight: 600;
     letter-spacing: -.025em;
     text-transform: none;
@@ -78,11 +79,11 @@
 
 .heroDescription {
     max-width: 740px;
-    margin: 0 0 22px;
+    margin: 0 auto 30px;
     color: #1a3659;
-    font-size: clamp(17px, 1.8vw, 23px);
+    font-size: 22px;
     line-height: 1.28;
-    font-weight: 600;
+    font-weight: 500;
 }
 
 .heroActions {
@@ -90,6 +91,7 @@
     flex-wrap: wrap;
     gap: 18px;
     margin-bottom: 24px;
+    justify-content: center;
 }
 
 .heroButton {
@@ -148,6 +150,7 @@
     font-size: 16px;
     line-height: 1.35;
     font-weight: 600;
+    justify-content: center;
 }
 
 .heroTrust li {
@@ -156,7 +159,7 @@
     gap: 9px;
 }
 
-.heroTrust li + li {
+.heroTrust li+li {
     border-left: 1px solid #173453;
     padding-left: 20px;
 }
@@ -174,13 +177,75 @@
     font-weight: 800;
 }
 
-@media (max-width: 900px) {
-    .heroContainer {
-        grid-template-columns: 120px minmax(0, 1fr);
-        padding-top: 150px;
-    }
+@media (max-width:1600px) {
+    .heroTitle{
+    font-size: 54px;
+    line-height: 64px;
+}
+.heroContainer {
+    padding-bottom: 80px;
+}
 
-    .heroLogo img { width: 120px; }
+
+}
+
+@media (max-width:1480px) {
+    .heroTitle{
+    font-size: 50px;
+    line-height: 60px;
+}
+.heroContainer {
+    padding-bottom: 70px;
+}
+
+}
+
+
+@media (max-width: 1199px) {
+        .heroTitle{
+    font-size: 45px;
+    line-height: 55px;
+}
+.heroContainer {
+    padding-top: 170px;
+    padding-bottom: 60px;
+}
+.hero {
+    min-height: 530px;
+}
+.heroDescription {
+    font-size: 20px;
+}
+}
+
+
+@media (max-width: 991px) {
+        .heroTitle{
+    font-size: 42px;
+    line-height: 52px;
+    margin: 0 0 20px;
+}
+.heroContainer {
+    padding-top: 170px;
+    padding-bottom: 60px;
+}
+.hero {
+    min-height: 500px;
+}
+
+}
+
+
+
+
+@media (max-width: 900px) {
+
+    .heroLogo img {
+        width: 120px;
+    }
+    .heroBackground img {
+    object-position: bottom;
+}
 }
 
 @media (max-width: 640px) {
@@ -188,16 +253,58 @@
         display: block;
         padding-top: 145px;
         padding-bottom: 65px;
+        top :20px
     }
 
-    .heroLogo { margin-bottom: 18px; }
-    .heroLogo img { width: 100px; }
-    .heroTitle { font-size: clamp(30px, 8vw, 40px); }
-    .heroActions { gap: 12px; }
-    .heroButton { width: 100%; min-height: 52px; font-size: 16px; }
-    .heroTrust { display: grid; gap: 12px; font-size: 14px; }
-    .heroTrust li + li { border-left: 0; padding-left: 0; }
+    .heroLogo {
+        margin-bottom: 18px;
+    }
+
+    .heroLogo img {
+        width: 100px;
+    }
+
+
+    .heroActions {
+        gap: 12px;
+    }
+
+    .heroButton {
+        min-height: 52px;
+        font-size: 16px;
+    }
+
+    .heroTrust {
+        display: grid;
+        gap: 12px;
+        font-size: 14px;
+    }
+
+    .heroTrust li+li {
+        border-left: 0;
+        padding-left: 0;
+    }
 }
+
+@media (max-width: 575px) {
+    .heroTitle {
+    font-size: 32px;
+    line-height: 42px;
+}
+.heroDescription {
+    margin: 0 auto 20px;
+    font-size: 18px;
+}
+}
+
+@media (max-width: 480px) {
+    .heroTitle {
+    font-size: 30px;
+    line-height: 40px;
+}
+}
+
+
 .circleNumbercount h3 {
     font-family: Cal Sans;
     font-weight: 400;
@@ -211,6 +318,7 @@
     padding: 40px 40px 20px;
     position: relative;
 }
+
 .caseStudyCategory {
     display: inline-flex;
     align-items: center;
@@ -224,6 +332,7 @@
     border: 1px solid rgba(218, 240, 255, 1);
     font-weight: 400;
 }
+
 .caseStudyCard h3 {
     font-weight: 400;
     font-size: 40px;
@@ -232,6 +341,7 @@
     color: rgba(0, 0, 0, 1);
     font-family: 'Cal Sans';
 }
+
 .caseStudyCard p {
     display: -webkit-box;
     overflow: hidden;
@@ -243,6 +353,7 @@
     color: rgba(89, 88, 93, 0.9);
     margin: 20px 0;
 }
+
 .caseStudyMetrics {
     display: flex;
     flex-wrap: wrap;
@@ -252,6 +363,7 @@
     font-weight: 600;
     color: rgba(0, 0, 0, 1);
 }
+
 .caseStudyMetrics strong {
     color: rgba(240, 112, 39, 1);
     font-weight: 600;
@@ -260,12 +372,14 @@
 .caseStudyMetrics span:nth-child(2) strong {
     color: rgba(0, 194, 47, 1);
 }
+
 .caseStudyImage img {
     display: block;
     border-radius: 30px;
     width: 100%;
     aspect-ratio: 676/327;
 }
+
 .caseStudyCard {
     position: relative;
     display: flex;
@@ -277,6 +391,7 @@
     background: #fff;
     justify-content: space-between;
 }
+
 .caseStudyImageBtn {
     position: relative;
     padding: 0 12px 12px;
@@ -294,9 +409,11 @@
     gap: 10px;
     margin: 30px 0 60px;
 }
+
 .caseStudySection .heading-wrapper {
     margin-bottom: 0;
 }
+
 .caseStudyFilters button {
     padding: 14px 24px;
     border: 1px solid rgba(216, 216, 216, 1);
@@ -320,6 +437,7 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 60px;
 }
+
 .caseStudyCategory::before {
     width: 20px;
     height: 16px;
@@ -329,6 +447,7 @@
     background-repeat: no-repeat;
     background-size: 20px;
 }
+
 .caseStudyLink {
     position: absolute;
     top: 50%;
@@ -347,13 +466,14 @@
     white-space: nowrap;
     border: 1px solid rgba(0, 0, 0, 0.3);
 }
+
 .caseStudyLink:hover {
     color: #fff;
     background: #111;
 }
+
 .caseStudyLink:hover .caseStudyLinkIcon {
-    transform: rotate(
-45deg);
+    transform: rotate(45deg);
 }
 
 .caseStudyLinkIcon {
@@ -372,6 +492,7 @@
     color: #69717c;
     text-align: center;
 }
+
 .caseStudyCard::before {
     content: "";
     position: absolute;
@@ -423,33 +544,33 @@
 }
 
 .cardsToggle {
-  display: flex;
-  justify-content: center;
-  margin-top: 32px;
+    display: flex;
+    justify-content: center;
+    margin-top: 32px;
 }
 
 .cardsToggleButton {
-  border: 1px solid #f07027;
-  border-radius: 999px;
-  background: #f07027;
-  color: #fff;
-  cursor: pointer;
-  font: inherit;
-  font-weight: 600;
-  padding: 13px 26px;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    border: 1px solid #f07027;
+    border-radius: 999px;
+    background: #f07027;
+    color: #fff;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+    padding: 13px 26px;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .cardsToggleButton:hover,
 .cardsToggleButton:focus-visible {
-  border-color: #17376a;
-  background: #17376a;
-  color: #fff;
+    border-color: #17376a;
+    background: #17376a;
+    color: #fff;
 }
 
 .cardsToggleButton:focus-visible {
-  outline: 3px solid rgba(240, 112, 39, 0.3);
-  outline-offset: 3px;
+    outline: 3px solid rgba(240, 112, 39, 0.3);
+    outline-offset: 3px;
 }
 
 .statisticsLayout {
@@ -520,11 +641,11 @@
 }
 
 .statisticsChart img {
-display: block;
-width: 100%;
-height: auto;
-margin-top: auto;
-object-fit: contain;    
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: auto;
+    object-fit: contain;
 }
 
 .testimonialCard {
@@ -643,72 +764,87 @@ object-fit: contain;
 
 @media (max-width:1480px) {
 
-.caseStudyGrid {
-    gap: 30px;
-}
-.caseStudyCard h3 {
-    font-size: 36px;
-    line-height: 46px;
-}
-.caseStudyCategory {
-    padding: 7px 20px;
-    font-size: 16px;
-    line-height: 30px;
-}
-.caseStudyCardContent {
-    padding: 30px 30px 20px;
-}
-.caseStudyCard {
-    border-radius: 30px;
-}
-.caseStudyFilters button {
-    padding: 10px 24px;
-    font-size: 18px;
-    line-height: 30px;
-}
-.testimonialQuote h3 {
-    font-size: 26px;
-    line-height: 40px;
-}
-.testimonialQuoteMark {
-    width: 100px;
-    height: 100px;
-    background-size: 40px;
-}
-.statisticsMetricCard {
-    padding: 20px;
-}
-.statisticsMetricCard span {
-    margin: 15px 0 10px;
-    font-weight: 600;
-    line-height: 22px;
-    font-size: 18px;
-}
-.textMediaMetricCard strong {
-    font-size: 33px;
-    line-height: 45px;
-}
-.textMediaMetricCard span {
-    font-size: 18px;
-    line-height: 30px;
-}
-.textMediaMetricCard {
-    padding: 20px;
-}
-.flexibleCardImageIcon img {
-    max-width: 30px;
-    max-height: 30px;
-}
-.flexibleCardImageIcon {
-    width: 60px;
-    height: 60px;
-    border-radius: 15px;
-}
-.statisticsChart h3 {
-    font-size: 24px;
-    line-height: 35px;
-    max-width: 100%;
-}
+    .caseStudyGrid {
+        gap: 30px;
+    }
+
+    .caseStudyCard h3 {
+        font-size: 36px;
+        line-height: 46px;
+    }
+
+    .caseStudyCategory {
+        padding: 7px 20px;
+        font-size: 16px;
+        line-height: 30px;
+    }
+
+    .caseStudyCardContent {
+        padding: 30px 30px 20px;
+    }
+
+    .caseStudyCard {
+        border-radius: 30px;
+    }
+
+    .caseStudyFilters button {
+        padding: 10px 24px;
+        font-size: 18px;
+        line-height: 30px;
+    }
+
+    .testimonialQuote h3 {
+        font-size: 26px;
+        line-height: 40px;
+    }
+
+    .testimonialQuoteMark {
+        width: 100px;
+        height: 100px;
+        background-size: 40px;
+    }
+
+    .statisticsMetricCard {
+        padding: 20px;
+    }
+
+    .statisticsMetricCard span {
+        margin: 15px 0 10px;
+        font-weight: 600;
+        line-height: 22px;
+        font-size: 18px;
+    }
+
+    .textMediaMetricCard strong {
+        font-size: 33px;
+        line-height: 45px;
+    }
+
+    .textMediaMetricCard span {
+        font-size: 18px;
+        line-height: 30px;
+    }
+
+    .textMediaMetricCard {
+        padding: 20px;
+    }
+
+    .flexibleCardImageIcon img {
+        max-width: 30px;
+        max-height: 30px;
+    }
+
+    .flexibleCardImageIcon {
+        width: 60px;
+        height: 60px;
+        border-radius: 15px;
+    }
+
+    .statisticsChart h3 {
+        font-size: 24px;
+        line-height: 35px;
+        max-width: 100%;
+    }
 
 
 
@@ -719,124 +855,148 @@ object-fit: contain;
 
 @media (max-width: 1199px) {
     .caseStudyGrid {
-    gap: 20px;
-}
-.caseStudyCardContent {
-    padding: 30px 20px 20px;
-}
-.caseStudyCard h3 {
-    font-size: 32px;
-    line-height: 42px;
-}
-.caseStudyCard p {
-    font-size: 18px;
-    line-height: 30px;
-    margin: 15px 0;
-}
-.caseStudyCategory {
-    margin-bottom: 15px;
-}
-.caseStudyImage img {
-    border-radius: 20px;
-}
-.caseStudyLink {
-    gap: 12px;
-    font-size: 18px;
-    line-height: 22px;
-}
-.caseStudyLinkIcon {
-    width: 45px;
-    height: 45px;
-}
-.textMediaMetrics {
-    grid-template-columns: repeat(2,minmax(0,1fr));
-}
-.textMediaMetricCard strong {
-    font-size: 30px;
-    line-height: 42px;
-}
-.testimonialQuote h3 {
-    font-size: 22px;
-    line-height: 34px;
-}
+        gap: 20px;
+    }
+
+    .caseStudyCardContent {
+        padding: 30px 20px 20px;
+    }
+
+    .caseStudyCard h3 {
+        font-size: 32px;
+        line-height: 42px;
+    }
+
+    .caseStudyCard p {
+        font-size: 18px;
+        line-height: 30px;
+        margin: 15px 0;
+    }
+
+    .caseStudyCategory {
+        margin-bottom: 15px;
+    }
+
+    .caseStudyImage img {
+        border-radius: 20px;
+    }
+
+    .caseStudyLink {
+        gap: 12px;
+        font-size: 18px;
+        line-height: 22px;
+    }
+
+    .caseStudyLinkIcon {
+        width: 45px;
+        height: 45px;
+    }
+
+    .textMediaMetrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .textMediaMetricCard strong {
+        font-size: 30px;
+        line-height: 42px;
+    }
+
+    .testimonialQuote h3 {
+        font-size: 22px;
+        line-height: 34px;
+    }
 
 
 }
 
 @media (max-width: 1024px) {
-.caseStudyLink {
-    line-height: 20px;
-    padding: 5px 5px 5px 22px;
-    font-size: 16px;
-}
-.caseStudyLinkIcon {
-    width: 42px;
-    height: 42px;
-}
-.caseStudyCard h3 {
-    font-size: 30px;
-    line-height: 40px;
-}
+    .caseStudyLink {
+        line-height: 20px;
+        padding: 5px 5px 5px 22px;
+        font-size: 16px;
+    }
 
-.testimonialQuoteMark {
-    width: 80px;
-    height: 80px;
-    background-size: 32px;
-}
+    .caseStudyLinkIcon {
+        width: 42px;
+        height: 42px;
+    }
+
+    .caseStudyCard h3 {
+        font-size: 30px;
+        line-height: 40px;
+    }
+
+    .testimonialQuoteMark {
+        width: 80px;
+        height: 80px;
+        background-size: 32px;
+    }
 }
 
 
 @media (max-width: 991px) {
     .caseStudyCategory {
-    padding: 5px 17px;
-    font-size: 14px;
-    line-height: 25px;
-}
-.caseStudyCard h3 {
-    font-size: 26px;
-    line-height: 36px;
-}
-.caseStudyFilters {
-    margin: 20px 0 40px;
-}
-.caseStudyFilters button {
-    padding: 8px 20px;
-    font-size: 16px;
-    line-height: 22px;
-}
-.caseStudyCardContent {
-    padding: 20px 20px 15px;
-}
-.caseStudyCard {
-    border-radius: 20px;
-}
-.caseStudyGrid {
-    gap: 15px;
-}
-.caseStudyCard p {
-    font-size: 16px;
-    line-height: 26px;
-    margin: 10px 0;
-}
-.caseStudyLinkIcon {
-    width: 40px;
-    height: 40px;
-}
-.caseStudyMetrics {
-    font-size: 14px;
-    line-height: 24px;
-    gap: 5px 20px;
-}
-.statisticsMetrics {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-.statisticsChart {
-    border-radius: 20px;
-    padding: 20px 20px;
-}
-.textMediaMetrics {
-    gap: 15px;
-}
+        padding: 5px 17px;
+        font-size: 14px;
+        line-height: 25px;
+    }
+
+    .caseStudyCard h3 {
+        font-size: 26px;
+        line-height: 36px;
+    }
+
+    .caseStudyFilters {
+        margin: 20px 0 40px;
+    }
+
+    .caseStudyFilters button {
+        padding: 8px 20px;
+        font-size: 16px;
+        line-height: 22px;
+    }
+
+    .caseStudyCardContent {
+        padding: 20px 20px 15px;
+    }
+
+    .caseStudyCard {
+        border-radius: 20px;
+    }
+
+    .caseStudyGrid {
+        gap: 15px;
+    }
+
+    .caseStudyCard p {
+        font-size: 16px;
+        line-height: 26px;
+        margin: 10px 0;
+    }
+
+    .caseStudyLinkIcon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .caseStudyMetrics {
+        font-size: 14px;
+        line-height: 24px;
+        gap: 5px 20px;
+    }
+
+    .statisticsMetrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .statisticsChart {
+        border-radius: 20px;
+        padding: 20px 20px;
+    }
+
+    .textMediaMetrics {
+        gap: 15px;
+    }
 
 
 
@@ -846,121 +1006,139 @@ object-fit: contain;
 
 
 @media (max-width: 767px) {
-.caseStudySection {
-    padding-top: 50px;
-    padding-bottom: 50px;
-}
+    .caseStudySection {
+        padding-top: 50px;
+        padding-bottom: 50px;
+    }
 
-.caseStudyGrid {
-    grid-template-columns: 1fr;
-}
+    .caseStudyGrid {
+        grid-template-columns: 1fr;
+    }
 
-.caseStudyCardContent {
-    padding: 22px 20px 18px;
-}
+    .caseStudyCardContent {
+        padding: 22px 20px 18px;
+    }
 
-.statisticsWithChart {
-    grid-template-columns: 1fr;
-}
+    .statisticsWithChart {
+        grid-template-columns: 1fr;
+    }
 
-.circleNumbercount {
-    width: 70px;
-    height: 70px;
-    border-width: 12px;
-}
+    .circleNumbercount {
+        width: 70px;
+        height: 70px;
+        border-width: 12px;
+    }
 
-.circleNumbercount h3 {
-    font-size: 18px;
-    line-height: 24px;
-}
-.caseStudyLinkIcon {
-    width: 35px;
-    height: 35px;
-}
-.caseStudyCard h3 {
-    font-size: 24px;
-    line-height: 34px;
-}
-.statisticsMetricCard strong {
-    font-size: 26px;
-    line-height: 35px;
-}
-.flexibleCardImageIcon {
-    width: 50px;
-    height: 50px;
-}
-.flexibleCardImageIcon img {
-    max-width: 25px;
-    max-height: 25px;
-}
-.textMediaMetricCard strong {
-    font-size: 26px;
-    line-height: 36px;
-}
-.textMediaMetrics {
-    grid-template-columns: 1fr 1fr;
-}
-.statisticsChart {
-    gap: 50px;
-}
-.statisticsChart h3 {
-    font-size: 22px;
-    line-height: 32px;
-    max-width: 100%;
-}
-.testimonialQuote {
-    margin: 20px 0;
-}
-.testimonialQuoteMark {
-    width: 70px;
-    height: 70px;
-    background-size: 28px;
-}
-.testimonialQuote h3 {
-    font-size: 20px;
-    line-height: 30px;
-}
+    .circleNumbercount h3 {
+        font-size: 18px;
+        line-height: 24px;
+    }
+
+    .caseStudyLinkIcon {
+        width: 35px;
+        height: 35px;
+    }
+
+    .caseStudyCard h3 {
+        font-size: 24px;
+        line-height: 34px;
+    }
+
+    .statisticsMetricCard strong {
+        font-size: 26px;
+        line-height: 35px;
+    }
+
+    .flexibleCardImageIcon {
+        width: 50px;
+        height: 50px;
+    }
+
+    .flexibleCardImageIcon img {
+        max-width: 25px;
+        max-height: 25px;
+    }
+
+    .textMediaMetricCard strong {
+        font-size: 26px;
+        line-height: 36px;
+    }
+
+    .textMediaMetrics {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .statisticsChart {
+        gap: 50px;
+    }
+
+    .statisticsChart h3 {
+        font-size: 22px;
+        line-height: 32px;
+        max-width: 100%;
+    }
+
+    .testimonialQuote {
+        margin: 20px 0;
+    }
+
+    .testimonialQuoteMark {
+        width: 70px;
+        height: 70px;
+        background-size: 28px;
+    }
+
+    .testimonialQuote h3 {
+        font-size: 20px;
+        line-height: 30px;
+    }
 }
 
 @media (max-width: 575px) {
     .textMediaMetricCard span {
-    font-size: 16px;
-    line-height: 26px;
-}
-.statisticsMetrics {
-    grid-template-columns: repeat(1,minmax(0,1fr));
-}
-.statisticsChart {
-    gap: 40px;
-}
+        font-size: 16px;
+        line-height: 26px;
+    }
 
-.testimonialAuthor strong {
-    font-size: 18px;
-    line-height: 22px;
-}
-.testimonialAuthor span {
-    margin-top: 5px;
-    font-size: 14px;
-    line-height: 26px;
-}
+    .statisticsMetrics {
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+    }
+
+    .statisticsChart {
+        gap: 40px;
+    }
+
+    .testimonialAuthor strong {
+        font-size: 18px;
+        line-height: 22px;
+    }
+
+    .testimonialAuthor span {
+        margin-top: 5px;
+        font-size: 14px;
+        line-height: 26px;
+    }
 
 
 }
 
 
 @media (max-width: 480px) {
-.caseStudyLink {
-    padding: 5px 5px 5px 20px;
-    font-size: 15px;
-}
-.statisticsMetrics {
-    grid-template-columns: repeat(1,minmax(0,1fr));
-}
-.textMediaMetrics{
-    grid-template-columns: 1fr;
-    gap: 12px;
-}
-.statisticsChart {
-    gap: 30px;
-}
+    .caseStudyLink {
+        padding: 5px 5px 5px 20px;
+        font-size: 15px;
+    }
+
+    .statisticsMetrics {
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+    }
+
+    .textMediaMetrics {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .statisticsChart {
+        gap: 30px;
+    }
 }
