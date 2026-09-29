@@ -7,12 +7,15 @@ import Alert from '../../components/common/Alert';
 import SEO from '../../components/common/SEO';
 import { useInitialData } from '../../context/InitialDataContext';
 
-const SinglePost = () => {
+const SinglePost = ({ initialPost: resolvedPost = null }) => {
   const initialData = useInitialData();
   const { slug } = useParams();
-  const initialPost = initialData.route?.type === 'post' && initialData.route.post?.slug === slug
+  const ssrPost = initialData.route?.type === 'post' && initialData.route.post?.slug === slug
     ? initialData.route.post
     : null;
+  // Root-level blog URLs are loaded by SlugRouter with the post endpoint.
+  // The explicit /post/:slug route continues to use SSR data or fetch below.
+  const initialPost = resolvedPost?.slug === slug ? resolvedPost : ssrPost;
   const navigate = useNavigate();
   const { user } = useAuth();
   const { setBannerTitle, setBannerImage } = useOutletContext();
@@ -86,6 +89,25 @@ const SinglePost = () => {
     return text.length > maxLength ? text.substring(0, maxLength) + '...' : text;
   };
 
+  const normalizeFaqs = (faq) => {
+    let parsedFaq = faq;
+
+    while (typeof parsedFaq === 'string') {
+      try {
+        parsedFaq = JSON.parse(parsedFaq);
+      } catch {
+        return [];
+      }
+    }
+
+    if (Array.isArray(parsedFaq)) return parsedFaq;
+    if (!parsedFaq || typeof parsedFaq !== 'object') return [];
+    if (Array.isArray(parsedFaq.faqs)) return parsedFaq.faqs;
+    if (Array.isArray(parsedFaq.items)) return parsedFaq.items;
+    if (parsedFaq.question || parsedFaq.answer) return [parsedFaq];
+    return [];
+  };
+
   // Handle image URL - prepend base URL for uploaded images
   const getImageUrl = (featuredImage) => {
     if (featuredImage) {
@@ -156,6 +178,9 @@ const SinglePost = () => {
   const metaTitle = post.metaTitle || post.title;
   const metaDescription = post.metaDescription || generateDescription(post.content);
   const metaImage = getImageUrl(post.featuredImage) || '';
+  // SSR can return legacy FAQ JSON as an object or string. Normalize it before
+  // rendering so a direct page load cannot crash at `.map()`.
+  const faqs = normalizeFaqs(post.faq);
 
   return (
     <>
@@ -215,11 +240,11 @@ const SinglePost = () => {
               )}
 
               {/* FAQ Section */}
-              {post.faq && post.faq.length > 0 && (
+              {faqs.length > 0 && (
                 <div className="faq-outer-wrapper" style={{ marginBottom: '40px' }}>
                   <h3 style={{ marginBottom: '20px' }}>Frequently Asked Questions</h3>
                   <div className="accordion faq-inner">
-                    {post.faq.map((item, index) => (
+                    {faqs.map((item, index) => (
                       <div key={item.id || index} className="card faq-card-box">
                         <div className="card-header faq-head">
                           <h2 className="mb-0">

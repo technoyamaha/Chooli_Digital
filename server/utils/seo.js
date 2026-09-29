@@ -177,11 +177,11 @@ const findPublicPageMeta = async (req) => {
   }
 
   if (slug) {
-    const postMeta = await getPostMeta(req, slug, path);
-    if (postMeta.title !== DEFAULT_SITE_NAME) return postMeta;
-
     const pageMeta = await getPageMeta(req, slug, path);
     if (pageMeta.title !== DEFAULT_SITE_NAME) return pageMeta;
+
+    const postMeta = await getPostMeta(req, slug, path);
+    if (postMeta.title !== DEFAULT_SITE_NAME) return postMeta;
   }
 
   const staticRoute = STATIC_ROUTES.find((route) => route.path === path);
@@ -412,7 +412,7 @@ const getSitemapEntries = async (req) => {
 
   return [
     ...STATIC_ROUTES.map((route) => ({ loc: `${siteUrl}${route.path === "/" ? "" : route.path}` })),
-    ...posts.map((post) => ({ loc: `${siteUrl}/post/${post.slug}`, lastmod: post.updatedAt })),
+    ...posts.map((post) => ({ loc: `${siteUrl}/${post.slug}`, lastmod: post.updatedAt })),
     ...pages.map((page) => ({ loc: `${siteUrl}/${page.slug}`, lastmod: page.updatedAt })),
     ...categories.map((category) => ({ loc: `${siteUrl}/category/${category.slug}`, lastmod: category.updatedAt })),
   ];

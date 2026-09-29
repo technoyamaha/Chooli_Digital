@@ -4537,7 +4537,7 @@ span.flexible-testimonial-initials { font-size: 14px; font-weight: 600; color: #
 
 .flexible-subscription-plan-ideal p { color: rgba(89, 88, 93, 0.9); font-size: 15px; line-height: 18px; }
 
-.flexible-subscription-plan-capabilities { padding: 20px 0 32px; flex: 1; }
+.flexible-subscription-plan-capabilities { padding: 20px 0; flex: 1; }
 
 .flexible-subscription-plan-capabilities h4 { margin: 0 0 12px; color: rgba(0, 0, 0, 1); font-family: 'Golos Text'; font-size: 16px; font-weight: 600; line-height: 28px; }
 
@@ -4908,7 +4908,29 @@ span.flexible-testimonial-initials { font-size: 14px; font-weight: 600; color: #
 
 .ds-actions-sec__media:hover img { transform: translateY(-4px); }
 
-
+.flexible-subscription-plan-description-bottom {
+    padding-bottom: 25px;
+}
+.flexible-subscription-plan-additional b span {
+    margin: 0 0 5px;
+    color: rgba(0, 0, 0, 1);
+    font-family: 'Golos Text';
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 28px;
+    display: block;
+}
+span.bottom-para-text {
+    color: rgba(89, 88, 93, 0.9);
+    font-size: 15px;
+    line-height: 18px;
+}
+section.main-blog-details-section p a, section.main-blog-details-section li a {
+    color: #f07027;
+}
+article.flexible-comparison-column.is-negative footer.flexible-comparison-column-footer strong {
+    color: rgba(236, 0, 63, 1);
+}
 
 
 /*==================----------------Resposnive-start-here---------------------=====================*/
@@ -4972,7 +4994,7 @@ span.flexible-testimonial-initials { font-size: 14px; font-weight: 600; color: #
 
 .banner-content h1 { font-size: 120px; line-height: 148px; }
 
-h2.sub-h2, .sub-h2 h2 { font-size: 50px; line-height: 68px; }
+h2.sub-h2, .sub-h2 h2 { font-size: 44px; line-height: 60px; }
 
 .site-main-banner:before, .why-choose-blk:before, section.lets-start-blk:before { height: 250px; }
 
@@ -5013,7 +5035,7 @@ h2.sub-h2, .sub-h2 h2 { font-size: 50px; line-height: 68px; }
 
     .bussiness-block { padding: 100px 0; }
 
-    h2.sub-h2, .sub-h2 h2 { font-size: 50px; line-height: 60px; }
+    h2.sub-h2, .sub-h2 h2 { font-size: 40px; line-height: 50px; }
 
     .business-inner-grid .ryt-content-td { gap: 20px; }
 
@@ -5226,7 +5248,7 @@ h2.sub-h2, .sub-h2 h2 { font-size: 50px; line-height: 68px; }
 
 .flexible-card-layout-service_grid .flexible-card { padding: 36px; }
 
-h2.sub-h2, .sub-h2 h2 { font-size: 40px; line-height: 50px; }
+h2.sub-h2, .sub-h2 h2 { font-size: 38px; line-height: 46px; }
 
 p.disc, .disc, .lets-start-blk-content .ryt-col .disp-blk p { font-size: 18px !important; line-height: 28px !important; }
 

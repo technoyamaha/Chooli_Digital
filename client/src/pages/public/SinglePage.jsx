@@ -1,11 +1,12 @@
 import { useState, useEffect } from 'react';
-import { useParams, Link, useNavigate, useOutletContext } from 'react-router-dom';
+import { useParams, Link, useNavigate, useOutletContext, useLocation } from 'react-router-dom';
 import api from '../../services/api';
 import Loading from '../../components/common/Loading';
 import SEO from '../../components/common/SEO';
 import FlexiblePageRenderer from './FlexiblePageRenderer';
 import {
   getFlexiblePageText,
+  hasLeadingHero,
   hasDisplayContent,
   parseFlexiblePageContent,
 } from '../../utils/flexiblePage';
@@ -14,11 +15,12 @@ import { useInitialData } from '../../context/InitialDataContext';
 const SinglePage = () => {
   const initialData = useInitialData();
   const { slug } = useParams();
+  const location = useLocation();
   const initialPage = initialData.route?.type === 'page' && initialData.route.page?.slug === slug
     ? initialData.route.page
     : null;
   const navigate = useNavigate();
-  const { setBannerTitle } = useOutletContext();
+  const { setBannerTitle, setHeroBannerHidden, settings } = useOutletContext();
   const [page, setPage] = useState(initialPage);
   const [loading, setLoading] = useState(!initialPage);
   const [error, setError] = useState(null);
@@ -31,10 +33,18 @@ const SinglePage = () => {
 
   // Update banner title when page is loaded
   useEffect(() => {
-    if (page && setBannerTitle) {
+    if (page?.slug === slug && setBannerTitle) {
       setBannerTitle(page.title);
     }
-  }, [page, setBannerTitle]);
+  }, [page, slug, setBannerTitle]);
+
+  useEffect(() => {
+    if (page?.slug !== slug) return;
+    setHeroBannerHidden({
+      pathname: location.pathname,
+      hidden: hasLeadingHero(parseFlexiblePageContent(page.content)),
+    });
+  }, [page, slug, location.pathname, setHeroBannerHidden]);
 
   const fetchPage = async () => {
     try {
@@ -134,6 +144,7 @@ const SinglePage = () => {
         <FlexiblePageRenderer
           data={flexiblePageData}
           childPages={page.children || []}
+          heroDefaults={settings}
         />
       ) : (
         <section className="bussiness-block define_float seo-service-section">

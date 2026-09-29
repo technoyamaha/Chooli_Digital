@@ -1,4 +1,4 @@
-const { Post, User, Category, Tag, Comment } = require("../models");
+const { Post, Page, User, Category, Tag, Comment } = require("../models");
 const { HomepageSection, HomepageSectionField } = require("../models");
 const { Op } = require("sequelize");
 const slugify = require("../utils/slugify");
@@ -338,6 +338,14 @@ const createPost = async (req, res, next) => {
       });
     }
 
+    const existingPage = await Page.findOne({ where: { slug: finalSlug } });
+    if (existingPage) {
+      return res.status(400).json({
+        error: "Validation Error",
+        message: "This slug is already used by a page",
+      });
+    }
+
     // Create post
     const post = await Post.create({
       title,
@@ -452,6 +460,14 @@ const updatePost = async (req, res, next) => {
         return res.status(400).json({
           error: "Validation Error",
           message: "A post with this slug already exists",
+        });
+      }
+
+      const existingPage = await Page.findOne({ where: { slug } });
+      if (existingPage) {
+        return res.status(400).json({
+          error: "Validation Error",
+          message: "This slug is already used by a page",
         });
       }
     }

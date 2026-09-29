@@ -5,6 +5,7 @@ import Alert from '../../components/common/Alert';
 import Button from '../../components/common/Button';
 import Loading from '../../components/common/Loading';
 import pageService from '../../services/pageService';
+import settingService from '../../services/settingService';
 import uploadService from '../../services/uploadService';
 import FlexiblePageRenderer from '../public/FlexiblePageRenderer';
 import SectionPickerModal from '../../components/admin/SectionPickerModal';
@@ -45,6 +46,7 @@ const getSectionPreview = (section) => {
 };
 
 const SECTION_TYPES = [
+  { value: 'hero', label: 'Hero + CTAs' },
   { value: 'text_media', label: 'Text / Image' },
   { value: 'cards', label: 'Cards' },
   { value: 'comparison', label: 'Comparison' },
@@ -102,6 +104,17 @@ const CARD_ICON_BG_OPTIONS = [
 
 const createDefaultSection = (type) => {
   const section = createFlexibleSection(type);
+
+  if (type === 'hero') {
+    section.title = 'Ready to Scale Your Agency';
+    section.heroAccentTitle = 'Without Expanding Your Team?';
+    section.body = 'Get reliable white label support across SEO, paid media, content and web development — delivered behind your brand.';
+    section.buttonText = 'Book a Partnership Call';
+    section.buttonUrl = '/contact';
+    section.heroSecondaryButtonText = 'Explore White Label Services';
+    section.heroSecondaryButtonUrl = '/services';
+    section.heroTrustPoints = ['Confidential White Label Support', 'Flexible Project & Ongoing Fulfillment'];
+  }
 
   if (type === 'cards') {
     section.title = '<h2>Featured Capabilities & Solutions</h2>';
@@ -246,7 +259,7 @@ const createDefaultSection = (type) => {
   return section;
 };
 
-const ImageField = ({ label, value, altValue, onChange, onAltChange }) => {
+const ImageField = ({ label, value, altValue, onChange, onAltChange, showAlt = true, hint = 'Upload an image for this section.' }) => {
   const [uploading, setUploading] = useState(false);
   const imageUrl = getImageUrl(value);
 
@@ -270,8 +283,14 @@ const ImageField = ({ label, value, altValue, onChange, onAltChange }) => {
       <div className={styles.field}>
         <label>{label}</label>
         <input type="file" accept="image/*" onChange={handleUpload} />
+        <input
+          type="text"
+          value={value || ''}
+          onChange={(event) => onChange(event.target.value)}
+          placeholder="Image URL or /images/filename.png"
+        />
         <small className={styles.hint}>
-          {uploading ? 'Uploading...' : 'Upload an image for this section.'}
+          {uploading ? 'Uploading...' : hint}
         </small>
         {imageUrl && (
           <div className={styles.preview}>
@@ -279,7 +298,7 @@ const ImageField = ({ label, value, altValue, onChange, onAltChange }) => {
           </div>
         )}
       </div>
-      <div className={styles.field}>
+      {showAlt && <div className={styles.field}>
         <label>Image Alt Text</label>
         <input
           type="text"
@@ -287,7 +306,7 @@ const ImageField = ({ label, value, altValue, onChange, onAltChange }) => {
           onChange={(event) => onAltChange(event.target.value)}
           placeholder="Describe the image"
         />
-      </div>
+      </div>}
     </>
   );
 };
@@ -311,6 +330,7 @@ const FlexiblePageBuilder = () => {
     secondaryKeywords: '',
   });
   const [layoutData, setLayoutData] = useState(createFlexiblePageData());
+  const [heroDefaults, setHeroDefaults] = useState({});
   const [parentPages, setParentPages] = useState([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -326,6 +346,12 @@ const FlexiblePageBuilder = () => {
   useEffect(() => {
     fetchPage();
   }, [id]);
+
+  useEffect(() => {
+    settingService.getSettings()
+      .then((data) => setHeroDefaults(data.settings || {}))
+      .catch((error) => console.warn('Failed to load default hero image:', error));
+  }, []);
 
   const sortedSections = useMemo(
     () => (Array.isArray(layoutData.sections) ? layoutData.sections : []),
@@ -468,9 +494,10 @@ const FlexiblePageBuilder = () => {
 
   const handleSelectSection = (type) => {
     const newSection = createDefaultSection(type);
-    if (pickerInsertIndex !== null && pickerInsertIndex >= 0) {
+    const insertIndex = type === 'hero' ? 0 : pickerInsertIndex;
+    if (insertIndex !== null && insertIndex >= 0) {
       const nextSections = [...(layoutData.sections || [])];
-      nextSections.splice(pickerInsertIndex, 0, newSection);
+      nextSections.splice(insertIndex, 0, newSection);
       setLayoutData((prev) => ({ ...prev, sections: nextSections }));
     } else {
       setLayoutData((prev) => ({
@@ -494,7 +521,9 @@ const FlexiblePageBuilder = () => {
     const newSection = createDefaultSection(type);
     setLayoutData((prev) => ({
       ...prev,
-      sections: [...(prev.sections || []), newSection],
+      sections: type === 'hero'
+        ? [newSection, ...(prev.sections || [])]
+        : [...(prev.sections || []), newSection],
     }));
     setCollapsedSectionIds((prev) => {
       const next = new Set(prev);
@@ -854,6 +883,7 @@ const FlexiblePageBuilder = () => {
                     onUpdateItem={updateSectionItem}
                     parentPages={parentPages}
                     pageClass={layoutData.pageClass}
+                    heroDefaults={heroDefaults}
                   />
                   <div className={styles.insertDivider}>
                     <div className={styles.insertDividerLine} />
@@ -1242,6 +1272,7 @@ const FlexiblePageBuilder = () => {
         isOpen={isPreviewModalOpen}
         onClose={() => setIsPreviewModalOpen(false)}
         layoutData={layoutData}
+        heroDefaults={heroDefaults}
         parentPages={parentPages}
         pageTitle={formData.title}
       />
@@ -1268,6 +1299,7 @@ const SectionEditor = ({
   onUpdateItem,
   parentPages = [],
   pageClass = '',
+  heroDefaults = {},
 }) => {
   const iconItemsText = (section.iconItems || []).join('\n');
   const sectionPreview = getSectionPreview(section);
@@ -1337,7 +1369,55 @@ const SectionEditor = ({
         </div>
       </div>
 
-      <CommonContentFields section={section} onUpdate={onUpdate} />
+      {section.type === 'hero' && (
+        <>
+          <p className={styles.hint}>Place this section first to replace the standard page banner.</p>
+          <div className={styles.field}>
+            <label>Headline</label>
+            <input value={section.title || ''} onChange={(event) => onUpdate({ title: event.target.value })} />
+          </div>
+          <div className={styles.field}>
+            <label>Highlighted Headline</label>
+            <input value={section.heroAccentTitle || ''} onChange={(event) => onUpdate({ heroAccentTitle: event.target.value })} />
+          </div>
+          <div className={styles.field}>
+            <label>Supporting Text</label>
+            <textarea value={section.body || ''} onChange={(event) => onUpdate({ body: event.target.value })} rows={3} />
+          </div>
+          <div className={styles.grid}>
+            <div className={styles.field}>
+              <label>Primary Button Text</label>
+              <input value={section.buttonText || ''} onChange={(event) => onUpdate({ buttonText: event.target.value })} />
+            </div>
+            <div className={styles.field}>
+              <label>Primary Button URL</label>
+              <input value={section.buttonUrl || ''} onChange={(event) => onUpdate({ buttonUrl: event.target.value })} placeholder="/contact" />
+            </div>
+            <div className={styles.field}>
+              <label>Secondary Button Text</label>
+              <input value={section.heroSecondaryButtonText || ''} onChange={(event) => onUpdate({ heroSecondaryButtonText: event.target.value })} />
+            </div>
+            <div className={styles.field}>
+              <label>Secondary Button URL</label>
+              <input value={section.heroSecondaryButtonUrl || ''} onChange={(event) => onUpdate({ heroSecondaryButtonUrl: event.target.value })} placeholder="/services" />
+            </div>
+          </div>
+          <div className={styles.field}>
+            <label>Trust Points</label>
+            <textarea
+              value={(section.heroTrustPoints || []).join('\n')}
+              onChange={(event) => onUpdate({ heroTrustPoints: event.target.value.split('\n') })}
+              rows={3}
+              placeholder="One trust point per line"
+            />
+          </div>
+          <ImageField label="Hero Background Image" value={section.heroBackgroundImage} onChange={(value) => onUpdate({ heroBackgroundImage: value })} showAlt={false} hint="Leave blank to use the default image uploaded in Site Settings." />
+          <ImageField label="Mobile Background Image (optional)" value={section.heroMobileBackgroundImage} onChange={(value) => onUpdate({ heroMobileBackgroundImage: value })} showAlt={false} hint="Leave blank to use the default mobile image, or the desktop image if you uploaded one here." />
+          <ImageField label="Hero Logo (optional)" value={section.heroLogo} altValue={section.heroLogoAlt} onChange={(value) => onUpdate({ heroLogo: value })} onAltChange={(value) => onUpdate({ heroLogoAlt: value })} />
+        </>
+      )}
+
+      {section.type !== 'hero' && <CommonContentFields section={section} onUpdate={onUpdate} />}
 
       {section.type === 'text_media' && (
         <>
@@ -1964,6 +2044,7 @@ const SectionEditor = ({
       >
         <FlexiblePageRenderer
           data={{ pageClass: pageClass || '', sections: [section] }}
+          heroDefaults={heroDefaults}
           childPages={parentPages}
         />
       </div>
@@ -2635,7 +2716,7 @@ const SubscriptionPlansEditor = ({
           />
         </div>
         <div className={styles.field}>
-          <label>Ideal For</label>
+          <label>Ideal For Text</label>
           <textarea
             value={item.idealFor || ''}
             onChange={(event) =>
@@ -2644,7 +2725,31 @@ const SubscriptionPlansEditor = ({
           />
         </div>
         <div className={styles.field}>
-          <label>Included Capabilities (one per line)</label>
+          <label>Ideal For Heading</label>
+          <input
+            value={item.idealForLabel || ''}
+            onChange={(event) =>
+              onUpdateItem(sectionIndex, 'cards', itemIndex, {
+                idealForLabel: event.target.value,
+              })
+            }
+            placeholder="Ideal For:"
+          />
+        </div>
+        <div className={styles.field}>
+          <label>Included Support Heading</label>
+          <input
+            value={item.includedSupportTitle || ''}
+            onChange={(event) =>
+              onUpdateItem(sectionIndex, 'cards', itemIndex, {
+                includedSupportTitle: event.target.value,
+              })
+            }
+            placeholder="Included Support:"
+          />
+        </div>
+        <div className={styles.field}>
+          <label>Included Support Items (one per line)</label>
           <textarea
             value={(item.deliverables || []).join('\n')}
             onChange={(event) =>
@@ -2656,6 +2761,21 @@ const SubscriptionPlansEditor = ({
               })
             }
           />
+        </div>
+        <div className={styles.field}>
+          <label>Additional Highlight Box (after Included Support)</label>
+          <FlexibleHtmlEditor
+            value={item.planAdditionalContent || ''}
+            onChange={(value) =>
+              onUpdateItem(sectionIndex, 'cards', itemIndex, {
+                planAdditionalContent: value,
+              })
+            }
+            minHeight={140}
+          />
+          <small className={styles.hint}>
+            This appears in a highlighted box below the Included Support list.
+          </small>
         </div>
         <div className={styles.grid}>
           <div className={styles.field}>

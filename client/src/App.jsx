@@ -57,27 +57,30 @@ const ServiceBuilder = lazy(() => import('./pages/admin/ServiceBuilder'));
 const GivingBackBuilder = lazy(() => import('./pages/admin/GivingBack'));
 
 const SlugRouter = () => {
-  const initialData = useInitialData();
   const { slug } = useParams();
-  const initialType = initialData.route?.slug === slug && ['post', 'page'].includes(initialData.route?.type)
-    ? initialData.route.type
-    : null;
-  const [type, setType] = useState(initialType);
+  // A root-level blog URL stays clean (for example /google-ads-vs-seo).
+  // Check the post endpoint first; only look for a page when that post does
+  // not exist. This means a successful post response never calls pages/slug.
+  const [type, setType] = useState(null);
+  const [resolvedPost, setResolvedPost] = useState(null);
 
   useEffect(() => {
-    if (initialType) return;
     setType(null);
+    setResolvedPost(null);
     api.get(`/public/posts/slug/${slug}`)
-      .then(() => setType('post'))
+      .then((response) => {
+        setResolvedPost(response.data.post);
+        setType('post');
+      })
       .catch(() =>
         api.get(`/public/pages/slug/${slug}`)
           .then(() => setType('page'))
           .catch(() => setType('notfound'))
       );
-  }, [slug, initialType]);
+  }, [slug]);
 
   if (type === null) return <Loading />;
-  if (type === 'post') return <SinglePost />;
+  if (type === 'post') return <SinglePost key={slug} initialPost={resolvedPost} />;
   if (type === 'page') return <SinglePage />;
   return (
     <section className="bussiness-block define_float">

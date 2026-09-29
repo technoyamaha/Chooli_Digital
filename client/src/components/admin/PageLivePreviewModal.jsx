@@ -28,6 +28,7 @@ const PageLivePreviewModal = ({
   isOpen,
   onClose,
   layoutData,
+  heroDefaults = {},
   parentPages = [],
   pageTitle = 'Page Preview',
 }) => {
@@ -109,7 +110,7 @@ const PageLivePreviewModal = ({
                   <p>Add sections in the builder to see the live page preview here.</p>
                 </div>
               ) : (
-                <FlexiblePageRenderer data={layoutData} childPages={parentPages} />
+                <FlexiblePageRenderer data={layoutData} childPages={parentPages} heroDefaults={heroDefaults} />
               )}
             </div>
           </div>

@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useId, useRef, useState } from 'react';
 
 import { Link } from 'react-router-dom';
 import {
@@ -234,6 +234,83 @@ const SectionShell = ({ section, children, baseClass = '' }) => {
   );
 };
 
+const HeroAction = ({ text, url, secondary = false }) => {
+  if (!hasPlainText(text) || !hasPlainText(url)) return null;
+  const className = classNames(styles.heroButton, secondary && styles.heroButtonSecondary);
+  const content = <>{text}<span aria-hidden="true">→</span></>;
+  return /^(https?:)?\/\//i.test(url)
+    ? <a className={className} href={url}>{content}</a>
+    : <Link className={className} to={url}>{content}</Link>;
+};
+
+const HeroSection = ({ section, heroDefaults }) => {
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    setIsMobile(window.innerWidth <= 767);
+    const handleResize = () => {
+      setIsMobile(window.innerWidth <= 650);
+    };
+
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  // Desktop image: Page-level hero image → inner-pages banner from Settings → homepage banner → static fallback
+  const desktopImage = getImageUrl(
+    section.heroBackgroundImage || heroDefaults?.innerPagesBanner || heroDefaults?.bannerImage || '/images/main-banner.png',
+  ) || '';
+
+  // Mobile image: Page-level mobile hero image → mobile inner-pages banner from Settings → desktop image fallback
+  const mobileImage = getImageUrl(
+    section.heroMobileBackgroundImage || heroDefaults?.mobileInnerBanner || desktopImage,
+  ) || '';
+
+  const bannerImage = isMobile && mobileImage ? mobileImage : desktopImage;
+  const logo = getImageUrl(section.heroLogo);
+  const trustPoints = Array.isArray(section.heroTrustPoints)
+    ? section.heroTrustPoints.filter(hasPlainText)
+    : [];
+
+  return (
+    <section className={classNames(styles.hero, sanitizeClassNames(section.customClass))}>
+      {bannerImage && (
+        <div className={styles.heroBackground}>
+          <img src={bannerImage} alt="" fetchpriority="high" />
+        </div>
+      )}
+      <div className={styles.heroOverlay} />
+      <div className={classNames('container', styles.heroContainer, sanitizeClassNames(section.containerClass))}>
+        {logo && <div className={styles.heroLogo}><img src={logo} alt={section.heroLogoAlt || ''} /></div>}
+        <div className={styles.heroContent}>
+          {(hasPlainText(section.title) || hasPlainText(section.heroAccentTitle)) && (
+            <h1 className={styles.heroTitle}>
+              {hasPlainText(section.title) && <span>{stripHtml(section.title)}</span>}
+              {' '}
+              {hasPlainText(section.heroAccentTitle) && <span className={styles.heroAccent}>{stripHtml(section.heroAccentTitle)}</span>}
+            </h1>
+          )}
+          {hasPlainText(section.body) && <p className={styles.heroDescription}>{stripHtml(section.body)}</p>}
+          <div className={styles.heroActions}>
+            <HeroAction text={section.buttonText} url={section.buttonUrl} />
+            <HeroAction text={section.heroSecondaryButtonText} url={section.heroSecondaryButtonUrl} secondary />
+          </div>
+          {trustPoints.length > 0 && (
+            <ul className={styles.heroTrust}>
+              {trustPoints.map((point, index) => (
+                <li key={`${point}-${index}`}>
+                  <span className={styles.heroTrustIcon} aria-hidden="true">{index === 0 ? '✓' : '▥'}</span>
+                  {point}
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+};
+
 const TextMediaSection = ({ section }) => {
   const imageUrl = getImageUrl(section.image);
   const showImage = imageUrl && section.imagePosition !== 'none';
@@ -400,6 +477,10 @@ const TextMediaMetrics = ({ metrics }) => {
 
 const CardsSection = ({ section }) => {
   const cards = (section.cards || []).filter(hasCardContent);
+  const cardsGridRef = useRef(null);
+  const cardsGridId = useId();
+  const [collapsedCardCount, setCollapsedCardCount] = useState(null);
+  const [showAllCards, setShowAllCards] = useState(false);
   const heading = renderSectionHeading(section, { className: 'heading-container-sm' });
   const cardLayout = getCardLayout(section);
   const cardColumns = getCardColumns(section);
@@ -412,6 +493,48 @@ const CardsSection = ({ section }) => {
     serviceScopeCta.text,
     serviceScopeCta.buttonText,
   ].some(hasPlainText);
+
+  useEffect(() => {
+    let animationFrame;
+    const scheduleFrame = window.requestAnimationFrame || ((callback) => window.setTimeout(callback, 0));
+    const cancelFrame = window.cancelAnimationFrame || window.clearTimeout;
+
+    const measureRows = () => {
+      const cardElements = Array.from(cardsGridRef.current?.children || []).filter(
+        (element) => element.classList.contains('flexible-card'),
+      );
+      const rowOffsets = [];
+      let cardsInFirstTwoRows = cardElements.length;
+
+      cardElements.forEach((card, index) => {
+        if (!rowOffsets.some((offset) => Math.abs(offset - card.offsetTop) < 2)) {
+          rowOffsets.push(card.offsetTop);
+          if (rowOffsets.length === 3) cardsInFirstTwoRows = index;
+        }
+      });
+
+      setCollapsedCardCount(
+        rowOffsets.length > 2 ? cardsInFirstTwoRows : null,
+      );
+    };
+
+    const queueMeasurement = () => {
+      // Show every card briefly in the layout before measuring a resized grid.
+      setCollapsedCardCount(null);
+      cancelFrame(animationFrame);
+      animationFrame = scheduleFrame(measureRows);
+    };
+
+    queueMeasurement();
+    window.addEventListener('resize', queueMeasurement);
+
+    return () => {
+      window.removeEventListener('resize', queueMeasurement);
+      cancelFrame(animationFrame);
+    };
+  }, [cards.length, cardColumns, cardLayout]);
+
+  const hasHiddenCards = !showAllCards && collapsedCardCount !== null;
 
   if (!heading && !cards.length && !hasBottomContent && !hasServiceScopeCta) return null;
 
@@ -426,6 +549,8 @@ const CardsSection = ({ section }) => {
     >
       {cards.length > 0 && (
         <div
+          id={cardsGridId}
+          ref={cardsGridRef}
           className={classNames(
             'why-choose-ppc-box-wrapper flexible-card-grid',
             `flexible-card-layout-${cardLayout}`,
@@ -437,6 +562,7 @@ const CardsSection = ({ section }) => {
           {cards.map((card, index) => (
             <Fragment key={card.id || index}>
               <div
+                hidden={hasHiddenCards && index >= collapsedCardCount}
                 className={classNames(
                   'why-choose-ppc-box white-box flexible-card',
                   sanitizeClassNames(card.customClass),
@@ -563,6 +689,19 @@ const CardsSection = ({ section }) => {
           ))}
         </div>
 
+      )}
+      {collapsedCardCount !== null && (
+        <div className={styles.cardsToggle}>
+          <button
+            type="button"
+            className={styles.cardsToggleButton}
+            onClick={() => setShowAllCards((current) => !current)}
+            aria-expanded={showAllCards}
+            aria-controls={cardsGridId}
+          >
+            {showAllCards ? 'View Less' : 'View All Services'}
+          </button>
+        </div>
       )}
       {hasServiceScopeCta && (
         <div className="flexible-service-scope-cta">
@@ -872,14 +1011,14 @@ const SubscriptionPlansSection = ({ section }) => {
 
               {hasPlainText(plan.idealFor) && (
                 <div className="flexible-subscription-plan-ideal">
-                  <strong>Ideal For:</strong>
+                  <strong>{plan.idealForLabel || 'Ideal For:'}</strong>
                   <p>{plan.idealFor}</p>
                 </div>
               )}
 
               {plan.deliverables?.some(hasPlainText) && (
                 <div className="flexible-subscription-plan-capabilities">
-                  <h4>Included Support:</h4>
+                  <h4>{plan.includedSupportTitle || 'Included Support:'}</h4>
                   <ul>
                     {plan.deliverables.filter(hasPlainText).map((capability, capabilityIndex) => (
                       <li key={`${plan.id || index}-capability-${capabilityIndex}`}>
@@ -888,6 +1027,15 @@ const SubscriptionPlansSection = ({ section }) => {
                       </li>
                     ))}
                   </ul>
+                </div>
+              )}
+
+              {hasRichText(plan.planAdditionalContent) && (
+                <div className="flexible-subscription-plan-additional">
+                  {renderRichText(
+                    plan.planAdditionalContent,
+                    'flexible-subscription-plan-additional-content',
+                  )}
                 </div>
               )}
 
@@ -1666,8 +1814,10 @@ const NumberedStepsSection = ({ section }) => {
   );
 };
 
-const renderSection = (section, childPages) => {
+const renderSection = (section, childPages, heroDefaults) => {
   switch (section.type) {
+    case 'hero':
+      return <HeroSection section={section} heroDefaults={heroDefaults} />;
     case 'raw_html':
       return <RawHtmlSection section={section} />;
     case 'carousel':
@@ -1707,10 +1857,10 @@ const renderSection = (section, childPages) => {
 
 
 
-const FlexiblePageRenderer = ({ data, childPages = [] }) => (
+const FlexiblePageRenderer = ({ data, childPages = [], heroDefaults = {} }) => (
   <div className={classNames('flexible-page', sanitizeClassNames(data?.pageClass))}>
     {(data?.sections || []).map((section) => {
-      const renderedSection = renderSection(section, childPages);
+      const renderedSection = renderSection(section, childPages, heroDefaults);
       return renderedSection ? (
         <div className="flexible-section-wrap" key={section.id}>
           {renderedSection}

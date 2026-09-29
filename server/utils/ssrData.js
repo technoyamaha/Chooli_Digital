@@ -17,8 +17,6 @@ const {
   Setting,
   SocialLink,
   Tag,
-  WebDevelopmentPageSection,
-  WebDevelopmentPageSectionField,
   User,
   Comment,
 } = require("../models");
@@ -28,6 +26,25 @@ const toJson = (value) => {
   if (Array.isArray(value)) return value.map(toJson);
   if (typeof value.toJSON === "function") return value.toJSON();
   return value;
+};
+
+const normalizeFaqs = (faq) => {
+  let parsedFaq = faq;
+
+  while (typeof parsedFaq === "string") {
+    try {
+      parsedFaq = JSON.parse(parsedFaq);
+    } catch {
+      return [];
+    }
+  }
+
+  if (Array.isArray(parsedFaq)) return parsedFaq;
+  if (!parsedFaq || typeof parsedFaq !== "object") return [];
+  if (Array.isArray(parsedFaq.faqs)) return parsedFaq.faqs;
+  if (Array.isArray(parsedFaq.items)) return parsedFaq.items;
+  if (parsedFaq.question || parsedFaq.answer) return [parsedFaq];
+  return [];
 };
 
 const normalizePath = (path = "/") => {
@@ -78,8 +95,8 @@ const loadLayoutData = async () => {
   };
 };
 
-const loadPost = (slug) =>
-  Post.findOne({
+const loadPost = async (slug) => {
+  const post = await Post.findOne({
     where: { slug, status: "published" },
     include: [
       { model: User, as: "author", attributes: ["id", "name", "email"] },
@@ -94,6 +111,11 @@ const loadPost = (slug) =>
       },
     ],
   });
+
+  if (!post) return null;
+  const postData = toJson(post);
+  return { ...postData, faq: normalizeFaqs(postData.faq) };
+};
 
 const loadPage = (slug) =>
   Page.findOne({
@@ -229,8 +251,30 @@ const loadRouteData = async (path) => {
   }
 
   if (pathname === "/web-dev") {
-    const apiData = await loadSections(WebDevelopmentPageSection, WebDevelopmentPageSectionField).catch(() => []);
-    return { type: "web-dev", apiData: toJson(apiData) || [], metaData: {} };
+    // The public Web Development page is stored with the other sub-service
+    // pages under the `web-development` slug. Keep SSR in sync with the API
+    // endpoint used by ServiceDetail so navigation does not hydrate with an
+    // empty, legacy payload.
+    const [apiData, page] = await Promise.all([
+      loadSections(SubServicePageSection, SubServicePageSectionField, {
+        page_slug: "web-development",
+        is_active: true,
+      }).catch(() => []),
+      Page.findOne({
+        where: { slug: "web-development" },
+        attributes: ["metaTitle", "metaDescription"],
+        raw: true,
+      }).catch(() => null),
+    ]);
+
+    return {
+      type: "web-dev",
+      apiData: toJson(apiData) || [],
+      metaData: {
+        meta_title: page?.metaTitle || "",
+        meta_description: page?.metaDescription || "",
+      },
+    };
   }
 
   if (slug && !pathname.startsWith("/admin")) {

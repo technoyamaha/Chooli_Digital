@@ -12,6 +12,29 @@ const SECTION_CATEGORIES = [
 
 const SECTION_TEMPLATES = [
   {
+    type: 'hero',
+    label: 'Hero + CTAs',
+    icon: '🏔️',
+    category: 'conversion',
+    badge: 'Page Header',
+    badgeColor: 'blue',
+    description: 'Full-width page hero with background, highlighted headline, two buttons and trust points.',
+    bestFor: 'Flexible page header and primary calls to action',
+    features: [
+      'Desktop and mobile background images',
+      'Optional logo and highlighted headline',
+      'Two editable CTA buttons',
+      'Trust points below the buttons',
+    ],
+    diagram: (
+      <div className={styles.diagramCta}>
+        <div className={styles.diagCtaTitle}>Ready to Scale?</div>
+        <div className={styles.diagCtaSub} />
+        <div className={styles.diagCtaBtn}>Book a Call →</div>
+      </div>
+    ),
+  },
+  {
     type: 'text_media',
     label: 'Text & Media',
     icon: '🖼️',
