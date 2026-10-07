@@ -10,6 +10,7 @@ import {
   hasLeadingHero,
   hasDisplayContent,
   parseFlexiblePageContent,
+  serializeFlexiblePageContent,
 } from '../flexiblePage';
 
 describe('flexible page display guards', () => {
@@ -205,5 +206,34 @@ describe('flexible page display guards', () => {
         }],
       }),
     ).toContain('Excellent support Alex Smith Founder Example Co Technology +20% Growth');
+  });
+});
+
+
+describe('flexible page SLA and specialist settings', () => {
+  it('preserves display settings through save and load', () => {
+    const section = createFlexibleSection('expertise_sla');
+    section.slaBenchmarks = [{ ...createFlexibleBenchmark(), showProgress: false, replacementText: 'Reviewed by our team' }];
+    section.specialistScopeLabel = 'Team Scope';
+    section.tabs = [{ ...createFlexibleCard(), title: 'Tab title', scopeTitle: 'Custom role' }];
+    const loaded = parseFlexiblePageContent(serializeFlexiblePageContent({ sections: [section] }));
+    expect(loaded.sections[0]).toEqual(section);
+    expect(createFlexibleBenchmark()).toMatchObject({ showProgress: true, replacementText: '' });
+  });
+
+  it('includes scope overrides and visible replacement text in page text', () => {
+    const section = {
+      specialistScopeLabel: 'Our Experts',
+      tabs: [{ title: 'Paid Media Specialist', scopeTitle: 'Campaign Partner' }],
+      slaBenchmarks: [
+        { showProgress: false, replacementText: 'Reviewed before delivery' },
+        { showProgress: true, replacementText: 'Hidden draft text' },
+      ],
+    };
+    const text = getFlexiblePageText({ sections: [section] });
+    expect(text).toContain('Our Experts');
+    expect(text).toContain('Campaign Partner');
+    expect(text).toContain('Reviewed before delivery');
+    expect(text).not.toContain('Hidden draft text');
   });
 });

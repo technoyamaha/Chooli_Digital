@@ -59,6 +59,7 @@ const SECTION_TYPES = [
   { value: 'subscription_plans', label: 'Subscription Plans' },
   { value: 'faq', label: 'FAQ' },
   { value: 'cta', label: 'CTA' },
+  { value: 'cta_banner', label: 'Orange CTA Banner' },
   { value: 'icon_list', label: 'Icon List' },
   { value: 'statistics', label: 'Statistics' },
   { value: 'testimonial', label: 'Testimonial' },
@@ -214,7 +215,7 @@ const createDefaultSection = (type) => {
 
   if (type === 'faq') {
     section.title = '<h2>Frequently Asked Questions</h2>';
-    section.subtitle = '<p>Have questions? Find answers to commonly asked questions below.</p>';
+    section.subtitle = '';
     section.faqs = [
       { ...createFlexibleFaq(), question: 'How quickly do campaigns and pages go live?', answer: '<p>Once strategy alignment is complete, initial campaign builds and pages are deployed within 7 to 10 business days.</p>' },
       { ...createFlexibleFaq(), question: 'Can we customize every section and design element?', answer: '<p>Yes! Every block is 100% modular, customizable, and styled to maintain brand consistency across all viewports.</p>' },
@@ -247,6 +248,14 @@ const createDefaultSection = (type) => {
     section.title = '<h2>Key Features & Core Advantages</h2>';
     section.iconItems = ['Hyper-targeted audience reach', 'Advanced conversion analytics', 'Dedicated account management', 'Agile bi-weekly sprints'];
     section.iconListBoxed = true;
+  }
+
+  if (type === 'cta_banner') {
+    section.title = '<h2>Let’s start driving more leads and growing your business—together!</h2>';
+    section.image = '/images/foot.svg';
+    section.imageAlt = 'Chooli mascot';
+    section.buttonText = "Let's Get Started!";
+    section.buttonUrl = '/contact';
   }
 
   if (type === 'cta') {
@@ -1863,6 +1872,8 @@ const SectionEditor = ({
 
       {section.type === 'specialist_tabs' && (
         <SpecialistTabsEditor
+          section={section}
+          onUpdate={onUpdate}
           items={section.tabs || []}
           sectionIndex={sectionIndex}
           onAddItem={onAddItem}
@@ -1902,7 +1913,7 @@ const SectionEditor = ({
         />
       )}
 
-      {section.type === 'cta' && (
+      {['cta', 'cta_banner'].includes(section.type) && (
         <div className={styles.grid}>
           <div className={styles.field}>
             <label>Button Text</label>
@@ -1920,6 +1931,17 @@ const SectionEditor = ({
             />
           </div>
         </div>
+      )}
+
+      {section.type === 'cta_banner' && (
+        <ImageField
+          label="Banner Image / Mascot"
+          value={section.image}
+          altValue={section.imageAlt}
+          onChange={(value) => onUpdate({ image: value })}
+          onAltChange={(value) => onUpdate({ imageAlt: value })}
+          hint="Upload the banner mascot or another image. Clear it for a banner without an image."
+        />
       )}
 
       {section.type === 'icon_list' && (
@@ -2375,6 +2397,8 @@ const ComparisonItemsEditor = ({
 );
 
 const SpecialistTabsEditor = ({
+  section,
+  onUpdate,
   items,
   sectionIndex,
   onAddItem,
@@ -2382,6 +2406,15 @@ const SpecialistTabsEditor = ({
   onUpdateItem,
 }) => (
   <div className={styles.repeaterSection}>
+    <div className={styles.field}>
+      <label>Active Scope Heading</label>
+      <input
+        value={section.specialistScopeLabel ?? ''}
+        onChange={(event) => onUpdate({ specialistScopeLabel: event.target.value })}
+        placeholder="Active Specialist Scope"
+      />
+      <small>Leave blank to use “Active Specialist Scope”.</small>
+    </div>
     <div className={styles.itemToolbar}>
       <h4>Specialists</h4>
       <button
@@ -2414,6 +2447,17 @@ const SpecialistTabsEditor = ({
               }
               placeholder="SEO Specialist"
             />
+          </div>
+          <div className={styles.field}>
+            <label>Active Scope Specialist Name (Optional)</label>
+            <input
+              value={item.scopeTitle || ''}
+              onChange={(event) =>
+                onUpdateItem(sectionIndex, 'tabs', itemIndex, { scopeTitle: event.target.value })
+              }
+              placeholder={item.title || 'Uses the tab title'}
+            />
+            <small>Leave blank to use this specialist’s tab title.</small>
           </div>
           <div className={styles.field}>
             <label>Pod Label</label>
@@ -2552,35 +2596,67 @@ const ExpertiseSlaEditor = ({
               />
             </div>
             <div className={styles.field}>
-              <label>Progress Percentage</label>
-              <input
-                type="number"
-                min="0"
-                max="100"
-                value={item.progress ?? 100}
-                onChange={(event) =>
-                  onUpdateItem(sectionIndex, 'slaBenchmarks', itemIndex, {
-                    progress: event.target.value,
-                  })
-                }
-              />
-            </div>
-            <div className={styles.field}>
-              <label>Bar Color</label>
+              <label>Show Progress Bar?</label>
               <select
-                value={item.color || 'orange'}
+                value={item.showProgress === false ? 'text' : 'bar'}
                 onChange={(event) =>
                   onUpdateItem(sectionIndex, 'slaBenchmarks', itemIndex, {
-                    color: event.target.value,
+                    showProgress: event.target.value === 'bar',
                   })
                 }
               >
-                <option value="orange">Orange</option>
-                <option value="yellow">Yellow</option>
-                <option value="green">Green</option>
-                <option value="navy">Navy</option>
+                <option value="bar">Yes — show a progress bar</option>
+                <option value="text">No — show text instead</option>
               </select>
             </div>
+            {item.showProgress !== false ? (
+              <>
+                <div className={styles.field}>
+                  <label>Progress Percentage</label>
+                  <input
+                    type="number"
+                    min="0"
+                    max="100"
+                    value={item.progress ?? 100}
+                    onChange={(event) =>
+                      onUpdateItem(sectionIndex, 'slaBenchmarks', itemIndex, {
+                        progress: event.target.value,
+                      })
+                    }
+                  />
+                </div>
+                <div className={styles.field}>
+                  <label>Bar Color</label>
+                  <select
+                    value={item.color || 'orange'}
+                    onChange={(event) =>
+                      onUpdateItem(sectionIndex, 'slaBenchmarks', itemIndex, {
+                        color: event.target.value,
+                      })
+                    }
+                  >
+                    <option value="orange">Orange</option>
+                    <option value="yellow">Yellow</option>
+                    <option value="green">Green</option>
+                    <option value="navy">Navy</option>
+                  </select>
+                </div>
+              </>
+            ) : (
+              <div className={styles.field}>
+                <label>Text Instead of Progress Bar</label>
+                <textarea
+                  value={item.replacementText || ''}
+                  onChange={(event) =>
+                    onUpdateItem(sectionIndex, 'slaBenchmarks', itemIndex, {
+                      replacementText: event.target.value,
+                    })
+                  }
+                  placeholder="Describe this benchmark"
+                  rows={3}
+                />
+              </div>
+            )}
           </div>
         </div>
       ))}
