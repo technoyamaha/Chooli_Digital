@@ -243,3 +243,18 @@ describe('FlexiblePageRenderer orange CTA banner', () => {
     expect(container.querySelector('.flexible-cta-banner')).not.toBeInTheDocument();
   });
 });
+
+
+describe('FlexiblePageRenderer subscription plan bottom text', () => {
+  test('renders section text below the plan grid and hides an empty editor value', () => {
+    const section = { id: 'plans', type: 'subscription_plans', cards: [{ id: 'basic', title: 'Basic', planFooterNote: 'Scope agreed before work begins.' }], cardBottomContent: '<p>Need a custom plan? <a href="/contact">Contact our team.</a></p>' };
+    const renderPage = (value) => <MemoryRouter><FlexiblePageRenderer data={createFlexiblePageData({ sections: [value] })} /></MemoryRouter>;
+    const { container, rerender } = render(renderPage(section));
+    const bottom = container.querySelector('.flexible-subscription-plans-bottom-text');
+    expect(container.querySelector('.flexible-subscription-plan-grid').nextElementSibling).toBe(bottom);
+    expect(screen.getByRole('link', { name: 'Contact our team.' })).toHaveAttribute('href', '/contact');
+    expect(screen.getByText('Scope agreed before work begins.')).toBeInTheDocument();
+    rerender(renderPage({ ...section, cardBottomContent: '<p><br></p>' }));
+    expect(container.querySelector('.flexible-subscription-plans-bottom-text')).not.toBeInTheDocument();
+  });
+});

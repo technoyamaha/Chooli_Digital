@@ -1894,13 +1894,26 @@ const SectionEditor = ({
       )}
 
       {section.type === 'subscription_plans' && (
-        <SubscriptionPlansEditor
-          items={section.cards || []}
-          sectionIndex={sectionIndex}
-          onAddItem={onAddItem}
-          onDeleteItem={onDeleteItem}
-          onUpdateItem={onUpdateItem}
-        />
+        <>
+          <SubscriptionPlansEditor
+            items={section.cards || []}
+            sectionIndex={sectionIndex}
+            onAddItem={onAddItem}
+            onDeleteItem={onDeleteItem}
+            onUpdateItem={onUpdateItem}
+          />
+          <div className={styles.field}>
+            <label>Bottom Text</label>
+            <FlexibleHtmlEditor
+              value={section.cardBottomContent || ''}
+              onChange={(value) => onUpdate({ cardBottomContent: value })}
+              minHeight={220}
+            />
+            <small className={styles.hint}>
+              Optional content displayed below the full row of plans.
+            </small>
+          </div>
+        </>
       )}
 
       {section.type === 'faq' && (

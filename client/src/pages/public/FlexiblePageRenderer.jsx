@@ -994,7 +994,7 @@ const SubscriptionPlansSection = ({ section }) => {
   );
   const heading = renderSectionHeading(section, { className: 'heading-container-sm' });
 
-  if (!heading && !plans.length) return null;
+  if (!heading && !plans.length && !hasRichText(section.cardBottomContent)) return null;
 
   return (
     <SectionShell section={section} baseClass="flexible-subscription-plans-section">
@@ -1062,6 +1062,10 @@ const SubscriptionPlansSection = ({ section }) => {
           ))}
         </div>
       )}
+      {renderRichText(section.cardBottomContent, classNames(
+        'flexible-subscription-plans-bottom-text',
+        styles.subscriptionPlansBottomText,
+      ))}
     </SectionShell>
   );
 };

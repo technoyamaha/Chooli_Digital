@@ -1257,3 +1257,18 @@
     .ctaBannerButton { margin-bottom: 0; font-size: 18px; gap: 16px; padding-left: 20px; }
     .ctaBannerArrow { width: 48px; height: 48px; }
 }
+
+.subscriptionPlansBottomText {
+    margin-top: 32px;
+    color: rgba(89, 88, 93, 0.9);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.subscriptionPlansBottomText > :last-child {
+    margin-bottom: 0;
+}
+
+@media (max-width: 600px) {
+    .subscriptionPlansBottomText { margin-top: 24px; }
+}
