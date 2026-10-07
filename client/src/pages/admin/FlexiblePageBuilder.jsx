@@ -118,7 +118,7 @@ const createDefaultSection = (type) => {
 
   if (type === 'cards') {
     section.title = '<h2>Featured Capabilities & Solutions</h2>';
-    section.subtitle = '<p>Custom-tailored digital strategies designed for maximum reach and scalable performance.</p>';
+    section.subtitle = '';
     section.cardLayout = 'grid';
     section.cardColumns = 'auto';
     section.cardNumbering = false;
@@ -131,7 +131,7 @@ const createDefaultSection = (type) => {
 
   if (type === 'comparison') {
     section.title = '<h2>Why Choose Our Approach</h2>';
-    section.subtitle = '<p>See the tangible differences our dedicated partnership brings to your business.</p>';
+    section.subtitle = '';
     section.comparisonLeftTitle = 'Standard Agency Model';
     section.comparisonLeftBadge = 'The Old Way';
     section.comparisonRightTitle = 'Our Growth Partnership';
@@ -195,7 +195,7 @@ const createDefaultSection = (type) => {
 
   if (type === 'subscription_plans') {
     section.title = '<h2>Transparent Pricing & Growth Plans</h2>';
-    section.subtitle = '<p>Choose the right level of partnership for your business growth trajectory.</p>';
+    section.subtitle = '';
     section.cards = [
       { ...createFlexibleCard(), title: '<h3>Starter</h3>', subtitle: '$999 / mo', body: '<p>Essential features for growing startups seeking steady market validation.</p>' },
       { ...createFlexibleCard(), title: '<h3>Professional</h3>', subtitle: '$2,499 / mo', badge: 'Most Popular', body: '<p>Comprehensive acceleration package for scaling established businesses.</p>' },

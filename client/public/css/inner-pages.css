@@ -76,7 +76,7 @@ section.bussiness-block.define_float.contact-section p.disc { max-width: 940px; 
 .seo-strategy-grid .disp-blk { gap: 20px; display: flex; flex-direction: column; }
 .seo-strategy-grid { gap: 30px; }
 .seo-strategy-grid .white-box, .white-box { background: #FFFFFF; padding: 40px; border-radius: 20px; height: 100%; }
-.seo-strategy-grid h4, .why-choose-ppc-box h4 { font-family: Cal Sans; font-weight: 400; font-size: 26px; line-height: 100%; letter-spacing: 0%; vertical-align: middle; text-transform: capitalize; color: #F07027; }
+.seo-strategy-grid h4, .why-choose-ppc-box h4, .seo-strategy-grid h3, .why-choose-ppc-box h3 { font-family: Cal Sans; font-weight: 400; font-size: 26px; line-height: 100%; letter-spacing: 0%; vertical-align: middle; text-transform: capitalize; color: #F07027; }
 .seo-strategy-grid .disc { margin-bottom: 20px; }
 .seo-strategy-grid .disc:last-child { margin-bottom: 0; }
 .seo-benefits-list li { font-family: Golos Text; font-weight: 400; font-size: 20px; line-height: 32px; letter-spacing: 0%; color: #59585DE5; display: flex; align-items: flex-start; gap: 16px; }
@@ -623,7 +623,7 @@ section.main-contact-page-sec .contact-wrapper  .form-main-ryt {
     .about-banner-content h1 { font-size: 50px; line-height: 60px; }
     .bussiness-block .botm-aset-col img { max-width: 300px; }
     .commitment-inner-grid { grid-template-columns: 1fr; }
-    .seo-strategy-grid h4, .why-choose-ppc-box h4 { font-size: 24px; }
+    .seo-strategy-grid h4, .why-choose-ppc-box h4, .seo-strategy-grid h3, .why-choose-ppc-box h3 { font-size: 24px; }
     .seo-services-tab-wrapper { padding: 10px; }
     .seo-service-tab-content { padding: 20px !important; margin-top: 10px !important; }
     .seo-service-tab-inner-box-wrapper { grid-template-columns: 1fr !important; gap: 20px !important; }
@@ -770,7 +770,7 @@ section.web-dev-icon.built-for-louisville-sec {
     .about-banner-content h1 { font-size: 44px; line-height: 54px; }
     .heading-wrapper { margin-bottom: 30px !important; }
     .seo-benefits-list li { font-size: 16px; line-height: 26px;}
-    .seo-strategy-grid h4, .why-choose-ppc-box h4 { font-size: 22px; }
+    .seo-strategy-grid h4, .why-choose-ppc-box h4, .seo-strategy-grid h3, .why-choose-ppc-box h3 { font-size: 22px; }
     .seo-comprehensive-section .heading-wrapper { margin-bottom: 30px; gap: 20px; }
     .rank-higher-wrapper { border-radius: 20px !important; }
     .seo-service-tab-content { border-radius: 15px; }

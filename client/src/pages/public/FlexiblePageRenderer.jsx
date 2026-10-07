@@ -610,7 +610,7 @@ const CardsSection = ({ section }) => {
                 )}
 
                 {hasRichText(card.title) && (
-                  <h4 dangerouslySetInnerHTML={{ __html: card.title }} />
+                  <h3 dangerouslySetInnerHTML={{ __html: card.title }} />
                 )}
                 {cardLayout === 'service_scope' && hasPlainText(card.subtitle) && (
                   <span className="flexible-service-scope-subtitle">{card.subtitle}</span>
@@ -792,7 +792,7 @@ const ComparisonColumn = ({ section, side, positive }) => {
               />
               <div>
                 {hasRichText(item.title) && (
-                  <h4 dangerouslySetInnerHTML={{ __html: item.title }} />
+                  <h3 dangerouslySetInnerHTML={{ __html: item.title }} />
                 )}
                 {renderRichText(item.body)}
               </div>
@@ -1018,7 +1018,7 @@ const SubscriptionPlansSection = ({ section }) => {
 
               {plan.deliverables?.some(hasPlainText) && (
                 <div className="flexible-subscription-plan-capabilities">
-                  <h4>{plan.includedSupportTitle || 'Included Support:'}</h4>
+                  <h3>{plan.includedSupportTitle || 'Included Support:'}</h3>
                   <ul>
                     {plan.deliverables.filter(hasPlainText).map((capability, capabilityIndex) => (
                       <li key={`${plan.id || index}-capability-${capabilityIndex}`}>
