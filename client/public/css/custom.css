@@ -3217,7 +3217,7 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     position: relative;
 }
 
-.flexible-card h4 {
+.flexible-card h4, .flexible-card h3 {
     margin-bottom: 0;
     color: #1c1c28;
     font-size: 26px;
@@ -3226,7 +3226,7 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     transition: color 0.25s ease;
 }
 
-.flexible-card:hover h4 {
+.flexible-card:hover h4, .flexible-card:hover h3 {
     color: #F07027;
 }
 
@@ -3591,7 +3591,7 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     white-space: nowrap;
 }
 
-.flexible-card-layout-agency_features .flexible-card h4 {
+.flexible-card-layout-agency_features .flexible-card h4, .flexible-card-layout-agency_features .flexible-card h3 {
     font-size: 24px;
     line-height: 1.25;
     color: rgba(15, 23, 43, 1);
@@ -3977,7 +3977,7 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     line-height: 1;
 }
 
-.flexible-card-layout-agency_workflow .flexible-card h4 {
+.flexible-card-layout-agency_workflow .flexible-card h4, .flexible-card-layout-agency_workflow .flexible-card h3 {
     grid-column: 1 / -1;
     grid-row: 2;
     color: rgba(15, 23, 43, 1);
@@ -4204,7 +4204,7 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     margin-top: 1px;
 }
 
-.flexible-comparison-item h4 {
+.flexible-comparison-item h4, .flexible-comparison-item h3 {
     margin: 0 0 12px;
     color: rgba(15, 23, 43, 1);
     font-family: 'Cal Sans';
@@ -4931,7 +4931,28 @@ section.main-blog-details-section p a, section.main-blog-details-section li a {
 article.flexible-comparison-column.is-negative footer.flexible-comparison-column-footer strong {
     color: rgba(236, 0, 63, 1);
 }
-
+.cards-with-bottom-content-sec .flexible-service-scope-cta h3 {
+    font-size: 18px;
+    font-weight: 400;
+    text-align: center;
+    line-height: 28px;
+}
+.cards-with-bottom-content-sec span.flexible-service-scope-cta-icon {
+    display: none;
+}
+.cards-with-bottom-content-sec .flexible-service-scope-cta {
+    padding: 0 !important;
+    background: transparent;
+    box-shadow: none;
+    border-radius: 0;
+    display: block;
+}
+.build-website-most-popular-section .flexible-subscription-plan {
+    background: rgb(249 249 249);
+}
+.client-testimonial-with-white-bg-sec .flexible-testimonial-list-card {
+    background: #f4f4f4;
+}
 
 /*==================----------------Resposnive-start-here---------------------=====================*/
 
@@ -5928,10 +5949,10 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
 .seo-result-that-matter-sec .flexible-card-layout-boxed .flexible-card h4 { line-height: 29px; font-size: 22px; }
 .dental-seo-comes-challenges-sec.flexible-carousel-section .heading-wrapper { margin-bottom: 10px !important; }
 .build-a-stronger-search-section .white-box.flexible-card h4 { font-size: 22px; line-height: 32px; }
-.seo-strategy-grid h4, .why-choose-ppc-box h4 { font-size: 24px; line-height: 31px; }
+.seo-strategy-grid h4, .why-choose-ppc-box h4, .seo-strategy-grid h3, .why-choose-ppc-box h3 { font-size: 24px; line-height: 31px; }
 .flexible-specialist-tab-list { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 .heading-wrapper { gap: 20px; }
-.flexible-cards-layout-service_scope .flexible-card-layout-service_scope .flexible-card h4, .flexible-card-layout-agency_workflow .flexible-card h4, .flexible-comparison-item h4, .flexible-comparison-column-heading h3, .flexible-card-layout-agency_features .flexible-card h4 { font-size: 22px; }
+.flexible-cards-layout-service_scope .flexible-card-layout-service_scope .flexible-card h4, .flexible-card-layout-agency_workflow .flexible-card h4, .flexible-comparison-item h4, .flexible-comparison-column-heading h3, .flexible-card-layout-agency_features .flexible-card h4 , .flexible-card-layout-agency_features .flexible-card h3, .flexible-card-layout-agency_workflow .flexible-card h3, .flexible-comparison-item h3 { font-size: 22px; }
 .flexible-expertise-item, .flexible-subscription-plan, .flexible-specialist-tab, .flexible-service-scope-cta, .flexible-comparison-column { padding: 20px 15px !important; border-radius: 20px; }
 .flexsible-page-main .flexible-card { padding: 20px 15px !important; }
 .flexible-card-layout-ghost_grid { grid-template-columns: 1fr; }
@@ -6075,7 +6096,10 @@ section.content-inner-1 .counter-reset .counter-increment { height: 100%; }
 .the-challenges-section .white-box h4 { font-size: 22px; line-height: 29px; }
 .our-strategic-main-section .why-choose-ppc-box h4 { font-size: 22px; line-height: 30px; }
 .flexible-comparison-column-footer > div { flex-wrap: wrap; }
-
+.cards-with-bottom-content-sec .flexible-service-scope-cta h3 {
+    font-size: 16px;
+    line-height: 26px;
+}
 }
 
 @media (max-width:480px) {
