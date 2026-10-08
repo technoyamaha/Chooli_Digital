@@ -69,8 +69,12 @@
     text-transform: none;
 }
 
-.heroTitle span {
-    display: block;
+.heroTitle :is(h1, h2, h3, h4, h5, h6, p) {
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    color: inherit;
+    margin: 0;
 }
 
 .heroTitle .heroAccent {
@@ -84,6 +88,15 @@
     font-size: 22px;
     line-height: 1.28;
     font-weight: 500;
+}
+
+.heroDescription :is(p, ul, ol) {
+    font: inherit;
+    color: inherit;
+}
+
+.heroDescription > :last-child {
+    margin-bottom: 0;
 }
 
 .heroActions {

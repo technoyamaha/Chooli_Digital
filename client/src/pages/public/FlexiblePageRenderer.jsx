@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import {
   getFlexiblePageText,
   getImageUrl,
+  getHeroHeadlineHtml,
   hasDisplayContent,
   hasRichText,
   parseFlexiblePageContent,
@@ -268,6 +269,7 @@ const HeroSection = ({ section, heroDefaults }) => {
 
   const bannerImage = isMobile && mobileImage ? mobileImage : desktopImage;
   const logo = getImageUrl(section.heroLogo);
+  const headline = getHeroHeadlineHtml(section);
   const trustPoints = Array.isArray(section.heroTrustPoints)
     ? section.heroTrustPoints.filter(hasPlainText)
     : [];
@@ -283,14 +285,8 @@ const HeroSection = ({ section, heroDefaults }) => {
       <div className={classNames('container', styles.heroContainer, sanitizeClassNames(section.containerClass))}>
         {logo && <div className={styles.heroLogo}><img src={logo} alt={section.heroLogoAlt || ''} /></div>}
         <div className={styles.heroContent}>
-          {(hasPlainText(section.title) || hasPlainText(section.heroAccentTitle)) && (
-            <h1 className={styles.heroTitle}>
-              {hasPlainText(section.title) && <span>{stripHtml(section.title)}</span>}
-              {' '}
-              {hasPlainText(section.heroAccentTitle) && <span className={styles.heroAccent}>{stripHtml(section.heroAccentTitle)}</span>}
-            </h1>
-          )}
-          {hasPlainText(section.body) && <p className={styles.heroDescription}>{stripHtml(section.body)}</p>}
+          {headline && <div className={styles.heroTitle} dangerouslySetInnerHTML={{ __html: headline }} />}
+          {renderRichText(section.body, styles.heroDescription)}
           <div className={styles.heroActions}>
             <HeroAction text={section.buttonText} url={section.buttonUrl} />
             <HeroAction text={section.heroSecondaryButtonText} url={section.heroSecondaryButtonUrl} secondary />

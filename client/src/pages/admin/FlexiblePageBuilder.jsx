@@ -23,6 +23,7 @@ import {
   createSectionId,
   FLEXIBLE_PAGE_VERSION,
   getImageUrl,
+  getHeroHeadlineHtml,
   parseFlexiblePageContent,
   serializeFlexiblePageContent,
   stripHtml,
@@ -107,9 +108,8 @@ const createDefaultSection = (type) => {
   const section = createFlexibleSection(type);
 
   if (type === 'hero') {
-    section.title = 'Ready to Scale Your Agency';
-    section.heroAccentTitle = 'Without Expanding Your Team?';
-    section.body = 'Get reliable white label support across SEO, paid media, content and web development — delivered behind your brand.';
+    section.title = '<h1>Ready to Scale Your Agency <span style="color: #ff671b; display: block;">Without Expanding Your Team?</span></h1>';
+    section.body = '<p>Get reliable white label support across SEO, paid media, content and web development — delivered behind your brand.</p>';
     section.buttonText = 'Book a Partnership Call';
     section.buttonUrl = '/contact';
     section.heroSecondaryButtonText = 'Explore White Label Services';
@@ -1383,15 +1383,20 @@ const SectionEditor = ({
           <p className={styles.hint}>Place this section first to replace the standard page banner.</p>
           <div className={styles.field}>
             <label>Headline</label>
-            <input value={section.title || ''} onChange={(event) => onUpdate({ title: event.target.value })} />
-          </div>
-          <div className={styles.field}>
-            <label>Highlighted Headline</label>
-            <input value={section.heroAccentTitle || ''} onChange={(event) => onUpdate({ heroAccentTitle: event.target.value })} />
+            <FlexibleHtmlEditor
+              value={getHeroHeadlineHtml(section)}
+              onChange={(value) => onUpdate({ title: value, heroAccentTitle: '' })}
+              minHeight={220}
+            />
+            <small className={styles.hint}>Use the editor’s text color tool to highlight any part of the headline.</small>
           </div>
           <div className={styles.field}>
             <label>Supporting Text</label>
-            <textarea value={section.body || ''} onChange={(event) => onUpdate({ body: event.target.value })} rows={3} />
+            <FlexibleHtmlEditor
+              value={section.body || ''}
+              onChange={(value) => onUpdate({ body: value })}
+              minHeight={220}
+            />
           </div>
           <div className={styles.grid}>
             <div className={styles.field}>

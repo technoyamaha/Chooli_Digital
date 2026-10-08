@@ -7,6 +7,7 @@ import {
   createFlexibleTestimonial,
   getFlexiblePageText,
   getImageUrl,
+  getHeroHeadlineHtml,
   hasLeadingHero,
   hasDisplayContent,
   parseFlexiblePageContent,
@@ -14,6 +15,14 @@ import {
 } from '../flexiblePage';
 
 describe('flexible page display guards', () => {
+  it('combines legacy hero headlines without losing the highlighted line', () => {
+    expect(getHeroHeadlineHtml({ title: 'Build & Grow', heroAccentTitle: 'Better Online' }))
+      .toBe('<h1>Build &amp; Grow <span style="color: #ff671b; display: block;">Better Online</span></h1>');
+    expect(getHeroHeadlineHtml({ title: '<h1>Build <em>better</em></h1>', heroAccentTitle: '' }))
+      .toBe('<h1>Build <em>better</em></h1>');
+    expect(getHeroHeadlineHtml({ title: '<p><br></p>' })).toBe('');
+  });
+
   it('recognizes a hero only when it leads the page', () => {
     expect(hasLeadingHero({ sections: [{ type: 'hero' }, { type: 'cards' }] })).toBe(true);
     expect(hasLeadingHero({ sections: [{ type: 'cards' }, { type: 'hero' }] })).toBe(false);

@@ -75,6 +75,18 @@ describe('FlexiblePageRenderer dynamic case-study grid', () => {
 });
 
 describe('FlexiblePageRenderer hero', () => {
+  test('preserves rich headline formatting and supporting text links', () => {
+    render(<MemoryRouter><FlexiblePageRenderer data={createFlexiblePageData({ sections: [{
+      id: 'rich-hero', type: 'hero',
+      title: '<h1>Build <span style="color: rgb(240, 112, 39)">Better Online</span></h1>',
+      body: '<p>Work with <strong>our specialists</strong>.</p><p><a href="/services">Explore our services</a></p>',
+    }] })} /></MemoryRouter>);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Build Better Online');
+    expect(screen.getByText('Better Online')).toHaveStyle({ color: 'rgb(240, 112, 39)' });
+    expect(screen.getByText('our specialists').tagName).toBe('STRONG');
+    expect(screen.getByRole('link', { name: 'Explore our services' })).toHaveAttribute('href', '/services');
+  });
+
   test('uses the uploaded site image until a page image is provided', () => {
     const section = { id: 'hero', type: 'hero', title: 'Agency support', heroBackgroundImage: '' };
     const heroDefaults = {

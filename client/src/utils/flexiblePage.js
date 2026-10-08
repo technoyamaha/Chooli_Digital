@@ -245,6 +245,23 @@ export const hasRichText = (value) =>
 // Rich-text editors commonly send values such as `<p><br></p>` for an empty field.
 export const hasDisplayContent = hasRichText;
 
+// Older heroes stored the orange line separately. Combine it for the editor
+// and renderer until the page is saved with a single rich-text headline.
+export const getHeroHeadlineHtml = (section) => {
+  const escapeText = (value) => stripHtml(value)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;');
+  if (hasDisplayContent(section.heroAccentTitle)) {
+    const title = hasDisplayContent(section.title) ? escapeText(section.title) : '';
+    return `<h1>${title}${title ? ' ' : ''}<span style="color: #ff671b; display: block;">${escapeText(section.heroAccentTitle)}</span></h1>`;
+  }
+  if (!hasDisplayContent(section.title)) return '';
+  return /<[^>]+>/.test(section.title)
+    ? section.title
+    : `<h1>${escapeText(section.title)}</h1>`;
+};
+
 export const hasOrangeCtaBanner = (data) => Boolean(data?.sections?.some((section) =>
   section.type === 'cta_banner' && (
     hasDisplayContent(section.title) ||
