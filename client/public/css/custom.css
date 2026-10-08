@@ -1144,7 +1144,7 @@ button.awesome-btn:hover {
     justify-content: space-between;
 }
 
-.site-footer .top-inner-col .left-content h4 {
+.site-footer .top-inner-col .left-content :is(h4, .pre-footer-cta-text) {
     font-style: normal;
     font-weight: 400;
     font-size: 28px;
@@ -5121,7 +5121,7 @@ h2.sub-h2, .sub-h2 h2 { font-size: 44px; line-height: 60px; }
 
     .site-footer .top-inner-col { padding: 0 20px; }
 
-    .site-footer .top-inner-col .left-content h4 { font-size: 24px; line-height: 34px; }
+    .site-footer .top-inner-col .left-content :is(h4, .pre-footer-cta-text) { font-size: 24px; line-height: 34px; }
 
     .site-footer .top-grid-main { padding: 100px 0; }
 
@@ -5613,7 +5613,7 @@ section.cal-to-action-blk { padding-top: 60px; }
 
 .site-footer .top-grid-main { padding: 60px 0; }
 
-.site-footer .top-inner-col .left-content h4 { font-size: 22px; line-height: 30px; }
+.site-footer .top-inner-col .left-content :is(h4, .pre-footer-cta-text) { font-size: 22px; line-height: 30px; }
 
 .float-btn { padding: 10px; gap: 8px; }
 
@@ -6210,3 +6210,6 @@ form.contact-from-main { gap: 22px; }
 
 
 
+
+.site-footer .pre-footer-cta-text > * { font: inherit; color: inherit; }
+.site-footer .pre-footer-cta-text > :last-child { margin-bottom: 0; }

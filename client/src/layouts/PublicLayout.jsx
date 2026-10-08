@@ -379,6 +379,9 @@ const PublicLayout = () => {
           </main>
 
           <Footer
+            preFooterCtaText={settings?.preFooterCtaText}
+            preFooterCtaButtonText={settings?.preFooterCtaButtonText}
+            preFooterCtaButtonUrl={settings?.preFooterCtaButtonUrl}
             logo={
               settings?.footerLogo ||
               getAssetPath("/images/chooli/footer-logo.svg")
