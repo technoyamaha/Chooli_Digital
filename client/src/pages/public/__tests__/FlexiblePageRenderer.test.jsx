@@ -126,3 +126,135 @@ describe('FlexiblePageRenderer hero', () => {
     expect(screen.getByText('Confidential support')).toBeInTheDocument();
   });
 });
+
+
+describe('FlexiblePageRenderer SLA benchmark display', () => {
+  test('keeps legacy progress bars and supports text per benchmark', () => {
+    const data = createFlexiblePageData({
+      sections: [{
+        id: 'benchmarks', type: 'expertise_sla',
+        slaBenchmarks: [
+          { id: 'legacy', label: 'Response target', value: '< 30 min', progress: 95 },
+          { id: 'text', label: 'Quality review', value: '2-step QA', showProgress: false, replacementText: 'Reviewed before delivery.' },
+        ],
+      }],
+    });
+    const { container } = render(<MemoryRouter><FlexiblePageRenderer data={data} /></MemoryRouter>);
+    expect(container.querySelectorAll('.flexible-sla-track')).toHaveLength(1);
+    expect(container.querySelector('.flexible-sla-progress')).toHaveStyle({ width: '95%' });
+    expect(screen.getByText('Reviewed before delivery.')).toBeInTheDocument();
+    expect(screen.getByText('2-step QA')).toBeInTheDocument();
+  });
+
+  test('renders text-only benchmarks and clamps progress values', () => {
+    const data = createFlexiblePageData({
+      sections: [{
+        id: 'benchmarks', type: 'expertise_sla',
+        slaBenchmarks: [
+          { showProgress: false, replacementText: 'Your delivery commitment.' },
+          { label: 'Upper bound', progress: 120 },
+          { label: 'Lower bound', progress: -10 },
+          { label: 'Hidden bar', showProgress: false, replacementText: '   ' },
+        ],
+      }],
+    });
+    const { container } = render(<MemoryRouter><FlexiblePageRenderer data={data} /></MemoryRouter>);
+    expect(screen.getByText('Your delivery commitment.')).toBeInTheDocument();
+    const bars = container.querySelectorAll('.flexible-sla-progress');
+    expect(bars).toHaveLength(2);
+    expect(bars[0]).toHaveStyle({ width: '100%' });
+    expect(bars[1]).toHaveStyle({ width: '0%' });
+  });
+});
+
+describe('FlexiblePageRenderer specialist scope headings', () => {
+  test('uses editable headings and falls back to the selected tab title', () => {
+    const data = createFlexiblePageData({
+      sections: [{
+        id: 'specialists', type: 'specialist_tabs', specialistScopeLabel: 'Your Team Scope',
+        tabs: [
+          { id: 'paid', title: 'Paid Media Specialist', scopeTitle: 'Campaign Partner', body: 'Paid campaign support' },
+          { id: 'seo', title: 'SEO Specialist', scopeTitle: '   ', body: 'Organic search support' },
+        ],
+      }],
+    });
+    render(<MemoryRouter><FlexiblePageRenderer data={data} /></MemoryRouter>);
+    expect(screen.getByRole('heading', { name: 'Your Team Scope • Campaign Partner' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('tab', { name: /SEO Specialist/ }));
+    expect(screen.getByRole('heading', { name: 'Your Team Scope • SEO Specialist' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: /Campaign Partner/ })).not.toBeInTheDocument();
+  });
+
+  test('preserves the scope heading for older sections without new settings', () => {
+    const data = createFlexiblePageData({
+      sections: [{ id: 'legacy', type: 'specialist_tabs', tabs: [{ title: 'Web Designer' }] }],
+    });
+    render(<MemoryRouter><FlexiblePageRenderer data={data} /></MemoryRouter>);
+    expect(screen.getByRole('heading', { name: 'Active Specialist Scope • Web Designer' })).toBeInTheDocument();
+  });
+});
+
+
+describe('FlexiblePageRenderer SLA layout classes', () => {
+  test('updates the left column class when benchmark display changes', () => {
+    const section = { id: 'sla', type: 'expertise_sla', slaBenchmarks: [
+      { label: 'Response target', progress: 99 },
+      { label: 'QA', showProgress: false, replacementText: 'Two reviews' },
+    ] };
+    const renderPage = (data) => <MemoryRouter><FlexiblePageRenderer data={createFlexiblePageData({ sections: [data] })} /></MemoryRouter>;
+    const { container, rerender } = render(renderPage(section));
+    expect(container.querySelector('.flexible-expertise-sla-left')).toHaveClass('with-progressbar');
+    expect(container.querySelector('.flexible-expertise-sla-left')).not.toHaveClass('without-progressbar');
+    rerender(renderPage({ ...section, slaBenchmarks: section.slaBenchmarks.map((item) => ({ ...item, showProgress: false })) }));
+    expect(container.querySelector('.flexible-expertise-sla-left')).toHaveClass('without-progressbar');
+    expect(container.querySelector('.flexible-expertise-sla-left')).not.toHaveClass('with-progressbar');
+    expect(container.querySelector('.flexible-sla-track')).not.toBeInTheDocument();
+  });
+
+  test('uses without-progressbar when no benchmarks are displayed', () => {
+    const { container } = render(<MemoryRouter><FlexiblePageRenderer data={createFlexiblePageData({ sections: [
+      { id: 'sla', type: 'expertise_sla', slaPanelTitle: 'Benchmarks', slaBenchmarks: [{ progress: 99 }] },
+    ] })} /></MemoryRouter>);
+    expect(container.querySelector('.flexible-expertise-sla-left')).toHaveClass('without-progressbar');
+  });
+});
+
+describe('FlexiblePageRenderer orange CTA banner', () => {
+  test('renders editable text, image and button without changing existing CTA sections', () => {
+    const section = { id: 'banner', type: 'cta_banner', title: '<h2>Grow your business together</h2>', body: '<p>Speak to our team.</p>', image: '/images/foot.svg', imageAlt: 'Our mascot', buttonText: 'Start a project', buttonUrl: '/contact?source=banner' };
+    const { container, rerender } = render(<MemoryRouter><FlexiblePageRenderer data={createFlexiblePageData({ sections: [section] })} /></MemoryRouter>);
+    expect(screen.getByRole('heading', { name: 'Grow your business together' })).toBeInTheDocument();
+    expect(screen.getByText('Speak to our team.')).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'Our mascot' })).toHaveAttribute('src', '/images/foot.svg');
+    expect(screen.getByRole('link', { name: 'Start a project' })).toHaveAttribute('href', '/contact?source=banner');
+    expect(container.querySelector('.flexible-cta-banner')).toBeInTheDocument();
+    rerender(<MemoryRouter><FlexiblePageRenderer data={createFlexiblePageData({ sections: [{ ...section, image: '', buttonUrl: '', type: 'cta' }] })} /></MemoryRouter>);
+    expect(container.querySelector('.flexible-cta')).toBeInTheDocument();
+    expect(container.querySelector('.flexible-cta-banner')).not.toBeInTheDocument();
+  });
+
+  test('supports optional images and uses the contact destination by default', () => {
+    const { container, rerender } = render(<MemoryRouter><FlexiblePageRenderer data={createFlexiblePageData({ sections: [
+      { id: 'banner', type: 'cta_banner', title: 'Contact us', buttonText: 'Get started' },
+    ] })} /></MemoryRouter>);
+    expect(screen.queryByRole('img')).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Get started' })).toHaveAttribute('href', '/contact');
+    rerender(<MemoryRouter><FlexiblePageRenderer data={createFlexiblePageData({ sections: [{ id: 'empty', type: 'cta_banner', title: '<p><br></p>' }] })} /></MemoryRouter>);
+    expect(container.querySelector('.flexible-cta-banner')).not.toBeInTheDocument();
+  });
+});
+
+
+describe('FlexiblePageRenderer subscription plan bottom text', () => {
+  test('renders section text below the plan grid and hides an empty editor value', () => {
+    const section = { id: 'plans', type: 'subscription_plans', cards: [{ id: 'basic', title: 'Basic', planFooterNote: 'Scope agreed before work begins.' }], cardBottomContent: '<p>Need a custom plan? <a href="/contact">Contact our team.</a></p>' };
+    const renderPage = (value) => <MemoryRouter><FlexiblePageRenderer data={createFlexiblePageData({ sections: [value] })} /></MemoryRouter>;
+    const { container, rerender } = render(renderPage(section));
+    const bottom = container.querySelector('.flexible-subscription-plans-bottom-text');
+    expect(container.querySelector('.flexible-subscription-plan-grid').nextElementSibling).toBe(bottom);
+    expect(screen.getByRole('link', { name: 'Contact our team.' })).toHaveAttribute('href', '/contact');
+    expect(screen.getByText('Scope agreed before work begins.')).toBeInTheDocument();
+    rerender(renderPage({ ...section, cardBottomContent: '<p><br></p>' }));
+    expect(container.querySelector('.flexible-subscription-plans-bottom-text')).not.toBeInTheDocument();
+  });
+});

@@ -884,7 +884,8 @@ const ComparisonSection = ({ section }) => {
 
 const ExpertiseSlaSection = ({ section }) => {
   const benchmarks = (section.slaBenchmarks || []).filter(
-    (item) => hasPlainText(item?.label) || hasPlainText(item?.value),
+    (item) => hasPlainText(item?.label) || hasPlainText(item?.value)
+      || (item?.showProgress === false && hasPlainText(item?.replacementText)),
   );
   const expertiseItems = (section.cards || []).filter(hasCardContent);
   const hasIntro = hasRichText(section.title) || hasRichText(section.subtitle) || hasRichText(section.body);
@@ -899,7 +900,12 @@ const ExpertiseSlaSection = ({ section }) => {
   return (
     <SectionShell section={section} baseClass="flexible-expertise-sla-section">
       <div className="flexible-expertise-sla-grid">
-        <div className="flexible-expertise-sla-left">
+        <div className={classNames(
+          'flexible-expertise-sla-left',
+          benchmarks.some((benchmark) => benchmark.showProgress !== false)
+            ? 'with-progressbar'
+            : 'without-progressbar',
+        )}>
           {renderTitle(section.title)}
           {renderRichText(section.subtitle, 'flexible-expertise-sla-subtitle')}
           {renderRichText(section.body, 'flexible-expertise-sla-intro')}
@@ -924,12 +930,16 @@ const ExpertiseSlaSection = ({ section }) => {
                           <span>{benchmark.label}</span>
                           <strong>{benchmark.value}</strong>
                         </div>
-                        <span className="flexible-sla-track" aria-hidden="true">
-                          <span
-                            className={`flexible-sla-progress is-${color}`}
-                            style={{ width: `${progress}%` }}
-                          />
-                        </span>
+                        {benchmark.showProgress !== false ? (
+                          <span className="flexible-sla-track" aria-hidden="true">
+                            <span
+                              className={`flexible-sla-progress is-${color}`}
+                              style={{ width: `${progress}%` }}
+                            />
+                          </span>
+                        ) : hasPlainText(benchmark.replacementText) ? (
+                          <p className={styles.slaReplacementText}>{benchmark.replacementText}</p>
+                        ) : null}
                       </div>
                     );
                   })}
@@ -984,7 +994,7 @@ const SubscriptionPlansSection = ({ section }) => {
   );
   const heading = renderSectionHeading(section, { className: 'heading-container-sm' });
 
-  if (!heading && !plans.length) return null;
+  if (!heading && !plans.length && !hasRichText(section.cardBottomContent)) return null;
 
   return (
     <SectionShell section={section} baseClass="flexible-subscription-plans-section">
@@ -1052,6 +1062,10 @@ const SubscriptionPlansSection = ({ section }) => {
           ))}
         </div>
       )}
+      {renderRichText(section.cardBottomContent, classNames(
+        'flexible-subscription-plans-bottom-text',
+        styles.subscriptionPlansBottomText,
+      ))}
     </SectionShell>
   );
 };
@@ -1424,7 +1438,8 @@ const SpecialistTabsSection = ({ section }) => {
               </span>
               <div className="flexible-specialist-scope-copy">
                 <h3>
-                  Active Specialist Scope <span>• {stripHtml(activeSpecialist.title)}</span>
+                  {stripHtml(section.specialistScopeLabel) || 'Active Specialist Scope'}{' '}
+                  <span>• {stripHtml(activeSpecialist.scopeTitle) || stripHtml(activeSpecialist.title) || `Specialist ${activeIndex + 1}`}</span>
                 </h3>
                 {renderRichText(activeSpecialist.body, 'flexible-specialist-scope-body')}
               </div>
@@ -1533,6 +1548,42 @@ const CtaSection = ({ section }) => {
       )}
     </div>
   </SectionShell>
+  );
+};
+
+const CtaBannerSection = ({ section }) => {
+  const hasButton = hasPlainText(section.buttonText);
+  const hasContent = hasRichText(section.title) || hasRichText(section.body);
+  const hasBannerImage = hasImage(section.image);
+
+  if (!hasContent && !hasButton && !hasBannerImage) return null;
+
+  return (
+    <SectionShell section={section} baseClass="flexible-cta-banner-section">
+      <div className={classNames(
+        'flexible-cta-banner',
+        styles.ctaBanner,
+        hasBannerImage && styles.ctaBannerWithImage,
+      )}>
+        {hasContent && (
+          <div className={styles.ctaBannerCopy}>
+            {hasRichText(section.title) && (
+              <div className={styles.ctaBannerTitle} dangerouslySetInnerHTML={{ __html: section.title }} />
+            )}
+            {renderRichText(section.body, styles.ctaBannerBody)}
+          </div>
+        )}
+        {hasBannerImage && (
+          <img className={styles.ctaBannerImage} src={getImageUrl(section.image)} alt={section.imageAlt || ''} />
+        )}
+        {hasButton && (
+          <a className={styles.ctaBannerButton} href={section.buttonUrl || '/contact'}>
+            <span>{section.buttonText}</span>
+            <span className={styles.ctaBannerArrow} aria-hidden="true"><ArrowIcon /></span>
+          </a>
+        )}
+      </div>
+    </SectionShell>
   );
 };
 
@@ -1847,6 +1898,8 @@ const renderSection = (section, childPages, heroDefaults) => {
       return <SpecialistTabsSection section={section} />;
     case 'faq':
       return <FaqSection section={section} />;
+    case 'cta_banner':
+      return <CtaBannerSection section={section} />;
     case 'cta':
       return <CtaSection section={section} />;
     case 'text_media':

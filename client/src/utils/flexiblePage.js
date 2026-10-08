@@ -78,6 +78,7 @@ export const createFlexibleSection = (type = 'text_media') => ({
   slaButtonText: '',
   slaButtonUrl: '',
   slaBenchmarks: [],
+  specialistScopeLabel: 'Active Specialist Scope',
   comparisonLeftTitle: '',
   comparisonLeftSubtitle: '',
   comparisonLeftBadge: '',
@@ -121,6 +122,7 @@ export const createFlexibleCard = () => ({
   calloutTitle: '',
   calloutBody: '',
   subtitle: '',
+  scopeTitle: '',
   deliverablesTitle: '',
   deliverables: [],
   footerMeta: '',
@@ -153,6 +155,8 @@ export const createFlexibleBenchmark = () => ({
   value: '',
   progress: 100,
   color: 'orange',
+  showProgress: true,
+  replacementText: '',
 });
 
 export const createFlexibleTestimonial = () => ({
@@ -255,6 +259,7 @@ export const getFlexiblePageText = (data) => {
       section.slaPanelTitle,
       section.slaBadge,
       section.slaButtonText,
+      section.specialistScopeLabel,
     );
     pieces.push(section.contentBoxTitle);
     pieces.push(section.rawHtml);
@@ -268,7 +273,7 @@ export const getFlexiblePageText = (data) => {
     (section.statisticsMetrics || []).forEach((item) =>
       pieces.push(item.value, item.label, item.detail),
     );
-    (section.slaBenchmarks || []).forEach((item) => pieces.push(item.label, item.value));
+    (section.slaBenchmarks || []).forEach((item) => pieces.push(item.label, item.value, item.showProgress === false ? item.replacementText : null));
     pieces.push(section.testimonialQuote, section.testimonialAuthor, section.testimonialRole);
     (section.testimonials || []).forEach((item) =>
       pieces.push(
@@ -322,7 +327,7 @@ export const getFlexiblePageText = (data) => {
     (section.comparisonLeftItems || []).forEach((item) => pieces.push(item.title, item.body));
     (section.comparisonRightItems || []).forEach((item) => pieces.push(item.title, item.body));
     (section.tabs || []).forEach((item) =>
-      pieces.push(item.title, item.subtitle, item.body, item.footerMeta),
+      pieces.push(item.title, item.subtitle, item.scopeTitle, item.body, item.footerMeta),
     );
     (section.faqs || []).forEach((item) => pieces.push(item.question, item.answer));
   });

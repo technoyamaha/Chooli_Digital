@@ -23,6 +23,13 @@ describe('SectionPickerModal', () => {
     expect(screen.getByText('FAQ Accordion')).toBeInTheDocument();
   });
 
+  it('offers the orange CTA banner as an editable section', () => {
+    const handleSelect = vi.fn();
+    render(<SectionPickerModal isOpen={true} onClose={() => {}} onSelectSection={handleSelect} />);
+    fireEvent.click(screen.getByText('Orange CTA Banner'));
+    expect(handleSelect).toHaveBeenCalledWith('cta_banner');
+  });
+
   it('filters templates when searching', () => {
     render(
       <SectionPickerModal

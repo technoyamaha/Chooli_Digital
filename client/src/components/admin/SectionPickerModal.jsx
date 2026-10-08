@@ -455,6 +455,29 @@ const SECTION_TEMPLATES = [
     ),
   },
   {
+    type: 'cta_banner',
+    label: 'Orange CTA Banner',
+    icon: '📣',
+    category: 'conversion',
+    badge: 'Editable',
+    badgeColor: 'rose',
+    description: 'Orange rounded banner with editable text, a mascot image, and a call-to-action button.',
+    bestFor: 'Contact prompts and promotional banners anywhere on a flexible page',
+    features: [
+      'Editable heading and supporting text',
+      'Upload or remove the mascot image',
+      'Editable button label and destination',
+      'Responsive layout for desktop and mobile',
+    ],
+    diagram: (
+      <div className={styles.diagramCta}>
+        <div className={styles.diagCtaTitle}>Grow Your Business</div>
+        <div className={styles.diagCtaSub} />
+        <div className={styles.diagCtaBtn}>Let’s Get Started!</div>
+      </div>
+    ),
+  },
+  {
     type: 'cta',
     label: 'Call to Action (CTA)',
     icon: '🚀',

@@ -3718,7 +3718,7 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     line-height: 1.2;
 }
 
-.flexible-cards-layout-service_scope .flexible-card-layout-service_scope .flexible-card h4 {
+.flexible-cards-layout-service_scope .flexible-card-layout-service_scope .flexible-card h4 , .flexible-cards-layout-service_scope .flexible-card-layout-service_scope .flexible-card h3 {
     grid-column: 1 / -1;
     grid-row: 2;
     margin: 0px 0 8px;
@@ -4954,6 +4954,17 @@ article.flexible-comparison-column.is-negative footer.flexible-comparison-column
     background: #f4f4f4;
 }
 
+.without-progressbar .flexible-sla-benchmark span {
+    color: #f07027;
+}
+.without-progressbar .flexible-sla-benchmarks {
+    gap: 15px;
+}
+.without-progressbar .flexible-sla-panel-header {
+    margin-bottom: 20px;
+}
+
+
 /*==================----------------Resposnive-start-here---------------------=====================*/
 
 @media (max-width: 1890px) and (min-width: 1701px) {
@@ -5952,7 +5963,7 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
 .seo-strategy-grid h4, .why-choose-ppc-box h4, .seo-strategy-grid h3, .why-choose-ppc-box h3 { font-size: 24px; line-height: 31px; }
 .flexible-specialist-tab-list { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 .heading-wrapper { gap: 20px; }
-.flexible-cards-layout-service_scope .flexible-card-layout-service_scope .flexible-card h4, .flexible-card-layout-agency_workflow .flexible-card h4, .flexible-comparison-item h4, .flexible-comparison-column-heading h3, .flexible-card-layout-agency_features .flexible-card h4 , .flexible-card-layout-agency_features .flexible-card h3, .flexible-card-layout-agency_workflow .flexible-card h3, .flexible-comparison-item h3 { font-size: 22px; }
+.flexible-cards-layout-service_scope .flexible-card-layout-service_scope .flexible-card h4,.flexible-cards-layout-service_scope .flexible-card-layout-service_scope .flexible-card h3, .flexible-card-layout-agency_workflow .flexible-card h4, .flexible-comparison-item h4, .flexible-comparison-column-heading h3, .flexible-card-layout-agency_features .flexible-card h4 , .flexible-card-layout-agency_features .flexible-card h3, .flexible-card-layout-agency_workflow .flexible-card h3, .flexible-comparison-item h3 { font-size: 22px; }
 .flexible-expertise-item, .flexible-subscription-plan, .flexible-specialist-tab, .flexible-service-scope-cta, .flexible-comparison-column { padding: 20px 15px !important; border-radius: 20px; }
 .flexsible-page-main .flexible-card { padding: 20px 15px !important; }
 .flexible-card-layout-ghost_grid { grid-template-columns: 1fr; }
