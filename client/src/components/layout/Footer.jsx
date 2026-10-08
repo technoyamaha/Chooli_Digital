@@ -15,6 +15,7 @@ const Footer = ({
   preFooterCtaText,
   preFooterCtaButtonText,
   preFooterCtaButtonUrl,
+  showPreFooterCta = true,
 }) => {
   const location = useLocation()
   const currentYear = new Date().getFullYear()
@@ -40,7 +41,7 @@ const Footer = ({
   return (
     <footer className="site-footer define_float" role="contentinfo">
       {/* Top CTA Section */}
-      <div className="top-grid-main">
+      {showPreFooterCta && <div className="top-grid-main">
         <div className="container">
           <div className="top-inner-col">
             <div className="left-content">
@@ -63,7 +64,7 @@ const Footer = ({
             </div>
           </div>
         </div>
-      </div>
+      </div>}
 
       {/* Bottom Footer Section */}
       <div className="footer-botom-grid">

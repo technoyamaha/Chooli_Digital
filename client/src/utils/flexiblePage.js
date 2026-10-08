@@ -245,6 +245,15 @@ export const hasRichText = (value) =>
 // Rich-text editors commonly send values such as `<p><br></p>` for an empty field.
 export const hasDisplayContent = hasRichText;
 
+export const hasOrangeCtaBanner = (data) => Boolean(data?.sections?.some((section) =>
+  section.type === 'cta_banner' && (
+    hasDisplayContent(section.title) ||
+    hasDisplayContent(section.body) ||
+    hasDisplayContent(section.buttonText) ||
+    Boolean(getImageUrl(section.image))
+  ),
+));
+
 export const getFlexiblePageText = (data) => {
   const pieces = [data?.listingCard?.excerpt];
 

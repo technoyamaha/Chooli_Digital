@@ -7,6 +7,7 @@ import FlexiblePageRenderer from './FlexiblePageRenderer';
 import {
   getFlexiblePageText,
   hasLeadingHero,
+  hasOrangeCtaBanner,
   hasDisplayContent,
   parseFlexiblePageContent,
 } from '../../utils/flexiblePage';
@@ -20,7 +21,7 @@ const SinglePage = () => {
     ? initialData.route.page
     : null;
   const navigate = useNavigate();
-  const { setBannerTitle, setHeroBannerHidden, settings } = useOutletContext();
+  const { setBannerTitle, setHeroBannerHidden, setFooterCtaHidden, settings } = useOutletContext();
   const [page, setPage] = useState(initialPage);
   const [loading, setLoading] = useState(!initialPage);
   const [error, setError] = useState(null);
@@ -45,6 +46,14 @@ const SinglePage = () => {
       hidden: hasLeadingHero(parseFlexiblePageContent(page.content)),
     });
   }, [page, slug, location.pathname, setHeroBannerHidden]);
+
+  useEffect(() => {
+    if (page?.slug !== slug) return;
+    setFooterCtaHidden({
+      pathname: location.pathname,
+      hidden: hasOrangeCtaBanner(parseFlexiblePageContent(page.content)),
+    });
+  }, [page, slug, location.pathname, setFooterCtaHidden]);
 
   const fetchPage = async () => {
     try {

@@ -3226,7 +3226,7 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     transition: color 0.25s ease;
 }
 
-.flexible-card:hover h4, .flexible-card:hover h3 {
+.flexible-card:hover h4 {
     color: #F07027;
 }
 
@@ -3595,6 +3595,7 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     font-size: 24px;
     line-height: 1.25;
     color: rgba(15, 23, 43, 1);
+    margin-bottom:10px;
 }
 
 .flexible-card-layout-agency_features .flexible-card > .disc {
@@ -3800,7 +3801,9 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     align-items: center;
     justify-content: space-between;
     border-top: 1px solid rgba(226, 232, 240, 0.8);
+    margin-top: 12px;
 }
+
 
 .flexible-service-scope-footer a, .flexible-service-scope-footer > span {
     color: rgba(240, 112, 39, 1);
@@ -4964,6 +4967,14 @@ article.flexible-comparison-column.is-negative footer.flexible-comparison-column
     margin-bottom: 20px;
 }
 
+.build-website-most-popular-section .flexible-subscription-plan.is-featured {
+    background: #fff;
+    border-color: #f07027;
+}
+.strong-ppc-fifty-heading-nd-img .ppc-inner-grid {
+    grid-template-columns: 1fr 1fr;
+}
+
 
 /*==================----------------Resposnive-start-here---------------------=====================*/
 
@@ -5756,6 +5767,7 @@ section.bussiness-block.local-business-sec { margin-bottom: 60px; }
 .ds-challenge, .flexible-carousel-card { flex: 0 0 calc((100% - 28px) / 2); }
 .list-main-col, .ds-actions-sec__media { width: 100%; }
 .ds-actions-sec__media img { min-height: 280px; }
+.strong-ppc-fifty-heading-nd-img .ppc-inner-grid { grid-template-columns: 1fr; }
 
 }
 
