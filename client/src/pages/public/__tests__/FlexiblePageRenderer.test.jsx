@@ -74,6 +74,52 @@ describe('FlexiblePageRenderer dynamic case-study grid', () => {
   });
 });
 
+describe('FlexiblePageRenderer Text / Image bottom text', () => {
+  const section = {
+    id: 'text-image', type: 'text_media', title: '<h2>Our approach</h2>',
+    body: '<p>Running content</p>', image: '/images/foot.svg',
+    textMediaBottomContent: '<p>Additional <strong>details</strong></p>',
+  };
+  const renderPage = (overrides) => <MemoryRouter><FlexiblePageRenderer data={createFlexiblePageData({
+    sections: [{ ...section, ...overrides }],
+  })} /></MemoryRouter>;
+
+  test('places centered bottom text after the entire grid', () => {
+    const { container } = render(renderPage({ textMediaBottomPosition: 'center' }));
+    const grid = container.querySelector('.business-inner-grid');
+    const bottom = container.querySelector('.flexible-text-media-bottom');
+    expect(grid.nextElementSibling).toBe(bottom);
+    expect(screen.getByText('details').tagName).toBe('STRONG');
+  });
+
+  test.each([
+    ['left', 'left', '.image-wrapper'],
+    ['right', 'left', '.ryt-content-td'],
+    ['left', 'right', '.ryt-content-td'],
+    ['right', 'right', '.image-wrapper'],
+  ])('places %s bottom text in the correct column when the image is %s', (position, imagePosition, selector) => {
+    const { container } = render(renderPage({ textMediaBottomPosition: position, imagePosition }));
+    const column = container.querySelector(selector);
+    expect(column.lastElementChild).toBe(container.querySelector('.flexible-text-media-bottom'));
+  });
+
+  test('places bottom text after the checklist box in its column', () => {
+    const { container } = render(renderPage({
+      contentBoxEnabled: true, listItems: ['Included service'], textMediaBottomPosition: 'right',
+    }));
+    const box = container.querySelector('.flexible-checklist-box');
+    expect(box.nextElementSibling).toBe(container.querySelector('.flexible-text-media-bottom'));
+  });
+
+  test('keeps side-positioned bottom text visible without an image and hides empty editor content', () => {
+    const { container, rerender } = render(renderPage({ image: '', textMediaBottomPosition: 'right' }));
+    expect(container.querySelector('.ryt-content-td').lastElementChild)
+      .toBe(container.querySelector('.flexible-text-media-bottom'));
+    rerender(renderPage({ textMediaBottomContent: '<p><br></p>' }));
+    expect(container.querySelector('.flexible-text-media-bottom')).not.toBeInTheDocument();
+  });
+});
+
 describe('FlexiblePageRenderer hero', () => {
   test('preserves rich headline formatting and supporting text links', () => {
     render(<MemoryRouter><FlexiblePageRenderer data={createFlexiblePageData({ sections: [{

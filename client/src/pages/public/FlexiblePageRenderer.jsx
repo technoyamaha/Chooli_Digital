@@ -325,6 +325,14 @@ const TextMediaSection = ({ section }) => {
   const metricsPosition = section.textMediaMetricsPosition === 'above_content'
     ? 'above_content'
     : 'below_content';
+  const bottomPosition = ['left', 'right'].includes(section.textMediaBottomPosition)
+    ? section.textMediaBottomPosition
+    : 'center';
+  const bottomText = renderRichText(section.textMediaBottomContent, classNames(
+    'flexible-text-media-bottom',
+    styles.textMediaBottomContent,
+    bottomPosition === 'center' && styles.textMediaBottomCentered,
+  ));
 
   if (
     !heading &&
@@ -332,6 +340,7 @@ const TextMediaSection = ({ section }) => {
     !hasRichText(section.body) &&
     !hasRichText(section.contentBoxTitle) &&
     !hasRichText(section.contentBoxBottomContent) &&
+    !bottomText &&
     !listItems.length &&
     !metrics.length &&
     !hasPlainText(section.buttonText)
@@ -339,15 +348,16 @@ const TextMediaSection = ({ section }) => {
     return null;
   }
 
-  const renderImageColumn = (columnHeading = null) => (
+  const renderImageColumn = (columnHeading = null, columnBottom = null) => (
     <div className="left-img-col-td image-wrapper">
       {columnHeading}
       {moveBodyWithImage && renderRichText(section.body, 'disp-blk disc')}
       <img src={imageUrl} alt={section.imageAlt || ''} />
+      {columnBottom}
     </div>
   );
 
-  const renderContentColumn = (columnHeading = null) => (
+  const renderContentColumn = (columnHeading = null, columnBottom = null) => (
     <div className="ryt-content-td">
       {columnHeading}
       {metricsPosition === 'above_content' && <TextMediaMetrics metrics={metrics} />}
@@ -378,10 +388,11 @@ const TextMediaSection = ({ section }) => {
         </div>
       )}
       {metricsPosition === 'below_content' && <TextMediaMetrics metrics={metrics} />}
+      {columnBottom}
     </div>
   );
 
-  const renderChecklistBoxColumn = (columnHeading = null) => (
+  const renderChecklistBoxColumn = (columnHeading = null, columnBottom = null) => (
     <div className="flexible-checklist-column">
       {columnHeading}
       <div className="flexible-checklist-box white-box">
@@ -401,6 +412,7 @@ const TextMediaSection = ({ section }) => {
         </ul>
         {renderRichText(section.contentBoxBottomContent, 'flexible-checklist-box-bottom')}
       </div>
+      {columnBottom}
     </div>
   );
 
@@ -448,9 +460,12 @@ const TextMediaSection = ({ section }) => {
               ? heading
               : null;
 
-          return <Fragment key={column.key}>{column.render(columnHeading)}</Fragment>;
+          const columnBottom = bottomPosition !== 'center' &&
+            (columns.length === 1 || column.side === bottomPosition) ? bottomText : null;
+          return <Fragment key={column.key}>{column.render(columnHeading, columnBottom)}</Fragment>;
         })}
       </div>
+      {bottomPosition === 'center' && bottomText}
     </SectionShell>
   );
 };

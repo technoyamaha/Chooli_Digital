@@ -741,6 +741,19 @@
     gap: 20px;
 }
 
+.textMediaBottomContent {
+    margin-top: 24px;
+    overflow-wrap: anywhere;
+}
+
+.textMediaBottomContent > :last-child {
+    margin-bottom: 0;
+}
+
+.textMediaBottomCentered {
+    text-align: center;
+}
+
 .textMediaMetricCard {
     padding: 20px 30px;
     border-radius: 20px;

@@ -52,6 +52,8 @@ export const createFlexibleSection = (type = 'text_media') => ({
   contentBoxBottomContent: '',
   textMediaMetrics: [],
   textMediaMetricsPosition: 'below_content',
+  textMediaBottomContent: '',
+  textMediaBottomPosition: 'center',
   statisticsMetrics: [],
   statisticsChartTitle: '',
   statisticsChart: '',
@@ -288,6 +290,7 @@ export const getFlexiblePageText = (data) => {
       section.specialistScopeLabel,
     );
     pieces.push(section.contentBoxTitle);
+    pieces.push(section.textMediaBottomContent);
     pieces.push(section.rawHtml);
     pieces.push(section.iconListTitle);
     (section.listItems || []).forEach((item) => pieces.push(item));

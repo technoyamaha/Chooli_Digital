@@ -1519,6 +1519,25 @@ const SectionEditor = ({
             onDeleteItem={onDeleteItem}
             onUpdateItem={onUpdateItem}
           />
+          <div className={styles.field}>
+            <label>Bottom Text Position</label>
+            <select
+              value={section.textMediaBottomPosition || 'center'}
+              onChange={(event) => onUpdate({ textMediaBottomPosition: event.target.value })}
+            >
+              <option value="center">Center — below all section content</option>
+              <option value="left">Left — after the left column content</option>
+              <option value="right">Right — after the right column content</option>
+            </select>
+          </div>
+          <div className={styles.field}>
+            <label>Bottom Text</label>
+            <FlexibleHtmlEditor
+              value={section.textMediaBottomContent || ''}
+              onChange={(value) => onUpdate({ textMediaBottomContent: value })}
+              minHeight={220}
+            />
+          </div>
           {section.contentBoxEnabled && (
             <>
               <div className={styles.field}>
