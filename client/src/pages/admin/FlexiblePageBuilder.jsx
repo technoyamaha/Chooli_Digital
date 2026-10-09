@@ -13,6 +13,7 @@ import PageLivePreviewModal from '../../components/admin/PageLivePreviewModal';
 import VisualCanvasEditor from '../../components/admin/VisualCanvasEditor';
 import {
   createFlexibleCard,
+  createFlexibleSubscriptionPlan,
   createFlexibleBenchmark,
   createFlexibleComparisonItem,
   createFlexibleFaq,
@@ -198,9 +199,9 @@ const createDefaultSection = (type) => {
     section.title = '<h2>Transparent Pricing & Growth Plans</h2>';
     section.subtitle = '';
     section.cards = [
-      { ...createFlexibleCard(), title: '<h3>Starter</h3>', subtitle: '$999 / mo', body: '<p>Essential features for growing startups seeking steady market validation.</p>' },
-      { ...createFlexibleCard(), title: '<h3>Professional</h3>', subtitle: '$2,499 / mo', badge: 'Most Popular', body: '<p>Comprehensive acceleration package for scaling established businesses.</p>' },
-      { ...createFlexibleCard(), title: '<h3>Enterprise</h3>', subtitle: 'Custom Quote', body: '<p>Dedicated bespoke infrastructure, custom SLA, and priority team access.</p>' },
+      { ...createFlexibleSubscriptionPlan(), title: 'Starter', subtitle: '$999 / mo', body: '<p>Essential features for growing startups seeking steady market validation.</p>' },
+      { ...createFlexibleSubscriptionPlan(), title: 'Professional', subtitle: '$2,499 / mo', badge: 'Most Popular', body: '<p>Comprehensive acceleration package for scaling established businesses.</p>' },
+      { ...createFlexibleSubscriptionPlan(), title: 'Enterprise', subtitle: 'Custom Quote', body: '<p>Dedicated bespoke infrastructure, custom SLA, and priority team access.</p>' },
     ];
   }
 
@@ -628,7 +629,9 @@ const FlexiblePageBuilder = () => {
       ...prev,
       sections: prev.sections.map((section, index) =>
         index === sectionIndex
-          ? { ...section, [collectionKey]: [...(section[collectionKey] || []), item] }
+          ? { ...section, [collectionKey]: [...(section[collectionKey] || []),
+              section.type === 'subscription_plans' && collectionKey === 'cards'
+                ? createFlexibleSubscriptionPlan() : item] }
           : section,
       ),
     }));
@@ -2821,7 +2824,15 @@ const SubscriptionPlansEditor = ({
           </label>
         </div>
         <div className={styles.field}>
-          <label>Plan Description</label>
+          <label>Best For Heading</label>
+          <input
+            value={item.planDescriptionTitle || ''}
+            onChange={(event) => onUpdateItem(sectionIndex, 'cards', itemIndex, { planDescriptionTitle: event.target.value })}
+            placeholder="Best For"
+          />
+        </div>
+        <div className={styles.field}>
+          <label>Best For / Description</label>
           <FlexibleHtmlEditor
             value={item.body || ''}
             onChange={(value) => onUpdateItem(sectionIndex, 'cards', itemIndex, { body: value })}
@@ -2829,16 +2840,7 @@ const SubscriptionPlansEditor = ({
           />
         </div>
         <div className={styles.field}>
-          <label>Ideal For Text</label>
-          <textarea
-            value={item.idealFor || ''}
-            onChange={(event) =>
-              onUpdateItem(sectionIndex, 'cards', itemIndex, { idealFor: event.target.value })
-            }
-          />
-        </div>
-        <div className={styles.field}>
-          <label>Ideal For Heading</label>
+          <label>Project Scope Heading</label>
           <input
             value={item.idealForLabel || ''}
             onChange={(event) =>
@@ -2846,7 +2848,15 @@ const SubscriptionPlansEditor = ({
                 idealForLabel: event.target.value,
               })
             }
-            placeholder="Ideal For:"
+            placeholder="Project Scope"
+          />
+        </div>
+        <div className={styles.field}>
+          <label>Project Scope Text</label>
+          <FlexibleHtmlEditor
+            value={item.idealFor || ''}
+            onChange={(value) => onUpdateItem(sectionIndex, 'cards', itemIndex, { idealFor: value })}
+            minHeight={140}
           />
         </div>
         <div className={styles.field}>
@@ -2876,7 +2886,15 @@ const SubscriptionPlansEditor = ({
           />
         </div>
         <div className={styles.field}>
-          <label>Additional Highlight Box (after Included Support)</label>
+          <label>Primary Benefit Heading</label>
+          <input
+            value={item.planBenefitTitle || ''}
+            onChange={(event) => onUpdateItem(sectionIndex, 'cards', itemIndex, { planBenefitTitle: event.target.value })}
+            placeholder="Primary Benefit"
+          />
+        </div>
+        <div className={styles.field}>
+          <label>Primary Benefit / Additional Highlight Text</label>
           <FlexibleHtmlEditor
             value={item.planAdditionalContent || ''}
             onChange={(value) =>
@@ -2887,7 +2905,7 @@ const SubscriptionPlansEditor = ({
             minHeight={140}
           />
           <small className={styles.hint}>
-            This appears in a highlighted box below the Included Support list.
+            The heading and highlighted box are added automatically below Included Support. Enter only the text here.
           </small>
         </div>
         <div className={styles.grid}>

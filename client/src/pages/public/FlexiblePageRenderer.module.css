@@ -1292,6 +1292,13 @@
     overflow-wrap: anywhere;
 }
 
+.planBenefitBody,
+.planBenefitBody p {
+    color: rgba(89, 88, 93, 0.9);
+    font-size: 15px;
+    line-height: 18px;
+}
+
 .subscriptionPlansBottomText > :last-child {
     margin-bottom: 0;
 }

@@ -1001,6 +1001,7 @@ const SubscriptionPlansSection = ({ section }) => {
       hasRichText(plan?.title) ||
       hasRichText(plan?.body) ||
       hasPlainText(plan?.idealFor) ||
+      hasRichText(plan?.planAdditionalContent) ||
       (Array.isArray(plan?.deliverables) && plan.deliverables.some(hasPlainText)),
   );
   const heading = renderSectionHeading(section, { className: 'heading-container-sm' });
@@ -1026,14 +1027,19 @@ const SubscriptionPlansSection = ({ section }) => {
                 </span>
               )}
               {hasRichText(plan.title) && (
-                <h3 dangerouslySetInnerHTML={{ __html: plan.title }} />
+                <h3 dangerouslySetInnerHTML={{ __html: plan.title.replace(/<\/?h[1-6]\b[^>]*>/gi, '') }} />
               )}
-              {renderRichText(plan.body, 'flexible-subscription-plan-description')}
+              {hasRichText(plan.body) && (
+                <div className="flexible-subscription-plan-description">
+                  {hasPlainText(plan.planDescriptionTitle) && <p><b>{plan.planDescriptionTitle}</b></p>}
+                  {renderRichText(plan.body)}
+                </div>
+              )}
 
               {hasPlainText(plan.idealFor) && (
                 <div className="flexible-subscription-plan-ideal">
                   <strong>{plan.idealForLabel || 'Ideal For:'}</strong>
-                  <p>{plan.idealFor}</p>
+                  {/<[^>]+>/.test(plan.idealFor) ? renderRichText(plan.idealFor) : <p>{plan.idealFor}</p>}
                 </div>
               )}
 
@@ -1053,10 +1059,14 @@ const SubscriptionPlansSection = ({ section }) => {
 
               {hasRichText(plan.planAdditionalContent) && (
                 <div className="flexible-subscription-plan-additional">
-                  {renderRichText(
-                    plan.planAdditionalContent,
-                    'flexible-subscription-plan-additional-content',
-                  )}
+                  {hasPlainText(plan.planBenefitTitle) ? (
+                    <div className="flexible-subscription-plan-additional-content">
+                      <div className="flexible-subscription-plan-description-bottom">
+                        <b><span className="top-text-bold">{plan.planBenefitTitle}</span></b>
+                        {renderRichText(plan.planAdditionalContent, classNames('bottom-para-text', styles.planBenefitBody))}
+                      </div>
+                    </div>
+                  ) : renderRichText(plan.planAdditionalContent, 'flexible-subscription-plan-additional-content')}
                 </div>
               )}
 

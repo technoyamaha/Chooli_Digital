@@ -304,6 +304,41 @@ describe('FlexiblePageRenderer orange CTA banner', () => {
 
 
 describe('FlexiblePageRenderer subscription plan bottom text', () => {
+  test('builds the campaign plan structure from separate content fields', () => {
+    const { container } = render(<MemoryRouter><FlexiblePageRenderer data={createFlexiblePageData({ sections: [{
+      id: 'plans', type: 'subscription_plans', cards: [{
+        id: 'launch', title: 'Campaign Launch & Setup',
+        planDescriptionTitle: 'Best For', body: '<p>Businesses launching a new PPC campaign.</p>',
+        idealForLabel: 'Project Scope', idealFor: '<p>A defined <strong>setup project</strong>.</p>',
+        includedSupportTitle: 'Included Support:', deliverables: ['Campaign strategy & structure', 'Targeting and ad setup'],
+        planBenefitTitle: 'Primary Benefit', planAdditionalContent: '<p>Launch with a clearer campaign foundation.</p>',
+        planButtonText: 'Discuss Your Campaign Launch', planButtonUrl: '/contact',
+      }],
+    }] })} /></MemoryRouter>);
+    const article = container.querySelector('article');
+    expect(article.children[0]).toHaveTextContent('Campaign Launch & Setup');
+    expect(article.children[1]).toHaveClass('flexible-subscription-plan-description');
+    expect(article.children[1]).toHaveTextContent('Best For');
+    expect(article.children[2]).toHaveTextContent('Project Scope');
+    expect(screen.getByText('setup project').tagName).toBe('STRONG');
+    expect(article.children[3]).toHaveTextContent('Included Support:');
+    expect(article.children[4].querySelector('.top-text-bold')).toHaveTextContent('Primary Benefit');
+    expect(article.children[4].querySelector('.bottom-para-text')).toHaveTextContent('Launch with a clearer campaign foundation.');
+    expect(screen.getByRole('link', { name: /Discuss Your Campaign Launch/ })).toHaveAttribute('href', '/contact');
+  });
+
+  test('preserves previously saved custom benefit HTML without adding duplicate headings', () => {
+    const { container } = render(<MemoryRouter><FlexiblePageRenderer data={createFlexiblePageData({ sections: [{
+      id: 'plans', type: 'subscription_plans', cards: [{ id: 'legacy', title: '<h3>Legacy Plan</h3>',
+        body: '<p><b>Best For</b> Existing clients</p>',
+        planAdditionalContent: '<div class="flexible-subscription-plan-description-bottom"><b><span class="top-text-bold">Primary Benefit</span></b><p>Existing benefit</p></div>',
+      }],
+    }] })} /></MemoryRouter>);
+    expect(screen.getAllByText('Primary Benefit')).toHaveLength(1);
+    expect(screen.getAllByText('Best For')).toHaveLength(1);
+    expect(container.querySelectorAll('h3 h3')).toHaveLength(0);
+  });
+
   test('renders section text below the plan grid and hides an empty editor value', () => {
     const section = { id: 'plans', type: 'subscription_plans', cards: [{ id: 'basic', title: 'Basic', planFooterNote: 'Scope agreed before work begins.' }], cardBottomContent: '<p>Need a custom plan? <a href="/contact">Contact our team.</a></p>' };
     const renderPage = (value) => <MemoryRouter><FlexiblePageRenderer data={createFlexiblePageData({ sections: [value] })} /></MemoryRouter>;

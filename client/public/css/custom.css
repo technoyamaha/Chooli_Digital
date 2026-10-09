@@ -3201,11 +3201,11 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
 }
 
 .flexible-card-grid.flexible-card-columns-one {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr !important; 
 }
 
 .flexible-card-grid.flexible-card-columns-three {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr)); 
 }
 
 .flexible-card {
@@ -3529,7 +3529,10 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
 }
 
 .flexible-card-grid.flexible-card-columns-two {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important; 
+}
+.flexible-card-grid.flexible-card-columns-four {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important; 
 }
 
 .flexible-card-layout-agency_features .flexible-card {

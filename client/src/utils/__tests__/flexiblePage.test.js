@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   createFlexibleCard,
+  createFlexibleSubscriptionPlan,
   createFlexibleBenchmark,
   createFlexibleComparisonItem,
   createFlexibleSection,
@@ -15,6 +16,13 @@ import {
 } from '../flexiblePage';
 
 describe('flexible page display guards', () => {
+  it('creates plans with the campaign card headings and retains their content on save', () => {
+    const plan = createFlexibleSubscriptionPlan();
+    expect(plan).toMatchObject({ planDescriptionTitle: 'Best For', idealForLabel: 'Project Scope', planBenefitTitle: 'Primary Benefit' });
+    const data = parseFlexiblePageContent(serializeFlexiblePageContent({ sections: [{ type: 'subscription_plans', cards: [plan] }] }));
+    expect(data.sections[0].cards[0]).toEqual(plan);
+    expect(getFlexiblePageText(data)).toContain('Primary Benefit');
+  });
   it('combines legacy hero headlines without losing the highlighted line', () => {
     expect(getHeroHeadlineHtml({ title: 'Build & Grow', heroAccentTitle: 'Better Online' }))
       .toBe('<h1>Build &amp; Grow <span style="color: #ff671b; display: block;">Better Online</span></h1>');

@@ -131,6 +131,8 @@ export const createFlexibleCard = () => ({
   idealFor: '',
   idealForLabel: 'Ideal For:',
   includedSupportTitle: 'Included Support:',
+  planDescriptionTitle: '',
+  planBenefitTitle: '',
   planAdditionalContent: '',
   planButtonText: '',
   planButtonUrl: '',
@@ -141,6 +143,13 @@ export const createFlexibleCard = () => ({
   imageStyle: 'icon',
   iconBg: '',
   customClass: '',
+});
+
+export const createFlexibleSubscriptionPlan = () => ({
+  ...createFlexibleCard(),
+  planDescriptionTitle: 'Best For',
+  idealForLabel: 'Project Scope',
+  planBenefitTitle: 'Primary Benefit',
 });
 
 export const createFlexibleComparisonItem = () => ({
@@ -328,6 +337,8 @@ export const getFlexiblePageText = (data) => {
         item.idealFor,
         item.idealForLabel,
         item.includedSupportTitle,
+        item.planDescriptionTitle,
+        item.planBenefitTitle,
         item.planAdditionalContent,
         item.planButtonText,
         item.planFooterNote,
