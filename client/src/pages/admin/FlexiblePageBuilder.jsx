@@ -152,7 +152,7 @@ const createDefaultSection = (type) => {
 
   if (type === 'numbered_steps') {
     section.title = '<h2>Our Proven 4-Step Process</h2>';
-    section.subtitle = '<p>A clear, battle-tested methodology designed to take your brand from vision to victory.</p>';
+    section.subtitle = '';
     section.headingPosition = 'split';
     section.imagePosition = 'right';
     section.cards = [
@@ -165,7 +165,7 @@ const createDefaultSection = (type) => {
 
   if (type === 'carousel') {
     section.title = '<h2>Featured Client Success Showcases</h2>';
-    section.subtitle = '<p>Swipe through our recent high-impact client transformations.</p>';
+    section.subtitle = '';
     section.cards = [
       { ...createFlexibleCard(), title: '<h3>E-Commerce Growth Surge</h3>', body: '<p>Scaled direct-to-consumer revenue by 320% with paid social funnels.</p>', imageStyle: 'banner' },
       { ...createFlexibleCard(), title: '<h3>B2B Lead Acceleration</h3>', body: '<p>Generated 450+ qualified sales leads with hyper-targeted search ads.</p>', imageStyle: 'banner' },
@@ -175,7 +175,7 @@ const createDefaultSection = (type) => {
 
   if (type === 'tabs') {
     section.title = '<h2>Explore Our Core Capabilities</h2>';
-    section.subtitle = '<p>Click through our specialized domains to see how we deliver results.</p>';
+    section.subtitle = '';
     section.tabs = [
       { ...createFlexibleCard(), title: 'SEO & Organic Growth', body: '<p>Dominate high-intent search terms and attract sustainable qualified traffic.</p>' },
       { ...createFlexibleCard(), title: 'Paid Advertising', body: '<p>High-converting PPC and social ad campaigns engineered for positive ROI.</p>' },
@@ -207,7 +207,7 @@ const createDefaultSection = (type) => {
 
   if (type === 'testimonial') {
     section.title = '<h2>What Our Clients Say</h2>';
-    section.subtitle = '<p>Trusted by industry leaders across global markets.</p>';
+    section.subtitle = '';
     section.testimonials = [
       { ...createFlexibleTestimonial(), author: 'Sarah Jenkins', role: 'Chief Marketing Officer', quote: '<p>Partnering with the team completely transformed our acquisition funnel. Our lead volume tripled in 90 days.</p>' },
       { ...createFlexibleTestimonial(), author: 'David Chen', role: 'Founder & CEO', quote: '<p>The transparency, agile communication, and measurable returns exceeded every benchmark we had set.</p>' },
@@ -226,7 +226,7 @@ const createDefaultSection = (type) => {
 
   if (type === 'text_media') {
     section.title = '<h2>Elevate Your Digital Presence</h2>';
-    section.subtitle = '<p>Engineered strategies that transform visitors into loyal brand advocates.</p>';
+    section.subtitle = '';
     section.body = '<p>We combine deep technical expertise with creative storytelling to build high-performance digital experiences. Our holistic approach ensures sustained visibility, engagement, and revenue growth.</p>';
     section.buttonText = 'Learn More';
     section.buttonUrl = '/services';
@@ -236,7 +236,7 @@ const createDefaultSection = (type) => {
 
   if (type === 'statistics') {
     section.title = '<h2>Proven Results at Scale</h2>';
-    section.subtitle = '<p>Real, measurable impact delivered for leading brands worldwide.</p>';
+    section.subtitle = '';
     section.statisticsMetrics = [
       { ...createFlexibleMetric(), value: '98.5%', label: 'Client Satisfaction' },
       { ...createFlexibleMetric(), value: '3.8x', label: 'Average ROI Increase' },

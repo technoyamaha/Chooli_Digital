@@ -91,6 +91,17 @@ const renderTitle = (html) =>
     <div className="sub-h2" dangerouslySetInnerHTML={{ __html: html }} />
   ) : null;
 
+const getCardTitleHtml = (html) =>
+  String(html || '').replace(/^\s*<(h[1-6])\b[^>]*>/i, '').replace(/<\/h[1-6]>\s*$/i, '');
+
+const renderCardTitle = (title, href, className = '') => {
+  if (!hasRichText(title)) return null;
+  const heading = <h3 className={className || undefined} dangerouslySetInnerHTML={{ __html: getCardTitleHtml(title) }} />;
+  return hasPlainText(href)
+    ? <a className="flexible-card-title-link" href={href}>{heading}</a>
+    : heading;
+};
+
 const hasPlainText = hasDisplayContent;
 
 const hasImage = (value) => Boolean(getImageUrl(value));
@@ -620,9 +631,7 @@ const CardsSection = ({ section }) => {
                   </div>
                 )}
 
-                {hasRichText(card.title) && (
-                  <h3 dangerouslySetInnerHTML={{ __html: card.title }} />
-                )}
+                {renderCardTitle(card.title, card.linkUrl)}
                 {cardLayout === 'service_scope' && hasPlainText(card.subtitle) && (
                   <span className="flexible-service-scope-subtitle">{card.subtitle}</span>
                 )}
@@ -802,9 +811,7 @@ const ComparisonColumn = ({ section, side, positive }) => {
                 alt={item.iconAlt || `${side} row icon`}
               />
               <div>
-                {hasRichText(item.title) && (
-                  <h3 dangerouslySetInnerHTML={{ __html: item.title }} />
-                )}
+                {renderCardTitle(item.title, item.linkUrl)}
                 {renderRichText(item.body)}
               </div>
             </div>
@@ -1026,9 +1033,7 @@ const SubscriptionPlansSection = ({ section }) => {
                   ★ {plan.badge}
                 </span>
               )}
-              {hasRichText(plan.title) && (
-                <h3 dangerouslySetInnerHTML={{ __html: plan.title.replace(/<\/?h[1-6]\b[^>]*>/gi, '') }} />
-              )}
+              {renderCardTitle(plan.title, plan.linkUrl || plan.planButtonUrl, 'flexible-subscription-plan-title')}
               {hasRichText(plan.body) && (
                 <div className="flexible-subscription-plan-description">
                   {hasPlainText(plan.planDescriptionTitle) && <p><b>{plan.planDescriptionTitle}</b></p>}
@@ -1796,9 +1801,7 @@ const CarouselSection = ({ section }) => {
                   </div>
                 )}
                 <div className="ds-challenge__content">
-                    {hasRichText(card.title) && (
-                      <h3 dangerouslySetInnerHTML={{ __html: card.title }} />
-                    )}
+                    {renderCardTitle(card.title, card.linkUrl)}
                     {hasRichText(card.body) && (
                       <p dangerouslySetInnerHTML={{ __html: card.body }} />
                     )}

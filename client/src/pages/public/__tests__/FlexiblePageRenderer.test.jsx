@@ -74,6 +74,29 @@ describe('FlexiblePageRenderer dynamic case-study grid', () => {
   });
 });
 
+describe('FlexiblePageRenderer card title links', () => {
+  test('uses the card URL when the title is clicked', () => {
+    render(<MemoryRouter><FlexiblePageRenderer data={createFlexiblePageData({ sections: [{
+      id: 'cards', type: 'cards', cardLayout: 'grid', cards: [{
+        id: 'service', title: '<h3>Web Design</h3>', body: '<p>Design services</p>', linkUrl: '/web-design',
+      }],
+    }] })} /></MemoryRouter>);
+
+    expect(screen.getByRole('link', { name: 'Web Design' })).toHaveAttribute('href', '/web-design');
+    expect(screen.getByRole('heading', { name: 'Web Design' }).closest('a')).toHaveAttribute('href', '/web-design');
+  });
+
+  test('uses a subscription plan button URL for the plan title when no separate card URL exists', () => {
+    render(<MemoryRouter><FlexiblePageRenderer data={createFlexiblePageData({ sections: [{
+      id: 'plans', type: 'subscription_plans', cards: [{
+        id: 'plan', title: '<h3>Website Redesign</h3>', body: '<p>Improve your site</p>', planButtonText: 'Explore', planButtonUrl: '/website-redesign',
+      }],
+    }] })} /></MemoryRouter>);
+
+    expect(screen.getByRole('heading', { name: 'Website Redesign' }).closest('a')).toHaveAttribute('href', '/website-redesign');
+  });
+});
+
 describe('FlexiblePageRenderer Text / Image bottom text', () => {
   const section = {
     id: 'text-image', type: 'text_media', title: '<h2>Our approach</h2>',
