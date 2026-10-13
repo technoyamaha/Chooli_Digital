@@ -499,7 +499,7 @@ section.lets-start-blk:before {
 }
 
 h2.sub-h2,
-.sub-h2 h2 {
+.sub-h2 h2, .sub-h2 h1 {
     font-family: 'Cal Sans';
     font-style: normal;
     font-weight: 400;
@@ -1217,7 +1217,7 @@ footer.site-footer {
     display: flex;
     gap: 124px;
     align-items: center;
-    max-width: 757px;
+    max-width: 100%;
 }
 
 .left-col-footer .top-col .footer-disc p {
@@ -1227,7 +1227,7 @@ footer.site-footer {
     line-height: 36px;
     text-transform: capitalize;
     color: rgba(0, 0, 0, 0.9);
-    max-width: 434px;
+    max-width: 100%;
 }
 
 .footer-contact-details {
@@ -3358,6 +3358,23 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     color: rgba(89, 88, 93, 0.9);
     text-align: center;
     margin-bottom: 0;
+    display: block;
+}
+
+.flexible-card-layout-ghost_grid.flexible-card-title-position-left .flexible-card,
+.flexible-card-layout-ghost_grid.flexible-card-title-position-left .flexible-card h3,
+.flexible-card-layout-ghost_grid.flexible-card-title-position-left .flexible-card h4,
+.flexible-card-layout-ghost_grid.flexible-card-title-position-left .flexible-card p,
+.flexible-card-layout-ghost_grid.flexible-card-title-position-left .flexible-card .disc {
+    text-align: left;
+}
+
+.flexible-card-layout-ghost_grid.flexible-card-title-position-right .flexible-card,
+.flexible-card-layout-ghost_grid.flexible-card-title-position-right .flexible-card h3,
+.flexible-card-layout-ghost_grid.flexible-card-title-position-right .flexible-card h4,
+.flexible-card-layout-ghost_grid.flexible-card-title-position-right .flexible-card p,
+.flexible-card-layout-ghost_grid.flexible-card-title-position-right .flexible-card .disc {
+    text-align: right;
 }
 
 /* Intent / Checklist Gradient Cards Layout */
@@ -3674,8 +3691,8 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
 
 .flexible-cards-layout-service_scope .flexible-card-layout-service_scope .flexible-card {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    grid-template-rows: auto auto auto auto 1fr auto;
+    /* grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto 1fr auto; */
     gap: 0 14px;
     min-width: 0;
     padding: 25px;
@@ -3762,7 +3779,7 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     padding: 20px 0 0;
 }
 
-.flexible-service-scope-deliverables h5 {
+.flexible-service-scope-deliverables h5, .flexible-service-scope-deliverables p {
     margin-bottom: 10px;
     color: rgba(0, 0, 0, 1);
     font-size: 16px;
@@ -3897,7 +3914,7 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 30px;
-    align-items: end;
+    align-items: center;
 }
 
 .flexible-cards-layout-agency_workflow .ds-heading--split > * {
@@ -4412,7 +4429,7 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 30px;
     margin-bottom: 48px;
-    align-items: end;
+    align-items: center;
 }
 
 .flexible-testimonial-cards-section .ds-heading--split > * {
@@ -4541,7 +4558,7 @@ span.flexible-testimonial-initials { font-size: 14px; font-weight: 600; color: #
 
 .flexible-subscription-plan-ideal strong { display: block; margin-bottom: 8px; color: rgba(202, 53, 0, 1); font-size: 14px; font-weight: 400; line-height: 17px; }
 
-.flexible-subscription-plan-ideal p { color: rgba(89, 88, 93, 0.9); font-size: 15px; line-height: 18px; }
+.flexible-subscription-plan-ideal p { color: rgba(89, 88, 93, 0.9); font-size: 15px; line-height: 21px; }
 
 .flexible-subscription-plan-capabilities { padding: 20px 0; flex: 1; }
 
@@ -4981,6 +4998,15 @@ article.flexible-comparison-column.is-negative footer.flexible-comparison-column
 
 /*==================----------------Resposnive-start-here---------------------=====================*/
 
+
+@media (min-width: 1601px) {
+.rank-higher-wrapper .sub-h2 h2 {
+    font-size: 45px;
+    line-height: 60px;
+}
+    
+}
+
 @media (max-width: 1890px) and (min-width: 1701px) {
 
 .footer-copyright-blok span.blnk { width: 230px; }
@@ -5040,7 +5066,7 @@ article.flexible-comparison-column.is-negative footer.flexible-comparison-column
 
 .banner-content h1 { font-size: 120px; line-height: 148px; }
 
-h2.sub-h2, .sub-h2 h2 { font-size: 44px; line-height: 60px; }
+h2.sub-h2, .sub-h2 h2, .sub-h2 h1 { font-size: 44px; line-height: 60px; }
 
 .site-main-banner:before, .why-choose-blk:before, section.lets-start-blk:before { height: 250px; }
 
@@ -5081,7 +5107,7 @@ h2.sub-h2, .sub-h2 h2 { font-size: 44px; line-height: 60px; }
 
     .bussiness-block { padding: 100px 0; }
 
-    h2.sub-h2, .sub-h2 h2 { font-size: 40px; line-height: 50px; }
+    h2.sub-h2, .sub-h2 h2, .sub-h2 h1 { font-size: 40px; line-height: 50px; }
 
     .business-inner-grid .ryt-content-td { gap: 20px; }
 
@@ -5294,7 +5320,7 @@ h2.sub-h2, .sub-h2 h2 { font-size: 44px; line-height: 60px; }
 
 .flexible-card-layout-service_grid .flexible-card { padding: 36px; }
 
-h2.sub-h2, .sub-h2 h2 { font-size: 38px; line-height: 46px; }
+h2.sub-h2, .sub-h2 h2, .sub-h2 h1 { font-size: 38px; line-height: 46px; }
 
 p.disc, .disc, .lets-start-blk-content .ryt-col .disp-blk p { font-size: 18px !important; line-height: 28px !important; }
 
@@ -5557,7 +5583,7 @@ section.bussiness-block.seo-service-section .heading-wrapper, .web-developement-
 
 .banner-dis { padding: 20px 30px 20px 30px; border-radius: 20px 0px 0px 0px; }
 
-h2.sub-h2, .sub-h2 h2 { font-size: 36px; line-height: 44px; }
+h2.sub-h2, .sub-h2 h2, .sub-h2 h1 { font-size: 36px; line-height: 44px; }
 
 .business-inner-grid .ryt-content-td { gap: 15px; }
 
@@ -6073,7 +6099,7 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
 .banner-dis { width: 80%; }
 .banner-content .banner-dis p { font-size: 18px; line-height: 28px; }
 .bussiness-block { padding: 50px 0; }
-h2.sub-h2, .sub-h2 h2 { font-size: 34px; line-height: 42px; }
+h2.sub-h2, .sub-h2 h2, .sub-h2 h1 { font-size: 34px; line-height: 42px; }
 p.disc, .disc, .lets-start-blk-content .ryt-col .disp-blk p { font-size: 16px !important; line-height: 26px !important; }
 .why-choose-blk { padding: 80px 0 0 0; margin-top: -30px; }
 .bottom-list-box .zigzag-wrapper .zig-card h3 { font-size: 18px; line-height: 26px; }
@@ -6138,7 +6164,7 @@ section.content-inner-1 .counter-reset .counter-increment { height: 100%; }
 .banner-dis { width: 90%; padding: 15px; }
 .site-main-banner { padding: 180px 0 190px; }
 .banner-content .banner-dis p { font-size: 16px; line-height: 26px; }
-h2.sub-h2, .sub-h2 h2 { font-size: 28px; line-height: 34px; }
+h2.sub-h2, .sub-h2 h2, .sub-h2 h1 { font-size: 28px; line-height: 34px; }
 .contact-strip-blk-grid .left-content h4 { font-size: 22px; line-height: 26px; }
 .contact-strip-blk-grid .ryt-content .contact-btn { width: 100%; }
 .contact-btn span.btn-text span.call-text { font-size: 15.5px; width: auto !important; word-break: break-all; font-weight: 600; }
@@ -6187,7 +6213,7 @@ section.bussiness-block.local-business-sec .container { padding: 20px; border-ra
 .header-nav-col { gap: 10px; }
 .main-logo a img, .footer-logo a img { max-width: 100px; }
 .banner-dis { width: 95%; }
-h2.sub-h2, .sub-h2 h2 { font-size: 28px; line-height: 34px; }
+h2.sub-h2, .sub-h2 h2, .sub-h2 h1 { font-size: 28px; line-height: 34px; }
 .contact-strip-blk-grid .left-content h4 { font-size: 20px; line-height: 26px; }
 .bottom-list-box .zigzag-wrapper .zig-card { min-width: 280px; }
 section.lets-start-blk { padding-top: 170px; margin-top: -70px; }

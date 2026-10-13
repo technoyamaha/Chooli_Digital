@@ -67,6 +67,7 @@ export const createFlexibleSection = (type = 'text_media') => ({
   testimonials: [],
   rawHtml: '',
   cardLayout: 'grid',
+  cardTitlePosition: 'center',
   cardColumns: 'auto',
   cardIconBg: 'orange',
   cardNumbering: false,

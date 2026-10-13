@@ -1200,7 +1200,6 @@
     align-items: center;
     gap: 40px;
     position: relative;
-    min-height: 200px;
     padding: 36px 28px;
     border-radius: 40px;
     background: #f07027;
@@ -1221,11 +1220,13 @@
 
 .ctaBannerTitle :is(h1, h2, h3, h4, h5, h6, p),
 .ctaBannerTitle {
-    margin: 0;
-    color: inherit;
+    font-style: normal;
+    font-weight: 400;
     font-size: 28px;
-    line-height: 1.3;
-    font-weight: 700;
+    line-height: 36px;
+    text-transform: capitalize;
+    color: #FFFFFF;
+    font-family: 'Cal Sans';
 }
 
 .ctaBannerBody {
@@ -1240,7 +1241,7 @@
 .ctaBannerImage {
     width: 180px;
     max-width: 100%;
-    height: 220px;
+    height: 180px;
     object-fit: contain;
     align-self: flex-end;
     margin-top: -16px;
@@ -1258,9 +1259,9 @@
     border-radius: 999px;
     background: #fff;
     color: #111;
-    font-size: 22px;
+    font-size: 20px;
     line-height: 1.3;
-    font-weight: 700;
+    font-weight: 600;
     text-decoration: none;
     overflow-wrap: anywhere;
 }
@@ -1280,8 +1281,8 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    width: 64px;
-    height: 64px;
+    width: 52px;
+    height: 52px;
     border-radius: 50%;
     background: #ff6b00;
 }
@@ -1313,7 +1314,7 @@
 .planBenefitBody p {
     color: rgba(89, 88, 93, 0.9);
     font-size: 15px;
-    line-height: 18px;
+    line-height: 24px;
 }
 
 .subscriptionPlansBottomText > :last-child {

@@ -97,6 +97,17 @@ describe('FlexiblePageRenderer card title links', () => {
   });
 });
 
+describe('FlexiblePageRenderer ghost card title position', () => {
+  test.each(['left', 'center', 'right'])('applies the %s title position class', (position) => {
+    const { container } = render(<MemoryRouter><FlexiblePageRenderer data={createFlexiblePageData({ sections: [{
+      id: 'ghost', type: 'cards', cardLayout: 'ghost_grid', cardTitlePosition: position,
+      cards: [{ id: 'one', title: '<h3>One</h3>', body: '<p>Details</p>' }],
+    }] })} /></MemoryRouter>);
+    expect(container.querySelector('.flexible-card-layout-ghost_grid'))
+      .toHaveClass(`flexible-card-title-position-${position}`);
+  });
+});
+
 describe('FlexiblePageRenderer Text / Image bottom text', () => {
   const section = {
     id: 'text-image', type: 'text_media', title: '<h2>Our approach</h2>',

@@ -557,6 +557,9 @@ const CardsSection = ({ section }) => {
   }, [cards.length, cardColumns, cardLayout]);
 
   const hasHiddenCards = !showAllCards && collapsedCardCount !== null;
+  const cardTitlePosition = ['left', 'right'].includes(section.cardTitlePosition)
+    ? section.cardTitlePosition
+    : 'center';
 
   if (!heading && !cards.length && !hasBottomContent && !hasServiceScopeCta) return null;
 
@@ -578,6 +581,7 @@ const CardsSection = ({ section }) => {
             `flexible-card-layout-${cardLayout}`,
             `flexible-card-columns-${cardColumns}`,
             `flexible-card-count-${cardCount}`,
+            `flexible-card-title-position-${cardTitlePosition}`,
             showNumbers && 'flexible-card-has-numbers',
           )}
         >

@@ -1600,6 +1600,22 @@ const SectionEditor = ({
                 ))}
               </select>
             </div>
+            {section.cardLayout === 'ghost_grid' && (
+              <div className={styles.field}>
+                <label>Ghost Card Title Position</label>
+                <select
+                  value={section.cardTitlePosition || 'center'}
+                  onChange={(event) => onUpdate({ cardTitlePosition: event.target.value })}
+                >
+                  <option value="left">Left</option>
+                  <option value="center">Center</option>
+                  <option value="right">Right</option>
+                </select>
+                <small className={styles.hint}>
+                  Controls the title and description alignment inside every ghost card.
+                </small>
+              </div>
+            )}
             <div className={styles.field}>
               <label>Icon Background Color</label>
               <select
