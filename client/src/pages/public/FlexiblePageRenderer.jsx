@@ -1034,7 +1034,7 @@ const SubscriptionPlansSection = ({ section }) => {
             >
               {hasPlainText(plan.badge) && (
                 <span className="flexible-subscription-plan-badge">
-                  ★ {plan.badge}
+                   {plan.badge}
                 </span>
               )}
               {renderCardTitle(plan.title, plan.linkUrl || plan.planButtonUrl, 'flexible-subscription-plan-title')}
@@ -1468,8 +1468,8 @@ const SpecialistTabsSection = ({ section }) => {
               </span>
               <div className="flexible-specialist-scope-copy">
                 <h3>
-                  {stripHtml(section.specialistScopeLabel) || 'Active Specialist Scope'}{' '}
-                  <span>• {stripHtml(activeSpecialist.scopeTitle) || stripHtml(activeSpecialist.title) || `Specialist ${activeIndex + 1}`}</span>
+                  {stripHtml(section.specialistScopeLabel)} {' '}
+                  <span> {stripHtml(activeSpecialist.scopeTitle) || stripHtml(activeSpecialist.title) || `Specialist ${activeIndex + 1}`}</span>
                 </h3>
                 {renderRichText(activeSpecialist.body, 'flexible-specialist-scope-body')}
               </div>
@@ -1502,7 +1502,7 @@ const FaqSection = ({ section }) => {
             heading={
               heading || (
                 <div className="heading-wrapper text-center">
-                  <h3>Frequently Asked Questions</h3>
+                  <h2>Frequently Asked Questions</h2>
                 </div>
               )
             }
@@ -1514,7 +1514,7 @@ const FaqSection = ({ section }) => {
                   className={classNames('card faq-card-box', sanitizeClassNames(item.customClass))}
                 >
                   <div className="card-header faq-head">
-                    <h2 className="mb-0">
+                    <h3 className="mb-0">
                       <button
                         className="btn btn-link btn-block faq-btn"
                         type="button"
@@ -1524,7 +1524,7 @@ const FaqSection = ({ section }) => {
                         {item.question}
                         <FaqArrowIcon />
                       </button>
-                    </h2>
+                    </h3>
                   </div>
                   {openFaq === index && (
                     <div className="collapse show">
