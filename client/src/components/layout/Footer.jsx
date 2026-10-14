@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'react-router-dom'
 import { getAssetPath } from '../../utils/assetPath'
+import { hasDisplayContent } from '../../utils/flexiblePage'
 
 const Footer = ({
   logo = '/images/footer-logo.svg',
@@ -10,11 +11,23 @@ const Footer = ({
   },
   socialLinks = [],
   footerNavigation = [],
-  copyrightText = 'Designed by Chooli Digital Marketing'
+  copyrightText = 'Designed by Chooli Digital Marketing',
+  preFooterCtaText,
+  preFooterCtaButtonText,
+  preFooterCtaButtonUrl,
+  showPreFooterCta = true,
 }) => {
   const location = useLocation()
   const currentYear = new Date().getFullYear()
   const isContactPage = location.pathname === '/contact'
+  const ctaText = hasDisplayContent(preFooterCtaText)
+    ? preFooterCtaText
+    : "Let's start driving more leads and growing your business—together!"
+  const ctaButtonText = preFooterCtaButtonText?.trim() || "Let's Get Started!"
+  const ctaButtonUrl = preFooterCtaButtonUrl?.trim() || '/contact'
+  const ctaHref = isContactPage && ctaButtonUrl === '/contact' ? '#contact-form' : ctaButtonUrl
+  const apiBase = import.meta.env.VITE_API_URL?.replace(/\/api\/?$/, '') || 'http://localhost:5001'
+  const ctaHtml = ctaText.replaceAll('src="/uploads/', `src="${apiBase}/uploads/`)
 
   // Get logo URL - handle uploaded images
   const getLogoUrl = () => {
@@ -28,41 +41,30 @@ const Footer = ({
   return (
     <footer className="site-footer define_float" role="contentinfo">
       {/* Top CTA Section */}
-      <div className="top-grid-main">
+      {showPreFooterCta && <div className="top-grid-main">
         <div className="container">
           <div className="top-inner-col">
             <div className="left-content">
-              <h4>Let's start driving more leads and growing your business—together!</h4>
+              <div className="pre-footer-cta-text" dangerouslySetInnerHTML={{ __html: ctaHtml }} />
             </div>
             <div className="center-img">
               <img src={getAssetPath('/images/foot.svg')} alt="icon" />
             </div>
             <div className="ryt-btn">
               <div className="main-btn-all more-news-btn">
-                {isContactPage ? (
-                  <a href="#contact-form" className="awesome-btn" aria-label="Go to the contact form">
-                    <span className="btn-text">Let's Get Started!</span>
-                    <span className="btn-icon" aria-hidden="true">
-                      <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M0.74932 11.6218L11.3559 1.01522M11.3559 1.01522L3.13581 0.750059M11.3559 1.01522L11.6211 9.23534" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                      </svg>
-                    </span>
-                  </a>
-                ) : (
-                  <Link to="/contact" className="awesome-btn" aria-label="Get started with our services">
-                    <span className="btn-text">Let's Get Started!</span>
-                    <span className="btn-icon" aria-hidden="true">
-                      <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M0.74932 11.6218L11.3559 1.01522M11.3559 1.01522L3.13581 0.750059M11.3559 1.01522L11.6211 9.23534" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                      </svg>
-                    </span>
-                  </Link>
-                )}
+                <a href={ctaHref} className="awesome-btn">
+                  <span className="btn-text">{ctaButtonText}</span>
+                  <span className="btn-icon" aria-hidden="true">
+                    <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M0.74932 11.6218L11.3559 1.01522M11.3559 1.01522L3.13581 0.750059M11.3559 1.01522L11.6211 9.23534" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                    </svg>
+                  </span>
+                </a>
               </div>
             </div>
           </div>
         </div>
-      </div>
+      </div>}
 
       {/* Bottom Footer Section */}
       <div className="footer-botom-grid">

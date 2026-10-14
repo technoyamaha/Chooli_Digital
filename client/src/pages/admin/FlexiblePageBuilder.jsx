@@ -13,6 +13,7 @@ import PageLivePreviewModal from '../../components/admin/PageLivePreviewModal';
 import VisualCanvasEditor from '../../components/admin/VisualCanvasEditor';
 import {
   createFlexibleCard,
+  createFlexibleSubscriptionPlan,
   createFlexibleBenchmark,
   createFlexibleComparisonItem,
   createFlexibleFaq,
@@ -23,6 +24,7 @@ import {
   createSectionId,
   FLEXIBLE_PAGE_VERSION,
   getImageUrl,
+  getHeroHeadlineHtml,
   parseFlexiblePageContent,
   serializeFlexiblePageContent,
   stripHtml,
@@ -107,9 +109,8 @@ const createDefaultSection = (type) => {
   const section = createFlexibleSection(type);
 
   if (type === 'hero') {
-    section.title = 'Ready to Scale Your Agency';
-    section.heroAccentTitle = 'Without Expanding Your Team?';
-    section.body = 'Get reliable white label support across SEO, paid media, content and web development — delivered behind your brand.';
+    section.title = '<h1>Ready to Scale Your Agency <span style="color: #ff671b; display: block;">Without Expanding Your Team?</span></h1>';
+    section.body = '<p>Get reliable white label support across SEO, paid media, content and web development — delivered behind your brand.</p>';
     section.buttonText = 'Book a Partnership Call';
     section.buttonUrl = '/contact';
     section.heroSecondaryButtonText = 'Explore White Label Services';
@@ -151,7 +152,7 @@ const createDefaultSection = (type) => {
 
   if (type === 'numbered_steps') {
     section.title = '<h2>Our Proven 4-Step Process</h2>';
-    section.subtitle = '<p>A clear, battle-tested methodology designed to take your brand from vision to victory.</p>';
+    section.subtitle = '';
     section.headingPosition = 'split';
     section.imagePosition = 'right';
     section.cards = [
@@ -164,7 +165,7 @@ const createDefaultSection = (type) => {
 
   if (type === 'carousel') {
     section.title = '<h2>Featured Client Success Showcases</h2>';
-    section.subtitle = '<p>Swipe through our recent high-impact client transformations.</p>';
+    section.subtitle = '';
     section.cards = [
       { ...createFlexibleCard(), title: '<h3>E-Commerce Growth Surge</h3>', body: '<p>Scaled direct-to-consumer revenue by 320% with paid social funnels.</p>', imageStyle: 'banner' },
       { ...createFlexibleCard(), title: '<h3>B2B Lead Acceleration</h3>', body: '<p>Generated 450+ qualified sales leads with hyper-targeted search ads.</p>', imageStyle: 'banner' },
@@ -174,7 +175,7 @@ const createDefaultSection = (type) => {
 
   if (type === 'tabs') {
     section.title = '<h2>Explore Our Core Capabilities</h2>';
-    section.subtitle = '<p>Click through our specialized domains to see how we deliver results.</p>';
+    section.subtitle = '';
     section.tabs = [
       { ...createFlexibleCard(), title: 'SEO & Organic Growth', body: '<p>Dominate high-intent search terms and attract sustainable qualified traffic.</p>' },
       { ...createFlexibleCard(), title: 'Paid Advertising', body: '<p>High-converting PPC and social ad campaigns engineered for positive ROI.</p>' },
@@ -198,15 +199,15 @@ const createDefaultSection = (type) => {
     section.title = '<h2>Transparent Pricing & Growth Plans</h2>';
     section.subtitle = '';
     section.cards = [
-      { ...createFlexibleCard(), title: '<h3>Starter</h3>', subtitle: '$999 / mo', body: '<p>Essential features for growing startups seeking steady market validation.</p>' },
-      { ...createFlexibleCard(), title: '<h3>Professional</h3>', subtitle: '$2,499 / mo', badge: 'Most Popular', body: '<p>Comprehensive acceleration package for scaling established businesses.</p>' },
-      { ...createFlexibleCard(), title: '<h3>Enterprise</h3>', subtitle: 'Custom Quote', body: '<p>Dedicated bespoke infrastructure, custom SLA, and priority team access.</p>' },
+      { ...createFlexibleSubscriptionPlan(), title: 'Starter', subtitle: '$999 / mo', body: '<p>Essential features for growing startups seeking steady market validation.</p>' },
+      { ...createFlexibleSubscriptionPlan(), title: 'Professional', subtitle: '$2,499 / mo', badge: 'Most Popular', body: '<p>Comprehensive acceleration package for scaling established businesses.</p>' },
+      { ...createFlexibleSubscriptionPlan(), title: 'Enterprise', subtitle: 'Custom Quote', body: '<p>Dedicated bespoke infrastructure, custom SLA, and priority team access.</p>' },
     ];
   }
 
   if (type === 'testimonial') {
     section.title = '<h2>What Our Clients Say</h2>';
-    section.subtitle = '<p>Trusted by industry leaders across global markets.</p>';
+    section.subtitle = '';
     section.testimonials = [
       { ...createFlexibleTestimonial(), author: 'Sarah Jenkins', role: 'Chief Marketing Officer', quote: '<p>Partnering with the team completely transformed our acquisition funnel. Our lead volume tripled in 90 days.</p>' },
       { ...createFlexibleTestimonial(), author: 'David Chen', role: 'Founder & CEO', quote: '<p>The transparency, agile communication, and measurable returns exceeded every benchmark we had set.</p>' },
@@ -225,7 +226,7 @@ const createDefaultSection = (type) => {
 
   if (type === 'text_media') {
     section.title = '<h2>Elevate Your Digital Presence</h2>';
-    section.subtitle = '<p>Engineered strategies that transform visitors into loyal brand advocates.</p>';
+    section.subtitle = '';
     section.body = '<p>We combine deep technical expertise with creative storytelling to build high-performance digital experiences. Our holistic approach ensures sustained visibility, engagement, and revenue growth.</p>';
     section.buttonText = 'Learn More';
     section.buttonUrl = '/services';
@@ -235,7 +236,7 @@ const createDefaultSection = (type) => {
 
   if (type === 'statistics') {
     section.title = '<h2>Proven Results at Scale</h2>';
-    section.subtitle = '<p>Real, measurable impact delivered for leading brands worldwide.</p>';
+    section.subtitle = '';
     section.statisticsMetrics = [
       { ...createFlexibleMetric(), value: '98.5%', label: 'Client Satisfaction' },
       { ...createFlexibleMetric(), value: '3.8x', label: 'Average ROI Increase' },
@@ -628,7 +629,9 @@ const FlexiblePageBuilder = () => {
       ...prev,
       sections: prev.sections.map((section, index) =>
         index === sectionIndex
-          ? { ...section, [collectionKey]: [...(section[collectionKey] || []), item] }
+          ? { ...section, [collectionKey]: [...(section[collectionKey] || []),
+              section.type === 'subscription_plans' && collectionKey === 'cards'
+                ? createFlexibleSubscriptionPlan() : item] }
           : section,
       ),
     }));
@@ -1383,15 +1386,20 @@ const SectionEditor = ({
           <p className={styles.hint}>Place this section first to replace the standard page banner.</p>
           <div className={styles.field}>
             <label>Headline</label>
-            <input value={section.title || ''} onChange={(event) => onUpdate({ title: event.target.value })} />
-          </div>
-          <div className={styles.field}>
-            <label>Highlighted Headline</label>
-            <input value={section.heroAccentTitle || ''} onChange={(event) => onUpdate({ heroAccentTitle: event.target.value })} />
+            <FlexibleHtmlEditor
+              value={getHeroHeadlineHtml(section)}
+              onChange={(value) => onUpdate({ title: value, heroAccentTitle: '' })}
+              minHeight={220}
+            />
+            <small className={styles.hint}>Use the editor’s text color tool to highlight any part of the headline.</small>
           </div>
           <div className={styles.field}>
             <label>Supporting Text</label>
-            <textarea value={section.body || ''} onChange={(event) => onUpdate({ body: event.target.value })} rows={3} />
+            <FlexibleHtmlEditor
+              value={section.body || ''}
+              onChange={(value) => onUpdate({ body: value })}
+              minHeight={220}
+            />
           </div>
           <div className={styles.grid}>
             <div className={styles.field}>
@@ -1514,6 +1522,25 @@ const SectionEditor = ({
             onDeleteItem={onDeleteItem}
             onUpdateItem={onUpdateItem}
           />
+          <div className={styles.field}>
+            <label>Bottom Text Position</label>
+            <select
+              value={section.textMediaBottomPosition || 'center'}
+              onChange={(event) => onUpdate({ textMediaBottomPosition: event.target.value })}
+            >
+              <option value="center">Center — below all section content</option>
+              <option value="left">Left — after the left column content</option>
+              <option value="right">Right — after the right column content</option>
+            </select>
+          </div>
+          <div className={styles.field}>
+            <label>Bottom Text</label>
+            <FlexibleHtmlEditor
+              value={section.textMediaBottomContent || ''}
+              onChange={(value) => onUpdate({ textMediaBottomContent: value })}
+              minHeight={220}
+            />
+          </div>
           {section.contentBoxEnabled && (
             <>
               <div className={styles.field}>
@@ -1573,6 +1600,22 @@ const SectionEditor = ({
                 ))}
               </select>
             </div>
+            {section.cardLayout === 'ghost_grid' && (
+              <div className={styles.field}>
+                <label>Ghost Card Title Position</label>
+                <select
+                  value={section.cardTitlePosition || 'center'}
+                  onChange={(event) => onUpdate({ cardTitlePosition: event.target.value })}
+                >
+                  <option value="left">Left</option>
+                  <option value="center">Center</option>
+                  <option value="right">Right</option>
+                </select>
+                <small className={styles.hint}>
+                  Controls the title and description alignment inside every ghost card.
+                </small>
+              </div>
+            )}
             <div className={styles.field}>
               <label>Icon Background Color</label>
               <select
@@ -2797,7 +2840,15 @@ const SubscriptionPlansEditor = ({
           </label>
         </div>
         <div className={styles.field}>
-          <label>Plan Description</label>
+          <label>Best For Heading</label>
+          <input
+            value={item.planDescriptionTitle || ''}
+            onChange={(event) => onUpdateItem(sectionIndex, 'cards', itemIndex, { planDescriptionTitle: event.target.value })}
+            placeholder="Best For"
+          />
+        </div>
+        <div className={styles.field}>
+          <label>Best For / Description</label>
           <FlexibleHtmlEditor
             value={item.body || ''}
             onChange={(value) => onUpdateItem(sectionIndex, 'cards', itemIndex, { body: value })}
@@ -2805,16 +2856,7 @@ const SubscriptionPlansEditor = ({
           />
         </div>
         <div className={styles.field}>
-          <label>Ideal For Text</label>
-          <textarea
-            value={item.idealFor || ''}
-            onChange={(event) =>
-              onUpdateItem(sectionIndex, 'cards', itemIndex, { idealFor: event.target.value })
-            }
-          />
-        </div>
-        <div className={styles.field}>
-          <label>Ideal For Heading</label>
+          <label>Project Scope Heading</label>
           <input
             value={item.idealForLabel || ''}
             onChange={(event) =>
@@ -2822,7 +2864,15 @@ const SubscriptionPlansEditor = ({
                 idealForLabel: event.target.value,
               })
             }
-            placeholder="Ideal For:"
+            placeholder="Project Scope"
+          />
+        </div>
+        <div className={styles.field}>
+          <label>Project Scope Text</label>
+          <FlexibleHtmlEditor
+            value={item.idealFor || ''}
+            onChange={(value) => onUpdateItem(sectionIndex, 'cards', itemIndex, { idealFor: value })}
+            minHeight={140}
           />
         </div>
         <div className={styles.field}>
@@ -2852,7 +2902,15 @@ const SubscriptionPlansEditor = ({
           />
         </div>
         <div className={styles.field}>
-          <label>Additional Highlight Box (after Included Support)</label>
+          <label>Primary Benefit Heading</label>
+          <input
+            value={item.planBenefitTitle || ''}
+            onChange={(event) => onUpdateItem(sectionIndex, 'cards', itemIndex, { planBenefitTitle: event.target.value })}
+            placeholder="Primary Benefit"
+          />
+        </div>
+        <div className={styles.field}>
+          <label>Primary Benefit / Additional Highlight Text</label>
           <FlexibleHtmlEditor
             value={item.planAdditionalContent || ''}
             onChange={(value) =>
@@ -2863,7 +2921,7 @@ const SubscriptionPlansEditor = ({
             minHeight={140}
           />
           <small className={styles.hint}>
-            This appears in a highlighted box below the Included Support list.
+            The heading and highlighted box are added automatically below Included Support. Enter only the text here.
           </small>
         </div>
         <div className={styles.grid}>

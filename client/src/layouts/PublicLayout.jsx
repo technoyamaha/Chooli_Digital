@@ -8,7 +8,7 @@ import Footer from "../components/layout/Footer";
 import Loading from "../components/common/Loading";
 import { getAssetPath } from "../utils/assetPath";
 import { useInitialData } from "../context/InitialDataContext";
-import { hasLeadingHero, parseFlexiblePageContent } from "../utils/flexiblePage";
+import { hasLeadingHero, hasOrangeCtaBanner, parseFlexiblePageContent } from "../utils/flexiblePage";
 
 const PublicLayout = () => {
   const initialData = useInitialData();
@@ -21,6 +21,7 @@ const PublicLayout = () => {
   const [dynamicBannerTitle, setDynamicBannerTitle] = useState(null);
   const [dynamicBannerImage, setDynamicBannerImage] = useState(null);
   const [heroBannerState, setHeroBannerState] = useState(null);
+  const [footerCtaState, setFooterCtaState] = useState(null);
   const [layoutReady, setLayoutReady] = useState(Boolean(initialData.layout));
   const location = useLocation();
 
@@ -331,6 +332,9 @@ const PublicLayout = () => {
   const hideBanner = heroBannerState?.pathname === location.pathname
     ? heroBannerState.hidden
     : initialPagePathMatches && hasLeadingHero(parseFlexiblePageContent(initialPage.content));
+  const hideFooterCta = footerCtaState?.pathname === location.pathname
+    ? footerCtaState.hidden
+    : initialPagePathMatches && hasOrangeCtaBanner(parseFlexiblePageContent(initialPage.content));
 
   if (!layoutReady) {
     return (
@@ -372,6 +376,7 @@ const PublicLayout = () => {
                 setBannerTitle: setDynamicBannerTitle,
                 setBannerImage: setDynamicBannerImage,
                 setHeroBannerHidden: setHeroBannerState,
+                setFooterCtaHidden: setFooterCtaState,
                 settings,
                 homepageData,
               }}
@@ -379,6 +384,10 @@ const PublicLayout = () => {
           </main>
 
           <Footer
+            showPreFooterCta={!hideFooterCta}
+            preFooterCtaText={settings?.preFooterCtaText}
+            preFooterCtaButtonText={settings?.preFooterCtaButtonText}
+            preFooterCtaButtonUrl={settings?.preFooterCtaButtonUrl}
             logo={
               settings?.footerLogo ||
               getAssetPath("/images/chooli/footer-logo.svg")

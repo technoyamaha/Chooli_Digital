@@ -52,6 +52,8 @@ export const createFlexibleSection = (type = 'text_media') => ({
   contentBoxBottomContent: '',
   textMediaMetrics: [],
   textMediaMetricsPosition: 'below_content',
+  textMediaBottomContent: '',
+  textMediaBottomPosition: 'center',
   statisticsMetrics: [],
   statisticsChartTitle: '',
   statisticsChart: '',
@@ -65,6 +67,7 @@ export const createFlexibleSection = (type = 'text_media') => ({
   testimonials: [],
   rawHtml: '',
   cardLayout: 'grid',
+  cardTitlePosition: 'center',
   cardColumns: 'auto',
   cardIconBg: 'orange',
   cardNumbering: false,
@@ -129,6 +132,8 @@ export const createFlexibleCard = () => ({
   idealFor: '',
   idealForLabel: 'Ideal For:',
   includedSupportTitle: 'Included Support:',
+  planDescriptionTitle: '',
+  planBenefitTitle: '',
   planAdditionalContent: '',
   planButtonText: '',
   planButtonUrl: '',
@@ -139,6 +144,13 @@ export const createFlexibleCard = () => ({
   imageStyle: 'icon',
   iconBg: '',
   customClass: '',
+});
+
+export const createFlexibleSubscriptionPlan = () => ({
+  ...createFlexibleCard(),
+  planDescriptionTitle: 'Best For',
+  idealForLabel: 'Project Scope',
+  planBenefitTitle: 'Primary Benefit',
 });
 
 export const createFlexibleComparisonItem = () => ({
@@ -245,6 +257,32 @@ export const hasRichText = (value) =>
 // Rich-text editors commonly send values such as `<p><br></p>` for an empty field.
 export const hasDisplayContent = hasRichText;
 
+// Older heroes stored the orange line separately. Combine it for the editor
+// and renderer until the page is saved with a single rich-text headline.
+export const getHeroHeadlineHtml = (section) => {
+  const escapeText = (value) => stripHtml(value)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;');
+  if (hasDisplayContent(section.heroAccentTitle)) {
+    const title = hasDisplayContent(section.title) ? escapeText(section.title) : '';
+    return `<h1>${title}${title ? ' ' : ''}<span style="color: #ff671b; display: block;">${escapeText(section.heroAccentTitle)}</span></h1>`;
+  }
+  if (!hasDisplayContent(section.title)) return '';
+  return /<[^>]+>/.test(section.title)
+    ? section.title
+    : `<h1>${escapeText(section.title)}</h1>`;
+};
+
+export const hasOrangeCtaBanner = (data) => Boolean(data?.sections?.some((section) =>
+  section.type === 'cta_banner' && (
+    hasDisplayContent(section.title) ||
+    hasDisplayContent(section.body) ||
+    hasDisplayContent(section.buttonText) ||
+    Boolean(getImageUrl(section.image))
+  ),
+));
+
 export const getFlexiblePageText = (data) => {
   const pieces = [data?.listingCard?.excerpt];
 
@@ -262,6 +300,7 @@ export const getFlexiblePageText = (data) => {
       section.specialistScopeLabel,
     );
     pieces.push(section.contentBoxTitle);
+    pieces.push(section.textMediaBottomContent);
     pieces.push(section.rawHtml);
     pieces.push(section.iconListTitle);
     (section.listItems || []).forEach((item) => pieces.push(item));
@@ -299,6 +338,8 @@ export const getFlexiblePageText = (data) => {
         item.idealFor,
         item.idealForLabel,
         item.includedSupportTitle,
+        item.planDescriptionTitle,
+        item.planBenefitTitle,
         item.planAdditionalContent,
         item.planButtonText,
         item.planFooterNote,

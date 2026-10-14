@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import {
   getFlexiblePageText,
   getImageUrl,
+  getHeroHeadlineHtml,
   hasDisplayContent,
   hasRichText,
   parseFlexiblePageContent,
@@ -89,6 +90,17 @@ const renderTitle = (html) =>
   hasRichText(html) ? (
     <div className="sub-h2" dangerouslySetInnerHTML={{ __html: html }} />
   ) : null;
+
+const getCardTitleHtml = (html) =>
+  String(html || '').replace(/^\s*<(h[1-6])\b[^>]*>/i, '').replace(/<\/h[1-6]>\s*$/i, '');
+
+const renderCardTitle = (title, href, className = '') => {
+  if (!hasRichText(title)) return null;
+  const heading = <h3 className={className || undefined} dangerouslySetInnerHTML={{ __html: getCardTitleHtml(title) }} />;
+  return hasPlainText(href)
+    ? <a className="flexible-card-title-link" href={href}>{heading}</a>
+    : heading;
+};
 
 const hasPlainText = hasDisplayContent;
 
@@ -268,6 +280,7 @@ const HeroSection = ({ section, heroDefaults }) => {
 
   const bannerImage = isMobile && mobileImage ? mobileImage : desktopImage;
   const logo = getImageUrl(section.heroLogo);
+  const headline = getHeroHeadlineHtml(section);
   const trustPoints = Array.isArray(section.heroTrustPoints)
     ? section.heroTrustPoints.filter(hasPlainText)
     : [];
@@ -283,14 +296,8 @@ const HeroSection = ({ section, heroDefaults }) => {
       <div className={classNames('container', styles.heroContainer, sanitizeClassNames(section.containerClass))}>
         {logo && <div className={styles.heroLogo}><img src={logo} alt={section.heroLogoAlt || ''} /></div>}
         <div className={styles.heroContent}>
-          {(hasPlainText(section.title) || hasPlainText(section.heroAccentTitle)) && (
-            <h1 className={styles.heroTitle}>
-              {hasPlainText(section.title) && <span>{stripHtml(section.title)}</span>}
-              {' '}
-              {hasPlainText(section.heroAccentTitle) && <span className={styles.heroAccent}>{stripHtml(section.heroAccentTitle)}</span>}
-            </h1>
-          )}
-          {hasPlainText(section.body) && <p className={styles.heroDescription}>{stripHtml(section.body)}</p>}
+          {headline && <div className={styles.heroTitle} dangerouslySetInnerHTML={{ __html: headline }} />}
+          {renderRichText(section.body, styles.heroDescription)}
           <div className={styles.heroActions}>
             <HeroAction text={section.buttonText} url={section.buttonUrl} />
             <HeroAction text={section.heroSecondaryButtonText} url={section.heroSecondaryButtonUrl} secondary />
@@ -329,6 +336,14 @@ const TextMediaSection = ({ section }) => {
   const metricsPosition = section.textMediaMetricsPosition === 'above_content'
     ? 'above_content'
     : 'below_content';
+  const bottomPosition = ['left', 'right'].includes(section.textMediaBottomPosition)
+    ? section.textMediaBottomPosition
+    : 'center';
+  const bottomText = renderRichText(section.textMediaBottomContent, classNames(
+    'flexible-text-media-bottom',
+    styles.textMediaBottomContent,
+    bottomPosition === 'center' && styles.textMediaBottomCentered,
+  ));
 
   if (
     !heading &&
@@ -336,6 +351,7 @@ const TextMediaSection = ({ section }) => {
     !hasRichText(section.body) &&
     !hasRichText(section.contentBoxTitle) &&
     !hasRichText(section.contentBoxBottomContent) &&
+    !bottomText &&
     !listItems.length &&
     !metrics.length &&
     !hasPlainText(section.buttonText)
@@ -343,15 +359,16 @@ const TextMediaSection = ({ section }) => {
     return null;
   }
 
-  const renderImageColumn = (columnHeading = null) => (
+  const renderImageColumn = (columnHeading = null, columnBottom = null) => (
     <div className="left-img-col-td image-wrapper">
       {columnHeading}
       {moveBodyWithImage && renderRichText(section.body, 'disp-blk disc')}
       <img src={imageUrl} alt={section.imageAlt || ''} />
+      {columnBottom}
     </div>
   );
 
-  const renderContentColumn = (columnHeading = null) => (
+  const renderContentColumn = (columnHeading = null, columnBottom = null) => (
     <div className="ryt-content-td">
       {columnHeading}
       {metricsPosition === 'above_content' && <TextMediaMetrics metrics={metrics} />}
@@ -382,10 +399,11 @@ const TextMediaSection = ({ section }) => {
         </div>
       )}
       {metricsPosition === 'below_content' && <TextMediaMetrics metrics={metrics} />}
+      {columnBottom}
     </div>
   );
 
-  const renderChecklistBoxColumn = (columnHeading = null) => (
+  const renderChecklistBoxColumn = (columnHeading = null, columnBottom = null) => (
     <div className="flexible-checklist-column">
       {columnHeading}
       <div className="flexible-checklist-box white-box">
@@ -405,6 +423,7 @@ const TextMediaSection = ({ section }) => {
         </ul>
         {renderRichText(section.contentBoxBottomContent, 'flexible-checklist-box-bottom')}
       </div>
+      {columnBottom}
     </div>
   );
 
@@ -452,9 +471,12 @@ const TextMediaSection = ({ section }) => {
               ? heading
               : null;
 
-          return <Fragment key={column.key}>{column.render(columnHeading)}</Fragment>;
+          const columnBottom = bottomPosition !== 'center' &&
+            (columns.length === 1 || column.side === bottomPosition) ? bottomText : null;
+          return <Fragment key={column.key}>{column.render(columnHeading, columnBottom)}</Fragment>;
         })}
       </div>
+      {bottomPosition === 'center' && bottomText}
     </SectionShell>
   );
 };
@@ -535,6 +557,9 @@ const CardsSection = ({ section }) => {
   }, [cards.length, cardColumns, cardLayout]);
 
   const hasHiddenCards = !showAllCards && collapsedCardCount !== null;
+  const cardTitlePosition = ['left', 'right'].includes(section.cardTitlePosition)
+    ? section.cardTitlePosition
+    : 'center';
 
   if (!heading && !cards.length && !hasBottomContent && !hasServiceScopeCta) return null;
 
@@ -556,6 +581,7 @@ const CardsSection = ({ section }) => {
             `flexible-card-layout-${cardLayout}`,
             `flexible-card-columns-${cardColumns}`,
             `flexible-card-count-${cardCount}`,
+            `flexible-card-title-position-${cardTitlePosition}`,
             showNumbers && 'flexible-card-has-numbers',
           )}
         >
@@ -609,9 +635,7 @@ const CardsSection = ({ section }) => {
                   </div>
                 )}
 
-                {hasRichText(card.title) && (
-                  <h3 dangerouslySetInnerHTML={{ __html: card.title }} />
-                )}
+                {renderCardTitle(card.title, card.linkUrl)}
                 {cardLayout === 'service_scope' && hasPlainText(card.subtitle) && (
                   <span className="flexible-service-scope-subtitle">{card.subtitle}</span>
                 )}
@@ -627,7 +651,7 @@ const CardsSection = ({ section }) => {
                 {cardLayout === 'service_scope' &&
                   (hasPlainText(card.deliverablesTitle) || card.deliverables?.length > 0) && (
                     <div className="flexible-service-scope-deliverables">
-                      {hasPlainText(card.deliverablesTitle) && <h5>{card.deliverablesTitle}</h5>}
+                      {hasPlainText(card.deliverablesTitle) && <p>{card.deliverablesTitle}</p>}
                       {card.deliverables?.length > 0 && (
                         <ul>
                           {card.deliverables.filter(hasPlainText).map((item, deliverableIndex) => (
@@ -791,9 +815,7 @@ const ComparisonColumn = ({ section, side, positive }) => {
                 alt={item.iconAlt || `${side} row icon`}
               />
               <div>
-                {hasRichText(item.title) && (
-                  <h3 dangerouslySetInnerHTML={{ __html: item.title }} />
-                )}
+                {renderCardTitle(item.title, item.linkUrl)}
                 {renderRichText(item.body)}
               </div>
             </div>
@@ -990,6 +1012,7 @@ const SubscriptionPlansSection = ({ section }) => {
       hasRichText(plan?.title) ||
       hasRichText(plan?.body) ||
       hasPlainText(plan?.idealFor) ||
+      hasRichText(plan?.planAdditionalContent) ||
       (Array.isArray(plan?.deliverables) && plan.deliverables.some(hasPlainText)),
   );
   const heading = renderSectionHeading(section, { className: 'heading-container-sm' });
@@ -1014,15 +1037,18 @@ const SubscriptionPlansSection = ({ section }) => {
                   ★ {plan.badge}
                 </span>
               )}
-              {hasRichText(plan.title) && (
-                <h3 dangerouslySetInnerHTML={{ __html: plan.title }} />
+              {renderCardTitle(plan.title, plan.linkUrl || plan.planButtonUrl, 'flexible-subscription-plan-title')}
+              {hasRichText(plan.body) && (
+                <div className="flexible-subscription-plan-description">
+                  {hasPlainText(plan.planDescriptionTitle) && <p><b>{plan.planDescriptionTitle}</b></p>}
+                  {renderRichText(plan.body)}
+                </div>
               )}
-              {renderRichText(plan.body, 'flexible-subscription-plan-description')}
 
               {hasPlainText(plan.idealFor) && (
                 <div className="flexible-subscription-plan-ideal">
                   <strong>{plan.idealForLabel || 'Ideal For:'}</strong>
-                  <p>{plan.idealFor}</p>
+                  {/<[^>]+>/.test(plan.idealFor) ? renderRichText(plan.idealFor) : <p>{plan.idealFor}</p>}
                 </div>
               )}
 
@@ -1042,10 +1068,14 @@ const SubscriptionPlansSection = ({ section }) => {
 
               {hasRichText(plan.planAdditionalContent) && (
                 <div className="flexible-subscription-plan-additional">
-                  {renderRichText(
-                    plan.planAdditionalContent,
-                    'flexible-subscription-plan-additional-content',
-                  )}
+                  {hasPlainText(plan.planBenefitTitle) ? (
+                    <div className="flexible-subscription-plan-additional-content">
+                      <div className="flexible-subscription-plan-description-bottom">
+                        <b><span className="top-text-bold">{plan.planBenefitTitle}</span></b>
+                        {renderRichText(plan.planAdditionalContent, classNames('bottom-para-text', styles.planBenefitBody))}
+                      </div>
+                    </div>
+                  ) : renderRichText(plan.planAdditionalContent, 'flexible-subscription-plan-additional-content')}
                 </div>
               )}
 
@@ -1775,9 +1805,7 @@ const CarouselSection = ({ section }) => {
                   </div>
                 )}
                 <div className="ds-challenge__content">
-                    {hasRichText(card.title) && (
-                      <h3 dangerouslySetInnerHTML={{ __html: card.title }} />
-                    )}
+                    {renderCardTitle(card.title, card.linkUrl)}
                     {hasRichText(card.body) && (
                       <p dangerouslySetInnerHTML={{ __html: card.body }} />
                     )}
