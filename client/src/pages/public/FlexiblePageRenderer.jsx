@@ -651,7 +651,7 @@ const CardsSection = ({ section }) => {
                 {cardLayout === 'service_scope' &&
                   (hasPlainText(card.deliverablesTitle) || card.deliverables?.length > 0) && (
                     <div className="flexible-service-scope-deliverables">
-                      {hasPlainText(card.deliverablesTitle) && <h5>{card.deliverablesTitle}</h5>}
+                      {hasPlainText(card.deliverablesTitle) && <p>{card.deliverablesTitle}</p>}
                       {card.deliverables?.length > 0 && (
                         <ul>
                           {card.deliverables.filter(hasPlainText).map((item, deliverableIndex) => (
