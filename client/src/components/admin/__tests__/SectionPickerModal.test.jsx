@@ -30,6 +30,17 @@ describe('SectionPickerModal', () => {
     expect(handleSelect).toHaveBeenCalledWith('cta_banner');
   });
 
+  it('offers a complete landing page in its own category', () => {
+    const handleSelect = vi.fn();
+    const handleClose = vi.fn();
+    render(<SectionPickerModal isOpen onClose={handleClose} onSelectSection={handleSelect} />);
+    fireEvent.click(screen.getByText('Full Landing Pages'));
+    expect(screen.queryByText('Text & Media')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByText('Full Landing Page — Local Marketing'));
+    expect(handleSelect).toHaveBeenCalledWith('local_marketing_landing');
+    expect(handleClose).toHaveBeenCalledOnce();
+  });
+
   it('filters templates when searching', () => {
     render(
       <SectionPickerModal

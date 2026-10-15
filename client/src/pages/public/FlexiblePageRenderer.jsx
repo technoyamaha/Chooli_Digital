@@ -12,6 +12,8 @@ import {
   stripHtml,
 } from '../../utils/flexiblePage';
 import styles from './FlexiblePageRenderer.module.css';
+import LandingLeadForm from './LandingLeadForm';
+import './LocalMarketingLanding.css';
 import "../../../src/styles/chooli/inner-pages.css";
 
 const ArrowIcon = () => (
@@ -246,16 +248,16 @@ const SectionShell = ({ section, children, baseClass = '' }) => {
   );
 };
 
-const HeroAction = ({ text, url, secondary = false }) => {
+const HeroAction = ({ text, url, secondary = false, nativeAnchor = false }) => {
   if (!hasPlainText(text) || !hasPlainText(url)) return null;
   const className = classNames(styles.heroButton, secondary && styles.heroButtonSecondary);
   const content = <>{text}<span aria-hidden="true">→</span></>;
-  return /^(https?:)?\/\//i.test(url)
+  return /^(https?:)?\/\//i.test(url) || (nativeAnchor && url.startsWith('#'))
     ? <a className={className} href={url}>{content}</a>
     : <Link className={className} to={url}>{content}</Link>;
 };
 
-const HeroSection = ({ section, heroDefaults }) => {
+const HeroSection = ({ section, heroDefaults, previewMode }) => {
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
@@ -293,14 +295,14 @@ const HeroSection = ({ section, heroDefaults }) => {
         </div>
       )}
       <div className={styles.heroOverlay} />
-      <div className={classNames('container', styles.heroContainer, sanitizeClassNames(section.containerClass))}>
+      <div className={classNames('container', styles.heroContainer, sanitizeClassNames(section.containerClass), section.heroLayout === 'lead_form' && 'local-landing-hero-grid')}>
         {logo && <div className={styles.heroLogo}><img src={logo} alt={section.heroLogoAlt || ''} /></div>}
         <div className={styles.heroContent}>
           {headline && <div className={styles.heroTitle} dangerouslySetInnerHTML={{ __html: headline }} />}
           {renderRichText(section.body, styles.heroDescription)}
           <div className={styles.heroActions}>
-            <HeroAction text={section.buttonText} url={section.buttonUrl} />
-            <HeroAction text={section.heroSecondaryButtonText} url={section.heroSecondaryButtonUrl} secondary />
+            <HeroAction text={section.buttonText} url={section.buttonUrl} nativeAnchor={section.heroLayout === 'lead_form'} />
+            <HeroAction text={section.heroSecondaryButtonText} url={section.heroSecondaryButtonUrl} secondary nativeAnchor={section.heroLayout === 'lead_form'} />
           </div>
           {trustPoints.length > 0 && (
             <ul className={styles.heroTrust}>
@@ -313,6 +315,7 @@ const HeroSection = ({ section, heroDefaults }) => {
             </ul>
           )}
         </div>
+        {section.heroLayout === 'lead_form' && <LandingLeadForm section={section} previewMode={previewMode} />}
       </div>
     </section>
   );
@@ -1893,10 +1896,19 @@ const NumberedStepsSection = ({ section }) => {
   );
 };
 
-const renderSection = (section, childPages, heroDefaults) => {
+const renderSection = (section, childPages, heroDefaults, previewMode) => {
   switch (section.type) {
     case 'hero':
-      return <HeroSection section={section} heroDefaults={heroDefaults} />;
+      return <HeroSection section={section} heroDefaults={heroDefaults} previewMode={previewMode} />;
+    case 'lead_form':
+      return (
+        <SectionShell section={section} baseClass="local-landing-form-section">
+          <div className="local-landing-form-grid">
+            <div>{renderSectionHeading(section)}</div>
+            <LandingLeadForm section={section} previewMode={previewMode} />
+          </div>
+        </SectionShell>
+      );
     case 'raw_html':
       return <RawHtmlSection section={section} />;
     case 'carousel':
@@ -1938,10 +1950,10 @@ const renderSection = (section, childPages, heroDefaults) => {
 
 
 
-const FlexiblePageRenderer = ({ data, childPages = [], heroDefaults = {} }) => (
+const FlexiblePageRenderer = ({ data, childPages = [], heroDefaults = {}, previewMode = false }) => (
   <div className={classNames('flexible-page', sanitizeClassNames(data?.pageClass))}>
     {(data?.sections || []).map((section) => {
-      const renderedSection = renderSection(section, childPages, heroDefaults);
+      const renderedSection = renderSection(section, childPages, heroDefaults, previewMode);
       return renderedSection ? (
         <div className="flexible-section-wrap" key={section.id}>
           {renderedSection}

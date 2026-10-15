@@ -30,6 +30,7 @@ import {
   stripHtml,
 } from '../../utils/flexiblePage';
 import styles from './FlexiblePageBuilder.module.css';
+import { LOCAL_MARKETING_LANDING_TEMPLATE, insertLocalMarketingLandingSections } from '../../utils/localMarketingLandingPage';
 
 const classNames = (...classes) => classes.filter(Boolean).join(' ');
 
@@ -49,6 +50,7 @@ const getSectionPreview = (section) => {
 
 const SECTION_TYPES = [
   { value: 'hero', label: 'Hero + CTAs' },
+  { value: 'lead_form', label: 'Landing Page Enquiry Form' },
   { value: 'text_media', label: 'Text / Image' },
   { value: 'cards', label: 'Cards' },
   { value: 'comparison', label: 'Comparison' },
@@ -503,6 +505,11 @@ const FlexiblePageBuilder = () => {
   };
 
   const handleSelectSection = (type) => {
+    if (type === LOCAL_MARKETING_LANDING_TEMPLATE) {
+      setLayoutData((prev) => insertLocalMarketingLandingSections(prev, pickerInsertIndex));
+      setPickerInsertIndex(null);
+      return;
+    }
     const newSection = createDefaultSection(type);
     const insertIndex = type === 'hero' ? 0 : pickerInsertIndex;
     if (insertIndex !== null && insertIndex >= 0) {
@@ -1385,6 +1392,13 @@ const SectionEditor = ({
         <>
           <p className={styles.hint}>Place this section first to replace the standard page banner.</p>
           <div className={styles.field}>
+            <label>Hero Layout</label>
+            <select value={section.heroLayout || 'centered'} onChange={(event) => onUpdate({ heroLayout: event.target.value })}>
+              <option value="centered">Centered headline and CTAs</option>
+              <option value="lead_form">Headline with enquiry form</option>
+            </select>
+          </div>
+          <div className={styles.field}>
             <label>Headline</label>
             <FlexibleHtmlEditor
               value={getHeroHeadlineHtml(section)}
@@ -1435,6 +1449,24 @@ const SectionEditor = ({
       )}
 
       {section.type !== 'hero' && <CommonContentFields section={section} onUpdate={onUpdate} />}
+
+      {(section.type === 'lead_form' || (section.type === 'hero' && section.heroLayout === 'lead_form')) && (
+        <>
+          <p className={styles.hint}>Enquiries use the existing contact service. Submissions are disabled in editor previews.</p>
+          {[
+            ['leadFormTitle', 'Form Heading'],
+            ['leadFormDescription', 'Form Description'],
+            ['leadFormButtonText', 'Form Button Text'],
+            ['leadFormNote', 'Form Note'],
+            ['formAnchor', 'Form Anchor ID (for button links)'],
+          ].map(([field, label]) => (
+            <div className={styles.field} key={field}>
+              <label>{label}</label>
+              <input value={section[field] || ''} onChange={(event) => onUpdate({ [field]: event.target.value })} />
+            </div>
+          ))}
+        </>
+      )}
 
       {section.type === 'text_media' && (
         <>
@@ -2121,6 +2153,7 @@ const SectionEditor = ({
         }}
       >
         <FlexiblePageRenderer
+          previewMode
           data={{ pageClass: pageClass || '', sections: [section] }}
           heroDefaults={heroDefaults}
           childPages={parentPages}
