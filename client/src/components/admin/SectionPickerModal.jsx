@@ -1,8 +1,10 @@
 import React, { useState, useMemo } from 'react';
 import styles from './SectionPickerModal.module.css';
+import { LOCAL_MARKETING_LANDING_TEMPLATE } from '../../utils/localMarketingLandingPage';
 
 const SECTION_CATEGORIES = [
   { id: 'all', label: 'All Sections' },
+  { id: 'pages', label: 'Full Landing Pages' },
   { id: 'content', label: 'Content & Media' },
   { id: 'cards', label: 'Cards & Grids' },
   { id: 'interactive', label: 'Interactive & Tabs' },
@@ -11,6 +13,29 @@ const SECTION_CATEGORIES = [
 ];
 
 const SECTION_TEMPLATES = [
+  {
+    type: LOCAL_MARKETING_LANDING_TEMPLATE,
+    label: 'Full Landing Page — Local Marketing',
+    icon: '📄', category: 'pages', badge: '14 Sections', badgeColor: 'amber',
+    description: 'Insert a complete Louisville marketing landing page with editable sections, two enquiry forms, benefits, services, locations, reviews and FAQs.',
+    bestFor: 'Local business campaigns and lead generation landing pages',
+    features: [
+      'Complete page layout added in one click',
+      'Every section remains individually editable',
+      'Existing page content and settings are preserved',
+      'Review placeholders must be replaced before publishing',
+    ],
+    diagram: (
+      <div className={styles.diagramSteps}>
+        <div className={styles.diagStepsList}>
+          <div className={styles.diagLineTitle}>Hero + Form</div>
+          <div className={styles.diagLine}>Benefits · Services · Locations</div>
+          <div className={styles.diagLine}>Strategy · Reviews · FAQ</div>
+          <div className={styles.diagCtaBtn}>Strategy Call →</div>
+        </div>
+      </div>
+    ),
+  },
   {
     type: 'hero',
     label: 'Hero + CTAs',

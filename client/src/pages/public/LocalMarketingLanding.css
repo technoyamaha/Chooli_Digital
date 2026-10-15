@@ -1,0 +1,70 @@
+/* Opt-in preset styles: all selectors are scoped to its inserted sections. */
+.local-landing-section { padding-top: 80px; padding-bottom: 80px; }
+.local-landing-section .container { width: min(1200px, 100%); max-width: 1200px; }
+.local-landing-section .heading-wrapper { max-width: 820px; margin: 0 auto 40px; }
+.local-landing-section .heading-wrapper :is(h2, h3) { font-size: clamp(28px, 3vw, 42px); line-height: 1.2; }
+.local-landing-section .heading-wrapper p { font-size: 16px; line-height: 1.65; color: #666; }
+.local-landing-section.local-landing-hero { padding: 0; }
+.local-landing-hero-grid {
+    display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 64px;
+    padding-top: 180px; padding-bottom: 80px;
+}
+.local-landing-hero-grid > div:not(:last-child) { min-width: 0; max-width: none; margin: 0; text-align: left; }
+.local-landing-hero-grid > div h1 { font-size: clamp(34px, 4vw, 56px); line-height: 1.12; font-weight: 700; color: #161616; }
+.local-landing-hero-grid > div p { font-size: 16px; line-height: 1.65; }
+.local-landing-hero-grid > div > div { text-align: left; }
+.local-landing-hero-grid > div > div:has(> a) { justify-content: flex-start; }
+.local-landing-hero-grid ul { flex-direction: column; align-items: flex-start; gap: 12px; }
+.local-landing-benefits .flexible-card-grid,
+.local-landing-strategy .flexible-card-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.local-landing-section .flexible-card { min-width: 0; }
+.local-landing-benefits .flexible-card { border: 0; border-radius: 16px; padding: 28px; color: #fff; background: #63a7c7; }
+.local-landing-benefits .flexible-card:nth-child(2) { background: #f58220; }
+.local-landing-benefits .flexible-card:nth-child(3) { background: #17376a; }
+.local-landing-benefits .flexible-card:nth-child(4) { background: #b82e40; }
+.local-landing-benefits .flexible-card :is(h3, p, .disc) { color: inherit; }
+.local-landing-benefits .circle-number { width: 48px; height: 48px; border: 0; background: #ffffff26; margin: 0 0 18px; }
+.local-landing-benefits .circle-number h3 { font-size: 18px; margin: 0; }
+.local-landing-services .flexible-card-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+.local-landing-services .flexible-card {
+    display: grid; grid-template-columns: 60px 230px 1fr; align-items: center; gap: 24px;
+    padding: 28px; background: #fff !important; border-radius: 14px !important; height: auto;
+    border: 0 !important;
+}
+.local-landing-services .flexi-card-top-icon-title { display: none; }
+.local-landing-services .ds-grow__num { position: static; font-size: 44px; line-height: 1; }
+.local-landing-services .flexible-card h3 { margin: 0; }
+.local-landing-services .flexible-card .disc { margin: 0; }
+.local-landing-locations .flexible-card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.local-landing-why .flexible-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.local-landing-section :is(.flexible-card h3, .flexible-card .sub-h3) { font-size: 21px; line-height: 1.3; }
+.local-landing-section .flexible-card .disc { font-size: 15px; line-height: 1.65; }
+.local-landing-dark-cta { background: #101318 url('/images/why-choose-bg.webp') center / cover; }
+.local-landing-dark-cta .flexible-cta-banner { background: transparent; border-radius: 0; padding: 0; color: #fff; }
+.local-landing-contact-strip .flexible-cta-banner { background: #17376a; color: #fff; }
+.local-landing-section.local-landing-banner { padding-top: 24px; padding-bottom: 24px; }
+.local-landing-banner .flexible-cta-banner h2 { font-size: 24px; line-height: 1.3; }
+.local-landing-banner .flexible-cta-banner img { width: 110px; height: 130px; }
+.local-landing-section.local-landing-contact-strip { padding-top: 24px; padding-bottom: 24px; }
+.local-landing-contact-strip .flexible-cta-banner h2 { font-size: 25px; }
+.local-landing-form-section .local-landing-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.local-landing-form-section .heading-wrapper { margin: 0; text-align: left; }
+.local-landing-reviews .flexible-testimonial-card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.local-landing-faq .faq-inner { max-width: 800px; margin: auto; }
+@media (max-width: 1000px) {
+    .local-landing-hero-grid { gap: 32px; }
+    .local-landing-benefits .flexible-card-grid, .local-landing-strategy .flexible-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    .local-landing-services .flexible-card { grid-template-columns: 48px 170px 1fr; gap: 16px; }
+}
+@media (max-width: 767px) {
+    .local-landing-section { padding-top: 48px; padding-bottom: 48px; }
+    .local-landing-hero-grid { grid-template-columns: 1fr; padding-top: 140px; padding-bottom: 48px; }
+    .local-landing-form-section .local-landing-form-grid { grid-template-columns: 1fr; gap: 32px; }
+    .local-landing-locations .flexible-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .local-landing-services .flexible-card { grid-template-columns: 44px 1fr; }
+    .local-landing-services .flexible-card .disc { grid-column: 1 / -1; }
+    .local-landing-dark-cta .flexible-cta-banner, .local-landing-contact-strip .flexible-cta-banner { flex-direction: column; align-items: flex-start; gap: 20px; }
+}
+@media (max-width: 480px) {
+    .local-landing-section :is(.flexible-card-grid, .flexible-testimonial-card-grid) { grid-template-columns: 1fr !important; }
+}
