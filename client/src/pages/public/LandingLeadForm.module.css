@@ -2,33 +2,78 @@
     position: relative;
     width: 100%;
     min-width: 0;
-    padding: clamp(24px, 3vw, 42px);
-    border: 1px solid #ececec;
-    border-radius: 24px;
+    padding: 40px;
+    border-radius: 30px;
     background: #fff;
     color: #252525;
-    box-shadow: 0 16px 45px #17376a16;
     scroll-margin-top: 120px;
+    border: 1px solid rgba(235, 235, 235, 1);
+    box-shadow: 0px 16.5px 119px 0px rgba(0, 0, 0, 0.13);
 }
-.form h2 { margin: 0 0 12px; font-size: 25px; line-height: 1.25; color: #222; }
-.form p { margin: 0 0 20px; font-size: 14px; line-height: 1.6; color: #555; }
-.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-.fields label { display: flex; flex-direction: column; gap: 6px; margin: 0; font-size: 13px; color: #444; }
+.form h2 {
+    margin: 0 0 10px;
+    font-size: 30px;
+    line-height: 40px;
+    font-weight: 600;
+    color: rgba(0, 0, 0, 0.9);
+}
+.form p {
+    margin: 0 0 41px;
+    font-size: 16px;
+    line-height: 24px;
+    color: rgba(71, 86, 108, 1);
+}
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; }
+.fields label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    font-size: 14px;
+    color: rgba(49, 65, 88, 1);
+    line-height: 21px;
+    font-weight: 400;
+}
 .fields input, .fields textarea, .fields select {
-    width: 100%; min-width: 0; padding: 11px 12px; border: 1px solid #dedede;
-    border-radius: 7px; background: #fafafa; font: inherit; color: #222;
+    width: 100%;
+    min-width: 0;
+    padding: 11px 12px;
+    border: 1px solid rgba(212, 229, 245, 1);
+    border-radius: 7px;
+    background: rgba(248, 250, 252, 1);
+    font: inherit;
+    color: rgba(147, 153, 163, 1);
 }
 .fields textarea { resize: vertical; }
 .fullWidth { grid-column: 1 / -1; }
 .form button {
-    display: flex; align-items: center; justify-content: center; gap: 16px;
-    margin: 24px auto 12px; padding: 8px 8px 8px 22px; border: 0; border-radius: 999px;
-    background: #f07027; color: #fff; font: inherit; font-size: 15px; cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin: 24px auto 12px;
+    padding: 5px 5px 5px 32px;
+    border: 0;
+    border-radius: 999px;
+    background: #f07027;
+    color: #fff;
+    font-family: 'Golos Text';
+    font-size: 20px;
+    cursor: pointer;
+    line-height: 24px;
+    font-weight: 600;
 }
-.form button span { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #fff; color: #f07027; }
+.form button span { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: #fff; color: #f07027; }
 .form button:disabled { opacity: .65; cursor: default; }
 .form :is(input, textarea, select, button):focus-visible { outline: 3px solid #17376a; outline-offset: 3px; }
-.form small { display: block; text-align: center; font-size: 12px; line-height: 1.6; color: #666; }
+.form small {
+  display: block;
+    text-align: center;
+    font-size: 12px;
+    line-height: 20px;
+    color: rgba(0, 0, 0, 0.72);
+    font-weight: 400;
+}
 
 
 
