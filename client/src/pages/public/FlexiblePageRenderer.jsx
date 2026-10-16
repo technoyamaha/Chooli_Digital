@@ -294,7 +294,7 @@ const HeroSection = ({ section, heroDefaults, previewMode }) => {
           <img src={bannerImage} alt="" fetchpriority="high" />
         </div>
       )}
-      <div className={styles.heroOverlay} />
+      <div className={`${styles.heroOverlay} hero-overlay `} />
       <div className={classNames('container', styles.heroContainer, sanitizeClassNames(section.containerClass), section.heroLayout === 'lead_form' && 'local-landing-hero-grid')}>
         {logo && <div className={styles.heroLogo}><img src={logo} alt={section.heroLogoAlt || ''} /></div>}
         <div className={styles.heroContent}>
