@@ -109,9 +109,41 @@
 .local-landing-benefits .circle-number h3 { font-size: 18px; margin: 0; }
 .local-landing-services .flexible-card-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
 .local-landing-services .flexible-card {
-    display: grid; grid-template-columns: 60px 230px 1fr; align-items: center; gap: 24px;
-    padding: 28px;  border-radius: 14px; height: auto;
+    display: grid;
+    grid-template-columns: 102px 265px 1fr;
+    gap: 40px;
+    height: auto;
     border: 0;
+    align-items: flex-start;
+    padding: 30px;
+    border-bottom: 1px solid rgba(21, 21, 21, .08) !important;
+    border-right: 0 !important;
+}
+.local-landing-why .flexible-card-grid .flexible-card .flexi-card-top-icon-title {
+    margin-bottom: 30px;
+}
+.local-landing-why .flexible-card-grid .flexible-card .flexi-card-top-icon-title .flexible-card-image {
+    border: 0;
+    box-shadow: none;
+    background: rgba(240, 112, 39, 0.1);
+    border-radius: 12px;
+    width: 62px;
+    height: 62px;
+}
+.local-landing-why .flexible-card-grid .flexible-card .flexi-card-top-icon-title .flexible-card-image img {
+    max-width: fit-content;
+    max-height: fit-content;
+}
+.local-landing-why .flexible-card-grid .flexible-card {
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    box-shadow: none;
+    height: auto;
+}
+.local-landing-why .flexible-card-grid .flexible-card:first-child, .local-landing-why .flexible-card-grid .flexible-card:last-child {
+    width: 605px;
+}
+.local-landing-why .flexible-card-grid .flexible-card:nth-child(2), .local-landing-why .flexible-card-grid .flexible-card:nth-child(3) {
+    width: calc(100% - 645px);
 }
 .local-landing-services .flexi-card-top-icon-title { display: none; }
 .local-landing-services .ds-grow__num {
@@ -129,10 +161,10 @@
 }
 .local-landing-why .flexible-card-grid {
     gap: 30px 40px;
+    display: flex;
+    flex-wrap: wrap;
 }
-.local-landing-why .flexible-card-grid .flexible-card:first-child, .local-landing-why .flexible-card-grid .flexible-card:last-child {
-    width: 605px;
-}
+
 .local-landing-section :is(.flexible-card h3,.flexible-card .sub-h3) {
     font-size: 26px;
     line-height: 34px;
@@ -182,6 +214,7 @@ section.local-landing-services .flexible-card-grid .flexible-card p {
     line-height: 30px;
     color: rgba(89, 88, 93, 0.9);
 }
+
 .local-landing-services .flexible-card span.ds-grow__num {
     margin-bottom: 0;
 }
@@ -210,7 +243,12 @@ section.local-landing-services .flexible-card-grid .flexible-card p {
 .local-landing-dark-cta p.disc {
     color: rgba(255, 255, 255, 0.9);
 }
-
+section.local-landing-faq {
+    padding-bottom: 120px;
+}
+section.local-landing-faq .bottom-blog-form.faq-section {
+    margin-top: 0;
+}
 .local-landing-dark-cta .flexible-cta-banner {
     background: transparent;
     border-radius: 0;
@@ -240,7 +278,12 @@ section.local-landing-click .flexible-checklist-column .flexible-checklist-box.w
     gap: 40px 60px;
     flex-direction: unset;
     flex-wrap: wrap;
+    position: relative;
 }
+section.local-landing-click {
+    padding-bottom: 200px;
+}
+
 section.local-landing-click .flexible-checklist-column .flexible-checklist-box.white-box li {
     width: calc(50% - 30px);
     position: relative;
@@ -298,9 +341,41 @@ section.local-landing-click .flexible-checklist-column .flexible-checklist-box.w
     background: rgba(243, 243, 243, 0.6);
 }
 .local-landing-contact-strip .flexible-cta-banner { background: #17376a; color: #fff; }
-.local-landing-section.local-landing-banner { padding-top: 24px; padding-bottom: 24px; }
+.local-landing-section.local-landing-banner {
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-top: -80px;
+    background: transparent;
+}
+.local-landing-strategy .flexible-card-layout-agency_workflow .flexible-card:hover {
+    border: 1px solid rgba(240, 112, 39, 0.45);
+    background: rgba(255, 251, 249, 1);
+}
+
 .local-landing-banner .flexible-cta-banner h2 { font-size: 24px; line-height: 1.3; }
-.local-landing-section.local-landing-contact-strip { padding-top: 24px; padding-bottom: 24px; }
+.local-landing-section.local-landing-contact-strip {
+    padding-top: 0;
+    padding-bottom: 350px;
+}
+section.local-landing-reviews {
+    background: transparent;
+    margin-top: -350px;
+    padding-bottom: 0;
+}
+section.local-landing-reviews figure.flexible-testimonial-list-card {
+    border: 1px solid rgba(247, 166, 76, 1);
+    padding: 50px;
+}
+section.local-landing-reviews figure.flexible-testimonial-list-card span.flexible-testimonial-card-quote-mark {
+    display: none;
+}
+section.local-landing-reviews figure.flexible-testimonial-list-card blockquote {
+    padding-top: 25px;
+}
+.local-landing-closing .heading-wrapper .sub-h2, .local-landing-closing .heading-wrapper p {
+    text-align: left;
+}
+
 .local-landing-contact-strip .flexible-cta-banner h2 { font-size: 25px; }
 .local-landing-form-section .local-landing-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
 .local-landing-form-section .heading-wrapper { margin: 0; text-align: left; }
@@ -342,7 +417,6 @@ section.local-landing-click .flexible-checklist-column .flexible-checklist-box.w
 @media (max-width: 1000px) {
     .local-landing-hero-grid { gap: 32px; }
     .local-landing-benefits .flexible-card-grid, .local-landing-strategy .flexible-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-    .local-landing-services .flexible-card { grid-template-columns: 48px 170px 1fr; gap: 16px; }
 }
 @media (max-width: 767px) {
     .local-landing-section { padding-top: 48px; padding-bottom: 48px; }
