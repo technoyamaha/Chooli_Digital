@@ -15,7 +15,38 @@
 .local-landing-hero-grid > div p { font-size: 16px; line-height: 1.65; }
 .local-landing-hero-grid>div>div {
     text-align: left;
-    margin-left: 0;
+    max-width: 100%;
+}
+.local-landing-hero-grid>div p strong {
+    font-size: 26px;
+    line-height: 44px;
+    font-weight: 600;
+    color: rgba(15, 29, 56, 1);
+}
+.local-landing-hero-grid>div p:first-child {
+    margin-bottom: 20px;
+}
+.local-landing-hero-grid>div p {
+    font-size: 20px;
+    line-height: 32px;
+    color: rgba(71, 86, 108, 1);
+    font-weight: 400;
+}
+.local-landing-benefits .flexible-card .flexi-card-top-icon-title .flexible-card-image {
+    background: rgba(135, 192, 232, 1);
+    border: 0;
+    margin-bottom: 20px;
+    width: 55px;
+    height: 55px;
+}
+.local-landing-benefits .flexible-card:nth-child(2) .flexible-card-image {
+    background: rgba(217, 98, 0, 1);
+}
+.local-landing-benefits .flexible-card:nth-child(3) .flexible-card-image {
+    background: rgba(79, 106, 150, 1);
+}
+.local-landing-benefits .flexible-card:nth-child(4) .flexible-card-image {
+    background: rgba(188, 66, 71, 1);
 }
 .local-landing-hero-grid > div > div:has(> a) { justify-content: flex-start; }
 .local-landing-hero-grid ul { flex-direction: column; align-items: flex-start; gap: 12px; }
@@ -79,11 +110,17 @@
 .local-landing-services .flexible-card-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
 .local-landing-services .flexible-card {
     display: grid; grid-template-columns: 60px 230px 1fr; align-items: center; gap: 24px;
-    padding: 28px; background: #fff !important; border-radius: 14px !important; height: auto;
-    border: 0 !important;
+    padding: 28px;  border-radius: 14px; height: auto;
+    border: 0;
 }
 .local-landing-services .flexi-card-top-icon-title { display: none; }
-.local-landing-services .ds-grow__num { position: static; font-size: 44px; line-height: 1; }
+.local-landing-services .ds-grow__num {
+    position: static;
+    font-size: 90px;
+    line-height: 72px;
+    -webkit-text-stroke: 1.5px rgba(71, 86, 108, 0.4);
+    mask-image: none;
+}
 .local-landing-services .flexible-card h3 { margin: 0; }
 .local-landing-services .flexible-card .disc { margin: 0; }
 .local-landing-locations .flexible-card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
