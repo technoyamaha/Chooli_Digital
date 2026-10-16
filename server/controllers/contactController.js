@@ -2,24 +2,23 @@ const nodemailer = require("nodemailer");
 
 const sendContactEmail = async (req, res, next) => {
   try {
-    console.log("send email start here-->")
-    const { name, email, message } = req.body;
+    const { name, email, message } = req.body || {};
 
-    if (!name || !name.trim()) {
+    if (typeof name !== 'string' || !name.trim()) {
       return res.status(400).json({
         success: false,
         message: "Name is required",
       });
     }
 
-    if (!email || !email.trim()) {
+    if (typeof email !== 'string' || !email.trim()) {
       return res.status(400).json({
         success: false,
         message: "Email is required",
       });
     }
 
-    if (!message || !message.trim()) {
+    if (typeof message !== 'string' || !message.trim()) {
       return res.status(400).json({
         success: false,
         message: "Message is required",
@@ -31,6 +30,13 @@ const sendContactEmail = async (req, res, next) => {
       return res.status(400).json({
         success: false,
         message: "Please provide a valid email address",
+      });
+    }
+
+    if (!process.env.ADMIN_EMAIL?.trim()) {
+      return res.status(503).json({
+        success: false,
+        message: 'Your message could not be sent. Please try again later or contact our team directly.',
       });
     }
 
@@ -91,7 +97,7 @@ if (process.env.RESEND_API_KEY && process.env.RESEND_API_KEY !== 're_123456789_y
 
       await transporter.verify();
 
-      await transporter.sendMail({
+      const delivery = await transporter.sendMail({
         from: `"Website Contact Form" <${process.env.EMAIL_USER}>`,
         to: process.env.ADMIN_EMAIL,
         replyTo: email,
@@ -117,16 +123,23 @@ Message:
 ${message}
         `,
       });
+
+      if (!delivery.accepted?.length) {
+        throw new Error('The mail server did not accept the recipient');
+      }
       
       console.log("Email sent successfully via SMTP!");
     } catch (emailError) {
       console.warn("SMTP failed:", emailError.message);
-      // Don't fail the request - form submission still accepted
+      return res.status(502).json({
+        success: false,
+        message: 'Your message could not be sent. Please try again later or contact our team directly.',
+      });
     }
 
     res.status(200).json({
       success: true,
-      message: "Your message has been received successfully. We'll get back to you soon!",
+      message: "Your message has been sent successfully. We'll get back to you soon!",
     });
   } catch (error) {
     next(error);

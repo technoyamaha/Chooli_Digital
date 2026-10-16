@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import LandingLeadForm from '../LandingLeadForm';
 import FlexiblePageRenderer from '../FlexiblePageRenderer';
@@ -44,6 +44,33 @@ describe('landing page enquiry forms', () => {
     });
     expect(contactService.submitContactForm.mock.calls[0][0].message).toContain('More local enquiries');
     expect(screen.getByLabelText('Your name *')).toHaveValue('');
+  });
+
+  it.each([0, 1])('submits landing form %i independently with all business details', async (index) => {
+    contactService.submitContactForm.mockResolvedValue({ success: true });
+    render(<MemoryRouter><FlexiblePageRenderer data={{ sections: createLocalMarketingLandingSections() }} /></MemoryRouter>);
+    const forms = screen.getAllByRole('form');
+    const form = within(forms[index]);
+    const otherForm = within(forms[1 - index]);
+    otherForm.getByLabelText('Your name *').value = 'Unsubmitted enquiry';
+    for (const [label, value] of [
+      ['Your name *', 'Alex'], ['Email address *', 'alex@example.com'],
+      ['Phone number', '555-0100'], ['Business name', 'Local Shop'],
+      ['Website', 'https://example.com'], ['Interested in', 'Google Ads'],
+      ['Tell us about your goals *', 'More local enquiries'],
+    ]) {
+      fireEvent.change(form.getByLabelText(label), { target: { value } });
+    }
+    fireEvent.click(form.getByRole('button', { name: /Request My Strategy Call/ }));
+    await waitFor(() => expect(form.getByRole('status')).toHaveTextContent('Your enquiry has been received'));
+    expect(contactService.submitContactForm).toHaveBeenCalledTimes(1);
+    const payload = contactService.submitContactForm.mock.calls[0][0];
+    expect(payload).toEqual({ name: 'Alex', email: 'alex@example.com', message: expect.any(String) });
+    for (const detail of ['More local enquiries', 'Phone: 555-0100', 'Business: Local Shop', 'Website: https://example.com', 'Interested in: Google Ads', `Page: ${window.location.href}`]) {
+      expect(payload.message).toContain(detail);
+    }
+    expect(form.getByLabelText('Your name *')).toHaveValue('');
+    expect(otherForm.getByLabelText('Your name *')).toHaveValue('Unsubmitted enquiry');
   });
 
   it('keeps the entered enquiry when the API rejects it', async () => {
