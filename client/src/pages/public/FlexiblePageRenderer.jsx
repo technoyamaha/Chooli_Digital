@@ -13,6 +13,7 @@ import {
 } from '../../utils/flexiblePage';
 import styles from './FlexiblePageRenderer.module.css';
 import LandingLeadForm from './LandingLeadForm';
+import LandingTestimonials from './LandingTestimonials';
 import { LOCAL_MARKETING_SERVICES } from '../../utils/localMarketingLandingPage';
 import './LocalMarketingLanding.css';
 import "../../../src/styles/chooli/inner-pages.css";
@@ -1185,6 +1186,14 @@ const StatisticsSection = ({ section }) => {
 };
 
 const TestimonialSection = ({ section }) => {
+  if ((section.customClass || '').split(/\s+/).includes('local-landing-reviews')) {
+    return (
+      <SectionShell section={section} baseClass="flexible-testimonial-cards-section">
+        {renderSectionHeading(section, { className: 'heading-container-sm' })}
+        <LandingTestimonials testimonials={section.testimonials || []} />
+      </SectionShell>
+    );
+  }
   if (section.testimonialLayout === 'cards') {
     const testimonials = (section.testimonials || []).filter(
       (item) => hasRichText(item?.quote) || hasPlainText(item?.author),
@@ -1618,7 +1627,26 @@ const CtaSection = ({ section }) => {
   );
 };
 
-const CtaBannerSection = ({ section, previewMode = false }) => {
+const CtaBannerSection = ({ section, previewMode = false, settings = {} }) => {
+  if ((section.customClass || '').split(/\s+/).includes('local-landing-contact-strip')) {
+    const phone = section.contactPhone || settings.contactPhone || '812-987-7007';
+    const email = section.contactEmail || settings.contactEmail || 'support@choolidigitalmarketing.com';
+    return (
+      <SectionShell section={section} baseClass="landing-contact-section">
+        <div className="landing-contact-band">
+          <div className="landing-contact-heading">{renderTitle(section.title || '<h2>We’d Love To Hear From You</h2>')}</div>
+          <a href={`tel:${phone.replace(/[^+0-9]/g, '')}`}>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 20 20 0 0 1-17.7-17.7A2 2 0 0 1 4.1 2h3l2 6-3 2a16 16 0 0 0 8 8l2-3 6 1.9ZM15 2a8 8 0 0 1 7 7M15 6a4 4 0 0 1 3 3" /></svg>
+            <span><small>Call Us Now!</small><strong>{phone}</strong></span>
+          </a>
+          <a href={`mailto:${email}`}>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z" /><circle cx="8" cy="11" r=".5"/><circle cx="12" cy="11" r=".5"/><circle cx="16" cy="11" r=".5"/></svg>
+            <span><small>Talk to us</small><strong>{email}</strong></span>
+          </a>
+        </div>
+      </SectionShell>
+    );
+  }
   const hasInlineForm = (section.customClass || '').split(/\s+/).includes('local-landing-dark-cta');
   const hasButton = hasPlainText(section.buttonText);
   const hasContent = hasRichText(section.title) || hasRichText(section.body);
@@ -1933,11 +1961,34 @@ const NumberedStepsSection = ({ section }) => {
   );
 };
 
+const ClosingLeadSection = ({ section, settings = {}, previewMode }) => {
+  const id = useId();
+  const formAnchor = section.formAnchor || `closing-strategy-${section.id || id}`;
+  const phone = section.contactPhone || settings.contactPhone || '812-987-7007';
+  return (
+    <SectionShell section={section} baseClass="local-landing-form-section">
+      <div className="local-landing-form-grid">
+        <div className="local-landing-closing-copy">
+          {renderSectionHeading(section)}
+          <div className="local-landing-closing-actions">
+            <a href={`#${formAnchor}`}>{section.leadFormButtonText || 'Request My Strategy Call'}<span aria-hidden="true">↗</span></a>
+            <a href={`tel:${phone.replace(/[^+0-9]/g, '')}`}>Call - {phone}<span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <LandingLeadForm section={{ ...section, formAnchor, leadFormPrivacyUrl: section.leadFormPrivacyUrl || settings.privacyPolicyUrl }} closing previewMode={previewMode} />
+      </div>
+    </SectionShell>
+  );
+};
+
 const renderSection = (section, childPages, heroDefaults, previewMode, landingFormUrl) => {
   switch (section.type) {
     case 'hero':
       return <HeroSection section={section} heroDefaults={heroDefaults} previewMode={previewMode} />;
     case 'lead_form':
+      if ((section.customClass || '').split(/\s+/).includes('local-landing-closing')) {
+        return <ClosingLeadSection section={section} settings={heroDefaults} previewMode={previewMode} />;
+      }
       return (
         <SectionShell section={section} baseClass="local-landing-form-section">
           <div className="local-landing-form-grid">
@@ -1976,7 +2027,7 @@ const renderSection = (section, childPages, heroDefaults, previewMode, landingFo
     case 'faq':
       return <FaqSection section={section} />;
     case 'cta_banner':
-      return <CtaBannerSection section={section} previewMode={previewMode} />;
+      return <CtaBannerSection section={section} previewMode={previewMode} settings={heroDefaults} />;
     case 'cta':
       return <CtaSection section={section} />;
     case 'text_media':

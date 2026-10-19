@@ -111,22 +111,17 @@ describe('landing page enquiry forms', () => {
     const forms = screen.getAllByRole('form').filter((form) => form.querySelector('textarea, fieldset'));
     const form = within(forms[index]);
     const otherForm = within(forms[1 - index]);
-    const nameLabel = index === 0 ? 'Full Name *' : 'Your name *';
-    const otherNameLabel = index === 0 ? 'Your name *' : 'Full Name *';
+    const nameLabel = 'Full Name *';
+    const otherNameLabel = 'Full Name *';
     otherForm.getByLabelText(otherNameLabel).value = 'Unsubmitted enquiry';
-    for (const [label, value] of (index === 0 ? [
+    for (const [label, value] of [
       ['Full Name *', 'Alex'], ['Business Name *', 'Local Shop'],
       ['Phone *', '555-0100'], ['Business Email *', 'alex@example.com'],
       ['Website Optional', 'https://example.com'],
-    ] : [
-      ['Your name *', 'Alex'], ['Email address *', 'alex@example.com'],
-      ['Phone number', '555-0100'], ['Business name', 'Local Shop'],
-      ['Website', 'https://example.com'], ['Interested in', 'Google Ads'],
-      ['Tell us about your goals *', 'More local enquiries'],
-    ])) {
+    ]) {
       fireEvent.change(form.getByLabelText(label), { target: { value } });
     }
-    if (index === 0) {
+    {
       expect(form.queryByRole('textbox', { name: /goals/ })).not.toBeInTheDocument();
       expect(form.getAllByRole('radio')).toHaveLength(5);
       fireEvent.click(form.getByRole('radio', { name: 'Google Ads' }));
@@ -136,12 +131,26 @@ describe('landing page enquiry forms', () => {
     expect(contactService.submitContactForm).toHaveBeenCalledTimes(1);
     const payload = contactService.submitContactForm.mock.calls[0][0];
     expect(payload).toEqual({ name: 'Alex', email: 'alex@example.com', message: expect.any(String) });
-    for (const detail of [index === 0 ? 'Local marketing enquiry' : 'More local enquiries', 'Phone: 555-0100', 'Business: Local Shop', 'Website: https://example.com', 'Interested in: Google Ads', `Page: ${window.location.href}`]) {
+    for (const detail of ['Local marketing enquiry', 'Phone: 555-0100', 'Business: Local Shop', 'Website: https://example.com', 'Interested in: Google Ads', `Page: ${window.location.href}`]) {
       expect(payload.message).toContain(detail);
     }
     expect(form.getByLabelText(nameLabel)).toHaveValue('');
-    if (index === 0) expect(form.getByRole('radio', { name: 'SEO' })).toBeChecked();
+    expect(form.getByRole('radio', { name: 'SEO' })).toBeChecked();
     expect(otherForm.getByLabelText(otherNameLabel)).toHaveValue('Unsubmitted enquiry');
+  });
+
+  it('renders the closing form field order and working strategy and phone links', () => {
+    const section = createLocalMarketingLandingSections().find((item) => item.customClass.includes('local-landing-closing'));
+    const { container } = render(<MemoryRouter><FlexiblePageRenderer data={{ sections: [section] }} heroDefaults={{ contactPhone: '812-555-0123', privacyPolicyUrl: '/privacy' }} /></MemoryRouter>);
+    const form = screen.getByRole('form', { name: 'Request Your Strategy Call' });
+    expect([...form.querySelectorAll('input:not([type="radio"])')].map((input) => input.name)).toEqual(['name', 'business', 'email', 'phone', 'website']);
+    expect(within(form).queryByRole('combobox')).not.toBeInTheDocument();
+    expect(form.querySelector('textarea')).toBeNull();
+    expect(screen.getByRole('link', { name: 'Privacy Policy' })).toHaveAttribute('href', '/privacy');
+    expect(screen.getByRole('link', { name: /Call - 812-555-0123/ })).toHaveAttribute('href', 'tel:8125550123');
+    const strategyLink = screen.getByRole('link', { name: /Request My Strategy Call/ });
+    expect(strategyLink).toHaveAttribute('href', `#${form.id}`);
+    expect(container.querySelectorAll('form')).toHaveLength(1);
   });
 
   it('keeps the entered enquiry when the API rejects it', async () => {

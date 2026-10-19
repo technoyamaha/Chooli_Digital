@@ -222,3 +222,21 @@
     .strategyFields { grid-template-columns: 1fr; }
     .strategyForm button { padding-left: 18px; font-size: 14px; gap: 10px; }
 }
+
+.closingForm h2 { padding-bottom: 22px; margin-bottom: 22px; border-bottom: 1px solid #eef0f3; }
+.closingForm .strategyFields { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.closingForm .nameField, .closingForm .businessField, .closingForm .emailField { grid-column: span 4; }
+.closingForm .phoneField { grid-column: span 5; }
+.closingForm .websiteField { grid-column: span 7; }
+.closingForm .interestOptions { gap: 8px; }
+.closingForm .interestOptions label { flex: 1 0 auto; }
+.closingForm .interestOptions label > span { padding-right: 10px; padding-left: 10px; gap: 8px; }
+.closingForm small a { color: #f07027; text-decoration: underline; }
+@media (max-width: 1199px) and (min-width: 901px), (max-width: 575px) {
+    .closingForm .strategyFields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .closingForm .strategyFields > label { grid-column: span 1; }
+    .closingForm .strategyFields > .websiteField { grid-column: 1 / -1; }
+}
+@media (max-width: 400px) {
+    .closingForm .strategyFields { grid-template-columns: minmax(0, 1fr); }
+}

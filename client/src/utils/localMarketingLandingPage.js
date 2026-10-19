@@ -142,7 +142,7 @@ export const createLocalMarketingLandingSections = () => {
       ].map(([question, answer]) => ({ ...createFlexibleFaq(), question, answer })),
     }),
     section('lead_form', 'closing', {
-      title: `<h2>${accent('Ready')} to Reach More Customers in ${accent('Louisville?')}</h2>`,
+      title: `<h2>${accent('Ready to')} Reach More Customers ${accent('in Louisville?')}</h2>`,
       body: '<p>Whether you need stronger Google visibility, better local reach or campaigns that support your services, let’s discuss a practical next step.</p>',
       background: 'gray', ...form, leadFormTitle: 'Request Your Strategy Call',
     }),

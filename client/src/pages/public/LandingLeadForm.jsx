@@ -2,7 +2,8 @@ import { useId, useState } from 'react';
 import contactService from '../../services/contactService';
 import styles from './LandingLeadForm.module.css';
 
-export default function LandingLeadForm({ section, previewMode = false, compact = false, strategy = false }) {
+export default function LandingLeadForm({ section, previewMode = false, compact = false, strategy: strategyMode = false, closing = false }) {
+  const strategy = strategyMode || closing;
   const id = useId();
   const [pending, setPending] = useState(false);
   const [status, setStatus] = useState(null);
@@ -48,10 +49,10 @@ export default function LandingLeadForm({ section, previewMode = false, compact 
     ['website', 'Website', 'text', false, 'url'],
   ];
   return (
-    <form id={section.formAnchor || undefined} className={compact ? styles.compactForm : `${styles.form} ${strategy ? styles.strategyForm : ''}`} onSubmit={submit} aria-label={compact ? 'Get started with local marketing' : undefined} aria-labelledby={compact ? undefined : `${id}-title`}>
+    <form id={section.formAnchor || undefined} className={compact ? styles.compactForm : `${styles.form} ${strategy ? styles.strategyForm : ''} ${closing ? styles.closingForm : ''}`} onSubmit={submit} aria-label={compact ? 'Get started with local marketing' : undefined} aria-labelledby={compact ? undefined : `${id}-title`}>
       {!compact && <>
-      <h2 id={`${id}-title`}>{section.leadFormTitle || 'Tell Us About Your Business'}</h2>
-      {(strategy || section.leadFormDescription) && <p>{strategy ? 'Share a few details and we will follow up to discuss which marketing opportunities fit your business & service area.' : section.leadFormDescription}</p>}
+      <h2 id={`${id}-title`}>{section.leadFormTitle || (closing ? 'Request Your Strategy Call' : 'Tell Us About Your Business')}</h2>
+      {!closing && (strategy || section.leadFormDescription) && <p>{strategy ? 'Share a few details and we will follow up to discuss which marketing opportunities fit your business & service area.' : section.leadFormDescription}</p>}
       </>}
       {compact ? <div className={styles.compactFields}>
         {compactFields.map(([name, label, type, autoComplete, path]) => (
@@ -72,8 +73,8 @@ export default function LandingLeadForm({ section, previewMode = false, compact 
             ['phone', 'Phone', 'tel', true, 'tel', 'Enter phone number', compactFields[1][4]],
             ['email', 'Business Email', 'email', true, 'email', 'Enter email', compactFields[2][4]],
             ['website', 'Website', 'text', false, 'url', 'Enter website url', 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3a18 18 0 0 1 0 18 18 18 0 0 1 0-18Z'],
-          ].map(([name, label, type, required, autoComplete, placeholder, path]) => (
-            <label key={name} htmlFor={`${id}-${name}`} className={!required ? styles.fullWidth : undefined}>
+          ].sort((a, b) => closing ? ['name', 'business', 'email', 'phone', 'website'].indexOf(a[0]) - ['name', 'business', 'email', 'phone', 'website'].indexOf(b[0]) : 0).map(([name, label, type, required, autoComplete, placeholder, path]) => (
+            <label key={name} htmlFor={`${id}-${name}`} className={closing ? styles[`${name}Field`] : !required ? styles.fullWidth : undefined}>
               <span className={styles.fieldTitle}>{label}{required ? <span className={styles.required}> *</span> : <span className={styles.optional}> Optional</span>}</span>
               <span className={styles.strategyInput}>
                 <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3"><path d={path} /></svg>
@@ -114,7 +115,7 @@ export default function LandingLeadForm({ section, previewMode = false, compact 
         {pending ? 'Sending…' : section.leadFormButtonText || 'Request My Strategy Call'} <span aria-hidden="true">↗</span>
       </button>
       </>}
-      {!compact && (strategy || section.leadFormNote) && <small>{strategy ? 'We use your information to respond to your inquiry.' : section.leadFormNote}</small>}
+      {!compact && (strategy || section.leadFormNote) && <small>{strategy ? 'We use your information to respond to your inquiry.' : section.leadFormNote}{section.leadFormPrivacyUrl && <> <a href={section.leadFormPrivacyUrl}>Privacy Policy</a></>}</small>}
       {previewMode && <small>Form submissions are disabled in the editor preview.</small>}
       {status && <p role={status.error ? 'alert' : 'status'}>{status.text}</p>}
     </form>
