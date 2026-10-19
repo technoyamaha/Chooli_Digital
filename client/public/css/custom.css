@@ -498,13 +498,12 @@ section.lets-start-blk:before {
     width: calc(50% - 30px);
 }
 
-h2.sub-h2,
-.sub-h2 h2, .sub-h2 h1 {
+h2.sub-h2, .sub-h2 h2, .sub-h2 h1 {
     font-family: 'Cal Sans';
     font-style: normal;
     font-weight: 400;
     font-size: 60px;
-    line-height: 78px;
+    line-height: 70px;
     color: #000000;
 }
 
@@ -2121,7 +2120,7 @@ section.seo-strategy-section .left-content-td .disp-blk.disc div p:last-child {
 }
 
 section.seo-digital-marketing-section .seo-digital-middle-box ul.seo-benefits-list li {
-    margin-bottom: 10px;
+    margin-bottom: 0px;
 }
 
 .web-development-box-wrapper .ppc-campaigns-offer-right .seo-benefits-wrapper ul {
@@ -5066,7 +5065,7 @@ article.flexible-comparison-column.is-negative footer.flexible-comparison-column
 
 .banner-content h1 { font-size: 120px; line-height: 148px; }
 
-h2.sub-h2, .sub-h2 h2, .sub-h2 h1 { font-size: 44px; line-height: 60px; }
+h2.sub-h2, .sub-h2 h2, .sub-h2 h1 { font-size: 44px; line-height: 54px; }
 
 .site-main-banner:before, .why-choose-blk:before, section.lets-start-blk:before { height: 250px; }
 
