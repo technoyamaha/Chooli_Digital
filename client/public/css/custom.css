@@ -6025,7 +6025,9 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
 .flexible-cards-layout-service_scope .heading-wrapper.heading-container-sm { gap: 20px; }
 .flexible-service-scope-cta-copy h3, .flexible-specialist-scope-copy h3 { font-size: 22px; }
 .flexible-testimonial-cards-section .ds-heading--split { gap: 20px; }
-
+.cards-with-bottom-content-sec .sub-h2 h2 {
+    text-align: center;
+}
 
 }
 
