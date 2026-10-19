@@ -11,7 +11,14 @@
     padding-top: 180px; padding-bottom: 126px;
 }
 .local-landing-hero-grid > div:not(:last-child) { min-width: 0; max-width: none; margin: 0; text-align: left; }
-.local-landing-hero-grid > div h1 { font-size: 70px; line-height: 84px; font-weight: 700; color: rgba(0, 0, 0, 1); font-family: 'Golos Text'; }
+.local-landing-hero-grid>div h1 {
+    font-size: 70px;
+    line-height: 84px;
+    font-weight: 700;
+    color: #000;
+    font-family: 'Golos Text';
+    text-transform: uppercase;
+}
 .local-landing-hero-grid > div p { font-size: 16px; line-height: 1.65; }
 .local-landing-hero-grid>div>div {
     text-align: left;
@@ -230,8 +237,11 @@ section.local-landing-services .flexible-card-grid .flexible-card p {
     line-height: 28px;
     font-weight: 400;
 }
-.heroOverlay {
+.local-landing-hero .hero-overlay {
     background: linear-gradient(360deg, #FFFFFF 0%, rgba(255, 255, 255, 0.962256) 26.34%, rgba(255, 255, 255, 0.8) 37.86%, rgba(255, 255, 255, 0) 100%);
+}
+.local-landing-benefits {
+    padding-top: 0;
 }
 .local-landing-section .flexible-card .disc { font-size: 15px; line-height: 1.65; }
 .local-landing-dark-cta {
@@ -248,6 +258,9 @@ section.local-landing-faq {
 }
 section.local-landing-faq .bottom-blog-form.faq-section {
     margin-top: 0;
+}
+.local-landing-section.local-landing-banner .flexible-cta-banner {
+    border-radius: 30px;
 }
 .local-landing-dark-cta .flexible-cta-banner {
     background: transparent;
@@ -402,6 +415,9 @@ section.local-landing-reviews figure.flexible-testimonial-list-card blockquote {
     color: rgba(255, 255, 255, 1);
     font-size: 26px;
 }
+.louisville-local-business-page .sub-h2 h2 {
+    text-transform: capitalize;
+}
 .local-landing-strategy .flexible-card-layout-agency_workflow .flexible-card:nth-child(2) span.flexible-card-workflow-number {
     background: rgba(240, 112, 39, 1);
 }
@@ -414,19 +430,217 @@ section.local-landing-reviews figure.flexible-testimonial-list-card blockquote {
 
 
 
-@media (max-width: 1000px) {
-    .local-landing-hero-grid { gap: 32px; }
-    .local-landing-benefits .flexible-card-grid, .local-landing-strategy .flexible-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+
+
+/* Responsive */
+
+@media (max-width: 1600px) {
+    .local-landing-hero-grid>div h1 {
+    font-size: 54px;
+    line-height: 64px;
 }
+.local-landing-dark-cta .flexible-cta-banner h2 {
+    font-size: 44px;
+    line-height: 60px;
+}
+
+}
+
+@media (max-width: 1480px) {
+    .local-landing-hero-grid>div h1 {
+    font-size: 50px;
+    line-height: 60px;
+}
+.local-landing-hero-grid {
+    padding-bottom: 100px;
+}
+.local-landing-hero-grid>div p strong {
+    font-size: 24px;
+    line-height: 34px;
+}
+.local-landing-dark-cta .flexible-cta-banner h2 {
+    font-size: 40px;
+    line-height: 50px;
+}
+section.local-landing-click .flexible-checklist-column .flexible-checklist-box.white-box li h5.white-box-list-heading {
+    font-size: 24px;
+    line-height: 32px;
+}
+.local-landing-section :is(.flexible-card h3,.flexible-card .sub-h3) {
+    font-size: 24px;
+    line-height: 32px;
+}
+section.local-landing-faq {
+    padding-bottom: 100px;
+}
+
+}
+
+@media (max-width: 1199px) {
+    .local-landing-hero-grid>div h1 {
+        font-size: 45px;
+        line-height: 55px;
+    }
+.local-landing-hero-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    padding-bottom: 80px;
+}
+.local-landing-hero-grid>div p strong {
+    font-size: 22px;
+    line-height: 32px;
+}
+.local-landing-section .heading-wrapper p {
+    font-size: 18px;
+    line-height: 28px;
+}
+.local-landing-hero-grid>div p {
+    font-size: 18px;
+    line-height: 28px;  
+}
+.local-landing-locations .flexible-card-grid {
+    gap: 24px;
+}
+.local-landing-locations .flexible-card {
+    padding: 20px;
+}
+.local-landing-dark-cta .flexible-cta-banner h2 {
+    font-size: 38px;
+    line-height: 46px;
+}
+section.local-landing-click .flexible-checklist-column .flexible-checklist-box.white-box li h5.white-box-list-heading {
+    font-size: 22px;
+    line-height: 30px;
+}
+.local-landing-strategy .flexible-card-layout-agency_workflow {
+    gap: 20px;
+}
+.local-landing-why .flexible-card-grid {
+    gap: 20px;
+}
+.local-landing-why .flexible-card-grid .flexible-card:nth-child(2), .local-landing-why .flexible-card-grid .flexible-card:nth-child(3), .local-landing-why .flexible-card-grid .flexible-card:first-child, .local-landing-why .flexible-card-grid .flexible-card:last-child {
+    width: calc(50% - 10px);
+}
+.local-landing-section :is(.flexible-card h3,.flexible-card .sub-h3) {
+    font-size: 22px;
+    line-height: 30px;
+}
+.local-landing-why .flexible-card-grid .flexible-card .flexi-card-top-icon-title .flexible-card-image {
+    width: 52px;
+    height: 52px;
+}
+section.local-landing-services .flexible-card-grid .flexible-card p {
+    font-size: 18px;
+    line-height: 28px;
+}
+.local-landing-benefits .flexible-card :is(p,.disc) {
+    font-size: 18px;
+    line-height: 28px;
+}
+section.local-landing-faq {
+    padding-bottom: 80px;
+}
+}
+
+@media (max-width: 1024px) {
+    section.local-landing-click .flexible-checklist-column .flexible-checklist-box.white-box li {
+    width: 100%;
+}
+section.local-landing-click .flexible-checklist-column .flexible-checklist-box.white-box li:nth-child(odd):not(:last-child):after, section.local-landing-click .flexible-checklist-column .flexible-checklist-box.white-box ul.seo-benefits-list:after {
+display: none;
+}
+section.local-landing-click {
+    padding-bottom: 170px;
+}
+
+}
+
+
+
+@media (max-width: 991px) {
+    .local-landing-hero-grid>div h1 {
+    font-size: 42px;
+    line-height: 52px;
+}
+.local-landing-dark-cta .flexible-cta-banner h2 {
+    font-size: 36px;
+    line-height: 44px;
+}
+section.local-landing-faq {
+    padding-bottom: 60px;
+}
+}
+
+
 @media (max-width: 767px) {
     .local-landing-section { padding-top: 48px; padding-bottom: 48px; }
     .local-landing-hero-grid { grid-template-columns: 1fr; padding-top: 140px; padding-bottom: 48px; }
     .local-landing-form-section .local-landing-form-grid { grid-template-columns: 1fr; gap: 32px; }
     .local-landing-locations .flexible-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .local-landing-services .flexible-card { grid-template-columns: 44px 1fr; }
+.local-landing-services .flexible-card {
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
     .local-landing-services .flexible-card .disc { grid-column: 1 / -1; }
     .local-landing-dark-cta .flexible-cta-banner, .local-landing-contact-strip .flexible-cta-banner { flex-direction: column; align-items: flex-start; gap: 20px; }
+    .local-landing-reviews .flexible-testimonial-card-grid {
+    grid-template-columns: 1fr;
 }
+.local-landing-dark-cta .flexible-cta-banner, .local-landing-contact-strip .flexible-cta-banner {
+    align-items: center;
+}
+.local-landing-services .flexible-card span.ds-grow__num {
+    margin-left: 0;
+}
+.local-landing-services .ds-grow__num {
+    font-size: 80px;
+    line-height: 62px;
+}
+section.local-landing-faq {
+    padding-bottom: 40px;
+}
+section.local-landing-reviews figure.flexible-testimonial-list-card {
+    padding: 20px;
+}
+section.local-landing-click .flexible-checklist-column {
+    width: 100% !important;
+}
+section.local-landing-click .flexible-checklist-column .flexible-checklist-box.white-box ul.seo-benefits-list {
+    gap: 20px;
+}
+}
+
+@media (max-width: 575px) {
+    .local-landing-why .flexible-card-grid .flexible-card:nth-child(2), .local-landing-why .flexible-card-grid .flexible-card:nth-child(3), .local-landing-why .flexible-card-grid .flexible-card:first-child, .local-landing-why .flexible-card-grid .flexible-card:last-child {
+    width: 100%;
+}
+section.local-landing-services .flexible-card-grid .flexible-card p {
+    font-size: 16px;
+    line-height: 26px;
+}
+.local-landing-benefits .flexible-card :is(p,.disc) {
+    font-size: 16px;
+    line-height: 26px;
+}
+.local-landing-dark-cta .flexible-cta-banner h2 {
+    font-size: 34px;
+    line-height: 42px;
+}
+.local-landing-services .ds-grow__num {
+    font-size: 60px;
+    line-height: 42px;
+}
+.local-landing-hero-grid>div h1 {
+    font-size: 35px;
+    line-height: 45px;
+}
+}
+
+
 @media (max-width: 480px) {
     .local-landing-section :is(.flexible-card-grid, .flexible-testimonial-card-grid) { grid-template-columns: 1fr !important; }
+    .local-landing-dark-cta .flexible-cta-banner h2 {
+    font-size: 28px;
+    line-height: 34px;
+}
 }
