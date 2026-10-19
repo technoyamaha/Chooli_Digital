@@ -521,7 +521,9 @@ section.local-landing-closing { background: #f3f3f3; padding-top: 120px; padding
 .local-landing-closing-actions a span { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 50%; background: #f07027; color: #fff; font-size: 24px; }
 .local-landing-closing-actions a:hover { border-color: #f07027; }
 .local-landing-closing-actions a:focus-visible { outline: 3px solid #17376a; outline-offset: 4px; }
-
+.local-landing-services p.disc {
+    text-align: left;
+}
 
 
 /* Responsive */
@@ -741,6 +743,7 @@ section.local-landing-click .flexible-checklist-column .flexible-checklist-box.w
 }
     section.local-landing-contact-strip {
     padding-bottom: 40px;
+    padding-top: 0;
 }
  section.local-landing-contact-strip { padding-bottom: 50px; }
     .landing-review-slides { grid-template-columns: minmax(0, 1fr); }
@@ -764,9 +767,19 @@ section.local-landing-click .flexible-checklist-column .flexible-checklist-box.w
 .local-landing-hero-grid .local-landing-hero-trust {
     margin: 0 0 30px;
 }
-
-
-
+.local-landing-services .local-landing-services-heading .heading-wrapper {
+    margin-bottom: 0 !important;
+}
+section.local-landing-reviews {
+    background: linear-gradient(to bottom,#f1f1f1 0 240px,#fff 240px 100%);
+    padding: 0;
+}
+.local-landing-closing .heading-wrapper {
+    margin-bottom: 20px !important;
+}
+.footer-local-landing-banner {
+    padding-bottom: 0;
+}
 }
 
 @media (max-width: 575px) {
@@ -793,7 +806,7 @@ section.local-landing-services .flexible-card-grid .flexible-card p {
     font-size: 35px;
     line-height: 45px;
 }
-    .local-landing-hero .local-landing-hero-grid { width: 100%; padding-top: 140px; padding-bottom: 48px; }
+    .local-landing-hero .local-landing-hero-grid { width: 100%; padding-top: 140px;}
     .page-wraper:has(.local-landing-hero) .main-site-header .container { width: calc(100% - 32px); padding: 0; }
     .page-wraper:has(.local-landing-hero) .header-nav-col .contact-btn a { padding: 10px 16px; gap: 10px; }
     .page-wraper:has(.local-landing-hero) .header-nav-col .btn-icon svg { width: 24px; height: 24px; }
