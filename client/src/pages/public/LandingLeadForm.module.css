@@ -65,7 +65,7 @@
 }
 .form button span { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: #fff; color: #f07027; }
 .form button:disabled { opacity: .65; cursor: default; }
-.form :is(input, textarea, select, button):focus-visible { outline: 3px solid #17376a; outline-offset: 3px; }
+.form :is(input, textarea, select, button):focus-visible { outline: 0px; outline-offset: 0px; }
 .form small {
   display: block;
     text-align: center;
@@ -159,7 +159,7 @@
     font-size: 26px;
 }
 .compactFields button:disabled { opacity: .65; cursor: default; }
-.compactForm :is(input, button):focus-visible { outline: 3px solid #f07027; outline-offset: 4px; }
+.compactForm :is(input, button):focus-visible { outline: 0; outline-offset: 0; }
 .compactForm p { margin: 16px 0 0; color: #fff; font-size: 16px; }
 .compactForm small { display: block; margin-top: 12px; }
 @media (max-width: 991px) {
@@ -204,7 +204,7 @@
 .radioMark { width: 10px; height: 10px; border: 1px solid #9399a3; border-radius: 50%; }
 .interestOptions input:checked + span { border-color: #ffb28b; background: #fff6f0; color: #ff671b; }
 .interestOptions input:checked + span .radioMark { border: 2px solid #ff671b; }
-.interestOptions input:focus-visible + span { outline: 3px solid #17376a; outline-offset: 3px; }
+.interestOptions input:focus-visible + span { outline: 0; outline-offset: 0px; }
 .strategyForm button { margin: 20px auto 12px; padding-left: 28px; font-size: 18px; line-height: 1.25; }
 .strategyForm button span { width: 48px; height: 48px; flex: none; }
 .strategyForm small { font-size: 11px; line-height: 1.5; }
