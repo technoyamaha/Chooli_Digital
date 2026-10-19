@@ -281,6 +281,7 @@ const HeroSection = ({ section, heroDefaults, previewMode }) => {
   ) || '';
 
   const bannerImage = isMobile && mobileImage ? mobileImage : desktopImage;
+  const isLocalLanding = (section.customClass || '').split(/\s+/).includes('local-landing-hero');
   const logo = getImageUrl(section.heroLogo);
   const headline = getHeroHeadlineHtml(section);
   const trustPoints = Array.isArray(section.heroTrustPoints)
@@ -297,25 +298,25 @@ const HeroSection = ({ section, heroDefaults, previewMode }) => {
       <div className={`${styles.heroOverlay} hero-overlay `} />
       <div className={classNames('container', styles.heroContainer, sanitizeClassNames(section.containerClass), section.heroLayout === 'lead_form' && 'local-landing-hero-grid')}>
         {logo && <div className={styles.heroLogo}><img src={logo} alt={section.heroLogoAlt || ''} /></div>}
-        <div className={styles.heroContent}>
+        <div className={classNames(styles.heroContent, isLocalLanding && 'local-landing-hero-content')}>
           {headline && <div className={styles.heroTitle} dangerouslySetInnerHTML={{ __html: headline }} />}
           {renderRichText(section.body, styles.heroDescription)}
-          <div className={styles.heroActions}>
+          <div className={classNames(styles.heroActions, isLocalLanding && 'local-landing-hero-actions')}>
             <HeroAction text={section.buttonText} url={section.buttonUrl} nativeAnchor={section.heroLayout === 'lead_form'} />
             <HeroAction text={section.heroSecondaryButtonText} url={section.heroSecondaryButtonUrl} secondary nativeAnchor={section.heroLayout === 'lead_form'} />
           </div>
           {trustPoints.length > 0 && (
-            <ul className={styles.heroTrust}>
+            <ul className={classNames(styles.heroTrust, isLocalLanding && 'local-landing-hero-trust')}>
               {trustPoints.map((point, index) => (
                 <li key={`${point}-${index}`}>
-                  <span className={styles.heroTrustIcon} aria-hidden="true">{index === 0 ? '✓' : '▥'}</span>
+                  <span className={styles.heroTrustIcon} aria-hidden="true">{isLocalLanding || index === 0 ? '✓' : '▥'}</span>
                   {point}
                 </li>
               ))}
             </ul>
           )}
         </div>
-        {section.heroLayout === 'lead_form' && <LandingLeadForm section={section} previewMode={previewMode} />}
+        {section.heroLayout === 'lead_form' && <LandingLeadForm section={section} previewMode={previewMode} strategy={isLocalLanding} />}
       </div>
     </section>
   );

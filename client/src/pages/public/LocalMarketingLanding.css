@@ -644,3 +644,52 @@ section.local-landing-services .flexible-card-grid .flexible-card p {
     line-height: 34px;
 }
 }
+
+/* Keep the campaign hero and its header aligned with the landing reference. */
+.page-wraper:has(.local-landing-hero) .main-site-header .custom-navbar { display: none; }
+.page-wraper:has(.local-landing-hero) .main-site-header .header-inner-grid { align-items: flex-start; }
+.page-wraper:has(.local-landing-hero) .main-site-header .main-logo { margin: 0; }
+.page-wraper:has(.local-landing-hero) .main-site-header .main-logo img { width: clamp(100px, 9vw, 160px); max-width: none; height: auto; }
+.page-wraper:has(.local-landing-hero) .main-site-header .container { width: 88%; max-width: 1700px; }
+.page-wraper:has(.local-landing-hero) .header-nav-col .contact-btn { display: block; }
+.page-wraper:has(.local-landing-hero) .header-nav-col .contact-btn a { padding: 14px 28px; gap: 16px; width: auto; height: auto; border-radius: 999px; }
+.page-wraper:has(.local-landing-hero) .header-nav-col .btn-text { display: flex; }
+.page-wraper:has(.local-landing-hero) .header-nav-col .btn-icon svg { width: 34px; height: 34px; }
+.local-landing-hero .local-landing-hero-grid {
+    width: 76%;
+    max-width: 1440px;
+    grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 60px;
+    padding-top: clamp(150px, 10.8vw, 210px);
+    padding-bottom: 120px;
+}
+.local-landing-hero-grid .local-landing-hero-content { display: flex; flex-direction: column; }
+.local-landing-hero-grid .local-landing-hero-content h1 { font-size: clamp(36px, 3.5vw, 64px); line-height: 1.2; letter-spacing: 0; }
+.local-landing-hero-grid .local-landing-hero-content p { font-size: clamp(15px, 1.05vw, 20px); line-height: 1.65; }
+.local-landing-hero-grid .local-landing-hero-content p strong { font-size: clamp(18px, 1.35vw, 25px); line-height: 1.5; }
+.local-landing-hero-content > div:first-child { margin-bottom: 24px; }
+.local-landing-hero-content > div:nth-child(2) { margin: 0 0 20px; }
+.local-landing-hero-grid .local-landing-hero-trust { order: 1; margin: 0 0 36px; gap: 12px; font-size: clamp(15px, 1.05vw, 20px); font-weight: 400; color: #0f1d38; }
+.local-landing-hero-trust li + li { border: 0; padding-left: 0; }
+.local-landing-hero-trust li > span { width: 22px; height: 22px; border-radius: 50%; background: #f07027; font-size: 14px; }
+.local-landing-hero-content .local-landing-hero-actions { order: 2; margin: 0; }
+.local-landing-hero-actions a { padding: 8px 8px 8px 32px; border-radius: 999px; border: 2px solid #f07027; background: #fff; color: #000; box-shadow: none; font-weight: 600; }
+.local-landing-hero-actions a:hover, .local-landing-hero-actions a:focus-visible { background: #fff6f0; color: #000; }
+.local-landing-hero-actions a span { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #f07027; color: #fff; transform: rotate(-45deg); }
+@media (max-width: 1199px) {
+    .local-landing-hero .local-landing-hero-grid { width: calc(100% - 64px); gap: 32px; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); padding-bottom: 80px; }
+    .local-landing-hero-actions a { padding-left: 22px; font-size: 16px; }
+}
+@media (max-width: 900px) {
+    .local-landing-hero .local-landing-hero-grid { grid-template-columns: minmax(0, 1fr); max-width: 680px; gap: 40px; padding-top: 160px; }
+    .local-landing-hero-grid .local-landing-hero-content h1 { font-size: clamp(34px, 6vw, 48px); }
+}
+@media (max-width: 575px) {
+    .local-landing-hero .local-landing-hero-grid { width: calc(100% - 32px); padding-top: 140px; padding-bottom: 48px; }
+    .page-wraper:has(.local-landing-hero) .main-site-header .container { width: calc(100% - 32px); padding: 0; }
+    .page-wraper:has(.local-landing-hero) .header-nav-col .contact-btn a { padding: 10px 16px; gap: 10px; }
+    .page-wraper:has(.local-landing-hero) .header-nav-col .btn-icon svg { width: 24px; height: 24px; }
+    .page-wraper:has(.local-landing-hero) .header-nav-col .btn-text { display: flex; font-size: 12px; }
+    .page-wraper:has(.local-landing-hero) .header-nav-col .call-text { font-size: 14px; }
+}

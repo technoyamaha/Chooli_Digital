@@ -79,28 +79,40 @@ describe('landing page enquiry forms', () => {
   it.each([0, 1])('submits landing form %i independently with all business details', async (index) => {
     contactService.submitContactForm.mockResolvedValue({ success: true });
     render(<MemoryRouter><FlexiblePageRenderer data={{ sections: createLocalMarketingLandingSections() }} /></MemoryRouter>);
-    const forms = screen.getAllByRole('form').filter((form) => form.querySelector('textarea'));
+    const forms = screen.getAllByRole('form').filter((form) => form.querySelector('textarea, fieldset'));
     const form = within(forms[index]);
     const otherForm = within(forms[1 - index]);
-    otherForm.getByLabelText('Your name *').value = 'Unsubmitted enquiry';
-    for (const [label, value] of [
+    const nameLabel = index === 0 ? 'Full Name *' : 'Your name *';
+    const otherNameLabel = index === 0 ? 'Your name *' : 'Full Name *';
+    otherForm.getByLabelText(otherNameLabel).value = 'Unsubmitted enquiry';
+    for (const [label, value] of (index === 0 ? [
+      ['Full Name *', 'Alex'], ['Business Name *', 'Local Shop'],
+      ['Phone *', '555-0100'], ['Business Email *', 'alex@example.com'],
+      ['Website Optional', 'https://example.com'],
+    ] : [
       ['Your name *', 'Alex'], ['Email address *', 'alex@example.com'],
       ['Phone number', '555-0100'], ['Business name', 'Local Shop'],
       ['Website', 'https://example.com'], ['Interested in', 'Google Ads'],
       ['Tell us about your goals *', 'More local enquiries'],
-    ]) {
+    ])) {
       fireEvent.change(form.getByLabelText(label), { target: { value } });
+    }
+    if (index === 0) {
+      expect(form.queryByRole('textbox', { name: /goals/ })).not.toBeInTheDocument();
+      expect(form.getAllByRole('radio')).toHaveLength(5);
+      fireEvent.click(form.getByRole('radio', { name: 'Google Ads' }));
     }
     fireEvent.click(form.getByRole('button', { name: /Request My Strategy Call/ }));
     await waitFor(() => expect(form.getByRole('status')).toHaveTextContent('Your enquiry has been received'));
     expect(contactService.submitContactForm).toHaveBeenCalledTimes(1);
     const payload = contactService.submitContactForm.mock.calls[0][0];
     expect(payload).toEqual({ name: 'Alex', email: 'alex@example.com', message: expect.any(String) });
-    for (const detail of ['More local enquiries', 'Phone: 555-0100', 'Business: Local Shop', 'Website: https://example.com', 'Interested in: Google Ads', `Page: ${window.location.href}`]) {
+    for (const detail of [index === 0 ? 'Local marketing enquiry' : 'More local enquiries', 'Phone: 555-0100', 'Business: Local Shop', 'Website: https://example.com', 'Interested in: Google Ads', `Page: ${window.location.href}`]) {
       expect(payload.message).toContain(detail);
     }
-    expect(form.getByLabelText('Your name *')).toHaveValue('');
-    expect(otherForm.getByLabelText('Your name *')).toHaveValue('Unsubmitted enquiry');
+    expect(form.getByLabelText(nameLabel)).toHaveValue('');
+    if (index === 0) expect(form.getByRole('radio', { name: 'SEO' })).toBeChecked();
+    expect(otherForm.getByLabelText(otherNameLabel)).toHaveValue('Unsubmitted enquiry');
   });
 
   it('keeps the entered enquiry when the API rejects it', async () => {
