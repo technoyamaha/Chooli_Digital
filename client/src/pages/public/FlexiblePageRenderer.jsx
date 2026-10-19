@@ -1584,7 +1584,8 @@ const CtaSection = ({ section }) => {
   );
 };
 
-const CtaBannerSection = ({ section }) => {
+const CtaBannerSection = ({ section, previewMode = false }) => {
+  const hasInlineForm = (section.customClass || '').split(/\s+/).includes('local-landing-dark-cta');
   const hasButton = hasPlainText(section.buttonText);
   const hasContent = hasRichText(section.title) || hasRichText(section.body);
   const hasBannerImage = hasImage(section.image);
@@ -1609,7 +1610,9 @@ const CtaBannerSection = ({ section }) => {
         {hasBannerImage && (
           <img className={styles.ctaBannerImage} src={getImageUrl(section.image)} alt={section.imageAlt || ''} />
         )}
-        {hasButton && (
+        {hasInlineForm ? (
+          <LandingLeadForm section={{ buttonText: section.buttonText }} compact previewMode={previewMode} />
+        ) : hasButton && (
           <a className={styles.ctaBannerButton} href={section.buttonUrl || '/contact'}>
             <span>{section.buttonText}</span>
             <span className={styles.ctaBannerArrow} aria-hidden="true"><ArrowIcon /></span>
@@ -1939,7 +1942,7 @@ const renderSection = (section, childPages, heroDefaults, previewMode) => {
     case 'faq':
       return <FaqSection section={section} />;
     case 'cta_banner':
-      return <CtaBannerSection section={section} />;
+      return <CtaBannerSection section={section} previewMode={previewMode} />;
     case 'cta':
       return <CtaSection section={section} />;
     case 'text_media':

@@ -101,3 +101,72 @@
 }
 
 @media (max-width: 480px) { .fields { grid-template-columns: 1fr; } }
+
+.compactForm { width: 100%; min-width: 0; color: #fff; }
+.compactFields {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+    align-items: center;
+    gap: 20px;
+}
+.compactField {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 0 18px;
+    border-radius: 6px;
+    background: #808080;
+    color: #fff;
+}
+.compactField svg { width: 18px; height: 18px; flex-shrink: 0; }
+.compactField input {
+    width: 100%;
+    min-width: 0;
+    height: 60px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font: inherit;
+    font-size: 16px;
+}
+.compactField input::placeholder { color: #fff; opacity: 1; }
+.compactFields button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 5px 5px 5px 28px;
+    border: 0;
+    border-radius: 999px;
+    background: #fff;
+    color: #171717;
+    font: inherit;
+    font-size: 18px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+}
+.compactFields button span {
+    display: grid;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: #ff6b00;
+    color: #fff;
+    font-size: 26px;
+}
+.compactFields button:disabled { opacity: .65; cursor: default; }
+.compactForm :is(input, button):focus-visible { outline: 3px solid #f07027; outline-offset: 4px; }
+.compactForm p { margin: 16px 0 0; color: #fff; font-size: 16px; }
+.compactForm small { display: block; margin-top: 12px; }
+@media (max-width: 991px) {
+    .compactFields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 575px) {
+    .compactFields { grid-template-columns: 1fr; gap: 14px; }
+    .compactField input { height: 52px; }
+    .compactFields button { justify-self: center; }
+}

@@ -18,12 +18,12 @@ describe('landing page enquiry forms', () => {
     fireEvent.change(screen.getByLabelText('Tell us about your goals *'), { target: { value: 'More local enquiries' } });
   };
 
-  it('renders all preset blocks with two accessible forms and working FAQ interaction', () => {
+  it('renders all preset blocks with three accessible forms and working FAQ interaction', () => {
     const sections = createLocalMarketingLandingSections();
     const { container } = render(<MemoryRouter><FlexiblePageRenderer data={{ sections }} previewMode /></MemoryRouter>);
     expect(container.querySelectorAll('.local-landing-section')).toHaveLength(14);
-    expect(screen.getAllByRole('form')).toHaveLength(2);
-    expect(container.querySelectorAll('input[id]')).toHaveLength(10);
+    expect(screen.getAllByRole('form')).toHaveLength(3);
+    expect(container.querySelectorAll('input[id]')).toHaveLength(13);
     const ids = [...container.querySelectorAll('[id]')].map((element) => element.id);
     expect(new Set(ids).size).toBe(ids.length);
     expect(container.querySelector(`a[href="#${sections[0].formAnchor}"]`)).toBeInTheDocument();
@@ -31,6 +31,36 @@ describe('landing page enquiry forms', () => {
     fireEvent.click(question);
     expect(question).toHaveAttribute('aria-expanded', 'true');
     expect(screen.getByText(/The right mix depends/)).toBeInTheDocument();
+  });
+
+  it('renders and submits the inline form on an existing saved banner', async () => {
+    contactService.submitContactForm.mockResolvedValue({ success: true });
+    const section = {
+      id: 'existing-banner', type: 'cta_banner', customClass: 'local-landing-section local-landing-dark-cta',
+      title: '<h2>Ready to Grow Your Louisville Business?</h2>', buttonText: 'Get Started', buttonUrl: '#old-form',
+    };
+    render(<MemoryRouter><FlexiblePageRenderer data={{ sections: [section] }} /></MemoryRouter>);
+    const form = screen.getByRole('form', { name: 'Get started with local marketing' });
+    for (const [label, value] of [['Name', 'Alex'], ['Phone Number', '555-0100'], ['Email', 'alex@example.com']]) {
+      const input = within(form).getByRole('textbox', { name: label });
+      expect(input).toBeRequired();
+      fireEvent.change(input, { target: { value } });
+    }
+    expect(screen.queryByRole('link', { name: /Get Started/ })).not.toBeInTheDocument();
+    fireEvent.click(within(form).getByRole('button', { name: /Get Started/ }));
+    await waitFor(() => expect(within(form).getByRole('status')).toHaveTextContent('Your enquiry has been received'));
+    expect(contactService.submitContactForm).toHaveBeenCalledWith({
+      name: 'Alex', email: 'alex@example.com', message: expect.stringContaining('Phone: 555-0100'),
+    });
+    expect(within(form).getByRole('textbox', { name: 'Name' })).toHaveValue('');
+  });
+
+  it('disables the inline banner form in editor previews', () => {
+    render(<MemoryRouter><FlexiblePageRenderer data={{ sections: createLocalMarketingLandingSections() }} previewMode /></MemoryRouter>);
+    const form = screen.getByRole('form', { name: 'Get started with local marketing' });
+    expect(within(form).getByRole('button')).toBeDisabled();
+    fireEvent.submit(form);
+    expect(contactService.submitContactForm).not.toHaveBeenCalled();
   });
 
   it('sends business details through the existing contact API and resets after success', async () => {
@@ -49,7 +79,7 @@ describe('landing page enquiry forms', () => {
   it.each([0, 1])('submits landing form %i independently with all business details', async (index) => {
     contactService.submitContactForm.mockResolvedValue({ success: true });
     render(<MemoryRouter><FlexiblePageRenderer data={{ sections: createLocalMarketingLandingSections() }} /></MemoryRouter>);
-    const forms = screen.getAllByRole('form');
+    const forms = screen.getAllByRole('form').filter((form) => form.querySelector('textarea'));
     const form = within(forms[index]);
     const otherForm = within(forms[1 - index]);
     otherForm.getByLabelText('Your name *').value = 'Unsubmitted enquiry';
