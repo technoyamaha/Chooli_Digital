@@ -780,6 +780,9 @@ section.local-landing-reviews {
 .footer-local-landing-banner {
     padding-bottom: 0;
 }
+section.local-landing-click {
+    padding-bottom: 140px;
+}
 }
 
 @media (max-width: 575px) {
