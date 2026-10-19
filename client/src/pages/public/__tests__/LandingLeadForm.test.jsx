@@ -33,6 +33,35 @@ describe('landing page enquiry forms', () => {
     expect(screen.getByText(/The right mix depends/)).toBeInTheDocument();
   });
 
+  it('shows every service on saved landing pages with focus tags and a strategy-call link', async () => {
+    const sections = createLocalMarketingLandingSections();
+    const services = sections.find((section) => section.customClass.includes('local-landing-services'));
+    delete services.buttonText;
+    delete services.buttonUrl;
+    services.cards = services.cards.map(({ subtitle, deliverables, deliverablesTitle, ...card }) => card);
+    services.cards[0].subtitle = 'Custom SEO subtitle';
+    const offsets = vi.spyOn(HTMLElement.prototype, 'offsetTop', 'get').mockImplementation(function () {
+      return this.classList.contains('flexible-card') ? [...this.parentElement.children].indexOf(this) * 150 : 0;
+    });
+    const frames = vi.spyOn(window, 'requestAnimationFrame').mockImplementation((callback) => { callback(0); return 1; });
+    try {
+      const { container } = render(<MemoryRouter><FlexiblePageRenderer data={{ sections }} /></MemoryRouter>);
+      const serviceSection = within(container.querySelector('.local-landing-services'));
+      for (const title of ['SEO Services', 'Local SEO', 'Google Ads', 'Meta Ads']) {
+        expect(serviceSection.getByRole('heading', { name: title })).toBeVisible();
+      }
+      expect(serviceSection.getByText('Custom SEO subtitle')).toBeVisible();
+      expect(serviceSection.getAllByText('Core focus:')).toHaveLength(4);
+      expect(serviceSection.getByText('Campaign & conversion reviews')).toBeVisible();
+      expect(serviceSection.getByText('Review & listing strategy')).toBeVisible();
+      expect(serviceSection.getByRole('link', { name: /Request My Strategy Call/ })).toHaveAttribute('href', `#${sections[0].formAnchor}`);
+      await waitFor(() => expect(serviceSection.queryByRole('button', { name: 'View All Services' })).not.toBeInTheDocument());
+    } finally {
+      offsets.mockRestore();
+      frames.mockRestore();
+    }
+  });
+
   it('renders and submits the inline form on an existing saved banner', async () => {
     contactService.submitContactForm.mockResolvedValue({ success: true });
     const section = {

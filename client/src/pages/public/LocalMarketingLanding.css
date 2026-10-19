@@ -693,3 +693,34 @@ section.local-landing-services .flexible-card-grid .flexible-card p {
     .page-wraper:has(.local-landing-hero) .header-nav-col .btn-text { display: flex; font-size: 12px; }
     .page-wraper:has(.local-landing-hero) .header-nav-col .call-text { font-size: 14px; }
 }
+
+/* Campaign services stay fully expanded and use the reference's three-column rows. */
+.local-landing-services { background: #f7f7f7; }
+.local-landing-services-heading { display: flex; align-items: center; justify-content: space-between; gap: 40px; margin-bottom: 24px; }
+.local-landing-services .local-landing-services-heading .heading-wrapper { max-width: 850px; margin: 0; text-align: left; align-items: flex-start; gap: 20px; }
+.local-landing-services-heading .sub-h2, .local-landing-services-heading .sub-h2 h2 { text-align: left; }
+.local-landing-services-heading p { margin: 0; }
+.local-landing-services-button { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; gap: 20px; padding: 5px 5px 5px 28px; border-radius: 999px; background: #f07027; color: #fff; font-size: 18px; font-weight: 600; text-decoration: none; }
+.local-landing-services-button span { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #fff; color: #f07027; font-size: 24px; }
+.local-landing-services-button:hover { color: #fff; background: #d85f1d; }
+.local-landing-services-button:focus-visible { outline: 3px solid #17376a; outline-offset: 4px; }
+section.local-landing-services .flexible-card-grid .flexible-card { display: grid; grid-template-columns: 102px 265px minmax(0, 1fr); gap: 40px; padding: 30px; }
+.local-landing-services .local-landing-service-title h3 { margin: 0 0 8px; }
+.local-landing-service-title small { display: block; color: #f07027; font-size: 14px; line-height: 1.5; }
+.local-landing-service-description { min-width: 0; text-align: left; }
+.local-landing-service-description a { color: #f07027; text-decoration: underline; }
+.local-landing-service-focus { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; margin-top: 16px; font-size: 16px; line-height: 1.5; color: #171717; }
+.local-landing-service-focus ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
+.local-landing-service-focus li { padding: 3px 14px; border: 1px solid #f3d8c9; border-radius: 999px; font-size: 15px; line-height: 1.4; }
+@media (max-width: 1199px) {
+    .local-landing-services-heading .heading-wrapper { flex: 1; }
+    .local-landing-services-button { font-size: 15px; padding-left: 20px; gap: 12px; }
+    .local-landing-services-button span { width: 38px; height: 38px; }
+    section.local-landing-services .flexible-card-grid .flexible-card { grid-template-columns: 80px 200px minmax(0, 1fr); gap: 24px; padding: 24px 16px; }
+}
+@media (max-width: 767px) {
+    .local-landing-services-heading { flex-direction: column; align-items: flex-start; gap: 24px; }
+    section.local-landing-services .flexible-card-grid .flexible-card { grid-template-columns: 64px minmax(0, 1fr); gap: 20px; }
+    .local-landing-service-description { grid-column: 1 / -1; }
+    .local-landing-service-focus li { font-size: 13px; }
+}

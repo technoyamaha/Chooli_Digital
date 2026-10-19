@@ -13,6 +13,7 @@ import {
 } from '../../utils/flexiblePage';
 import styles from './FlexiblePageRenderer.module.css';
 import LandingLeadForm from './LandingLeadForm';
+import { LOCAL_MARKETING_SERVICES } from '../../utils/localMarketingLandingPage';
 import './LocalMarketingLanding.css';
 import "../../../src/styles/chooli/inner-pages.css";
 
@@ -501,13 +502,30 @@ const TextMediaMetrics = ({ metrics }) => {
   );
 };
 
-const CardsSection = ({ section }) => {
-  const cards = (section.cards || []).filter(hasCardContent);
+const CardsSection = ({ section, landingFormUrl = '/contact' }) => {
+  const isLandingServices = (section.customClass || '').split(/\s+/).includes('local-landing-services');
+  const cards = (section.cards || []).filter(hasCardContent).map((card) => {
+    if (!isLandingServices) return card;
+    const defaults = LOCAL_MARKETING_SERVICES.find((service) => service.title.toLowerCase() === stripHtml(card.title).trim().toLowerCase());
+    return {
+      ...card,
+      subtitle: card.subtitle || defaults?.subtitle,
+      deliverablesTitle: card.deliverablesTitle || 'Core focus:',
+      deliverables: card.deliverables?.length ? card.deliverables : defaults?.deliverables || [],
+    };
+  });
   const cardsGridRef = useRef(null);
   const cardsGridId = useId();
   const [collapsedCardCount, setCollapsedCardCount] = useState(null);
   const [showAllCards, setShowAllCards] = useState(false);
-  const heading = renderSectionHeading(section, { className: 'heading-container-sm' });
+  const heading = isLandingServices ? (
+    <div className="local-landing-services-heading">
+      {renderSectionHeading(section, { className: 'heading-container-sm' })}
+      <a className="local-landing-services-button" href={section.buttonUrl || landingFormUrl}>
+        {section.buttonText || 'Request My Strategy Call'}<span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  ) : renderSectionHeading(section, { className: 'heading-container-sm' });
   const cardLayout = getCardLayout(section);
   const cardColumns = getCardColumns(section);
   const showNumbers = Boolean(section.cardNumbering || cardLayout === 'service_grid');
@@ -521,6 +539,7 @@ const CardsSection = ({ section }) => {
   ].some(hasPlainText);
 
   useEffect(() => {
+    if (isLandingServices) return;
     let animationFrame;
     const scheduleFrame = window.requestAnimationFrame || ((callback) => window.setTimeout(callback, 0));
     const cancelFrame = window.cancelAnimationFrame || window.clearTimeout;
@@ -558,7 +577,7 @@ const CardsSection = ({ section }) => {
       window.removeEventListener('resize', queueMeasurement);
       cancelFrame(animationFrame);
     };
-  }, [cards.length, cardColumns, cardLayout]);
+  }, [cards.length, cardColumns, cardLayout, isLandingServices]);
 
   const hasHiddenCards = !showAllCards && collapsedCardCount !== null;
   const cardTitlePosition = ['left', 'right'].includes(section.cardTitlePosition)
@@ -573,7 +592,7 @@ const CardsSection = ({ section }) => {
       baseClass={`ppc-strategy-section flexible-cards flexible-cards-layout-${cardLayout} ${styles.localSeoServiceSection || ''}`}
     >
     <SectionHeadingLayout
-      section={section}
+      section={isLandingServices ? { ...section, headingPosition: 'top' } : section}
       heading={heading}
     >
       {cards.length > 0 && (
@@ -639,11 +658,25 @@ const CardsSection = ({ section }) => {
                   </div>
                 )}
 
-                {renderCardTitle(card.title, card.linkUrl)}
+                {isLandingServices ? (
+                  <div className="local-landing-service-title">
+                    {renderCardTitle(card.title, card.linkUrl)}
+                    {hasPlainText(card.subtitle) && <small>{card.subtitle}</small>}
+                  </div>
+                ) : renderCardTitle(card.title, card.linkUrl)}
+                {isLandingServices && (
+                  <div className="local-landing-service-description">
+                    {renderRichText(card.body, 'disc')}
+                    {card.deliverables.length > 0 && <div className="local-landing-service-focus">
+                      <strong>{card.deliverablesTitle}</strong>
+                      <ul>{card.deliverables.filter(hasPlainText).map((item) => <li key={item}>{item}</li>)}</ul>
+                    </div>}
+                  </div>
+                )}
                 {cardLayout === 'service_scope' && hasPlainText(card.subtitle) && (
                   <span className="flexible-service-scope-subtitle">{card.subtitle}</span>
                 )}
-                {renderRichText(
+                {!isLandingServices && renderRichText(
                   card.body,
                   cardLayout === 'agency_workflow'
                     ? 'workflow-card-description'
@@ -1900,7 +1933,7 @@ const NumberedStepsSection = ({ section }) => {
   );
 };
 
-const renderSection = (section, childPages, heroDefaults, previewMode) => {
+const renderSection = (section, childPages, heroDefaults, previewMode, landingFormUrl) => {
   switch (section.type) {
     case 'hero':
       return <HeroSection section={section} heroDefaults={heroDefaults} previewMode={previewMode} />;
@@ -1923,7 +1956,7 @@ const renderSection = (section, childPages, heroDefaults, previewMode) => {
     case 'icon_list':
       return <IconListSection section={section} />;
     case 'cards':
-      return <CardsSection section={section} />;
+      return <CardsSection section={section} landingFormUrl={landingFormUrl} />;
     case 'comparison':
       return <ComparisonSection section={section} />;
     case 'expertise_sla':
@@ -1957,7 +1990,8 @@ const renderSection = (section, childPages, heroDefaults, previewMode) => {
 const FlexiblePageRenderer = ({ data, childPages = [], heroDefaults = {}, previewMode = false }) => (
   <div className={classNames('flexible-page', sanitizeClassNames(data?.pageClass))}>
     {(data?.sections || []).map((section) => {
-      const renderedSection = renderSection(section, childPages, heroDefaults, previewMode);
+      const formAnchor = data?.sections?.find((item) => item.type === 'hero' && item.formAnchor)?.formAnchor;
+      const renderedSection = renderSection(section, childPages, heroDefaults, previewMode, formAnchor ? `#${formAnchor}` : '/contact');
       return renderedSection ? (
         <div className="flexible-section-wrap" key={section.id}>
           {renderedSection}
