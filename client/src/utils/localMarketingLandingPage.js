@@ -2,6 +2,13 @@ import { createSectionId, createFlexibleSection, createFlexibleCard, createFlexi
 
 export const LOCAL_MARKETING_LANDING_TEMPLATE = 'local_marketing_landing';
 
+export const LOCAL_MARKETING_SERVICES = [
+  { title: 'SEO Services', subtitle: 'Build longer-term visibility', deliverables: ['Keyword strategy', 'On-page SEO', 'Technical improvements'] },
+  { title: 'Local SEO', subtitle: 'Help nearby customers find you', deliverables: ['Google Business Profile', 'Local relevance', 'Review & listing strategy'] },
+  { title: 'Google Ads', subtitle: 'Reach active local demand', deliverables: ['Search intent', 'Geo-targeting', 'Campaign & conversion reviews'] },
+  { title: 'Meta Ads', subtitle: 'Build awareness & generate interest', deliverables: ['Audience targeting', 'Lead campaigns', 'Retargeting where appropriate'] },
+];
+
 // Create fresh sections and item IDs on every insertion. This preset never edits
 // page settings or existing sections; it is expanded by the section picker.
 export const createLocalMarketingLandingSections = () => {
@@ -50,14 +57,15 @@ export const createLocalMarketingLandingSections = () => {
     }),
     section('cards', 'services', {
       title: `<h2>${accent('SEO')}, Local Search, ${accent('Google Ads')} &amp; Meta Ads</h2>`,
-      body: '<p>Get help with the channels your customers use to discover and choose local businesses.</p>',
+      body: '<p>Not every business needs every channel at once. Chooli helps you prioritize the services that match your goals and budget.</p>',
+      buttonText: 'Request My Strategy Call', buttonUrl: formUrl,
       background: 'gray', cardColumns: 'one', cardTitlePosition: 'left', cardLayout: 'ghost_grid',
       cards: cards([
         ['SEO Services', 'Improve the structure, content and search visibility of your website with a plan based on your services and market.'],
         ['Local SEO', 'Build a consistent local presence with Google Business Profile optimization, location content and accurate business listings.'],
         ['Google Ads', 'Reach people actively searching for your services with focused campaigns, relevant landing pages and conversion tracking.'],
         ['Meta Ads', 'Introduce your business to relevant local audiences on Facebook and Instagram with useful creative and ongoing testing.'],
-      ]),
+      ]).map((card, index) => ({ ...card, subtitle: LOCAL_MARKETING_SERVICES[index].subtitle, deliverablesTitle: 'Core focus:', deliverables: [...LOCAL_MARKETING_SERVICES[index].deliverables] })),
     }),
     section('cards', 'locations', {
       title: `<h2>${accent('Focus Your')} Marketing Where ${accent('Your Customers')} Are</h2>`,
@@ -134,7 +142,7 @@ export const createLocalMarketingLandingSections = () => {
       ].map(([question, answer]) => ({ ...createFlexibleFaq(), question, answer })),
     }),
     section('lead_form', 'closing', {
-      title: `<h2>${accent('Ready')} to Reach More Customers in ${accent('Louisville?')}</h2>`,
+      title: `<h2>${accent('Ready to')} Reach More Customers ${accent('in Louisville?')}</h2>`,
       body: '<p>Whether you need stronger Google visibility, better local reach or campaigns that support your services, let’s discuss a practical next step.</p>',
       background: 'gray', ...form, leadFormTitle: 'Request Your Strategy Call',
     }),

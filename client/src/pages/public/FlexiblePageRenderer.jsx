@@ -13,6 +13,8 @@ import {
 } from '../../utils/flexiblePage';
 import styles from './FlexiblePageRenderer.module.css';
 import LandingLeadForm from './LandingLeadForm';
+import LandingTestimonials from './LandingTestimonials';
+import { LOCAL_MARKETING_SERVICES } from '../../utils/localMarketingLandingPage';
 import './LocalMarketingLanding.css';
 import "../../../src/styles/chooli/inner-pages.css";
 
@@ -281,6 +283,7 @@ const HeroSection = ({ section, heroDefaults, previewMode }) => {
   ) || '';
 
   const bannerImage = isMobile && mobileImage ? mobileImage : desktopImage;
+  const isLocalLanding = (section.customClass || '').split(/\s+/).includes('local-landing-hero');
   const logo = getImageUrl(section.heroLogo);
   const headline = getHeroHeadlineHtml(section);
   const trustPoints = Array.isArray(section.heroTrustPoints)
@@ -297,25 +300,25 @@ const HeroSection = ({ section, heroDefaults, previewMode }) => {
       <div className={`${styles.heroOverlay} hero-overlay `} />
       <div className={classNames('container', styles.heroContainer, sanitizeClassNames(section.containerClass), section.heroLayout === 'lead_form' && 'local-landing-hero-grid')}>
         {logo && <div className={styles.heroLogo}><img src={logo} alt={section.heroLogoAlt || ''} /></div>}
-        <div className={styles.heroContent}>
+        <div className={classNames(styles.heroContent, isLocalLanding && 'local-landing-hero-content')}>
           {headline && <div className={styles.heroTitle} dangerouslySetInnerHTML={{ __html: headline }} />}
           {renderRichText(section.body, styles.heroDescription)}
-          <div className={styles.heroActions}>
+          <div className={classNames(styles.heroActions, isLocalLanding && 'local-landing-hero-actions')}>
             <HeroAction text={section.buttonText} url={section.buttonUrl} nativeAnchor={section.heroLayout === 'lead_form'} />
             <HeroAction text={section.heroSecondaryButtonText} url={section.heroSecondaryButtonUrl} secondary nativeAnchor={section.heroLayout === 'lead_form'} />
           </div>
           {trustPoints.length > 0 && (
-            <ul className={styles.heroTrust}>
+            <ul className={classNames(styles.heroTrust, isLocalLanding && 'local-landing-hero-trust')}>
               {trustPoints.map((point, index) => (
                 <li key={`${point}-${index}`}>
-                  <span className={styles.heroTrustIcon} aria-hidden="true">{index === 0 ? '✓' : '▥'}</span>
+                  <span className={styles.heroTrustIcon} aria-hidden="true">{isLocalLanding || index === 0 ? '✓' : '▥'}</span>
                   {point}
                 </li>
               ))}
             </ul>
           )}
         </div>
-        {section.heroLayout === 'lead_form' && <LandingLeadForm section={section} previewMode={previewMode} />}
+        {section.heroLayout === 'lead_form' && <LandingLeadForm section={section} previewMode={previewMode} strategy={isLocalLanding} />}
       </div>
     </section>
   );
@@ -500,13 +503,30 @@ const TextMediaMetrics = ({ metrics }) => {
   );
 };
 
-const CardsSection = ({ section }) => {
-  const cards = (section.cards || []).filter(hasCardContent);
+const CardsSection = ({ section, landingFormUrl = '/contact' }) => {
+  const isLandingServices = (section.customClass || '').split(/\s+/).includes('local-landing-services');
+  const cards = (section.cards || []).filter(hasCardContent).map((card) => {
+    if (!isLandingServices) return card;
+    const defaults = LOCAL_MARKETING_SERVICES.find((service) => service.title.toLowerCase() === stripHtml(card.title).trim().toLowerCase());
+    return {
+      ...card,
+      subtitle: card.subtitle || defaults?.subtitle,
+      deliverablesTitle: card.deliverablesTitle || 'Core focus:',
+      deliverables: card.deliverables?.length ? card.deliverables : defaults?.deliverables || [],
+    };
+  });
   const cardsGridRef = useRef(null);
   const cardsGridId = useId();
   const [collapsedCardCount, setCollapsedCardCount] = useState(null);
   const [showAllCards, setShowAllCards] = useState(false);
-  const heading = renderSectionHeading(section, { className: 'heading-container-sm' });
+  const heading = isLandingServices ? (
+    <div className="local-landing-services-heading">
+      {renderSectionHeading(section, { className: 'heading-container-sm' })}
+      <a className="local-landing-services-button" href={section.buttonUrl || landingFormUrl}>
+        {section.buttonText || 'Request My Strategy Call'}<span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  ) : renderSectionHeading(section, { className: 'heading-container-sm' });
   const cardLayout = getCardLayout(section);
   const cardColumns = getCardColumns(section);
   const showNumbers = Boolean(section.cardNumbering || cardLayout === 'service_grid');
@@ -520,6 +540,7 @@ const CardsSection = ({ section }) => {
   ].some(hasPlainText);
 
   useEffect(() => {
+    if (isLandingServices) return;
     let animationFrame;
     const scheduleFrame = window.requestAnimationFrame || ((callback) => window.setTimeout(callback, 0));
     const cancelFrame = window.cancelAnimationFrame || window.clearTimeout;
@@ -557,7 +578,7 @@ const CardsSection = ({ section }) => {
       window.removeEventListener('resize', queueMeasurement);
       cancelFrame(animationFrame);
     };
-  }, [cards.length, cardColumns, cardLayout]);
+  }, [cards.length, cardColumns, cardLayout, isLandingServices]);
 
   const hasHiddenCards = !showAllCards && collapsedCardCount !== null;
   const cardTitlePosition = ['left', 'right'].includes(section.cardTitlePosition)
@@ -572,7 +593,7 @@ const CardsSection = ({ section }) => {
       baseClass={`ppc-strategy-section flexible-cards flexible-cards-layout-${cardLayout} ${styles.localSeoServiceSection || ''}`}
     >
     <SectionHeadingLayout
-      section={section}
+      section={isLandingServices ? { ...section, headingPosition: 'top' } : section}
       heading={heading}
     >
       {cards.length > 0 && (
@@ -638,11 +659,25 @@ const CardsSection = ({ section }) => {
                   </div>
                 )}
 
-                {renderCardTitle(card.title, card.linkUrl)}
+                {isLandingServices ? (
+                  <div className="local-landing-service-title">
+                    {renderCardTitle(card.title, card.linkUrl)}
+                    {hasPlainText(card.subtitle) && <small>{card.subtitle}</small>}
+                  </div>
+                ) : renderCardTitle(card.title, card.linkUrl)}
+                {isLandingServices && (
+                  <div className="local-landing-service-description">
+                    {renderRichText(card.body, 'disc')}
+                    {card.deliverables.length > 0 && <div className="local-landing-service-focus">
+                      <strong>{card.deliverablesTitle}</strong>
+                      <ul>{card.deliverables.filter(hasPlainText).map((item) => <li key={item}>{item}</li>)}</ul>
+                    </div>}
+                  </div>
+                )}
                 {cardLayout === 'service_scope' && hasPlainText(card.subtitle) && (
                   <span className="flexible-service-scope-subtitle">{card.subtitle}</span>
                 )}
-                {renderRichText(
+                {!isLandingServices && renderRichText(
                   card.body,
                   cardLayout === 'agency_workflow'
                     ? 'workflow-card-description'
@@ -1151,6 +1186,14 @@ const StatisticsSection = ({ section }) => {
 };
 
 const TestimonialSection = ({ section }) => {
+  if ((section.customClass || '').split(/\s+/).includes('local-landing-reviews')) {
+    return (
+      <SectionShell section={section} baseClass="flexible-testimonial-cards-section">
+        {renderSectionHeading(section, { className: 'heading-container-sm' })}
+        <LandingTestimonials testimonials={section.testimonials || []} />
+      </SectionShell>
+    );
+  }
   if (section.testimonialLayout === 'cards') {
     const testimonials = (section.testimonials || []).filter(
       (item) => hasRichText(item?.quote) || hasPlainText(item?.author),
@@ -1584,7 +1627,27 @@ const CtaSection = ({ section }) => {
   );
 };
 
-const CtaBannerSection = ({ section }) => {
+const CtaBannerSection = ({ section, previewMode = false, settings = {} }) => {
+  if ((section.customClass || '').split(/\s+/).includes('local-landing-contact-strip')) {
+    const phone = section.contactPhone || settings.contactPhone || '812-987-7007';
+    const email = section.contactEmail || settings.contactEmail || 'support@choolidigitalmarketing.com';
+    return (
+      <SectionShell section={section} baseClass="landing-contact-section">
+        <div className="landing-contact-band">
+          <div className="landing-contact-heading">{renderTitle(section.title || '<h2>We’d Love To Hear From You</h2>')}</div>
+          <a href={`tel:${phone.replace(/[^+0-9]/g, '')}`}>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 20 20 0 0 1-17.7-17.7A2 2 0 0 1 4.1 2h3l2 6-3 2a16 16 0 0 0 8 8l2-3 6 1.9ZM15 2a8 8 0 0 1 7 7M15 6a4 4 0 0 1 3 3" /></svg>
+            <span><small>Call Us Now!</small><strong>{phone}</strong></span>
+          </a>
+          <a href={`mailto:${email}`}>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z" /><circle cx="8" cy="11" r=".5"/><circle cx="12" cy="11" r=".5"/><circle cx="16" cy="11" r=".5"/></svg>
+            <span><small>Talk to us</small><strong>{email}</strong></span>
+          </a>
+        </div>
+      </SectionShell>
+    );
+  }
+  const hasInlineForm = (section.customClass || '').split(/\s+/).includes('local-landing-dark-cta');
   const hasButton = hasPlainText(section.buttonText);
   const hasContent = hasRichText(section.title) || hasRichText(section.body);
   const hasBannerImage = hasImage(section.image);
@@ -1609,7 +1672,9 @@ const CtaBannerSection = ({ section }) => {
         {hasBannerImage && (
           <img className={styles.ctaBannerImage} src={getImageUrl(section.image)} alt={section.imageAlt || ''} />
         )}
-        {hasButton && (
+        {hasInlineForm ? (
+          <LandingLeadForm section={{ buttonText: section.buttonText }} compact previewMode={previewMode} />
+        ) : hasButton && (
           <a className={styles.ctaBannerButton} href={section.buttonUrl || '/contact'}>
             <span>{section.buttonText}</span>
             <span className={styles.ctaBannerArrow} aria-hidden="true"><ArrowIcon /></span>
@@ -1896,11 +1961,34 @@ const NumberedStepsSection = ({ section }) => {
   );
 };
 
-const renderSection = (section, childPages, heroDefaults, previewMode) => {
+const ClosingLeadSection = ({ section, settings = {}, previewMode }) => {
+  const id = useId();
+  const formAnchor = section.formAnchor || `closing-strategy-${section.id || id}`;
+  const phone = section.contactPhone || settings.contactPhone || '812-987-7007';
+  return (
+    <SectionShell section={section} baseClass="local-landing-form-section">
+      <div className="local-landing-form-grid">
+        <div className="local-landing-closing-copy">
+          {renderSectionHeading(section)}
+          <div className="local-landing-closing-actions">
+            <a href={`#${formAnchor}`}>{section.leadFormButtonText || 'Request My Strategy Call'}<span aria-hidden="true">↗</span></a>
+            <a href={`tel:${phone.replace(/[^+0-9]/g, '')}`}>Call - {phone}<span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <LandingLeadForm section={{ ...section, formAnchor, leadFormPrivacyUrl: section.leadFormPrivacyUrl || settings.privacyPolicyUrl }} closing previewMode={previewMode} />
+      </div>
+    </SectionShell>
+  );
+};
+
+const renderSection = (section, childPages, heroDefaults, previewMode, landingFormUrl) => {
   switch (section.type) {
     case 'hero':
       return <HeroSection section={section} heroDefaults={heroDefaults} previewMode={previewMode} />;
     case 'lead_form':
+      if ((section.customClass || '').split(/\s+/).includes('local-landing-closing')) {
+        return <ClosingLeadSection section={section} settings={heroDefaults} previewMode={previewMode} />;
+      }
       return (
         <SectionShell section={section} baseClass="local-landing-form-section">
           <div className="local-landing-form-grid">
@@ -1919,7 +2007,7 @@ const renderSection = (section, childPages, heroDefaults, previewMode) => {
     case 'icon_list':
       return <IconListSection section={section} />;
     case 'cards':
-      return <CardsSection section={section} />;
+      return <CardsSection section={section} landingFormUrl={landingFormUrl} />;
     case 'comparison':
       return <ComparisonSection section={section} />;
     case 'expertise_sla':
@@ -1939,7 +2027,7 @@ const renderSection = (section, childPages, heroDefaults, previewMode) => {
     case 'faq':
       return <FaqSection section={section} />;
     case 'cta_banner':
-      return <CtaBannerSection section={section} />;
+      return <CtaBannerSection section={section} previewMode={previewMode} settings={heroDefaults} />;
     case 'cta':
       return <CtaSection section={section} />;
     case 'text_media':
@@ -1953,7 +2041,8 @@ const renderSection = (section, childPages, heroDefaults, previewMode) => {
 const FlexiblePageRenderer = ({ data, childPages = [], heroDefaults = {}, previewMode = false }) => (
   <div className={classNames('flexible-page', sanitizeClassNames(data?.pageClass))}>
     {(data?.sections || []).map((section) => {
-      const renderedSection = renderSection(section, childPages, heroDefaults, previewMode);
+      const formAnchor = data?.sections?.find((item) => item.type === 'hero' && item.formAnchor)?.formAnchor;
+      const renderedSection = renderSection(section, childPages, heroDefaults, previewMode, formAnchor ? `#${formAnchor}` : '/contact');
       return renderedSection ? (
         <div className="flexible-section-wrap" key={section.id}>
           {renderedSection}
