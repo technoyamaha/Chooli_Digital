@@ -510,7 +510,6 @@ section.local-landing-reviews { margin-top: 0; padding: 0; background: linear-gr
 .landing-review-card blockquote > :last-child { margin-bottom: 0; }
 
 /* The final strategy call uses a wider, shorter form beside the page copy. */
-section.local-landing-closing { background: #f3f3f3; padding-top: 120px; padding-bottom: 120px; }
 .local-landing-closing .local-landing-form-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: start; gap: 64px; }
 .local-landing-closing .heading-wrapper { gap: 30px; align-items: flex-start; text-align: left; }
 .local-landing-closing .heading-wrapper .sub-h2 { text-align: left; }
@@ -651,7 +650,6 @@ section.local-landing-faq {
 }
 .local-landing-hero .local-landing-hero-grid { width: 100%; gap: 32px; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); padding-bottom: 80px; }
     .local-landing-hero-actions a { padding-left: 22px; font-size: 16px; }
-    section.local-landing-closing { padding-top: 80px; padding-bottom: 80px; }
     .local-landing-closing .local-landing-form-grid { gap: 32px; }
     .local-landing-closing-actions a { padding-left: 22px; font-size: 16px; }
     .local-landing-closing-actions a span { width: 40px; height: 40px; }
@@ -698,10 +696,7 @@ section.local-landing-faq {
     section.local-landing-contact-strip {
     padding-bottom: 60px;
 }
-section.local-landing-closing {
-    padding-top: 50px;
-    padding-bottom: 50px;
-}
+
 }
 
 @media (max-width: 900px) {
@@ -824,7 +819,6 @@ section.local-landing-services .flexible-card-grid .flexible-card p {
     font-size: 16px;
     line-height: 26px;
 }
- section.local-landing-closing { padding-top: 48px; padding-bottom: 48px; }
     .local-landing-closing-actions a { gap: 16px; font-size: 14px; }
 .local-landing-closing .heading-wrapper {
     gap: 20px;
