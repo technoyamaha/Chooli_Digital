@@ -6002,7 +6002,7 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
 .build-a-stronger-search-section .white-box.flexible-card h4 { font-size: 22px; line-height: 32px; }
 .seo-strategy-grid h4, .why-choose-ppc-box h4, .seo-strategy-grid h3, .why-choose-ppc-box h3 { font-size: 24px; line-height: 31px; }
 .flexible-specialist-tab-list { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-.heading-wrapper { gap: 20px; }
+.heading-wrapper { gap: 20px !important;}
 .flexible-cards-layout-service_scope .flexible-card-layout-service_scope .flexible-card h4,.flexible-cards-layout-service_scope .flexible-card-layout-service_scope .flexible-card h3, .flexible-card-layout-agency_workflow .flexible-card h4, .flexible-comparison-item h4, .flexible-comparison-column-heading h3, .flexible-card-layout-agency_features .flexible-card h4 , .flexible-card-layout-agency_features .flexible-card h3, .flexible-card-layout-agency_workflow .flexible-card h3, .flexible-comparison-item h3 { font-size: 22px; }
 .flexible-expertise-item, .flexible-subscription-plan, .flexible-specialist-tab, .flexible-service-scope-cta, .flexible-comparison-column { padding: 20px 15px !important; border-radius: 20px; }
 .flexsible-page-main .flexible-card { padding: 20px 15px !important; }
@@ -6017,7 +6017,7 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
 .flexible-testimonial-cards-section .ds-heading--split { margin-bottom: 20px; }
 .local-seo-card-index { width: 48px; height: 48px; min-width: 48px; font-size: 16px; }
 .local-seo-area-list li { font-size: 16px; line-height: 22px; }
-.flexible-page .heading-wrapper { margin-bottom: 20px; }
+.flexible-page .heading-wrapper { margin-bottom: 20px !important;}
 .flexible-page .flexible-heading-layout, .flexible-page .flexible-heading-right { grid-template-columns: 1fr; gap: 30px; }
 .flexible-page .flexible-heading-right .flexible-heading-column, .flexible-page .flexible-heading-right .flexible-content-column { order: initial; }
 .flexible-page .flexible-heading-layout .heading-wrapper { margin-bottom: 0; }
@@ -6027,6 +6027,12 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
 .flexible-testimonial-cards-section .ds-heading--split { gap: 20px; }
 .cards-with-bottom-content-sec .sub-h2 h2 {
     text-align: center;
+}
+.heading-wrapper {
+    gap: 20px;
+}
+.white-lable-support-agency-sec .flexible-card-grid.flexible-card-layout-agency_features {
+    gap: 20px;
 }
 
 }
@@ -6082,7 +6088,16 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
 .banner-content h1 { font-size: 44px; line-height: 54px; }
 .flexible-service-scope-footer a, .flexible-service-scope-footer > span { font-size: 12px; line-height: 14px; }
 .flexible-specialist-tab-list { grid-template-columns: repeat(1, minmax(0, 1fr)) !important; }
-.flexible-card-grid, .flexible-card-grid.flexible-card-columns-auto, .flexible-card-grid.flexible-card-columns-auto.flexible-card-count-2, .flexible-card-grid.flexible-card-columns-auto.flexible-card-count-3, .flexible-card-grid.flexible-card-columns-three { grid-template-columns: 1fr; }
+.flexible-card-grid, .flexible-card-grid.flexible-card-columns-auto, .flexible-card-grid.flexible-card-columns-auto.flexible-card-count-2, .flexible-card-grid.flexible-card-columns-auto.flexible-card-count-3, .flexible-card-grid.flexible-card-columns-three { grid-template-columns: 1fr; gap: 15px;}
+.flexible-testimonial-card-grid {
+    gap: 15px;
+}
+.flexible-specialist-tab-list {
+    gap: 15px;
+}
+.white-lable-support-agency-sec .flexible-card-grid.flexible-card-layout-agency_features {
+    gap: 15px;
+}
 .flexible-comparison-contact { padding: 20px 15px; }
 .flexible-comparison-contact-links a > span:last-child { font-size: 15px; }
 .banner-content { gap: 30px; }
