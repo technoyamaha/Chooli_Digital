@@ -789,6 +789,9 @@ section.local-landing-click {
     .local-landing-why .flexible-card-grid .flexible-card:nth-child(2), .local-landing-why .flexible-card-grid .flexible-card:nth-child(3), .local-landing-why .flexible-card-grid .flexible-card:first-child, .local-landing-why .flexible-card-grid .flexible-card:last-child {
     width: 100%;
 }
+section.local-landing-services .flexible-card-grid .flexible-card {
+    grid-template-columns: 70px minmax(0,1fr);
+}
 section.local-landing-services .flexible-card-grid .flexible-card p {
     font-size: 16px;
     line-height: 26px;
