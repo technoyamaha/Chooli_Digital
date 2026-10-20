@@ -56,7 +56,7 @@
     background: rgba(188, 66, 71, 1);
 }
 .local-landing-hero-grid > div > div:has(> a) { justify-content: flex-start; }
-.local-landing-hero-grid ul { flex-direction: column; align-items: flex-start; gap: 12px; }
+.local-landing-hero-grid ul { flex-direction: column; align-items: flex-start; gap: 12px; justify-content: flex-start;}
 .local-landing-benefits .flexible-card-grid,
 .local-landing-strategy .flexible-card-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .local-landing-section .flexible-card { min-width: 0; }
