@@ -1004,6 +1004,31 @@ const FlexiblePageBuilder = () => {
           <div className={styles.sidebarCard}>
             <h3>Page Settings</h3>
             <div className={styles.field}>
+              <label htmlFor="flexible-show-header">Site Header</label>
+              <select
+                id="flexible-show-header"
+                value={layoutData.showHeader !== false ? 'show' : 'hide'}
+                onChange={(event) => updateLayout({ showHeader: event.target.value === 'show' })}
+              >
+                <option value="show">Show header</option>
+                <option value="hide">Hide header</option>
+              </select>
+            </div>
+            <div className={styles.field}>
+              <label htmlFor="flexible-show-footer">Site Footer</label>
+              <select
+                id="flexible-show-footer"
+                value={layoutData.showFooter !== false ? 'show' : 'hide'}
+                onChange={(event) => updateLayout({ showFooter: event.target.value === 'show' })}
+              >
+                <option value="show">Show footer</option>
+                <option value="hide">Hide footer</option>
+              </select>
+              <small className={styles.hint}>
+                Applies to this page only. Hiding the footer also hides its shared call to action.
+              </small>
+            </div>
+            <div className={styles.field}>
               <label>Title</label>
               <input
                 value={formData.title}

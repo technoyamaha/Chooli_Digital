@@ -10,6 +10,8 @@ export const createFlexiblePageData = (overrides = {}) => ({
   layout: FLEXIBLE_PAGE_LAYOUT,
   version: FLEXIBLE_PAGE_VERSION,
   pageClass: '',
+  showHeader: true,
+  showFooter: true,
   schemaMarkup: '',
   listingCard: {
     category: '',

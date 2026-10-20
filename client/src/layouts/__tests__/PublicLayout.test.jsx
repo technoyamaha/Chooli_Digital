@@ -9,7 +9,7 @@ import { createFlexiblePageData, serializeFlexiblePageContent } from '../../util
 import api from '../../services/api';
 
 vi.mock('../../services/api', () => ({ default: { get: vi.fn() } }));
-vi.mock('../../components/layout/Header', () => ({ default: () => null }));
+vi.mock('../../components/layout/Header', () => ({ default: () => <header>Site header</header> }));
 vi.mock('../../components/layout/Banner', () => ({ default: () => null }));
 vi.mock('../../components/common/SEO', () => ({ default: () => null }));
 
@@ -62,5 +62,51 @@ describe('Public layout orange CTA selection', () => {
   it('keeps the shared CTA when the orange section is empty', () => {
     render(app(page('empty', [{ id: 'empty', type: 'cta_banner', title: '<p><br></p>' }])));
     expect(screen.getByText('Shared footer CTA')).toBeInTheDocument();
+  });
+});
+
+describe('Flexible page header and footer visibility', () => {
+  const withVisibility = (showHeader, showFooter) => ({
+    slug: 'landing', title: 'Landing',
+    content: serializeFlexiblePageContent(createFlexiblePageData({ showHeader, showFooter })),
+  });
+
+  it.each([
+    [true, true], [true, false], [false, true], [false, false],
+  ])('renders showHeader=%s and showFooter=%s in server HTML', (showHeader, showFooter) => {
+    const html = renderToString(app(withVisibility(showHeader, showFooter)));
+    expect(html.includes('Site header')).toBe(showHeader);
+    expect(html.includes('footer-botom-grid')).toBe(showFooter);
+    expect(html.includes('Shared footer CTA')).toBe(showFooter);
+  });
+
+  it('keeps the header and footer visible for existing pages without visibility settings', () => {
+    const oldPage = { slug: 'old', title: 'Old', content: JSON.stringify({ layout: 'flexible', sections: [] }) };
+    const html = renderToString(app(oldPage));
+    expect(html).toContain('Site header');
+    expect(html).toContain('footer-botom-grid');
+  });
+
+  it('restores the header and footer after navigating away from a page that hides them', async () => {
+    api.get.mockResolvedValue({ data: { page: { slug: 'plain', title: 'Plain', content: '<p>Normal page</p>' } } });
+    render(app(withVisibility(false, false)));
+    expect(screen.queryByText('Site header')).not.toBeInTheDocument();
+    expect(screen.queryByText('Shared footer CTA')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Open plain page' }));
+    expect(await screen.findByText('Site header')).toBeInTheDocument();
+    expect(await screen.findByText('Shared footer CTA')).toBeInTheDocument();
+    expect(await screen.findByText('Normal page')).toBeInTheDocument();
+  });
+
+  it('applies hidden header and footer settings when loading a page during client navigation', async () => {
+    const hiddenPage = { ...withVisibility(false, false), slug: 'plain' };
+    api.get.mockResolvedValue({ data: { page: hiddenPage } });
+    render(app(page('start', [])));
+    expect(screen.getByText('Site header')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Open plain page' }));
+    await waitFor(() => {
+      expect(screen.queryByText('Site header')).not.toBeInTheDocument();
+      expect(screen.queryByText('Shared footer CTA')).not.toBeInTheDocument();
+    });
   });
 });

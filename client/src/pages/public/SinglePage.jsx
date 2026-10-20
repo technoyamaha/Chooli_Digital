@@ -21,11 +21,21 @@ const SinglePage = () => {
     ? initialData.route.page
     : null;
   const navigate = useNavigate();
-  const { setBannerTitle, setHeroBannerHidden, setFooterCtaHidden, settings } = useOutletContext();
+  const { setBannerTitle, setHeroBannerHidden, setFooterCtaHidden, setPageLayout, settings } = useOutletContext();
   const [page, setPage] = useState(initialPage);
   const [loading, setLoading] = useState(!initialPage);
   const [error, setError] = useState(null);
   const [openFaq, setOpenFaq] = useState(0);
+
+  useEffect(() => {
+    if (page?.slug !== slug) return;
+    const layout = parseFlexiblePageContent(page.content);
+    setPageLayout({
+      pathname: location.pathname,
+      showHeader: layout?.showHeader !== false,
+      showFooter: layout?.showFooter !== false,
+    });
+  }, [page, slug, location.pathname, setPageLayout]);
 
   useEffect(() => {
     if (initialPage) return;
