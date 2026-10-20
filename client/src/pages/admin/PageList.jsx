@@ -18,6 +18,7 @@ const PageList = () => {
   const [pages, setPages] = useState([]);
   const [loading, setLoading] = useState(true);
   const [deleting, setDeleting] = useState(false);
+  const [duplicatingId, setDuplicatingId] = useState(null);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
   const [currentPage, setCurrentPage] = useState(1);
@@ -169,6 +170,20 @@ const PageList = () => {
 
     // Otherwise normal page edit
     navigate(`/admin/pages/edit/${page.id}`);
+  };
+
+  const handleDuplicate = async (page) => {
+    setDuplicatingId(page.id);
+    setError("");
+    setSuccess("");
+    try {
+      const result = await pageService.duplicatePage(page.id);
+      navigate(`/admin/pages/builder/${result.page.id}`);
+    } catch (err) {
+      setError(err.response?.data?.message || "Failed to duplicate page");
+    } finally {
+      setDuplicatingId(null);
+    }
   };
 
   const handleDeleteClick = (page) => {
@@ -642,6 +657,17 @@ const PageList = () => {
                       >
                         Edit
                       </Button>
+
+                      {page.isFlexible && (
+                        <Button
+                          variant="secondary"
+                          size="small"
+                          disabled={duplicatingId !== null}
+                          onClick={() => handleDuplicate(page)}
+                        >
+                          {duplicatingId === page.id ? "Duplicating..." : "Duplicate"}
+                        </Button>
+                      )}
 
                       {canDeletePage(page) && (
                         <Button

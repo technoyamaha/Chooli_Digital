@@ -5,6 +5,7 @@ const {
   getPageById,
   getPageBySlug,
   createPage,
+  duplicatePage,
   updatePage,
   deletePage,
   reorderPages,
@@ -45,6 +46,7 @@ router.get("/:id", verifyToken, checkRole(["Editor", "Admin"]), getPageById);
 
 
 router.post("/", verifyToken, checkRole(["Editor", "Admin"]), createPage);
+router.post("/:id/duplicate", verifyToken, checkRole(["Editor", "Admin"]), duplicatePage);
 router.put("/:id", verifyToken, checkRole(["Editor", "Admin"]), updatePage);
 router.delete("/:id", verifyToken, checkRole(["Editor", "Admin"]), deletePage);
 

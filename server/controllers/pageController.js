@@ -2,6 +2,7 @@ const { Page, Post } = require("../models");
 const slugify = require("../utils/slugify");
 const { isRequired } = require("../utils/validators");
 const { Op } = require("sequelize");
+const { isFlexiblePageContent } = require("../utils/flexiblePage");
 
 const ALLOWED_TEMPLATES = ["normal", "service"];
 const ALLOWED_PAGE_TYPES = ["none", "parent", "child"];
@@ -316,6 +317,46 @@ const createPage = async (req, res, next) => {
       success: true,
       page: createdPage,
     });
+  } catch (error) {
+    next(error);
+  }
+};
+
+const duplicatePage = async (req, res, next) => {
+  try {
+    const source = await Page.findByPk(req.params.id);
+    if (!source) {
+      return res.status(404).json({ error: "Not Found", message: "Page not found" });
+    }
+    if (!isFlexiblePageContent(source.content)) {
+      return res.status(400).json({
+        error: "Validation Error",
+        message: "Only flexible pages can be duplicated",
+      });
+    }
+
+    // Read raw values so custom setters (especially FAQ serialization) do not
+    // change the stored content while copying it.
+    const { id, createdAt, updatedAt, ...data } = source.get({ plain: true, raw: true });
+    const priority = ((await Page.max("priority")) || 0) + 1;
+    for (let copyNumber = 1; ; copyNumber++) {
+      const suffix = copyNumber === 1 ? "-copy" : `-copy-${copyNumber}`;
+      const slug = `${source.slug.slice(0, 255 - suffix.length)}${suffix}`;
+      const [existingPage, existingPost] = await Promise.all([
+        Page.findOne({ where: { slug } }),
+        Post.findOne({ where: { slug } }),
+      ]);
+      if (existingPage || existingPost) continue;
+
+      try {
+        const page = Page.build({ ...data, slug, priority }, { raw: true });
+        await page.save();
+        return res.status(201).json({ success: true, page });
+      } catch (error) {
+        // A simultaneous duplicate request may have claimed this slug.
+        if (error.name !== "SequelizeUniqueConstraintError") throw error;
+      }
+    }
   } catch (error) {
     next(error);
   }
@@ -824,6 +865,7 @@ const getAllPagesAdmin = async (req, res, next) => {
         "noindex",
         "createdAt",
         "updatedAt",
+        "content",
       ],
       order: [
         ["priority", "ASC"],
@@ -835,7 +877,10 @@ const getAllPagesAdmin = async (req, res, next) => {
 
     res.json({
       success: true,
-      pages,
+      pages: pages.map((page) => {
+        const { content, ...data } = page.get({ plain: true });
+        return { ...data, isFlexible: isFlexiblePageContent(content) };
+      }),
       totalPages: Math.ceil(count / parsedLimit),
       currentPage: parsedPage,
       totalCount: count,
@@ -901,6 +946,7 @@ const getAvailableParentPages = async (req, res, next) => {
 };
 
 module.exports = {
+  duplicatePage,
   getAllPages,
   getPageById,
   getPageBySlug,

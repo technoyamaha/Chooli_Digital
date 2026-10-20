@@ -31,6 +31,11 @@ const pageService = {
     return response.data;
   },
 
+  duplicatePage: async (id) => {
+    const response = await api.post(`/pages/${id}/duplicate`);
+    return response.data;
+  },
+
   reorderPages: async (pages) => {
     const response = await api.put("/pages/reorder", { pages });
     return response.data;

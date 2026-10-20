@@ -20,12 +20,13 @@ vi.mock('react-router-dom', async () => {
 
 describe('PageList', () => {
   beforeEach(() => {
-    vi.clearAllMocks();
+    vi.resetAllMocks();
+    pageService.getAllPages.mockResolvedValue({ pages: [] });
     pageService.getAllPagesAdmin.mockResolvedValue({ pages: [], totalPages: 1 });
   });
 
   it('should render loading state initially', () => {
-    pageService.getAllPages.mockImplementation(() => new Promise(() => {}));
+    pageService.getAllPagesAdmin.mockImplementation(() => new Promise(() => {}));
     
     render(
       <BrowserRouter>
@@ -59,7 +60,7 @@ describe('PageList', () => {
       totalPages: 1,
     };
 
-    pageService.getAllPages.mockResolvedValue(mockPages);
+    pageService.getAllPagesAdmin.mockResolvedValue(mockPages);
 
     render(
       <BrowserRouter>
@@ -77,7 +78,7 @@ describe('PageList', () => {
   });
 
   it('should render empty state when no pages exist', async () => {
-    pageService.getAllPages.mockResolvedValue({
+    pageService.getAllPagesAdmin.mockResolvedValue({
       pages: [],
       totalPages: 0,
     });
@@ -94,7 +95,7 @@ describe('PageList', () => {
   });
 
   it('should display error message when fetch fails', async () => {
-    pageService.getAllPages.mockRejectedValue({
+    pageService.getAllPagesAdmin.mockRejectedValue({
       response: { data: { message: 'Failed to fetch pages' } },
     });
 
@@ -111,7 +112,7 @@ describe('PageList', () => {
 
   it('filters pages marked noindex, nofollow', async () => {
     const user = userEvent.setup();
-    pageService.getAllPages.mockResolvedValue({ pages: [] });
+    pageService.getAllPagesAdmin.mockResolvedValue({ pages: [] });
 
     render(
       <BrowserRouter>
@@ -119,7 +120,7 @@ describe('PageList', () => {
       </BrowserRouter>
     );
 
-    await user.selectOptions(screen.getByLabelText('Indexing:'), 'true');
+    await user.selectOptions(await screen.findByLabelText('Indexing:'), 'true');
 
     await waitFor(() => {
       expect(pageService.getAllPagesAdmin).toHaveBeenLastCalledWith(
@@ -127,4 +128,43 @@ describe('PageList', () => {
       );
     });
   });
+  it('duplicates a flexible page and opens the copied page in the builder', async () => {
+    const user = userEvent.setup();
+    pageService.getAllPagesAdmin.mockResolvedValue({ pages: [
+      { id: 7, title: 'Landing', slug: 'landing', isFlexible: true, status: 'published' },
+    ] });
+    let finishDuplicate;
+    pageService.duplicatePage.mockImplementation(() => new Promise((resolve) => {
+      finishDuplicate = resolve;
+    }));
+    render(<BrowserRouter><PageList /></BrowserRouter>);
+    await user.click(await screen.findByRole('button', { name: 'Duplicate' }));
+    expect(pageService.duplicatePage).toHaveBeenCalledWith(7);
+    expect(screen.getByRole('button', { name: 'Duplicating...' })).toBeDisabled();
+    finishDuplicate({ page: { id: 8, slug: 'landing-copy' } });
+    await waitFor(() => expect(mockNavigate).toHaveBeenCalledWith('/admin/pages/builder/8'));
+  });
+
+  it('shows a duplicate error and allows retrying', async () => {
+    const user = userEvent.setup();
+    pageService.getAllPagesAdmin.mockResolvedValue({ pages: [
+      { id: 7, title: 'Landing', slug: 'landing', isFlexible: true },
+    ] });
+    pageService.duplicatePage.mockRejectedValue({ response: { data: { message: 'Unable to copy page' } } });
+    render(<BrowserRouter><PageList /></BrowserRouter>);
+    await user.click(await screen.findByRole('button', { name: 'Duplicate' }));
+    expect(await screen.findByText('Unable to copy page')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Duplicate' })).toBeEnabled();
+    expect(mockNavigate).not.toHaveBeenCalled();
+  });
+
+  it('does not offer duplication for pages using other builders', async () => {
+    pageService.getAllPagesAdmin.mockResolvedValue({ pages: [
+      { id: 7, title: 'About', slug: 'about-us', isFlexible: false },
+    ] });
+    render(<BrowserRouter><PageList /></BrowserRouter>);
+    await screen.findByText('About');
+    expect(screen.queryByRole('button', { name: 'Duplicate' })).not.toBeInTheDocument();
+  });
+
 });
