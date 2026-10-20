@@ -6017,7 +6017,7 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
 .flexible-testimonial-cards-section .ds-heading--split { margin-bottom: 20px; }
 .local-seo-card-index { width: 48px; height: 48px; min-width: 48px; font-size: 16px; }
 .local-seo-area-list li { font-size: 16px; line-height: 22px; }
-.flexible-page .heading-wrapper { margin-bottom: 20px !important;}
+.flexible-page .heading-wrapper { margin-bottom: 20px;}
 .flexible-page .flexible-heading-layout, .flexible-page .flexible-heading-right { grid-template-columns: 1fr; gap: 30px; }
 .flexible-page .flexible-heading-right .flexible-heading-column, .flexible-page .flexible-heading-right .flexible-content-column { order: initial; }
 .flexible-page .flexible-heading-layout .heading-wrapper { margin-bottom: 0; }
@@ -6177,7 +6177,9 @@ section.content-inner-1 .counter-reset .counter-increment { height: 100%; }
 .flexible-specialist-scope {
     gap: 15px;
 }
-
+.business-inner-grid {
+    gap: 20px;
+}
 
 }
 
