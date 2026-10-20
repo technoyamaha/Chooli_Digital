@@ -22,6 +22,7 @@ const PublicLayout = () => {
   const [dynamicBannerImage, setDynamicBannerImage] = useState(null);
   const [heroBannerState, setHeroBannerState] = useState(null);
   const [footerCtaState, setFooterCtaState] = useState(null);
+  const [pageLayoutState, setPageLayoutState] = useState(null);
   const [layoutReady, setLayoutReady] = useState(Boolean(initialData.layout));
   const location = useLocation();
 
@@ -335,6 +336,11 @@ const PublicLayout = () => {
   const hideFooterCta = footerCtaState?.pathname === location.pathname
     ? footerCtaState.hidden
     : initialPagePathMatches && hasOrangeCtaBanner(parseFlexiblePageContent(initialPage.content));
+  const pageLayout = pageLayoutState?.pathname === location.pathname
+    ? pageLayoutState
+    : initialPagePathMatches ? parseFlexiblePageContent(initialPage.content) : null;
+  const showHeader = pageLayout?.showHeader !== false;
+  const showFooter = pageLayout?.showFooter !== false;
 
   if (!layoutReady) {
     return (
@@ -356,7 +362,7 @@ const PublicLayout = () => {
     <div id="smooth-wrapper" className="define_float">
       <div id="smooth-content" className="define_float">
         <div className="page-wraper define_float">
-          <Header
+          {showHeader && <Header
             logo={
               settings?.logoImage ||
               getAssetPath("/images/chooli/site-logo.svg")
@@ -366,7 +372,7 @@ const PublicLayout = () => {
             contactEmail={contactInfo.email}
             socialLinks={socialLinks}
             stickyOnScroll={true}
-          />
+          />}
 
           {!hideBanner && <Banner {...bannerContent} />}
 
@@ -377,13 +383,14 @@ const PublicLayout = () => {
                 setBannerImage: setDynamicBannerImage,
                 setHeroBannerHidden: setHeroBannerState,
                 setFooterCtaHidden: setFooterCtaState,
+                setPageLayout: setPageLayoutState,
                 settings,
                 homepageData,
               }}
             />
           </main>
 
-          <Footer
+          {showFooter && <Footer
             showPreFooterCta={!hideFooterCta}
             preFooterCtaText={settings?.preFooterCtaText}
             preFooterCtaButtonText={settings?.preFooterCtaButtonText}
@@ -398,7 +405,7 @@ const PublicLayout = () => {
             copyrightText={
               settings?.copyrightText || "Designed by Chooli Digital Marketing"
             }
-          />
+          />}
         </div>
       </div>
     </div>
