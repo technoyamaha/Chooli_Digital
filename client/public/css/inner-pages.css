@@ -473,7 +473,7 @@ section.faq-section-seo {
 }
 
 @media (max-width:1199px){
-    .heading-wrapper { margin-bottom: 70px; }
+    .heading-wrapper { margin-bottom: 50px; }
     .seo-benefits-list li { font-size: 18px; line-height: 28px; }
     .seo-digital-wrapper { grid-template-columns: 300px 1fr 150px; gap: 20px; }
     .image-wrapper { border-radius: 20px; }
@@ -526,7 +526,7 @@ section.faq-section-seo {
     .seo-digital-wrapper .seo-digital-right-box { order: 2; }
     .rank-higher-wrapper { padding: 20px !important; }
     .rank-higher-inner-content { margin-bottom: 30px; }
-    .heading-wrapper { margin-bottom: 40px !important;}
+    .heading-wrapper { margin-bottom: 30px !important;}
     .seo-services-nav { text-align: center; overflow: scroll; }
     .seo-service-nav-tabs { flex-wrap: nowrap; overflow: auto; }
     .seo-services-nav .seo-service-nav-tabs .nav-link { min-width: 210px; }
@@ -768,7 +768,7 @@ section.web-dev-icon.built-for-louisville-sec {
 
 @media (max-width:575px){
     .about-banner-content h1 { font-size: 44px; line-height: 54px; }
-    .heading-wrapper { margin-bottom: 30px !important; }
+    .heading-wrapper { margin-bottom: 20px !important; }
     .seo-benefits-list li { font-size: 16px; line-height: 26px;}
     .seo-strategy-grid h4, .why-choose-ppc-box h4, .seo-strategy-grid h3, .why-choose-ppc-box h3 { font-size: 22px; }
     .seo-comprehensive-section .heading-wrapper { margin-bottom: 30px; gap: 20px; }
