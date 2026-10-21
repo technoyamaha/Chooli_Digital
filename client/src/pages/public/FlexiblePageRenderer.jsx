@@ -17,6 +17,7 @@ import LandingTestimonials from './LandingTestimonials';
 import { LOCAL_MARKETING_SERVICES } from '../../utils/localMarketingLandingPage';
 import './LocalMarketingLanding.css';
 import "../../../src/styles/chooli/inner-pages.css";
+import LandingLeadFormStyle from './LandingLeadForm.module.css';
 
 const ArrowIcon = () => (
   <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
@@ -449,21 +450,21 @@ const TextMediaSection = ({ section }) => {
       ? [contentColumn, imageColumn]
       : [imageColumn, contentColumn]
     : [
-        {
-          key: 'content',
-          side: 'left',
-          render: renderContentColumn,
-        },
-        ...(showChecklistBox
-          ? [
-              {
-                key: 'checklist',
-                side: 'right',
-                render: renderChecklistBoxColumn,
-              },
-            ]
-          : []),
-      ];
+      {
+        key: 'content',
+        side: 'left',
+        render: renderContentColumn,
+      },
+      ...(showChecklistBox
+        ? [
+          {
+            key: 'checklist',
+            side: 'right',
+            render: renderChecklistBoxColumn,
+          },
+        ]
+        : []),
+    ];
 
   return (
     <SectionShell section={section} baseClass="flexible-text-media">
@@ -472,8 +473,8 @@ const TextMediaSection = ({ section }) => {
         {columns.map((column) => {
           const columnHeading =
             heading &&
-            headingPosition !== 'top' &&
-            (columns.length === 1 || column.side === headingPosition)
+              headingPosition !== 'top' &&
+              (columns.length === 1 || column.side === headingPosition)
               ? heading
               : null;
 
@@ -592,198 +593,198 @@ const CardsSection = ({ section, landingFormUrl = '/contact' }) => {
       section={section}
       baseClass={`ppc-strategy-section flexible-cards flexible-cards-layout-${cardLayout} ${styles.localSeoServiceSection || ''}`}
     >
-    <SectionHeadingLayout
-      section={isLandingServices ? { ...section, headingPosition: 'top' } : section}
-      heading={heading}
-    >
-      {cards.length > 0 && (
-        <div
-          id={cardsGridId}
-          ref={cardsGridRef}
-          className={classNames(
-            'why-choose-ppc-box-wrapper flexible-card-grid',
-            `flexible-card-layout-${cardLayout}`,
-            `flexible-card-columns-${cardColumns}`,
-            `flexible-card-count-${cardCount}`,
-            `flexible-card-title-position-${cardTitlePosition}`,
-            showNumbers && 'flexible-card-has-numbers',
-          )}
-        >
-          {cards.map((card, index) => (
-            <Fragment key={card.id || index}>
-              <div
-                hidden={hasHiddenCards && index >= collapsedCardCount}
-                className={classNames(
-                  'why-choose-ppc-box white-box flexible-card',
-                  sanitizeClassNames(card.customClass),
-                )}
-              >
-                <div className='flexi-card-top-icon-title'>
-                  {hasImage(card.image) && (
-                    <div
-                      className={classNames(
-                        card.imageStyle === 'banner' && 'image-wrapper',
-                        'flexible-card-image',
-                        card.imageStyle === 'banner'
-                          ? styles.flexibleCardImageBanner
-                          : styles.flexibleCardImageIcon,
-                      )}
-                    >
-                      <img src={getImageUrl(card.image)} alt={card.imageAlt || ''} />
-                    </div>
-                  )}
-
-                  {cardLayout === 'agency_features' && hasPlainText(card.badge) && (
-                    <span className="flexible-card-badge">{card.badge}</span>
-                  )}
-
-                </div>
-
-                {cardLayout === 'service_scope' && hasPlainText(card.badge) && (
-                  <span className="flexible-service-scope-badge">{card.badge}</span>
-                )}
-
-                {cardLayout === 'agency_workflow' && (
-                  <span className="flexible-card-workflow-number" aria-hidden="true">
-                    {String(index + 1).padStart(2, '0')}
-                  </span>
-                )}
-
-                {cardLayout === 'ghost_grid' && (
-                  <span className="ds-grow__num">{String(index + 1).padStart(2, '0')}</span>
-                )}
-
-                {showNumbers && cardLayout !== 'ghost_grid' && (
-                  <div className={`circle-number ${styles.circleNumbercount}`}>
-                    <h3>{String(index + 1).padStart(2, '0')}</h3>
-                  </div>
-                )}
-
-                {isLandingServices ? (
-                  <div className="local-landing-service-title">
-                    {renderCardTitle(card.title, card.linkUrl)}
-                    {hasPlainText(card.subtitle) && <small>{card.subtitle}</small>}
-                  </div>
-                ) : renderCardTitle(card.title, card.linkUrl)}
-                {isLandingServices && (
-                  <div className="local-landing-service-description">
-                    {renderRichText(card.body, 'disc')}
-                    {card.deliverables.length > 0 && <div className="local-landing-service-focus">
-                      <strong>{card.deliverablesTitle}</strong>
-                      <ul>{card.deliverables.filter(hasPlainText).map((item) => <li key={item}>{item}</li>)}</ul>
-                    </div>}
-                  </div>
-                )}
-                {cardLayout === 'service_scope' && hasPlainText(card.subtitle) && (
-                  <span className="flexible-service-scope-subtitle">{card.subtitle}</span>
-                )}
-                {!isLandingServices && renderRichText(
-                  card.body,
-                  cardLayout === 'agency_workflow'
-                    ? 'workflow-card-description'
-                    : cardLayout === 'service_scope'
-                      ? 'service-scope-description'
-                      : 'disc',
-                )}
-
-                {cardLayout === 'service_scope' &&
-                  (hasPlainText(card.deliverablesTitle) || card.deliverables?.length > 0) && (
-                    <div className="flexible-service-scope-deliverables">
-                      {hasPlainText(card.deliverablesTitle) && <p>{card.deliverablesTitle}</p>}
-                      {card.deliverables?.length > 0 && (
-                        <ul>
-                          {card.deliverables.filter(hasPlainText).map((item, deliverableIndex) => (
-                            <li key={`${card.id || index}-deliverable-${deliverableIndex}`}>{item}</li>
-                          ))}
-                        </ul>
-                      )}
-                    </div>
-                  )}
-
-                {cardLayout === 'agency_workflow' &&
-                  (hasPlainText(card.calloutTitle) || hasPlainText(card.calloutBody)) && (
-                    <div className="flexible-card-workflow-callout">
-                      {hasPlainText(card.calloutTitle) && <strong>{card.calloutTitle}</strong>}
-                      {hasPlainText(card.calloutBody) && <p>{card.calloutBody}</p>}
-                    </div>
-                  )}
-
-                {cardLayout === 'agency_features' &&
-                  (hasPlainText(card.footerLabel) || hasPlainText(card.linkUrl)) && (
-                    card.linkUrl ? (
-                      <a
-                        className="flexible-card-footer"
-                        href={card.linkUrl}
-                        aria-label={stripHtml(card.footerLabel || card.title || 'View details')}
-                      >
-                        <span>{card.footerLabel || 'Learn more'}</span>
-                        <span className="flexible-card-footer-arrow" aria-hidden="true">↗</span>
-                      </a>
-                    ) : (
-                      <div className="flexible-card-footer">
-                        <span>{card.footerLabel}</span>
-                      </div>
-                    )
-                  )}
-
-                {cardLayout === 'service_scope' &&
-                  (hasPlainText(card.footerLabel) || hasPlainText(card.footerMeta)) && (
-                    <div className="flexible-service-scope-footer">
-                      {card.linkUrl ? (
-                        <a href={card.linkUrl}>{card.footerLabel || 'Learn more'}</a>
-                      ) : (
-                        <span>{card.footerLabel}</span>
-                      )}
-                      {hasPlainText(card.footerMeta) && <small>{card.footerMeta}</small>}
-                    </div>
-                  )}
-              </div>
-
-              {cardLayout === 'process_flow' && index < cards.length - 1 && (
-                <div className="ds-approach__arrow" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                    <polyline points="12 5 19 12 12 19"></polyline>
-                  </svg>
-                </div>
-              )}
-            </Fragment>
-          ))}
-        </div>
-
-      )}
-      {collapsedCardCount !== null && (
-        <div className={styles.cardsToggle}>
-          <button
-            type="button"
-            className={styles.cardsToggleButton}
-            onClick={() => setShowAllCards((current) => !current)}
-            aria-expanded={showAllCards}
-            aria-controls={cardsGridId}
+      <SectionHeadingLayout
+        section={isLandingServices ? { ...section, headingPosition: 'top' } : section}
+        heading={heading}
+      >
+        {cards.length > 0 && (
+          <div
+            id={cardsGridId}
+            ref={cardsGridRef}
+            className={classNames(
+              'why-choose-ppc-box-wrapper flexible-card-grid',
+              `flexible-card-layout-${cardLayout}`,
+              `flexible-card-columns-${cardColumns}`,
+              `flexible-card-count-${cardCount}`,
+              `flexible-card-title-position-${cardTitlePosition}`,
+              showNumbers && 'flexible-card-has-numbers',
+            )}
           >
-            {showAllCards ? 'View Less' : 'View All Services'}
-          </button>
-        </div>
-      )}
-      {hasServiceScopeCta && (
-        <div className="flexible-service-scope-cta">
-          <span className="flexible-service-scope-cta-icon" aria-hidden="true">+</span>
-          <div className="flexible-service-scope-cta-copy">
-            {hasPlainText(serviceScopeCta.title) && <h3>{serviceScopeCta.title}</h3>}
-            {hasPlainText(serviceScopeCta.text) && <p>{serviceScopeCta.text}</p>}
+            {cards.map((card, index) => (
+              <Fragment key={card.id || index}>
+                <div
+                  hidden={hasHiddenCards && index >= collapsedCardCount}
+                  className={classNames(
+                    'why-choose-ppc-box white-box flexible-card',
+                    sanitizeClassNames(card.customClass),
+                  )}
+                >
+                  <div className='flexi-card-top-icon-title'>
+                    {hasImage(card.image) && (
+                      <div
+                        className={classNames(
+                          card.imageStyle === 'banner' && 'image-wrapper',
+                          'flexible-card-image',
+                          card.imageStyle === 'banner'
+                            ? styles.flexibleCardImageBanner
+                            : styles.flexibleCardImageIcon,
+                        )}
+                      >
+                        <img src={getImageUrl(card.image)} alt={card.imageAlt || ''} />
+                      </div>
+                    )}
+
+                    {cardLayout === 'agency_features' && hasPlainText(card.badge) && (
+                      <span className="flexible-card-badge">{card.badge}</span>
+                    )}
+
+                  </div>
+
+                  {cardLayout === 'service_scope' && hasPlainText(card.badge) && (
+                    <span className="flexible-service-scope-badge">{card.badge}</span>
+                  )}
+
+                  {cardLayout === 'agency_workflow' && (
+                    <span className="flexible-card-workflow-number" aria-hidden="true">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                  )}
+
+                  {cardLayout === 'ghost_grid' && (
+                    <span className="ds-grow__num">{String(index + 1).padStart(2, '0')}</span>
+                  )}
+
+                  {showNumbers && cardLayout !== 'ghost_grid' && (
+                    <div className={`circle-number ${styles.circleNumbercount}`}>
+                      <h3>{String(index + 1).padStart(2, '0')}</h3>
+                    </div>
+                  )}
+
+                  {isLandingServices ? (
+                    <div className="local-landing-service-title">
+                      {renderCardTitle(card.title, card.linkUrl)}
+                      {hasPlainText(card.subtitle) && <small>{card.subtitle}</small>}
+                    </div>
+                  ) : renderCardTitle(card.title, card.linkUrl)}
+                  {isLandingServices && (
+                    <div className="local-landing-service-description">
+                      {renderRichText(card.body, 'disc')}
+                      {card.deliverables.length > 0 && <div className="local-landing-service-focus">
+                        <strong>{card.deliverablesTitle}</strong>
+                        <ul>{card.deliverables.filter(hasPlainText).map((item) => <li key={item}>{item}</li>)}</ul>
+                      </div>}
+                    </div>
+                  )}
+                  {cardLayout === 'service_scope' && hasPlainText(card.subtitle) && (
+                    <span className="flexible-service-scope-subtitle">{card.subtitle}</span>
+                  )}
+                  {!isLandingServices && renderRichText(
+                    card.body,
+                    cardLayout === 'agency_workflow'
+                      ? 'workflow-card-description'
+                      : cardLayout === 'service_scope'
+                        ? 'service-scope-description'
+                        : 'disc',
+                  )}
+
+                  {cardLayout === 'service_scope' &&
+                    (hasPlainText(card.deliverablesTitle) || card.deliverables?.length > 0) && (
+                      <div className="flexible-service-scope-deliverables">
+                        {hasPlainText(card.deliverablesTitle) && <p>{card.deliverablesTitle}</p>}
+                        {card.deliverables?.length > 0 && (
+                          <ul>
+                            {card.deliverables.filter(hasPlainText).map((item, deliverableIndex) => (
+                              <li key={`${card.id || index}-deliverable-${deliverableIndex}`}>{item}</li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
+                    )}
+
+                  {cardLayout === 'agency_workflow' &&
+                    (hasPlainText(card.calloutTitle) || hasPlainText(card.calloutBody)) && (
+                      <div className="flexible-card-workflow-callout">
+                        {hasPlainText(card.calloutTitle) && <strong>{card.calloutTitle}</strong>}
+                        {hasPlainText(card.calloutBody) && <p>{card.calloutBody}</p>}
+                      </div>
+                    )}
+
+                  {cardLayout === 'agency_features' &&
+                    (hasPlainText(card.footerLabel) || hasPlainText(card.linkUrl)) && (
+                      card.linkUrl ? (
+                        <a
+                          className="flexible-card-footer"
+                          href={card.linkUrl}
+                          aria-label={stripHtml(card.footerLabel || card.title || 'View details')}
+                        >
+                          <span>{card.footerLabel || 'Learn more'}</span>
+                          <span className="flexible-card-footer-arrow" aria-hidden="true">↗</span>
+                        </a>
+                      ) : (
+                        <div className="flexible-card-footer">
+                          <span>{card.footerLabel}</span>
+                        </div>
+                      )
+                    )}
+
+                  {cardLayout === 'service_scope' &&
+                    (hasPlainText(card.footerLabel) || hasPlainText(card.footerMeta)) && (
+                      <div className="flexible-service-scope-footer">
+                        {card.linkUrl ? (
+                          <a href={card.linkUrl}>{card.footerLabel || 'Learn more'}</a>
+                        ) : (
+                          <span>{card.footerLabel}</span>
+                        )}
+                        {hasPlainText(card.footerMeta) && <small>{card.footerMeta}</small>}
+                      </div>
+                    )}
+                </div>
+
+                {cardLayout === 'process_flow' && index < cards.length - 1 && (
+                  <div className="ds-approach__arrow" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                      <line x1="5" y1="12" x2="19" y2="12"></line>
+                      <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                  </div>
+                )}
+              </Fragment>
+            ))}
           </div>
-          {hasPlainText(serviceScopeCta.buttonText) && (
-            <a href={serviceScopeCta.buttonUrl || '/contact'}>
-              {serviceScopeCta.buttonText}
-              <span aria-hidden="true">→</span>
-            </a>
-          )}
-        </div>
-      )}
-      {cardLayout !== 'service_scope' &&
-        renderRichText(section.cardBottomContent, 'flexible-card-bottom-content')}
-    </SectionHeadingLayout>
-  </SectionShell>
+
+        )}
+        {collapsedCardCount !== null && (
+          <div className={styles.cardsToggle}>
+            <button
+              type="button"
+              className={styles.cardsToggleButton}
+              onClick={() => setShowAllCards((current) => !current)}
+              aria-expanded={showAllCards}
+              aria-controls={cardsGridId}
+            >
+              {showAllCards ? 'View Less' : 'View All Services'}
+            </button>
+          </div>
+        )}
+        {hasServiceScopeCta && (
+          <div className="flexible-service-scope-cta">
+            <span className="flexible-service-scope-cta-icon" aria-hidden="true">+</span>
+            <div className="flexible-service-scope-cta-copy">
+              {hasPlainText(serviceScopeCta.title) && <h3>{serviceScopeCta.title}</h3>}
+              {hasPlainText(serviceScopeCta.text) && <p>{serviceScopeCta.text}</p>}
+            </div>
+            {hasPlainText(serviceScopeCta.buttonText) && (
+              <a href={serviceScopeCta.buttonUrl || '/contact'}>
+                {serviceScopeCta.buttonText}
+                <span aria-hidden="true">→</span>
+              </a>
+            )}
+          </div>
+        )}
+        {cardLayout !== 'service_scope' &&
+          renderRichText(section.cardBottomContent, 'flexible-card-bottom-content')}
+      </SectionHeadingLayout>
+    </SectionShell>
   );
 };
 
@@ -1072,7 +1073,7 @@ const SubscriptionPlansSection = ({ section }) => {
             >
               {hasPlainText(plan.badge) && (
                 <span className="flexible-subscription-plan-badge">
-                   {plan.badge}
+                  {plan.badge}
                 </span>
               )}
               {renderCardTitle(plan.title, plan.linkUrl || plan.planButtonUrl, 'flexible-subscription-plan-title')}
@@ -1158,7 +1159,7 @@ const StatisticsSection = ({ section }) => {
         className={classNames(
           styles.statisticsLayout,
           (hasPlainText(section.statisticsChartTitle) || hasImage(section.statisticsChart)) &&
-            styles.statisticsWithChart,
+          styles.statisticsWithChart,
         )}
       >
         {metrics.length > 0 && (
@@ -1271,18 +1272,18 @@ const TestimonialSection = ({ section }) => {
         {(hasImage(section.testimonialImage) ||
           hasPlainText(section.testimonialAuthor) ||
           hasPlainText(section.testimonialRole)) && (
-          <figcaption className={styles.testimonialAuthor}>
-            {hasImage(section.testimonialImage) && (
-              <img src={getImageUrl(section.testimonialImage)} alt={section.testimonialImageAlt || ''} />
-            )}
-            {(hasPlainText(section.testimonialAuthor) || hasPlainText(section.testimonialRole)) && (
-              <div>
-                {hasPlainText(section.testimonialAuthor) && <strong>{section.testimonialAuthor}</strong>}
-                {hasPlainText(section.testimonialRole) && <span>{section.testimonialRole}</span>}
-              </div>
-            )}
-          </figcaption>
-        )}
+            <figcaption className={styles.testimonialAuthor}>
+              {hasImage(section.testimonialImage) && (
+                <img src={getImageUrl(section.testimonialImage)} alt={section.testimonialImageAlt || ''} />
+              )}
+              {(hasPlainText(section.testimonialAuthor) || hasPlainText(section.testimonialRole)) && (
+                <div>
+                  {hasPlainText(section.testimonialAuthor) && <strong>{section.testimonialAuthor}</strong>}
+                  {hasPlainText(section.testimonialRole) && <span>{section.testimonialRole}</span>}
+                </div>
+              )}
+            </figcaption>
+          )}
       </figure>
     </SectionShell>
   );
@@ -1331,7 +1332,7 @@ const CaseStudyGridSection = ({ section, childPages }) => {
     : cards.filter((card) => card.category === activeCategory);
   const heading = renderSectionHeading(section, { className: 'heading-container-sm' });
   const buttonText = section.caseStudyButtonText || 'View Case Study';
-
+  const closing = section.type === 'closing';
   return (
     <SectionShell section={section} baseClass={styles.caseStudySection}>
       {heading}
@@ -1599,31 +1600,31 @@ const CtaSection = ({ section }) => {
 
   return (
     <SectionShell section={section} baseClass="rank-higher-section flexible-cta">
-    <div className="rank-higher-wrapper">
-      <SectionHeadingLayout
-        section={section}
-        heading={heading}
-      >
-        {hasRichText(section.body) && (
-          <div className="rank-higher-inner-content flexible-cta-content">
-            <div className="rank-higher-content rank-block">
-              {renderRichText(section.body)}
+      <div className="rank-higher-wrapper">
+        <SectionHeadingLayout
+          section={section}
+          heading={heading}
+        >
+          {hasRichText(section.body) && (
+            <div className="rank-higher-inner-content flexible-cta-content">
+              <div className="rank-higher-content rank-block">
+                {renderRichText(section.body)}
+              </div>
             </div>
+          )}
+        </SectionHeadingLayout>
+        {hasButton && (
+          <div className="main-btn-all more-news-btn">
+            <a className="awesome-btn grey-border" href={section.buttonUrl || '/contact'}>
+              <span className="btn-text">{section.buttonText}</span>
+              <span className="btn-icon">
+                <ArrowIcon />
+              </span>
+            </a>
           </div>
         )}
-      </SectionHeadingLayout>
-      {hasButton && (
-        <div className="main-btn-all more-news-btn">
-          <a className="awesome-btn grey-border" href={section.buttonUrl || '/contact'}>
-            <span className="btn-text">{section.buttonText}</span>
-            <span className="btn-icon">
-              <ArrowIcon />
-            </span>
-          </a>
-        </div>
-      )}
-    </div>
-  </SectionShell>
+      </div>
+    </SectionShell>
   );
 };
 
@@ -1640,7 +1641,7 @@ const CtaBannerSection = ({ section, previewMode = false, settings = {} }) => {
             <span><small>Call Us Now!</small><strong>{phone}</strong></span>
           </a>
           <a href={`mailto:${email}`}>
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z" /><circle cx="8" cy="11" r=".5"/><circle cx="12" cy="11" r=".5"/><circle cx="16" cy="11" r=".5"/></svg>
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z" /><circle cx="8" cy="11" r=".5" /><circle cx="12" cy="11" r=".5" /><circle cx="16" cy="11" r=".5" /></svg>
             <span><small>Talk to us</small><strong>{email}</strong></span>
           </a>
         </div>
@@ -1873,12 +1874,12 @@ const CarouselSection = ({ section }) => {
                   </div>
                 )}
                 <div className="ds-challenge__content">
-                    {renderCardTitle(card.title, card.linkUrl)}
-                    {hasRichText(card.body) && (
-                      <p dangerouslySetInnerHTML={{ __html: card.body }} />
-                    )}
+                  {renderCardTitle(card.title, card.linkUrl)}
+                  {hasRichText(card.body) && (
+                    <p dangerouslySetInnerHTML={{ __html: card.body }} />
+                  )}
                 </div>
-                
+
               </div>
             ))}
           </div>
@@ -1977,6 +1978,25 @@ const ClosingLeadSection = ({ section, settings = {}, previewMode }) => {
         </div>
         <LandingLeadForm section={{ ...section, formAnchor, leadFormPrivacyUrl: section.leadFormPrivacyUrl || settings.privacyPolicyUrl }} closing previewMode={previewMode} />
       </div>
+
+      <div className={LandingLeadFormStyle.reviewRatingBox} aria-label="Customer rating: 4.9 out of 5 based on 78 Google reviews from local businesses">
+        <div className={LandingLeadFormStyle.avatarGroup}>
+          <img src="/images/avatars/review-avatar-1.jpg" alt="Local business client" className={LandingLeadFormStyle.avatar} width="36" height="36" />
+          <img src="/images/avatars/review-avatar-2.jpg" alt="Local business client" className={LandingLeadFormStyle.avatar} width="36" height="36" />
+          <img src="/images/avatars/review-avatar-3.jpg" alt="Local business client" className={LandingLeadFormStyle.avatar} width="36" height="36" />
+          <img src="/images/avatars/review-avatar-4.jpg" alt="Local business client" className={LandingLeadFormStyle.avatar} width="36" height="36" />
+        </div>
+        <div className={LandingLeadFormStyle.starScoreGroup}>
+          <div className={LandingLeadFormStyle.stars} aria-hidden="true">★★★★★</div>
+          <strong className={LandingLeadFormStyle.score}>4.9/5</strong>
+        </div>
+        <span className={LandingLeadFormStyle.ratingDivider} aria-hidden="true" />
+        <div className={LandingLeadFormStyle.reviewCountText}>
+          <span>Based on 78 Google reviews</span>
+          <span>from local businesses</span>
+        </div>
+      </div>
+
     </SectionShell>
   );
 };

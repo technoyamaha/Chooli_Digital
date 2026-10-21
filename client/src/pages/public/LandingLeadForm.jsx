@@ -23,8 +23,8 @@ export default function LandingLeadForm({ section, previewMode = false, compact 
         name: values.name.trim(), email: values.email.trim(),
         message: [
           compact || strategy ? 'Local marketing enquiry' : values.message.trim(), `Phone: ${values.phone || 'Not supplied'}`,
-          `Business: ${values.business || 'Not supplied'}`, `Website: ${values.website || 'Not supplied'}`,
-          `Interested in: ${values.service || 'Not specified'}`, `Page: ${window.location.href}`,
+          `Business: ${values.business || 'Not supplied'}`,
+          `Page: ${window.location.href}`,
         ].join('\n'),
       });
       if (!response?.success) throw new Error('Your enquiry could not be sent. Please try again.');
@@ -46,13 +46,28 @@ export default function LandingLeadForm({ section, previewMode = false, compact 
     ['email', 'Email address', 'email', true, 'email'],
     ['phone', 'Phone number', 'tel', false, 'tel'],
     ['business', 'Business name', 'text', false, 'organization'],
-    ['website', 'Website', 'text', false, 'url'],
   ];
+  const closingButtonText = section.leadFormSubmitText
+    || (section.leadFormButtonText && section.leadFormButtonText !== 'Request My Strategy Call'
+      ? section.leadFormButtonText
+      : 'Request My Free 30-Minute Call');
+
   return (
     <form id={section.formAnchor || undefined} className={compact ? styles.compactForm : `${styles.form} ${strategy ? styles.strategyForm : ''} ${closing ? styles.closingForm : ''}`} onSubmit={submit} aria-label={compact ? 'Get started with local marketing' : undefined} aria-labelledby={compact ? undefined : `${id}-title`}>
       {!compact && <>
-      <h2 id={`${id}-title`}>{section.leadFormTitle || (closing ? 'Request Your Strategy Call' : 'Tell Us About Your Business')}</h2>
-      {!closing && (strategy || section.leadFormDescription) && <p>{strategy ? 'Share a few details and we will follow up to discuss which marketing opportunities fit your business & service area.' : section.leadFormDescription}</p>}
+        {closing && (
+          <div className={styles.leadBadgeWrapper}>
+            <span className={styles.leadBadge}>{section.leadFormBadge || 'Free 30-Minute Strategy Call'}</span>
+          </div>
+        )}
+        <h2 id={`${id}-title`}>{section.leadFormTitle || (closing ? 'Request Your Strategy Call' : 'Tell Us About Your Business')}</h2>
+        {closing ? (
+          <p className={styles.closingDescription}>
+            {section.leadFormDescription || "Let's discuss your business goals and explore the best marketing options for your Louisville business."}
+          </p>
+        ) : (
+          (strategy || section.leadFormDescription) && <p>{strategy ? 'Share a few details and we will follow up to discuss which marketing opportunities fit your business & service area.' : section.leadFormDescription}</p>
+        )}
       </>}
       {compact ? <div className={styles.compactFields}>
         {compactFields.map(([name, label, type, autoComplete, path]) => (
@@ -65,57 +80,40 @@ export default function LandingLeadForm({ section, previewMode = false, compact 
           {pending ? 'Sending…' : section.buttonText || 'Get Started'} <span aria-hidden="true">↗</span>
         </button>
       </div> : <>
-      {strategy ? <>
-        <div className={styles.strategyFields}>
-          {[
-            ['name', 'Full Name', 'text', true, 'name', 'Enter your name', 'M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M14 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0'],
-            ['business', 'Business Name', 'text', true, 'organization', 'Enter business name', 'M3 21V3h10v18M13 9h8v12M6 7h4M6 11h4M6 15h4M16 13h2M16 17h2M1 21h22'],
-            ['phone', 'Phone', 'tel', true, 'tel', 'Enter phone number', compactFields[1][4]],
-            ['email', 'Business Email', 'email', true, 'email', 'Enter email', compactFields[2][4]],
-            ['website', 'Website', 'text', false, 'url', 'Enter website url', 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3a18 18 0 0 1 0 18 18 18 0 0 1 0-18Z'],
-          ].sort((a, b) => closing ? ['name', 'business', 'email', 'phone', 'website'].indexOf(a[0]) - ['name', 'business', 'email', 'phone', 'website'].indexOf(b[0]) : 0).map(([name, label, type, required, autoComplete, placeholder, path]) => (
-            <label key={name} htmlFor={`${id}-${name}`} className={closing ? styles[`${name}Field`] : !required ? styles.fullWidth : undefined}>
-              <span className={styles.fieldTitle}>{label}{required ? <span className={styles.required}> *</span> : <span className={styles.optional}> Optional</span>}</span>
-              <span className={styles.strategyInput}>
-                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3"><path d={path} /></svg>
-                <input id={`${id}-${name}`} name={name} type={type} required={required} autoComplete={autoComplete} placeholder={placeholder} maxLength={250} />
-              </span>
-            </label>
-          ))}
-        </div>
-        <fieldset className={styles.interests}>
-          <legend>Main Interest <span className={styles.required}>*</span></legend>
-          <div className={styles.interestOptions}>
-            {['SEO', 'Google Ads', 'Meta Ads', 'Local SEO', 'Not Sure'].map((service, index) => (
-              <label key={service}>
-                <input type="radio" name="service" value={service} defaultChecked={index === 0} required />
-                <span>{service}<span className={styles.radioMark} aria-hidden="true" /></span>
+        {strategy ? <>
+          <div className={styles.strategyFields}>
+            {[
+              ['name', 'Full Name', 'text', true, 'name', 'Enter your name', 'M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M14 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0'],
+              ['business', 'Business Name', 'text', true, 'organization', 'Enter business name', 'M3 21V3h10v18M13 9h8v12M6 7h4M6 11h4M6 15h4M16 13h2M16 17h2M1 21h22'],
+              ['phone', 'Phone', 'tel', true, 'tel', 'Enter phone number', compactFields[1][4]],
+              ['email', 'Business Email', 'email', true, 'email', 'Enter email', compactFields[2][4]],
+            ].sort((a, b) => closing ? ['name', 'business', 'email', 'phone'].indexOf(a[0]) - ['name', 'business', 'email', 'phone'].indexOf(b[0]) : 0).map(([name, label, type, required, autoComplete, placeholder, path]) => (
+              <label key={name} htmlFor={`${id}-${name}`} className={closing ? styles[`${name}Field`] : !required ? styles.fullWidth : undefined}>
+                <span className={styles.fieldTitle}>{label}{required ? <span className={styles.required}> *</span> : <span className={styles.optional}> Optional</span>}</span>
+                <span className={styles.strategyInput}>
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3"><path d={path} /></svg>
+                  <input id={`${id}-${name}`} name={name} type={type} required={required} autoComplete={autoComplete} placeholder={placeholder} maxLength={250} />
+                </span>
               </label>
             ))}
           </div>
-        </fieldset>
-      </> : <div className={styles.fields}>
-        {fields.map(([name, label, type, required, autoComplete]) => (
-          <label key={name} htmlFor={`${id}-${name}`}>
-            {label}{required && ' *'}
-            <input id={`${id}-${name}`} name={name} type={type} required={required} autoComplete={autoComplete} maxLength={250} />
+        </> : <div className={styles.fields}>
+          {fields.map(([name, label, type, required, autoComplete]) => (
+            <label key={name} htmlFor={`${id}-${name}`}>
+              {label}{required && ' *'}
+              <input id={`${id}-${name}`} name={name} type={type} required={required} autoComplete={autoComplete} maxLength={250} />
+            </label>
+          ))}
+          <label className={styles.fullWidth} htmlFor={`${id}-message`}>Tell us about your goals *
+            <textarea id={`${id}-message`} name="message" required rows={3} maxLength={5000} />
           </label>
-        ))}
-        <label htmlFor={`${id}-service`}>Interested in
-          <select id={`${id}-service`} name="service" defaultValue="">
-            <option value="">Choose a service</option>
-            <option>SEO &amp; Local Search</option><option>Google Ads</option><option>Meta Ads</option><option>Landing Pages</option><option>Help me decide</option>
-          </select>
-        </label>
-        <label className={styles.fullWidth} htmlFor={`${id}-message`}>Tell us about your goals *
-          <textarea id={`${id}-message`} name="message" required rows={3} maxLength={5000} />
-        </label>
-      </div>}
-      <button type="submit" disabled={pending || previewMode}>
-        {pending ? 'Sending…' : section.leadFormButtonText || 'Request My Strategy Call'} <span aria-hidden="true">↗</span>
-      </button>
+        </div>}
+        <button type="submit" disabled={pending || previewMode}>
+          {pending ? 'Sending…' : (closing ? closingButtonText : (section.leadFormButtonText || 'Request My Strategy Call'))} <span aria-hidden="true">{closing ? '→' : '↗'}</span>
+        </button>
+
       </>}
-      {!compact && (strategy || section.leadFormNote) && <small>{strategy ? 'We use your information to respond to your inquiry.' : section.leadFormNote}{section.leadFormPrivacyUrl && <> <a href={section.leadFormPrivacyUrl}>Privacy Policy</a></>}</small>}
+      {!compact && (strategy || section.leadFormNote) && <small>{strategy ? '' : section.leadFormNote}{section.leadFormPrivacyUrl && <> <a href={section.leadFormPrivacyUrl}>Privacy Policy</a></>}</small>}
       {previewMode && <small>Form submissions are disabled in the editor preview.</small>}
       {status && <p role={status.error ? 'alert' : 'status'}>{status.text}</p>}
     </form>

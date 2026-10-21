@@ -123,7 +123,7 @@ export const createLocalMarketingLandingSections = () => {
     section('testimonial', 'reviews', {
       title: `<h2>What ${accent('Our Customers')} Say</h2>`,
       testimonialLayout: 'cards',
-      testimonials: [1, 2].map((number) => ({
+      testimonials: [1, 2, 3].map((number) => ({
         ...createFlexibleTestimonial(), author: `Customer review ${number} — replace before publishing`,
         quote: '<p>Add an approved customer review here before publishing this page.</p>',
         role: 'Review placeholder',
@@ -144,7 +144,10 @@ export const createLocalMarketingLandingSections = () => {
     section('lead_form', 'closing', {
       title: `<h2>${accent('Ready to')} Reach More Customers ${accent('in Louisville?')}</h2>`,
       body: '<p>Whether you need stronger Google visibility, better local reach or campaigns that support your services, let’s discuss a practical next step.</p>',
-      background: 'gray', ...form, leadFormTitle: 'Request Your Strategy Call',
+      background: 'gray', ...form,
+      leadFormBadge: 'Free 30-Minute Strategy Call',
+      leadFormTitle: 'Request Your Strategy Call',
+      leadFormDescription: "Let's discuss your business goals and explore the best marketing options for your Louisville business.",
     }),
     banner(),
   ];
