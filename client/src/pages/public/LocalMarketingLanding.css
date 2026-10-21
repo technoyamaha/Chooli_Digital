@@ -163,8 +163,8 @@
 }
 
 .local-landing-section :is(.flexible-card h3,.flexible-card .sub-h3) {
-    font-size: 26px;
-    line-height: 34px;
+    font-size: 24px;
+    line-height: 32px;
 }
 .local-landing-locations .flexible-card h3 {
     margin-bottom: 0;
@@ -559,10 +559,6 @@ section.local-landing-reviews { margin-top: 0;}
     line-height: 50px;
 }
 section.local-landing-click .flexible-checklist-column .flexible-checklist-box.white-box li h5.white-box-list-heading {
-    font-size: 24px;
-    line-height: 32px;
-}
-.local-landing-section :is(.flexible-card h3,.flexible-card .sub-h3) {
     font-size: 24px;
     line-height: 32px;
 }
