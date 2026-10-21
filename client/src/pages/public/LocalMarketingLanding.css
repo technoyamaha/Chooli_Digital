@@ -529,7 +529,6 @@ section.local-landing-reviews { margin-top: 0;}
 }
 section.local-landing-services .flexible-card-grid .flexible-card:last-child {
     border-bottom: 0 !important;
-    padding-bottom: 0 !important;
 }
 
 /* Responsive */
@@ -701,7 +700,6 @@ section.local-landing-faq {
 }
 
 @media (max-width: 767px) {
-    .local-landing-section { padding-top: 48pxpx; padding-bottom: 48px; }
     .local-landing-hero-grid { grid-template-columns: 1fr; padding-top: 140px; padding-bottom: 48px; }
     .local-landing-form-section .local-landing-form-grid { grid-template-columns: 1fr; gap: 32px; }
     .local-landing-locations .flexible-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -756,7 +754,7 @@ section.local-landing-click .flexible-checklist-column .flexible-checklist-box.w
     .landing-contact-heading { flex: auto; text-align: left; }
     .landing-contact-band a { width: 100%; }
      .local-landing-services-heading { flex-direction: column; align-items: flex-start; gap: 24px; }
-    section.local-landing-services .flexible-card-grid .flexible-card { grid-template-columns: 110px minmax(0, 1fr); gap: 20px; padding: 30px 0 !important;}
+    section.local-landing-services .flexible-card-grid .flexible-card { grid-template-columns: 110px minmax(0, 1fr); gap: 20px;}
     .local-landing-service-description { grid-column: 1 / -1; }
     .local-landing-service-focus li { font-size: 13px; }
     .heading-wrapper {
@@ -776,6 +774,10 @@ section.local-landing-click .flexible-checklist-column .flexible-checklist-box.w
 }
 section.local-landing-click {
     padding-bottom: 140px;
+}
+.local-landing-closing-actions {
+    gap: 15px;
+    margin-top: 22px;
 }
 }
 
