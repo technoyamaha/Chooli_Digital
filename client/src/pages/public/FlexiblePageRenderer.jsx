@@ -319,7 +319,7 @@ const HeroSection = ({ section, heroDefaults, previewMode }) => {
             </ul>
           )}
         </div>
-        {section.heroLayout === 'lead_form' && <LandingLeadForm section={section} previewMode={previewMode} strategy={isLocalLanding} />}
+        {section.heroLayout === 'lead_form' && <LandingLeadForm section={section} previewMode={previewMode} strategy={isLocalLanding} badge={isLocalLanding} />}
       </div>
     </section>
   );

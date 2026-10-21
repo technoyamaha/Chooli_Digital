@@ -2,7 +2,7 @@ import { useId, useState } from 'react';
 import contactService from '../../services/contactService';
 import styles from './LandingLeadForm.module.css';
 
-export default function LandingLeadForm({ section, previewMode = false, compact = false, strategy: strategyMode = false, closing = false }) {
+export default function LandingLeadForm({ section, previewMode = false, compact = false, strategy: strategyMode = false, closing = false, badge = false }) {
   const strategy = strategyMode || closing;
   const id = useId();
   const [pending, setPending] = useState(false);
@@ -55,7 +55,7 @@ export default function LandingLeadForm({ section, previewMode = false, compact 
   return (
     <form id={section.formAnchor || undefined} className={compact ? styles.compactForm : `${styles.form} ${strategy ? styles.strategyForm : ''} ${closing ? styles.closingForm : ''}`} onSubmit={submit} aria-label={compact ? 'Get started with local marketing' : undefined} aria-labelledby={compact ? undefined : `${id}-title`}>
       {!compact && <>
-        {closing && (
+        {(closing || badge) && (
           <div className={styles.leadBadgeWrapper}>
             <span className={styles.leadBadge}>{section.leadFormBadge || 'Free 30-Minute Strategy Call'}</span>
           </div>
