@@ -588,7 +588,6 @@ section.local-landing-faq {
     .landing-contact-band strong { font-size: 16px; }
     .landing-contact-band small { font-size: 13px; }
     .landing-contact-band svg { width: 32px; height: 32px; }
-    .landing-review-card blockquote { font-size: 18px; }
     .landing-review-author strong { font-size: 18px; }
     section.local-landing-contact-strip {
     padding-bottom: 100px;
@@ -752,7 +751,6 @@ section.local-landing-click .flexible-checklist-column .flexible-checklist-box.w
 }
     .landing-review-grid { grid-template-columns: 1fr; gap: 16px; }
     .landing-review-card { padding: 20px; border-radius: 18px; }
-    .landing-review-card blockquote { font-size: 16px; }
     .landing-review-author { flex-wrap: wrap; }
     .landing-review-author strong { font-size: 16px; }
     .landing-contact-band { flex-direction: column; align-items: flex-start; padding: 24px; }
