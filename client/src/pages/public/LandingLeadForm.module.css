@@ -336,17 +336,17 @@
     line-height: 20px;
 }
 .reviewCountText {
-    font-size: 14px;
+    font-size: 14px !important;
 }
 .score {
-    font-size: 22px;
+    font-size: 22px !important;
 }
 .stars {
-    font-size: 25px;
+    font-size: 25px !important;
 }
 .avatar {
-    width: 36px;
-    height: 36px;
+    width: 36px !important;
+    height: 36px !important;
 }
 }
 
