@@ -146,12 +146,7 @@
     box-shadow: none;
     height: auto;
 }
-.local-landing-why .flexible-card-grid .flexible-card:first-child, .local-landing-why .flexible-card-grid .flexible-card:last-child {
-    width: 605px;
-}
-.local-landing-why .flexible-card-grid .flexible-card:nth-child(2), .local-landing-why .flexible-card-grid .flexible-card:nth-child(3) {
-    width: calc(100% - 645px);
-}
+
 .local-landing-services .flexi-card-top-icon-title { display: none; }
 .local-landing-services .ds-grow__num {
     position: static;
@@ -165,11 +160,6 @@
 .local-landing-locations .flexible-card-grid {
     grid-template-columns: repeat(3,minmax(0,1fr));
     gap: 40px 24px;
-}
-.local-landing-why .flexible-card-grid {
-    gap: 30px 40px;
-    display: flex;
-    flex-wrap: wrap;
 }
 
 .local-landing-section :is(.flexible-card h3,.flexible-card .sub-h3) {
@@ -386,9 +376,6 @@ section.local-landing-reviews figure.flexible-testimonial-list-card blockquote {
 .local-landing-form-section .heading-wrapper { margin: 0; text-align: left; }
 .local-landing-reviews .flexible-testimonial-card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .local-landing-faq .faq-inner { max-width: 800px; margin: auto; }
-.local-landing-strategy .flexible-card-layout-agency_workflow {
-    gap: 40px;
-}
 .local-landing-strategy .flexible-card-layout-agency_workflow .flexible-card {
     padding: 20px 30px 30px;
     border-radius: 16px;
@@ -485,7 +472,7 @@ section.local-landing-contact-strip { padding-bottom: 120px; padding-top: 0; }
 .landing-contact-band a span { display: flex; flex-direction: column; min-width: 0; }
 .landing-contact-band small { font-size: 16px; line-height: 1.5; }
 .landing-contact-band strong { font-size: 20px; line-height: 1.4; overflow-wrap: anywhere; font-weight: 600;}
-section.local-landing-reviews { margin-top: 0; padding: 0; background: linear-gradient(to bottom, #f1f1f1 0 280px, #fff 280px 100%); }
+section.local-landing-reviews { margin-top: 0;}
 .landing-review-carousel { display: grid; grid-template-columns: 52px minmax(0, 1fr) 52px; align-items: center; gap: 32px; position: relative; }
 .landing-review-viewport { overflow: hidden; touch-action: pan-y; }
 .landing-review-slides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; animation: landing-review-enter .25s ease-out; }
@@ -770,10 +757,6 @@ section.local-landing-click .flexible-checklist-column .flexible-checklist-box.w
 .local-landing-services .local-landing-services-heading .heading-wrapper {
     margin-bottom: 0 !important;
 }
-section.local-landing-reviews {
-    background: linear-gradient(to bottom,#f1f1f1 0 240px,#fff 240px 100%);
-    padding: 0;
-}
 .local-landing-closing .heading-wrapper {
     margin-bottom: 20px !important;
 }
@@ -786,9 +769,7 @@ section.local-landing-click {
 }
 
 @media (max-width: 575px) {
-    .local-landing-why .flexible-card-grid .flexible-card:nth-child(2), .local-landing-why .flexible-card-grid .flexible-card:nth-child(3), .local-landing-why .flexible-card-grid .flexible-card:first-child, .local-landing-why .flexible-card-grid .flexible-card:last-child {
-    width: 100%;
-}
+
 section.local-landing-services .flexible-card-grid .flexible-card {
     grid-template-columns: 70px minmax(0,1fr);
 }
