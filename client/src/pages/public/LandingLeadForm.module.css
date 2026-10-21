@@ -97,7 +97,19 @@
     font-size: 16px;
     line-height: 20px;
 }
-
+.reviewCountText {
+    font-size: 14px;
+}
+.score {
+    font-size: 22px;
+}
+.stars {
+    font-size: 25px;
+}
+.avatar {
+    width: 36px;
+    height: 36px;
+}
 }
 
 @media (max-width: 480px) { .fields { grid-template-columns: 1fr; } }
@@ -178,15 +190,15 @@
     border-radius: 28px;
     box-shadow: 0 20px 90px rgba(0, 0, 0, .12);
 }
-.strategyForm h2 { font-size: clamp(22px, 1.6vw, 30px); line-height: 1.3; margin-bottom: 12px; }
+.strategyForm h2 { font-size:30px; line-height: 1.3; margin-bottom: 12px; }
 .strategyForm > p {
     padding-bottom: 20px;
     margin: 0 0 20px;
     border-bottom: 1px solid #eef0f3;
-    font-size: clamp(13px, .9vw, 16px);
+    font-size: 16px;
     line-height: 1.5;
 }
-.strategyFields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 18px; }
+.strategyFields { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 14px 18px; }
 .strategyFields > label { display: flex; flex-direction: column; gap: 8px; min-width: 0; margin: 0; }
 .fieldTitle { display: flex; align-items: baseline; gap: 3px; color: #314158; font-size: 13px; line-height: 1.4; }
 .required { color: #ff671b; }
@@ -201,14 +213,13 @@
 .strategyForm > p[role] { padding: 0; margin: 16px 0 0; border: 0; }
 @media (max-width: 1480px) {
     .strategyInput input { height: 38px; font-size: 11px; }
-    .strategyForm > p { font-size: 12px; padding-bottom: 16px; margin-bottom: 16px; }
-    .fieldTitle { font-size: 11px; }
+    .strategyForm > p { font-size: 14px; padding-bottom: 16px; margin-bottom: 16px; }
+    .fieldTitle { font-size: 12px; }
     .strategyFields { gap: 12px 14px; }
     .strategyForm button { margin-top: 16px; font-size: 14px; gap: 14px; }
     .strategyForm button span { width: 34px; height: 34px; }
 }
 @media (max-width: 480px) {
-    .strategyFields { grid-template-columns: 1fr; }
     .strategyForm button { padding-left: 18px; font-size: 14px; gap: 10px; }
 }
 
@@ -236,10 +247,9 @@
     margin: 0 0 10px;
     padding-bottom: 0;
     border-bottom: 0;
-    font-size: clamp(24px, 1.8vw, 32px);
+    font-size: 30px;
     line-height: 1.25;
-    font-weight: 700;
-    color: #0f1d38;
+    font-weight: 600;
 }
 
 .closingDescription {
@@ -258,8 +268,8 @@
     display: flex;
     align-items: center;
     gap: 16px;
-    margin-top: 20px;
-    padding: 14px 20px;
+    margin-top: 40px;
+    padding: 20px;
     border-radius: 16px;
     background: #fff5ed;
     border: 1px solid rgba(240, 112, 39, 0.15);
@@ -272,8 +282,8 @@
 }
 
 .avatar {
-    width: 36px;
-    height: 36px;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
     border: 2px solid #fff;
     object-fit: cover;
@@ -293,15 +303,15 @@
 }
 
 .stars {
-    color: #f59e0b;
-    font-size: 15px;
-    letter-spacing: 2px;
+    color: #ffb400;
+    font-size: 30px;
+    letter-spacing: 1px;
     line-height: 1;
 }
 
 .score {
-    font-size: 16px;
-    font-weight: 700;
+    font-size: 25px;
+    font-weight: 600;
     color: #0f1d38;
     line-height: 1;
 }
@@ -316,8 +326,8 @@
 .reviewCountText {
     display: flex;
     flex-direction: column;
-    font-size: 12px;
-    line-height: 1.35;
+    font-size: 16px;
+    line-height: 1.55;
     color: #59585d;
     font-weight: 500;
     text-align: left;
@@ -328,10 +338,20 @@
     color: #171717;
 }
 
+
+
 @media (max-width: 1199px) and (min-width: 901px), (max-width: 575px) {
     .closingForm .strategyFields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .closingForm .strategyFields > label { grid-column: span 1; }
 }
+
+@media (max-width: 1366px) {
+    .closingForm h2, .strategyForm h2 {
+    font-size: 24px;
+    line-height: 34px;
+}
+}
+
 
 @media (max-width: 575px) {
     .reviewRatingBox {
@@ -339,7 +359,8 @@
         align-items: center;
         text-align: center;
         gap: 10px;
-        padding: 14px 16px;
+        padding: 15px;
+        margin-top: 30px;
     }
     .ratingDivider {
         display: none;
@@ -347,6 +368,10 @@
     .reviewCountText {
         text-align: center;
     }
+        .closingForm h2, .strategyForm h2 {
+    font-size: 22px;
+    line-height: 32px;
+}
 }
 
 @media (max-width: 400px) {
