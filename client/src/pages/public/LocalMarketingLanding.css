@@ -457,7 +457,10 @@ section.local-landing-services .flexible-card-grid .flexible-card { display: gri
 .local-landing-service-focus { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; margin-top: 16px; font-size: 16px; line-height: 1.5; color: #171717; }
 .local-landing-service-focus ul { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
 .local-landing-service-focus li { padding: 3px 14px; border: 1px solid #f3d8c9; border-radius: 999px; font-size: 15px; line-height: 1.4; }
-
+.landing-review-card:hover {
+    border: 1px solid rgba(240, 112, 39, .45);
+    background: #fffbf9;
+}
 
 /* Contact details and review carousel for the campaign page. */
 section.local-landing-contact-strip { padding-bottom: 120px; padding-top: 0; }
@@ -480,8 +483,20 @@ section.local-landing-reviews { margin-top: 0;}
 .landing-review-author { display: flex; align-items: center; gap: 12px; margin: 0 0 10px; text-align: left; }
 .landing-review-avatar, .landing-review-author > img { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: #455f64; color: #fff; font-size: 18px; object-fit: cover; }
 .landing-review-author > div { min-width: 0; }
-.landing-review-author strong { display: block; color: #111; font-size: 20px; line-height: 1.4; }
-.landing-review-author small { display: block; color: #111; font-size: 13px; line-height: 1.4; }
+.landing-review-author strong {
+    display: block;
+    color: #000000;
+    font-size: 20px;
+    line-height: 1.4;
+    font-weight: 600;
+}
+.local-landing-strategy.local-landing-strategy .flexible-card-layout-agency_workflow .flexible-card {
+    gap: 0;
+}
+.local-landing-section.local-landing-strategy :is(.flexible-card h3,.flexible-card .sub-h3) {
+    margin: 15px 0;
+}
+.landing-review-author small { display: block; color: #59585d; font-size: 13px; line-height: 1.4; }
 .landing-review-google { margin-left: auto; flex: none; font: 700 32px Arial, sans-serif; background: conic-gradient(#4285f4 0deg 100deg, #34a853 100deg 200deg, #fbbc05 200deg 250deg, #ea4335 250deg 320deg, #4285f4 320deg); color: transparent; background-clip: text; }
 .landing-review-rating { color: #ffb400; font-size: 23px; line-height: 1.3; margin-bottom: 20px; }
 .landing-review-card blockquote { margin: 0; padding: 0; border: 0; color: #59585d; font-size: 20px; font-weight: 400; line-height: 1.6; text-align: left; }
@@ -609,9 +624,6 @@ section.local-landing-click .flexible-checklist-column .flexible-checklist-box.w
 }
 .local-landing-why .flexible-card-grid {
     gap: 20px;
-}
-.local-landing-why .flexible-card-grid .flexible-card:nth-child(2), .local-landing-why .flexible-card-grid .flexible-card:nth-child(3), .local-landing-why .flexible-card-grid .flexible-card:first-child, .local-landing-why .flexible-card-grid .flexible-card:last-child {
-    width: calc(50% - 10px);
 }
 .local-landing-section :is(.flexible-card h3,.flexible-card .sub-h3) {
     font-size: 22px;
