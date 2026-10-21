@@ -127,24 +127,24 @@
     border-right: 0 !important;
 }
 .local-landing-why .flexible-card-grid .flexible-card .flexi-card-top-icon-title {
-    margin-bottom: 30px;
+    margin-bottom: 25px;
 }
 .local-landing-why .flexible-card-grid .flexible-card .flexi-card-top-icon-title .flexible-card-image {
     border: 0;
     box-shadow: none;
     background: rgba(240, 112, 39, 0.1);
     border-radius: 12px;
-    width: 62px;
-    height: 62px;
+    width: 52px;
+    height: 52px;
 }
 .local-landing-why .flexible-card-grid .flexible-card .flexi-card-top-icon-title .flexible-card-image img {
     max-width: fit-content;
-    max-height: fit-content;
 }
 .local-landing-why .flexible-card-grid .flexible-card {
     border: 1px solid rgba(0, 0, 0, 0.12);
     box-shadow: none;
     height: auto;
+    padding: 25px;
 }
 
 .local-landing-services .flexi-card-top-icon-title { display: none; }
@@ -629,10 +629,6 @@ section.local-landing-click .flexible-checklist-column .flexible-checklist-box.w
     font-size: 22px;
     line-height: 30px;
 }
-.local-landing-why .flexible-card-grid .flexible-card .flexi-card-top-icon-title .flexible-card-image {
-    width: 52px;
-    height: 52px;
-}
 section.local-landing-services .flexible-card-grid .flexible-card p {
     font-size: 18px;
     line-height: 28px;
@@ -712,6 +708,9 @@ section.local-landing-faq {
 .local-landing-services .flexible-card {
     grid-template-columns: 1fr;
     gap: 20px;
+}
+.local-landing-why .flexible-card-grid .flexible-card .flexi-card-top-icon-title {
+    margin-bottom: 20px;
 }
     .local-landing-services .flexible-card .disc { grid-column: 1 / -1; }
     .local-landing-dark-cta .flexible-cta-banner, .local-landing-contact-strip .flexible-cta-banner { flex-direction: column; align-items: flex-start; gap: 20px; }
