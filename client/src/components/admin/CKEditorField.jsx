@@ -2,6 +2,39 @@ import { useEffect, useRef, useState } from 'react'
 
 const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5001/api'
 
+// All editor fields share one download, started only when a field mounts.
+let editorScriptPromise
+const loadEditorScript = () => {
+  if (window.DecoupledEditor) return Promise.resolve()
+  if (editorScriptPromise) return editorScriptPromise
+
+  editorScriptPromise = new Promise((resolve, reject) => {
+    const script = document.createElement('script')
+    script.src = 'https://cdn.ckeditor.com/ckeditor5/41.4.2/decoupled-document/ckeditor.js'
+    script.async = true
+    const timeout = setTimeout(() => fail(), 20000)
+    const cleanup = () => {
+      clearTimeout(timeout)
+      script.onload = null
+      script.onerror = null
+    }
+    const fail = () => {
+      cleanup()
+      script.remove()
+      editorScriptPromise = undefined
+      reject(new Error('CKEditor failed to load.'))
+    }
+    script.onload = () => {
+      if (!window.DecoupledEditor) return fail()
+      cleanup()
+      resolve()
+    }
+    script.onerror = fail
+    document.head.appendChild(script)
+  })
+  return editorScriptPromise
+}
+
 const COLORS = [
   { label: 'Black', value: '#000000' },
   { label: 'White', value: '#ffffff' },
@@ -71,14 +104,15 @@ const CKEditorField = ({ value, onChange, minHeight = 300 }) => {
   }, [mode])
 
   useEffect(() => {
-    let attempts = 0
-    const check = () => {
-      attempts++
-      if (window.DecoupledEditor) setReady(true)
-      else if (attempts < 100) setTimeout(check, 200)
-      else setError('CKEditor failed to load.')
+    let active = true
+    loadEditorScript().then(() => {
+      if (active) setReady(true)
+    }).catch(err => {
+      if (active) setError(err.message)
+    })
+    return () => {
+      active = false
     }
-    check()
   }, [])
 
   useEffect(() => {

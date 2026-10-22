@@ -320,7 +320,7 @@ const HeroSection = ({ section, heroDefaults, previewMode }) => {
           )}
         </div>
         {section.heroLayout === 'lead_form' && <LandingLeadForm section={section} previewMode={previewMode} strategy={isLocalLanding} badge={isLocalLanding} />}
-        <div className={isLocalLanding ? LandingLeadFormStyle.reviewRatingBox : 'd-none'} aria-label="Customer rating: 4.9 out of 5 based on 78 Google reviews from local businesses">
+        <div className={isLocalLanding ? LandingLeadFormStyle.reviewRatingBox : 'd-none'} aria-label="Customer rating: 5 out of 5 based on 17 Google reviews from local businesses">
         <div className={LandingLeadFormStyle.avatarGroup}>
           <img src="/images/avatars/review-avatar-1.jpg" alt="Local business client" className={LandingLeadFormStyle.avatar} width="36" height="36" />
           <img src="/images/avatars/review-avatar-2.jpg" alt="Local business client" className={LandingLeadFormStyle.avatar} width="36" height="36" />
@@ -329,11 +329,11 @@ const HeroSection = ({ section, heroDefaults, previewMode }) => {
         </div>
         <div className={LandingLeadFormStyle.starScoreGroup}>
           <div className={LandingLeadFormStyle.stars} aria-hidden="true">★★★★★</div>
-          <strong className={LandingLeadFormStyle.score}>4.9/5</strong>
+          <strong className={LandingLeadFormStyle.score}>5/5</strong>
         </div>
         <span className={LandingLeadFormStyle.ratingDivider} aria-hidden="true" />
         <div className={LandingLeadFormStyle.reviewCountText}>
-          <span>Based on 78 Google reviews</span>
+          <span>Based on 17 Google reviews</span>
           <span>from local businesses</span>
         </div>
       </div>
