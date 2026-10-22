@@ -560,7 +560,9 @@ section.local-landing-services .flexible-card-grid .flexible-card:last-child {
 .page-wraper:has(.local-landing-hero) .main-site-header .container {
     width: 100%;
 }
-
+.local-landing-hero .local-landing-hero-grid {
+    padding-top: 210px;
+}
 }
 
 @media (max-width: 1480px) {
