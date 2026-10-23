@@ -2,7 +2,7 @@ const nodemailer = require("nodemailer");
 
 const sendContactEmail = async (req, res, next) => {
   try {
-    const { name, email, message } = req.body || {};
+    const { name, email, message, phone, businessName } = req.body || {};
     const isLandingSubmission = req.body?.source === 'landing';
 
     if (typeof name !== 'string' || !name.trim()) {
@@ -19,7 +19,7 @@ const sendContactEmail = async (req, res, next) => {
       });
     }
 
-    if (typeof message !== 'string' || !message.trim()) {
+    if (!isLandingSubmission && (typeof message !== 'string' || !message.trim())) {
       return res.status(400).json({
         success: false,
         message: "Message is required",
@@ -45,6 +45,28 @@ const sendContactEmail = async (req, res, next) => {
       });
     }
 
+    const submissionHtml = isLandingSubmission
+      ? `<div style="font-family: Arial, sans-serif; line-height: 1.6;">
+          <h2>New Landing Page Lead</h2>
+          <p><strong>Name:</strong> ${escapeHtml(name.trim())}</p>
+          <p><strong>Phone:</strong> ${escapeHtml(phone || 'Not provided')}</p>
+          <p><strong>Email:</strong> ${escapeHtml(email.trim())}</p>
+          <p><strong>Business Name:</strong> ${escapeHtml(businessName || 'Not provided')}</p>
+        </div>`
+      : `<div style="font-family: Arial, sans-serif; line-height: 1.6;">
+          <h2>New Contact Form Submission</h2>
+          <p><strong>Name:</strong> ${escapeHtml(name)}</p>
+          <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+          <p><strong>Message:</strong></p>
+          <div style="padding: 12px; background: #f5f5f5; border-radius: 6px;">
+            ${escapeHtml(message).replace(/\n/g, "<br>")}
+          </div>
+        </div>`;
+
+    const submissionText = isLandingSubmission
+      ? `New Landing Page Lead\n\nName: ${name.trim()}\nPhone: ${phone || 'Not provided'}\nEmail: ${email.trim()}\nBusiness Name: ${businessName || 'Not provided'}`
+      : `New Contact Form Submission\n\nName: ${name}\nEmail: ${email}\n\nMessage:\n${message}`;
+
     // Try Resend API first (if configured)
 if (process.env.RESEND_API_KEY && process.env.RESEND_API_KEY !== 're_123456789_your_api_key_here') {
 
@@ -58,17 +80,7 @@ if (process.env.RESEND_API_KEY && process.env.RESEND_API_KEY !== 're_123456789_y
           to: [notificationEmail],
           replyTo: email,
           subject: `New Contact Form Message from ${name}`,
-          html: `
-            <div style="font-family: Arial, sans-serif; line-height: 1.6;">
-              <h2>New Contact Form Submission</h2>
-              <p><strong>Name:</strong> ${escapeHtml(name)}</p>
-              <p><strong>Email:</strong> ${escapeHtml(email)}</p>
-              <p><strong>Message:</strong></p>
-              <div style="padding: 12px; background: #f5f5f5; border-radius: 6px;">
-                ${escapeHtml(message).replace(/\n/g, "<br>")}
-              </div>
-            </div>
-          `,
+          html: submissionHtml,
         });
 
         if (error) {
@@ -108,26 +120,8 @@ if (process.env.RESEND_API_KEY && process.env.RESEND_API_KEY !== 're_123456789_y
         to: notificationEmail,
         replyTo: email,
         subject: `New Contact Form Message from ${name}`,
-        html: `
-          <div style="font-family: Arial, sans-serif; line-height: 1.6;">
-            <h2>New Contact Form Submission</h2>
-            <p><strong>Name:</strong> ${escapeHtml(name)}</p>
-            <p><strong>Email:</strong> ${escapeHtml(email)}</p>
-            <p><strong>Message:</strong></p>
-            <div style="padding: 12px; background: #f5f5f5; border-radius: 6px;">
-              ${escapeHtml(message).replace(/\n/g, "<br>")}
-            </div>
-          </div>
-        `,
-        text: `
-New Contact Form Submission
-
-Name: ${name}
-Email: ${email}
-
-Message:
-${message}
-        `,
+        html: submissionHtml,
+        text: submissionText,
       });
 
       if (!delivery.accepted?.length) {
