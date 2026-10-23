@@ -322,10 +322,10 @@ const HeroSection = ({ section, heroDefaults, previewMode }) => {
         {section.heroLayout === 'lead_form' && <LandingLeadForm section={section} previewMode={previewMode} strategy={isLocalLanding} badge={isLocalLanding} />}
         <div className={isLocalLanding ? LandingLeadFormStyle.reviewRatingBox : 'd-none'} aria-label="Customer rating: 5 out of 5 based on 17 Google reviews from local businesses">
         <div className={LandingLeadFormStyle.avatarGroup}>
-          <img src="/images/avatars/review-avatar-1.jpg" alt="Local business client" className={LandingLeadFormStyle.avatar} width="36" height="36" />
-          <img src="/images/avatars/review-avatar-2.jpg" alt="Local business client" className={LandingLeadFormStyle.avatar} width="36" height="36" />
-          <img src="/images/avatars/review-avatar-3.jpg" alt="Local business client" className={LandingLeadFormStyle.avatar} width="36" height="36" />
-          <img src="/images/avatars/review-avatar-4.jpg" alt="Local business client" className={LandingLeadFormStyle.avatar} width="36" height="36" />
+          <img src="/images/avatars/client-1.png" alt="Local business client" className={LandingLeadFormStyle.avatar} width="36" height="36" />
+          <img src="/images/avatars/client-2.png" alt="Local business client" className={LandingLeadFormStyle.avatar} width="36" height="36" />
+          <img src="/images/avatars/client-3.png" alt="Local business client" className={LandingLeadFormStyle.avatar} width="36" height="36" />
+          <img src="/images/avatars/client-4.png" alt="Local business client" className={LandingLeadFormStyle.avatar} width="36" height="36" />
         </div>
         <div className={LandingLeadFormStyle.starScoreGroup}>
           <div className={LandingLeadFormStyle.stars} aria-hidden="true">★★★★★</div>
