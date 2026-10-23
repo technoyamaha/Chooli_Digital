@@ -370,6 +370,9 @@ const PublicLayout = () => {
             navigationItems={navigationItems}
             contactPhone={contactInfo.phone}
             contactEmail={contactInfo.email}
+            whatsappTooltip={settings?.whatsappTooltip}
+            phoneTooltip={settings?.phoneTooltip}
+            emailTooltip={settings?.emailTooltip}
             socialLinks={socialLinks}
             stickyOnScroll={true}
           />}

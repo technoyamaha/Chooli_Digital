@@ -27,6 +27,7 @@ export const createFlexiblePageData = (overrides = {}) => ({
 export const createFlexibleSection = (type = 'text_media') => ({
   id: createSectionId(),
   type,
+  sectionId: '',
   customClass: '',
   containerClass: '',
   background: 'white',

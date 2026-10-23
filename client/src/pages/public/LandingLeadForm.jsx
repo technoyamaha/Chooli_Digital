@@ -3,10 +3,12 @@ import contactService from '../../services/contactService';
 import styles from './LandingLeadForm.module.css';
 
 export default function LandingLeadForm({ section, previewMode = false, compact = false, strategy: strategyMode = false, closing = false, badge = false }) {
+  const calendlyUrl = 'https://calendly.com/kie-choolidigitalmarketing/discovery?month=2026-10';
   const strategy = strategyMode || closing;
   const id = useId();
   const [pending, setPending] = useState(false);
   const [status, setStatus] = useState(null);
+  const [submitted, setSubmitted] = useState(false);
   const submit = async (event) => {
     event.preventDefault();
     if (previewMode || pending) return;
@@ -21,24 +23,34 @@ export default function LandingLeadForm({ section, previewMode = false, compact 
     try {
       const response = await contactService.submitContactForm({
         name: values.name.trim(), email: values.email.trim(),
-        message: [
-          compact || strategy ? 'Local marketing enquiry' : values.message.trim(), `Phone: ${values.phone || 'Not supplied'}`,
-          `Business: ${values.business || 'Not supplied'}`,
-          `Page: ${window.location.href}`,
-        ].join('\n'),
+        source: 'landing',
+        phone: values.phone?.trim() || '',
+        businessName: values.business?.trim() || '',
       });
       if (!response?.success) throw new Error('Your enquiry could not be sent. Please try again.');
-      setStatus({ text: 'Thank you! Your enquiry has been received. Our team will be in touch.' });
-      form.reset();
+      setSubmitted(true);
     } catch {
       setStatus({ error: true, text: 'Your enquiry could not be sent. Please try again or contact our team directly.' });
     } finally {
       setPending(false);
     }
   };
+  if (submitted) {
+    return (
+      <div className={compact ? styles.compactConfirmation : `${styles.form} ${strategy ? styles.strategyForm : ''} ${closing ? styles.closingForm : ''}`} role="status" aria-labelledby={`${id}-confirmation-title`}>
+        <h2 id={`${id}-confirmation-title`}>Thank you! Your enquiry has been received.</h2>
+        <p>Schedule a call with our team by selecting a date and time that works best for you.</p>
+        <div className={styles.calendlyFrame}>
+          <iframe title="Schedule a discovery call with Chooli Digital" src={calendlyUrl} loading="lazy" />
+        </div>
+        {/* <a className={styles.calendlyLink} href={calendlyUrl} target="_blank" rel="noreferrer">Open the booking page</a> */}
+      </div>
+    );
+  }
   const compactFields = [
     ['name', 'Name', 'text', 'name', 'M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M14 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0'],
     ['phone', 'Phone Number', 'tel', 'tel', 'M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z'],
+    ['business', 'Business Name', 'text', 'organization', 'M3 21V3h10v18M13 9h8v12M6 7h4M6 11h4M6 15h4M16 13h2M16 17h2M1 21h22'],
     ['email', 'Email', 'email', 'email', 'M3 5h18v14H3zM3 5l9 8 9-8'],
   ];
   const fields = [
