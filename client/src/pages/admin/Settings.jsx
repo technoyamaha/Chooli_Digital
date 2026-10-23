@@ -99,6 +99,9 @@ const Settings = () => {
     activeTheme: "default",
     contactPhone: "",
     contactEmail: "",
+    whatsappTooltip: "",
+    phoneTooltip: "",
+    emailTooltip: "",
     bannerImage: "",
     logoImage: "",
     footerLogo: "",
@@ -171,6 +174,9 @@ const Settings = () => {
           mobileInnerBanner: data.settings.mobileInnerBanner || "",
           contactPhone: data.settings.contactPhone || "",
           contactEmail: data.settings.contactEmail || "",
+          whatsappTooltip: data.settings.whatsappTooltip || "",
+          phoneTooltip: data.settings.phoneTooltip || "",
+          emailTooltip: data.settings.emailTooltip || "",
           headerScripts:
             Array.isArray(data.settings.headerScripts) &&
             data.settings.headerScripts.length > 0
@@ -350,6 +356,9 @@ const Settings = () => {
         mobileInnerBanner: formData.mobileInnerBanner,
         contactPhone: formData.contactPhone.trim(),
         contactEmail: formData.contactEmail.trim(),
+        whatsappTooltip: formData.whatsappTooltip.trim(),
+        phoneTooltip: formData.phoneTooltip.trim(),
+        emailTooltip: formData.emailTooltip.trim(),
         headerScripts: formData.headerScripts
           .map((script) => script.trim())
           .filter(Boolean),
@@ -645,6 +654,32 @@ const Settings = () => {
               value={formData.contactEmail}
               onChange={(e) => handleChange("contactEmail", e.target.value)}
               placeholder="support@choolidigitalmarketing.com"
+            />
+          </div>
+
+          <h3>Floating Contact Button Tooltips</h3>
+          <div className={styles.formGroup}>
+            <label>WhatsApp tooltip</label>
+            <Input
+              value={formData.whatsappTooltip}
+              onChange={(e) => handleChange("whatsappTooltip", e.target.value)}
+              placeholder="Chat with Chooli on WhatsApp"
+            />
+          </div>
+          <div className={styles.formGroup}>
+            <label>Phone tooltip</label>
+            <Input
+              value={formData.phoneTooltip}
+              onChange={(e) => handleChange("phoneTooltip", e.target.value)}
+              placeholder={`Call Chooli at ${formData.contactPhone || "812-987-7007"}`}
+            />
+          </div>
+          <div className={styles.formGroup}>
+            <label>Email tooltip</label>
+            <Input
+              value={formData.emailTooltip}
+              onChange={(e) => handleChange("emailTooltip", e.target.value)}
+              placeholder={`Email Chooli at ${formData.contactEmail || "support@choolidigitalmarketing.com"}`}
             />
           </div>
 

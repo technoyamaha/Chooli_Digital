@@ -45,6 +45,21 @@ module.exports = (sequelize) => {
         allowNull: true,
         field: "contact_email",
       },
+      whatsappTooltip: {
+        type: DataTypes.STRING(255),
+        allowNull: true,
+        field: "whatsapp_tooltip",
+      },
+      phoneTooltip: {
+        type: DataTypes.STRING(255),
+        allowNull: true,
+        field: "phone_tooltip",
+      },
+      emailTooltip: {
+        type: DataTypes.STRING(255),
+        allowNull: true,
+        field: "email_tooltip",
+      },
       bannerImage: {
         type: DataTypes.STRING,
         allowNull: true,

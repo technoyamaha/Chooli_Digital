@@ -31,6 +31,9 @@ const getSettings = async (req, res, next) => {
         mobileInnerBanner: settings.mobileInnerBanner,   
         contactPhone: settings.contactPhone,
         contactEmail: settings.contactEmail,
+        whatsappTooltip: settings.whatsappTooltip,
+        phoneTooltip: settings.phoneTooltip,
+        emailTooltip: settings.emailTooltip,
         headerScripts: settings.headerScripts
           ? JSON.parse(settings.headerScripts)
           : [],
@@ -56,6 +59,9 @@ const updateSettings = async (req, res, next) => {
       footerDescription,
       contactPhone,
       contactEmail,
+      whatsappTooltip,
+      phoneTooltip,
+      emailTooltip,
       contactDescription,
       bannerImage,
       logoImage,
@@ -89,6 +95,9 @@ const updateSettings = async (req, res, next) => {
       updateData.footerDescription = footerDescription;
     if (contactPhone !== undefined) updateData.contactPhone = contactPhone;
     if (contactEmail !== undefined) updateData.contactEmail = contactEmail;
+    if (whatsappTooltip !== undefined) updateData.whatsappTooltip = whatsappTooltip;
+    if (phoneTooltip !== undefined) updateData.phoneTooltip = phoneTooltip;
+    if (emailTooltip !== undefined) updateData.emailTooltip = emailTooltip;
     if (bannerImage !== undefined) updateData.bannerImage = bannerImage;
     if (logoImage !== undefined) updateData.logoImage = logoImage;
     if (footerLogo !== undefined) updateData.footerLogo = footerLogo;
@@ -128,6 +137,9 @@ const updateSettings = async (req, res, next) => {
         innerPagesBanner: settings.innerPagesBanner,
         mobileInnerBanner: settings.mobileInnerBanner,
         contactPhone: settings.contactPhone,
+        whatsappTooltip: settings.whatsappTooltip,
+        phoneTooltip: settings.phoneTooltip,
+        emailTooltip: settings.emailTooltip,
         headerScripts: settings.headerScripts
           ? JSON.parse(settings.headerScripts)
           : [],
