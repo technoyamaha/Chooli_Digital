@@ -534,10 +534,6 @@ const CardsSection = ({ section, landingFormUrl = '/contact' }) => {
       deliverables: card.deliverables?.length ? card.deliverables : defaults?.deliverables || [],
     };
   });
-  const cardsGridRef = useRef(null);
-  const cardsGridId = useId();
-  const [collapsedCardCount, setCollapsedCardCount] = useState(null);
-  const [showAllCards, setShowAllCards] = useState(false);
   const heading = isLandingServices ? (
     <div className="local-landing-services-heading">
       {renderSectionHeading(section, { className: 'heading-container-sm' })}
@@ -557,49 +553,6 @@ const CardsSection = ({ section, landingFormUrl = '/contact' }) => {
     serviceScopeCta.text,
     serviceScopeCta.buttonText,
   ].some(hasPlainText);
-
-  useEffect(() => {
-    if (isLandingServices) return;
-    let animationFrame;
-    const scheduleFrame = window.requestAnimationFrame || ((callback) => window.setTimeout(callback, 0));
-    const cancelFrame = window.cancelAnimationFrame || window.clearTimeout;
-
-    const measureRows = () => {
-      const cardElements = Array.from(cardsGridRef.current?.children || []).filter(
-        (element) => element.classList.contains('flexible-card'),
-      );
-      const rowOffsets = [];
-      let cardsInFirstTwoRows = cardElements.length;
-
-      cardElements.forEach((card, index) => {
-        if (!rowOffsets.some((offset) => Math.abs(offset - card.offsetTop) < 2)) {
-          rowOffsets.push(card.offsetTop);
-          if (rowOffsets.length === 3) cardsInFirstTwoRows = index;
-        }
-      });
-
-      setCollapsedCardCount(
-        rowOffsets.length > 2 ? cardsInFirstTwoRows : null,
-      );
-    };
-
-    const queueMeasurement = () => {
-      // Show every card briefly in the layout before measuring a resized grid.
-      setCollapsedCardCount(null);
-      cancelFrame(animationFrame);
-      animationFrame = scheduleFrame(measureRows);
-    };
-
-    queueMeasurement();
-    window.addEventListener('resize', queueMeasurement);
-
-    return () => {
-      window.removeEventListener('resize', queueMeasurement);
-      cancelFrame(animationFrame);
-    };
-  }, [cards.length, cardColumns, cardLayout, isLandingServices]);
-
-  const hasHiddenCards = !showAllCards && collapsedCardCount !== null;
   const cardTitlePosition = ['left', 'right'].includes(section.cardTitlePosition)
     ? section.cardTitlePosition
     : 'center';
@@ -617,8 +570,6 @@ const CardsSection = ({ section, landingFormUrl = '/contact' }) => {
       >
         {cards.length > 0 && (
           <div
-            id={cardsGridId}
-            ref={cardsGridRef}
             className={classNames(
               'why-choose-ppc-box-wrapper flexible-card-grid',
               `flexible-card-layout-${cardLayout}`,
@@ -631,7 +582,6 @@ const CardsSection = ({ section, landingFormUrl = '/contact' }) => {
             {cards.map((card, index) => (
               <Fragment key={card.id || index}>
                 <div
-                  hidden={hasHiddenCards && index >= collapsedCardCount}
                   className={classNames(
                     'why-choose-ppc-box white-box flexible-card',
                     sanitizeClassNames(card.customClass),
@@ -771,19 +721,7 @@ const CardsSection = ({ section, landingFormUrl = '/contact' }) => {
           </div>
 
         )}
-        {collapsedCardCount !== null && (
-          <div className={styles.cardsToggle}>
-            <button
-              type="button"
-              className={styles.cardsToggleButton}
-              onClick={() => setShowAllCards((current) => !current)}
-              aria-expanded={showAllCards}
-              aria-controls={cardsGridId}
-            >
-              {showAllCards ? 'View Less' : 'View All Services'}
-            </button>
-          </div>
-        )}
+
         {hasServiceScopeCta && (
           <div className="flexible-service-scope-cta">
             <span className="flexible-service-scope-cta-icon" aria-hidden="true">+</span>
