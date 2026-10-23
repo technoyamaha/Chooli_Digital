@@ -558,6 +558,7 @@ const FlexiblePageBuilder = () => {
     if (!source) return;
     const cloned = JSON.parse(JSON.stringify(source));
     cloned.id = createSectionId();
+    cloned.sectionId = '';
     if (Array.isArray(cloned.cards)) {
       cloned.cards = cloned.cards.map((c) => ({ ...c, id: createSectionId() }));
     }
@@ -667,6 +668,21 @@ const FlexiblePageBuilder = () => {
     if (!title || !slug) {
       setAlert({ type: 'error', message: 'Title and slug are required' });
       return;
+    }
+
+    const sectionIds = new Set();
+    for (const section of layoutData.sections) {
+      const sectionId = (section.sectionId || '').trim();
+      if (!sectionId) continue;
+      if (/[\s#]/.test(sectionId)) {
+        setAlert({ type: 'error', message: 'Section IDs must not contain spaces or #. Example: pricing' });
+        return;
+      }
+      if (sectionIds.has(sectionId)) {
+        setAlert({ type: 'error', message: `Section ID "${sectionId}" is used more than once. Give each section a unique ID.` });
+        return;
+      }
+      sectionIds.add(sectionId);
     }
 
     try {
@@ -1393,6 +1409,18 @@ const SectionEditor = ({
           </select>
           <small className={styles.hint}>
             For Text / Image sections, Left and Right place the title on that visual side.
+          </small>
+        </div>
+        <div className={styles.field}>
+          <label htmlFor={`section-anchor-${section.id}`}>Section ID (optional)</label>
+          <input
+            id={`section-anchor-${section.id}`}
+            value={section.sectionId || ''}
+            onChange={(event) => onUpdate({ sectionId: event.target.value })}
+            placeholder="e.g. pricing"
+          />
+          <small className={styles.hint}>
+            Use a unique ID without spaces or #. Link to this section with #pricing.
           </small>
         </div>
         <div className={styles.field}>

@@ -239,6 +239,7 @@ const SectionShell = ({ section, children, baseClass = '' }) => {
 
   return (
     <section
+      id={section.sectionId?.trim() || undefined}
       className={classNames(
         'bussiness-block define_float flexible-section',
         baseClass,
@@ -292,7 +293,7 @@ const HeroSection = ({ section, heroDefaults, previewMode }) => {
     : [];
 
   return (
-    <section className={classNames(styles.hero, sanitizeClassNames(section.customClass))}>
+    <section id={section.sectionId?.trim() || undefined} className={classNames(styles.hero, sanitizeClassNames(section.customClass))}>
       {bannerImage && (
         <div className={styles.heroBackground}>
           <img src={bannerImage} alt="" fetchpriority="high" />
