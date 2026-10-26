@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import PropTypes from 'prop-types'
-import api from '../../services/api'
+import HeaderNavigation from './HeaderNavigation'
 
 const Header = ({ 
   logo = '/images/site-logo.svg',
@@ -16,8 +16,6 @@ const Header = ({
 }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [isSticky, setIsSticky] = useState(false)
-  const [openDropdownIndex, setOpenDropdownIndex] = useState(null)
-  const [services, setServices] = useState([])
   const location = useLocation()
 
   // Get logo URL - handle uploaded images
@@ -44,34 +42,10 @@ const Header = ({
   // Close mobile menu when route changes
   useEffect(() => {
     setIsMobileMenuOpen(false)
-    setOpenDropdownIndex(null)
   }, [location])
-
-  // Fetch services for dropdown
-  useEffect(() => {
-    const fetchServices = async () => {
-      try {
-        const response = await api.get('/services')
-        setServices(response.data.services || [])
-      } catch (err) {
-        console.error('Error fetching services:', err)
-      }
-    }
-    fetchServices()
-  }, [])
 
   const toggleMobileMenu = () => {
     setIsMobileMenuOpen(prev => !prev)
-  }
-
-  const toggleServicesDropdown = (e, index) => {
-    e.preventDefault()
-    setOpenDropdownIndex(prev => prev === index ? null : index)
-  }
-
-  const isActiveRoute = (href) => {
-    if (href === '/') return location.pathname === '/'
-    return location.pathname === href
   }
 
   return (
@@ -80,22 +54,23 @@ const Header = ({
         <div className="header-inner-grid">
           {/* Logo */}
           <div className="main-logo">
-            <Link to="/">
-              <img src={getLogoUrl()} alt="logo" />
+            <Link to="/" aria-label="Home">
+              <img src={getLogoUrl()} alt="Site Logo" />
             </Link>
           </div>
 
           {/* Navigation and Contact */}
           <div className="header-nav-col">
             {/* Navigation */}
-            <nav className="navbar navbar-expand-lg custom-navbar">
+            <nav className="navbar navbar-expand-lg custom-navbar" aria-label="Main navigation">
               {/* Mobile Toggle */}
               <button
                 className="navbar-toggler text-white"
                 type="button"
                 onClick={toggleMobileMenu}
                 aria-expanded={isMobileMenuOpen}
-                aria-label="Toggle navigation"
+                aria-label="Toggle navigation menu"
+                aria-controls="navbarNav"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="12" viewBox="0 0 16 12" fill="none">
                   <path d="M1.3335 1H14.6668M1.3335 6H14.6668M1.3335 11H14.6668" stroke="#081335" strokeWidth="1.66667" strokeLinecap="round" strokeLinejoin="round"/>
@@ -104,48 +79,13 @@ const Header = ({
 
               {/* Navigation Menu */}
               <div className={`collapse navbar-collapse justify-content-center ${isMobileMenuOpen ? 'show' : ''}`} id="navbarNav">
-                <ul className="navbar-nav">
-                  {navigationItems.map((item, index) => {
-                    // If item has children — show as dropdown
-                    if (item.children && item.children.length > 0) {
-                      return (
-                        <li key={index} className={`nav-item dropdown ${openDropdownIndex === index ? 'open' : ''}`}>
-                          <a
-                            className="nav-link service-toggle"
-                            href="#"
-                            onClick={(e) => toggleServicesDropdown(e, index)}
-                            style={{ cursor: 'default', userSelect: 'none' }}
-                          >
-                            {item.label}
-                            <span className="menu-arrow"></span>
-                          </a>
-                          <ul className="submenu" style={{ display: openDropdownIndex === index ? 'block' : 'none' }}>
-                            {item.children.map((child, ci) => (
-                              <li key={ci} className={isActiveRoute(child.href) ? 'active' : ''}>
-                                <Link to={child.href}>{child.label}</Link>
-                              </li>
-                            ))}
-                          </ul>
-                        </li>
-                      )
-                    }
-
-                    // Regular menu item
-                    return (
-                      <li key={index} className={`nav-item ${isActiveRoute(item.href) ? 'active' : ''}`}>
-                        <Link to={item.href} className="nav-link">
-                          {item.label}
-                        </Link>
-                      </li>
-                    )
-                  })}
-                </ul>
+                <HeaderNavigation key={`${location.pathname}-${isMobileMenuOpen}`} items={navigationItems} />
               </div>
             </nav>
 
             {/* Contact Button */}
             <div className="contact-btn">
-              <a href={`tel:${contactPhone}`}>
+              <a href={`tel:${contactPhone}`} aria-label={`Call us at ${contactPhone}`}>
                 <span className="btn-icon">
                   <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path fillRule="evenodd" clipRule="evenodd" d="M2.14205 6.83317C3.13173 23.4749 15.8894 36.743 31.8911 37.7722C33.553 37.7553 34.8951 36.349 34.8951 34.6167V26.8317L26.1519 23.1945L23.5422 27.718C23.2554 28.2151 22.65 28.4003 22.1501 28.1439C17.4813 25.7492 13.7026 21.8194 11.4001 16.9638C11.1535 16.444 11.3316 15.8143 11.8096 15.5161L16.1591 12.802L12.6618 3.70902H5.17626C3.51056 3.70902 2.15834 5.10486 2.14205 6.83317ZM0 6.86476C0 3.89164 2.31749 1.48145 5.17626 1.48145H13.3869C13.8248 1.48145 14.2186 1.75872 14.3812 2.18158L18.4865 12.8554C18.6818 13.363 18.4939 13.9428 18.0432 14.2241L13.7767 16.8864C15.7382 20.5857 18.6675 23.6323 22.2246 25.6722L24.7845 21.235C25.0549 20.7663 25.6125 20.5709 26.1005 20.774L36.3638 25.0435C36.7704 25.2126 37.037 25.6222 37.037 26.0776V34.6167C37.037 37.5898 34.7195 40 31.8608 40C31.8391 40 31.8174 39.9993 31.7958 39.9979C14.6857 38.9165 1.04176 24.7268 0.00197208 6.93232C0.000657678 6.90982 0 6.88729 0 6.86476Z" fill="#F07027"/>

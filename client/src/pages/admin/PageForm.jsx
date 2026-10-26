@@ -22,6 +22,7 @@ const PageForm = () => {
     status: "draft",
     noindex: false,
     menuLocation: "none",
+    parentId: '',
     metaTitle: "",
     metaDescription: "",
     ogTitle: "",
@@ -37,6 +38,8 @@ const PageForm = () => {
   const [fetchLoading, setFetchLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+  const [parentPages, setParentPages] = useState([]);
+  const [parentOptionsError, setParentOptionsError] = useState('');
 
   // FAQ state
   const createFaqItem = () => ({
@@ -59,6 +62,17 @@ const PageForm = () => {
     }
   }, [id]);
 
+  useEffect(() => {
+    let cancelled = false;
+    setParentOptionsError('');
+    pageService.getParentPageOptions(id).then((data) => {
+      if (!cancelled) setParentPages(data.pages || []);
+    }).catch(() => {
+      if (!cancelled) setParentOptionsError('Parent pages could not be loaded. Please reload before changing the parent.');
+    });
+    return () => { cancelled = true; };
+  }, [id]);
+
   const fetchPage = async () => {
     try {
       setFetchLoading(true);
@@ -78,6 +92,7 @@ const PageForm = () => {
           status: page.status || "draft",
           noindex: Boolean(page.noindex),
           menuLocation: page.menuLocation || "none",
+          parentId: page.parentId || '',
           metaTitle: page.metaTitle || "",
           metaDescription: page.metaDescription || "",
           ogTitle: page.ogTitle || "",
@@ -178,6 +193,7 @@ const PageForm = () => {
         status: formData.status,
         noindex: formData.noindex,
         menuLocation: formData.menuLocation,
+        parentId: formData.parentId ? Number(formData.parentId) : null,
         metaTitle: formData.metaTitle.trim() || null,
         metaDescription: formData.metaDescription.trim() || null,
         ogTitle: formData.ogTitle.trim() || null,
@@ -392,6 +408,19 @@ const PageForm = () => {
               </small>
             </div>
             <div className={styles.publishActions}>
+              <div className={styles.formGroup}>
+                <label htmlFor="parentId">Parent Page</label>
+                <Select id="parentId" placeholder={null} value={formData.parentId}
+                  disabled={Boolean(parentOptionsError)}
+                  onChange={(event) => handleChange('parentId', event.target.value)}
+                  options={[
+                    { value: '', label: 'No Parent (Top-level Page)' },
+                    ...parentPages.map((page) => ({ value: page.id, label: `${page.title} (${page.slug})` })),
+                  ]}
+                />
+                {parentOptionsError && <p role="alert">{parentOptionsError}</p>}
+                <small className={styles.hint}>For header dropdowns, publish this page and its ancestors and set their Menu Location to Header Menu.</small>
+              </div>
               <Button type="submit" disabled={loading} fullWidth>
                 {loading
                   ? "Saving..."

@@ -756,7 +756,6 @@ const PageList = () => {
             >
               <option value="">No Parent</option>
               {pageOptions
-                .filter((page) => !page.parentId)
                 .map((page) => (
                   <option key={page.id} value={page.id}>
                     {page.title}

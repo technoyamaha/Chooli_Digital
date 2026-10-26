@@ -47,7 +47,7 @@ const pageService = {
   },
 
   getParentPageOptions: async (id) => {
-    const response = await api.get(`/pages/${id}/parent-options`);
+    const response = await api.get(id ? `/pages/${id}/parent-options` : '/pages/parent-options');
     return response.data;
   },
 };

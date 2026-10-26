@@ -13,6 +13,8 @@ import {
 } from '../../utils/flexiblePage';
 import styles from './FlexiblePageRenderer.module.css';
 import LandingLeadForm from './LandingLeadForm';
+import DynamicForm from '../../components/common/DynamicForm';
+import dynamicFormStyles from './DynamicFormSection.module.css';
 import LandingTestimonials from './LandingTestimonials';
 import { LOCAL_MARKETING_SERVICES } from '../../utils/localMarketingLandingPage';
 import './LocalMarketingLanding.css';
@@ -1532,7 +1534,11 @@ const FaqSection = ({ section }) => {
                   </div>
                   {openFaq === index && (
                     <div className="collapse show">
-                      <div className="card-body">{item.answer}</div>
+                      <div className="card-body">
+                        {/<\/?[a-z][^>]*>/i.test(item.answer)
+                          ? renderRichText(item.answer)
+                          : item.answer}
+                      </div>
                     </div>
                   )}
                 </div>
@@ -1944,6 +1950,21 @@ const ClosingLeadSection = ({ section, settings = {}, previewMode }) => {
 
 const renderSection = (section, childPages, heroDefaults, previewMode, landingFormUrl) => {
   switch (section.type) {
+    case 'dynamic_form':
+      return (
+        <SectionShell section={section} baseClass="flexible-dynamic-form">
+          <div className={classNames(dynamicFormStyles.layout, section.formPosition === 'left' && dynamicFormStyles.left)}>
+            <div className={dynamicFormStyles.content}>
+              {renderTitle(section.title)}
+              {renderRichText(section.subtitle)}
+              {renderRichText(section.body)}
+            </div>
+            <div className={dynamicFormStyles.form}>
+              <DynamicForm key={section.formId || 'unselected'} formId={section.formId} previewMode={previewMode} />
+            </div>
+          </div>
+        </SectionShell>
+      );
     case 'hero':
       return <HeroSection section={section} heroDefaults={heroDefaults} previewMode={previewMode} />;
     case 'lead_form':

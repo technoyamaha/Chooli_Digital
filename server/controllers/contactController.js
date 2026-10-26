@@ -1,4 +1,5 @@
-const nodemailer = require("nodemailer");
+const { createSmtpTransporter, getResendFrom } = require('../utils/emailTransport');
+const { saveLandingLead } = require('../utils/googleSheets');
 
 const sendContactEmail = async (req, res, next) => {
   try {
@@ -52,6 +53,7 @@ const sendContactEmail = async (req, res, next) => {
           <p><strong>Phone:</strong> ${escapeHtml(phone || 'Not provided')}</p>
           <p><strong>Email:</strong> ${escapeHtml(email.trim())}</p>
           <p><strong>Business Name:</strong> ${escapeHtml(businessName || 'Not provided')}</p>
+          <p><strong>Business Goals:</strong> ${escapeHtml(message || 'Not provided').replace(/\n/g, '<br>')}</p>
         </div>`
       : `<div style="font-family: Arial, sans-serif; line-height: 1.6;">
           <h2>New Contact Form Submission</h2>
@@ -64,7 +66,7 @@ const sendContactEmail = async (req, res, next) => {
         </div>`;
 
     const submissionText = isLandingSubmission
-      ? `New Landing Page Lead\n\nName: ${name.trim()}\nPhone: ${phone || 'Not provided'}\nEmail: ${email.trim()}\nBusiness Name: ${businessName || 'Not provided'}`
+      ? `New Landing Page Lead\n\nName: ${name.trim()}\nPhone: ${phone || 'Not provided'}\nEmail: ${email.trim()}\nBusiness Name: ${businessName || 'Not provided'}\nBusiness Goals: ${message || 'Not provided'}`
       : `New Contact Form Submission\n\nName: ${name}\nEmail: ${email}\n\nMessage:\n${message}`;
 
     // Try Resend API first (if configured)
@@ -99,8 +101,10 @@ if (process.env.RESEND_API_KEY && process.env.RESEND_API_KEY !== 're_123456789_y
         console.info('Thank-you email accepted by Resend:', confirmationData?.id);
 
         console.log("Email sent successfully via Resend! ID:", data.id);
+        const googleSheetsSaved = isLandingSubmission ? await saveLandingLead(req.body) : null;
         return res.status(200).json({
           success: true,
+          googleSheetsSaved,
           message: "Your message has been sent successfully. We'll get back to you soon!",
         });
       } catch (resendError) {
@@ -139,8 +143,10 @@ if (process.env.RESEND_API_KEY && process.env.RESEND_API_KEY !== 're_123456789_y
       });
     }
 
+    const googleSheetsSaved = isLandingSubmission ? await saveLandingLead(req.body) : null;
     res.status(200).json({
       success: true,
+      googleSheetsSaved,
       message: "Your message has been sent successfully. We'll get back to you soon!",
     });
   } catch (error) {
@@ -155,27 +161,6 @@ function escapeHtml(str = "") {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#039;");
-}
-
-function createSmtpTransporter() {
-  return nodemailer.createTransport({
-    host: process.env.EMAIL_HOST || "smtp.gmail.com",
-    port: Number(process.env.EMAIL_PORT) || 587,
-    secure: Number(process.env.EMAIL_PORT) === 465,
-    auth: {
-      user: process.env.EMAIL_USER,
-      pass: process.env.EMAIL_PASS,
-    },
-    connectionTimeout: 10000,
-  });
-}
-
-function getResendFrom() {
-  const fromAddress = process.env.RESEND_FROM_EMAIL || process.env.EMAIL_USER;
-  if (!fromAddress) {
-    throw new Error('Set RESEND_FROM_EMAIL to a sender address verified with Resend');
-  }
-  return `Chooli Digital <${fromAddress}>`;
 }
 
 async function sendThankYouEmail(email, name, transporter = createSmtpTransporter()) {

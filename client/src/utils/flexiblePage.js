@@ -32,6 +32,8 @@ export const createFlexibleSection = (type = 'text_media') => ({
   containerClass: '',
   background: 'white',
   headingPosition: 'top',
+  formId: '',
+  formPosition: 'right',
   title: '',
   subtitle: '',
   body: '',

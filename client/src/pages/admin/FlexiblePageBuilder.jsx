@@ -11,6 +11,7 @@ import FlexiblePageRenderer from '../public/FlexiblePageRenderer';
 import SectionPickerModal from '../../components/admin/SectionPickerModal';
 import PageLivePreviewModal from '../../components/admin/PageLivePreviewModal';
 import VisualCanvasEditor from '../../components/admin/VisualCanvasEditor';
+import DynamicFormSectionEditor from '../../components/admin/DynamicFormSectionEditor';
 import {
   createFlexibleCard,
   createFlexibleSubscriptionPlan,
@@ -51,6 +52,7 @@ const getSectionPreview = (section) => {
 const SECTION_TYPES = [
   { value: 'hero', label: 'Hero + CTAs' },
   { value: 'lead_form', label: 'Landing Page Enquiry Form' },
+  { value: 'dynamic_form', label: 'Dynamic Form' },
   { value: 'text_media', label: 'Text / Image' },
   { value: 'cards', label: 'Cards' },
   { value: 'comparison', label: 'Comparison' },
@@ -109,6 +111,11 @@ const CARD_ICON_BG_OPTIONS = [
 
 const createDefaultSection = (type) => {
   const section = createFlexibleSection(type);
+
+  if (type === 'dynamic_form') {
+    section.title = '<h2>Tell us how we can help</h2>';
+    section.body = '<p>Share a few details and our team will be in touch.</p>';
+  }
 
   if (type === 'hero') {
     section.title = '<h1>Ready to Scale Your Agency <span style="color: #ff671b; display: block;">Without Expanding Your Team?</span></h1>';
@@ -1089,7 +1096,7 @@ const FlexiblePageBuilder = () => {
                 ))}
               </select>
               <small className={styles.hint}>
-                Choose the page under which this flexible page should appear.
+                Choose its parent page. For header dropdowns, publish this page and its ancestors and set their Menu Location to Header Menu.
               </small>
             </div>
             <div className={styles.field}>
@@ -1502,6 +1509,7 @@ const SectionEditor = ({
       )}
 
       {section.type !== 'hero' && <CommonContentFields section={section} onUpdate={onUpdate} />}
+      {section.type === 'dynamic_form' && <DynamicFormSectionEditor section={section} onUpdate={onUpdate} />}
 
       {(section.type === 'lead_form' || (section.type === 'hero' && section.heroLayout === 'lead_form')) && (
         <>
@@ -2340,7 +2348,7 @@ const CommonContentFields = ({ section, onUpdate }) => (
         />
       </div>
     )}
-    {section.type === 'text_media' && (
+    {['text_media', 'dynamic_form'].includes(section.type) && (
       <div className={styles.field}>
         <label>Subtitle</label>
         <FlexibleHtmlEditor
@@ -3611,13 +3619,14 @@ const FaqEditor = ({
         </div>
         <div className={styles.field}>
           <label>Answer</label>
-          <textarea
+          <FlexibleHtmlEditor
             value={item.answer || ''}
-            onChange={(event) =>
+            onChange={(value) =>
               onUpdateItem(sectionIndex, 'faqs', itemIndex, {
-                answer: event.target.value,
+                answer: value,
               })
             }
+            minHeight={240}
           />
         </div>
       </div>

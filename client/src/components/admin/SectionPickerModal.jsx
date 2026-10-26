@@ -14,6 +14,14 @@ const SECTION_CATEGORIES = [
 
 const SECTION_TEMPLATES = [
   {
+    type: 'dynamic_form', label: 'Dynamic Form', icon: '📋', category: 'conversion',
+    badge: 'Reusable form', badgeColor: 'blue',
+    description: 'Add a saved form alongside editable headings and content.',
+    bestFor: 'Enquiries, applications, quote requests and lead generation',
+    features: ['Select a reusable form from Forms', 'Form on the left or right', 'Responsive layout', 'Configurable fields and email delivery'],
+    diagram: <div className={styles.diagramCta}><div className={styles.diagCtaTitle}>Let’s talk</div><div className={styles.diagCtaSub} /><div className={styles.diagCtaBtn}>Send enquiry →</div></div>,
+  },
+  {
     type: LOCAL_MARKETING_LANDING_TEMPLATE,
     label: 'Full Landing Page — Local Marketing',
     icon: '📄', category: 'pages', badge: '14 Sections', badgeColor: 'amber',

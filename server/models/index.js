@@ -22,6 +22,7 @@ const sequelize = new Sequelize(
 const User = require("./User")(sequelize);
 const Post = require("./Post")(sequelize);
 const Page = require("./Page")(sequelize);
+const DynamicForm = require('./DynamicForm')(sequelize);
 const Category = require("./Category")(sequelize);
 const Tag = require("./Tag")(sequelize);
 const Comment = require("./Comment")(sequelize);
@@ -258,6 +259,7 @@ module.exports = {
   User,
   Post,
   Page,
+  DynamicForm,
   Category,
   Tag,
   Comment,

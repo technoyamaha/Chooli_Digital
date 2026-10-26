@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import api from "../services/api";
+import { buildPageNavigation } from '../utils/headerMenu';
 import socialService from "../services/socialService";
 import Header from "../components/layout/Header";
 import Banner from "../components/layout/Banner";
@@ -169,17 +170,7 @@ const PublicLayout = () => {
   };
 
   // Transform data for Header component — fully dynamic from API
-  const headerParents = headerPages.filter((p) => !p.parentId);
-  const navigationItems = headerParents.map((page) => {
-    const children = headerPages.filter((p) => p.parentId === page.id);
-    return {
-      label: page.title,
-      href: `/${page.slug}`,
-      ...(children.length > 0 && {
-        children: children.map((c) => ({ label: c.title, href: `/${c.slug}` })),
-      }),
-    };
-  });
+  const navigationItems = buildPageNavigation(headerPages);
 
   // Transform data for Footer component — fully dynamic from API
   const footerNavigation = footerPages.map((page) => ({

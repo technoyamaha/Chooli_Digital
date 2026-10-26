@@ -72,6 +72,7 @@ app.use('/api/upload', uploadRoutes);
 app.use('/api/social-links', socialRoutes);
 app.use("/api/services-page", servicesPageRoutes);
 app.use("/api/contact", contactRoutes);
+app.use('/api/forms', require('./routes/dynamicFormRoutes'));
 app.use("/api/about-page", aboutPageRoutes);
 app.use("/api/services", servicePageRoutes);
 app.use("/api/contact-page", contactPageRoutes);

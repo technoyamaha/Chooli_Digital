@@ -1,0 +1,9 @@
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); align-items: start; }
+.content, .form { min-width: 0; overflow-wrap: anywhere; }
+.left .form { grid-column: 1; grid-row: 1; }
+.left .content { grid-column: 2; grid-row: 1; }
+.content > :first-child { margin-top: 0; }
+@media (max-width: 767px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .left .form, .left .content { grid-column: auto; grid-row: auto; }
+}
