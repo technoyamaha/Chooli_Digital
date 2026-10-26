@@ -50,6 +50,8 @@ export default function LandingLeadForm({ section, previewMode = false, compact 
         source: 'landing',
         phone: values.phone?.trim() || '',
         businessName: values.business?.trim() || '',
+        message: values.message?.trim() || '',
+        pageUrl: window.location.href,
       });
       if (!response?.success) throw new Error('Your enquiry could not be sent. Please try again.');
       setSubmittedData({ name, email });

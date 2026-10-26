@@ -2,6 +2,9 @@ import React, { useState, useRef, useEffect } from 'react';
 import { getImageUrl, stripHtml } from '../../utils/flexiblePage';
 import uploadService from '../../services/uploadService';
 import styles from './VisualCanvasEditor.module.css';
+import GrapesJSEditor from './GrapesJSEditor';
+import DynamicFormSectionEditor from './DynamicFormSectionEditor';
+import FlexiblePageRenderer from '../../pages/public/FlexiblePageRenderer';
 
 /**
  * Inline Editable Text element using contentEditable
@@ -128,6 +131,13 @@ const InteractiveSection = ({
   onDeleteItem,
 }) => {
   const isGray = section.background === 'gray';
+
+  if (section.type === 'dynamic_form') {
+    return <div>
+      <div style={{ padding: 24 }}><DynamicFormSectionEditor section={section} onUpdate={onUpdate} editContent /></div>
+      <FlexiblePageRenderer data={{ sections: [section] }} previewMode />
+    </div>;
+  }
 
   return (
     <div
@@ -394,14 +404,13 @@ const InteractiveSection = ({
                 </div>
 
                 <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem', paddingLeft: '1.5rem', color: '#64748b' }}>
-                  <InlineEditableText
-                    value={faq.answer || ''}
-                    onChange={(newA) => onUpdateItem(sectionIndex, 'faqs', fIndex, { answer: newA })}
-                    tagName="div"
-                    isHtml={false}
-                    placeholder="Enter answer explanation here..."
-                    style={{ fontSize: '0.95rem', lineHeight: 1.5, flex: 1 }}
-                  />
+                  <div style={{ flex: 1, minWidth: 0 }}>
+                    <GrapesJSEditor
+                      value={faq.answer || ''}
+                      onChange={(answer) => onUpdateItem(sectionIndex, 'faqs', fIndex, { answer })}
+                      minHeight={240}
+                    />
+                  </div>
                 </div>
               </div>
             ))}

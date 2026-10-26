@@ -1,0 +1,17 @@
+.form { padding: clamp(20px, 4vw, 36px); border: 1px solid #e2e8f0; border-radius: 16px; background: #fff; color: #172033; min-width: 0; }
+.fields { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: 18px; }
+.field { display: grid; gap: 7px; min-width: 0; }
+.field label, .choices legend { font-weight: 600; font-size: 15px; }
+.field input:not([type='radio']):not([type='checkbox']), .field textarea, .field select { box-sizing: border-box; width: 100%; max-width: 100%; border: 1px solid #cbd5e1; border-radius: 7px; padding: 11px 12px; font: inherit; color: inherit; background: #fff; }
+.field textarea { resize: vertical; }
+.field input:focus-visible, .field textarea:focus-visible, .field select:focus-visible { outline: 2px solid #f07027; outline-offset: 2px; }
+.field [aria-invalid='true'] { border-color: #b42318 !important; }
+.choices { border: 0; padding: 0; margin: 0; min-width: 0; }
+.choices legend { margin-bottom: 8px; }
+.choice { display: flex; align-items: flex-start; gap: 9px; margin: 9px 0; font-weight: 400 !important; overflow-wrap: anywhere; }
+.choice input { margin-top: 5px; flex-shrink: 0; }
+.form button { padding: 13px 20px; background: #f07027; color: #fff; font: inherit; font-weight: 600; border: 0; border-radius: 7px; cursor: pointer; }
+.form button:disabled { opacity: .65; cursor: default; }
+.error { color: #b42318; }
+.success { padding: 28px; border: 1px solid #bbdfc7; border-radius: 12px; background: #f0faf3; color: #14532d; white-space: pre-wrap; }
+.trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
