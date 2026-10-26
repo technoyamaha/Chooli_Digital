@@ -5024,6 +5024,9 @@ article.flexible-comparison-column.is-negative footer.flexible-comparison-column
 .strong-ppc-fifty-heading-nd-img .ppc-inner-grid {
     grid-template-columns: 1fr 1fr;
 }
+.flexible-card-grid.flexible-card-layout-agency_workflow .workflow-card-description p.disc {
+    display: block;
+}
 
 
 /*==================----------------Resposnive-start-here---------------------=====================*/

@@ -2,19 +2,42 @@ import { useId, useState } from 'react';
 import contactService from '../../services/contactService';
 import styles from './LandingLeadForm.module.css';
 
+const DEFAULT_CALENDLY_URL = 'https://calendly.com/kie-choolidigitalmarketing/discovery';
+
+function buildCalendlyUrl(baseUrl, { name, email }) {
+  try {
+    const url = new URL(baseUrl || DEFAULT_CALENDLY_URL);
+    if (name) url.searchParams.set('name', name);
+    if (email) url.searchParams.set('email', email);
+    return url.toString();
+  } catch {
+    const fallback = baseUrl || DEFAULT_CALENDLY_URL;
+    const params = new URLSearchParams();
+    if (name) params.set('name', name);
+    if (email) params.set('email', email);
+    const qs = params.toString();
+    return qs ? `${fallback}${fallback.includes('?') ? '&' : '?'}${qs}` : fallback;
+  }
+}
+
 export default function LandingLeadForm({ section, previewMode = false, compact = false, strategy: strategyMode = false, closing = false, badge = false }) {
-  const calendlyUrl = 'https://calendly.com/kie-choolidigitalmarketing/discovery?month=2026-10';
+  const baseCalendlyUrl = section?.calendlyUrl || DEFAULT_CALENDLY_URL;
   const strategy = strategyMode || closing;
   const id = useId();
   const [pending, setPending] = useState(false);
   const [status, setStatus] = useState(null);
   const [submitted, setSubmitted] = useState(false);
+  const [submittedData, setSubmittedData] = useState({ name: '', email: '' });
+
   const submit = async (event) => {
     event.preventDefault();
     if (previewMode || pending) return;
     const form = event.currentTarget;
     const values = Object.fromEntries(new FormData(form));
-    if (!values.name.trim() || (!compact && !strategy && !values.message.trim())) {
+    const name = values.name?.trim() || '';
+    const email = values.email?.trim() || '';
+
+    if (!name || (!compact && !strategy && !values.message?.trim())) {
       setStatus({ error: true, text: 'Please enter your name and business goals.' });
       return;
     }
@@ -22,12 +45,14 @@ export default function LandingLeadForm({ section, previewMode = false, compact 
     setStatus(null);
     try {
       const response = await contactService.submitContactForm({
-        name: values.name.trim(), email: values.email.trim(),
+        name,
+        email,
         source: 'landing',
         phone: values.phone?.trim() || '',
         businessName: values.business?.trim() || '',
       });
       if (!response?.success) throw new Error('Your enquiry could not be sent. Please try again.');
+      setSubmittedData({ name, email });
       setSubmitted(true);
     } catch {
       setStatus({ error: true, text: 'Your enquiry could not be sent. Please try again or contact our team directly.' });
@@ -35,15 +60,18 @@ export default function LandingLeadForm({ section, previewMode = false, compact 
       setPending(false);
     }
   };
+
+  const dynamicCalendlyUrl = buildCalendlyUrl(baseCalendlyUrl, submittedData);
+
   if (submitted) {
     return (
       <div className={compact ? styles.compactConfirmation : `${styles.form} ${strategy ? styles.strategyForm : ''} ${closing ? styles.closingForm : ''}`} role="status" aria-labelledby={`${id}-confirmation-title`}>
         <h2 id={`${id}-confirmation-title`}>Thank you! Your enquiry has been received.</h2>
         <p>Schedule a call with our team by selecting a date and time that works best for you.</p>
         <div className={styles.calendlyFrame}>
-          <iframe title="Schedule a discovery call with Chooli Digital" src={calendlyUrl} loading="lazy" />
+          <iframe title="Schedule a discovery call with Chooli Digital" src={dynamicCalendlyUrl} loading="lazy" />
         </div>
-        {/* <a className={styles.calendlyLink} href={calendlyUrl} target="_blank" rel="noreferrer">Open the booking page</a> */}
+        {/* <a className={styles.calendlyLink} href={dynamicCalendlyUrl} target="_blank" rel="noreferrer">Open the booking page</a> */}
       </div>
     );
   }
