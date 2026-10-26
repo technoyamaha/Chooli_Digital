@@ -5027,6 +5027,15 @@ article.flexible-comparison-column.is-negative footer.flexible-comparison-column
 .flexible-card-grid.flexible-card-layout-agency_workflow .workflow-card-description p.disc {
     display: block;
 }
+.about-business-form-section .sub-h2 {
+    margin-bottom: 20px;
+}
+.about-business-form-section .sub-h2 {
+    margin-bottom: 15px;
+}
+
+
+
 
 
 /*==================----------------Resposnive-start-here---------------------=====================*/

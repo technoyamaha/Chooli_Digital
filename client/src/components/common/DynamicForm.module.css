@@ -1,12 +1,12 @@
 .form { padding: clamp(20px, 4vw, 36px); border: 1px solid #e2e8f0; border-radius: 16px; background: #fff; color: #172033; min-width: 0; }
 .fields { border: 0; padding: 0; margin: 0; min-width: 0; }
-.form .fieldGrid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px; align-items: start; min-width: 0; }
+.form .fieldGrid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 15px; align-items: start; min-width: 0; }
 .intro { padding-bottom: 24px; margin-bottom: 26px; border-bottom: 1px solid #e2e8f0; }
-.form .title { margin: 0; color: #182337; font-size: clamp(24px, 2.6vw, 36px); line-height: 1.2; font-weight: 700; }
+.form .title { margin: 0; color: #000000e6; font-weight: 600; font-size: 30px; line-height: 1.3; margin-bottom: 12px; }
 .form .description { margin: 16px 0 0; color: #526078; font-size: 17px; line-height: 1.6; white-space: pre-line; }
 .field { display: grid; gap: 7px; min-width: 0; }
-.field label, .choices legend { font-weight: 600; font-size: 15px; }
-.field input:not([type='radio']):not([type='checkbox']), .field textarea, .field select { box-sizing: border-box; width: 100%; max-width: 100%; border: 1px solid #cbd5e1; border-radius: 7px; padding: 11px 12px; font: inherit; color: inherit; background: #fff; }
+.field label, .choices legend { font-weight: 500; font-size: 14px; color: #314158; margin-bottom: 2px; }
+.field input:not([type='radio']):not([type='checkbox']), .field textarea, .field select { box-sizing: border-box; width: 100%; max-width: 100%; border: 1px solid #cbd5e1; border-radius: 7px; padding: 11px 12px; font: inherit; color: inherit; background: #f8fafc; }
 .field textarea { resize: vertical; }
 .field input:focus-visible, .field textarea:focus-visible, .field select:focus-visible { outline: 2px solid #f07027; outline-offset: 2px; }
 .field [aria-invalid='true'] { border-color: #b42318 !important; }
@@ -19,6 +19,7 @@
 .error { color: #b42318; }
 .success { padding: 28px; border: 1px solid #bbdfc7; border-radius: 12px; background: #f0faf3; color: #14532d; white-space: pre-wrap; }
 .trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
 @media (max-width: 640px) {
   .form .fieldGrid { grid-template-columns: minmax(0, 1fr); }
   .field { grid-column: 1 / -1 !important; grid-row: auto !important; }
