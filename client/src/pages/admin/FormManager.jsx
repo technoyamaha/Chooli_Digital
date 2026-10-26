@@ -6,6 +6,7 @@ import Loading from '../../components/common/Loading';
 import DynamicForm from '../../components/common/DynamicForm';
 import formService from '../../services/formService';
 import { createSectionId } from '../../utils/flexiblePage';
+import { parseFormConfig, formForEditing } from '../../utils/formConfig';
 import styles from './FormManager.module.css';
 
 const types = ['text', 'email', 'phone', 'textarea', 'dropdown', 'radio', 'checkbox', 'file'];
@@ -40,7 +41,10 @@ function FormsList() {
   const [error, setError] = useState('');
   const [deleting, setDeleting] = useState(null);
   const navigate = useNavigate();
-  const load = () => formService.list().then((data) => setForms(data.forms))
+  const load = () => formService.list().then((data) => {
+    if (!Array.isArray(data.forms)) throw new Error('The server returned an invalid forms list.');
+    setForms(data.forms);
+  })
     .catch((err) => setError(err.message)).finally(() => setLoading(false));
   useEffect(() => { load(); }, []);
   const remove = async (form) => {
@@ -56,14 +60,17 @@ function FormsList() {
     <p>Create reusable forms, then add a Dynamic Form section to a flexible page.</p>
     {error && <Alert type="error" message={error} />}
     {loading ? <Loading /> : !forms.length ? <p>No forms yet.</p> : <div className={styles.list}>
-      {forms.map((form) => <article key={form.id} className={styles.card}>
+      {forms.map((form) => {
+        const config = parseFormConfig(form.config);
+        return <article key={form.id} className={styles.card}>
         <div><h2><Link to={`/admin/forms/edit/${form.id}`}>{form.name}</Link></h2>
-          <p>{form.active ? 'Active' : 'Inactive'} · {form.config.fields.length} fields</p></div>
+          <p>{form.active ? 'Active' : 'Inactive'} · {Array.isArray(config?.fields) ? `${config.fields.length} fields` : 'Configuration unavailable'}</p></div>
         <div className={styles.actions}>
           <Button variant="secondary" onClick={() => navigate(`/admin/forms/edit/${form.id}`)}>Edit</Button>
           <Button variant="danger" disabled={deleting === form.id} onClick={() => remove(form)}>Delete</Button>
         </div>
-      </article>)}
+      </article>;
+      })}
     </div>}
   </div>;
 }
@@ -84,7 +91,7 @@ function FormEditor() {
     setError('');
     (id ? formService.get(id) : formService.list()).then((data) => {
       if (cancelled) return;
-      setForm(id ? data.form : newForm());
+      setForm(id ? formForEditing(data.form) : newForm());
       setSenders(data.allowedSenders || []);
       setPages(data.pages || []);
     }).catch((err) => { if (!cancelled) setError(err.message); });
@@ -111,7 +118,7 @@ function FormEditor() {
     setSaving(true); setError(''); setSuccess('');
     try {
       const { form: saved } = id ? await formService.update(id, form) : await formService.create(form);
-      setForm(saved);
+      setForm(formForEditing(saved));
       setSuccess('Form saved.');
       if (!id) navigate(`/admin/forms/edit/${saved.id}`, { replace: true });
     } catch (err) { setError(err.message); }
