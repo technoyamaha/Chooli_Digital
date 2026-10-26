@@ -42,6 +42,21 @@
 .main-site-header #navbarNav .header-menu-panel .header-menu-row:hover { background: #243044; border-radius: 6px; }
 .main-site-header #navbarNav .header-menu-panel .active > .header-menu-row > a { color: #f07027; }
 
+
+
+@media (max-width: 1400px) and (min-width: 1200px) { 
+    .main-site-header #navbarNav .header-menu-label {
+    font-size: 18px;
+    line-height: 20px;
+    padding: 10px;
+}
+.main-site-header #navbarNav .header-menu-chevron {
+    background-size: 20px;
+    width: 20px;
+    height: 20px;
+}
+}
+
 @media (max-width: 1600px) {
   .main-site-header #navbarNav .header-menu-label {
     padding: 15px;
@@ -54,6 +69,9 @@
   .main-site-header #navbarNav .header-menu-label {
     font-size: 20px;
     line-height: 24px;
+    background-size: 22px;
+    width: 22px;
+    height: 22px;
 }
 
 }
@@ -62,8 +80,8 @@
 @media (max-width: 1199px) {
   .main-site-header #navbarNav .header-menu-label {
     padding: 10px;
-    font-size: 18px;
-    line-height: 20px;
+    font-size: 17px;
+    line-height: 21px;
 }
 
 }
