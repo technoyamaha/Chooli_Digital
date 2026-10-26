@@ -1,6 +1,6 @@
 .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 72px); align-items: start; }
 .content, .form { min-width: 0; overflow-wrap: anywhere;}
-.form {position: sticky; top: 10px;}
+.content {position: sticky; top: 10px;}
 .left .form { grid-column: 1; grid-row: 1; }
 .left .content { grid-column: 2; grid-row: 1; }
 .content > :first-child { margin-top: 0; }
@@ -10,7 +10,7 @@
     grid-template-columns: 1fr;
     gap: 25px;
 }
-.form {position: unset;}
+.content {position: unset;}
 }
 
 
