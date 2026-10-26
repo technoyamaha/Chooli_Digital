@@ -14,6 +14,7 @@ const fileTypes = ['.pdf', '.png', '.jpg', '.jpeg', '.txt'];
 const newField = (type = 'text', label = '') => ({
   id: `field_${createSectionId().replace(/[^a-zA-Z0-9_-]/g, '')}`, type, label, placeholder: '', required: false,
   minLength: 0, maxLength: type === 'textarea' ? 5000 : 250, validation: '',
+  width: 'full', startNewRow: false,
   options: ['Option 1', 'Option 2'], accept: fileTypes, maxFileSizeMB: 2,
 });
 function newForm() {
@@ -160,6 +161,13 @@ function FormEditor() {
               }}>{types.map((type) => <option key={type} value={type}>{type === 'checkbox' ? 'Checkbox group' : type}</option>)}</select></label>
               <label>Placeholder<input maxLength={250} value={item.placeholder} onChange={(e) => field(index, { placeholder: e.target.value })} /></label>
               <label className={styles.check}><input type="checkbox" checked={item.required} onChange={(e) => field(index, { required: e.target.checked })} />Required</label>
+              <label>Field width<select value={item.width || 'full'} onChange={(e) => field(index, { width: e.target.value })}>
+                <option value="full">Full width — 1 field per row</option>
+                <option value="half">Half width — 2 fields per row</option>
+                <option value="third">One third — 3 fields per row</option>
+                <option value="quarter">One quarter — 4 fields per row</option>
+              </select></label>
+              <label className={styles.check}><input type="checkbox" checked={item.startNewRow === true} onChange={(e) => field(index, { startNewRow: e.target.checked })} />Start a new row</label>
               {['dropdown', 'radio', 'checkbox'].includes(item.type) ? <label className={styles.wide}>Options — one per line<textarea required rows={4} value={(item.options || []).join('\n')} onChange={(e) => field(index, { options: e.target.value.split('\n') })} /></label>
                 : item.type === 'file' ? <>
                   <div><p>Allowed file types</p><div className={styles.actions}>{fileTypes.map((ext) => <label className={styles.check} key={ext}>
@@ -176,6 +184,7 @@ function FormEditor() {
             </div>
           </article>)}
           <p>Up to 40 fields, including up to 3 file fields. Files are emailed as attachments and are not stored on the website.</p>
+          <p>Mix widths to arrange each row. For two fields in the first row and one in the second, choose Half, Half, then Full width. Fields stack on mobile. Use Preview form to check the layout.</p>
         </section>
         <section className={styles.panel}>
           <h2>Email delivery</h2>

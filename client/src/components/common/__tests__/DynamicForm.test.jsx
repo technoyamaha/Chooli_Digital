@@ -26,6 +26,14 @@ function fill() {
   fireEvent.click(screen.getByLabelText('Ads'));
 }
 describe('DynamicForm', () => {
+  it('uses configured row widths in the form and preview', () => {
+    const fields = definition.fields.slice(0, 3).map((field, index) => ({ ...field, width: index < 2 ? 'half' : 'full' }));
+    render(<DynamicForm definition={{ ...definition, fields }} previewMode />);
+    expect(screen.getByLabelText(/Full name/).parentElement).toHaveStyle({ gridColumn: '1 / span 6', gridRow: '1' });
+    expect(screen.getByRole('textbox', { name: /^Email/ }).parentElement).toHaveStyle({ gridColumn: '7 / span 6', gridRow: '1' });
+    expect(screen.getByLabelText('Phone').parentElement).toHaveStyle({ gridColumn: '1 / span 12', gridRow: '2' });
+    expect(screen.getByRole('button', { name: 'Send enquiry' })).toBeDisabled();
+  });
   it('renders every field type with labels and native constraints', () => {
     render(<DynamicForm definition={definition} />);
     expect(screen.getByLabelText(/Full name/)).toHaveAttribute('maxlength', '100');

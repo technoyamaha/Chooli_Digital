@@ -37,9 +37,13 @@ function validateConfig(input) {
         || ['__proto__', 'constructor', 'prototype', 'website'].includes(id)) fail('Field IDs must be unique and valid.');
     ids.add(id);
     if (!TYPES.includes(field.type)) fail('Unsupported field type.');
+    const width = field.width ?? 'full';
+    if (!['full', 'half', 'third', 'quarter'].includes(width)) fail('Invalid field width.');
+    if (field.startNewRow !== undefined && typeof field.startNewRow !== 'boolean') fail('Invalid field row setting.');
     const result = {
       id, type: field.type, label: text(field.label, 'Field label', 150, true),
       placeholder: text(field.placeholder, 'Placeholder'), required: field.required === true,
+      width, startNewRow: field.startNewRow === true,
     };
     if (['dropdown', 'radio', 'checkbox'].includes(field.type)) {
       if (!Array.isArray(field.options) || !field.options.length || field.options.length > 50) fail('Choice fields need 1–50 options.');

@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import formService from '../../services/formService';
+import { layoutFormFields } from '../../utils/formLayout';
 import styles from './DynamicForm.module.css';
 
 const rules = {
@@ -87,7 +88,7 @@ export default function DynamicForm({ formId, definition, previewMode = false })
   return (
     <form className={styles.form} onSubmit={submit} aria-label={form.name}>
       <fieldset disabled={pending} className={styles.fields}>
-        {form.fields.map((field) => {
+        {layoutFormFields(form.fields).map(({ field, row, column, span }) => {
           const fieldId = `${id}-${field.id}`;
           const errorId = `${fieldId}-error`;
           const common = {
@@ -120,7 +121,7 @@ export default function DynamicForm({ formId, definition, previewMode = false })
             else control = <input {...common} type={field.type === 'phone' ? 'tel' : field.type} minLength={field.minLength} maxLength={field.maxLength} />;
             input = <><label htmlFor={fieldId}>{title}</label>{control}</>;
           }
-          return <div className={styles.field} key={field.id}>{input}
+          return <div className={styles.field} key={field.id} style={{ gridColumn: `${column} / span ${span}`, gridRow: row }}>{input}
             {errors[field.id] && <small id={errorId} className={styles.error}>{errors[field.id]}</small>}
           </div>;
         })}
