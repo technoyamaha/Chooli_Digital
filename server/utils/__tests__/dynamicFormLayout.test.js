@@ -23,3 +23,16 @@ test.each(['invalid', 6, {}, '__proto__'])('rejects invalid widths: %s', (width)
 test('rejects non-boolean row settings', () => {
   expect(() => validateConfig(config([field('name', { startNewRow: 'yes' })]))).toThrow('Invalid field row setting');
 });
+test('preserves form title and description when saving and publishing the form', () => {
+  const saved = validateConfig({ ...config([field('name')]), title: 'Tell Us About Your Business', description: 'Share your goals with us.' });
+  expect(publicForm({ id: 1, name: 'Admin label', config: saved })).toMatchObject({
+    name: 'Admin label', title: 'Tell Us About Your Business', description: 'Share your goals with us.',
+  });
+});
+test('older configurations keep empty optional headings', () => {
+  const saved = validateConfig(config([field('name')]));
+  expect(saved).toMatchObject({ title: '', description: '' });
+});
+test.each([{ title: 'x'.repeat(201) }, { description: 'x'.repeat(2001) }])('validates heading lengths', (heading) => {
+  expect(() => validateConfig({ ...config([field('name')]), ...heading })).toThrow();
+});

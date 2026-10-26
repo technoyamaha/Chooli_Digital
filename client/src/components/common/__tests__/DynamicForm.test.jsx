@@ -26,6 +26,27 @@ function fill() {
   fireEvent.click(screen.getByLabelText('Ads'));
 }
 describe('DynamicForm', () => {
+  it('loads the public form title, description and saved row widths', async () => {
+    formService.getPublic.mockResolvedValue({ form: {
+      ...definition, title: 'Tell Us About Your Business', description: 'Share your goals and our team will follow up.',
+      fields: definition.fields.slice(0, 3).map((field, index) => ({ ...field, width: index < 2 ? 'half' : 'full' })),
+    } });
+    render(<DynamicForm formId={4} />);
+    expect(await screen.findByRole('heading', { name: 'Tell Us About Your Business' })).toBeInTheDocument();
+    expect(screen.getByText('Share your goals and our team will follow up.')).toBeInTheDocument();
+    expect(screen.getByRole('form', { name: 'Tell Us About Your Business' })).toHaveAccessibleDescription('Share your goals and our team will follow up.');
+    const name = screen.getByLabelText(/Full name/).parentElement;
+    const email = screen.getByRole('textbox', { name: /^Email/ }).parentElement;
+    expect(name).toHaveStyle({ gridColumn: '1 / span 6', gridRow: '1' });
+    expect(email).toHaveStyle({ gridColumn: '7 / span 6', gridRow: '1' });
+    expect(name.parentElement.tagName).toBe('DIV');
+    expect(name.parentElement.parentElement.tagName).toBe('FIELDSET');
+  });
+  it('omits the intro heading when older forms have no title or description', () => {
+    render(<DynamicForm definition={definition} />);
+    expect(screen.queryByRole('heading')).toBeNull();
+    expect(screen.getByRole('form', { name: 'Enquiry' })).toBeInTheDocument();
+  });
   it('uses configured row widths in the form and preview', () => {
     const fields = definition.fields.slice(0, 3).map((field, index) => ({ ...field, width: index < 2 ? 'half' : 'full' }));
     render(<DynamicForm definition={{ ...definition, fields }} previewMode />);

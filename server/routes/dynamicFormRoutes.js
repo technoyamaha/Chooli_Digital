@@ -27,7 +27,10 @@ const upload = multer({
   storage: multer.memoryStorage(),
   limits: { fileSize: 2 * 1024 * 1024, files: 3, fields: 41, fieldSize: 20000, parts: 44 },
 });
-router.get('/public/:id', controller.loadPublic);
+router.get('/public/:id', (req, res, next) => {
+  res.set('Cache-Control', 'no-store');
+  next();
+}, controller.loadPublic);
 router.post('/public/:id/submit', rateLimit, controller.loadPublic, (req, res, next) => {
   const fields = req.dynamicForm.config.fields.filter((field) => field.type === 'file')
     .map((field) => ({ name: field.id, maxCount: 1 }));

@@ -23,6 +23,7 @@ function newForm() {
   return {
     name: 'New form', active: false,
     config: {
+      title: '', description: '',
       fields: [{ ...name, required: true }, { ...email, required: true }, newField('textarea', 'Message')],
       submitText: 'Send enquiry', successMessage: 'Thank you! Your enquiry has been received.',
       email: {
@@ -138,6 +139,8 @@ function FormEditor() {
           <div className={styles.grid}>
             <label>Form name<input required maxLength={150} value={form.name} onChange={(e) => update({ name: e.target.value })} /></label>
             <label className={styles.check}><input type="checkbox" checked={form.active} onChange={(e) => update({ active: e.target.checked })} />Active — accept submissions on published pages</label>
+            <label>Form title<input maxLength={200} value={form.config.title || ''} onChange={(e) => config({ title: e.target.value })} placeholder="Tell Us About Your Business" /></label>
+            <label>Form description<textarea rows={3} maxLength={2000} value={form.config.description || ''} onChange={(e) => config({ description: e.target.value })} placeholder="Share a few details and we will follow up with you." /></label>
             <label>Submit button text<input required maxLength={100} value={form.config.submitText} onChange={(e) => config({ submitText: e.target.value })} /></label>
             <label>Success message<textarea required maxLength={1000} value={form.config.successMessage} onChange={(e) => config({ successMessage: e.target.value })} /></label>
           </div>

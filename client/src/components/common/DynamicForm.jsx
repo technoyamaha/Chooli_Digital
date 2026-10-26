@@ -86,8 +86,14 @@ export default function DynamicForm({ formId, definition, previewMode = false })
   if (status && !status.error) return <div className={styles.success} role="status">{status.text}</div>;
 
   return (
-    <form className={styles.form} onSubmit={submit} aria-label={form.name}>
+    <form className={styles.form} onSubmit={submit} aria-label={form.title || form.name}
+      aria-describedby={form.description ? `${id}-description` : undefined}>
+      {(form.title || form.description) && <div className={styles.intro}>
+        {form.title && <h2 className={styles.title}>{form.title}</h2>}
+        {form.description && <p id={`${id}-description`} className={styles.description}>{form.description}</p>}
+      </div>}
       <fieldset disabled={pending} className={styles.fields}>
+        <div className={styles.fieldGrid}>
         {layoutFormFields(form.fields).map(({ field, row, column, span }) => {
           const fieldId = `${id}-${field.id}`;
           const errorId = `${fieldId}-error`;
@@ -130,6 +136,7 @@ export default function DynamicForm({ formId, definition, previewMode = false })
           <input id={`${id}-website`} name="website" tabIndex={-1} autoComplete="off" />
         </div>
         <button type="submit" disabled={previewMode || pending}>{pending ? 'Sending…' : form.submitText}</button>
+        </div>
       </fieldset>
       {previewMode && <small>Preview — submissions are disabled.</small>}
       {status?.error && <p className={styles.error} role="alert">{status.text}</p>}

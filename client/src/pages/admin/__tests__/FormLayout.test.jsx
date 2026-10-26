@@ -23,11 +23,15 @@ it('loads, edits, previews and saves individual field widths and row breaks', as
   const widths = await screen.findAllByLabelText('Field width');
   expect(widths.map((input) => input.value)).toEqual(['half', 'half', 'full']);
   expect(screen.getAllByLabelText('Start a new row')[2]).toBeChecked();
+  fireEvent.change(screen.getByLabelText('Form title'), { target: { value: 'Tell Us About Your Business' } });
+  fireEvent.change(screen.getByLabelText('Form description'), { target: { value: 'Share your goals with us.' } });
   fireEvent.change(widths[2], { target: { value: 'half' } });
   fireEvent.click(screen.getByRole('button', { name: 'Preview form' }));
+  expect(screen.getByRole('heading', { name: 'Tell Us About Your Business' })).toBeInTheDocument();
+  expect(screen.getByText('Share your goals with us.', { selector: 'p' })).toBeInTheDocument();
   expect(screen.getByLabelText('Message').parentElement).toHaveStyle({ gridRow: '2', gridColumn: '1 / span 6' });
   fireEvent.click(screen.getByRole('button', { name: 'Save form' }));
   await waitFor(() => expect(formService.update).toHaveBeenCalledWith('1', expect.objectContaining({
-    config: expect.objectContaining({ fields: expect.arrayContaining([expect.objectContaining({ id: 'message', width: 'half', startNewRow: true })]) }),
+    config: expect.objectContaining({ title: 'Tell Us About Your Business', description: 'Share your goals with us.', fields: expect.arrayContaining([expect.objectContaining({ id: 'message', width: 'half', startNewRow: true })]) }),
   })));
 });

@@ -79,6 +79,8 @@ function validateConfig(input) {
   if (emailFieldId && !fields.some((field) => field.id === emailFieldId && field.type === 'email')) fail('Select a valid email field.');
   if (email.autoresponder && !emailFieldId) fail('Select an email field for the autoresponder.');
   return {
+    title: text(input.title, 'Form title', 200),
+    description: text(input.description, 'Form description', 2000),
     fields, submitText: text(input.submitText, 'Submit button', 100, true),
     successMessage: text(input.successMessage, 'Success message', 1000, true),
     email: {
@@ -147,7 +149,11 @@ function validateSubmission(config, body = {}, files = []) {
   return { errors, values, attachments };
 }
 function publicForm(form) {
-  return { id: form.id, name: form.name, fields: form.config.fields, submitText: form.config.submitText };
+  return {
+    id: form.id, name: form.name,
+    title: form.config.title || '', description: form.config.description || '',
+    fields: form.config.fields, submitText: form.config.submitText,
+  };
 }
 function pageUsesForm(content, formId) {
   try {
