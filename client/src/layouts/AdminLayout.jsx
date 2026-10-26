@@ -79,7 +79,7 @@ const AdminLayout = () => {
     { path: "/admin/pages", label: "Pages", icon: "📄" },
     { path: '/admin/forms', label: 'Forms', icon: '📋' },
     { path: "/admin/comments", label: "Comments", icon: "💬" },
-    { path: "/admin/media", label: "Media", icon: "🖼️" },
+    // { path: "/admin/media", label: "Media", icon: "🖼️" },
   ];
 
   // Add Admin-only menu items
