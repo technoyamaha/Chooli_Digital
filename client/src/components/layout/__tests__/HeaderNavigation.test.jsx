@@ -41,10 +41,10 @@ describe('Nested header navigation', () => {
     fireEvent.pointerDown(document.body);
     expect(screen.getByRole('button', { name: 'Services' })).toHaveAttribute('aria-expanded', 'false');
   });
-  it('keeps linked parent navigation separate from its expand button', () => {
+  it('opens a parent submenu without rendering a navigation link', () => {
     mount([{ ...items[0], href: '/services' }]);
-    expect(screen.getByRole('link', { name: 'Services' })).toHaveAttribute('href', '/services');
-    fireEvent.click(screen.getByRole('button', { name: 'Expand Services submenu' }));
+    expect(screen.queryByRole('link', { name: 'Services' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Services' }));
     expect(screen.getByRole('link', { name: 'SEO' })).toBeVisible();
   });
   it('renders HTTP links as normal anchors', () => {

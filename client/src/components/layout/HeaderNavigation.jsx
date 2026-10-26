@@ -36,16 +36,12 @@ function MenuItem({ item, level, pathname, closeSignal }) {
       }
     }}>
     <div className="header-menu-row">
-      {item.href ? external(item.href)
-        ? <a href={item.href} className={level === 0 ? 'nav-link' : undefined} aria-current={active ? 'page' : undefined}>{item.label}</a>
-        : <Link to={item.href} className={level === 0 ? 'nav-link' : undefined} aria-current={active ? 'page' : undefined}>{item.label}</Link>
-        : children.length ? <button ref={toggle} type="button" className="header-menu-label" aria-expanded={open} aria-controls={id} onClick={toggleBranch}>
+      {children.length ? <button ref={toggle} type="button" className="header-menu-label" aria-expanded={open} aria-controls={id} onClick={toggleBranch}>
           {item.label}<span aria-hidden="true" className="header-menu-chevron">{level ? '›' : '⌄'}</span>
-        </button> : <span className="header-menu-label">{item.label}</span>}
-      {item.href && children.length > 0 && <button ref={toggle} type="button" className="header-menu-toggle"
-        aria-label={`${open ? 'Collapse' : 'Expand'} ${item.label} submenu`} aria-expanded={open} aria-controls={id} onClick={toggleBranch}>
-        <span aria-hidden="true">{level ? '›' : '⌄'}</span>
-      </button>}
+        </button> : item.href ? external(item.href)
+          ? <a href={item.href} className={level === 0 ? 'nav-link' : undefined} aria-current={active ? 'page' : undefined}>{item.label}</a>
+          : <Link to={item.href} className={level === 0 ? 'nav-link' : undefined} aria-current={active ? 'page' : undefined}>{item.label}</Link>
+          : <span className="header-menu-label">{item.label}</span>}
     </div>
     {children.length > 0 && <ul ref={panel} id={id} className="header-menu-panel" hidden={!open}>
       {children.map((child, index) => <MenuItem key={child.id || index} item={child} level={level + 1} pathname={pathname} closeSignal={`${closeSignal}-${open}`} />)}

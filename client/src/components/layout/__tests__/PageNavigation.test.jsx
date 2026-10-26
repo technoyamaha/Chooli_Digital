@@ -16,11 +16,12 @@ it('builds nested links from actual page IDs and preserves their priority order'
   expect(tree[0].children.map((page) => page.id)).toEqual([20, 40]);
   expect(tree[0].children[0].children[0]).toMatchObject({ id: 30, href: '/google-ads' });
 });
-it('renders three page levels with linked parents and independent expand controls', () => {
+it('renders parent pages as dropdown buttons and leaf pages as links', () => {
   render(<MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><HeaderNavigation items={buildPageNavigation(pages)} /></MemoryRouter>);
-  expect(screen.getByRole('link', { name: 'Services' })).toHaveAttribute('href', '/services');
-  fireEvent.click(screen.getByRole('button', { name: 'Expand Services submenu' }));
-  fireEvent.click(screen.getByRole('button', { name: 'Expand PPC Management submenu' }));
+  expect(screen.queryByRole('link', { name: 'Services' })).toBeNull();
+  fireEvent.click(screen.getByRole('button', { name: 'Services' }));
+  expect(screen.queryByRole('link', { name: 'PPC Management' })).toBeNull();
+  fireEvent.click(screen.getByRole('button', { name: 'PPC Management' }));
   expect(screen.getByRole('link', { name: 'Google Ads Management' })).toHaveAttribute('href', '/google-ads');
 });
 it('hides branches whose ancestor is missing from the published header pages', () => {
