@@ -37,7 +37,7 @@ function MenuItem({ item, level, pathname, closeSignal }) {
     }}>
     <div className="header-menu-row">
       {children.length ? <button ref={toggle} type="button" className="header-menu-label" aria-expanded={open} aria-controls={id} onClick={toggleBranch}>
-          {item.label}<span aria-hidden="true" className="header-menu-chevron">{level ? '›' : '⌄'}</span>
+          {item.label}<span aria-hidden="true" className="header-menu-chevron"></span>
         </button> : item.href ? external(item.href)
           ? <a href={item.href} className={level === 0 ? 'nav-link' : undefined} aria-current={active ? 'page' : undefined}>{item.label}</a>
           : <Link to={item.href} className={level === 0 ? 'nav-link' : undefined} aria-current={active ? 'page' : undefined}>{item.label}</Link>
