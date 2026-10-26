@@ -1096,7 +1096,7 @@ const FlexiblePageBuilder = () => {
                 ))}
               </select>
               <small className={styles.hint}>
-                Choose the page under which this flexible page should appear.
+                Choose its parent page. For header dropdowns, publish this page and its ancestors and set their Menu Location to Header Menu.
               </small>
             </div>
             <div className={styles.field}>

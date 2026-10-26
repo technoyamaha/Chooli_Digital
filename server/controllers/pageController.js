@@ -3,6 +3,7 @@ const slugify = require("../utils/slugify");
 const { isRequired } = require("../utils/validators");
 const { Op } = require("sequelize");
 const { isFlexiblePageContent } = require("../utils/flexiblePage");
+const { descendantPageIds, assertPageParent } = require('../utils/pageHierarchy');
 
 const ALLOWED_TEMPLATES = ["normal", "service"];
 const ALLOWED_PAGE_TYPES = ["none", "parent", "child"];
@@ -277,6 +278,7 @@ const createPage = async (req, res, next) => {
         });
       }
       resolvedParentId = parentPage.id;
+      await assertPageParent(Page, resolvedParentId);
     }
 
     const maxPriority = (await Page.max("priority")) || 0;
@@ -491,33 +493,7 @@ const updatePage = async (req, res, next) => {
     //   });
     // }
 
-    if (finalparentId) {
-      if (parseInt(finalparentId) === parseInt(id)) {
-        return res.status(400).json({
-          error: "Validation Error",
-          message: "A page cannot be its own parent",
-        });
-      }
-
-      const parentPage = await Page.findByPk(finalparentId);
-
-      if (!parentPage) {
-        return res.status(400).json({
-          error: "Validation Error",
-          message: "Selected parent page does not exist",
-        });
-      }
-
-      // if (
-      //   parentPage.template !== "service" ||
-      //   parentPage.pageType !== "parent"
-      // ) {
-      //   return res.status(400).json({
-      //     error: "Validation Error",
-      //     message: "parentId must point to a parent service page",
-      //   });
-      // }
-    }
+    if (finalparentId) await assertPageParent(Page, finalparentId, id);
 
     const updateData = {};
     const fieldsToUpdate = [];
@@ -894,40 +870,27 @@ const getAvailableParentPages = async (req, res, next) => {
   try {
     const { id } = req.params;
 
-    const currentPage = await Page.findByPk(id, {
+    const currentPage = id ? await Page.findByPk(id, {
       attributes: ["id", "title", "slug", "parentId", "pageType", "template"],
-    });
+    }) : null;
 
-    if (!currentPage) {
+    if (id && !currentPage) {
       return res.status(404).json({
         error: "Not Found",
         message: "Page not found",
       });
     }
 
-    const excludedIds = [currentPage.id];
-
-    if (currentPage.parentId) {
-      excludedIds.push(currentPage.parentId);
-    }
-
-    const parentPages = await Page.findAll({
-      where: {
-        id: {
-          [Op.notIn]: excludedIds,
-        },
-        [Op.or]: [
-          { pageType: "none" },
-          { pageType: null },
-          { pageType: "parent" }, // keep this only if you also want old parent pages
-        ],
-      },
+    const allPages = await Page.findAll({
       attributes: ["id", "title", "slug", "pageType", "template", "parentId"],
       order: [["title", "ASC"]],
       raw: true,
     });
 
-    const currentParent = currentPage.parentId
+    const excludedIds = currentPage ? descendantPageIds(allPages, currentPage.id) : new Set();
+    const parentPages = allPages.filter((page) => !excludedIds.has(String(page.id)));
+
+    const currentParent = currentPage?.parentId
       ? await Page.findByPk(currentPage.parentId, {
         attributes: ["id", "title", "slug"],
         raw: true,
@@ -936,7 +899,7 @@ const getAvailableParentPages = async (req, res, next) => {
 
     return res.status(200).json({
       success: true,
-      currentParentId: currentPage.parentId || null,
+      currentParentId: currentPage?.parentId || null,
       currentParent,
       pages: parentPages,
     });

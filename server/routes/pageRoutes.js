@@ -33,6 +33,7 @@ router.put(
 
 
 router.get("/slug/:slug", getPageBySlug);
+router.get('/parent-options', verifyToken, checkRole(['Editor', 'Admin']), getAvailableParentPages);
 
 
 router.get(
