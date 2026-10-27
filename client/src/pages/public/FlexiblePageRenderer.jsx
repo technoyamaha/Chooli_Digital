@@ -550,6 +550,7 @@ const CardsSection = ({ section, landingFormUrl = '/contact' }) => {
   const showNumbers = Boolean(section.cardNumbering || cardLayout === 'service_grid');
   const cardCount = Math.min(cards.length, 3);
   const hasBottomContent = hasRichText(section.cardBottomContent);
+  const hasCardCta = hasPlainText(section.cardCtaButtonText);
   const serviceScopeCta = getServiceScopeCta(section);
   const hasServiceScopeCta = cardLayout === 'service_scope' && [
     serviceScopeCta.title,
@@ -560,7 +561,7 @@ const CardsSection = ({ section, landingFormUrl = '/contact' }) => {
     ? section.cardTitlePosition
     : 'center';
 
-  if (!heading && !cards.length && !hasBottomContent && !hasServiceScopeCta) return null;
+  if (!heading && !cards.length && !hasBottomContent && !hasServiceScopeCta && !hasCardCta) return null;
 
   return (
     <SectionShell
@@ -742,6 +743,14 @@ const CardsSection = ({ section, landingFormUrl = '/contact' }) => {
         )}
         {cardLayout !== 'service_scope' &&
           renderRichText(section.cardBottomContent, 'flexible-card-bottom-content')}
+        {hasCardCta && (
+          <div className={`main-btn-all more-news-btn ${styles.cardSectionCta}`}>
+            <a className="awesome-btn" href={section.cardCtaButtonUrl?.trim() || '/contact'}>
+              <span className="btn-text">{section.cardCtaButtonText}</span>
+              <span className="btn-icon" aria-hidden="true"><ArrowIcon /></span>
+            </a>
+          </div>
+        )}
       </SectionHeadingLayout>
     </SectionShell>
   );

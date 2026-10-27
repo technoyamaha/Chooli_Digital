@@ -77,6 +77,8 @@ export const createFlexibleSection = (type = 'text_media') => ({
   cardIconBg: 'orange',
   cardNumbering: false,
   cardBottomContent: '',
+  cardCtaButtonText: '',
+  cardCtaButtonUrl: '',
   serviceCtaTitle: '',
   serviceCtaText: '',
   serviceCtaButtonText: '',
