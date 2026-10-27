@@ -680,11 +680,11 @@ const CardsSection = ({ section, landingFormUrl = '/contact' }) => {
                       </div>
                     )}
 
-                  {cardLayout === 'agency_features' &&
+                  {['agency_features', 'agency_workflow'].includes(cardLayout) &&
                     (hasPlainText(card.footerLabel) || hasPlainText(card.linkUrl)) && (
                       card.linkUrl ? (
                         <a
-                          className="flexible-card-footer"
+                          className={classNames('flexible-card-footer', cardLayout === 'agency_workflow' && styles.workflowCardButton)}
                           href={card.linkUrl}
                           aria-label={stripHtml(card.footerLabel || card.title || 'View details')}
                         >

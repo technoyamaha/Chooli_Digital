@@ -1292,6 +1292,32 @@
     margin-bottom: 0;
 }
 
+.workflowCardButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 20px;
+    padding: 12px 18px;
+    border-radius: 8px;
+    background: #f07027;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.workflowCardButton:hover {
+    background: #d9560c;
+    color: #fff;
+}
+
+.workflowCardButton:focus-visible {
+    outline: 2px solid #151515;
+    outline-offset: 3px;
+}
+
 @media (max-width: 600px) {
     .subscriptionPlansBottomText { margin-top: 24px; }
 }
