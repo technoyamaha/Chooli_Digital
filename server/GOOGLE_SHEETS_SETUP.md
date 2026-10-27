@@ -6,10 +6,10 @@ emails succeed, through either Resend or SMTP. Requires Node.js 18 or newer.
 1. In Google Cloud, enable the Google Sheets API, create a service account, and
    generate a JSON key for it. See [Google's service-account setup guide](https://developers.google.com/identity/protocols/oauth2/service-account).
 2. Create a Google spreadsheet with a tab named `Leads`. Add these headers in row 1,
-   columns A–H, in this order:
+   columns A–G, in this order:
 
-   | Submitted At (UTC) | Name | Email | Phone | Business Name | Business Goals | Source | Page URL |
-   | --- | --- | --- | --- | --- | --- | --- | --- |
+   | Submitted At (UTC) | Name | Email | Phone | Business Name | Business Goals | Page URL |
+   | --- | --- | --- | --- | --- | --- | --- |
 
 3. Share the spreadsheet with the JSON key's `client_email` as an **Editor**.
 4. Add these settings to the existing `server/.env` on the deployed server (do not
@@ -41,27 +41,28 @@ The integration has not been connected until real credentials are configured.
 
 The backend accepts signed Calendly notifications at
 `POST https://YOUR_BACKEND_DOMAIN/api/calendly/webhook`. It appends bookings and
-cancellations to the same spreadsheet ID and `Leads` tab, with `calendly` in
-the Source column. The original enquiry and booking are separate rows; match
+cancellations to the same spreadsheet ID and `Leads` tab. The original enquiry and booking are separate rows; match
 them by email. No historical bookings are imported automatically.
 
-1. Keep columns A–H as above. Add these headers in columns I–U, in order:
+1. Keep columns A–G as above. Add these headers in columns H–L:
 
    | Column | Header |
    | --- | --- |
-   | I | Booking Status |
-   | J | Meeting Start (UTC) |
-   | K | Meeting End (UTC) |
-   | L | Invitee Timezone |
-   | M | Meeting Name |
-   | N | Event URI |
-   | O | Invitee URI |
-   | P | Calendly Questions and Answers (JSON) |
-   | Q | Cancellation Reason |
-   | R | Rescheduled |
-   | S | Old Invitee URI |
-   | T | New Invitee URI |
-   | U | Calendly Record Key |
+   | H | Booking Status |
+   | I | Meeting Start (UTC) |
+   | J | Meeting End (UTC) |
+   | K | Invitee Timezone |
+   | L | Meeting Name |
+
+   All timestamps use UTC text in `YYYY-MM-DD HH:mm:ss` format, for example
+   `2026-10-27 05:54:45`. Source, technical IDs, custom answers and cancellation
+   details are no longer written.
+
+   For an existing sheet with the original 21 columns, stop submissions during
+   migration and back up the tab. Delete columns N–U first, then column G (Source).
+   This preserves records and moves the remaining fields to their new positions.
+   Changing only the headers would misalign existing records. Existing timestamp
+   text must also be converted if you want the new format on historical records.
 
 2. Generate a private random signing key (for example `openssl rand -hex 32`),
    set `CALENDLY_WEBHOOK_SIGNING_KEY` in the deployed server's environment, and
@@ -95,14 +96,15 @@ them by email. No historical bookings are imported automatically.
    rows. Rescheduling produces a cancellation row and a new booking row.
 
 Calendly rows contain the invitee's name, email, reminder phone (if provided),
-meeting times, timezone, and custom answers. Business Name, Business Goals, and
+meeting times, timezone, and meeting name. Business Name, Business Goals, and
 Page URL stay empty on booking rows because Calendly does not supply those
-landing-form fields; the original enquiry row retains them. Phone answers to
-custom questions are retained in the questions JSON.
+landing-form fields; the original enquiry row retains them.
 
 Invalid signatures and timestamps older than three minutes are rejected. Failed
-Sheets writes return HTTP 503 so Calendly can retry. Column U prevents repeated
-deliveries from adding the same invitee/event notification again; keep it intact.
+Sheets writes return HTTP 503 so Calendly can retry. Identical booking rows are skipped on repeated
+deliveries by comparing the saved fields in columns A–L. No record key is stored.
+Distinct notifications whose saved fields are identical to the second are also
+treated as duplicates.
 The duplicate check is serialized within one server process, not across multiple
 backend replicas. Google Sheets does not provide an atomic unique constraint,
 so simultaneous deliveries to different replicas may still duplicate a row.

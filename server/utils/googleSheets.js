@@ -52,7 +52,13 @@ async function getAccessToken(clientEmail, privateKey) {
 const cell = (value) => typeof value === 'string' ? value.trim() : '';
 let bookingQueue = Promise.resolve();
 
-async function appendRow(values, recordKey) {
+function dateTime(value) {
+  if (!value) return '';
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? '' : date.toISOString().slice(0, 19).replace('T', ' ');
+}
+
+async function appendRow(values, deduplicate = false) {
   const spreadsheetId = process.env.GOOGLE_SHEETS_SPREADSHEET_ID?.trim();
   if (!spreadsheetId) return null;
 
@@ -66,14 +72,14 @@ async function appendRow(values, recordKey) {
     const sheetName = process.env.GOOGLE_SHEETS_TAB_NAME?.trim() || 'Leads';
     const tab = `'${sheetName.replace(/'/g, "''")}'`;
     const baseUrl = `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(spreadsheetId)}/values/`;
-    if (recordKey) {
-      // Persisted keys also prevent duplicates after a restart or a lost response.
-      const existing = await googleRequest(`${baseUrl}${encodeURIComponent(`${tab}!U2:U`)}`, {
+    if (deduplicate) {
+      // Compare the saved booking fields so retries need no technical ID column.
+      const existing = await googleRequest(`${baseUrl}${encodeURIComponent(`${tab}!A2:L`)}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
-      if (existing.values?.some((row) => row[0] === recordKey)) return true;
+      if (existing.values?.some((row) => values.every((value, index) => value === (row[index] || '')))) return true;
     }
-    const range = `${tab}!A:${recordKey ? 'U' : 'H'}`;
+    const range = `${tab}!A:${deduplicate ? 'L' : 'G'}`;
     const url = new URL(`${baseUrl}${encodeURIComponent(range)}:append`);
     // RAW keeps phone numbers and untrusted input as literal text, not formulas.
     url.searchParams.set('valueInputOption', 'RAW');
@@ -100,29 +106,25 @@ async function appendRow(values, recordKey) {
 // A Sheets outage must not turn a delivered email into a failed submission.
 async function saveLandingLead(lead) {
   return appendRow([
-    new Date().toISOString(), cell(lead.name), cell(lead.email),
+    dateTime(new Date()), cell(lead.name), cell(lead.email),
     cell(lead.phone), cell(lead.businessName), cell(lead.message),
-    'landing', cell(lead.pageUrl),
+    cell(lead.pageUrl),
   ]);
 }
 
 function saveCalendlyRecord(notification) {
   const invitee = notification.payload;
   const event = invitee.scheduled_event || {};
-  const recordKey = `${notification.event}:${invitee.uri}`;
   const values = [
-    cell(notification.created_at) || new Date().toISOString(),
+    dateTime(notification.created_at) || dateTime(new Date()),
     cell(invitee.name), cell(invitee.email), cell(invitee.text_reminder_number),
-    '', '', 'calendly', '',
+    '', '', '',
     notification.event === 'invitee.canceled' ? 'canceled' : 'booked',
-    cell(event.start_time), cell(event.end_time), cell(invitee.timezone),
-    cell(event.name), cell(invitee.event), cell(invitee.uri),
-    JSON.stringify(invitee.questions_and_answers || []),
-    cell(invitee.cancellation?.reason), invitee.rescheduled === true ? 'true' : 'false',
-    cell(invitee.old_invitee), cell(invitee.new_invitee), recordKey,
+    dateTime(event.start_time), dateTime(event.end_time), cell(invitee.timezone),
+    cell(event.name),
   ];
   // Serialize duplicate checks and appends within this server process.
-  const result = bookingQueue.then(() => appendRow(values, recordKey));
+  const result = bookingQueue.then(() => appendRow(values, true));
   bookingQueue = result.catch(() => {});
   return result;
 }
