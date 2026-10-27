@@ -1792,6 +1792,7 @@ section.content-inner-1 .icon-bx-wraper.style-6 .icon-footer .icon-tags a.read-m
     border-radius: 4px !important;
     color: #28a745 !important;
     border: 1px solid #28a745 !important;
+    margin-right: 5px;
 }
 
 .duplicateBtnCustm {
@@ -1799,7 +1800,7 @@ section.content-inner-1 .icon-bx-wraper.style-6 .icon-footer .icon-tags a.read-m
     border: none !important;
     color: #fff !important;
     cursor: pointer !important;
-    padding: 8px 12px !important;
+    padding: 11px 17px !important;
     border-radius: 4px !important;
     transition: background-color .2s !important;
 }
@@ -1820,6 +1821,7 @@ section.content-inner-1 .icon-bx-wraper.style-6 .icon-footer .icon-tags a.read-m
     border-radius: 4px !important;
     color: #dc2626 !important;
     border: 1px solid #dc2626 !important;
+    margin-left: 5px;
 }
 
 .DeleteBtnCustom:hover,
