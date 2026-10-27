@@ -1292,28 +1292,45 @@
     margin-bottom: 0;
 }
 
-.workflowCardButton {
-    display: inline-flex;
+.workflowCardLink {
+    grid-column: 1 / -1;
+    display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
     margin-top: 20px;
-    padding: 12px 18px;
-    border-radius: 8px;
-    background: #f07027;
-    color: #fff;
+    padding-top: 17px;
+    border-top: 1px solid #e8eaee;
+    color: #f07027;
     font-size: 14px;
     font-weight: 600;
     text-decoration: none;
     overflow-wrap: anywhere;
 }
 
-.workflowCardButton:hover {
-    background: #d9560c;
-    color: #fff;
+.workflowCardLink:hover {
+    color: #d9560c;
 }
 
-.workflowCardButton:focus-visible {
+.workflowCardLink :global(.flexible-card-footer-arrow) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    color: #45556c;
+    background: #f1f5f9;
+    border-radius: 50%;
+    transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.workflowCardLink:hover :global(.flexible-card-footer-arrow) {
+    transform: translate(2px, -2px);
+    background: #fff0e7;
+}
+
+.workflowCardLink:focus-visible {
     outline: 2px solid #151515;
     outline-offset: 3px;
 }
