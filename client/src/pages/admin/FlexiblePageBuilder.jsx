@@ -1741,6 +1741,31 @@ const SectionEditor = ({
             onDeleteItem={onDeleteItem}
             onUpdateItem={onUpdateItem}
           />
+          <div className={styles.itemCard}>
+            <h4>Below Cards CTA Button</h4>
+            <small className={styles.hint}>
+              Optional button at the end of this section, below the cards and bottom content. Leave the text blank to hide it.
+            </small>
+            <div className={styles.grid}>
+              <div className={styles.field}>
+                <label>Button Text</label>
+                <input
+                  value={section.cardCtaButtonText || ''}
+                  onChange={(event) => onUpdate({ cardCtaButtonText: event.target.value })}
+                  placeholder="Get Started"
+                />
+              </div>
+              <div className={styles.field}>
+                <label>Button Link</label>
+                <input
+                  value={section.cardCtaButtonUrl || ''}
+                  onChange={(event) => onUpdate({ cardCtaButtonUrl: event.target.value })}
+                  placeholder="/contact"
+                />
+                <small className={styles.hint}>Defaults to /contact if left blank.</small>
+              </div>
+            </div>
+          </div>
           <div className={styles.field}>
             <label>Bottom Content</label>
             <FlexibleHtmlEditor
