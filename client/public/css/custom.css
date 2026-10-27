@@ -1795,16 +1795,16 @@ section.content-inner-1 .icon-bx-wraper.style-6 .icon-footer .icon-tags a.read-m
 }
 
 .duplicateBtnCustm {
-    background: #2271b1;
-    border: none;
-    color: #fff;
-    cursor: pointer;
-    padding: 8px 12px;
-    border-radius: 4px;
-    transition: background-color .2s;
+    background: #2271b1 !important;
+    border: none !important;
+    color: #fff !important;
+    cursor: pointer !important;
+    padding: 8px 12px !important;
+    border-radius: 4px !important;
+    transition: background-color .2s !important;
 }
 .duplicateBtnCustm:hover {
-    background: #205681;
+    background: #205681 !important;
 }
 
 .editBtnCustom:hover {
