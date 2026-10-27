@@ -58,7 +58,7 @@ function FormsList() {
     finally { setDeleting(null); }
   };
   return <div className={styles.page}>
-    <div className={styles.toolbar}><h1>Forms</h1><Button onClick={() => navigate('/admin/forms/new')}>Create form</Button></div>
+    <div className={styles.toolbar}><h1>Forms</h1><Button className="duplicateBtnCustm" onClick={() => navigate('/admin/forms/new')}>Create form</Button></div>
     <p>Create reusable forms, then add a Dynamic Form section to a flexible page.</p>
     {error && <Alert type="error" message={error} />}
     {loading ? <Loading /> : !forms.length ? <p>No forms yet.</p> : <div className={styles.list}>
@@ -214,7 +214,7 @@ function FormEditor() {
           </div>
         </section>
         <div className={styles.actions}><Button type="submit" disabled={saving} className="editBtnCustom">{saving ? 'Saving…' : 'Save form'}</Button>
-        <Button variant="secondary" className="Duplicatebtn" onClick={() => setPreview(!preview)}>{preview ? 'Hide preview' : 'Preview form'}</Button></div>
+        <Button variant="secondary" className="duplicateBtnCustm" onClick={() => setPreview(!preview)}>{preview ? 'Hide preview' : 'Preview form'}</Button></div>
       </fieldset>
     </form>
     {preview && <section className={styles.preview}><h2>Form preview</h2><DynamicForm definition={{ id: form.id, name: form.name, ...form.config }} previewMode /></section>}
