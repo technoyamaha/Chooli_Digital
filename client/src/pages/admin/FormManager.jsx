@@ -213,7 +213,8 @@ function FormEditor() {
             </>}
           </div>
         </section>
-        <div className={styles.actions}><Button type="submit" disabled={saving}>{saving ? 'Saving…' : 'Save form'}</Button><Button variant="secondary" onClick={() => setPreview(!preview)}>{preview ? 'Hide preview' : 'Preview form'}</Button></div>
+        <div className={styles.actions}><Button type="submit" disabled={saving} className="editBtnCustom">{saving ? 'Saving…' : 'Save form'}</Button>
+        <Button variant="secondary" className="Duplicatebtn" onClick={() => setPreview(!preview)}>{preview ? 'Hide preview' : 'Preview form'}</Button></div>
       </fieldset>
     </form>
     {preview && <section className={styles.preview}><h2>Form preview</h2><DynamicForm definition={{ id: form.id, name: form.name, ...form.config }} previewMode /></section>}
