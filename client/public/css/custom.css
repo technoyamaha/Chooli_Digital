@@ -1794,6 +1794,19 @@ section.content-inner-1 .icon-bx-wraper.style-6 .icon-footer .icon-tags a.read-m
     border: 1px solid #28a745 !important;
 }
 
+.Duplicatebtn {
+    background: #2271b1;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 4px;
+    transition: background-color .2s;
+}
+.Duplicatebtn:hover {
+    background: #205681;
+}
+
 .editBtnCustom:hover {
     color: #fff !important;
     background: #28a745 !important;

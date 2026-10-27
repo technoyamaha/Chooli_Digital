@@ -68,8 +68,8 @@ function FormsList() {
         <div><h2><Link to={`/admin/forms/edit/${form.id}`}>{form.name}</Link></h2>
           <p>{form.active ? 'Active' : 'Inactive'} · {Array.isArray(config?.fields) ? `${config.fields.length} fields` : 'Configuration unavailable'}</p></div>
         <div className={styles.actions}>
-          <Button variant="secondary" onClick={() => navigate(`/admin/forms/edit/${form.id}`)}>Edit</Button>
-          <Button variant="danger" disabled={deleting === form.id} onClick={() => remove(form)}>Delete</Button>
+          <Button variant="secondary" className="editBtnCustom" onClick={() => navigate(`/admin/forms/edit/${form.id}`)}>Edit</Button>
+          <Button variant="danger" className="deleteBtnCustom" disabled={deleting === form.id} onClick={() => remove(form)}>Delete</Button>
         </div>
       </article>;
       })}
