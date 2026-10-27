@@ -664,6 +664,7 @@ const PageList = () => {
                           size="small"
                           disabled={duplicatingId !== null}
                           onClick={() => handleDuplicate(page)}
+                           className="Duplicatebtn"
                         >
                           {duplicatingId === page.id ? "Duplicating..." : "Duplicate"}
                         </Button>
