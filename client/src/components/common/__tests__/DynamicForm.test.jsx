@@ -78,6 +78,9 @@ describe('DynamicForm', () => {
     fill();
     fireEvent.submit(screen.getByRole('form'));
     expect(await screen.findByText('We will contact you soon.')).toBeInTheDocument();
+    expect(screen.getByRole('form', { name: 'Enquiry' })).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Send enquiry' })).toBeEnabled();
+    expect(screen.getByLabelText(/Full name/)).toHaveValue('Alice');
     const [id, data] = formService.submit.mock.calls[0];
     expect(id).toBe(4);
     expect(data.getAll('services')).toEqual(['SEO', 'Ads']);

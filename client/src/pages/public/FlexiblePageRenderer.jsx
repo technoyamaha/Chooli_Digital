@@ -254,13 +254,14 @@ const SectionShell = ({ section, children, baseClass = '' }) => {
   );
 };
 
-const HeroAction = ({ text, url, secondary = false, nativeAnchor = false }) => {
+const HeroAction = ({ text, url, secondary = false }) => {
   if (!hasPlainText(text) || !hasPlainText(url)) return null;
+  const href = url.trim();
   const className = classNames(styles.heroButton, secondary && styles.heroButtonSecondary);
   const content = <>{text}<span aria-hidden="true">→</span></>;
-  return /^(https?:)?\/\//i.test(url) || (nativeAnchor && url.startsWith('#'))
-    ? <a className={className} href={url}>{content}</a>
-    : <Link className={className} to={url}>{content}</Link>;
+  return /^(https?:)?\/\//i.test(href) || href.startsWith('#')
+    ? <a className={className} href={href}>{content}</a>
+    : <Link className={className} to={href}>{content}</Link>;
 };
 
 const HeroSection = ({ section, heroDefaults, previewMode }) => {
@@ -308,8 +309,8 @@ const HeroSection = ({ section, heroDefaults, previewMode }) => {
           {headline && <div className={styles.heroTitle} dangerouslySetInnerHTML={{ __html: headline }} />}
           {renderRichText(section.body, styles.heroDescription)}
           <div className={classNames(styles.heroActions, isLocalLanding && 'local-landing-hero-actions')}>
-            <HeroAction text={section.buttonText} url={section.buttonUrl} nativeAnchor={section.heroLayout === 'lead_form'} />
-            <HeroAction text={section.heroSecondaryButtonText} url={section.heroSecondaryButtonUrl} secondary nativeAnchor={section.heroLayout === 'lead_form'} />
+            <HeroAction text={section.buttonText} url={section.buttonUrl} />
+            <HeroAction text={section.heroSecondaryButtonText} url={section.heroSecondaryButtonUrl} secondary />
           </div>
           {trustPoints.length > 0 && (
             <ul className={classNames(styles.heroTrust, isLocalLanding && 'local-landing-hero-trust')}>

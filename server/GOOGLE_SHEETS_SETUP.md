@@ -6,10 +6,10 @@ emails succeed, through either Resend or SMTP. Requires Node.js 18 or newer.
 1. In Google Cloud, enable the Google Sheets API, create a service account, and
    generate a JSON key for it. See [Google's service-account setup guide](https://developers.google.com/identity/protocols/oauth2/service-account).
 2. Create a Google spreadsheet with a tab named `Leads`. Add these headers in row 1,
-   columns A–G, in this order:
+   columns A–F, in this order:
 
-   | Submitted At (UTC) | Name | Email | Phone | Business Name | Business Goals | Page URL |
-   | --- | --- | --- | --- | --- | --- | --- |
+   | Submitted At (UTC) | Name | Email | Phone | Business Name | Page URL |
+   | --- | --- | --- | --- | --- | --- |
 
 3. Share the spreadsheet with the JSON key's `client_email` as an **Editor**.
 4. Add these settings to the existing `server/.env` on the deployed server (do not
@@ -44,23 +44,23 @@ The backend accepts signed Calendly notifications at
 cancellations to the same spreadsheet ID and `Leads` tab. The original enquiry and booking are separate rows; match
 them by email. No historical bookings are imported automatically.
 
-1. Keep columns A–G as above. Add these headers in columns H–L:
+1. Keep columns A–F as above. Add these headers in columns G–K:
 
    | Column | Header |
    | --- | --- |
-   | H | Booking Status |
-   | I | Meeting Start (UTC) |
-   | J | Meeting End (UTC) |
-   | K | Invitee Timezone |
-   | L | Meeting Name |
+   | G | Booking Status |
+   | H | Meeting Start (UTC) |
+   | I | Meeting End (UTC) |
+   | J | Invitee Timezone |
+   | K | Meeting Name |
 
    All timestamps use UTC text in `YYYY-MM-DD HH:mm:ss` format, for example
    `2026-10-27 05:54:45`. Source, technical IDs, custom answers and cancellation
    details are no longer written.
 
-   For an existing sheet with the original 21 columns, stop submissions during
-   migration and back up the tab. Delete columns N–U first, then column G (Source).
-   This preserves records and moves the remaining fields to their new positions.
+   For an existing sheet, back up the tab and update the headers to match the
+   six lead columns and five booking columns above. Existing rows are not
+   rearranged automatically; migrate them before relying on the new layout.
    Changing only the headers would misalign existing records. Existing timestamp
    text must also be converted if you want the new format on historical records.
 
@@ -96,13 +96,13 @@ them by email. No historical bookings are imported automatically.
    rows. Rescheduling produces a cancellation row and a new booking row.
 
 Calendly rows contain the invitee's name, email, reminder phone (if provided),
-meeting times, timezone, and meeting name. Business Name, Business Goals, and
-Page URL stay empty on booking rows because Calendly does not supply those
+meeting times, timezone, and meeting name. Business Name and Page URL stay empty
+on booking rows because Calendly does not supply those
 landing-form fields; the original enquiry row retains them.
 
 Invalid signatures and timestamps older than three minutes are rejected. Failed
 Sheets writes return HTTP 503 so Calendly can retry. Identical booking rows are skipped on repeated
-deliveries by comparing the saved fields in columns A–L. No record key is stored.
+deliveries by comparing the saved fields in columns A–K. No record key is stored.
 Distinct notifications whose saved fields are identical to the second are also
 treated as duplicates.
 The duplicate check is serialized within one server process, not across multiple

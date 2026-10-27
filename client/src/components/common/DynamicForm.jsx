@@ -83,7 +83,6 @@ export default function DynamicForm({ formId, definition, previewMode = false })
   if (!formId && !definition) return previewMode ? <p>Select a form in the section settings.</p> : null;
   if (loadError) return <p role="status">{loadError}</p>;
   if (!form) return <p role="status">Loading form…</p>;
-  if (status && !status.error) return <div className={styles.success} role="status">{status.text}</div>;
 
   return (
     <form className={styles.form} onSubmit={submit} aria-label={form.title || form.name}
@@ -139,6 +138,7 @@ export default function DynamicForm({ formId, definition, previewMode = false })
         </div>
       </fieldset>
       {previewMode && <small>Preview — submissions are disabled.</small>}
+      {status && !status.error && <div className={styles.success} role="status">{status.text}</div>}
       {status?.error && <p className={styles.error} role="alert">{status.text}</p>}
     </form>
   );
