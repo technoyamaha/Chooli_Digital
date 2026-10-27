@@ -74,12 +74,12 @@ async function appendRow(values, deduplicate = false) {
     const baseUrl = `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(spreadsheetId)}/values/`;
     if (deduplicate) {
       // Compare the saved booking fields so retries need no technical ID column.
-      const existing = await googleRequest(`${baseUrl}${encodeURIComponent(`${tab}!A2:L`)}`, {
+      const existing = await googleRequest(`${baseUrl}${encodeURIComponent(`${tab}!A2:K`)}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       if (existing.values?.some((row) => values.every((value, index) => value === (row[index] || '')))) return true;
     }
-    const range = `${tab}!A:${deduplicate ? 'L' : 'G'}`;
+    const range = `${tab}!A:${deduplicate ? 'K' : 'F'}`;
     const url = new URL(`${baseUrl}${encodeURIComponent(range)}:append`);
     // RAW keeps phone numbers and untrusted input as literal text, not formulas.
     url.searchParams.set('valueInputOption', 'RAW');
@@ -107,8 +107,7 @@ async function appendRow(values, deduplicate = false) {
 async function saveLandingLead(lead) {
   return appendRow([
     dateTime(new Date()), cell(lead.name), cell(lead.email),
-    cell(lead.phone), cell(lead.businessName), cell(lead.message),
-    cell(lead.pageUrl),
+    cell(lead.phone), cell(lead.businessName), cell(lead.pageUrl),
   ]);
 }
 
@@ -118,7 +117,7 @@ function saveCalendlyRecord(notification) {
   const values = [
     dateTime(notification.created_at) || dateTime(new Date()),
     cell(invitee.name), cell(invitee.email), cell(invitee.text_reminder_number),
-    '', '', '',
+    '', '',
     notification.event === 'invitee.canceled' ? 'canceled' : 'booked',
     dateTime(event.start_time), dateTime(event.end_time), cell(invitee.timezone),
     cell(event.name),
