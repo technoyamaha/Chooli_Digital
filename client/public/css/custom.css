@@ -5035,6 +5035,87 @@ article.flexible-comparison-column.is-negative footer.flexible-comparison-column
 }
 
 
+/* Industries page - Progress table */
+.progress-against-work-col {
+    width: 100%;
+    max-width: 100%;
+    margin: 30px 0 0;
+    overflow-x: auto;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    -webkit-overflow-scrolling: touch;
+}
+
+.progress-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    margin: 0;
+    background-color: #ffffff;
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 1.65;
+    color: #334155;
+}
+
+/* Table header */
+.progress-table thead th,
+.progress-table tr:first-child th {
+    background-color: #172554;
+    color: #ffffff;
+    font-weight: 600;
+    text-align: left;
+    padding: 17px 22px;
+    border: 1px solid #263b70;
+    vertical-align: middle;
+}
+
+/* Column widths */
+.progress-table th:first-child,
+.progress-table td:first-child {
+    width: 25%;
+}
+
+.progress-table th:last-child,
+.progress-table td:last-child {
+    width: 75%;
+}
+
+/* Table cells */
+.progress-table td {
+    padding: 16px 22px;
+    border: 1px solid #e2e8f0;
+    text-align: left;
+    vertical-align: top;
+    transition: background-color 0.2s ease;
+}
+
+/* Alternating row colors */
+.progress-table tbody tr:nth-child(even) td {
+    background-color: #f8fafc;
+}
+
+.progress-table tbody tr:nth-child(odd) td {
+    background-color: #ffffff;
+}
+
+/* Industry names */
+.progress-table td:first-child {
+    color: #172554;
+    font-weight: 600;
+}
+
+/* Hover effect */
+.progress-table tbody tr:hover td {
+    background-color: #eff6ff;
+}
+.specialist-tabs-table-section.flexible-section .heading-wrapper {
+    margin-bottom: 0;
+}
+
+
 
 
 
@@ -6077,6 +6158,26 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
 .white-lable-support-agency-sec .flexible-card-grid.flexible-card-layout-agency_features {
     gap: 20px;
 }
+
+    .progress-against-work-col {
+        margin: 20px 0 0;
+        border-radius: 8px;
+    }
+
+    .progress-table {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .progress-table tr:first-child th {
+        padding: 14px 16px;
+    }
+
+    .progress-table td {
+        padding: 13px 16px;
+    }
+
+
 
 }
 
