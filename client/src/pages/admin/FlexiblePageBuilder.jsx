@@ -3505,7 +3505,7 @@ const RepeaterEditor = ({
                 />
               </div>
               <div className={styles.field}>
-                <label>Footer Label</label>
+                <label>Footer Label / Button Text</label>
                 <input
                   value={item.footerLabel || ''}
                   onChange={(event) =>

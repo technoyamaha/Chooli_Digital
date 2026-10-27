@@ -49,9 +49,16 @@ async function getAccessToken(clientEmail, privateKey) {
   return cachedToken.value;
 }
 
-// Returns null when disabled, true when saved, and false on a failed save.
-// A Sheets outage must not turn a delivered email into a failed submission.
-async function saveLandingLead(lead) {
+const cell = (value) => typeof value === 'string' ? value.trim() : '';
+let bookingQueue = Promise.resolve();
+
+function dateTime(value) {
+  if (!value) return '';
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? '' : date.toISOString().slice(0, 19).replace('T', ' ');
+}
+
+async function appendRow(values, deduplicate = false) {
   const spreadsheetId = process.env.GOOGLE_SHEETS_SPREADSHEET_ID?.trim();
   if (!spreadsheetId) return null;
 
@@ -63,12 +70,20 @@ async function saveLandingLead(lead) {
     }
     const token = await getAccessToken(clientEmail, privateKey);
     const sheetName = process.env.GOOGLE_SHEETS_TAB_NAME?.trim() || 'Leads';
-    const range = `'${sheetName.replace(/'/g, "''")}'!A:H`;
-    const url = new URL(`https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(spreadsheetId)}/values/${encodeURIComponent(range)}:append`);
+    const tab = `'${sheetName.replace(/'/g, "''")}'`;
+    const baseUrl = `https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(spreadsheetId)}/values/`;
+    if (deduplicate) {
+      // Compare the saved booking fields so retries need no technical ID column.
+      const existing = await googleRequest(`${baseUrl}${encodeURIComponent(`${tab}!A2:L`)}`, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (existing.values?.some((row) => values.every((value, index) => value === (row[index] || '')))) return true;
+    }
+    const range = `${tab}!A:${deduplicate ? 'L' : 'G'}`;
+    const url = new URL(`${baseUrl}${encodeURIComponent(range)}:append`);
     // RAW keeps phone numbers and untrusted input as literal text, not formulas.
     url.searchParams.set('valueInputOption', 'RAW');
     url.searchParams.set('insertDataOption', 'INSERT_ROWS');
-    const cell = (value) => typeof value === 'string' ? value.trim() : '';
     await googleRequest(url, {
       method: 'POST',
       headers: {
@@ -77,18 +92,41 @@ async function saveLandingLead(lead) {
       },
       body: JSON.stringify({
         majorDimension: 'ROWS',
-        values: [[
-          new Date().toISOString(), cell(lead.name), cell(lead.email),
-          cell(lead.phone), cell(lead.businessName), cell(lead.message),
-          'landing', cell(lead.pageUrl),
-        ]],
+        values: [values],
       }),
     });
     return true;
   } catch (error) {
-    console.warn('Landing lead was emailed but Google Sheets saving failed:', error.message);
+    console.warn('Google Sheets saving failed:', error.message);
     return false;
   }
 }
 
-module.exports = { saveLandingLead };
+// Returns null when disabled, true when saved, and false on a failed save.
+// A Sheets outage must not turn a delivered email into a failed submission.
+async function saveLandingLead(lead) {
+  return appendRow([
+    dateTime(new Date()), cell(lead.name), cell(lead.email),
+    cell(lead.phone), cell(lead.businessName), cell(lead.message),
+    cell(lead.pageUrl),
+  ]);
+}
+
+function saveCalendlyRecord(notification) {
+  const invitee = notification.payload;
+  const event = invitee.scheduled_event || {};
+  const values = [
+    dateTime(notification.created_at) || dateTime(new Date()),
+    cell(invitee.name), cell(invitee.email), cell(invitee.text_reminder_number),
+    '', '', '',
+    notification.event === 'invitee.canceled' ? 'canceled' : 'booked',
+    dateTime(event.start_time), dateTime(event.end_time), cell(invitee.timezone),
+    cell(event.name),
+  ];
+  // Serialize duplicate checks and appends within this server process.
+  const result = bookingQueue.then(() => appendRow(values, true));
+  bookingQueue = result.catch(() => {});
+  return result;
+}
+
+module.exports = { saveLandingLead, saveCalendlyRecord };
