@@ -225,9 +225,15 @@ const loadRouteData = async (path) => {
   }
 
   if (pathname === "/seo") {
+    const page = await loadPage(slug);
+    if (page && isFlexiblePageContent(page.content)) {
+      return { type: "page", slug, page: toJson(page) };
+    }
+
     const servicesData = await loadSections(MainServicePageSection, MainServicePageSectionField).catch(() => []);
     return {
       type: "services",
+      slug,
       servicesData: toJson(servicesData) || [],
       metaData: { meta_title: "SEO Services | Chooli Digital Marketing", meta_description: "Expert SEO services to boost your business" },
     };
