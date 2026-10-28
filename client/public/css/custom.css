@@ -5131,11 +5131,11 @@ article.flexible-comparison-column.is-negative footer.flexible-comparison-column
 }
 body#page-59 header.main-site-header.sticky {
     position: sticky;
-    background: #17376a57;
+    background: #17376a;
     padding: 15px 0;
 }
 body#page-59 header.main-site-header.sticky .main-logo a img {
-    width: 100px;
+    width: 80px;
 }
 body#page-59 header.main-site-header.sticky .header-inner-grid {
     align-items: center;
@@ -6200,8 +6200,15 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     .progress-table td {
         padding: 13px 16px;
     }
-
-
+body#page-59 header.main-site-header.sticky {
+    padding: 10px 0;
+}
+body#page-59 header.main-site-header .contact-btn span.btn-text span:first-child {
+    display: none;
+}
+body#page-59 header.main-site-header.sticky .main-logo a img {
+    width: 60px;
+}
 
 }
 
