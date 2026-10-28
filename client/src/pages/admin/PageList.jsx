@@ -123,10 +123,10 @@ const PageList = () => {
     }
 
     // If service page → go to service builder
-    if (page.slug === "seo") {
-      navigate("/admin/seo");
-      return;
-    }
+    // if (page.slug === "seo") {
+    //   navigate("/admin/seo");
+    //   return;
+    // }
     // If about-us page → go to About-Us builder
     if (page.slug === "about-us") {
       navigate("/admin/about-us");
