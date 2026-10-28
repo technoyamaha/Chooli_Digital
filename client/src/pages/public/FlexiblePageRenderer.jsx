@@ -16,6 +16,7 @@ import LandingLeadForm from './LandingLeadForm';
 import DynamicForm from '../../components/common/DynamicForm';
 import dynamicFormStyles from './DynamicFormSection.module.css';
 import LandingTestimonials from './LandingTestimonials';
+import LandingMobileBar from './LandingMobileBar';
 import { LOCAL_MARKETING_SERVICES } from '../../utils/localMarketingLandingPage';
 import './LocalMarketingLanding.css';
 import "../../../src/styles/chooli/inner-pages.css";
@@ -2034,18 +2035,26 @@ const renderSection = (section, childPages, heroDefaults, previewMode, landingFo
 
 
 
-const FlexiblePageRenderer = ({ data, childPages = [], heroDefaults = {}, previewMode = false }) => (
+const FlexiblePageRenderer = ({ data, childPages = [], heroDefaults = {}, previewMode = false }) => {
+  const sections = data?.sections || [];
+  const isLandingPage = sections.some((section) =>
+    (section.customClass || '').split(/\s+/).includes('local-landing-hero'));
+  const formAnchor = sections.find((section) => section.type === 'hero' && section.formAnchor)?.formAnchor;
+  const landingFormUrl = formAnchor ? `#${formAnchor}` : '/contact';
+
+  return (
   <div className={classNames('flexible-page', sanitizeClassNames(data?.pageClass))}>
     {(data?.sections || []).map((section) => {
-      const formAnchor = data?.sections?.find((item) => item.type === 'hero' && item.formAnchor)?.formAnchor;
-      const renderedSection = renderSection(section, childPages, heroDefaults, previewMode, formAnchor ? `#${formAnchor}` : '/contact');
+      const renderedSection = renderSection(section, childPages, heroDefaults, previewMode, landingFormUrl);
       return renderedSection ? (
         <div className="flexible-section-wrap" key={section.id}>
           {renderedSection}
         </div>
       ) : null;
     })}
+    {isLandingPage && !previewMode && <LandingMobileBar formUrl={landingFormUrl} settings={heroDefaults} />}
   </div>
-);
+  );
+};
 
 export default FlexiblePageRenderer;
