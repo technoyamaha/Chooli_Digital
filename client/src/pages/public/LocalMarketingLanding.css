@@ -743,7 +743,7 @@ section.local-landing-faq {
 }
 
 @media (max-width: 900px) {
-    .local-landing-hero .local-landing-hero-grid { grid-template-columns: minmax(0, 1fr); max-width: 100%; gap: 40px; padding-top: 160px; width: 100%;}
+    .local-landing-hero .local-landing-hero-grid { grid-template-columns: minmax(0, 1fr); max-width: 100%; gap: 30px; padding-top: 160px; width: 100%;}
     .local-landing-hero-grid .local-landing-hero-content h1 { font-size: 32px }
     .local-landing-closing .local-landing-form-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
 }
@@ -844,6 +844,12 @@ section.local-landing-click {
 }
 .local-landing-benefits .flexible-card .flexi-card-top-icon-title .flexible-card-image {
     position: relative;
+}
+.local-landing-hero-grid>div p:first-child {
+    margin-bottom: 15px;
+}
+.local-landing-hero-content > div:first-child {
+    margin-bottom: 15px;
 }
 }
 
