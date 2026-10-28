@@ -244,7 +244,7 @@ section.local-landing-services .flexible-card-grid .flexible-card p {
     color: rgba(255, 255, 255, 0.9);
 }
 section.local-landing-faq {
-    padding-bottom: 120px;
+    padding-bottom: 100px;
 }
 section.local-landing-faq .bottom-blog-form.faq-section {
     margin-top: 0;
@@ -423,7 +423,7 @@ section.local-landing-reviews figure.flexible-testimonial-list-card blockquote {
     align-items: start;
     gap: 60px;
     padding-top: 250px;
-    padding-bottom: 120px;
+    padding-bottom: 100px;
 }
 .local-landing-hero-grid .local-landing-hero-content { display: flex; flex-direction: column; }
 .local-landing-hero-grid .local-landing-hero-content h1 { font-size: clamp(36px, 3.5vw, 62px); line-height: 1.2; letter-spacing: 0; }
@@ -463,7 +463,7 @@ section.local-landing-services .flexible-card-grid .flexible-card { display: gri
 }
 
 /* Contact details and review carousel for the campaign page. */
-section.local-landing-contact-strip { padding-bottom: 120px; padding-top: 0; }
+section.local-landing-contact-strip { padding-bottom: 100px; padding-top: 0; }
 .landing-contact-band { display: flex; align-items: center; justify-content: space-between; gap: 32px; width: 88%; margin: 0 auto; padding: 24px 40px; border-radius: 20px; background: #17376a; color: #fff; }
 .landing-contact-heading { position: relative; flex: 1; padding-right: 48px; }
 .landing-contact-heading::after { content: ''; position: absolute; right: 12px; top: -24px; bottom: -24px; width: 7px; background: #fff; transform: skew(-32deg); }
@@ -544,7 +544,35 @@ section.local-landing-reviews { margin-top: 0;}
 section.local-landing-services .flexible-card-grid .flexible-card:last-child {
     border-bottom: 0 !important;
 }
-
+body#page-63 .page-wraper:has(.local-landing-hero) .main-site-header .custom-navbar {
+    display: none;
+}
+.landing-copyright-sec {
+    padding: 20px 0;
+    text-align: center;
+}
+.landing-copyright-sec .business-inner-grid {
+    display: block;
+}
+.author-name {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.verified-badge {
+    width: 25px;
+    height: 25px;
+    object-fit: contain;
+    display: inline-block;
+    flex-shrink: 0;
+}
+.google-badge-img img {
+  display: block;
+  width: 100%;
+  max-width: 40px;
+  height: auto;
+  object-fit: contain;
+}
 
 /* Responsive */
 
@@ -716,7 +744,7 @@ section.local-landing-faq {
 
 @media (max-width: 900px) {
     .local-landing-hero .local-landing-hero-grid { grid-template-columns: minmax(0, 1fr); max-width: 100%; gap: 40px; padding-top: 160px; width: 100%;}
-    .local-landing-hero-grid .local-landing-hero-content h1 { font-size: clamp(34px, 6vw, 48px); }
+    .local-landing-hero-grid .local-landing-hero-content h1 { font-size: 32px }
     .local-landing-closing .local-landing-form-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
 }
 

@@ -490,7 +490,7 @@ section.lets-start-blk:before {
     visibility: visible;
 }
 .bussiness-block {
-    padding: 120px 0;
+    padding: 100px 0;
     background: #fff;
     position: relative;
 }
@@ -2561,7 +2561,7 @@ section.ready-to-work-section {
 }
 
 section.bussiness-block.local-business-sec {
-    margin-bottom: 120px;
+    margin-bottom: 100px;
     padding-left: 15px;
     padding-right: 15px;
 }
@@ -5129,8 +5129,17 @@ article.flexible-comparison-column.is-negative footer.flexible-comparison-column
 .specialist-tabs-table-section.flexible-section .heading-wrapper {
     margin-bottom: 0;
 }
-
-
+body#page-59 header.main-site-header.sticky {
+    position: sticky;
+    background: #17376a57;
+    padding: 15px 0;
+}
+body#page-59 header.main-site-header.sticky .main-logo a img {
+    width: 100px;
+}
+body#page-59 header.main-site-header.sticky .header-inner-grid {
+    align-items: center;
+}
 
 
 

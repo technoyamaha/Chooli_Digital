@@ -336,6 +336,10 @@ const HeroSection = ({ section, heroDefaults, previewMode }) => {
           <strong className={LandingLeadFormStyle.score}>5/5</strong>
         </div>
         <span className={LandingLeadFormStyle.ratingDivider} aria-hidden="true" />
+        <div className="google-badge-img">
+          <img src="/images/google-with-badge.png" alt="Google Reviews" />
+        </div>
+
         <div className={LandingLeadFormStyle.reviewCountText}>
           <span>Based on 17 Google reviews</span>
           <span>from local businesses</span>
@@ -1945,7 +1949,7 @@ const ClosingLeadSection = ({ section, settings = {}, previewMode }) => {
         <div className="local-landing-closing-copy">
           {renderSectionHeading(section)}
           <div className="local-landing-closing-actions">
-            <a href={`#${formAnchor}`}>{section.leadFormButtonText || 'Request My Strategy Call'}<span aria-hidden="true">↗</span></a>
+            {/* <a href={`#${formAnchor}`}>{section.leadFormButtonText || 'Request My Strategy Call'}<span aria-hidden="true">↗</span></a> */}
             <a href={`tel:${phone.replace(/[^+0-9]/g, '')}`}>Call - {phone}<span aria-hidden="true">↗</span></a>
           </div>
         </div>
