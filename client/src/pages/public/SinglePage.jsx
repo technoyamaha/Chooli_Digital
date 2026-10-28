@@ -29,6 +29,18 @@ const SinglePage = ({ resolvedPage } = {}) => {
   const [openFaq, setOpenFaq] = useState(0);
 
   useEffect(() => {
+    if (!page?.id) return;
+
+    const previousId = document.body.id;
+    const pageBodyId = `page-${page.id}`;
+    document.body.id = pageBodyId;
+
+    return () => {
+      if (document.body.id === pageBodyId) document.body.id = previousId;
+    };
+  }, [page?.id]);
+
+  useEffect(() => {
     if (page?.slug !== slug) return;
     const layout = parseFlexiblePageContent(page.content);
     setPageLayout({
@@ -70,7 +82,7 @@ const SinglePage = ({ resolvedPage } = {}) => {
     try {
       setLoading(true);
       setError(null);
-      const response = await api.get(`/public/pages/slug/${encodeURIComponent(slug)}`);
+      const response = await api.get('/public/pages/slug', { params: { slug } });
       const pageData = response.data.page;
       // Parse faq if it's a string
       if (pageData && typeof pageData.faq === 'string') {

@@ -38,7 +38,9 @@ export default function NestedPageRoute() {
     let cancelled = false;
     setLoading(true);
     setError('');
-    api.get(`/public/pages/slug/${encodeURIComponent(path)}`)
+    // Keep hierarchical slugs in a query parameter. Encoded slashes in an
+    // Express path parameter can be treated as route separators by proxies.
+    api.get('/public/pages/slug', { params: { slug: path } })
       .then(({ data }) => { if (!cancelled) setPage(data.page); })
       .catch((failure) => { if (!cancelled) setError(failure.response?.status === 404 ? 'Page not found' : 'Failed to load page'); })
       .finally(() => { if (!cancelled) setLoading(false); });

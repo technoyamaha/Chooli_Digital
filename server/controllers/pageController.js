@@ -105,7 +105,7 @@ const getPageById = async (req, res, next) => {
 
 const getPageBySlug = async (req, res, next) => {
   try {
-    const { slug } = req.params;
+    const slug = req.params.slug || req.query.slug;
 
     const page = await Page.findOne({
       where: {
