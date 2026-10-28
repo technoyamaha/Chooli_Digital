@@ -39,6 +39,7 @@ router.get('/posts/slug/:slug', getPostBySlug);
  * @access  Public
  */
 router.get('/pages/slug/:slug', getPageBySlug);
+router.get('/pages/slug', getPageBySlug);
 
 /**
  * @route   GET /api/public/pages

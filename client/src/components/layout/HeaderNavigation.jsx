@@ -42,7 +42,7 @@ function MenuItem({ item, level, pathname, closeSignal }) {
       {item.href ? <>
         {external(item.href)
           ? <a href={item.href} className={children.length ? 'header-menu-label' : level === 0 ? 'nav-link' : undefined} aria-current={active ? 'page' : undefined} onClick={() => { if (children.length) setOpen(true); }}>{item.label}</a>
-          : <Link to={item.href} className={children.length ? 'header-menu-label' : level === 0 ? 'nav-link' : undefined} aria-current={active ? 'page' : undefined} onClick={() => { if (children.length) setOpen(true); }}>{item.label}</Link>}
+          : <Link reloadDocument to={item.href} className={children.length ? 'header-menu-label' : level === 0 ? 'nav-link' : undefined} aria-current={active ? 'page' : undefined} onClick={() => { if (children.length) setOpen(true); }}>{item.label}</Link>}
         {children.length > 0 && <button ref={toggle} type="button" className="header-menu-toggle" aria-label={`Toggle ${item.label} submenu`} aria-expanded={open} aria-controls={id} onClick={toggleBranch}>
           <span aria-hidden="true" className="header-menu-chevron"></span>
         </button>}

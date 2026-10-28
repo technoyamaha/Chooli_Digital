@@ -60,30 +60,44 @@ const GivingBackBuilder = lazy(() => import('./pages/admin/GivingBack'));
 
 const SlugRouter = () => {
   const { slug } = useParams();
+  const initialData = useInitialData();
+  const initialRoute = initialData.route?.slug === slug ? initialData.route : null;
   // A root-level blog URL stays clean (for example /google-ads-vs-seo).
   // Check the post endpoint first; only look for a page when that post does
   // not exist. This means a successful post response never calls pages/slug.
-  const [type, setType] = useState(null);
-  const [resolvedPost, setResolvedPost] = useState(null);
+  const [type, setType] = useState(initialRoute?.type || null);
+  const [resolvedPost, setResolvedPost] = useState(initialRoute?.type === 'post' ? initialRoute.post : null);
+  const [resolvedPage, setResolvedPage] = useState(initialRoute?.type === 'page' ? initialRoute.page : null);
 
   useEffect(() => {
+    if (initialRoute) {
+      setType(initialRoute.type);
+      setResolvedPost(initialRoute.type === 'post' ? initialRoute.post : null);
+      setResolvedPage(initialRoute.type === 'page' ? initialRoute.page : null);
+      return;
+    }
     setType(null);
     setResolvedPost(null);
+    setResolvedPage(null);
     api.get(`/public/posts/slug/${slug}`)
       .then((response) => {
         setResolvedPost(response.data.post);
         setType('post');
       })
       .catch(() =>
-        api.get(`/public/pages/slug/${slug}`)
-          .then(() => setType('page'))
+        api.get('/public/pages/slug', { params: { slug } })
+          .then((response) => {
+            setResolvedPage(response.data.page);
+            setType('page');
+          })
           .catch(() => setType('notfound'))
       );
-  }, [slug]);
+  }, [slug, initialRoute]);
 
   if (type === null) return <Loading />;
   if (type === 'post') return <SinglePost key={slug} initialPost={resolvedPost} />;
-  if (type === 'page') return <SinglePage />;
+  if (type === 'page') return <SinglePage key={slug} resolvedPage={resolvedPage} />;
+  if (type === 'services') return <Services />;
   return (
     <section className="bussiness-block define_float">
       <div className="container">
