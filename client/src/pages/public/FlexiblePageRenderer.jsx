@@ -307,7 +307,8 @@ const HeroSection = ({ section, heroDefaults, previewMode }) => {
       <div className={classNames('container', styles.heroContainer, sanitizeClassNames(section.containerClass), section.heroLayout === 'lead_form' && 'local-landing-hero-grid')}>
         {logo && <div className={styles.heroLogo}><img src={logo} alt={section.heroLogoAlt || ''} /></div>}
         <div className={classNames(styles.heroContent, isLocalLanding && 'local-landing-hero-content')}>
-          {headline && <div className={styles.heroTitle} dangerouslySetInnerHTML={{ __html: headline }} />}
+          
+          {headline && <div  className={`${styles.heroTitle} ${LandingLeadFormStyle.herotitleDesktop} `} dangerouslySetInnerHTML={{ __html: headline }} />}
           {renderRichText(section.body, styles.heroDescription)}
           <div className={classNames(styles.heroActions, isLocalLanding && 'local-landing-hero-actions')}>
             <HeroAction text={section.buttonText} url={section.buttonUrl} />
@@ -324,7 +325,10 @@ const HeroSection = ({ section, heroDefaults, previewMode }) => {
             </ul>
           )}
         </div>
-        {section.heroLayout === 'lead_form' && <LandingLeadForm section={section} previewMode={previewMode} strategy={isLocalLanding} badge={isLocalLanding} />}
+        <div className={"testing"}>
+          <div className={`${LandingLeadFormStyle.heroTitle} ${LandingLeadFormStyle.herotitleMobile} `}><h1>Digital Marketing for <font color="#f07027">Louisville &amp; Southern Indiana </font> Businesses</h1></div>
+        
+        {section.heroLayout === 'lead_form' && <LandingLeadForm section={section} previewMode={previewMode} strategy={isLocalLanding} badge={isLocalLanding} />}</div>
         <div className={isLocalLanding ? LandingLeadFormStyle.reviewRatingBox : 'd-none'} aria-label="Customer rating: 5 out of 5 based on 17 Google reviews from local businesses">
         <div className={LandingLeadFormStyle.avatarGroup}>
           <img src="/images/avatars/client-1.webp" alt="Local business client" className={LandingLeadFormStyle.avatar} width="36" height="36" />

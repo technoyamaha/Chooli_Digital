@@ -875,8 +875,8 @@ section.local-landing-services .flexible-card-grid .flexible-card p {
     line-height: 42px;
 }
 .local-landing-hero-grid>div h1 {
-    font-size: 35px;
-    line-height: 45px;
+    font-size: 30px;
+    line-height: 35px;
 }
     .local-landing-hero .local-landing-hero-grid { width: 100%; padding-top: 140px;}
     .page-wraper:has(.local-landing-hero) .main-site-header .container { width: calc(100% - 32px); padding: 0; }

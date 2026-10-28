@@ -287,7 +287,9 @@
     font-weight: 600;
     color: #171717;
 }
-
+.herotitleMobile {
+    display: none;
+}
 
 /* Responsive Start Here  */
 
@@ -353,6 +355,19 @@
 .avatar {
     width: 36px;
     height: 36px;
+}
+.strategyForm {
+order: 1;
+}
+.reviewRatingBox {
+    order: 3;
+}
+.herotitleMobile {
+    display: block;
+    margin-bottom: 15px;
+}
+.herotitleDesktop {
+    display: none;
 }
 }
 

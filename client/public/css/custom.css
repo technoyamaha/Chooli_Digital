@@ -6209,6 +6209,10 @@ body#page-59 header.main-site-header .contact-btn span.btn-text span:first-child
 body#page-59 header.main-site-header.sticky .main-logo a img {
     width: 60px;
 }
+.local-landing-hero-grid .local-landing-hero-content {
+    order: 2;
+}
+
 
 }
 
