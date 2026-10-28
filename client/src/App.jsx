@@ -11,6 +11,7 @@ import ProtectedRoute from './components/common/ProtectedRoute';
 import { loadTheme } from './utils/themeLoader';
 import settingService from './services/settingService';
 import { useInitialData } from './context/InitialDataContext';
+import NestedPageRoute from './pages/public/NestedPageRoute';
 
 // Public pages - eager loaded so server rendering can output real page HTML.
 import {
@@ -125,7 +126,7 @@ function App({ router: RouterComponent = Router, location, initialData = {} }) {
               <Route path="/page/:slug" element={<SinglePage />} />
               <Route path="/category/:slug" element={<CategoryPosts />} />
               <Route path="/:slug" element={<SlugRouter />} />
-              <Route path="/seo" element={<Services />} />
+              {/* <Route path="/seo" element={<Services />} /> */}
               <Route path="/paid-ads" element={<PPCPage />} />
               <Route path="/pay-per-click" element={<PPCPage />} />
               <Route path="/ppc-advertising" element={<PPCPage />} />
@@ -134,6 +135,7 @@ function App({ router: RouterComponent = Router, location, initialData = {} }) {
               <Route path="/about-us" element={<About />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/giving-back" element={<GivingBack />} />
+              <Route path="*" element={<NestedPageRoute />} />
             </Route>
 
             <Route path="/login" element={<Login />} />
@@ -173,9 +175,9 @@ function App({ router: RouterComponent = Router, location, initialData = {} }) {
               <Route path="users/new" element={<UserForm />} />
               <Route path="users/edit/:id" element={<UserForm />} />
               <Route path="home" element={<Homepage />} />
-              <Route path="seo" element={<ServicesBuilder />} />
+              {/* <Route path="seo" element={<ServicesBuilder />} /> */}
               <Route path="about-us" element={<AboutUsBuilder />} />
-              <Route path="seo/:slug" element={<ServiceBuilder />} />
+              {/* <Route path="seo/:slug" element={<ServiceBuilder />} /> */}
               <Route path="contact" element={<ContactUsBuilder />} />
               <Route path="pay-per-click" element={<PayPerClick />} />
               <Route path="giving-back" element={<GivingBackBuilder />} />

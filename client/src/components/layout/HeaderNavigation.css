@@ -26,12 +26,13 @@
     font-size: 0;
     transition: 0.3s all;
 }
-.main-site-header #navbarNav .header-menu-label:hover span.header-menu-chevron {
+.main-site-header #navbarNav .header-menu-row:hover .header-menu-chevron {
     transform: rotate(180deg);
     background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="%23f07027" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down preview-icon"><path d="m6 9 6 6 6-6"/></svg>');
     filter: none;
 }
 .main-site-header #navbarNav .header-menu-label:hover, .main-site-header #navbarNav .header-menu-toggle:hover { color: #f07027; }
+.main-site-header #navbarNav a.header-menu-label { text-decoration: none; }
 .main-site-header #navbarNav .header-menu-row :focus-visible { outline: 2px solid #f07027; outline-offset: -2px; border-radius: 4px; }
 .main-site-header #navbarNav .header-menu-panel { display: block; position: absolute; top: 100%; left: 0; z-index: 1100; min-width: 240px; width: max-content; max-width: min(300px, calc(100vw - 32px)); padding: 8px !important; margin: 0; background: #101827; border: 1px solid #344155; border-radius: 10px; box-shadow: 0 12px 30px #0003; }
 .main-site-header #navbarNav .header-menu-panel[hidden] { display: none !important; }

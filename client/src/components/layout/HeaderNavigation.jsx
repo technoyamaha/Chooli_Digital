@@ -4,6 +4,8 @@ import './HeaderNavigation.css';
 
 const desktopHover = () => window.matchMedia?.('(min-width: 992px) and (hover: hover)').matches;
 const external = (href) => /^https?:\/\//i.test(href);
+const isBranchDestination = (item, pathname) => Boolean(item.children?.length &&
+  (item.href === pathname || item.children.some((child) => isBranchDestination(child, pathname))));
 
 function MenuItem({ item, level, pathname, closeSignal }) {
   const [open, setOpen] = useState(false);
@@ -14,7 +16,8 @@ function MenuItem({ item, level, pathname, closeSignal }) {
   const id = useId();
   const children = item.children || [];
   const active = item.href && pathname === item.href;
-  useEffect(() => { setOpen(false); }, [closeSignal, pathname]);
+  useEffect(() => { setOpen(false); }, [closeSignal]);
+  useEffect(() => { setOpen(isBranchDestination(item, pathname)); }, [pathname, item]);
   useEffect(() => {
     if (!open || !panel.current) return;
     if (window.innerWidth >= 992) {
@@ -36,12 +39,16 @@ function MenuItem({ item, level, pathname, closeSignal }) {
       }
     }}>
     <div className="header-menu-row">
-      {children.length ? <button ref={toggle} type="button" className="header-menu-label" aria-expanded={open} aria-controls={id} onClick={toggleBranch}>
+      {item.href ? <>
+        {external(item.href)
+          ? <a href={item.href} className={children.length ? 'header-menu-label' : level === 0 ? 'nav-link' : undefined} aria-current={active ? 'page' : undefined} onClick={() => { if (children.length) setOpen(true); }}>{item.label}</a>
+          : <Link to={item.href} className={children.length ? 'header-menu-label' : level === 0 ? 'nav-link' : undefined} aria-current={active ? 'page' : undefined} onClick={() => { if (children.length) setOpen(true); }}>{item.label}</Link>}
+        {children.length > 0 && <button ref={toggle} type="button" className="header-menu-toggle" aria-label={`Toggle ${item.label} submenu`} aria-expanded={open} aria-controls={id} onClick={toggleBranch}>
+          <span aria-hidden="true" className="header-menu-chevron"></span>
+        </button>}
+      </> : children.length ? <button ref={toggle} type="button" className="header-menu-label" aria-expanded={open} aria-controls={id} onClick={toggleBranch}>
           {item.label}<span aria-hidden="true" className="header-menu-chevron"></span>
-        </button> : item.href ? external(item.href)
-          ? <a href={item.href} className={level === 0 ? 'nav-link' : undefined} aria-current={active ? 'page' : undefined}>{item.label}</a>
-          : <Link to={item.href} className={level === 0 ? 'nav-link' : undefined} aria-current={active ? 'page' : undefined}>{item.label}</Link>
-          : <span className="header-menu-label">{item.label}</span>}
+        </button> : <span className="header-menu-label">{item.label}</span>}
     </div>
     {children.length > 0 && <ul ref={panel} id={id} className="header-menu-panel" hidden={!open}>
       {children.map((child, index) => <MenuItem key={child.id || index} item={child} level={level + 1} pathname={pathname} closeSignal={`${closeSignal}-${open}`} />)}
@@ -61,7 +68,8 @@ export default function HeaderNavigation({ items }) {
     return () => document.removeEventListener('pointerdown', dismiss);
   }, []);
   return <ul ref={root} className="navbar-nav header-menu-list" onClick={(event) => {
-    if (event.target.closest('a')) setCloseSignal((value) => value + 1);
+    const link = event.target.closest('a');
+    if (link && !link.closest('li').querySelector(':scope > .header-menu-panel')) setCloseSignal((value) => value + 1);
   }}>
     {items.map((item, index) => <MenuItem key={item.id || index} item={item} level={0} pathname={location.pathname} closeSignal={closeSignal} />)}
   </ul>;

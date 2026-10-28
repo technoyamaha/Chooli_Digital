@@ -161,9 +161,9 @@ const PageForm = () => {
 
     if (!formData.slug.trim()) {
       newErrors.slug = "Slug is required";
-    } else if (!/^[a-z0-9-]+$/.test(formData.slug)) {
+    } else if (!/^[a-z0-9-]+(?:\/[a-z0-9-]+)*$/.test(formData.slug)) {
       newErrors.slug =
-        "Slug can only contain lowercase letters, numbers, and hyphens";
+        "Use lowercase letters, numbers, and hyphens, with / between path segments";
     }
 
     if (!formData.content.trim() || formData.content === "<p><br></p>") {
@@ -287,7 +287,9 @@ const PageForm = () => {
             />
             <small className={styles.hint}>
               URL-friendly version of the title. Only lowercase letters,
-              numbers, and hyphens.
+              numbers, hyphens, and / between path segments. Enter your full path, for example services/web-dev. Selecting a parent does not change this URL.
+              <br />
+              URL: /{formData.slug}
             </small>
           </div>
 

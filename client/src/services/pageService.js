@@ -12,7 +12,7 @@ const pageService = {
   },
 
   getPageBySlug: async (slug) => {
-    const response = await api.get(`/pages/slug/${slug}`);
+    const response = await api.get(`/pages/slug/${encodeURIComponent(slug)}`);
     return response.data;
   },
 

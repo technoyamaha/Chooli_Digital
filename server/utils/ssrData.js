@@ -1,3 +1,4 @@
+const { isFlexiblePageContent } = require('./flexiblePage');
 const {
   AboutPageSection,
   AboutPageSectionField,
@@ -282,7 +283,14 @@ const loadRouteData = async (path) => {
     if (post) return { type: "post", slug, post: toJson(post) };
 
     const page = await loadPage(slug);
-    if (page) return { type: "page", slug, page: toJson(page) };
+    if (page) {
+      const builtInSlugs = ['web-dev', 'seo', 'paid-ads', 'pay-per-click', 'ppc-advertising', 'about-us', 'contact', 'giving-back'];
+      if (slug.includes('/') && builtInSlugs.includes(page.slug.split('/').at(-1)) && !isFlexiblePageContent(page.content)) {
+        const route = await loadRouteData(`/${page.slug.split('/').at(-1)}`);
+        return { ...route, pathname, page: toJson(page) };
+      }
+      return { type: "page", slug, page: toJson(page) };
+    }
   }
 
   return null;
