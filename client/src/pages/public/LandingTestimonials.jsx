@@ -19,11 +19,22 @@ export default function LandingTestimonials({ testimonials }) {
                   {review.author?.trim().charAt(0).toUpperCase() || '—'}
                 </span>
               )}
-              <div>
-                <strong>{review.author}</strong>
+              <div className="author-details">
+                <div className="author-name">
+                  <strong>{review.author}</strong>
+                  <img
+                    src="/images/verified-badge.png"
+                    alt="Verified"
+                    className="verified-badge"
+                  />
+                </div>
+
                 {(review.role || review.company) && (
-                  <small>{[review.role, review.company].filter(Boolean).join(' · ')}</small>
+                  <small>
+                    {[review.role, review.company].filter(Boolean).join(' · ')}
+                  </small>
                 )}
+
                 {review.industry && <small>{review.industry}</small>}
               </div>
               {(review.source === 'Google' || /reviews|local guide/i.test(review.role || '')) && (
