@@ -1,5 +1,6 @@
 const { Page, Post } = require("../models");
 const slugify = require("../utils/slugify");
+const { validatePageSlug } = require("../utils/pageSlug");
 const { isRequired } = require("../utils/validators");
 const { Op } = require("sequelize");
 const { isFlexiblePageContent } = require("../utils/flexiblePage");
@@ -230,7 +231,7 @@ const createPage = async (req, res, next) => {
       });
     }
 
-    const finalSlug = slug || slugify(title);
+    const finalSlug = validatePageSlug(slug || slugify(title));
 
     const existingPage = await Page.findOne({ where: { slug: finalSlug } });
 
@@ -404,6 +405,8 @@ const updatePage = async (req, res, next) => {
         message: "Title cannot be empty",
       });
     }
+
+    if (slug !== undefined) validatePageSlug(slug);
 
     if (slug && slug !== page.slug) {
       const existingPage = await Page.findOne({

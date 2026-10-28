@@ -1,5 +1,5 @@
 import { render, screen, fireEvent, within } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter, useLocation } from 'react-router-dom';
 import { describe, it, expect, vi } from 'vitest';
 import HeaderNavigation from '../HeaderNavigation';
 
@@ -10,7 +10,8 @@ const items = [{ id: 'services', label: 'Services', href: '', children: [
     { id: 'google', label: 'Google Ads Management', href: '/google-ads' },
   ] },
 ] }];
-const mount = (navigation = items) => render(<MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><HeaderNavigation items={navigation} /></MemoryRouter>);
+const CurrentPath = () => <output data-testid="current-path">{useLocation().pathname}</output>;
+const mount = (navigation = items) => render(<MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><HeaderNavigation items={navigation} /><CurrentPath /></MemoryRouter>);
 describe('Nested header navigation', () => {
   it('opens each level independently and follows nested links', () => {
     mount();
@@ -41,11 +42,44 @@ describe('Nested header navigation', () => {
     fireEvent.pointerDown(document.body);
     expect(screen.getByRole('button', { name: 'Services' })).toHaveAttribute('aria-expanded', 'false');
   });
-  it('opens a parent submenu without rendering a navigation link', () => {
+  it('navigates a parent label and keeps its submenu open, including on repeated clicks', () => {
     mount([{ ...items[0], href: '/services' }]);
-    expect(screen.queryByRole('link', { name: 'Services' })).toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: 'Services' }));
+    const link = screen.getByRole('link', { name: 'Services' });
+    expect(link).toHaveAttribute('href', '/services');
+    fireEvent.click(link);
+    expect(screen.getByTestId('current-path')).toHaveTextContent('/services');
     expect(screen.getByRole('link', { name: 'SEO' })).toBeVisible();
+    const toggle = screen.getByRole('button', { name: 'Toggle Services submenu' });
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    fireEvent.click(link);
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  });
+  it('keeps ancestors open when navigating a nested parent and closes on a leaf link', () => {
+    mount([{ ...items[0], href: '/services', children: [
+      { ...items[0].children[1], href: '/ppc' },
+    ] }]);
+    fireEvent.click(screen.getByRole('link', { name: 'Services' }));
+    fireEvent.click(screen.getByRole('link', { name: 'PPC Management' }));
+    expect(screen.getByTestId('current-path')).toHaveTextContent('/ppc');
+    expect(screen.getByRole('link', { name: 'Paid Ads' })).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Toggle Services submenu' })).toHaveAttribute('aria-expanded', 'true');
+    fireEvent.click(screen.getByRole('link', { name: 'Paid Ads' }));
+    expect(screen.getByTestId('current-path')).toHaveTextContent('/paid-ads');
+    expect(screen.getByRole('button', { name: 'Toggle Services submenu' })).toHaveAttribute('aria-expanded', 'false');
+  });
+  it('opens linked parents on hover and toggles their arrows without navigating', () => {
+    vi.stubGlobal('matchMedia', vi.fn(() => ({ matches: true })));
+    mount([{ ...items[0], href: '/services' }]);
+    const toggle = screen.getByRole('button', { name: 'Toggle Services submenu' });
+    fireEvent.mouseEnter(toggle.closest('li'));
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    fireEvent.mouseLeave(toggle.closest('li'));
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    fireEvent.click(toggle);
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByTestId('current-path')).toHaveTextContent(/^\/$/);
+    vi.unstubAllGlobals();
   });
   it('renders HTTP links as normal anchors', () => {
     const { container } = mount([{ id: 'external', label: 'External', href: 'https://example.com' }]);

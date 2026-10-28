@@ -13,13 +13,14 @@ import {
 } from '../../utils/flexiblePage';
 import { useInitialData } from '../../context/InitialDataContext';
 
-const SinglePage = () => {
+const SinglePage = ({ resolvedPage } = {}) => {
   const initialData = useInitialData();
-  const { slug } = useParams();
+  const params = useParams();
+  const slug = params.slug || params['*'];
   const location = useLocation();
-  const initialPage = initialData.route?.type === 'page' && initialData.route.page?.slug === slug
+  const initialPage = resolvedPage || (initialData.route?.type === 'page' && initialData.route.page?.slug === slug
     ? initialData.route.page
-    : null;
+    : null);
   const navigate = useNavigate();
   const { setBannerTitle, setHeroBannerHidden, setFooterCtaHidden, setPageLayout, settings } = useOutletContext();
   const [page, setPage] = useState(initialPage);
@@ -68,7 +69,8 @@ const SinglePage = () => {
   const fetchPage = async () => {
     try {
       setLoading(true);
-      const response = await api.get(`/public/pages/slug/${slug}`);
+      setError(null);
+      const response = await api.get(`/public/pages/slug/${encodeURIComponent(slug)}`);
       const pageData = response.data.page;
       // Parse faq if it's a string
       if (pageData && typeof pageData.faq === 'string') {

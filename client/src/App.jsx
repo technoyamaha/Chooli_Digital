@@ -11,6 +11,7 @@ import ProtectedRoute from './components/common/ProtectedRoute';
 import { loadTheme } from './utils/themeLoader';
 import settingService from './services/settingService';
 import { useInitialData } from './context/InitialDataContext';
+import NestedPageRoute from './pages/public/NestedPageRoute';
 
 // Public pages - eager loaded so server rendering can output real page HTML.
 import {
@@ -134,6 +135,7 @@ function App({ router: RouterComponent = Router, location, initialData = {} }) {
               <Route path="/about-us" element={<About />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/giving-back" element={<GivingBack />} />
+              <Route path="*" element={<NestedPageRoute />} />
             </Route>
 
             <Route path="/login" element={<Login />} />

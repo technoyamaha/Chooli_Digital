@@ -79,7 +79,7 @@ const Header = ({
 
               {/* Navigation Menu */}
               <div className={`collapse navbar-collapse justify-content-center ${isMobileMenuOpen ? 'show' : ''}`} id="navbarNav">
-                <HeaderNavigation key={`${location.pathname}-${isMobileMenuOpen}`} items={navigationItems} />
+                <HeaderNavigation key={`${isMobileMenuOpen}`} items={navigationItems} />
               </div>
             </nav>
 

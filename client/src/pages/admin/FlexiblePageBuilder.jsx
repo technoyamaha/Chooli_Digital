@@ -677,6 +677,11 @@ const FlexiblePageBuilder = () => {
       return;
     }
 
+    if (!/^[a-z0-9-]+(?:\/[a-z0-9-]+)*$/.test(slug)) {
+      setAlert({ type: 'error', message: 'Use lowercase letters, numbers, and hyphens, with / between path segments' });
+      return;
+    }
+
     const sectionIds = new Set();
     for (const section of layoutData.sections) {
       const sectionId = (section.sectionId || '').trim();
@@ -1068,6 +1073,7 @@ const FlexiblePageBuilder = () => {
                   setFormData((prev) => ({ ...prev, slug: event.target.value }))
                 }
               />
+              <small className={styles.hint}>Enter your full path, for example services/web-dev. Selecting a parent does not change this URL. URL: /{formData.slug}</small>
             </div>
             <div className={styles.field}>
               <label>Page CSS Class</label>
