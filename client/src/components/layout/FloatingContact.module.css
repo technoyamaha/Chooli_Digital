@@ -1,0 +1,90 @@
+.widget.widget {
+  right: max(28px, env(safe-area-inset-right, 0px));
+  bottom: max(28px, env(safe-area-inset-bottom, 0px));
+  padding: 0;
+  gap: 18px;
+  align-items: flex-end;
+  background: transparent;
+  backdrop-filter: none;
+  border-radius: 0;
+}
+
+.actions:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: flex-end;
+  animation: reveal 180ms ease-out;
+}
+
+.widget .actions :global(.contact-btn) a,
+.toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  color: #fff;
+  background: #17376a;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 6px 20px rgba(23, 55, 106, 0.22);
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.toggle {
+  width: 64px;
+  height: 64px;
+  padding: 0;
+  background: #f07027;
+  box-shadow: 0 0 0 6px rgba(240, 112, 39, 0.14), 0 8px 24px rgba(23, 55, 106, 0.24);
+  cursor: pointer;
+}
+
+.toggle:hover,
+.toggle[aria-expanded='true'] {
+  background: #17376a;
+}
+
+.widget .actions :global(.contact-btn) a:hover {
+  background: #f07027;
+  transform: translateY(-2px);
+}
+
+.widget .actions :global(.floating-contact-tooltip) {
+  opacity: 1;
+  visibility: visible;
+  background: #17376a;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 24px;
+  padding: 10px 14px;
+  max-width: min(280px, calc(100vw - 118px));
+  pointer-events: auto;
+}
+
+.widget a:focus-visible,
+.toggle:focus-visible {
+  outline: 3px solid #f07027;
+  outline-offset: 5px;
+}
+
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 767px) {
+  .widget.widget {
+    right: max(18px, env(safe-area-inset-right, 0px));
+    bottom: max(20px, env(safe-area-inset-bottom, 0px));
+  }
+
+  .toggle { width: 56px; height: 56px; }
+  .widget .actions :global(.contact-btn) a { width: 48px; height: 48px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .actions:not([hidden]) { animation: none; }
+  .toggle,
+  .widget .actions :global(.contact-btn) a { transition: none; }
+}
