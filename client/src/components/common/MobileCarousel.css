@@ -1,0 +1,140 @@
+/* ==========================================================================
+   MOBILE CAROUSEL STYLES
+   Desktop (>= 768px): Preserves standard grid layout, controls hidden.
+   Mobile (< 768px): Smooth swipeable scroll-snap carousel with dots & arrows.
+   ========================================================================== */
+
+.mobile-carousel-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+/* On desktop, carousel controls are completely hidden */
+.mobile-carousel-controls {
+  display: none !important;
+}
+
+@media (max-width: 767px) {
+  .mobile-carousel-wrapper {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .mobile-carousel-track {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scroll-snap-type: x mandatory !important;
+    scroll-behavior: smooth !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+    gap: 16px !important;
+    padding: 10px 16px 18px !important;
+    margin: 0 -16px !important;
+    grid-template-columns: none !important;
+    align-items: stretch !important;
+    cursor: grab;
+    user-select: none;
+  }
+
+  .mobile-carousel-track:active {
+    cursor: grabbing;
+  }
+
+  .mobile-carousel-track::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+  }
+
+  /* Each card inside the mobile carousel */
+  .mobile-carousel-track > * {
+    flex: 0 0 86% !important;
+    width: 86% !important;
+    max-width: 360px !important;
+    min-width: 0 !important;
+    scroll-snap-align: center !important;
+    scroll-snap-stop: always !important;
+    box-sizing: border-box !important;
+    height: auto !important;
+    align-self: stretch !important;
+    margin-bottom: 0 !important;
+  }
+
+  /* Carousel Navigation Controls (Dots + Prev/Next buttons) */
+  .mobile-carousel-controls {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 10px;
+    margin-bottom: 8px;
+    padding: 4px 0;
+  }
+
+  .mobile-carousel-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1.5px solid rgba(23, 55, 106, 0.16);
+    background: #ffffff;
+    color: #17376a;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    touch-action: manipulation;
+  }
+
+  .mobile-carousel-btn:hover:not(:disabled),
+  .mobile-carousel-btn:focus-visible:not(:disabled) {
+    background: #f07027;
+    border-color: #f07027;
+    color: #ffffff;
+    transform: scale(1.06);
+  }
+
+  .mobile-carousel-btn:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    border-color: rgba(23, 55, 106, 0.1);
+    box-shadow: none;
+  }
+
+  .mobile-carousel-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .mobile-carousel-dot {
+    display: block;
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(23, 55, 106, 0.22);
+    cursor: pointer;
+    transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+    touch-action: manipulation;
+  }
+
+  .mobile-carousel-dot.active {
+    width: 24px;
+    background: #f07027;
+    box-shadow: 0 2px 6px rgba(240, 112, 39, 0.35);
+  }
+
+  .mobile-carousel-dot:focus-visible {
+    outline: 2px solid #f07027;
+    outline-offset: 2px;
+  }
+}
