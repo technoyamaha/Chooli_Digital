@@ -3743,7 +3743,7 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     display: grid;
     /* grid-template-columns: auto minmax(0, 1fr);
     grid-template-rows: auto auto auto auto 1fr auto; */
-    gap: 0 14px;
+    gap: 0;
     min-width: 0;
     padding: 25px;
     overflow: hidden;
@@ -4119,14 +4119,17 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     list-style: none;
 }
 
-.flexible-card-layout-agency_workflow ~ .flexible-card-bottom-content li {
+.flexible-cards-layout-agency_workflow .flexible-card-bottom-content li {
     position: relative;
     padding-left: 14px;
     color: #6b6d73;
     font-size: 16px;
 }
+.flexible-cards-layout-agency_workflow .flexible-card-bottom-content li:first-child::before {
+    background: #6b6d73;
+}
 
-.flexible-card-layout-agency_workflow ~ .flexible-card-bottom-content li::before {
+.flexible-cards-layout-agency_workflow .flexible-card-bottom-content li::before {
     content: '';
     position: absolute;
     top: 0.55em;
@@ -4137,7 +4140,7 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
     border-radius: 50%;
 }
 
-.flexible-card-layout-agency_workflow ~ .flexible-card-bottom-content li:nth-child(3n)::before {
+.flexible-cards-layout-agency_workflow .flexible-card-bottom-content li:nth-child(3n)::before {
     background: #18a566;
 }
 
