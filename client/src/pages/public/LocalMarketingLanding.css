@@ -851,6 +851,7 @@ section.local-landing-click {
 .local-landing-hero-content > div:first-child {
     margin-bottom: 15px;
 }
+.local-landing-hero-grid>div p {display: none;}
 }
 
 @media (max-width: 575px) {
