@@ -791,7 +791,12 @@ section.local-landing-click .flexible-checklist-column .flexible-checklist-box.w
     padding-top: 0;
 }
     .landing-review-grid:not(.mobile-carousel-track) { grid-template-columns: 1fr; gap: 16px; }
-    .landing-review-card { padding: 20px; border-radius: 18px; }
+    .landing-review-card { padding: 20px; border-radius: 18px; position: relative;}
+    body#page-59 .landing-review-google {
+    position: absolute;
+    right: 15px;
+    top: 22px;
+}
     .landing-review-author { flex-wrap: wrap; }
     .landing-review-author strong { font-size: 16px; }
     .landing-contact-band { flex-direction: column; align-items: flex-start; padding: 24px; }
@@ -851,7 +856,7 @@ section.local-landing-click {
 .local-landing-hero-content > div:first-child {
     margin-bottom: 15px;
 }
-.local-landing-hero-grid>div p {display: none;}
+
 
 /* ==========================================================================
    MOBILE CAROUSEL ENHANCEMENTS FOR LANDING PAGE
@@ -909,7 +914,6 @@ section.local-landing-benefits .flexible-card-grid .flexible-card {
     padding: 26px 20px !important;
     border-radius: 18px !important;
     overflow: hidden !important;
-    height: 100% !important;
 }
 section.local-landing-benefits .flexible-card-grid .flexible-card .circle-number {
     margin: 0 0 16px 0 !important;
@@ -925,7 +929,6 @@ section.local-landing-services .flexible-card-grid.mobile-carousel-track .flexib
     border-radius: 18px !important;
     background: #ffffff !important;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04) !important;
-    height: 100% !important;
 }
 section.local-landing-services .flexible-card-grid.mobile-carousel-track .flexible-card .ds-grow__num {
     font-size: 52px !important;
@@ -945,7 +948,6 @@ section.local-landing-locations .flexible-card-grid.mobile-carousel-track .flexi
     border-radius: 18px !important;
     background: #ffffff !important;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04) !important;
-    height: 100% !important;
 }
 
 /* Strategy Section Card in Mobile Carousel */
@@ -958,7 +960,6 @@ section.local-landing-strategy .flexible-card-grid.mobile-carousel-track .flexib
     border-radius: 18px !important;
     background: #ffffff !important;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04) !important;
-    height: 100% !important;
 }
 section.local-landing-strategy .flexible-card-grid.mobile-carousel-track .flexible-card span.flexible-card-workflow-number {
     margin: 0 0 14px 0 !important;
@@ -974,7 +975,6 @@ section.local-landing-why .flexible-card-grid.mobile-carousel-track .flexible-ca
     border-radius: 18px !important;
     background: #ffffff !important;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04) !important;
-    height: 100% !important;
 }
 
 /* Testimonials / Reviews in Mobile Carousel */
@@ -987,10 +987,12 @@ section.local-landing-reviews figure.flexible-testimonial-list-card {
     background: #ffffff !important;
     border: 1px solid #f7a64c !important;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04) !important;
-    height: 100% !important;
 }
 section.local-landing-reviews blockquote {
     padding-top: 12px !important;
+}
+body#page-59 .local-landing-services .local-landing-service-focus {
+    display: none;
 }
 }
 
