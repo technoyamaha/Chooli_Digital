@@ -909,8 +909,6 @@ section.local-landing-click {
 section.local-landing-benefits .flexible-card-grid .flexible-card {
     display: flex !important;
     flex-direction: column !important;
-    text-align: left !important;
-    align-items: flex-start !important;
     padding: 26px 20px !important;
     border-radius: 18px !important;
     overflow: hidden !important;
@@ -954,8 +952,6 @@ section.local-landing-locations .flexible-card-grid.mobile-carousel-track .flexi
 section.local-landing-strategy .flexible-card-grid.mobile-carousel-track .flexible-card {
     display: flex !important;
     flex-direction: column !important;
-    text-align: left !important;
-    align-items: flex-start !important;
     padding: 24px 20px !important;
     border-radius: 18px !important;
     background: #ffffff !important;
@@ -969,8 +965,6 @@ section.local-landing-strategy .flexible-card-grid.mobile-carousel-track .flexib
 section.local-landing-why .flexible-card-grid.mobile-carousel-track .flexible-card {
     display: flex !important;
     flex-direction: column !important;
-    text-align: left !important;
-    align-items: flex-start !important;
     padding: 24px 20px !important;
     border-radius: 18px !important;
     background: #ffffff !important;
