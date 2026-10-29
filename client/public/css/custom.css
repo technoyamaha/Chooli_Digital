@@ -18,6 +18,11 @@
     box-sizing: border-box;
 }
 
+html {
+ scroll-behavior: smooth;
+scroll-padding-top: 100px;
+}
+
 body {
     font-family: 'Golos Text';
 }
@@ -216,15 +221,15 @@ header.main-site-header .container {
 }
 
 .header-nav-col nav.navbar #navbarNav ul {
-    gap: 20px;
+    gap: 15px;
 }
 
 .header-nav-col nav.navbar #navbarNav li.nav-item a {
-    padding: 19px;
+    padding: 12px;
     font-style: normal;
     font-weight: 400;
-    font-size: 22px;
-    line-height: 26px;
+    font-size: 20px;
+    line-height: 24px;
     text-transform: capitalize;
     color: #FFFFFF;
 }
@@ -5188,7 +5193,7 @@ body#page-59 header.main-site-header.sticky .header-inner-grid {
 
 .header-nav-col nav.navbar #navbarNav li.nav-item a.nav-link.service-toggle { padding-right: 20px !important; }
 
-.header-nav-col nav.navbar #navbarNav li.nav-item a { padding: 10px !important; font-size: 18px !important; line-height: 20px !important; }
+.header-nav-col nav.navbar #navbarNav li.nav-item a { padding: 10px !important; font-size: 16px !important; line-height: 18px !important; }
 
 .header-nav-col .contact-btn a { gap: 12px; }
 
@@ -5221,26 +5226,35 @@ h2.sub-h2, .sub-h2 h2, .sub-h2 h1 { font-size: 44px; line-height: 54px; }
 
 .header-nav-col nav.navbar { padding: 8px 32px; }
 
-.header-nav-col nav.navbar #navbarNav li.nav-item a { padding: 15px; }
+.header-nav-col nav.navbar #navbarNav li.nav-item a {
+    font-size: 18px;
+    line-height: 22px;
+}
 
 .header-nav-col nav.navbar #navbarNav ul { gap: 10px; }
 
 .case-study-nationwide-service .ppc-inner-grid { align-items: center; }
 
 .flexible-card-grid.flexible-card-layout-process_flow { gap: 30px; }
-
+    .float-btn { right: 15px; }
 }
 
 @media (max-width:1480px) {
 
     .footer-botom-grid .container { padding-left: 15px; }
 
+
+
+    .header-nav-col nav.navbar { padding: 8px 15px; }
+
     .bottom-list-box .zigzag-wrapper { left: 45%; }
 
-    .header-nav-col nav.navbar #navbarNav li.nav-item a { padding: 15px; font-size: 20px; line-height: 24px; }
-
     .header-nav-col nav.navbar #navbarNav ul { gap: 10px; }
-    .header-nav-col .contact-btn a { padding: 10px 22px; gap: 15px; }
+
+.header-nav-col .contact-btn a {
+    padding: 10px 20px;
+    gap: 10px;
+}
 
     .banner-content h1 { font-size: 100px; line-height: 120px; }
 
@@ -5248,7 +5262,19 @@ h2.sub-h2, .sub-h2 h2, .sub-h2 h1 { font-size: 44px; line-height: 54px; }
 
     .banner-dis { padding: 30px 90px 30px 60px; }
 
-    .contact-btn span.btn-text span.call-text { font-size: 20px; }
+.contact-btn span.btn-text span.call-text {
+    font-size: 16px;
+    line-height: 20px;
+}
+
+    .contact-btn a span.btn-icon {
+    max-width: 30px;
+}
+.contact-btn a span.btn-icon svg {
+    width: 30px;
+    height: 30px;
+}
+
 
     .banner-content .banner-dis p { font-size: 26px; line-height: 38px; }
 
@@ -5383,6 +5409,15 @@ h2.sub-h2, .sub-h2 h2, .sub-h2 h1 { font-size: 44px; line-height: 54px; }
 
     .our-strategic-main-section .flexible-card-has-numbers .flexible-card { gap: 15px; }
 
+    .header-nav-col {
+    gap: 20px;
+}
+.contact-btn span.btn-text span {
+    font-size: 16px;
+    line-height: 22px;
+}
+
+
 }
 
 
@@ -5419,18 +5454,21 @@ h2.sub-h2, .sub-h2 h2, .sub-h2 h1 { font-size: 44px; line-height: 54px; }
 
 .main-logo a img, .footer-logo a img { max-width: 140px; }
 
-.header-nav-col nav.navbar { padding: 10px 20px; }
+.header-nav-col nav.navbar { padding: 10px;}
 
 .header-nav-col nav.navbar #navbarNav ul { gap: 5px; }
 
-.header-nav-col nav.navbar #navbarNav li.nav-item a { padding: 10px; font-size: 18px; line-height: 20px; }
+.header-nav-col nav.navbar #navbarNav li.nav-item a { padding: 9px; }
 
 .header-nav-col .contact-btn a svg { width: 30px; height: 30px; }
 
 .contact-btn span.btn-text { gap: 0; }
 
-.header-nav-col .contact-btn a { padding: 10px 20px; }
-
+.header-nav-col .contact-btn a { padding: 10px 15px; }
+.contact-btn a span.btn-icon svg {
+    width: 25px;
+    height: 25px;
+}
 .banner-content h1 { font-size: 80px; line-height: 100px; }
 
 .awesome-btn .btn-text { font-size: 20px; line-height: 24px; }
@@ -5472,8 +5510,6 @@ h2.sub-h2, .sub-h2 h2, .sub-h2 h1 { font-size: 38px; line-height: 46px; }
 p.disc, .disc, .lets-start-blk-content .ryt-col .disp-blk p { font-size: 18px !important; line-height: 28px !important; }
 
 .main-btn-all .awesome-btn { padding: 5px 5px 5px 22px; }
-
-.contact-btn a span.btn-icon svg { width: 30px; height: 30px; }
 
 .contact-btn span.btn-text span.call-text { font-size: 16px; }
 
@@ -5631,9 +5667,9 @@ section.bussiness-block.seo-service-section .heading-wrapper, .web-developement-
 
 .contact-btn span.btn-text { display: none; }
 
-.header-nav-col { gap: 20px; }
+.header-nav-col { gap: 15px; }
 
-.main-logo a img { max-width: 120px; }
+.main-logo a img { max-width: 100px; }
 
 .header-nav-col nav.navbar #navbarNav li.nav-item a.nav-link.service-toggle { padding-right: 18px !important; }
 
