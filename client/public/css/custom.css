@@ -20,7 +20,7 @@
 
 html {
  scroll-behavior: smooth;
-scroll-padding-top: 100px;
+scroll-padding-top: 120px;
 }
 
 body {
@@ -5458,7 +5458,11 @@ h2.sub-h2, .sub-h2 h2, .sub-h2 h1 { font-size: 44px; line-height: 54px; }
 
 .header-nav-col nav.navbar #navbarNav ul { gap: 5px; }
 
-.header-nav-col nav.navbar #navbarNav li.nav-item a { padding: 9px; }
+.header-nav-col nav.navbar #navbarNav li.nav-item a {
+    padding: 9px;
+    font-size: 16px;
+    line-height: 20px;
+}
 
 .header-nav-col .contact-btn a svg { width: 30px; height: 30px; }
 

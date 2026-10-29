@@ -376,7 +376,9 @@ order: 1;
 .strategyForm p {
     display: none;
 }
-
+.leadBadgeWrapper {
+display: none;
+}
 
 }
 
