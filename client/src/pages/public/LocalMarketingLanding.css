@@ -751,17 +751,17 @@ section.local-landing-faq {
 @media (max-width: 767px) {
     .local-landing-hero-grid { grid-template-columns: 1fr; padding-top: 140px; padding-bottom: 48px; }
     .local-landing-form-section .local-landing-form-grid { grid-template-columns: 1fr; gap: 32px; }
-    .local-landing-locations .flexible-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.local-landing-services .flexible-card {
+    .local-landing-locations .flexible-card-grid:not(.mobile-carousel-track) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.local-landing-services .flexible-card:not(.mobile-carousel-track .flexible-card) {
     grid-template-columns: 1fr;
     gap: 20px;
 }
 .local-landing-why .flexible-card-grid .flexible-card .flexi-card-top-icon-title {
     margin-bottom: 20px;
 }
-    .local-landing-services .flexible-card .disc { grid-column: 1 / -1; }
+    .local-landing-services .flexible-card:not(.mobile-carousel-track .flexible-card) .disc { grid-column: 1 / -1; }
     .local-landing-dark-cta .flexible-cta-banner, .local-landing-contact-strip .flexible-cta-banner { flex-direction: column; align-items: flex-start; gap: 20px; }
-    .local-landing-reviews .flexible-testimonial-card-grid {
+    .local-landing-reviews .flexible-testimonial-card-grid:not(.mobile-carousel-track) {
     grid-template-columns: 1fr;
 }
 .local-landing-dark-cta .flexible-cta-banner, .local-landing-contact-strip .flexible-cta-banner {
@@ -790,7 +790,7 @@ section.local-landing-click .flexible-checklist-column .flexible-checklist-box.w
     padding-bottom: 40px;
     padding-top: 0;
 }
-    .landing-review-grid { grid-template-columns: 1fr; gap: 16px; }
+    .landing-review-grid:not(.mobile-carousel-track) { grid-template-columns: 1fr; gap: 16px; }
     .landing-review-card { padding: 20px; border-radius: 18px; }
     .landing-review-author { flex-wrap: wrap; }
     .landing-review-author strong { font-size: 16px; }
@@ -851,6 +851,147 @@ section.local-landing-click {
 .local-landing-hero-content > div:first-child {
     margin-bottom: 15px;
 }
+.local-landing-hero-grid>div p {display: none;}
+
+/* ==========================================================================
+   MOBILE CAROUSEL ENHANCEMENTS FOR LANDING PAGE
+   Benefits, Services, Locations, Strategy, Why, and Reviews
+   ========================================================================== */
+.local-landing-section .mobile-carousel-track,
+.mobile-carousel-track.landing-review-grid,
+.mobile-carousel-track.flexible-testimonial-card-grid {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    scroll-snap-type: x mandatory !important;
+    scroll-behavior: smooth !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+    grid-template-columns: none !important;
+    gap: 16px !important;
+    padding: 10px 16px 20px !important;
+    margin: 0 -16px !important;
+    align-items: stretch !important;
+}
+
+.local-landing-section .mobile-carousel-track::-webkit-scrollbar,
+.mobile-carousel-track.landing-review-grid::-webkit-scrollbar,
+.mobile-carousel-track.flexible-testimonial-card-grid::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+}
+
+.local-landing-section .mobile-carousel-track > *,
+.mobile-carousel-track.landing-review-grid > *,
+.mobile-carousel-track.flexible-testimonial-card-grid > * {
+    flex: 0 0 86% !important;
+    width: 86% !important;
+    max-width: 360px !important;
+    min-width: 0 !important;
+    scroll-snap-align: center !important;
+    scroll-snap-stop: always !important;
+    box-sizing: border-box !important;
+    height: auto !important;
+    align-self: stretch !important;
+    margin-bottom: 0 !important;
+}
+
+/* Benefits Section Card in Mobile Carousel */
+section.local-landing-benefits .flexible-card-grid .flexible-card {
+    display: flex !important;
+    flex-direction: column !important;
+    text-align: left !important;
+    align-items: flex-start !important;
+    padding: 26px 20px !important;
+    border-radius: 18px !important;
+    overflow: hidden !important;
+    height: 100% !important;
+}
+section.local-landing-benefits .flexible-card-grid .flexible-card .circle-number {
+    margin: 0 0 16px 0 !important;
+}
+
+/* Services Section Card in Mobile Carousel */
+section.local-landing-services .flexible-card-grid.mobile-carousel-track .flexible-card {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 14px !important;
+    padding: 24px 20px !important;
+    border: 1px solid rgba(21, 21, 21, 0.1) !important;
+    border-radius: 18px !important;
+    background: #ffffff !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04) !important;
+    height: 100% !important;
+}
+section.local-landing-services .flexible-card-grid.mobile-carousel-track .flexible-card .ds-grow__num {
+    font-size: 52px !important;
+    line-height: 1 !important;
+    margin: 0 0 4px 0 !important;
+}
+section.local-landing-services .flexible-card-grid.mobile-carousel-track .flexible-card .local-landing-service-description {
+    grid-column: unset !important;
+}
+
+/* Locations Section Card in Mobile Carousel */
+section.local-landing-locations .flexible-card-grid.mobile-carousel-track .flexible-card {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    padding: 24px 20px !important;
+    border-radius: 18px !important;
+    background: #ffffff !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04) !important;
+    height: 100% !important;
+}
+
+/* Strategy Section Card in Mobile Carousel */
+section.local-landing-strategy .flexible-card-grid.mobile-carousel-track .flexible-card {
+    display: flex !important;
+    flex-direction: column !important;
+    text-align: left !important;
+    align-items: flex-start !important;
+    padding: 24px 20px !important;
+    border-radius: 18px !important;
+    background: #ffffff !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04) !important;
+    height: 100% !important;
+}
+section.local-landing-strategy .flexible-card-grid.mobile-carousel-track .flexible-card span.flexible-card-workflow-number {
+    margin: 0 0 14px 0 !important;
+}
+
+/* Why Chooli Section Card in Mobile Carousel */
+section.local-landing-why .flexible-card-grid.mobile-carousel-track .flexible-card {
+    display: flex !important;
+    flex-direction: column !important;
+    text-align: left !important;
+    align-items: flex-start !important;
+    padding: 24px 20px !important;
+    border-radius: 18px !important;
+    background: #ffffff !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04) !important;
+    height: 100% !important;
+}
+
+/* Testimonials / Reviews in Mobile Carousel */
+section.local-landing-reviews .landing-review-card,
+section.local-landing-reviews figure.flexible-testimonial-list-card {
+    display: flex !important;
+    flex-direction: column !important;
+    padding: 24px 20px !important;
+    border-radius: 18px !important;
+    background: #ffffff !important;
+    border: 1px solid #f7a64c !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04) !important;
+    height: 100% !important;
+}
+section.local-landing-reviews blockquote {
+    padding-top: 12px !important;
+}
 }
 
 @media (max-width: 575px) {
@@ -898,7 +1039,7 @@ section.local-landing-services .flexible-card-grid .flexible-card p {
 
 
 @media (max-width: 480px) {
-    .local-landing-section :is(.flexible-card-grid, .flexible-testimonial-card-grid) { grid-template-columns: 1fr !important; }
+    .local-landing-section :is(.flexible-card-grid:not(.mobile-carousel-track), .flexible-testimonial-card-grid:not(.mobile-carousel-track)) { grid-template-columns: 1fr !important; }
     .local-landing-dark-cta .flexible-cta-banner h2 {
     font-size: 28px;
     line-height: 34px;

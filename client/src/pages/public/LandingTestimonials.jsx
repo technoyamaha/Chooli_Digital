@@ -1,4 +1,5 @@
 import { getImageUrl, hasRichText } from '../../utils/flexiblePage';
+import MobileCarousel from '../../components/common/MobileCarousel';
 
 export default function LandingTestimonials({ testimonials }) {
   const reviews = (testimonials || []).filter((item) => hasRichText(item?.quote) || item?.author?.trim());
@@ -6,7 +7,11 @@ export default function LandingTestimonials({ testimonials }) {
   if (!reviews.length) return null;
 
   return (
-    <div className="landing-review-grid" aria-label="Customer reviews">
+    <MobileCarousel
+      itemCount={reviews.length}
+      className="landing-review-grid"
+      ariaLabel="Customer reviews"
+    >
       {reviews.map((review, index) => {
         const rating = Math.round(Math.min(5, Math.max(1, Number(review.rating) || 5)));
         return (
@@ -48,6 +53,6 @@ export default function LandingTestimonials({ testimonials }) {
           </figure>
         );
       })}
-    </div>
+    </MobileCarousel>
   );
 }

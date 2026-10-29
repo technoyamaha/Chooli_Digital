@@ -369,6 +369,9 @@ order: 1;
 .herotitleDesktop {
     display: none;
 }
+.leadBadge{
+    display: none;
+}
 }
 
 @media (max-width: 575px) {

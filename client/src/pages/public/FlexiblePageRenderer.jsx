@@ -17,6 +17,7 @@ import DynamicForm from '../../components/common/DynamicForm';
 import dynamicFormStyles from './DynamicFormSection.module.css';
 import LandingTestimonials from './LandingTestimonials';
 import LandingMobileBar from './LandingMobileBar';
+import MobileCarousel from '../../components/common/MobileCarousel';
 import { LOCAL_MARKETING_SERVICES } from '../../utils/localMarketingLandingPage';
 import './LocalMarketingLanding.css';
 import "../../../src/styles/chooli/inner-pages.css";
@@ -583,7 +584,8 @@ const CardsSection = ({ section, landingFormUrl = '/contact' }) => {
         heading={heading}
       >
         {cards.length > 0 && (
-          <div
+          <MobileCarousel
+            itemCount={cards.length}
             className={classNames(
               'why-choose-ppc-box-wrapper flexible-card-grid',
               `flexible-card-layout-${cardLayout}`,
@@ -592,6 +594,7 @@ const CardsSection = ({ section, landingFormUrl = '/contact' }) => {
               `flexible-card-title-position-${cardTitlePosition}`,
               showNumbers && 'flexible-card-has-numbers',
             )}
+            ariaLabel={section.title ? stripHtml(section.title) : 'Cards'}
           >
             {cards.map((card, index) => (
               <Fragment key={card.id || index}>
@@ -732,8 +735,7 @@ const CardsSection = ({ section, landingFormUrl = '/contact' }) => {
                 )}
               </Fragment>
             ))}
-          </div>
-
+          </MobileCarousel>
         )}
 
         {hasServiceScopeCta && (
@@ -1185,7 +1187,11 @@ const TestimonialSection = ({ section }) => {
       <SectionShell section={section} baseClass="flexible-testimonial-cards-section">
         {heading}
         {testimonials.length > 0 && (
-          <div className="flexible-testimonial-card-grid">
+          <MobileCarousel
+            itemCount={testimonials.length}
+            className="flexible-testimonial-card-grid"
+            ariaLabel="Customer testimonials"
+          >
             {testimonials.map((testimonial, index) => {
               const rating = Math.min(5, Math.max(1, Number(testimonial.rating) || 5));
               const initials = String(testimonial.author || '')
@@ -1232,7 +1238,7 @@ const TestimonialSection = ({ section }) => {
                 </figure>
               );
             })}
-          </div>
+          </MobileCarousel>
         )}
       </SectionShell>
     );
