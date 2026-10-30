@@ -858,7 +858,7 @@ section.local-landing-click {
     margin-bottom: 15px;
 }
 .local-landing-hero-content > div:first-child {
-    margin-bottom: 15px;
+    margin-bottom: 0px;
 }
 
 
