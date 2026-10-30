@@ -141,7 +141,7 @@ const BlogList = () => {
                       <div className="main-news">
                         <div className="news-item">
                           <div className="news-img">
-                            <Link to={`/${mainPost.slug}`}>
+                            <Link to={`/blog/${mainPost.slug}`}>
                               <img
                                 src={getImageUrl(mainPost.featuredImage)}
                                 alt={mainPost.title}
@@ -162,7 +162,7 @@ const BlogList = () => {
                               <span className="date-time-col">
                                 {formatDate(mainPost.createdAt || mainPost.created_at)}
                               </span>
-                              <Link to={`/${mainPost.slug}`} className="read-more">
+                              <Link to={`/blog/${mainPost.slug}`} className="read-more">
                                 Read more
                                 <img src={getAssetPath('/images/orng-arrow.svg')} alt="icon" />
                               </Link>

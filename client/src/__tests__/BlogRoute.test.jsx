@@ -5,6 +5,8 @@ import { render, screen } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
 import App from '../App';
 import BlogCard from '../components/home/BlogCard';
+import BlogList from '../pages/public/BlogList';
+import { InitialDataProvider } from '../context/InitialDataContext';
 
 vi.mock('../pages/public', async () => ({
   SinglePost: (await import('../pages/public/SinglePost')).default,
@@ -38,4 +40,18 @@ it('links homepage blog cards to /blog/:slug', () => {
   const links = screen.getAllByRole('link');
   expect(links).toHaveLength(2);
   links.forEach((link) => expect(link).toHaveAttribute('href', '/blog/marketing-tips'));
+});
+
+it('links every featured and side post on /blog to /blog/:slug', () => {
+  const posts = Array.from({ length: 6 }, (_, index) => ({
+    ...post, id: index + 1, slug: `post-${index + 1}`, title: `Post ${index + 1}`,
+  }));
+  render(<InitialDataProvider data={{ route: { type: 'blog', posts, currentPage: 1, totalPages: 1 } }}>
+    <MemoryRouter><BlogList /></MemoryRouter>
+  </InitialDataProvider>);
+  const links = screen.getAllByRole('link');
+  expect(links).toHaveLength(12);
+  posts.forEach(({ slug }) => {
+    expect(links.filter((link) => link.getAttribute('href') === `/blog/${slug}`)).toHaveLength(2);
+  });
 });
