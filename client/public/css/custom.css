@@ -1975,7 +1975,7 @@ p.disc p:nth-child(even) {
     gap: 10px;
 }
 
-.blog-description h2 {
+.blog-description h1 {
     font-family: Cal Sans;
     font-weight: 400;
     font-size: 50px;
@@ -5374,7 +5374,7 @@ h2.sub-h2, .sub-h2 h2, .sub-h2 h1 { font-size: 44px; line-height: 54px; }
 
     .bottom-blog-content p { font-size: 18px; line-height: 28px; }
 
-    .blog-description h2 { font-size: 40px; line-height: 53px; margin-bottom: 20px; }
+    .blog-description h1 { font-size: 40px; line-height: 53px; margin-bottom: 20px; }
 
     .author-date { margin: 30px 0; }
 
@@ -5647,7 +5647,7 @@ section.cal-to-action-blk { padding-top: 80px; }
 
 .leave-a-reply-form { padding: 40px; }
 
-.blog-description h2 { font-size: 35px; line-height: 45px; }
+.blog-description h1 { font-size: 35px; line-height: 45px; }
 
 .main-quote-content { padding: 30px; }
 
@@ -5865,7 +5865,7 @@ section.cal-to-action-blk { padding-top: 60px; }
 
 .author-date { margin: 20px 0; }
 
-.blog-description h2 { font-size: 30px; line-height: 40px; }
+.blog-description h1 { font-size: 30px; line-height: 40px; }
 
 .bottom-blog-content p { font-size: 16px; line-height: 26px; margin-bottom: 15px; }
 
@@ -6103,7 +6103,7 @@ header.main-site-header { padding: 15px 0 0; }
 
 .blog-detail-img img { border-radius: 15px; }
 
-.blog-description h2 { font-size: 25px; line-height: 33px; margin-bottom: 15px; }
+.blog-description h1 { font-size: 25px; line-height: 33px; margin-bottom: 15px; }
 
 .bottom-blog-content p { margin-bottom: 10px; }
 
@@ -6462,7 +6462,7 @@ form.main-form-register, .admin-main-form-login form.main-login-form { padding: 
 .register-form-btn p, .buttom-form-btn p { font-size: 15px; }
 .author-date span { gap: 5px; font-size: 14px; }
 .author-date { gap: 20px; }
-.blog-description h2 { font-size: 22px; line-height: 31px; margin-bottom: 10px; }
+.blog-description h1 { font-size: 22px; line-height: 31px; margin-bottom: 10px; }
 .blog-description h3 { font-size: 20px; line-height: 28px; margin-bottom: 10px; }
 .blog-description h4 { font-size: 18px; line-height: 26px; margin-bottom: 10px; }
 .blog-description h5 { font-size: 18px; line-height: 26px; margin-bottom: 10px; }
