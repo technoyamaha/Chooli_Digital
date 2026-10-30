@@ -6259,7 +6259,7 @@ body#page-59 header.main-site-header.sticky .main-logo a img {
     margin-bottom: 10px;
 }
 .landing-review-rating {
-    margin-bottom: 0;
+    margin-bottom: 0 !important;
 }
 }
 
