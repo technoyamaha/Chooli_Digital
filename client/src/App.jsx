@@ -136,6 +136,7 @@ function App({ router: RouterComponent = Router, location, initialData = {} }) {
               <Route path="/" element={<Home />} />
               <Route path="/homepage" element={isSsrRender ? <Home /> : <Navigate to="/" replace />} />
               <Route path="/blog" element={<BlogList />} />
+              <Route path="/blog/:slug" element={<SinglePost />} />
               <Route path="/post/:slug" element={<SinglePost />} />
               <Route path="/page/:slug" element={<SinglePage />} />
               <Route path="/category/:slug" element={<CategoryPosts />} />

@@ -152,7 +152,7 @@ const findPublicPageMeta = async (req) => {
     return buildMeta(req);
   }
 
-  const postMatch = path.match(/^\/post\/([^/]+)$/);
+  const postMatch = path.match(/^\/(?:blog|post)\/([^/]+)$/);
   if (postMatch) {
     return getPostMeta(req, postMatch[1], path);
   }
@@ -203,8 +203,9 @@ const getPostMeta = async (req, slug, path) => {
     attributes: ["title", "slug", "content", "excerpt", "featuredImage", "metaTitle", "metaDescription", "noindex", "faq", "updatedAt", "createdAt"],
   });
   if (!post) return buildMeta(req);
+  const canonicalPath = `/blog/${post.slug}`;
   return buildMeta(req, {
-    path,
+    path: canonicalPath,
     title: post.metaTitle || post.title,
     description: post.metaDescription || post.excerpt || truncate(post.content),
     image: post.featuredImage,
@@ -219,7 +220,7 @@ const getPostMeta = async (req, slug, path) => {
       image: post.featuredImage ? absoluteUrl(req, post.featuredImage) : undefined,
       datePublished: post.createdAt,
       dateModified: post.updatedAt,
-      mainEntityOfPage: `${getSiteUrl(req)}${path}`,
+      mainEntityOfPage: `${getSiteUrl(req)}${canonicalPath}`,
     },
   });
 };
@@ -306,7 +307,7 @@ const renderBlogSnapshot = async (req) => {
     `<section>`,
     ...posts.map((post) => [
       `<article>`,
-      `<h2><a href="${escapeHtml(`/${post.slug}`)}">${escapeHtml(post.title)}</a></h2>`,
+      `<h2><a href="${escapeHtml(`/blog/${post.slug}`)}">${escapeHtml(post.title)}</a></h2>`,
       post.createdAt ? `<p><time datetime="${escapeHtml(formatDate(post.createdAt))}">${escapeHtml(formatDate(post.createdAt))}</time></p>` : "",
       `<p>${escapeHtml(post.excerpt || truncate(post.content))}</p>`,
       `</article>`,
@@ -336,7 +337,7 @@ const renderCategorySnapshot = async (req, category) => {
     `<h1>${escapeHtml(category ? category.name : "Category")}</h1>`,
     ...posts.map((post) => [
       `<article>`,
-      `<h2><a href="${escapeHtml(`/${post.slug}`)}">${escapeHtml(post.title)}</a></h2>`,
+      `<h2><a href="${escapeHtml(`/blog/${post.slug}`)}">${escapeHtml(post.title)}</a></h2>`,
       `<p>${escapeHtml(post.excerpt || truncate(post.content))}</p>`,
       `</article>`,
     ].join("")),
@@ -412,7 +413,7 @@ const getSitemapEntries = async (req) => {
 
   return [
     ...STATIC_ROUTES.map((route) => ({ loc: `${siteUrl}${route.path === "/" ? "" : route.path}` })),
-    ...posts.map((post) => ({ loc: `${siteUrl}/${post.slug}`, lastmod: post.updatedAt })),
+    ...posts.map((post) => ({ loc: `${siteUrl}/blog/${post.slug}`, lastmod: post.updatedAt })),
     ...pages.map((page) => ({ loc: `${siteUrl}/${page.slug}`, lastmod: page.updatedAt })),
     ...categories.map((category) => ({ loc: `${siteUrl}/category/${category.slug}`, lastmod: category.updatedAt })),
   ];

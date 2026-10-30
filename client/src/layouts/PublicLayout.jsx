@@ -259,7 +259,7 @@ const PublicLayout = () => {
         mobileInnerBanner: mobileBannerImage,
         showCta: false,
       };
-    } else if (location.pathname.startsWith("/post/")) {
+    } else if (location.pathname.startsWith("/post/") || location.pathname.startsWith("/blog/")) {
       // Use dynamic title and image from child component if available
       return {
         title: dynamicBannerTitle !== null ? dynamicBannerTitle : "Blog Post",

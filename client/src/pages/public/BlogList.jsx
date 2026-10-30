@@ -141,7 +141,7 @@ const BlogList = () => {
                       <div className="main-news">
                         <div className="news-item">
                           <div className="news-img">
-                            <Link to={`/${mainPost.slug}`}>
+                            <Link to={`/blog/${mainPost.slug}`}>
                               <img
                                 src={getImageUrl(mainPost.featuredImage)}
                                 alt={mainPost.title}
@@ -162,7 +162,7 @@ const BlogList = () => {
                               <span className="date-time-col">
                                 {formatDate(mainPost.createdAt || mainPost.created_at)}
                               </span>
-                              <Link to={`/${mainPost.slug}`} className="read-more">
+                              <Link to={`/blog/${mainPost.slug}`} className="read-more">
                                 Read more
                                 <img src={getAssetPath('/images/orng-arrow.svg')} alt="icon" />
                               </Link>
@@ -177,7 +177,7 @@ const BlogList = () => {
                           {sidePosts.map((post) => (
                             <div key={post.id} className="news-item">
                               <div className="news-img">
-                                <Link to={`/${post.slug}`}>
+                                <Link to={`/blog/${post.slug}`}>
                                   <img
                                     src={getImageUrl(post.featuredImage)}
                                     alt={post.title}
@@ -198,7 +198,7 @@ const BlogList = () => {
                                   <span className="date-time-col">
                                     {formatDate(post.createdAt || post.created_at)}
                                   </span>
-                                  <Link to={`/${post.slug}`} className="read-more">
+                                  <Link to={`/blog/${post.slug}`} className="read-more">
                                     Read more
                                     <img src={getAssetPath('/images/orng-arrow.svg')} alt="icon" />
                                   </Link>

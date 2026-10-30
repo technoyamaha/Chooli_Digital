@@ -207,7 +207,7 @@ const loadRouteData = async (path) => {
   const categoryMatch = pathname.match(/^\/category\/([^/]+)$/);
   if (categoryMatch) return loadCategory(categoryMatch[1]);
 
-  const postMatch = pathname.match(/^\/post\/([^/]+)$/);
+  const postMatch = pathname.match(/^\/(?:blog|post)\/([^/]+)$/);
   if (postMatch) {
     const post = await loadPost(postMatch[1]);
     return post ? { type: "post", slug: postMatch[1], post: toJson(post) } : null;
