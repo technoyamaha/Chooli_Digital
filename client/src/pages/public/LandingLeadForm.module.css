@@ -288,7 +288,7 @@
     font-weight: 600;
     color: #171717;
 }
-.herotitleMobile {
+body#page-59 .herotitleMobile {
     display: none;
 }
 
@@ -364,7 +364,6 @@ order: 1;
     order: 3;
 }
 .herotitleMobile {
-    display: block;
     margin-bottom: 15px;
 }
 
