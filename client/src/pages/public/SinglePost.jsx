@@ -221,7 +221,7 @@ const SinglePost = ({ initialPost: resolvedPost = null }) => {
                   {post.comments?.length || 0} Comment{post.comments?.length !== 1 ? 's' : ''}</span>
               </div>
               <div className="blog-description">
-                <h2>{post.title}</h2>
+                <h1>{post.title}</h1>
                 <div className="bottom-blog-content disc" dangerouslySetInnerHTML={{ __html: fixContentImages(post.content) }} />
               </div>
             </div>
