@@ -327,7 +327,7 @@ const HeroSection = ({ section, heroDefaults, previewMode }) => {
           )}
         </div>
         <div className={"testing"}>
-          <div className={`${LandingLeadFormStyle.heroTitle} ${LandingLeadFormStyle.herotitleMobile} `}><h1>Digital Marketing for <font color="#f07027">Louisville &amp; Southern Indiana </font> Businesses</h1></div>
+          <div id="main-title-hide-desktop" className={`${LandingLeadFormStyle.heroTitle} ${LandingLeadFormStyle.herotitleMobile} title-mobile`}><h1>Digital Marketing for <font color="#f07027">Louisville &amp; Southern Indiana </font> Businesses</h1></div>
         
         {section.heroLayout === 'lead_form' && <LandingLeadForm section={section} previewMode={previewMode} strategy={isLocalLanding} badge={isLocalLanding} />}</div>
         <div className={isLocalLanding ? LandingLeadFormStyle.reviewRatingBox : 'd-none'} aria-label="Customer rating: 5 out of 5 based on 17 Google reviews from local businesses">
