@@ -288,7 +288,7 @@
     font-weight: 600;
     color: #171717;
 }
-body#page-59 .herotitleMobile {
+.herotitleMobile {
     display: none;
 }
 
@@ -363,11 +363,11 @@ order: 1;
 .reviewRatingBox {
     order: 3;
 }
-body#page-59 .herotitleMobile {
+.herotitleMobile {
     display: block;
     margin-bottom: 15px;
 }
-body#page-59 .herotitleDesktop {
+.herotitleDesktop {
     display: none;
 }
 .leadBadge{
