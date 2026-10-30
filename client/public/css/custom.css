@@ -3577,7 +3577,7 @@ section.bussiness-block.define_float.seo-high-quality-section.ppc-marketing-sect
 }
 
 .flexible-card-bottom-content {
-    max-width: 780px;
+    max-width: 900px;
     margin: 40px auto 0;
     text-align: center;
 }
@@ -4638,6 +4638,14 @@ span.flexible-testimonial-initials { font-size: 14px; font-weight: 600; color: #
 .flexible-expertise-sla-section.bg-grey { background: #f4f4f4; }
 
 .flexible-expertise-sla-grid { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 70px; align-items: start; }
+
+.expertise-right-col-remove-sec .flexible-expertise-sla-grid {
+    grid-template-columns: 1fr;
+}
+.expertise-right-col-remove-sec .flexible-expertise-sla-grid .flexible-sla-button {
+    width: fit-content;
+}
+
 
 .flexible-expertise-sla-left { min-width: 0; }
 
