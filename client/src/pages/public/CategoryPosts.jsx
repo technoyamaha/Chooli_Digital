@@ -124,7 +124,7 @@ const CategoryPosts = () => {
             {posts.map((post) => (
               <article key={post.id} className={styles.postCard}>
                 {post.featuredImage && (
-                  <Link to={`/post/${post.slug}`} className={styles.imageLink}>
+                  <Link to={`/blog/${post.slug}`} className={styles.imageLink}>
                     <img
                       src={post.featuredImage}
                       alt={post.title}
@@ -134,7 +134,7 @@ const CategoryPosts = () => {
                 )}
                 <div className={styles.postContent}>
                   <h2 className={styles.postTitle}>
-                    <Link to={`/post/${post.slug}`}>{post.title}</Link>
+                    <Link to={`/blog/${post.slug}`}>{post.title}</Link>
                   </h2>
                   <div className={styles.postMeta}>
                     <span className={styles.author}>
@@ -156,7 +156,7 @@ const CategoryPosts = () => {
                       ))}
                     </div>
                   )}
-                  <Link to={`/post/${post.slug}`} className={styles.readMore}>
+                  <Link to={`/blog/${post.slug}`} className={styles.readMore}>
                     Read More →
                   </Link>
                 </div>

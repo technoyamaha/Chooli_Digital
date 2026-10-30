@@ -14,7 +14,7 @@ const SinglePost = ({ initialPost: resolvedPost = null }) => {
     ? initialData.route.post
     : null;
   // Root-level blog URLs are loaded by SlugRouter with the post endpoint.
-  // The explicit /post/:slug route continues to use SSR data or fetch below.
+  // The /blog/:slug and legacy /post/:slug routes use SSR data or fetch below.
   const initialPost = resolvedPost?.slug === slug ? resolvedPost : ssrPost;
   const navigate = useNavigate();
   const { user } = useAuth();
@@ -188,6 +188,7 @@ const SinglePost = ({ initialPost: resolvedPost = null }) => {
         title={metaTitle}
         description={metaDescription}
         image={metaImage}
+        canonical={`/blog/${post.slug}`}
         url={typeof window !== 'undefined' ? window.location.href : ''}
         type="article"
         noindex={post.noindex}

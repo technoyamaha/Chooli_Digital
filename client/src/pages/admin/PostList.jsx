@@ -193,7 +193,7 @@ const PostList = () => {
                   <tr key={post.id}>
                     <td className={styles.titleCell}>
                       <div className={styles.title}>{post.title}</div>
-                      <div className={styles.slug}>/{post.slug}</div>
+                      <div className={styles.slug}>/blog/{post.slug}</div>
                     </td>
                     <td>{post.author?.name || 'Unknown'}</td>
                     <td>{getStatusBadge(post.status)}</td>
