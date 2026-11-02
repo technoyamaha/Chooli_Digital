@@ -19,6 +19,7 @@
     font-family: 'Golos Text';
     text-transform: uppercase;
 }
+.local-landing-mobile-title { display: none; }
 .local-landing-hero-grid > div p { font-size: 16px; line-height: 1.65; }
 .local-landing-hero-grid>div>div {
     text-align: left;
@@ -754,6 +755,16 @@ section.local-landing-faq {
 
 @media (max-width: 767px) {
     .local-landing-hero-grid { grid-template-columns: 1fr; padding-top: 140px; padding-bottom: 48px; }
+    .local-landing-louisville-page .local-landing-hero .local-landing-hero-grid { display: flex; flex-direction: column; }
+    .local-landing-louisville-page .local-landing-hero-grid .local-landing-hero-content { display: contents; }
+    .local-landing-louisville-page .local-landing-hero-grid .local-landing-desktop-title { display: none; }
+    .local-landing-louisville-page .local-landing-hero-grid .local-landing-mobile-title { display: block; }
+    .local-landing-louisville-page .local-landing-mobile-title h1 { margin: 0 0 15px; font-size: 32px; line-height: 1.2; font-weight: 700; text-transform: uppercase; color: #000; }
+    .local-landing-louisville-page .local-landing-mobile-title h1 span { color: #f07027; }
+    .local-landing-louisville-page .local-landing-hero-grid .local-landing-hero-content > :first-child { order: 1; }
+    .local-landing-louisville-page .local-landing-hero-grid .local-landing-hero-content > :not(:first-child) { order: 3; }
+    .local-landing-louisville-page .local-landing-hero-grid > .testing { order: 2; }
+    .local-landing-louisville-page .local-landing-hero-grid > .local-landing-rating { order: 4; }
     .local-landing-form-section .local-landing-form-grid { grid-template-columns: 1fr; gap: 32px; }
     .local-landing-locations .flexible-card-grid:not(.mobile-carousel-track) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .local-landing-services .flexible-card:not(.mobile-carousel-track .flexible-card) {

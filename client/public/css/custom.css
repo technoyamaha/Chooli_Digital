@@ -6016,15 +6016,6 @@ section.bussiness-block.local-business-sec { margin-bottom: 60px; }
     h1#title-landing {
     display: none;
 }
-div#main-title-hide-desktop {
-display: none; 
-}
-
-body#page-59 div#main-title-hide-desktop {
-    display: block;
-}
-
-
 header.main-site-header { padding: 15px 0 0; }
 .banner-content h1 { font-size: 50px; line-height: 60px; }
 

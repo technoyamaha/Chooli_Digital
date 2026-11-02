@@ -266,7 +266,7 @@ const HeroAction = ({ text, url, secondary = false }) => {
     : <Link className={className} to={href}>{content}</Link>;
 };
 
-const HeroSection = ({ section, heroDefaults, previewMode }) => {
+const HeroSection = ({ section, heroDefaults, previewMode, pageSlug }) => {
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
@@ -291,6 +291,7 @@ const HeroSection = ({ section, heroDefaults, previewMode }) => {
 
   const bannerImage = isMobile && mobileImage ? mobileImage : desktopImage;
   const isLocalLanding = (section.customClass || '').split(/\s+/).includes('local-landing-hero');
+  const showLouisvilleMobileTitle = isLocalLanding && pageSlug === 'louisville-local-business-marketing';
   const logo = getImageUrl(section.heroLogo);
   const headline = getHeroHeadlineHtml(section);
   const trustPoints = Array.isArray(section.heroTrustPoints)
@@ -309,7 +310,7 @@ const HeroSection = ({ section, heroDefaults, previewMode }) => {
         {logo && <div className={styles.heroLogo}><img src={logo} alt={section.heroLogoAlt || ''} /></div>}
         <div className={classNames(styles.heroContent, isLocalLanding && 'local-landing-hero-content')}>
           
-          {headline && <div  className={`${styles.heroTitle} ${LandingLeadFormStyle.herotitleDesktop} `} dangerouslySetInnerHTML={{ __html: headline }} />}
+          {headline && <div className={classNames(styles.heroTitle, showLouisvilleMobileTitle && 'local-landing-desktop-title')} dangerouslySetInnerHTML={{ __html: headline }} />}
           {renderRichText(section.body, styles.heroDescription)}
           <div className={classNames(styles.heroActions, isLocalLanding && 'local-landing-hero-actions')}>
             <HeroAction text={section.buttonText} url={section.buttonUrl} />
@@ -327,10 +328,11 @@ const HeroSection = ({ section, heroDefaults, previewMode }) => {
           )}
         </div>
         <div className={"testing"}>
-          <div id="main-title-hide-desktop" className={`${LandingLeadFormStyle.heroTitle} ${LandingLeadFormStyle.herotitleMobile} title-mobile`}><h1>Digital Marketing for <font color="#f07027">Louisville &amp; Southern Indiana </font> Businesses</h1></div>
-        
+        {showLouisvilleMobileTitle && (
+          <div className="local-landing-mobile-title"><h1>Digital Marketing for <span>Louisville &amp; Southern Indiana</span> Businesses</h1></div>
+        )}
         {section.heroLayout === 'lead_form' && <LandingLeadForm section={section} previewMode={previewMode} strategy={isLocalLanding} badge={isLocalLanding} />}</div>
-        <div className={isLocalLanding ? LandingLeadFormStyle.reviewRatingBox : 'd-none'} aria-label="Customer rating: 5 out of 5 based on 17 Google reviews from local businesses">
+        <div className={classNames(isLocalLanding ? LandingLeadFormStyle.reviewRatingBox : 'd-none', isLocalLanding && 'local-landing-rating')} aria-label="Customer rating: 5 out of 5 based on 17 Google reviews from local businesses">
         <div className={LandingLeadFormStyle.avatarGroup}>
           <img src="/images/avatars/client-1.webp" alt="Local business client" className={LandingLeadFormStyle.avatar} width="36" height="36" />
           <img src="/images/avatars/client-2.webp" alt="Local business client" className={LandingLeadFormStyle.avatar} width="36" height="36" />
@@ -1973,7 +1975,7 @@ const ClosingLeadSection = ({ section, settings = {}, previewMode }) => {
   );
 };
 
-const renderSection = (section, childPages, heroDefaults, previewMode, landingFormUrl) => {
+const renderSection = (section, childPages, heroDefaults, previewMode, landingFormUrl, pageSlug) => {
   switch (section.type) {
     case 'dynamic_form':
       return (
@@ -1991,7 +1993,7 @@ const renderSection = (section, childPages, heroDefaults, previewMode, landingFo
         </SectionShell>
       );
     case 'hero':
-      return <HeroSection section={section} heroDefaults={heroDefaults} previewMode={previewMode} />;
+      return <HeroSection section={section} heroDefaults={heroDefaults} previewMode={previewMode} pageSlug={pageSlug} />;
     case 'lead_form':
       if ((section.customClass || '').split(/\s+/).includes('local-landing-closing')) {
         return <ClosingLeadSection section={section} settings={heroDefaults} previewMode={previewMode} />;
@@ -2045,7 +2047,7 @@ const renderSection = (section, childPages, heroDefaults, previewMode, landingFo
 
 
 
-const FlexiblePageRenderer = ({ data, childPages = [], heroDefaults = {}, previewMode = false }) => {
+const FlexiblePageRenderer = ({ data, childPages = [], heroDefaults = {}, previewMode = false, pageSlug = '' }) => {
   const sections = data?.sections || [];
   const isLandingPage = sections.some((section) =>
     (section.customClass || '').split(/\s+/).includes('local-landing-hero'));
@@ -2053,9 +2055,9 @@ const FlexiblePageRenderer = ({ data, childPages = [], heroDefaults = {}, previe
   const landingFormUrl = formAnchor ? `#${formAnchor}` : '/contact';
 
   return (
-  <div className={classNames('flexible-page', sanitizeClassNames(data?.pageClass))}>
+    <div className={classNames('flexible-page', sanitizeClassNames(data?.pageClass), pageSlug === 'louisville-local-business-marketing' && 'local-landing-louisville-page')}>
     {(data?.sections || []).map((section) => {
-      const renderedSection = renderSection(section, childPages, heroDefaults, previewMode, landingFormUrl);
+      const renderedSection = renderSection(section, childPages, heroDefaults, previewMode, landingFormUrl, pageSlug);
       return renderedSection ? (
         <div className="flexible-section-wrap" key={section.id}>
           {renderedSection}

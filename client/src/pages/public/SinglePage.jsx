@@ -176,6 +176,7 @@ const SinglePage = ({ resolvedPage } = {}) => {
       {flexiblePageData ? (
         <FlexiblePageRenderer
           data={flexiblePageData}
+          pageSlug={page.slug}
           childPages={page.children || []}
           heroDefaults={settings}
         />
