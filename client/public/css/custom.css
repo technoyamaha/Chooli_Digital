@@ -5155,6 +5155,7 @@ body#page-59 header.main-site-header.sticky .header-inner-grid {
 
 
 
+
 /*==================----------------Resposnive-start-here---------------------=====================*/
 
 
@@ -5205,6 +5206,23 @@ body#page-59 header.main-site-header.sticky .header-inner-grid {
 .header-nav-col .contact-btn a { gap: 12px; }
 
 }
+
+
+@media (min-width: 1200px) {
+    .bottom-to-col-full-sec .flexible-card-grid.flexible-card-columns-three {
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+}
+
+.bottom-to-col-full-sec .flexible-card-grid.flexible-card-columns-three > .flexible-card {
+    grid-column: span 2 !important;
+}
+
+.bottom-to-col-full-sec .flexible-card-grid.flexible-card-columns-three:has(> .flexible-card:last-child:nth-child(3n + 2)) > .flexible-card:nth-last-child(-n+2) {
+    grid-column: span 3 !important;
+}
+}
+
+
 
 @media (min-width: 992px) {
     .header-nav-col nav.navbar #navbarNav li.nav-item.dropdown:hover ul.submenu {
