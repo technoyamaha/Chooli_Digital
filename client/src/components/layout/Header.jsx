@@ -134,7 +134,7 @@ const Header = ({
       <div className={`float-btn ${contactStyles.widget}`} ref={contactRef}>
         <div id={contactActionsId} className={contactStyles.actions} hidden={!isContactOpen} onClick={() => setIsContactOpen(false)}>
         <div className="contact-btn">
-          <a href={`https://wa.me/${contactPhone.replace(/[^0-9]/g, '')}`} target="_blank" rel="noopener noreferrer" aria-label={whatsappTooltip || 'Chat with Chooli on WhatsApp'}>
+          <a href={`https://wa.me/1${contactPhone.replace(/[^0-9]/g, '')}`} target="_blank" rel="noopener noreferrer" aria-label={whatsappTooltip || 'Chat with Chooli on WhatsApp'}>
             <span className="floating-contact-tooltip" >{whatsappTooltip || 'Chat with Chooli on WhatsApp'}</span>
             <span className="icon">
               <svg width="25" height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">

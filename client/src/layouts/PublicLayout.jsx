@@ -19,6 +19,7 @@ const PublicLayout = () => {
   const [settings, setSettings] = useState(initialLayout.settings || null);
   const [socialLinks, setSocialLinks] = useState(initialLayout.socialLinks || []);
   const [homepageData, setHomepageData] = useState(initialLayout.homepageData || null);
+  const [homepageMeta, setHomepageMeta] = useState(initialLayout.homepageMeta || null);
   const [dynamicBannerTitle, setDynamicBannerTitle] = useState(null);
   const [dynamicBannerImage, setDynamicBannerImage] = useState(null);
   const [heroBannerState, setHeroBannerState] = useState(null);
@@ -157,6 +158,7 @@ const PublicLayout = () => {
     try {
       const response = await api.get("/homepage");
       setHomepageData(response.data.data || []);
+      setHomepageMeta(response.data.meta || null);
     } catch (err) {
       console.error("Error fetching homepage data:", err);
     }
@@ -380,6 +382,7 @@ const PublicLayout = () => {
                 setPageLayout: setPageLayoutState,
                 settings,
                 homepageData,
+                homepageMeta,
               }}
             />
           </main>

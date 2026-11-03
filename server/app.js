@@ -30,6 +30,7 @@ const givingBackPageRoutes = require("./routes/givingBackPageRoutes");
 const seoRoutes = require("./routes/seoRoutes");
 const { findPublicPageMeta, injectSeoIntoHtml } = require("./utils/seo");
 const { loadSsrData } = require("./utils/ssrData");
+const { normalizePublicPath } = require('./utils/publicPath');
 
 const { verifyToken } = require('./middleware/authMiddleware');
 const errorHandler = require('./middleware/errorHandler');
@@ -140,7 +141,7 @@ app.get('*', async (req, res, next) => {
       initialData = await loadSsrData(req.path);
       const ssrModule = await import(`file://${activeSsrEntryPath}`);
       appHtml = ssrModule.render({
-        url: req.originalUrl,
+        url: normalizePublicPath(req.path) === '/' ? '/' : req.originalUrl,
         initialData,
       });
       ssrRendered = true;

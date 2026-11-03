@@ -1,4 +1,6 @@
 const { isFlexiblePageContent } = require('./flexiblePage');
+const { loadHomepageMeta } = require('./homepageMeta');
+const { normalizePublicPath: normalizePath } = require('./publicPath');
 const {
   AboutPageSection,
   AboutPageSectionField,
@@ -48,12 +50,6 @@ const normalizeFaqs = (faq) => {
   return [];
 };
 
-const normalizePath = (path = "/") => {
-  const pathname = path.split("?")[0].split("#")[0] || "/";
-  if (pathname.length > 1) return pathname.replace(/\/+$/, "");
-  return "/";
-};
-
 const loadSections = (SectionModel, FieldModel, where = { is_active: true }) =>
   SectionModel.findAll({
     where,
@@ -65,7 +61,7 @@ const loadSections = (SectionModel, FieldModel, where = { is_active: true }) =>
   });
 
 const loadLayoutData = async () => {
-  const [pages, settings, socialLinks, homepageData] = await Promise.all([
+  const [pages, settings, socialLinks, homepageData, homepageMeta] = await Promise.all([
     Page.findAll({
       where: { status: "published" },
       attributes: ["id", "title", "slug", "menuLocation", "parentId", "template", "priority"],
@@ -77,6 +73,7 @@ const loadLayoutData = async () => {
     Setting.findOne(),
     SocialLink.findAll({ order: [["sort_order", "ASC"]] }).catch(() => []),
     loadSections(HomepageSection, HomepageSectionField).catch(() => []),
+    loadHomepageMeta(),
   ]);
 
   const allPages = toJson(pages) || [];
@@ -93,6 +90,7 @@ const loadLayoutData = async () => {
     settings: toJson(settings) || null,
     socialLinks: toJson(socialLinks) || [],
     homepageData: toJson(homepageData) || [],
+    homepageMeta,
   };
 };
 
