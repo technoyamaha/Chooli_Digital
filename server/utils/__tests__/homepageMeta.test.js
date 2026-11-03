@@ -39,6 +39,16 @@ test('renders saved homepage metadata in the initial HTML', async () => {
   expect(html).toContain('content="Custom home description"');
 });
 
+test.each(['/', '/index.php', '/index.php?ref=home', '/index.html'])('uses homepage SEO and root canonical for %s', async (path) => {
+  const meta = await findPublicPageMeta({ ...req, path });
+  expect(meta.title).toBe('Custom home title');
+  expect(meta.canonicalUrl).toBe('https://example.com/');
+  expect(meta.schema.url).toBe('https://example.com/');
+  const html = injectSeoIntoHtml('<html><head></head><body></body></html>', meta);
+  expect(html).toContain('rel="canonical" href="https://example.com/"');
+  expect(html).toContain('property="og:url" content="https://example.com/"');
+});
+
 test.each([null, { metaTitle: '', metaDescription: '' }])('falls back to site settings without homepage SEO fields: %p', async (page) => {
   Page.findOne.mockResolvedValue(page);
   expect(await findPublicPageMeta(req)).toMatchObject({ title: 'Site title', description: 'Site description' });

@@ -1,5 +1,6 @@
 const { isFlexiblePageContent } = require('./flexiblePage');
 const { loadHomepageMeta } = require('./homepageMeta');
+const { normalizePublicPath: normalizePath } = require('./publicPath');
 const {
   AboutPageSection,
   AboutPageSectionField,
@@ -47,12 +48,6 @@ const normalizeFaqs = (faq) => {
   if (Array.isArray(parsedFaq.items)) return parsedFaq.items;
   if (parsedFaq.question || parsedFaq.answer) return [parsedFaq];
   return [];
-};
-
-const normalizePath = (path = "/") => {
-  const pathname = path.split("?")[0].split("#")[0] || "/";
-  if (pathname.length > 1) return pathname.replace(/\/+$/, "");
-  return "/";
 };
 
 const loadSections = (SectionModel, FieldModel, where = { is_active: true }) =>

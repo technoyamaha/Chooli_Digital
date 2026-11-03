@@ -40,3 +40,7 @@ test('does not load service sections at a URL that was not saved', async () => {
   expect((await loadSsrData('/incorrect/web-dev')).route).toBeNull();
   expect(SubServicePageSection.findAll).not.toHaveBeenCalled();
 });
+
+test.each(['/', '/index.php', '/index.html'])('loads homepage data for default document %s', async (path) => {
+  expect((await loadSsrData(path)).route).toMatchObject({ type: 'home' });
+});

@@ -1,6 +1,7 @@
 const { Op } = require("sequelize");
 const { Post, Page, Category, Setting } = require("../models");
 const { loadHomepageMeta } = require('./homepageMeta');
+const { normalizePublicPath: normalizePath } = require('./publicPath');
 
 const DEFAULT_SITE_NAME = "Chooli Digital";
 const DEFAULT_DESCRIPTION = "Chooli Digital Marketing";
@@ -99,17 +100,11 @@ const absoluteUrl = (req, value = "") => {
   return `${baseUrl}${value.startsWith("/") ? "" : "/"}${value}`;
 };
 
-const normalizePath = (path = "/") => {
-  const pathname = path.split("?")[0].split("#")[0] || "/";
-  if (pathname.length > 1) return pathname.replace(/\/+$/, "");
-  return "/";
-};
-
 const buildMeta = (req, data = {}) => {
   const siteUrl = getSiteUrl(req);
   const pathname = normalizePath(data.path || req.path);
   const canonicalPath = PPC_ALIASES.has(pathname) ? "/pay-per-click" : pathname;
-  const canonicalUrl = `${siteUrl}${canonicalPath === "/" ? "" : canonicalPath}`;
+  const canonicalUrl = `${siteUrl}${canonicalPath}`;
   const title = data.title || DEFAULT_SITE_NAME;
   const description = data.description || DEFAULT_DESCRIPTION;
   const image = absoluteUrl(req, data.image);
