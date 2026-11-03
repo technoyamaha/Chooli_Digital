@@ -5152,7 +5152,9 @@ body#page-59 header.main-site-header.sticky .main-logo a img {
 body#page-59 header.main-site-header.sticky .header-inner-grid {
     align-items: center;
 }
-
+.expertise-sla-left-col-full-sec .flexible-expertise-sla-grid {
+    grid-template-columns: 1fr;
+}
 
 
 
