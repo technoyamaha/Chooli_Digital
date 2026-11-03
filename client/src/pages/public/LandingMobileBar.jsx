@@ -21,7 +21,7 @@ export default function LandingMobileBar({ formUrl, settings }) {
         </svg>
       </a>
       <a className="landing-mobile-demo" href={formUrl}>Request Free 30-Minute Call</a>
-      <a className="landing-mobile-whatsapp" href={`https://wa.me/${phone.replace(/[^0-9]/g, '')}`} aria-label={settings.whatsappTooltip || 'Chat with Chooli on WhatsApp'}>
+      <a className="landing-mobile-whatsapp" href={`https://wa.me/1${phone.replace(/[^0-9]/g, '')}`} aria-label={settings.whatsappTooltip || 'Chat with Chooli on WhatsApp'}>
         <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M21 11.5a9 9 0 0 1-13.4 7.9L2 21l1.6-5.4A9 9 0 1 1 21 11.5Z" />
           <path d="m8 7 1.5 3-1 1a10 10 0 0 0 4.5 4l1-1 3 1.5c-.5 2-2 2-3 1.5-4-1.5-7-4.5-8-8C5.5 8 6.5 7 8 7Z" fill="currentColor" stroke="none" />
