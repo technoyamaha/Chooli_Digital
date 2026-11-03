@@ -190,23 +190,6 @@
     font-weight: 800;
 }
 
-.flexible-card-title-link {
-    color: inherit;
-    text-decoration: none;
-}
-
-.flexible-card-title-link:hover,
-.flexible-card-title-link:focus-visible {
-    color: #f07027;
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 3px;
-}
-
-.flexible-card-title-link h3 {
-    color: inherit;
-}
-
 @media (max-width:1600px) {
     .heroTitle{
     font-size: 54px;

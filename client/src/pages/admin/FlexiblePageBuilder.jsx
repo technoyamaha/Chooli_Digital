@@ -3510,8 +3510,8 @@ const RepeaterEditor = ({
                 />
               </div>
               <div className={styles.field}>
-                <label>Footer Meta</label>
-                <input
+                <label>Footer Meta (inline HTML supported)</label>
+                <textarea
                   value={item.footerMeta || ''}
                   onChange={(event) =>
                     onUpdateItem(sectionIndex, collectionKey, itemIndex, {
@@ -3537,7 +3537,7 @@ const RepeaterEditor = ({
               </div>
               <div className={styles.field}>
                 <label>Footer Label / Button Text</label>
-                <input
+                <textarea
                   value={item.footerLabel || ''}
                   onChange={(event) =>
                     onUpdateItem(sectionIndex, collectionKey, itemIndex, {
@@ -3546,6 +3546,11 @@ const RepeaterEditor = ({
                   }
                   placeholder="e.g. Agency Pillar 01"
                 />
+                <small className={styles.hint}>
+                  Service Scope cards support inline HTML, for example:{' '}
+                  <code>{'Build custom landing pages that support <a href="/ppc-management">PPC management services</a>.'}</code>
+                  {' '}When using HTML here, add links directly in the text; Card Link URL is used for plain text labels.
+                </small>
               </div>
               <div className={styles.field}>
                 <label>Card Link URL</label>
