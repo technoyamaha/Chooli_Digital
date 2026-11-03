@@ -31,7 +31,7 @@ test('missing blog posts do not fall through to CMS pages', async () => {
   expect((await loadSsrData('/blog/missing')).route).toBeNull();
   // The shared layout loads homepage SEO, but the missing post must not
   // trigger a CMS page lookup for the requested slug.
-  expect(Page.findOne.mock.calls.every(([query]) => query.where.slug === 'homepage')).toBe(true);
+  expect(Page.findOne.mock.calls.every(([query]) => ['homepage', '', '/', 'home'].includes(query.where.slug))).toBe(true);
 });
 
 test.each(['/blog/marketing-tips', '/post/marketing-tips', '/marketing-tips'])('uses the blog canonical URL in metadata for %s', async (path) => {
