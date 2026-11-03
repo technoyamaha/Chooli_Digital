@@ -64,7 +64,7 @@ const HomeFaqSection = ({ faqItems }) => {
 const Home = () => {
   const initialData = useInitialData();
   const initialHome = initialData.route?.type === 'home' ? initialData.route : null;
-  const { settings, homepageData } = useOutletContext() || {};
+  const { settings, homepageData, homepageMeta } = useOutletContext() || {};
   const [posts, setPosts] = useState(initialHome?.posts || []);
   const [loading, setLoading] = useState(!initialHome);
   const [error, setError] = useState(null);
@@ -128,8 +128,8 @@ const Home = () => {
 
   if (loading) return <Loading />;
 
-  const siteTitle = settings?.siteTitle || 'Chooli Digital';
-  const siteDescription = settings?.siteDescription || 'A modern content management system built with React and Node.js';
+  const siteTitle = homepageMeta?.metaTitle || settings?.siteTitle || 'Chooli Digital';
+  const siteDescription = homepageMeta?.metaDescription || settings?.siteDescription || 'A modern content management system built with React and Node.js';
   
   // Get dynamic sections data
   const bannerSection = getSection('banner');

@@ -1,4 +1,5 @@
 const { HomepageSection, HomepageSectionField } = require("../models");
+const { loadHomepageMeta } = require('../utils/homepageMeta');
 
 const getHomepageOLD = async (req, res, next) => {
   try {
@@ -30,7 +31,8 @@ const getHomepage = async (req, res, next) => {
       return sectionJSON;
     });
 
-    res.json({ success: true, data: filteredSections });
+    const meta = await loadHomepageMeta();
+    res.json({ success: true, data: filteredSections, meta });
   } catch (error) {
     next(error);
   }

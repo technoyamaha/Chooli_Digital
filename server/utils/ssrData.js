@@ -1,4 +1,5 @@
 const { isFlexiblePageContent } = require('./flexiblePage');
+const { loadHomepageMeta } = require('./homepageMeta');
 const {
   AboutPageSection,
   AboutPageSectionField,
@@ -65,7 +66,7 @@ const loadSections = (SectionModel, FieldModel, where = { is_active: true }) =>
   });
 
 const loadLayoutData = async () => {
-  const [pages, settings, socialLinks, homepageData] = await Promise.all([
+  const [pages, settings, socialLinks, homepageData, homepageMeta] = await Promise.all([
     Page.findAll({
       where: { status: "published" },
       attributes: ["id", "title", "slug", "menuLocation", "parentId", "template", "priority"],
@@ -77,6 +78,7 @@ const loadLayoutData = async () => {
     Setting.findOne(),
     SocialLink.findAll({ order: [["sort_order", "ASC"]] }).catch(() => []),
     loadSections(HomepageSection, HomepageSectionField).catch(() => []),
+    loadHomepageMeta(),
   ]);
 
   const allPages = toJson(pages) || [];
@@ -93,6 +95,7 @@ const loadLayoutData = async () => {
     settings: toJson(settings) || null,
     socialLinks: toJson(socialLinks) || [],
     homepageData: toJson(homepageData) || [],
+    homepageMeta,
   };
 };
 
