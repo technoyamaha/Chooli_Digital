@@ -919,3 +919,32 @@ section.bussiness-block.define_float.contact-section p.disc {
     border-radius: 30px;
 }
 
+.flexible-technical-task { margin-top: 28px; padding: 18px; border: 1px solid #f070274d; border-radius: 14px; background: #fff8f2; }
+.flexible-technical-task h3 { margin: 0 0 12px; color: #2875c7; font-size: 18px; }
+.flexible-technical-task table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.flexible-technical-task th, .flexible-technical-task td { padding: 9px 10px; border-bottom: 1px solid #eadfd7; text-align: left; vertical-align: top; }
+.flexible-technical-task thead th { font-weight: 700; }
+.flexible-technical-task tbody th { width: 28%; font-weight: 700; }
+
+.flexible-expertise-sla-right .flexible-technical-task h3 {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    margin: 0 0 12px !important;
+    color: #1d1d1d !important;
+    font-size: 17px !important;
+    line-height: 1.25 !important;
+}
+.flexible-expertise-sla-right .flexible-technical-task-icon {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 28px !important;
+    height: 28px !important;
+    flex: 0 0 28px !important;
+    border-radius: 50% !important;
+    color: #f07027 !important;
+    background: #ffe2c9 !important;
+    font-size: 16px !important;
+}
+

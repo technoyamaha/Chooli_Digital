@@ -637,6 +637,8 @@ const FlexiblePageBuilder = () => {
         ? createFlexibleComparisonItem()
       : collectionKey === 'slaBenchmarks'
         ? createFlexibleBenchmark()
+      : collectionKey === 'technicalTaskRows'
+        ? { id: `technical-task-row-${Date.now()}`, label: '', value: '' }
       : ['textMediaMetrics', 'statisticsMetrics'].includes(collectionKey)
         ? createFlexibleMetric()
         : createFlexibleCard();
@@ -2899,6 +2901,29 @@ const ExpertiseSlaEditor = ({
         </div>
       ))}
     </div>
+    <div className={styles.itemCard}>
+      <h4>Illustrative Technical Task (Optional)</h4>
+      <div className={styles.field}>
+        <label>Title</label>
+        <input value={section.technicalTaskTitle || ''} onChange={(event) => onUpdate({ technicalTaskTitle: event.target.value })} placeholder="Illustrative technical task" />
+      </div>
+      <div className={styles.repeaterSection}>
+        <div className={styles.itemToolbar}>
+          <h4>Table Rows (Optional)</h4>
+          <button className={styles.addButton} type="button" onClick={() => onAddItem(sectionIndex, 'technicalTaskRows')}>+ Add Row</button>
+        </div>
+        {(section.technicalTaskRows || []).map((row, rowIndex) => (
+          <div className={styles.itemCard} key={row.id || `technical-task-row-${rowIndex}`}>
+            <div className={styles.itemToolbar}><h4>Row {rowIndex + 1}</h4><button className={styles.dangerButton} type="button" onClick={() => onDeleteItem(sectionIndex, 'technicalTaskRows', rowIndex)}>Delete</button></div>
+            <div className={styles.grid}>{['label', 'value'].map((key) => <div className={styles.field} key={key}><label>{key === 'label' ? 'Element' : 'Example'}</label><input value={row[key] || ''} onChange={(event) => onUpdateItem(sectionIndex, 'technicalTaskRows', rowIndex, { [key]: event.target.value })} /></div>)}</div>
+          </div>
+        ))}
+      </div>
+      <div className={styles.field}>
+        <label>Editor Content (Optional)</label>
+        <FlexibleHtmlEditor value={section.technicalTaskContent || ''} onChange={(value) => onUpdate({ technicalTaskContent: value })} minHeight={180} />
+      </div>
+    </div>
   </>
 );
 
@@ -3510,8 +3535,8 @@ const RepeaterEditor = ({
                 />
               </div>
               <div className={styles.field}>
-                <label>Footer Meta</label>
-                <input
+                <label>Footer Meta (inline HTML supported)</label>
+                <textarea
                   value={item.footerMeta || ''}
                   onChange={(event) =>
                     onUpdateItem(sectionIndex, collectionKey, itemIndex, {
@@ -3537,7 +3562,7 @@ const RepeaterEditor = ({
               </div>
               <div className={styles.field}>
                 <label>Footer Label / Button Text</label>
-                <input
+                <textarea
                   value={item.footerLabel || ''}
                   onChange={(event) =>
                     onUpdateItem(sectionIndex, collectionKey, itemIndex, {
@@ -3546,6 +3571,11 @@ const RepeaterEditor = ({
                   }
                   placeholder="e.g. Agency Pillar 01"
                 />
+                <small className={styles.hint}>
+                  Service Scope cards support inline HTML, for example:{' '}
+                  <code>{'Build custom landing pages that support <a href="/ppc-management">PPC management services</a>.'}</code>
+                  {' '}When using HTML here, add links directly in the text; Card Link URL is used for plain text labels.
+                </small>
               </div>
               <div className={styles.field}>
                 <label>Card Link URL</label>

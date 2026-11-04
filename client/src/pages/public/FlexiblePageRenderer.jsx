@@ -103,12 +103,9 @@ const renderTitle = (html) =>
 const getCardTitleHtml = (html) =>
   String(html || '').replace(/^\s*<(h[1-6])\b[^>]*>/i, '').replace(/<\/h[1-6]>\s*$/i, '');
 
-const renderCardTitle = (title, href, className = '') => {
+const renderCardTitle = (title, className = '') => {
   if (!hasRichText(title)) return null;
-  const heading = <h3 className={className || undefined} dangerouslySetInnerHTML={{ __html: getCardTitleHtml(title) }} />;
-  return hasPlainText(href)
-    ? <a className="flexible-card-title-link" href={href}>{heading}</a>
-    : heading;
+  return <h3 className={className || undefined} dangerouslySetInnerHTML={{ __html: getCardTitleHtml(title) }} />;
 };
 
 const hasPlainText = hasDisplayContent;
@@ -649,10 +646,10 @@ const CardsSection = ({ section, landingFormUrl = '/contact' }) => {
 
                   {isLandingServices ? (
                     <div className="local-landing-service-title">
-                      {renderCardTitle(card.title, card.linkUrl)}
+                      {renderCardTitle(card.title)}
                       {hasPlainText(card.subtitle) && <small>{card.subtitle}</small>}
                     </div>
-                  ) : renderCardTitle(card.title, card.linkUrl)}
+                  ) : renderCardTitle(card.title)}
                   {isLandingServices && (
                     <div className="local-landing-service-description">
                       {renderRichText(card.body, 'disc')}
@@ -717,12 +714,14 @@ const CardsSection = ({ section, landingFormUrl = '/contact' }) => {
                   {cardLayout === 'service_scope' &&
                     (hasPlainText(card.footerLabel) || hasPlainText(card.footerMeta)) && (
                       <div className="flexible-service-scope-footer">
-                        {card.linkUrl ? (
+                        {/<[a-z][\s\S]*>/i.test(card.footerLabel || '') ? (
+                          <span dangerouslySetInnerHTML={{ __html: card.footerLabel }} />
+                        ) : card.linkUrl ? (
                           <a href={card.linkUrl}>{card.footerLabel || 'Learn more'}</a>
                         ) : (
                           <span>{card.footerLabel}</span>
                         )}
-                        {hasPlainText(card.footerMeta) && <small>{card.footerMeta}</small>}
+                        {hasPlainText(card.footerMeta) && <small dangerouslySetInnerHTML={{ __html: card.footerMeta }} />}
                       </div>
                     )}
                 </div>
@@ -836,7 +835,7 @@ const ComparisonColumn = ({ section, side, positive }) => {
                 alt={item.iconAlt || `${side} row icon`}
               />
               <div>
-                {renderCardTitle(item.title, item.linkUrl)}
+                {renderCardTitle(item.title)}
                 {renderRichText(item.body)}
               </div>
             </div>
@@ -937,8 +936,10 @@ const ExpertiseSlaSection = ({ section }) => {
     section.slaBadge,
     section.slaButtonText,
   ].some(hasPlainText);
+  const taskRows = (section.technicalTaskRows || []).filter((row) => hasPlainText(row?.label) || hasPlainText(row?.value));
+  const hasTechnicalTask = (section.technicalTaskMode === 'editor' && hasRichText(section.technicalTaskContent)) || taskRows.length > 0;
 
-  if (!hasIntro && !hasPanel && !expertiseItems.length) return null;
+  if (!hasIntro && !hasPanel && !expertiseItems.length && !hasTechnicalTask) return null;
 
   return (
     <SectionShell section={section} baseClass="flexible-expertise-sla-section">
@@ -998,6 +999,7 @@ const ExpertiseSlaSection = ({ section }) => {
           )}
         </div>
 
+        <div className="flexible-expertise-sla-right">
         {expertiseItems.length > 0 && (
           <div className="flexible-expertise-list">
             {expertiseItems.map((item, index) => (
@@ -1022,6 +1024,18 @@ const ExpertiseSlaSection = ({ section }) => {
             ))}
           </div>
         )}
+        {taskRows.length > 0 && (
+          <aside className="flexible-technical-task">
+            <h3><span className="flexible-technical-task-icon" aria-hidden="true">⚙</span>{section.technicalTaskTitle || 'Illustrative technical task'}</h3>
+            <table><thead><tr><th>Element</th><th>Example</th></tr></thead><tbody>{taskRows.map((row, index) => <tr key={row.id || index}><th dangerouslySetInnerHTML={{ __html: row.label || '' }} /><td dangerouslySetInnerHTML={{ __html: row.value || '' }} /></tr>)}</tbody></table>
+          </aside>
+        )}
+        {hasRichText(section.technicalTaskContent) && (
+          <aside className="flexible-technical-task flexible-technical-task-editor">
+            <div dangerouslySetInnerHTML={{ __html: section.technicalTaskContent }} />
+          </aside>
+        )}
+        </div>
       </div>
     </SectionShell>
   );
@@ -1058,7 +1072,7 @@ const SubscriptionPlansSection = ({ section }) => {
                   {plan.badge}
                 </span>
               )}
-              {renderCardTitle(plan.title, plan.linkUrl || plan.planButtonUrl, 'flexible-subscription-plan-title')}
+              {renderCardTitle(plan.title, 'flexible-subscription-plan-title')}
               {hasRichText(plan.body) && (
                 <div className="flexible-subscription-plan-description">
                   {hasPlainText(plan.planDescriptionTitle) && <p><b>{plan.planDescriptionTitle}</b></p>}
@@ -1864,7 +1878,7 @@ const CarouselSection = ({ section }) => {
                   </div>
                 )}
                 <div className="ds-challenge__content">
-                  {renderCardTitle(card.title, card.linkUrl)}
+                  {renderCardTitle(card.title)}
                   {hasRichText(card.body) && (
                     <p dangerouslySetInnerHTML={{ __html: card.body }} />
                   )}

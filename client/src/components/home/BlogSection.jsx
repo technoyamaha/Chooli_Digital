@@ -19,9 +19,10 @@ const BlogSection = ({ title, posts, ctaText = "Read more blogs", ctaLink }) => 
                 <div className="main-news">
                   <BlogCard post={posts[0]} featured />
                 </div>
+
                 {posts.length > 1 && (
                   <div className="main-news-grid">
-                    {posts.slice(1).map((post) => (
+                    {posts.slice(1, 3).map((post) => (
                       <BlogCard key={post.id} post={post} />
                     ))}
                   </div>
