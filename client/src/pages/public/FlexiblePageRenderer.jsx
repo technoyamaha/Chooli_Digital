@@ -936,8 +936,10 @@ const ExpertiseSlaSection = ({ section }) => {
     section.slaBadge,
     section.slaButtonText,
   ].some(hasPlainText);
+  const taskRows = (section.technicalTaskRows || []).filter((row) => hasPlainText(row?.label) || hasPlainText(row?.value));
+  const hasTechnicalTask = (section.technicalTaskMode === 'editor' && hasRichText(section.technicalTaskContent)) || taskRows.length > 0;
 
-  if (!hasIntro && !hasPanel && !expertiseItems.length) return null;
+  if (!hasIntro && !hasPanel && !expertiseItems.length && !hasTechnicalTask) return null;
 
   return (
     <SectionShell section={section} baseClass="flexible-expertise-sla-section">
@@ -997,6 +999,7 @@ const ExpertiseSlaSection = ({ section }) => {
           )}
         </div>
 
+        <div className="flexible-expertise-sla-right">
         {expertiseItems.length > 0 && (
           <div className="flexible-expertise-list">
             {expertiseItems.map((item, index) => (
@@ -1021,6 +1024,18 @@ const ExpertiseSlaSection = ({ section }) => {
             ))}
           </div>
         )}
+        {taskRows.length > 0 && (
+          <aside className="flexible-technical-task">
+            <h3><span className="flexible-technical-task-icon" aria-hidden="true">⚙</span>{section.technicalTaskTitle || 'Illustrative technical task'}</h3>
+            <table><thead><tr><th>Element</th><th>Example</th></tr></thead><tbody>{taskRows.map((row, index) => <tr key={row.id || index}><th dangerouslySetInnerHTML={{ __html: row.label || '' }} /><td dangerouslySetInnerHTML={{ __html: row.value || '' }} /></tr>)}</tbody></table>
+          </aside>
+        )}
+        {hasRichText(section.technicalTaskContent) && (
+          <aside className="flexible-technical-task flexible-technical-task-editor">
+            <div dangerouslySetInnerHTML={{ __html: section.technicalTaskContent }} />
+          </aside>
+        )}
+        </div>
       </div>
     </SectionShell>
   );

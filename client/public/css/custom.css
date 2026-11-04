@@ -4634,6 +4634,69 @@ span.flexible-testimonial-initials { font-size: 14px; font-weight: 600; color: #
 .flexible-expertise-sla-section.bg-grey { background: #f4f4f4; }
 
 .flexible-expertise-sla-grid { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 70px; align-items: start; }
+.flexible-expertise-sla-right { min-width: 0; }
+.flexible-expertise-sla-right .flexible-technical-task { margin-top: 28px; }
+.flexible-expertise-sla-right .flexible-technical-task-editor { margin-top: 18px; }
+.flexible-expertise-sla-right .flexible-technical-task {
+  padding: 16px 18px 18px;
+  border: 1px solid #f2b98f;
+  border-radius: 14px;
+  background: #fff5eb;
+}
+.flexible-expertise-sla-right .flexible-technical-task h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px;
+  color: #1d1d1d;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-transform: none;
+}
+.flexible-technical-task-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: #f07027;
+  background: #ffe2c9;
+  font-size: 16px;
+  line-height: 1;
+}
+.flexible-expertise-sla-right .flexible-technical-task table {
+  width: 100%;
+  overflow: hidden;
+  border: 0;
+  border-radius: 10px;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #fff;
+}
+.flexible-expertise-sla-right .flexible-technical-task th,
+.flexible-expertise-sla-right .flexible-technical-task td {
+  padding: 8px 12px;
+  border-right: 1px solid #e6e9ef;
+  border-bottom: 1px solid #e6e9ef;
+  color: #273246;
+  font-size: 12px;
+  line-height: 1.35;
+  text-align: left;
+  vertical-align: top;
+}
+.flexible-expertise-sla-right .flexible-technical-task th:last-child,
+.flexible-expertise-sla-right .flexible-technical-task td:last-child { border-right: 0; }
+.flexible-expertise-sla-right .flexible-technical-task tbody tr:last-child th,
+.flexible-expertise-sla-right .flexible-technical-task tbody tr:last-child td { border-bottom: 0; }
+.flexible-expertise-sla-right .flexible-technical-task thead th {
+  color: #33415c;
+  background: #f5f7fb;
+  font-weight: 700;
+}
+.flexible-expertise-sla-right .flexible-technical-task tbody th { width: 28%; font-weight: 700; }
 
 .expertise-right-col-remove-sec .flexible-expertise-sla-grid {
     grid-template-columns: 1fr;

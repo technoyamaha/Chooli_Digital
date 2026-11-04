@@ -637,6 +637,8 @@ const FlexiblePageBuilder = () => {
         ? createFlexibleComparisonItem()
       : collectionKey === 'slaBenchmarks'
         ? createFlexibleBenchmark()
+      : collectionKey === 'technicalTaskRows'
+        ? { id: `technical-task-row-${Date.now()}`, label: '', value: '' }
       : ['textMediaMetrics', 'statisticsMetrics'].includes(collectionKey)
         ? createFlexibleMetric()
         : createFlexibleCard();
@@ -2898,6 +2900,29 @@ const ExpertiseSlaEditor = ({
           />
         </div>
       ))}
+    </div>
+    <div className={styles.itemCard}>
+      <h4>Illustrative Technical Task (Optional)</h4>
+      <div className={styles.field}>
+        <label>Title</label>
+        <input value={section.technicalTaskTitle || ''} onChange={(event) => onUpdate({ technicalTaskTitle: event.target.value })} placeholder="Illustrative technical task" />
+      </div>
+      <div className={styles.repeaterSection}>
+        <div className={styles.itemToolbar}>
+          <h4>Table Rows (Optional)</h4>
+          <button className={styles.addButton} type="button" onClick={() => onAddItem(sectionIndex, 'technicalTaskRows')}>+ Add Row</button>
+        </div>
+        {(section.technicalTaskRows || []).map((row, rowIndex) => (
+          <div className={styles.itemCard} key={row.id || `technical-task-row-${rowIndex}`}>
+            <div className={styles.itemToolbar}><h4>Row {rowIndex + 1}</h4><button className={styles.dangerButton} type="button" onClick={() => onDeleteItem(sectionIndex, 'technicalTaskRows', rowIndex)}>Delete</button></div>
+            <div className={styles.grid}>{['label', 'value'].map((key) => <div className={styles.field} key={key}><label>{key === 'label' ? 'Element' : 'Example'}</label><input value={row[key] || ''} onChange={(event) => onUpdateItem(sectionIndex, 'technicalTaskRows', rowIndex, { [key]: event.target.value })} /></div>)}</div>
+          </div>
+        ))}
+      </div>
+      <div className={styles.field}>
+        <label>Editor Content (Optional)</label>
+        <FlexibleHtmlEditor value={section.technicalTaskContent || ''} onChange={(value) => onUpdate({ technicalTaskContent: value })} minHeight={180} />
+      </div>
     </div>
   </>
 );
