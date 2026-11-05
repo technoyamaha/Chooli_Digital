@@ -560,6 +560,12 @@ const CardsSection = ({ section, landingFormUrl = '/contact' }) => {
   const showNumbers = Boolean(section.cardNumbering || cardLayout === 'service_grid');
   const cardCount = Math.min(cards.length, 3);
   const hasBottomContent = hasRichText(section.cardBottomContent);
+  const technicalTaskColumns = (section.technicalTaskColumns || []).filter((column) => hasPlainText(column?.heading));
+  const technicalTaskRows = (section.technicalTaskRows || []).filter((row) =>
+    technicalTaskColumns.length > 0
+      ? (Array.isArray(row?.cells) && row.cells.some(hasPlainText))
+      : hasPlainText(row?.label) || hasPlainText(row?.value));
+  const hasTechnicalTask = technicalTaskRows.length > 0 || hasRichText(section.technicalTaskContent);
   const hasCardCta = hasPlainText(section.cardCtaButtonText);
   const serviceScopeCta = getServiceScopeCta(section);
   const hasServiceScopeCta = cardLayout === 'service_scope' && [
@@ -571,7 +577,7 @@ const CardsSection = ({ section, landingFormUrl = '/contact' }) => {
     ? section.cardTitlePosition
     : 'center';
 
-  if (!heading && !cards.length && !hasBottomContent && !hasServiceScopeCta && !hasCardCta) return null;
+  if (!heading && !cards.length && !hasBottomContent && !hasServiceScopeCta && !hasCardCta && !hasTechnicalTask) return null;
 
   return (
     <SectionShell
@@ -756,6 +762,17 @@ const CardsSection = ({ section, landingFormUrl = '/contact' }) => {
         )}
         {cardLayout !== 'service_scope' &&
           renderRichText(section.cardBottomContent, 'flexible-card-bottom-content')}
+        {technicalTaskRows.length > 0 && (
+          <aside className="flexible-technical-task flexible-cards-technical-task">
+            <h3><span className="flexible-technical-task-icon" aria-hidden="true">⚙</span>{section.technicalTaskTitle || 'Illustrative technical task'}</h3>
+            <table><thead><tr>{(technicalTaskColumns.length > 0 ? technicalTaskColumns : [{ heading: 'Element' }, { heading: 'Example' }]).map((column, index) => <th key={column.id || index} dangerouslySetInnerHTML={{ __html: column.heading }} />)}</tr></thead><tbody>{technicalTaskRows.map((row, index) => <tr key={row.id || index}>{technicalTaskColumns.length > 0 ? technicalTaskColumns.map((column, columnIndex) => <td key={column.id || columnIndex} dangerouslySetInnerHTML={{ __html: row.cells?.[columnIndex] || '' }} />) : <><th dangerouslySetInnerHTML={{ __html: row.label || '' }} /><td dangerouslySetInnerHTML={{ __html: row.value || '' }} /></>}</tr>)}</tbody></table>
+          </aside>
+        )}
+        {hasRichText(section.technicalTaskContent) && (
+          <aside className="flexible-technical-task flexible-technical-task-editor flexible-cards-technical-task-editor">
+            <div dangerouslySetInnerHTML={{ __html: section.technicalTaskContent }} />
+          </aside>
+        )}
         {hasCardCta && (
           <div className={`main-btn-all more-news-btn ${styles.cardSectionCta}`}>
             <a className="awesome-btn" href={section.cardCtaButtonUrl?.trim() || '/contact'}>
