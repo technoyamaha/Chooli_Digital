@@ -92,6 +92,7 @@ export const createFlexibleSection = (type = 'text_media') => ({
   technicalTaskTitle: '',
   technicalTaskContent: '',
   technicalTaskRows: [],
+  technicalTaskColumns: [],
   specialistScopeLabel: 'Active Specialist Scope',
   comparisonLeftTitle: '',
   comparisonLeftSubtitle: '',

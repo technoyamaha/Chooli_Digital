@@ -639,6 +639,8 @@ const FlexiblePageBuilder = () => {
         ? createFlexibleBenchmark()
       : collectionKey === 'technicalTaskRows'
         ? { id: `technical-task-row-${Date.now()}`, label: '', value: '' }
+      : collectionKey === 'technicalTaskColumns'
+        ? { id: `technical-task-column-${Date.now()}`, heading: '' }
       : ['textMediaMetrics', 'statisticsMetrics'].includes(collectionKey)
         ? createFlexibleMetric()
         : createFlexibleCard();
@@ -1781,6 +1783,19 @@ const SectionEditor = ({
               onChange={(value) => onUpdate({ cardBottomContent: value })}
               minHeight={220}
             />
+          </div>
+          <div className={styles.itemCard}>
+            <h4>Illustrative Technical Task (Optional)</h4>
+            <div className={styles.field}><label>Title</label><input value={section.technicalTaskTitle || ''} onChange={(event) => onUpdate({ technicalTaskTitle: event.target.value })} placeholder="Illustrative technical task" /></div>
+            <div className={styles.repeaterSection}>
+              <div className={styles.itemToolbar}><h4>Columns</h4><button className={styles.addButton} type="button" onClick={() => onAddItem(sectionIndex, 'technicalTaskColumns')}>+ Add Column</button></div>
+              {(section.technicalTaskColumns || []).map((column, columnIndex) => <div className={styles.itemCard} key={column.id || `technical-task-column-${columnIndex}`}><div className={styles.itemToolbar}><h4>Column {columnIndex + 1}</h4><button className={styles.dangerButton} type="button" onClick={() => onDeleteItem(sectionIndex, 'technicalTaskColumns', columnIndex)}>Delete</button></div><div className={styles.field}><label>Column Heading</label><input value={column.heading || ''} onChange={(event) => onUpdateItem(sectionIndex, 'technicalTaskColumns', columnIndex, { heading: event.target.value })} /></div></div>)}
+            </div>
+            <div className={styles.repeaterSection}>
+              <div className={styles.itemToolbar}><h4>Rows</h4><button className={styles.addButton} type="button" onClick={() => onAddItem(sectionIndex, 'technicalTaskRows')}>+ Add Row</button></div>
+              {(section.technicalTaskRows || []).map((row, rowIndex) => <div className={styles.itemCard} key={row.id || `technical-task-row-${rowIndex}`}><div className={styles.itemToolbar}><h4>Row {rowIndex + 1}</h4><button className={styles.dangerButton} type="button" onClick={() => onDeleteItem(sectionIndex, 'technicalTaskRows', rowIndex)}>Delete</button></div>{(section.technicalTaskColumns || []).length > 0 ? <div className={styles.grid}>{section.technicalTaskColumns.map((column, columnIndex) => <div className={styles.field} key={column.id || columnIndex}><label>{column.heading || `Column ${columnIndex + 1}`}</label><input value={row.cells?.[columnIndex] || ''} onChange={(event) => { const cells = [...(row.cells || [])]; cells[columnIndex] = event.target.value; onUpdateItem(sectionIndex, 'technicalTaskRows', rowIndex, { cells }); }} /></div>)}</div> : <div className={styles.grid}><div className={styles.field}><label>Element</label><input value={row.label || ''} onChange={(event) => onUpdateItem(sectionIndex, 'technicalTaskRows', rowIndex, { label: event.target.value })} /></div><div className={styles.field}><label>Example</label><input value={row.value || ''} onChange={(event) => onUpdateItem(sectionIndex, 'technicalTaskRows', rowIndex, { value: event.target.value })} /></div></div>}</div>)}
+            </div>
+            <div className={styles.field}><label>Editor Content (Optional)</label><FlexibleHtmlEditor value={section.technicalTaskContent || ''} onChange={(value) => onUpdate({ technicalTaskContent: value })} minHeight={180} /></div>
           </div>
           <div className={styles.itemCard}>
             <h4>Service Scope Bottom CTA</h4>

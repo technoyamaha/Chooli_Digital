@@ -4637,6 +4637,14 @@ span.flexible-testimonial-initials { font-size: 14px; font-weight: 600; color: #
 .flexible-expertise-sla-right { min-width: 0; }
 .flexible-expertise-sla-right .flexible-technical-task { margin-top: 28px; }
 .flexible-expertise-sla-right .flexible-technical-task-editor { margin-top: 18px; }
+.flexible-cards-technical-task { margin-top: 28px; }
+.flexible-cards-technical-task-editor { margin-top: 18px; }
+.flexible-cards .flexible-technical-task { padding: 16px 18px 18px; border: 1px solid #f2b98f; border-radius: 14px; background: #fff5eb; }
+.flexible-cards .flexible-technical-task h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; color: #1d1d1d; font-size: 17px; line-height: 1.25; }
+.flexible-cards .flexible-technical-task table { width: 100%; border-collapse: separate; border-spacing: 0; border-radius: 10px; overflow: hidden; background: #fff; }
+.flexible-cards .flexible-technical-task th, .flexible-cards .flexible-technical-task td { padding: 8px 12px; border-right: 1px solid #e6e9ef; border-bottom: 1px solid #e6e9ef; color: #273246; font-size: 12px; line-height: 1.35; text-align: left; vertical-align: top; }
+.flexible-cards .flexible-technical-task thead th { color: #33415c; background: #f5f7fb; font-weight: 700; }
+.flexible-cards .flexible-technical-task tbody th { width: 28%; font-weight: 700; }
 .flexible-expertise-sla-right .flexible-technical-task {
   padding: 16px 18px 18px;
   border: 1px solid #f2b98f;
