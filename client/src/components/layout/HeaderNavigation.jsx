@@ -13,7 +13,7 @@ function MenuItem({ item, level, pathname, closeSignal }) {
   const id = useId();
   const children = item.children || [];
   const active = item.href && pathname === item.href;
-  useEffect(() => { setOpen(false); }, [closeSignal]);
+  useEffect(() => { setOpen(false); }, [closeSignal]); 
   useEffect(() => {
     if (!open || !panel.current) return;
     if (window.innerWidth >= 992) {
