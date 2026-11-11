@@ -12,6 +12,7 @@ import { loadTheme } from './utils/themeLoader';
 import settingService from './services/settingService';
 import { useInitialData } from './context/InitialDataContext';
 import NestedPageRoute from './pages/public/NestedPageRoute';
+import ThankYou from './pages/public/ThankYou';
 
 // Public pages - eager loaded so server rendering can output real page HTML.
 import {
@@ -132,6 +133,7 @@ function App({ router: RouterComponent = Router, location, initialData = {} }) {
         <ScrollToTop />
         <Suspense fallback={<Loading />}>
           <Routes>
+            <Route path="/thank-you" element={<ThankYou />} />
             <Route element={<PublicLayout />}>
               <Route path="/" element={<Home />} />
               <Route path="/homepage" element={isSsrRender ? <Home /> : <Navigate to="/" replace />} />

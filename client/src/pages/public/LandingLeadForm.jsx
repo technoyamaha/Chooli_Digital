@@ -1,5 +1,6 @@
 import { useId, useState } from 'react';
 import contactService from '../../services/contactService';
+import CalendlyBooking from '../../components/common/CalendlyBooking';
 import styles from './LandingLeadForm.module.css';
 
 const DEFAULT_CALENDLY_URL = 'https://calendly.com/kie-choolidigitalmarketing/discovery';
@@ -71,9 +72,8 @@ export default function LandingLeadForm({ section, previewMode = false, compact 
         <h2 id={`${id}-confirmation-title`}>Thank you! Your enquiry has been received.</h2>
         <p>Schedule a call with our team by selecting a date and time that works best for you.</p>
         <div className={styles.calendlyFrame}>
-          <iframe title="Schedule a discovery call with Chooli Digital" src={dynamicCalendlyUrl} loading="lazy" />
+          <CalendlyBooking url={dynamicCalendlyUrl} />
         </div>
-        {/* <a className={styles.calendlyLink} href={dynamicCalendlyUrl} target="_blank" rel="noreferrer">Open the booking page</a> */}
       </div>
     );
   }
