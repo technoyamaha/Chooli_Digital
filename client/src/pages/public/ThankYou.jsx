@@ -1,8 +1,14 @@
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../../components/common/SEO';
 import styles from './ThankYou.module.css';
 
 export default function ThankYou() {
+  useEffect(() => {
+    document.body.classList.add('thank-you-page');
+    return () => document.body.classList.remove('thank-you-page');
+  }, []);
+
   return (
     <section className={styles.page} aria-labelledby="thank-you-title">
       <SEO title="Thank You | Chooli Digital" description="Thank you for scheduling a call with Chooli Digital." noindex />

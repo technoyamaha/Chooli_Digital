@@ -409,6 +409,17 @@ section.local-landing-reviews figure.flexible-testimonial-list-card blockquote {
 }
 
 /* Keep the campaign hero and its header aligned with the landing reference. */
+.page-wraper.local-landing-layout header.main-site-header {
+    background: #17376a;
+    padding: 20px 0;
+}
+.page-wraper.local-landing-layout header.main-site-header.sticky {
+    position: sticky;
+    padding: 15px 0;
+}
+.page-wraper.local-landing-layout header.main-site-header.sticky .main-logo img {
+    width: 80px;
+}
 .page-wraper:is(:has(.local-landing-hero), .local-landing-layout) .main-site-header .custom-navbar { display: none; }
 /* .page-wraper:is(:has(.local-landing-hero), .local-landing-layout) .main-site-header .header-inner-grid { align-items: flex-start; } */
 .page-wraper:is(:has(.local-landing-hero), .local-landing-layout) .main-site-header .main-logo { margin: 0; }
@@ -554,6 +565,10 @@ body#page-63 .page-wraper:is(:has(.local-landing-hero), .local-landing-layout) .
 }
 .landing-copyright-sec .business-inner-grid {
     display: block;
+}
+.landing-copyright-sec p {
+    margin: 0;
+    overflow-wrap: anywhere;
 }
 .author-name {
     display: flex;
@@ -754,6 +769,10 @@ section.local-landing-faq {
 }
 
 @media (max-width: 767px) {
+    .page-wraper.local-landing-layout header.main-site-header,
+    .page-wraper.local-landing-layout header.main-site-header.sticky { padding: 10px 0; }
+    .page-wraper.local-landing-layout header.main-site-header.sticky .main-logo img { width: 60px; }
+    .page-wraper.local-landing-layout .main-site-header .contact-btn .btn-text > span:first-child { display: none; }
     .local-landing-hero-grid { grid-template-columns: 1fr; padding-top: 140px; padding-bottom: 48px; }
     .local-landing-louisville-page .local-landing-hero .local-landing-hero-grid { display: flex; flex-direction: column; }
     .local-landing-louisville-page .local-landing-hero-grid .local-landing-hero-content { display: contents; }

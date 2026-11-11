@@ -16,9 +16,21 @@ const Footer = ({
   preFooterCtaButtonText,
   preFooterCtaButtonUrl,
   showPreFooterCta = true,
+  variant = 'default',
 }) => {
   const location = useLocation()
   const currentYear = new Date().getFullYear()
+
+  if (variant === 'landing') {
+    return (
+      <footer className="landing-copyright-sec define_float bg-grey" role="contentinfo">
+        <div className="container">
+          <p className="disc">{copyrightText} {currentYear}</p>
+        </div>
+      </footer>
+    )
+  }
+
   const isContactPage = location.pathname === '/contact'
   const ctaText = hasDisplayContent(preFooterCtaText)
     ? preFooterCtaText

@@ -11,6 +11,7 @@ import { getAssetPath } from "../utils/assetPath";
 import { useInitialData } from "../context/InitialDataContext";
 import { hasLeadingHero, hasOrangeCtaBanner, parseFlexiblePageContent } from "../utils/flexiblePage";
 import '../pages/public/LocalMarketingLanding.css';
+import LandingMobileBar from '../pages/public/LandingMobileBar';
 
 const PublicLayout = () => {
   const initialData = useInitialData();
@@ -390,6 +391,7 @@ const PublicLayout = () => {
           </main>
 
           {showFooter && <Footer
+            variant={isThankYouPage ? 'landing' : 'default'}
             showPreFooterCta={!hideFooterCta}
             preFooterCtaText={settings?.preFooterCtaText}
             preFooterCtaButtonText={settings?.preFooterCtaButtonText}
@@ -404,6 +406,10 @@ const PublicLayout = () => {
             copyrightText={
               settings?.copyrightText || "Designed by Chooli Digital Marketing"
             }
+          />}
+          {isThankYouPage && <LandingMobileBar
+            formUrl="/louisville-local-business-marketing#local-landing-form-grid"
+            settings={settings || {}}
           />}
         </div>
       </div>
