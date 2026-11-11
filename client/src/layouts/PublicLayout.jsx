@@ -10,6 +10,7 @@ import Loading from "../components/common/Loading";
 import { getAssetPath } from "../utils/assetPath";
 import { useInitialData } from "../context/InitialDataContext";
 import { hasLeadingHero, hasOrangeCtaBanner, parseFlexiblePageContent } from "../utils/flexiblePage";
+import '../pages/public/LocalMarketingLanding.css';
 
 const PublicLayout = () => {
   const initialData = useInitialData();
@@ -27,6 +28,7 @@ const PublicLayout = () => {
   const [pageLayoutState, setPageLayoutState] = useState(null);
   const [layoutReady, setLayoutReady] = useState(Boolean(initialData.layout));
   const location = useLocation();
+  const isThankYouPage = location.pathname.replace(/\/+$/, '') === '/thank-you';
 
   // Links added through the CMS can contain target="_blank". Keep links to
   // this site in the current tab while leaving genuinely external links alone.
@@ -323,12 +325,12 @@ const PublicLayout = () => {
     location.pathname === `/page/${initialPage.slug}` ||
     location.pathname === `/${initialPage.slug}`
   );
-  const hideBanner = location.pathname.replace(/\/+$/, '') === '/thank-you' || (heroBannerState?.pathname === location.pathname
+  const hideBanner = isThankYouPage || (heroBannerState?.pathname === location.pathname
     ? heroBannerState.hidden
     : initialPagePathMatches && hasLeadingHero(parseFlexiblePageContent(initialPage.content)));
-  const hideFooterCta = footerCtaState?.pathname === location.pathname
+  const hideFooterCta = isThankYouPage || (footerCtaState?.pathname === location.pathname
     ? footerCtaState.hidden
-    : initialPagePathMatches && hasOrangeCtaBanner(parseFlexiblePageContent(initialPage.content));
+    : initialPagePathMatches && hasOrangeCtaBanner(parseFlexiblePageContent(initialPage.content)));
   const pageLayout = pageLayoutState?.pathname === location.pathname
     ? pageLayoutState
     : initialPagePathMatches ? parseFlexiblePageContent(initialPage.content) : null;
@@ -354,7 +356,7 @@ const PublicLayout = () => {
   return (
     <div id="smooth-wrapper" className="define_float">
       <div id="smooth-content" className="define_float">
-        <div className="page-wraper define_float">
+        <div className={`page-wraper define_float${isThankYouPage ? ' local-landing-layout' : ''}`}>
           {showHeader && <Header
             logo={
               settings?.logoImage ||
