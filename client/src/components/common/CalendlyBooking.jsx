@@ -11,6 +11,12 @@ export default function CalendlyBooking({ url }) {
   useEffect(() => {
     const container = containerRef.current;
     setFailed(false);
+    const setIframeTitle = () => {
+      const iframe = container.querySelector('iframe');
+      if (iframe) iframe.title = 'Schedule a discovery call with Chooli Digital';
+    };
+    const observer = new MutationObserver(setIframeTitle);
+    observer.observe(container, { childList: true, subtree: true });
     const initialize = () => {
       if (!window.Calendly?.initInlineWidget) {
         setFailed(true);
@@ -18,15 +24,15 @@ export default function CalendlyBooking({ url }) {
       }
       container.replaceChildren();
       window.Calendly.initInlineWidget({ url, parentElement: container });
-      const iframe = container.querySelector('iframe');
-      if (iframe) iframe.title = 'Schedule a discovery call with Chooli Digital';
+      setIframeTitle();
     };
     const onMessage = (event) => {
       const iframe = container.querySelector('iframe');
       if (
         event.origin === 'https://calendly.com'
         && iframe && event.source === iframe.contentWindow
-        && event.data?.event === 'calendly.event_scheduled'
+        && event.data !== null && typeof event.data === 'object'
+        && event.data.event === 'calendly.event_scheduled'
       ) {
         navigate('/thank-you', { replace: true });
       }
@@ -36,7 +42,6 @@ export default function CalendlyBooking({ url }) {
     let script = document.querySelector(`script[src="${WIDGET_SCRIPT}"]`);
     const onError = () => {
       setFailed(true);
-      script?.remove();
     };
     if (window.Calendly?.initInlineWidget) {
       initialize();
@@ -53,6 +58,7 @@ export default function CalendlyBooking({ url }) {
     }
 
     return () => {
+      observer.disconnect();
       window.removeEventListener('message', onMessage);
       script?.removeEventListener('load', initialize);
       script?.removeEventListener('error', onError);
