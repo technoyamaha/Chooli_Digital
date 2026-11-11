@@ -135,6 +135,15 @@ const findPublicPageMeta = async (req) => {
   const path = normalizePath(req.path);
   const slug = path.slice(1);
 
+  if (path === '/thank-you') {
+    return buildMeta(req, {
+      path,
+      title: 'Thank You | Chooli Digital',
+      description: 'Thank you for scheduling a call with Chooli Digital.',
+      noindex: true,
+    });
+  }
+
   if (path === '/') {
     const meta = await loadHomepageMeta();
     const settings = await Setting.findOne();
