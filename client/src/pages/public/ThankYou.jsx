@@ -4,7 +4,7 @@ import styles from './ThankYou.module.css';
 
 export default function ThankYou() {
   return (
-    <main className={styles.page}>
+    <section className={styles.page} aria-labelledby="thank-you-title">
       <SEO title="Thank You | Chooli Digital" description="Thank you for scheduling a call with Chooli Digital." noindex />
       <div className={styles.card}>
         <span className={styles.check} aria-hidden="true">
@@ -12,7 +12,7 @@ export default function ThankYou() {
             <path d="m5 12 4 4L19 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </span>
-        <h1>Thank you!</h1>
+        <h1 id="thank-you-title">Thank you!</h1>
         <p>Your call has been scheduled. We look forward to speaking with you.</p>
         <p>Please check your email for your booking confirmation and meeting details.</p>
         <Link className={`awesome-btn ${styles.link}`} to="/">
@@ -24,6 +24,6 @@ export default function ThankYou() {
           </span>
         </Link>
       </div>
-    </main>
+    </section>
   );
 }

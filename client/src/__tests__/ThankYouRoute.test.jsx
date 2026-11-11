@@ -7,16 +7,19 @@ vi.mock('../pages/public', () => Object.fromEntries([
   'Home', 'BlogList', 'SinglePost', 'SinglePage', 'CategoryPosts', 'Services',
   'ServiceDetail', 'About', 'Contact', 'PPCPage', 'GivingBack',
 ].map((name) => [name, () => null])));
-vi.mock('../layouts/PublicLayout', () => ({
-  default: () => { throw new Error('The thank-you route must not use the public layout'); },
-}));
+vi.mock('../layouts/PublicLayout', async () => {
+  const { Outlet } = await import('react-router-dom');
+  return { default: () => <><header>Site header</header><main><Outlet /></main><footer>Site footer</footer></> };
+});
 vi.mock('../context/AuthContext', () => ({
   AuthProvider: ({ children }) => children,
   useAuth: () => ({ user: null }),
 }));
 
-it('renders /thank-you independently of the public header and footer layout', () => {
+it('renders /thank-you inside the shared public layout', () => {
   const html = renderToString(<App router={StaticRouter} location="/thank-you" />);
-  expect(html).toContain('<h1>Thank you!</h1>');
+  expect(html).toContain('<header>Site header</header>');
+  expect(html).toContain('<footer>Site footer</footer>');
+  expect(html).toContain('<h1 id="thank-you-title">Thank you!</h1>');
   expect(html).toContain('Your call has been scheduled.');
 });

@@ -1,9 +1,8 @@
 .page {
-  min-height: 100vh;
-  min-height: 100dvh;
+  min-height: 70vh;
   display: grid;
   place-items: center;
-  padding: 32px 20px;
+  padding: 180px 20px 80px;
   background: var(--ds-grey-bg);
   color: var(--ds-text);
   font-family: 'Golos Text', sans-serif;
