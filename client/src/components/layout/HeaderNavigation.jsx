@@ -4,9 +4,6 @@ import './HeaderNavigation.css';
 
 const desktopHover = () => window.matchMedia?.('(min-width: 992px) and (hover: hover)').matches;
 const external = (href) => /^https?:\/\//i.test(href);
-const isBranchDestination = (item, pathname) => Boolean(item.children?.length &&
-  (item.href === pathname || item.children.some((child) => isBranchDestination(child, pathname))));
-
 function MenuItem({ item, level, pathname, closeSignal }) {
   const [open, setOpen] = useState(false);
   const [flip, setFlip] = useState(false);
@@ -16,8 +13,7 @@ function MenuItem({ item, level, pathname, closeSignal }) {
   const id = useId();
   const children = item.children || [];
   const active = item.href && pathname === item.href;
-  useEffect(() => { setOpen(false); }, [closeSignal]);
-  useEffect(() => { setOpen(isBranchDestination(item, pathname)); }, [pathname, item]);
+  useEffect(() => { setOpen(false); }, [closeSignal]); 
   useEffect(() => {
     if (!open || !panel.current) return;
     if (window.innerWidth >= 992) {
