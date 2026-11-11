@@ -133,8 +133,8 @@ function App({ router: RouterComponent = Router, location, initialData = {} }) {
         <ScrollToTop />
         <Suspense fallback={<Loading />}>
           <Routes>
-            <Route path="/thank-you" element={<ThankYou />} />
             <Route element={<PublicLayout />}>
+              <Route path="/thank-you" element={<ThankYou />} />
               <Route path="/" element={<Home />} />
               <Route path="/homepage" element={isSsrRender ? <Home /> : <Navigate to="/" replace />} />
               <Route path="/blog" element={<BlogList />} />

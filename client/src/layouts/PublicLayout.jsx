@@ -323,9 +323,9 @@ const PublicLayout = () => {
     location.pathname === `/page/${initialPage.slug}` ||
     location.pathname === `/${initialPage.slug}`
   );
-  const hideBanner = heroBannerState?.pathname === location.pathname
+  const hideBanner = location.pathname.replace(/\/+$/, '') === '/thank-you' || (heroBannerState?.pathname === location.pathname
     ? heroBannerState.hidden
-    : initialPagePathMatches && hasLeadingHero(parseFlexiblePageContent(initialPage.content));
+    : initialPagePathMatches && hasLeadingHero(parseFlexiblePageContent(initialPage.content)));
   const hideFooterCta = footerCtaState?.pathname === location.pathname
     ? footerCtaState.hidden
     : initialPagePathMatches && hasOrangeCtaBanner(parseFlexiblePageContent(initialPage.content));
