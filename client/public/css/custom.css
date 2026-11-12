@@ -5244,6 +5244,26 @@ body#page-59 header.main-site-header.sticky .header-inner-grid {
     border-right: 1px solid rgba(240, 112, 39, 0.18) !important;
 }
 
+.thank-you-page .page-wraper.local-landing-layout {
+    min-height: 100vh;
+    height: auto !important;
+    display: flex;
+    flex-direction: column;
+}
+
+.thank-you-page .page-wraper.local-landing-layout > main {
+    flex: 1 0 auto;
+}
+
+.thank-you-page .page-wraper.local-landing-layout > footer {
+    flex-shrink: 0;
+    margin-top: auto;
+    height: auto !important;
+    width: 100%;
+}
+
+
+
 
 /*==================----------------Resposnive-start-here---------------------=====================*/
 
