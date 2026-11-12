@@ -409,15 +409,26 @@ section.local-landing-reviews figure.flexible-testimonial-list-card blockquote {
 }
 
 /* Keep the campaign hero and its header aligned with the landing reference. */
-.page-wraper:has(.local-landing-hero) .main-site-header .custom-navbar { display: none; }
-/* .page-wraper:has(.local-landing-hero) .main-site-header .header-inner-grid { align-items: flex-start; } */
-.page-wraper:has(.local-landing-hero) .main-site-header .main-logo { margin: 0; }
-.page-wraper:has(.local-landing-hero) .main-site-header .main-logo img { width: 120px; max-width: none; height: auto; }
-.page-wraper:has(.local-landing-hero) .main-site-header .container { width: 88%; max-width: 1700px; }
-.page-wraper:has(.local-landing-hero) .header-nav-col .contact-btn { display: block; }
-.page-wraper:has(.local-landing-hero) .header-nav-col .contact-btn a { padding: 14px 28px; gap: 16px; width: auto; height: auto; border-radius: 999px; }
-.page-wraper:has(.local-landing-hero) .header-nav-col .btn-text { display: flex; }
-.page-wraper:has(.local-landing-hero) .header-nav-col .btn-icon svg { width: 34px; height: 34px; }
+.page-wraper.local-landing-layout header.main-site-header {
+    background: #17376a;
+    padding: 20px 0;
+}
+.page-wraper.local-landing-layout header.main-site-header.sticky {
+    position: sticky;
+    padding: 15px 0;
+}
+.page-wraper.local-landing-layout header.main-site-header.sticky .main-logo img {
+    width: 80px;
+}
+.page-wraper:is(:has(.local-landing-hero), .local-landing-layout) .main-site-header .custom-navbar { display: none; }
+/* .page-wraper:is(:has(.local-landing-hero), .local-landing-layout) .main-site-header .header-inner-grid { align-items: flex-start; } */
+.page-wraper:is(:has(.local-landing-hero), .local-landing-layout) .main-site-header .main-logo { margin: 0; }
+.page-wraper:is(:has(.local-landing-hero), .local-landing-layout) .main-site-header .main-logo img { width: 120px; max-width: none; height: auto; }
+.page-wraper:is(:has(.local-landing-hero), .local-landing-layout) .main-site-header .container { width: 88%; max-width: 1700px; }
+.page-wraper:is(:has(.local-landing-hero), .local-landing-layout) .header-nav-col .contact-btn { display: block; }
+.page-wraper:is(:has(.local-landing-hero), .local-landing-layout) .header-nav-col .contact-btn a { padding: 14px 28px; gap: 16px; width: auto; height: auto; border-radius: 999px; }
+.page-wraper:is(:has(.local-landing-hero), .local-landing-layout) .header-nav-col .btn-text { display: flex; }
+.page-wraper:is(:has(.local-landing-hero), .local-landing-layout) .header-nav-col .btn-icon svg { width: 34px; height: 34px; }
 .local-landing-hero .local-landing-hero-grid {
     max-width: 1440px;
     grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
@@ -545,7 +556,7 @@ section.local-landing-reviews { margin-top: 0;}
 section.local-landing-services .flexible-card-grid .flexible-card:last-child {
     border-bottom: 0 !important;
 }
-body#page-63 .page-wraper:has(.local-landing-hero) .main-site-header .custom-navbar {
+body#page-63 .page-wraper:is(:has(.local-landing-hero), .local-landing-layout) .main-site-header .custom-navbar {
     display: none;
 }
 .landing-copyright-sec {
@@ -554,6 +565,10 @@ body#page-63 .page-wraper:has(.local-landing-hero) .main-site-header .custom-nav
 }
 .landing-copyright-sec .business-inner-grid {
     display: block;
+}
+.landing-copyright-sec p {
+    margin: 0;
+    overflow-wrap: anywhere;
 }
 .author-name {
     display: flex;
@@ -586,7 +601,7 @@ body#page-63 .page-wraper:has(.local-landing-hero) .main-site-header .custom-nav
     font-size: 44px;
     line-height: 60px;
 }
-.page-wraper:has(.local-landing-hero) .main-site-header .container {
+.page-wraper:is(:has(.local-landing-hero), .local-landing-layout) .main-site-header .container {
     width: 100%;
 }
 .local-landing-hero .local-landing-hero-grid {
@@ -708,7 +723,7 @@ section.local-landing-faq {
     .local-landing-hero .local-landing-hero-grid {
     padding-top: 160px;
 }
-.page-wraper:has(.local-landing-hero) .main-site-header .main-logo img {
+.page-wraper:is(:has(.local-landing-hero), .local-landing-layout) .main-site-header .main-logo img {
     width: 100px;
 }
 
@@ -754,6 +769,10 @@ section.local-landing-faq {
 }
 
 @media (max-width: 767px) {
+    .page-wraper.local-landing-layout header.main-site-header,
+    .page-wraper.local-landing-layout header.main-site-header.sticky { padding: 10px 0; }
+    .page-wraper.local-landing-layout header.main-site-header.sticky .main-logo img { width: 60px; }
+    .page-wraper.local-landing-layout .main-site-header .contact-btn .btn-text > span:first-child { display: none; }
     .local-landing-hero-grid { grid-template-columns: 1fr; padding-top: 140px; padding-bottom: 48px; }
     .local-landing-louisville-page .local-landing-hero .local-landing-hero-grid { display: flex; flex-direction: column; }
     .local-landing-louisville-page .local-landing-hero-grid .local-landing-hero-content { display: contents; }
@@ -1003,7 +1022,7 @@ section.local-landing-reviews blockquote {
 body#page-59 .local-landing-services .local-landing-service-focus {
     display: none;
 }
-.page-wraper:has(.local-landing-hero) .main-site-header .main-logo img {
+.page-wraper:is(:has(.local-landing-hero), .local-landing-layout) .main-site-header .main-logo img {
     width: 80px;
 }
 }
@@ -1034,11 +1053,11 @@ section.local-landing-services .flexible-card-grid .flexible-card p {
     line-height: 35px;
 }
     .local-landing-hero .local-landing-hero-grid { width: 100%; padding-top: 120px;}
-    .page-wraper:has(.local-landing-hero) .main-site-header .container { width: calc(100% - 32px); padding: 0; }
-    .page-wraper:has(.local-landing-hero) .header-nav-col .contact-btn a { padding: 10px 16px; gap: 10px; }
-    .page-wraper:has(.local-landing-hero) .header-nav-col .btn-icon svg { width: 24px; height: 24px; }
-    .page-wraper:has(.local-landing-hero) .header-nav-col .btn-text { display: flex; font-size: 12px; }
-    .page-wraper:has(.local-landing-hero) .header-nav-col .call-text { font-size: 14px; }
+    .page-wraper:is(:has(.local-landing-hero), .local-landing-layout) .main-site-header .container { width: calc(100% - 32px); padding: 0; }
+    .page-wraper:is(:has(.local-landing-hero), .local-landing-layout) .header-nav-col .contact-btn a { padding: 10px 16px; gap: 10px; }
+    .page-wraper:is(:has(.local-landing-hero), .local-landing-layout) .header-nav-col .btn-icon svg { width: 24px; height: 24px; }
+    .page-wraper:is(:has(.local-landing-hero), .local-landing-layout) .header-nav-col .btn-text { display: flex; font-size: 12px; }
+    .page-wraper:is(:has(.local-landing-hero), .local-landing-layout) .header-nav-col .call-text { font-size: 14px; }
     .local-landing-section .heading-wrapper p {
     font-size: 16px;
     line-height: 26px;

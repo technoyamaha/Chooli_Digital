@@ -2,18 +2,18 @@
   min-height: 70vh;
   display: grid;
   place-items: center;
-  padding: 180px 20px 80px;
-  background: var(--ds-grey-bg);
+  padding: 250px 20px 80px;
+  /* background: var(--ds-grey-bg); */
   color: var(--ds-text);
   font-family: 'Golos Text', sans-serif;
 }
+
 
 .card {
   width: 100%;
   max-width: 680px;
   padding: clamp(24px, 6vw, 56px);
-  border: 1px solid var(--ds-border);
-  border-radius: var(--ds-radius);
+
   background: #fff;
   text-align: center;
 }
