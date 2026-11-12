@@ -48,6 +48,24 @@
 .link { margin-top: 12px; max-width: 100%; }
 .link:focus-visible { outline: 2px solid var(--ds-orange); outline-offset: 4px; }
 
+.thank-you-page .page-wraper.local-landing-layout {
+    min-height: 100vh;
+    height: auto !important;
+    display: flex;
+    flex-direction: column;
+}
+
+.thank-you-page .page-wraper.local-landing-layout > main {
+    flex: 1 0 auto;
+}
+
+.thank-you-page .page-wraper.local-landing-layout > footer {
+    flex-shrink: 0;
+    margin-top: auto;
+    height: auto !important;
+    width: 100%;
+}
+
 @media (max-width: 480px) {
   .card p { font-size: 16px; }
   .link { padding: 10px 12px 10px 24px; gap: 16px; }
