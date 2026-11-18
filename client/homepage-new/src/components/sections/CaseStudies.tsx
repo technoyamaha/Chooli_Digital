@@ -26,9 +26,23 @@ function sizes(viewport: number) {
 /** milliseconds each story stays before the slider moves on by itself */
 const AUTOPLAY_MS = 3000;
 
+/**
+ * Endless loop: the stories are laid out COPIES times in a row and the slider always works in
+ * the middle copy. After a move settles outside it, the track jumps (without animation) to the
+ * same story in the middle copy, so there are always cards on both sides.
+ */
+const COPIES = 5;
+const MOVE = '0.85s cubic-bezier(0.45, 0, 0.2, 1)';
+
 export function CaseStudies() {
   const stories = CASES.stories;
-  const [active, setActive] = useState(Math.min(2, stories.length - 1));
+  const n = stories.length;
+  const mid = Math.floor(COPIES / 2) * n;
+  // position along the repeated track; the story shown is pos % n
+  const [pos, setPos] = useState(mid + Math.min(2, n - 1));
+  const active = pos % n;
+  // true for the one render in which the track re-centres without animating
+  const [jump, setJump] = useState(false);
   const [vw, setVw] = useState(1600);
   const viewport = useRef<HTMLDivElement>(null);
   // drag / swipe: the track follows the pointer, then snaps to the next / previous story
@@ -43,7 +57,29 @@ export function CaseStudies() {
     return () => window.removeEventListener('resize', measure);
   }, []);
 
-  const go = useCallback((dir: number) => setActive((i) => (i + dir + stories.length) % stories.length), [stories.length]);
+  const go = useCallback((dir: number) => setPos((p) => p + dir), []);
+
+  // once a move has settled outside the middle copy, swap to the same story inside it
+  useEffect(() => {
+    if (pos >= mid && pos < mid + n) return;
+    const id = window.setTimeout(() => {
+      setJump(true);
+      setPos(mid + (((pos % n) + n) % n));
+    }, 900);
+    return () => window.clearTimeout(id);
+  }, [pos, mid, n]);
+  useEffect(() => {
+    if (!jump) return;
+    // two frames: let the browser paint the re-centred track before animations come back
+    let b = 0;
+    const a = requestAnimationFrame(() => {
+      b = requestAnimationFrame(() => setJump(false));
+    });
+    return () => {
+      cancelAnimationFrame(a);
+      cancelAnimationFrame(b);
+    };
+  }, [jump]);
 
   // autoplay: next story every AUTOPLAY_MS while the slider is on screen; stops while the pointer
   // is over it (or keyboard focus is inside it) and resumes when it leaves. Any manual move
@@ -65,10 +101,10 @@ export function CaseStudies() {
       if (!document.hidden) go(1);
     }, AUTOPLAY_MS);
     return () => window.clearTimeout(id);
-  }, [active, inView, hovered, focused, drag, go]);
+  }, [pos, inView, hovered, focused, drag, go]);
 
   const { active: wA, inactive: wI } = sizes(vw);
-  const offset = vw / 2 - (active * (wI + GAP) + wA / 2) + drag;
+  const offset = vw / 2 - (pos * (wI + GAP) + wA / 2) + drag;
   const SNAP = 70; // pixels of drag needed to change story
 
   const onPointerDown = (e: React.PointerEvent) => {
@@ -159,13 +195,18 @@ export function CaseStudies() {
       >
         <ul
           className="flex h-[40rem] items-center"
-          style={{ gap: GAP, transform: `translateX(${offset}px)`, transition: drag !== 0 ? 'none' : 'transform 0.75s cubic-bezier(0.22, 0.8, 0.2, 1)' }}
+          style={{ gap: GAP, transform: `translateX(${offset}px)`, transition: drag !== 0 || jump ? 'none' : `transform ${MOVE}` }}
         >
-          {stories.map((s, i) => {
-            const isActive = i === active;
+          {Array.from({ length: COPIES * n }, (_, k) => {
+            const i = k % n;
+            const s = stories[i];
+            const isActive = k === pos;
+            // only the middle copy is announced to screen readers; the rest are visual repeats
+            const repeat = k < mid || k >= mid + n;
             return (
               <li
-                key={s.client + i}
+                key={k}
+                aria-hidden={repeat && !isActive ? true : undefined}
                 role="group"
                 aria-roledescription="slide"
                 aria-label={`${i + 1} of ${stories.length}`}
@@ -173,16 +214,16 @@ export function CaseStudies() {
                 style={{
                   width: isActive ? wA : wI,
                   height: isActive ? '100%' : '83%',
-                  transition: 'width 0.75s cubic-bezier(0.22, 0.8, 0.2, 1), height 0.75s cubic-bezier(0.22, 0.8, 0.2, 1)',
+                  transition: jump ? 'none' : `width ${MOVE}, height ${MOVE}`,
                 }}
               >
                 {/* photo card (inactive). It stays fully opaque: the story card fades in on top of it
                     and out again, so the page behind never shows through mid-change. */}
                 <button
                   type="button"
-                  tabIndex={isActive ? -1 : 0}
+                  tabIndex={isActive || repeat ? -1 : 0}
                   aria-label={`Show story ${i + 1}`}
-                  onClick={() => setActive(i)}
+                  onClick={() => setPos(k)}
                   className="case-photo absolute inset-0 flex items-center justify-center text-white focus-visible:outline focus-visible:outline-[3px] focus-visible:-outline-offset-4 focus-visible:outline-brand-orange"
                   style={{ pointerEvents: isActive ? 'none' : 'auto' }}
                 >
@@ -196,6 +237,7 @@ export function CaseStudies() {
                         loading="lazy"
                         draggable={false}
                         className="absolute inset-0 h-full w-full object-cover"
+                        style={{ transform: isActive ? 'scale(1.06)' : 'none', transition: jump ? 'none' : `transform ${MOVE}` }}
                       />
                       <span aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(16,54,109,0.35)_0%,rgba(16,54,109,0.55)_55%,rgba(8,27,54,0.82)_100%)]" />
                     </>
@@ -208,9 +250,28 @@ export function CaseStudies() {
                 {/* story card (active) */}
                 <article
                   aria-hidden={!isActive}
-                  className="absolute inset-0 flex flex-col bg-brand-sky p-[3.6rem] text-white transition-opacity duration-500"
-                  style={{ opacity: isActive ? 1 : 0, transitionDelay: isActive ? '0.2s' : '0s', pointerEvents: isActive ? 'auto' : 'none' }}
+                  className="absolute inset-0 bg-brand-sky text-white"
+                  style={{
+                    opacity: isActive ? 1 : 0,
+                    transition: jump ? 'none' : isActive ? 'opacity 0.45s ease 0.25s' : 'opacity 0.3s ease',
+                    pointerEvents: isActive ? 'auto' : 'none',
+                  }}
                 >
+                  {/* laid out at the open card's width from the start, so nothing re-wraps while
+                      the card widens; it rises in once the card is nearly open */}
+                  <div
+                    className="absolute inset-y-0 left-1/2 flex flex-col p-[3.6rem]"
+                    style={{
+                      width: wA,
+                      transform: `translateX(-50%) translateY(${isActive ? 0 : 14}px)`,
+                      opacity: isActive ? 1 : 0,
+                      transition: jump
+                        ? 'none'
+                        : isActive
+                          ? 'opacity 0.5s ease 0.5s, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.5s'
+                          : 'opacity 0.2s ease, transform 0.2s ease',
+                    }}
+                  >
                   <div className="flex items-start justify-between">
                     <span className="h-12 w-12 text-white">
                       <Mark kind={s.mark} />
@@ -242,9 +303,10 @@ export function CaseStudies() {
                       </span>
                       <span className="text-[1.3rem]">{s.author}</span>
                     </span>
-                    <BrandButton href={s.href} tabIndex={isActive ? 0 : -1} icon="up-right">
-                      Read Story
-                    </BrandButton>
+                      <BrandButton href={s.href} tabIndex={isActive ? 0 : -1} icon="up-right">
+                        Read Story
+                      </BrandButton>
+                    </div>
                   </div>
                 </article>
               </li>
