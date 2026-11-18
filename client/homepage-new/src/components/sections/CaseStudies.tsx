@@ -22,6 +22,9 @@ function sizes(viewport: number) {
   };
 }
 
+/** milliseconds each story stays before the slider moves on by itself */
+const AUTOPLAY_MS = 5000;
+
 export function CaseStudies() {
   const stories = CASES.stories;
   const [active, setActive] = useState(Math.min(2, stories.length - 1));
@@ -40,6 +43,28 @@ export function CaseStudies() {
   }, []);
 
   const go = useCallback((dir: number) => setActive((i) => (i + dir + stories.length) % stories.length), [stories.length]);
+
+  // autoplay: next story every AUTOPLAY_MS while the slider is on screen; stops while the pointer
+  // is over it (or keyboard focus is inside it) and resumes when it leaves. Any manual move
+  // restarts the wait, so a story is never skipped right after you chose it.
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [inView, setInView] = useState(false);
+  useEffect(() => {
+    const el = viewport.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.35 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  useEffect(() => {
+    if (!inView || hovered || focused || drag !== 0) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const id = window.setTimeout(() => {
+      if (!document.hidden) go(1);
+    }, AUTOPLAY_MS);
+    return () => window.clearTimeout(id);
+  }, [active, inView, hovered, focused, drag, go]);
 
   const { active: wA, inactive: wI } = sizes(vw);
   const offset = vw / 2 - (active * (wI + GAP) + wA / 2) + drag;
@@ -111,6 +136,12 @@ export function CaseStudies() {
           if (e.key === 'ArrowLeft') go(-1);
           if (e.key === 'ArrowRight') go(1);
         }}
+        onPointerEnter={(e) => e.pointerType === 'mouse' && setHovered(true)}
+        onPointerLeave={() => setHovered(false)}
+        onFocus={() => setFocused(true)}
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocused(false);
+        }}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={endDrag}
@@ -153,7 +184,21 @@ export function CaseStudies() {
                   className="case-photo absolute inset-0 flex items-center justify-center text-white transition-opacity duration-500 focus-visible:outline focus-visible:outline-[3px] focus-visible:-outline-offset-4 focus-visible:outline-brand-orange"
                   style={{ opacity: isActive ? 0 : 1, pointerEvents: isActive ? 'none' : 'auto' }}
                 >
-                  <span className="h-20 w-20 drop-shadow-[0_6px_20px_rgba(0,0,0,0.4)]">
+                  {/* placeholder photo (CASES.stories[].photo) under a navy wash, so the mark reads */}
+                  {s.photo && (
+                    <>
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={s.photo}
+                        alt=""
+                        loading="lazy"
+                        draggable={false}
+                        className="absolute inset-0 h-full w-full object-cover"
+                      />
+                      <span aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgba(16,54,109,0.35)_0%,rgba(16,54,109,0.55)_55%,rgba(8,27,54,0.82)_100%)]" />
+                    </>
+                  )}
+                  <span className="relative h-20 w-20 drop-shadow-[0_6px_20px_rgba(0,0,0,0.4)]">
                     <Mark kind={s.mark} />
                   </span>
                 </button>

@@ -165,7 +165,7 @@ export function IntroSequence() {
       className="relative"
       style={{ height: still ? '100svh' : `${TIMELINE.scrollLengthVh}vh` }}
     >
-      <div className="intro-backdrop sticky top-0 h-[100svh] w-full overflow-hidden">
+      <div className="intro-backdrop sticky top-0 h-[100svh] w-full overflow-clip">
         {/* 3D scene */}
         {device.ready && device.webgl && (
           <div
@@ -223,6 +223,18 @@ export function IntroSequence() {
         </div>
         <div ref={el.hint} data-reveal className="absolute bottom-6 left-1/2 -translate-x-1/2 md:bottom-8">
           <ScrollHint />
+        </div>
+        {/* desktop: small brand logo, bottom left, through the intro's three screens. It lives in
+            the pinned scene, so it leaves with it; after that the header shows the logo. */}
+        <div className="absolute bottom-6 left-[3vw] hidden md:block">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/homepage-new/brand/chooli-logo.svg"
+            alt="Chooli Digital Marketing"
+            width={168}
+            height={166}
+            className="h-auto w-[clamp(3rem,4vw,4.25rem)] drop-shadow-[0_8px_18px_rgba(4,26,53,0.45)]"
+          />
         </div>
         </div>
 

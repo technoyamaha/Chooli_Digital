@@ -139,6 +139,27 @@ export const CHARACTER = {
   look: { brightness: 1.5, fill: 0.15 },
 };
 
+/**
+ * Gus climbing down the orange line in the How We Work timeline (desktop only). He uses the
+ * RopeDown clip in CHARACTER.url (added by scripts/gus-rope/add-rope-clip.mjs) and rides the
+ * line's tip; the clip advances with the scrolled distance.
+ */
+export const ROPE_GUS = {
+  clip: 'RopeDown',
+  /** pixels of line per full play of the clip (lower = faster hands) */
+  pxPerClip: 240,
+  /** size of the transparent view in px [width, height]; its top sits `above` px over the tip */
+  box: [180, 260] as [number, number],
+  above: 46,
+  /** framing inside the view */
+  camera: [0, 1.25, 5.2] as [number, number, number],
+  fov: 30,
+  /** model placement: move so his hands meet the line at the top of the view */
+  offset: [0, -0.6, 0] as [number, number, number],
+  turn: 0,
+  scale: 1,
+};
+
 /* ------------------------------------------------------------------- route */
 
 /**
@@ -266,6 +287,12 @@ export const BRAND_WORD = {
   /** extra space between letters, in em */
   letterSpacing: 0.14,
   /** colours and transparency of the letters are per theme (THEMES[...].word) */
+  /**
+   * white outline of the letters, drawn over the mountain so the word reads across the peak.
+   * `brightness` stays under the bloom threshold (CINEMATIC.bloom) so the line does not glow;
+   * `fade` (share of the letter height, from the top) is where it starts dissolving towards the base.
+   */
+  outline: { width: 6, opacity: 0.9, brightness: 0.78, fade: 0.35 },
   /** seconds between light sweeps across the word */
   sweepEvery: 6,
   /** on load the word rises this many metres from behind the mountain */
@@ -348,7 +375,7 @@ export const THEMES = {
     /** low mist rolling along the foot of the mountains */
     mist: { color: '#eee9f4', opacity: 0.72 },
     /** CHOOLI: deep sky blue that dissolves into the haze where it meets the mountain */
-    word: { top: '#1c4f99', mid: '#3a78c6', base: '#c9dbee', alphaTop: 0.78, alphaBase: 0.0, sweep: '#ffffff' },
+    word: { top: '#173f86', mid: '#1f5fb5', base: '#2f74c8', alphaTop: 0.92, alphaBase: 0.18, sweep: '#ffffff' },
   },
   night: {
     label: 'Night',
@@ -371,7 +398,7 @@ export const THEMES = {
     glow: { warm: '#ffb48c', cool: '#7084bb', strength: 0.4 },
     mist: { color: '#7d86b4', opacity: 0.6 },
     /** CHOOLI: warm white at the top glowing into Chooli orange */
-    word: { top: '#ffffff', mid: '#ffc394', base: '#ff7100', alphaTop: 0.62, alphaBase: 0.04, sweep: '#ffe0bf' },
+    word: { top: '#ffffff', mid: '#ffc394', base: '#ff7100', alphaTop: 0.8, alphaBase: 0.14, sweep: '#ffe0bf' },
   },
 } satisfies Record<ThemeName, unknown>;
 
@@ -450,14 +477,16 @@ export const COPY = {
     sub: 'Your guide to smarter digital growth.',
     /** from the Chooli brand board v1.0 (identity block) */
     body: 'Bigfoot makes Chooli memorable. Real expertise and results make it worth hiring.',
-    /** short facts about Chooli: brand board (four specialties, Southern Indiana) + brief (Giving Back) */
-    glance: {
-      label: 'Chooli at a glance',
-      stats: [
-        { v: '4', k: 'Core specialties' },
-        { v: '10%', k: 'Of monthly retainers given to nonprofits' },
+    /** right-hand card (desktop): a note from Gus, with a button on to the next screen */
+    note: {
+      label: 'A word from Gus',
+      heading: 'Well, Look Who Found Me!',
+      body: [
+        'Most people spend their lives searching for Bigfoot. You found me on your first scroll. Impressive!',
+        'I\u2019m Gus, your guide through the Chooli adventure. Stick around\u2014there\u2019s a lot more to discover.',
       ],
-      line: 'Rooted in Southern Indiana. Not limited by it.',
+      tagline: 'The adventure is just getting started.',
+      cta: 'Keep exploring',
     },
   },
   about: {
@@ -489,6 +518,8 @@ export const CASES = {
     {
       client: 'Client A',
       mark: 'swirl',
+      /** PLACEHOLDER photo (Unsplash, linked) - replace with the client's own image */
+      photo: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=70',
       problem: 'Terra & Trail struggled with rising ad costs and an underperforming website.',
       quote: 'Chooli Digital Marketing excels above the rest! Kie and his team do stellar work and are unmatched when it comes to service. Build your SEO with Chooli Digital Marketing!',
       author: 'Alex Longest',
@@ -502,6 +533,8 @@ export const CASES = {
     {
       client: 'Client B',
       mark: 'clover',
+      /** PLACEHOLDER photo (Unsplash, linked) - replace with the client's own image */
+      photo: 'https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=900&q=70',
       problem: 'Terra & Trail struggled with rising ad costs and an underperforming website.',
       quote: 'Chooli Digital Marketing excels above the rest! Kie and his team do stellar work and are unmatched when it comes to service. Build your SEO with Chooli Digital Marketing!',
       author: 'Alex Longest',
@@ -515,6 +548,8 @@ export const CASES = {
     {
       client: 'Client C',
       mark: 'wave',
+      /** PLACEHOLDER photo (Unsplash, linked) - replace with the client's own image */
+      photo: 'https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=900&q=70',
       problem: 'Terra & Trail struggled with rising ad costs and an underperforming website.',
       quote: 'Chooli Digital Marketing excels above the rest! Kie and his team do stellar work and are unmatched when it comes to service. Build your SEO with Chooli Digital Marketing!',
       author: 'Alex Longest',
@@ -528,6 +563,8 @@ export const CASES = {
     {
       client: 'Client D',
       mark: 'step',
+      /** PLACEHOLDER photo (Unsplash, linked) - replace with the client's own image */
+      photo: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=70',
       problem: 'Terra & Trail struggled with rising ad costs and an underperforming website.',
       quote: 'Chooli Digital Marketing excels above the rest! Kie and his team do stellar work and are unmatched when it comes to service. Build your SEO with Chooli Digital Marketing!',
       author: 'Alex Longest',
@@ -541,6 +578,8 @@ export const CASES = {
     {
       client: 'Client E',
       mark: 'ring',
+      /** PLACEHOLDER photo (Unsplash, linked) - replace with the client's own image */
+      photo: 'https://images.unsplash.com/photo-1432888622747-4eb9a8efeb07?auto=format&fit=crop&w=900&q=70',
       problem: 'Terra & Trail struggled with rising ad costs and an underperforming website.',
       quote: 'Chooli Digital Marketing excels above the rest! Kie and his team do stellar work and are unmatched when it comes to service. Build your SEO with Chooli Digital Marketing!',
       author: 'Alex Longest',

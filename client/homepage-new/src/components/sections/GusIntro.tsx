@@ -1,9 +1,10 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { COPY, TEXT } from '@/lib/animation/config';
+import { COPY, TEXT, TIMELINE } from '@/lib/animation/config';
 import { progress } from '@/lib/animation/progress';
 import { applyMask, applyReveal } from '@/lib/animation/reveal';
+import { scrollPageTo } from '@/components/ui/SmoothScroll';
 
 /**
  * "It's me, Gus." - the character introduction, shown while Gus stands facing the camera.
@@ -36,6 +37,25 @@ export function GusIntro() {
   }, []);
 
   const g = COPY.gus;
+  // "Keep exploring": scroll smoothly on to the "Meet Chooli" screen (timeline progress ~0.95)
+  const keepExploring = () => {
+    const intro = document.getElementById('intro');
+    if (!intro) return;
+    const target = 0.95;
+    const m = TIMELINE.scrollMap;
+    let s = 1;
+    for (let i = 1; i < m.length; i++) {
+      const [s0, p0] = m[i - 1];
+      const [s1, p1] = m[i];
+      if (target <= p1) {
+        s = s0 + ((target - p0) * (s1 - s0)) / Math.max(1e-6, p1 - p0);
+        break;
+      }
+    }
+    const range = Math.max(1, intro.offsetHeight - window.innerHeight * 2);
+    const top = intro.getBoundingClientRect().top + window.scrollY + s * range;
+    scrollPageTo(top);
+  };
   return (
     <div ref={root} className="pointer-events-none absolute inset-0">
       {/* left: the introduction */}
@@ -65,26 +85,36 @@ export function GusIntro() {
         </p>
       </div>
 
-      {/* right column: Chooli at a glance */}
-      <div className="absolute right-[4.5vw] top-1/2 hidden w-[min(23rem,25vw)] -translate-y-1/2 flex-col gap-4 md:flex">
-      {/* Chooli at a glance */}
-      <div data-step="0.04" data-rise="22" style={{ opacity: 0 }} className="glass-panel rounded-[22px] px-6 py-5">
-        <p className="font-sans text-[0.62rem] font-extrabold uppercase tracking-[0.26em] text-brand-orange">{g.glance.label}</p>
-        <div className="mt-3 grid grid-cols-2 gap-4">
-          {g.glance.stats.map((stat) => (
-            <div key={stat.v}>
-              <p className="font-display text-[2rem] font-extrabold leading-none text-paper">{stat.v}</p>
-              <p className="mt-1.5 font-sans text-[0.78rem] font-semibold leading-snug text-sky">{stat.k}</p>
-            </div>
+      {/* right column (desktop): a word from Gus */}
+      <div className="absolute right-[4.5vw] top-1/2 hidden w-[min(27rem,30vw)] -translate-y-1/2 md:block">
+        <div data-step="0.04" data-rise="22" style={{ opacity: 0 }} className="glass-panel rounded-[24px] px-8 py-7">
+          <p className="font-sans text-[0.72rem] font-extrabold uppercase tracking-[0.24em] text-brand-orange">{g.note.label}</p>
+          <h3 className="mt-3 font-display text-[clamp(1.35rem,1.75vw,1.8rem)] font-extrabold leading-tight text-paper">{g.note.heading}</h3>
+          {g.note.body.map((para) => (
+            <p key={para} className="mt-3.5 font-sans text-[clamp(0.92rem,1vw,1.05rem)] leading-relaxed text-paper/85">
+              {para}
+            </p>
           ))}
+          <div className="mt-6 flex items-center justify-center gap-3 border-t border-white/15 pt-5">
+            {/* twin peaks */}
+            <svg aria-hidden viewBox="0 0 32 20" className="h-5 w-8 shrink-0 text-brand-orange" fill="currentColor">
+              <path d="M0 20 10 3l4.6 7.8L19 3l13 17h-6.4L19 11.2 15.6 16.6 10 8.2 4.2 20Z" />
+            </svg>
+            <p className="font-display text-[clamp(0.95rem,1.05vw,1.1rem)] font-bold italic text-paper">{g.note.tagline}</p>
+          </div>
+          <div className="mt-5 flex justify-center">
+            <button
+              type="button"
+              onClick={keepExploring}
+              className="pointer-events-auto inline-flex items-center gap-3 rounded-full bg-brand-orange px-8 py-3.5 font-sans text-[0.82rem] font-extrabold uppercase tracking-[0.18em] text-paper shadow-[0_14px_30px_-14px_rgba(245,134,42,0.9)] transition-[background-color,transform] duration-200 hover:-translate-y-px hover:bg-[#ff9a45] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper"
+            >
+              {g.note.cta}
+              <svg aria-hidden viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 5v14M6 13l6 6 6-6" />
+              </svg>
+            </button>
+          </div>
         </div>
-        <p className="mt-4 flex items-center gap-2 border-t border-white/15 pt-3.5 font-sans text-[0.82rem] font-semibold text-paper/90">
-          <svg aria-hidden viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-brand-orange" fill="currentColor">
-            <path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" />
-          </svg>
-          {g.glance.line}
-        </p>
-      </div>
       </div>
     </div>
   );

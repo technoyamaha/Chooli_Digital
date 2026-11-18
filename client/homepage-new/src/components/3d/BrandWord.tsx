@@ -12,7 +12,8 @@ import { live } from '@/lib/animation/theme';
 const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
 
 /**
- * Large "CHOOLI" standing far behind the main peak, so the mountain covers its lower part.
+ * Large "CHOOLI" standing far behind the main peak, so the mountain covers its lower part, with
+ * a white outline of the letters drawn over the mountain so the word still reads across the peak.
  * The letters are drawn once as a white mask; the colour gradient and transparency come from
  * the current theme in the shader (morning: deep sky blue dissolving into the haze; night:
  * warm white into Chooli orange), so a theme switch cross-fades them. On load the word rises
@@ -20,7 +21,9 @@ const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
  */
 export function BrandWord({ fixedProgress }: { fixedProgress?: number }) {
   const [texture, setTexture] = useState<THREE.CanvasTexture | null>(null);
+  const [outlineTexture, setOutlineTexture] = useState<THREE.CanvasTexture | null>(null);
   const mesh = useRef<THREE.Mesh>(null);
+  const outlineMesh = useRef<THREE.Mesh>(null);
   const uniforms = useMemo(
     () => ({
       uSweep: { value: -1 },
@@ -38,6 +41,7 @@ export function BrandWord({ fixedProgress }: { fixedProgress?: number }) {
   useEffect(() => {
     let cancelled = false;
     let made: THREE.CanvasTexture | null = null;
+    let madeOutline: THREE.CanvasTexture | null = null;
     (async () => {
       const family = getComputedStyle(document.documentElement).getPropertyValue('--font-montserrat').trim() || 'sans-serif';
       const px = 520;
@@ -69,7 +73,7 @@ export function BrandWord({ fixedProgress }: { fixedProgress?: number }) {
       // white mask; colour + transparency are applied per theme in the shader
       ctx.fillStyle = '#ffffff';
       ctx.shadowColor = 'rgba(255,255,255,0.45)';
-      ctx.shadowBlur = 36; // a soft halo so the edges sit in the haze rather than cut out
+      ctx.shadowBlur = 14; // a light halo so the edges sit in the haze rather than cut out
       // where the letters' top and base land in texture space (v = 1 at the canvas top)
       const yOf = (y: number) => scale * y + (H / 2) * (1 - scale);
       uniforms.uTopV.value = 1 - yOf(top) / H;
@@ -84,10 +88,52 @@ export function BrandWord({ fixedProgress }: { fixedProgress?: number }) {
       made.colorSpace = THREE.SRGBColorSpace;
       made.anisotropy = 8;
       setTexture(made);
+
+      // the same letters as a crisp white outline (drawn over the mountain)
+      const oc = document.createElement('canvas');
+      oc.width = W;
+      oc.height = H;
+      const o = oc.getContext('2d')!;
+      o.font = font;
+      o.textBaseline = 'alphabetic';
+      o.setTransform(scale, 0, 0, scale, (W - total * scale) / 2, (H / 2) * (1 - scale));
+      o.strokeStyle = '#ffffff';
+      o.lineJoin = 'round';
+      // stroke at twice the width, then cut away everything inside the solid letters: only the
+      // outer edge remains. (Glyphs such as H are built from overlapping pieces - stroking them
+      // directly would also trace the overlaps inside the letter.)
+      o.lineWidth = BRAND_WORD.outline.width * 2;
+      const positions: number[] = [];
+      let ox = 0;
+      letters.forEach((l, i) => {
+        positions.push(ox);
+        o.strokeText(l, ox, baseline);
+        ox += widths[i] + spacing;
+      });
+      o.globalCompositeOperation = 'destination-out';
+      o.fillStyle = '#000000';
+      letters.forEach((l, i) => o.fillText(l, positions[i], baseline));
+      o.globalCompositeOperation = 'source-over';
+      // fade the outline out towards the base of the letters, so it melts into the mountain
+      const fadeFrom = top + (baseline - top) * BRAND_WORD.outline.fade;
+      const g = o.createLinearGradient(0, fadeFrom, 0, baseline + px * 0.04);
+      g.addColorStop(0, 'rgba(0,0,0,1)');
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      // one pass over the whole canvas: the gradient is solid above `fadeFrom` and clear below
+      // the base (it clamps to its end colours outside its range)
+      o.globalCompositeOperation = 'destination-in';
+      o.fillStyle = g;
+      o.fillRect(-W * 2, -H * 4, W * 6, H * 8);
+      o.globalCompositeOperation = 'source-over';
+      madeOutline = new THREE.CanvasTexture(oc);
+      madeOutline.colorSpace = THREE.SRGBColorSpace;
+      madeOutline.anisotropy = 8;
+      setOutlineTexture(madeOutline);
     })();
     return () => {
       cancelled = true;
       made?.dispose();
+      madeOutline?.dispose();
     };
   }, []);
 
@@ -130,6 +176,26 @@ export function BrandWord({ fixedProgress }: { fixedProgress?: number }) {
   );
   useEffect(() => () => material?.dispose(), [material]);
 
+  // outline: ignores depth, so it shows over the peak where the mountain hides the letters
+  const outlineMaterial = useMemo(
+    () =>
+      outlineTexture
+        ? new THREE.MeshBasicMaterial({
+            map: outlineTexture,
+            transparent: true,
+            depthTest: false,
+            depthWrite: false,
+            fog: false,
+            toneMapped: false,
+            opacity: 0,
+            // just under the bloom threshold: a clean line, no glow
+            color: new THREE.Color().setScalar(BRAND_WORD.outline.brightness),
+          })
+        : null,
+    [outlineTexture],
+  );
+  useEffect(() => () => outlineMaterial?.dispose(), [outlineMaterial]);
+
   useFrame((state) => {
     if (!mesh.current || !material) return;
     // sweep position: crosses the word, then pauses off to the side
@@ -149,13 +215,25 @@ export function BrandWord({ fixedProgress }: { fixedProgress?: number }) {
     const o = scrollFade * smoothstep(0, 0.6, rise);
     material.opacity = o;
     mesh.current.visible = o > 0.001;
+    if (outlineMesh.current && outlineMaterial) {
+      outlineMesh.current.position.copy(mesh.current.position);
+      outlineMaterial.opacity = o * BRAND_WORD.outline.opacity;
+      outlineMesh.current.visible = o > 0.001;
+    }
   });
 
   if (!material) return null;
   const [w, h] = BRAND_WORD.size;
   return (
-    <mesh ref={mesh} material={material} position={BRAND_WORD.position} renderOrder={1}>
-      <planeGeometry args={[w, h]} />
-    </mesh>
+    <>
+      <mesh ref={mesh} material={material} position={BRAND_WORD.position} renderOrder={1}>
+        <planeGeometry args={[w, h]} />
+      </mesh>
+      {outlineMaterial && (
+        <mesh ref={outlineMesh} material={outlineMaterial} position={BRAND_WORD.position} renderOrder={6}>
+          <planeGeometry args={[w, h]} />
+        </mesh>
+      )}
+    </>
   );
 }
