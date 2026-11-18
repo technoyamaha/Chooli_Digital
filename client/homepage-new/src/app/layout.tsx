@@ -12,6 +12,8 @@ export const metadata: Metadata = {
   title: 'Chooli Digital Marketing | 3D introduction prototype',
   description:
     'Chooli Digital Marketing helps businesses grow through SEO, Local SEO, paid advertising, web development and e-commerce management.',
+  // keep this page out of search engines: <meta name="robots" content="noindex, nofollow">
+  robots: { index: false, follow: false },
 };
 
 export const viewport: Viewport = { themeColor: '#041A35' };
