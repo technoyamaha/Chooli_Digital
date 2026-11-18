@@ -7,7 +7,12 @@ export default defineConfig({
   base: '/',
   server: {
     port: 5173,
+    watch: { ignored: ['**/homepage-new/.next/**', '**/homepage-new/out/**'] },
     proxy: {
+      '^/homepage-new(?:/|\\?|$)': {
+        target: 'http://127.0.0.1:3010',
+        ws: true,
+      },
       '/api': {
         target: 'http://localhost:5001',
         changeOrigin: true,

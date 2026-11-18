@@ -21,6 +21,7 @@ const entries = [
   'fonts',
   'images',
   'js',
+  'homepage-new',
   'server',
 ];
 
