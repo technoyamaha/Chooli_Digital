@@ -13,12 +13,29 @@
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
-    color: var(--color-brand-navy);
+    color: #fff;
     font-family: var(--font-sans);
+    isolation: isolate;
+  }
+
+  /* brand navy wash: strong behind the text on the left, clear by the middle so Gus, the glowing
+     path and the flag stay bright; the bottom melts into the footer's navy */
+  .section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      /* soft navy along the top middle, so the bright sky above Gus settles in with the rest */
+      radial-gradient(48% 34% at 50% 0%, rgba(23, 55, 106, 0.55) 0%, rgba(23, 55, 106, 0.28) 45%, rgba(23, 55, 106, 0) 100%),
+      linear-gradient(180deg, rgba(29, 61, 108, 0) 72%, rgba(29, 61, 108, 0.55) 90%, #1d3d6c 100%),
+      linear-gradient(90deg, rgba(14, 40, 80, 0.9) 0%, rgba(23, 55, 106, 0.78) 26%, rgba(23, 55, 106, 0.38) 44%, rgba(23, 55, 106, 0) 60%);
   }
 
   .content {
     position: absolute;
+    z-index: 1;
     top: 20.05%;
     left: 12%;
     width: 40%;
@@ -26,6 +43,8 @@
 
   .eyebrow {
     margin: 0;
+    color: var(--color-brand-orange);
+    letter-spacing: 0.08em;
     font-size: 1.041667vw;
     font-weight: 700;
     line-height: 1.2;
@@ -38,10 +57,12 @@
     font-weight: 750;
     line-height: 1.2;
     letter-spacing: -0.025em;
+    text-shadow: 0 0.2vw 1.2vw rgba(6, 22, 48, 0.35);
   }
 
   .description {
     margin: 2.395833vw 0 0;
+    color: rgba(247, 249, 252, 0.88);
     font-size: 1.041667vw;
     font-weight: 400;
     line-height: 1.6;
