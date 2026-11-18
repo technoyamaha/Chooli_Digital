@@ -169,21 +169,22 @@ export function CaseStudies() {
                 role="group"
                 aria-roledescription="slide"
                 aria-label={`${i + 1} of ${stories.length}`}
-                className="relative shrink-0 overflow-hidden rounded-[26px]"
+                className="relative shrink-0 overflow-hidden rounded-[26px] bg-brand-navy"
                 style={{
                   width: isActive ? wA : wI,
                   height: isActive ? '100%' : '83%',
                   transition: 'width 0.75s cubic-bezier(0.22, 0.8, 0.2, 1), height 0.75s cubic-bezier(0.22, 0.8, 0.2, 1)',
                 }}
               >
-                {/* photo card (inactive) */}
+                {/* photo card (inactive). It stays fully opaque: the story card fades in on top of it
+                    and out again, so the page behind never shows through mid-change. */}
                 <button
                   type="button"
                   tabIndex={isActive ? -1 : 0}
                   aria-label={`Show story ${i + 1}`}
                   onClick={() => setActive(i)}
-                  className="case-photo absolute inset-0 flex items-center justify-center text-white transition-opacity duration-500 focus-visible:outline focus-visible:outline-[3px] focus-visible:-outline-offset-4 focus-visible:outline-brand-orange"
-                  style={{ opacity: isActive ? 0 : 1, pointerEvents: isActive ? 'none' : 'auto' }}
+                  className="case-photo absolute inset-0 flex items-center justify-center text-white focus-visible:outline focus-visible:outline-[3px] focus-visible:-outline-offset-4 focus-visible:outline-brand-orange"
+                  style={{ pointerEvents: isActive ? 'none' : 'auto' }}
                 >
                   {/* placeholder photo (CASES.stories[].photo) under a navy wash, so the mark reads */}
                   {s.photo && (
@@ -208,7 +209,7 @@ export function CaseStudies() {
                 <article
                   aria-hidden={!isActive}
                   className="absolute inset-0 flex flex-col bg-brand-sky p-[3.6rem] text-white transition-opacity duration-500"
-                  style={{ opacity: isActive ? 1 : 0, transitionDelay: isActive ? '0.3s' : '0s', pointerEvents: isActive ? 'auto' : 'none' }}
+                  style={{ opacity: isActive ? 1 : 0, transitionDelay: isActive ? '0.2s' : '0s', pointerEvents: isActive ? 'auto' : 'none' }}
                 >
                   <div className="flex items-start justify-between">
                     <span className="h-12 w-12 text-white">
