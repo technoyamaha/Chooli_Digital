@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { CASES } from '@/lib/animation/config';
+import { BrandButton } from '@/components/ui/BrandButton';
 
 /**
  * "Real results. No magic." - case-study slider.
@@ -23,7 +24,7 @@ function sizes(viewport: number) {
 }
 
 /** milliseconds each story stays before the slider moves on by itself */
-const AUTOPLAY_MS = 5000;
+const AUTOPLAY_MS = 3000;
 
 export function CaseStudies() {
   const stories = CASES.stories;
@@ -240,18 +241,9 @@ export function CaseStudies() {
                       </span>
                       <span className="text-[1.3rem]">{s.author}</span>
                     </span>
-                    <a
-                      href={s.href}
-                      tabIndex={isActive ? 0 : -1}
-                      className="group inline-flex items-center gap-4 rounded-full bg-brand-orange py-2 pl-8 pr-2 font-display text-[1.1rem] font-bold shadow-[0_14px_30px_-12px_rgba(16,54,109,0.7)] transition-colors hover:bg-[#f79446] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-                    >
+                    <BrandButton href={s.href} tabIndex={isActive ? 0 : -1} icon="up-right">
                       Read Story
-                      <span aria-hidden className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-brand-orange transition-transform duration-300 group-hover:rotate-45">
-                        <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                          <path d="M7 17 17 7M8 7h9v9" />
-                        </svg>
-                      </span>
-                    </a>
+                    </BrandButton>
                   </div>
                 </article>
               </li>

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { INTRO, LINKS, THEME_SWITCH } from '@/lib/animation/config';
 import { introClock } from '@/lib/animation/introClock';
 import { ThemeToggle } from './ThemeToggle';
+import { BrandButton } from './BrandButton';
 
 interface NavLink {
   label: string;
@@ -239,17 +240,9 @@ export function FloatingHeader() {
         {/* morning / night switch: hidden for now (THEME_SWITCH in config.ts) */}
         {THEME_SWITCH && <ThemeToggle />}
         {/* the one primary CTA (brand board: "Talk About Your Business"; navy on orange) */}
-        <a
-          href={LINKS.contact}
-          className="hdr-cta group inline-flex h-[42px] items-center gap-3 rounded-full pl-5 pr-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 md:h-[44px]"
-        >
-          <span className="font-sans text-[0.72rem] font-extrabold uppercase tracking-[0.14em]">Talk About Your Business</span>
-          <span aria-hidden className="hdr-cta-badge flex h-[34px] w-[34px] items-center justify-center rounded-full md:h-[36px] md:w-[36px]">
-            <svg viewBox="0 0 24 24" className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M5 12h14M13 6l6 6-6 6" />
-            </svg>
-          </span>
-        </a>
+        <BrandButton href={LINKS.contact} size="sm">
+          Talk About Your Business
+        </BrandButton>
         </div>
       </header>
 
@@ -336,13 +329,14 @@ export function FloatingHeader() {
                 );
               })}
             </ul>
-            <a
+            {/* phones only: the desktop menu shows the phone number in the contact card instead */}
+            <BrandButton
               href={LINKS.phone}
               tabIndex={open ? 0 : -1}
-              className={`mt-10 inline-flex w-fit items-center gap-3 rounded-full bg-brand-orange px-7 py-3.5 font-sans text-sm font-extrabold uppercase tracking-[0.16em] text-brand-navy transition-opacity duration-700 ${open ? 'opacity-100 delay-500' : 'opacity-0'}`}
+              className={`mt-10 transition-opacity duration-700 md:!hidden ${open ? 'opacity-100 delay-500' : 'opacity-0'}`}
             >
               Call now
-            </a>
+            </BrandButton>
           </div>
 
           {/* submenu of the active item. The divider runs the full height of the main list,

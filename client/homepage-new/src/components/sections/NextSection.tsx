@@ -86,12 +86,12 @@ function TickerRow({ items, reverse, outline }: { items: string[]; reverse?: boo
   // the phrases twice in a row, so the track can slide by exactly half and loop seamlessly
   const run = [...items, ...items];
   return (
-    <div className="svc-ticker-row overflow-hidden">
+    <div className="svc-ticker-row overflow-x-clip">
       <div className={`svc-ticker-track flex w-max items-center ${reverse ? 'svc-ticker-reverse' : ''}`}>
         {run.map((t, i) => (
           <span key={i} className="flex items-center">
             <span
-              className={`whitespace-nowrap font-display text-[clamp(2.2rem,4.2vw,4.4rem)] font-extrabold leading-none tracking-[-0.02em] ${
+              className={`whitespace-nowrap font-display text-[clamp(2.2rem,4.2vw,4.4rem)] font-extrabold leading-[1.22] tracking-[-0.02em] ${
                 outline ? 'svc-ticker-outline' : 'text-brand-navy'
               }`}
             >
@@ -136,7 +136,7 @@ export function NextSection() {
     >
       <div className="mx-auto flex min-h-[100svh] max-w-[1480px] flex-col justify-center px-[4vw] py-24 md:justify-start md:pb-28 md:pt-16">
         {/* desktop: moving brand ticker in the band under the rounded top edge */}
-        <div aria-hidden className="svc-rise svc-ticker relative left-1/2 hidden w-screen -translate-x-1/2 space-y-[1.4vw] md:block">
+        <div aria-hidden className="svc-rise svc-ticker relative left-1/2 hidden w-screen -translate-x-1/2 space-y-[0.2vw] md:block">
           <TickerRow items={TICKER[0]} />
           <TickerRow items={TICKER[1]} reverse outline />
         </div>

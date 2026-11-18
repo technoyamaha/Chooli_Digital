@@ -1,5 +1,6 @@
 import { LINKS } from '@/lib/animation/config';
 import styles from './SummitCTA.module.css';
+import { BrandButton } from '@/components/ui/BrandButton';
 
 export function SummitCTA() {
   return (
@@ -19,21 +20,9 @@ export function SummitCTA() {
           you back. We&apos;ll help you figure out the next step.
         </p>
 
-        <a href={LINKS.contact} className={styles.cta}>
-          <span>Start the Conversation</span>
-          <span className={styles.arrow} aria-hidden="true">
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M6 18 18 6M7 6h11v11" />
-            </svg>
-          </span>
-        </a>
+        <BrandButton href={LINKS.contact} icon="up-right" className={styles.ctaSlot}>
+          Start the Conversation
+        </BrandButton>
       </div>
     </section>
   );

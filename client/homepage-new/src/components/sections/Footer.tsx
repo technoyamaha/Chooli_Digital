@@ -1,5 +1,6 @@
 import { LINKS } from '@/lib/animation/config';
 import styles from './Footer.module.css';
+import { FooterFinale } from './FooterFinale';
 
 const GROUPS = [
   {
@@ -134,16 +135,9 @@ export function Footer() {
 
         <div className={styles.copyright}>
           <p>© 2026 Chooli Digital Marketing. All Rights Reserved.</p>
-          <a href="#intro" className={styles.toTop}>
-            Back to top
-            <span aria-hidden="true" className={styles.toTopIcon}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M12 19V5M6 11l6-6 6 6" />
-              </svg>
-            </span>
-          </a>
         </div>
       </div>
+      <FooterFinale />
     </footer>
   );
 }

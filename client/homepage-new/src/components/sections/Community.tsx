@@ -1,5 +1,6 @@
 import { LINKS } from '@/lib/animation/config';
 import styles from './Community.module.css';
+import { BrandButton } from '@/components/ui/BrandButton';
 
 export function Community() {
   return (
@@ -40,21 +41,9 @@ export function Community() {
           </p>
         </div>
 
-        <a className={styles.cta} href={LINKS.givingBack}>
-          <span>See How It Works</span>
-          <span className={styles.arrow} aria-hidden="true">
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M6 18 18 6M7 6h11v11" />
-            </svg>
-          </span>
-        </a>
+        <BrandButton href={LINKS.givingBack} icon="up-right" className={styles.ctaSlot}>
+          See How It Works
+        </BrandButton>
       </div>
     </section>
   );

@@ -440,3 +440,28 @@
     margin-left: 0;
   }
 }
+
+/* where the CTA (BrandButton) sits in the grid - its look comes from .cb-btn */
+.ctaSlot {
+  justify-self: start;
+}
+@media (max-width: 1199px) {
+  .ctaSlot {
+    grid-column: 2;
+    margin-left: 28px;
+  }
+}
+@media (max-width: 849px) {
+  .ctaSlot {
+    grid-column: auto;
+    margin: 0;
+  }
+}
+@media (min-width: 850px) and (max-width: 1199px) {
+  .ctaSlot {
+    grid-row: 2;
+    grid-column: 1;
+    align-self: start;
+    margin-left: 84px;
+  }
+}

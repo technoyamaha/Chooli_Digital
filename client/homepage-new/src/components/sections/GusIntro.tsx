@@ -5,6 +5,7 @@ import { COPY, TEXT, TIMELINE } from '@/lib/animation/config';
 import { progress } from '@/lib/animation/progress';
 import { applyMask, applyReveal } from '@/lib/animation/reveal';
 import { scrollPageTo } from '@/components/ui/SmoothScroll';
+import { BrandButton } from '@/components/ui/BrandButton';
 
 /**
  * "It's me, Gus." - the character introduction, shown while Gus stands facing the camera.
@@ -103,16 +104,9 @@ export function GusIntro() {
             <p className="font-display text-[clamp(0.95rem,1.05vw,1.1rem)] font-bold italic text-paper">{g.note.tagline}</p>
           </div>
           <div className="mt-5 flex justify-center">
-            <button
-              type="button"
-              onClick={keepExploring}
-              className="pointer-events-auto inline-flex items-center gap-3 rounded-full bg-brand-orange px-8 py-3.5 font-sans text-[0.82rem] font-extrabold uppercase tracking-[0.18em] text-paper shadow-[0_14px_30px_-14px_rgba(245,134,42,0.9)] transition-[background-color,transform] duration-200 hover:-translate-y-px hover:bg-[#ff9a45] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-paper"
-            >
+            <BrandButton onClick={keepExploring} icon="down" className="pointer-events-auto">
               {g.note.cta}
-              <svg aria-hidden viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M12 5v14M6 13l6 6 6-6" />
-              </svg>
-            </button>
+            </BrandButton>
           </div>
         </div>
       </div>

@@ -34,7 +34,7 @@ export interface CharacterProps {
  * across all of their channels, so shifting in place would shift that array once per track.
  * Clips are cloned so the cached GLTF result is never modified (safe across remounts).
  */
-function normalizeClip(source: THREE.AnimationClip) {
+export function normalizeClip(source: THREE.AnimationClip) {
   const clip = source.clone();
   clip.tracks.forEach((t) => {
     t.times = t.times.slice();
