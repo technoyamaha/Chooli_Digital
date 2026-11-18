@@ -385,3 +385,121 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .svc-ticker-track { animation: none; }
 }
+
+/* ------------------------------------------------------------- brand button (BrandButton) */
+/* One CTA style for the whole homepage, flat brand colours (no gradients). A pill with a round
+   "dot" holding the arrow; on hover / keyboard focus the dot grows to fill the pill (a thin ring of
+   the pill colour stays), the label slides right and the arrow moves to the left.
+   Default (orange): orange pill, white dot, orange arrow -> fills white.
+   --light: paper pill, orange dot, navy arrow -> fills orange.
+   The label is navy throughout (navy on orange, as the brand board sets for the CTA). */
+.cb-btn {
+  --h: 54px;
+  --pad: 5px;
+  --ease: cubic-bezier(0.65, 0, 0.35, 1);
+  --pill: var(--color-brand-orange);
+  --dot: var(--color-paper);
+  --arrow: var(--color-brand-orange);
+  --arrow-hover: var(--color-brand-orange);
+  --label: var(--color-brand-navy);
+  --ring: rgba(23, 55, 106, 0.08);
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  height: var(--h);
+  padding: 0 calc(var(--h) + 16px) 0 28px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--pill);
+  box-shadow:
+    0 0 0 1px var(--ring),
+    0 14px 30px -18px rgba(4, 26, 53, 0.55);
+  color: var(--label);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.cb-btn--light {
+  --pill: var(--color-paper);
+  --dot: var(--color-brand-orange);
+  --arrow: var(--color-brand-navy);
+  --arrow-hover: var(--color-brand-navy);
+  --ring: rgba(23, 55, 106, 0.14);
+}
+.cb-btn--sm {
+  --h: 44px;
+  --pad: 4px;
+  padding: 0 calc(var(--h) + 12px) 0 20px;
+  font-size: 0.72rem;
+}
+.cb-btn__fill {
+  position: absolute;
+  top: var(--pad);
+  right: var(--pad);
+  bottom: var(--pad);
+  z-index: -1;
+  width: calc(var(--h) - var(--pad) * 2);
+  border-radius: 999px;
+  background: var(--dot);
+  transition: width 0.55s var(--ease);
+}
+.cb-btn__label {
+  position: relative;
+  transition: transform 0.55s var(--ease);
+}
+.cb-btn__arrow {
+  position: absolute;
+  top: var(--pad);
+  display: grid;
+  place-items: center;
+  width: calc(var(--h) - var(--pad) * 2);
+  height: calc(var(--h) - var(--pad) * 2);
+  color: var(--arrow);
+  transition: transform 0.55s var(--ease), opacity 0.35s ease;
+}
+.cb-btn__arrow svg {
+  width: 40%;
+  height: 40%;
+}
+.cb-btn__arrow--out {
+  right: var(--pad);
+}
+.cb-btn__arrow--in {
+  left: var(--pad);
+  color: var(--arrow-hover);
+  opacity: 0;
+  transform: translateX(-60%);
+}
+.cb-btn:hover .cb-btn__fill,
+.cb-btn:focus-visible .cb-btn__fill {
+  width: calc(100% - var(--pad) * 2);
+}
+.cb-btn:hover .cb-btn__label,
+.cb-btn:focus-visible .cb-btn__label {
+  transform: translateX(calc(var(--h) - 22px));
+}
+.cb-btn:hover .cb-btn__arrow--out,
+.cb-btn:focus-visible .cb-btn__arrow--out {
+  opacity: 0;
+  transform: translateX(60%);
+}
+.cb-btn:hover .cb-btn__arrow--in,
+.cb-btn:focus-visible .cb-btn__arrow--in {
+  opacity: 1;
+  transform: none;
+}
+.cb-btn:focus-visible {
+  outline: 3px solid var(--color-brand-navy);
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cb-btn__fill, .cb-btn__label, .cb-btn__arrow { transition: none; }
+}

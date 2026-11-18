@@ -160,6 +160,28 @@ export const ROPE_GUS = {
   scale: 1,
 };
 
+/**
+ * The end of the footer (desktop): a big CHOOLI word. When it comes into view Gus walks in from
+ * the right edge across the whole screen - each letter rises as he passes it - stops at the left
+ * end, turns to the visitor, waves and folds his arms. A "Scroll to top" ring wraps him: hover
+ * makes him wave again, a click makes him hop and the page glides back to the top.
+ */
+export const FAREWELL = {
+  word: 'CHOOLI',
+  /** walking speed in metres per second (the walk clip is scrubbed by distance, so legs match) */
+  speed: 2.1,
+  /** where he stops, as a share of the screen width (centre of Gus) */
+  stopX: 0.085,
+  /** seconds of waving once he has turned round */
+  waveFor: 2.6,
+  /** world units visible from the bottom to the top of the band (Gus is ~1.7 tall) */
+  viewHeight: 2.5,
+  /** where his feet stand, in world units above the bottom of the band */
+  ground: 0.16,
+  scale: 1,
+  label: 'Scroll to top',
+};
+
 /* ------------------------------------------------------------------- route */
 
 /**
