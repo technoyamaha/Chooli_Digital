@@ -99,7 +99,7 @@ export const CHARACTER = {
    * an Idle retargeted from the Mixamo Waving.fbx, built by scripts/gus-new/convert.mjs.
    */
   url: '/homepage-new/models/gus-new.glb',
-  clips: { idle: 'Idle', walk: 'Walk', gesture: 'CrossArms' },
+  clips: { idle: 'Idle', walk: 'Walk', gesture: 'CrossArms', wave: 'Wave' },
   /**
    * When Gus reaches the "It's me, Gus." screen he folds his arms and keeps them crossed
    * (the clip loops, a slight breathing sway) through the "Meet Chooli" shot. They unfold
@@ -172,8 +172,6 @@ export const FAREWELL = {
   speed: 2.1,
   /** where he stops, as a share of the screen width (centre of Gus) */
   stopX: 0.085,
-  /** seconds of waving once he has turned round */
-  waveFor: 2.6,
   /** world units visible from the bottom to the top of the band (Gus is ~1.7 tall) */
   viewHeight: 2.5,
   /** where his feet stand, in world units above the bottom of the band */

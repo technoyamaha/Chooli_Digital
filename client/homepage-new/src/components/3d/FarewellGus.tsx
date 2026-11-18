@@ -47,7 +47,7 @@ const FACE_VISITOR = 0.35; // turned to the visitor, a little toward the page
 function Gus() {
   const gltf = useGLTF(CHARACTER.url, false, true);
   const group = useRef<THREE.Group>(null);
-  const state = useRef({ last: -1, x: 0, walked: 0, arrivedAt: -1, started: -2 });
+  const state = useRef({ last: -1, x: 0, walked: 0, arrivedAt: -1, started: -2, waveAt: -1 });
 
   // own copy of the skinned model and its materials (the intro scene owns the cached original)
   const rig = useMemo(() => {
@@ -76,7 +76,9 @@ function Gus() {
     const idle = clip(CHARACTER.clips.idle);
     const walk = clip(CHARACTER.clips.walk);
     const arms = clip(CHARACTER.clips.gesture);
-    [idle, walk, arms].forEach((a) => {
+    // Meshy's one-hand wave (scripts/gus-wave/add-wave-clip.mjs)
+    const wave = clip(CHARACTER.clips.wave);
+    [idle, walk, arms, wave].forEach((a) => {
       if (!a) return;
       a.play();
       a.paused = true;
@@ -88,6 +90,7 @@ function Gus() {
       idle,
       walk,
       arms,
+      wave,
       upper: bone('RightArm'),
       fore: bone('RightForeArm'),
       spine: bone('Spine02'),
@@ -120,6 +123,7 @@ function Gus() {
       s.x = startX;
       s.walked = 0;
       s.arrivedAt = -1;
+      s.waveAt = -1;
       fs.arrived = false;
       fs.emit();
     }
@@ -127,7 +131,10 @@ function Gus() {
       const step = Math.min(FAREWELL.speed * dt, s.x - stopX);
       s.x -= step;
       s.walked += step;
-      if (s.x <= stopX + 1e-4) s.arrivedAt = now;
+      if (s.x <= stopX + 1e-4) {
+        s.arrivedAt = now;
+        s.waveAt = now + 450; // wave as he finishes turning round
+      }
     }
     fs.x = s.x / (halfW * 2) + 0.5;
     const remaining = s.x - stopX;
@@ -139,9 +146,16 @@ function Gus() {
       fs.arrived = true;
       fs.emit();
     }
-    const waveAge = since - 0.45;
-    let wave = since < 0 ? 0 : smooth(0, 0.35, waveAge) * (1 - smooth(FAREWELL.waveFor - 0.45, FAREWELL.waveFor, waveAge));
-    if (fs.hover && turn > 0.9) wave = 1;
+    // the wave clip plays once on arrival; hovering the ring plays it again (and keeps
+    // repeating while the pointer stays)
+    const waveDur = rig.wave ? rig.wave.getClip().duration : 0;
+    let waveAge = s.waveAt > 0 ? (now - s.waveAt) / 1000 : 99;
+    if (fs.hover && turn > 0.9 && waveDur > 0 && waveAge > waveDur - 0.35) {
+      s.waveAt = now;
+      waveAge = 0;
+    }
+    const wave =
+      waveAge >= 0 && waveAge < waveDur ? smooth(0, 0.3, waveAge) * (1 - smooth(waveDur - 0.45, waveDur, waveAge)) : 0;
 
     // ---- the hop (Scroll to top click): crouch, jump with the arm pointing up, land
     const jumpAge = fs.jumpAt > 0 ? (now - fs.jumpAt) / 1000 : 99;
@@ -158,33 +172,35 @@ function Gus() {
     // ---- clips: walking (scrubbed by distance), standing, then arms folded
     const { idle, walk, arms, mixer } = rig;
     const walkW = s.arrivedAt > 0 ? 1 - smooth(0, 0.3, since) : fs.walkAt > 0 ? smooth(0, 0.25, remaining) : 0;
-    const folded = smooth(0.2, 0.9, since) * (1 - Math.max(wave, point) * 0.85);
+    const standing = 1 - walkW;
+    const folded = smooth(0.2, 0.9, since) * (1 - Math.max(wave, point * 0.85));
     if (walk) {
       walk.time = ((s.walked / CHARACTER.stride) % 1) * walk.getClip().duration;
       walk.setEffectiveWeight(walkW);
     }
     if (arms) {
       arms.time = (t * 0.9) % arms.getClip().duration;
-      arms.setEffectiveWeight(folded * (1 - walkW));
+      arms.setEffectiveWeight(folded * standing);
+    }
+    if (rig.wave) {
+      rig.wave.time = Math.min(Math.max(waveAge, 0), waveDur);
+      rig.wave.setEffectiveWeight(wave * standing);
     }
     if (idle) {
       idle.time = 0;
-      idle.setEffectiveWeight(Math.max(0, 1 - walkW - folded * (1 - walkW)));
+      idle.setEffectiveWeight(Math.max(0, standing * (1 - folded - wave)));
     }
     mixer.update(0);
     if (rig.spine) rig.spine.rotation.x += Math.sin(t * 1.6) * 0.015 * (1 - walkW);
-    if (rig.head) rig.head.rotation.z += 0.12 * wave;
     rig.scene.updateMatrixWorld(true);
 
-    // ---- right arm: waving (forearm swings side to side) or pointing straight up
-    const armW = Math.max(wave, point);
-    if (armW > 0) {
+    // ---- right arm pointing straight up during the hop
+    if (point > 0) {
       g.getWorldQuaternion(_root);
-      const swing = Math.sin(t * 9) * 0.45;
-      _upper.set(-0.55 * (1 - point) - 0.12 * point, 0.85 + point * 0.3, 0.22 - 0.12 * point);
-      _fore.set((-0.12 + swing) * (1 - point) - 0.05 * point, 1, 0.3 * (1 - point));
-      aim(rig.upper, _upper, armW, _root);
-      aim(rig.fore, _fore, armW, _root);
+      _upper.set(-0.12, 1.15, 0.1);
+      _fore.set(-0.05, 1, 0);
+      aim(rig.upper, _upper, point, _root);
+      aim(rig.fore, _fore, point, _root);
     }
   });
 
