@@ -23,14 +23,22 @@ export function Community() {
 
           <div>
             <p className={styles.eyebrow}>Purpose-Driven Growth</p>
-            <h2 id="community-heading" className={styles.heading}>Business That Gives Back
+            <h2 id="community-heading" className={styles.heading}>
+              Business That <span>Gives Back</span>
             </h2>
           </div>
         </div>
 
-        <p className={styles.description}>
-          We donate 10% of every monthly retainer to an eligible nonprofit chosen by our client. Because growing a business and doing something good can go hand in hand.
-        </p>
+        <div className={styles.impact}>
+          {/* desktop: the 10% as a headline number beside the sentence */}
+          <p className={styles.stat} aria-hidden="true">
+            <span className={styles.statValue}>10%</span>
+            <span className={styles.statLabel}>Given back every month</span>
+          </p>
+          <p className={styles.description}>
+            We donate 10% of every monthly retainer to an eligible nonprofit chosen by our client. Because growing a business and doing something good can go hand in hand.
+          </p>
+        </div>
 
         <a className={styles.cta} href={LINKS.givingBack}>
           <span>See How It Works</span>

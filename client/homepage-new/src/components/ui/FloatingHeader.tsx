@@ -118,8 +118,12 @@ export function FloatingHeader() {
   const hoverItem = (label: string | null) => {
     clearTimeout(switchTimer.current);
     if (label === active) return;
-    if (submenuOpen) switchTimer.current = setTimeout(() => setActive(label), 320);
-    else setActive(label);
+    if (!submenuOpen) return setActive(label);
+    // another item with its own submenu (Services <-> Location): switch almost at once;
+    // an item without one: a slightly longer pause, so a diagonal move into the open
+    // submenu across Home / Industries / Blog... does not close it
+    const hasSubmenu = NAV.some((n) => n.groups && n.label === label);
+    switchTimer.current = setTimeout(() => setActive(label), hasSubmenu ? 80 : 220);
   };
   const keepSubmenu = () => clearTimeout(switchTimer.current);
   useEffect(() => {
@@ -257,9 +261,19 @@ export function FloatingHeader() {
         aria-hidden={!open}
         className={`fixed inset-0 z-40 bg-brand-deep/[0.97] backdrop-blur-md transition-[opacity,visibility] duration-500 ${open ? 'visible opacity-100' : 'invisible opacity-0'}`}
       >
+        {/* desktop: the mountain photograph, very faint, filling the whole menu */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 hidden bg-cover bg-[center_60%] bg-no-repeat opacity-[0.13] mix-blend-screen grayscale md:block"
+          style={{ backgroundImage: "url('/homepage-new/images/how-we-work-bg.png')" }}
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 hidden bg-[radial-gradient(120%_90%_at_50%_100%,rgba(16,54,109,0)_0%,rgba(10,33,68,0.55)_100%)] md:block"
+        />
         {/* clicking anywhere that is not a link or the submenu closes the menu */}
         <div
-          className="h-full"
+          className="relative h-full"
           onClick={(e) => {
             if (!(e.target as HTMLElement).closest('a, button, [data-submenu]')) setOpen(false);
           }}
@@ -267,7 +281,7 @@ export function FloatingHeader() {
         <nav className="mx-auto flex h-full max-w-[1240px] items-center px-12 pb-10 pt-28">
           <div className="grid w-full grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] items-stretch gap-16">
           <div>
-            <ul className="space-y-0.5">
+            <ul className="space-y-0.5 md:space-y-4">
               {NAV.map((item, i) => {
                 const has = !!item.groups;
                 const isActive = active === item.label;
@@ -295,8 +309,11 @@ export function FloatingHeader() {
                         }
                         setOpen(false);
                       }}
-                      style={{ transitionDelay: open ? `${120 + i * 45}ms` : '0ms' }}
-                      className={`group flex w-full items-baseline gap-4 font-display text-[clamp(1.7rem,3.2vw,3.1rem)] font-extrabold leading-[1.14] tracking-[-0.02em] transition-[transform,opacity,color] duration-700 ease-[cubic-bezier(0.2,0.8,0.2,1)] hover:text-brand-orange ${isActive ? 'text-brand-orange' : 'text-paper'} ${open ? 'translate-y-0 opacity-100' : 'translate-y-full opacity-0'}`}
+                      style={{
+                        // slide-in is staggered when the menu opens; the hover colour reacts at once
+                        transition: `transform 700ms cubic-bezier(0.2,0.8,0.2,1) ${open ? 120 + i * 45 : 0}ms, opacity 700ms cubic-bezier(0.2,0.8,0.2,1) ${open ? 120 + i * 45 : 0}ms, color 150ms ease 0ms`,
+                      }}
+                      className={`group flex w-full items-baseline gap-4 font-display text-[clamp(1.7rem,3.2vw,3.1rem)] font-extrabold leading-[1.14] tracking-[-0.02em] md:py-0.5 md:text-[clamp(1.6rem,2.5vw,2.45rem)] md:font-semibold md:leading-[1.25] md:tracking-[-0.01em] hover:text-brand-orange ${isActive ? 'text-brand-orange' : 'text-paper'} ${open ? 'translate-y-0 opacity-100' : 'translate-y-full opacity-0'}`}
                     >
                       <span className="w-6 font-sans text-xs font-bold tracking-[0.2em] text-brand-orange">{String(i + 1).padStart(2, '0')}</span>
                       {item.label}
@@ -338,9 +355,9 @@ export function FloatingHeader() {
             <div
               data-submenu
               aria-hidden={!brandShown}
-              className={`absolute inset-0 flex items-center justify-center pl-6 transition-[opacity,transform,visibility] duration-700 ease-[cubic-bezier(0.2,0.8,0.2,1)] ${brandShown ? 'visible translate-y-0 opacity-100 delay-300' : 'invisible translate-y-3 opacity-0'}`}
+              className={`absolute inset-0 flex items-center justify-center pl-6 transition-[opacity,transform,visibility] ease-[cubic-bezier(0.2,0.8,0.2,1)] ${brandShown ? 'visible translate-y-0 opacity-100 duration-500 delay-150' : 'invisible translate-y-3 opacity-0 duration-150'}`}
             >
-              <div className="glass-panel relative w-full max-w-[30rem] overflow-hidden rounded-[28px] px-10 pb-9 pt-10">
+              <div className="glass-panel relative w-full max-w-[30rem] overflow-hidden rounded-[28px] px-10 md:max-w-[36rem] pb-9 pt-10">
                 {/* soft brand glow in the corner */}
                 <span aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(245,134,42,0.22),rgba(245,134,42,0)_65%)]" />
 
@@ -348,11 +365,11 @@ export function FloatingHeader() {
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src="/homepage-new/brand/chooli-logo.svg" alt="Chooli Digital Marketing" width={168} height={166} className="relative mx-auto h-auto w-[min(15rem,20vw)] drop-shadow-[0_16px_36px_rgba(4,26,53,0.55)]" />
 
-                <ul className="relative mx-auto mt-8 w-fit space-y-3 border-t border-white/10 pt-7 font-sans text-[1rem] text-paper/85">
+                <ul className="relative mx-auto mt-8 w-fit space-y-3 border-t border-white/10 pt-7 font-sans text-[1rem] text-paper/85 md:space-y-4 md:text-[1.12rem]">
                   <li>
-                    <a href={LINKS.phone} tabIndex={brandShown ? 0 : -1} className="inline-flex items-center gap-3 transition-colors hover:text-brand-orange">
-                      <span aria-hidden className="grid h-8 w-8 place-items-center rounded-full bg-brand-orange/15 text-brand-orange">
-                        <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <a href={LINKS.phone} tabIndex={brandShown ? 0 : -1} className="inline-flex items-center gap-3 transition-colors md:gap-4 hover:text-brand-orange">
+                      <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-orange/15 text-brand-orange ring-1 ring-inset ring-brand-orange/30 md:h-11 md:w-11">
+                        <svg viewBox="0 0 24 24" className="h-4 w-4 md:h-[22px] md:w-[22px]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                           <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />
                         </svg>
                       </span>
@@ -360,9 +377,9 @@ export function FloatingHeader() {
                     </a>
                   </li>
                   <li>
-                    <a href={LINKS.email} tabIndex={brandShown ? 0 : -1} className="inline-flex items-center gap-3 transition-colors hover:text-brand-orange">
-                      <span aria-hidden className="grid h-8 w-8 place-items-center rounded-full bg-brand-orange/15 text-brand-orange">
-                        <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <a href={LINKS.email} tabIndex={brandShown ? 0 : -1} className="inline-flex items-center gap-3 transition-colors md:gap-4 hover:text-brand-orange">
+                      <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-orange/15 text-brand-orange ring-1 ring-inset ring-brand-orange/30 md:h-11 md:w-11">
+                        <svg viewBox="0 0 24 24" className="h-4 w-4 md:h-[22px] md:w-[22px]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                           <rect x="3" y="5" width="18" height="14" rx="2" />
                           <path d="m3 7 9 6 9-6" />
                         </svg>
@@ -370,9 +387,9 @@ export function FloatingHeader() {
                       support@choolidigitalmarketing.com
                     </a>
                   </li>
-                  <li className="inline-flex items-center gap-3">
-                    <span aria-hidden className="grid h-8 w-8 place-items-center rounded-full bg-brand-orange/15 text-brand-orange">
-                      <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <li className="inline-flex items-center gap-3 md:gap-4">
+                    <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-orange/15 text-brand-orange ring-1 ring-inset ring-brand-orange/30 md:h-11 md:w-11">
+                      <svg viewBox="0 0 24 24" className="h-4 w-4 md:h-[22px] md:w-[22px]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                         <path d="M12 21s7-5.6 7-11.2a7 7 0 0 0-14 0C5 15.4 12 21 12 21Z" />
                         <circle cx="12" cy="9.8" r="2.4" />
                       </svg>
@@ -390,7 +407,7 @@ export function FloatingHeader() {
                   data-submenu
                   aria-hidden={!shown}
                   onMouseEnter={keepSubmenu}
-                  className={`absolute inset-0 flex flex-col justify-center pl-14 transition-[opacity,transform,visibility] duration-500 ease-[cubic-bezier(0.2,0.8,0.2,1)] ${shown ? 'visible translate-x-0 opacity-100' : 'invisible translate-x-4 opacity-0'}`}
+                  className={`absolute inset-0 flex flex-col justify-center pl-14 transition-[opacity,transform,visibility] duration-[250ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] ${shown ? 'visible translate-x-0 opacity-100' : 'invisible translate-x-3 opacity-0'}`}
                 >
                   <a
                     href={item.href}

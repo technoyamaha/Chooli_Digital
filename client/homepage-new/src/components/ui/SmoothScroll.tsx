@@ -6,6 +6,15 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SMOOTH_SCROLL } from '@/lib/animation/config';
 
+/** the page's Lenis instance, so buttons can scroll with it (null until mounted / when disabled) */
+let current: Lenis | null = null;
+
+/** smooth-scroll the page to `top` (px) through Lenis, so it does not fight the native scroll */
+export function scrollPageTo(top: number) {
+  if (current) current.scrollTo(top, { duration: 1.6, easing: (t) => 1 - Math.pow(1 - t, 3) });
+  else window.scrollTo({ top, behavior: 'smooth' });
+}
+
 /**
  * Smooth scrolling for the whole page (Lenis), driven by GSAP's ticker so the scroll position,
  * the ScrollTrigger-driven 3D intro and every frame are updated in the same tick - no
@@ -23,6 +32,7 @@ export function SmoothScroll() {
       autoRaf: false,
       respectReducedMotion: true,
     });
+    current = lenis;
     lenis.on('scroll', ScrollTrigger.update);
     const tick = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(tick);
@@ -37,6 +47,7 @@ export function SmoothScroll() {
     return () => {
       lock.disconnect();
       gsap.ticker.remove(tick);
+      if (current === lenis) current = null;
       lenis.destroy();
     };
   }, []);

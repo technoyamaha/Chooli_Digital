@@ -76,6 +76,37 @@ const SERVICES = [
   },
 ];
 
+/** brand ticker rows (desktop) - real Chooli wording only */
+const TICKER = [
+  ['SEO & Local Search', 'Paid Advertising', 'Web Development', 'E-Commerce Management', 'Google Ads', 'Web Design'],
+  ['Real Results', 'No Fluff. No Nonsense.', 'Rooted in Southern Indiana', 'Business With Purpose', 'Focused Expertise', 'Straightforward & Honest'],
+];
+
+function TickerRow({ items, reverse, outline }: { items: string[]; reverse?: boolean; outline?: boolean }) {
+  // the phrases twice in a row, so the track can slide by exactly half and loop seamlessly
+  const run = [...items, ...items];
+  return (
+    <div className="svc-ticker-row overflow-hidden">
+      <div className={`svc-ticker-track flex w-max items-center ${reverse ? 'svc-ticker-reverse' : ''}`}>
+        {run.map((t, i) => (
+          <span key={i} className="flex items-center">
+            <span
+              className={`whitespace-nowrap font-display text-[clamp(2.2rem,4.2vw,4.4rem)] font-extrabold leading-none tracking-[-0.02em] ${
+                outline ? 'svc-ticker-outline' : 'text-brand-navy'
+              }`}
+            >
+              {t}
+            </span>
+            <svg aria-hidden viewBox="0 0 24 24" className="mx-[1.6vw] h-[clamp(1.1rem,1.8vw,1.8rem)] w-[clamp(1.1rem,1.8vw,1.8rem)] shrink-0 text-brand-orange" fill="currentColor">
+              <path d="M12 1.5 14.6 9.4 22.5 12 14.6 14.6 12 22.5 9.4 14.6 1.5 12 9.4 9.4Z" />
+            </svg>
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function NextSection() {
   const root = useRef<HTMLElement>(null);
   const [shown, setShown] = useState(false);
@@ -101,9 +132,15 @@ export function NextSection() {
       ref={root}
       id="after-intro"
       aria-labelledby="services-heading"
-      className={`services relative z-10 -mt-[100svh] rounded-t-[2.25rem] bg-white text-brand-ink shadow-[0_-30px_80px_-20px_rgba(4,26,53,0.65)] motion-reduce:mt-0 motion-reduce:rounded-none ${shown ? 'is-in' : ''}`}
+      className={`services relative z-10 -mt-[100svh] overflow-x-clip rounded-t-[2.25rem] bg-white text-brand-ink shadow-[0_-30px_80px_-20px_rgba(4,26,53,0.65)] motion-reduce:mt-0 motion-reduce:rounded-none ${shown ? 'is-in' : ''}`}
     >
-      <div className="mx-auto flex min-h-[100svh] max-w-[1480px] flex-col justify-center px-[4vw] py-24 md:py-28">
+      <div className="mx-auto flex min-h-[100svh] max-w-[1480px] flex-col justify-center px-[4vw] py-24 md:justify-start md:pb-28 md:pt-16">
+        {/* desktop: moving brand ticker in the band under the rounded top edge */}
+        <div aria-hidden className="svc-rise svc-ticker relative left-1/2 hidden w-screen -translate-x-1/2 space-y-[1.4vw] md:block">
+          <TickerRow items={TICKER[0]} />
+          <TickerRow items={TICKER[1]} reverse outline />
+        </div>
+        <div className="flex flex-col justify-center md:mt-16 md:flex-1">
         <div className="text-center">
           <p className="svc-rise font-sans text-[0.8rem] font-extrabold uppercase tracking-[0.04em] text-brand-orange">What we actually do</p>
           <h2
@@ -137,6 +174,7 @@ export function NextSection() {
             </li>
           ))}
         </ul>
+        </div>
       </div>
     </section>
   );

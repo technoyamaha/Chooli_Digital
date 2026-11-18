@@ -56,14 +56,15 @@ export function MountainWordmark() {
         tl = gsap.timeline();
         pills.forEach((p, i) => {
           const r = Number(p.dataset.r);
-          // start just above the top of the screen and fall the whole way down to the letters
-          const fall = p.getBoundingClientRect().bottom + 40;
-          const drop = 0.55 + Math.min(fall, 1400) / 2200; // longer way down, a little longer fall
+          // start just above this section's top edge (the section clips it, so it never shows over
+          // the section above) and fall down onto the letters
+          const fall = p.getBoundingClientRect().bottom - element.getBoundingClientRect().top + 8;
+          const drop = 0.6 + Math.min(fall, 1400) / 1600; // longer way down, a little longer fall
           const at = i * 0.11;
           gsap.set(p, { y: -fall, rotation: r + (i % 2 ? 26 : -24), opacity: 0 });
           tl!
             // fade in during the first part of the fall
-            .to(p, { opacity: 1, duration: drop * 0.45, ease: 'power1.out' }, at)
+            .to(p, { opacity: 1, duration: drop * 0.65, ease: 'power1.out' }, at)
             // fall (accelerating), land, one small bounce; the tilt settles as it lands
             .to(p, { y: 0, duration: drop, ease: 'power2.in' }, at)
             .to(p, { rotation: r, duration: drop * 0.9, ease: 'back.out(2)' }, at + drop * 0.35)
@@ -73,8 +74,8 @@ export function MountainWordmark() {
             .to(p, { y: 0, duration: 0.1, ease: 'power1.in' }, at + drop + 0.44);
         });
       },
-      // start the moment the section's top edge comes into view at the bottom of the screen
-      { threshold: 0 },
+      // start once the section's top edge is a little way into view, so the fall is seen inside it
+      { threshold: 0, rootMargin: '0px 0px -18% 0px' },
     );
     io.observe(element);
     return () => {
@@ -160,7 +161,7 @@ export function MountainWordmark() {
     <section
       ref={section}
       aria-labelledby="mountain-wordmark-heading"
-      className="relative z-10 bg-white pt-[clamp(6rem,9vw,9.5rem)]"
+      className="relative z-10 overflow-clip bg-white pt-[clamp(7.5rem,11vw,11.5rem)]"
     >
       <h2 id="mountain-wordmark-heading" className="sr-only">Chooli Digital Marketing</h2>
       <div className="relative">

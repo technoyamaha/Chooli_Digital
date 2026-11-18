@@ -55,7 +55,7 @@ export function AboutChooli() {
   return (
     <div
       ref={root}
-      className="absolute inset-x-6 bottom-[6svh] md:inset-x-auto md:bottom-auto md:right-[5vw] md:top-1/2 md:w-[min(46rem,50vw)] md:-translate-y-1/2"
+      className="pointer-events-none absolute inset-x-6 bottom-[6svh] md:inset-x-auto md:bottom-auto md:right-[5vw] md:top-1/2 md:w-[min(46rem,50vw)] md:-translate-y-1/2"
     >
       {/* two-tone statement */}
       <h2 data-step="0" data-rise="24" style={{ opacity: 0 }} className="text-legible font-display text-[clamp(2rem,3.5vw,3.5rem)] font-extrabold leading-[1.05] tracking-[-0.02em] text-paper">
