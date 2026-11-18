@@ -142,3 +142,6 @@ vite.config.ts.timestamp-*
 .chooli/
 .vscode/
 chooli/
+# Meshy source exports (their animations are already copied into gus-new.glb)
+client/homepage-new/public/models/waving-footer-bottom.glb
+client/homepage-new/public/models/gus-rope-down.*
