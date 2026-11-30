@@ -28,7 +28,7 @@ const SERVICES = [
   },
   {
     title: 'Paid Advertising',
-    body: 'Reach the right audience, turn clicks into leads, and track results.',
+    body: 'Reach the right audience with Google, Meta and e-commerce ads that drive measurable results.',
     href: LINKS.site,
     tone: 'bg-brand-navy',
     angle: 11,
@@ -60,7 +60,7 @@ const SERVICES = [
   },
   {
     title: 'E-Commerce Management',
-    body: 'Manage and grow your online sales across major marketplaces.',
+    body: 'Manage your Shopify, eBay, Walmart and Amazon stores and product listings.',
     href: LINKS.site,
     tone: 'bg-brand-sky',
     angle: -19,

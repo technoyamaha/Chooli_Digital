@@ -486,10 +486,10 @@ export const COPY = {
   hero: {
     eyebrow: 'Chooli Digital Marketing',
     /** headline, two lines: the second (orange) is the payoff */
-    line: 'Marketing Agencies are everywhere.',
+    line: 'Digital Marketing Agencies Are Everywhere.',
     lineRest: 'Legends are Harder to Find.',
     /** short positioning paragraph, bottom-right of the opening screen */
-    aside: 'Chooli is a results-driven agency specializing in SEO, paid ads, web development, and e-commerce growth.',
+    aside: 'Chooli is a results-driven digital marketing agency specializing in SEO, paid ads, web development, and e-commerce growth.',
   },
   gus: {
     eyebrow: 'Meet your guide',

@@ -1,5 +1,6 @@
 import { IntroSequence } from '@/components/sections/IntroSequence';
 import { NextSection } from '@/components/sections/NextSection';
+import { IndustriesPartnership } from '@/components/sections/IndustriesPartnership';
 import { CaseStudies } from '@/components/sections/CaseStudies';
 import { HowWeWork } from '@/components/sections/HowWeWork';
 import { MountainWordmark } from '@/components/sections/MountainWordmark';
@@ -17,6 +18,7 @@ export default function Home() {
       <main>
         <IntroSequence />
         <NextSection />
+        <IndustriesPartnership />
         <CaseStudies />
         <HowWeWork />
         <MountainWordmark />

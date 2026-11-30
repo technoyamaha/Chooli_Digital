@@ -10,8 +10,14 @@ interface NavLink {
   label: string;
   href: string;
 }
-interface NavGroup extends NavLink {
+interface SubLink extends NavLink {
+  /** a third level under a sub-page (e.g. E-Commerce Ads -> Shopify Ads) */
   children?: NavLink[];
+}
+interface NavGroup extends NavLink {
+  children?: SubLink[];
+  /** row icon key in ROW_ICONS when it is not the label itself (default: pin) */
+  icon?: string;
 }
 interface NavItem extends NavLink {
   /** submenu: groups (Services) or a flat list of links (Location) */
@@ -38,6 +44,13 @@ const ROW_ICONS: Record<string, React.ReactNode> = {
   'Web Development': (
     <svg viewBox="0 0 24 24" {...ICON}>
       <path d="m8.5 5.5-6 6.5 6 6.5M15.5 5.5l6 6.5-6 6.5" />
+    </svg>
+  ),
+  /** E-Commerce store rows: shopping bag */
+  store: (
+    <svg viewBox="0 0 24 24" {...ICON}>
+      <path d="M5 8h14l-1 12.5H6z" />
+      <path d="M9 10.5V7a3 3 0 0 1 6 0v3.5" />
     </svg>
   ),
   pin: (
@@ -70,6 +83,16 @@ const NAV: NavItem[] = [
           { label: 'Google Ads Management', href: `${S}/ppc-management/google-ads` },
           { label: 'Local Service Ads', href: `${S}/ppc-management/local-service-ads` },
           { label: 'Meta Ads Management', href: `${S}/ppc-management/meta-ads` },
+          {
+            label: 'E-Commerce Ads',
+            href: `${S}/ppc-management/ecommerce-ads`,
+            children: [
+              { label: 'Shopify Ads', href: `${S}/ppc-management/ecommerce-ads/shopify-ads` },
+              { label: 'Amazon Ads', href: `${S}/ppc-management/ecommerce-ads/amazon-ads` },
+              { label: 'Walmart Ads', href: `${S}/ppc-management/ecommerce-ads/walmart-ads` },
+              { label: 'eBay Ads', href: `${S}/ppc-management/ecommerce-ads/ebay-ads` },
+            ],
+          },
         ],
       },
       {
@@ -77,6 +100,16 @@ const NAV: NavItem[] = [
         href: `${S}/web-development`,
         children: [{ label: 'Web Design', href: `${S}/web-development/web-design` }],
       },
+    ],
+  },
+  {
+    label: 'E-Commerce',
+    href: `${S}/ecommerce`,
+    groups: [
+      { label: 'Shopify Store Management', href: `${S}/ecommerce/shopify-store-management`, icon: 'store' },
+      { label: 'Amazon Store Management', href: `${S}/ecommerce/amazon-store-management`, icon: 'store' },
+      { label: 'Walmart Store Management', href: `${S}/ecommerce/walmart-store-management`, icon: 'store' },
+      { label: 'eBay Store Management', href: `${S}/ecommerce/ebay-store-management`, icon: 'store' },
     ],
   },
   {
@@ -231,7 +264,7 @@ export function FloatingHeader() {
             <span className="menu-icon-top" />
             <span className="menu-icon-bottom" />
           </span>
-          <span className="font-sans text-[0.72rem] font-extrabold uppercase tracking-[0.22em]">{open ? 'Close' : 'Menu'}</span>
+          <span className="font-sans text-[0.8rem] font-extrabold uppercase tracking-[0.18em]">{open ? 'Close' : 'Menu'}</span>
         </button>
         </div>
 
@@ -274,7 +307,7 @@ export function FloatingHeader() {
         <nav className="mx-auto flex h-full max-w-[1240px] items-center px-12 pb-10 pt-28">
           <div className="grid w-full grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] items-stretch gap-16">
           <div>
-            <ul className="space-y-0.5 md:space-y-4">
+            <ul className="space-y-0.5 md:space-y-1.5">
               {NAV.map((item, i) => {
                 const has = !!item.groups;
                 const isActive = active === item.label;
@@ -306,9 +339,9 @@ export function FloatingHeader() {
                         // slide-in is staggered when the menu opens; the hover colour reacts at once
                         transition: `transform 700ms cubic-bezier(0.2,0.8,0.2,1) ${open ? 120 + i * 45 : 0}ms, opacity 700ms cubic-bezier(0.2,0.8,0.2,1) ${open ? 120 + i * 45 : 0}ms, color 150ms ease 0ms`,
                       }}
-                      className={`group flex w-full items-baseline gap-4 font-display text-[clamp(1.7rem,3.2vw,3.1rem)] font-extrabold leading-[1.14] tracking-[-0.02em] md:py-0.5 md:text-[clamp(1.6rem,2.5vw,2.45rem)] md:font-semibold md:leading-[1.25] md:tracking-[-0.01em] hover:text-brand-orange ${isActive ? 'text-brand-orange' : 'text-paper'} ${open ? 'translate-y-0 opacity-100' : 'translate-y-full opacity-0'}`}
+                      className={`group flex w-full items-baseline gap-4 font-display text-[clamp(1.7rem,3.2vw,3.1rem)] font-extrabold leading-[1.14] tracking-[-0.02em] md:py-0.5 md:text-[clamp(1.4rem,2.1vw,2.1rem)] md:font-semibold md:leading-[1.2] md:tracking-[-0.01em] hover:text-brand-orange ${isActive ? 'text-brand-orange' : 'text-paper'} ${open ? 'translate-y-0 opacity-100' : 'translate-y-full opacity-0'}`}
                     >
-                      <span className="w-6 font-sans text-xs font-bold tracking-[0.2em] text-brand-orange">{String(i + 1).padStart(2, '0')}</span>
+                      <span className="w-8 shrink-0 font-sans text-[0.8rem] font-extrabold tabular-nums tracking-[0.12em] text-brand-orange">{String(i + 1).padStart(2, '0')}</span>
                       {item.label}
                       {has && (
                         <svg
@@ -357,9 +390,9 @@ export function FloatingHeader() {
 
                 {/* the logo, centred and large */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/homepage-new/brand/chooli-logo.svg" alt="Chooli Digital Marketing" width={168} height={166} className="relative mx-auto h-auto w-[min(15rem,20vw)] drop-shadow-[0_16px_36px_rgba(4,26,53,0.55)]" />
+                <img src="/homepage-new/brand/chooli-logo.svg" alt="Chooli Digital Marketing" width={168} height={166} className="relative mx-auto h-auto w-[min(11.5rem,15vw)] drop-shadow-[0_16px_36px_rgba(4,26,53,0.55)]" />
 
-                <ul className="relative mx-auto mt-8 w-fit space-y-3 border-t border-white/10 pt-7 font-sans text-[1rem] text-paper/85 md:space-y-4 md:text-[1.12rem]">
+                <ul className="relative mx-auto mt-6 w-fit space-y-3 border-t border-white/10 pt-6 font-sans text-[1rem] font-medium text-paper md:space-y-4 md:text-[1.08rem]">
                   <li>
                     <a href={LINKS.phone} tabIndex={brandShown ? 0 : -1} className="inline-flex items-center gap-3 transition-colors md:gap-4 hover:text-brand-orange">
                       <span aria-hidden className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-orange/15 text-brand-orange ring-1 ring-inset ring-brand-orange/30 md:h-11 md:w-11">
@@ -407,9 +440,9 @@ export function FloatingHeader() {
                     href={item.href}
                     tabIndex={shown ? 0 : -1}
                     onClick={() => setOpen(false)}
-                    className="mb-5 inline-flex w-fit items-center gap-2 font-sans text-xs font-extrabold uppercase tracking-[0.22em] text-brand-orange transition-colors hover:text-paper"
+                    className="mb-5 inline-flex w-fit items-center gap-2 font-sans text-[0.82rem] font-extrabold uppercase tracking-[0.18em] text-brand-orange transition-colors hover:text-paper"
                   >
-                    {item.label === 'Location' ? 'All locations' : item.label}
+                    {item.label === 'Location' ? 'All locations' : item.label === 'E-Commerce' ? 'All E-Commerce' : item.label}
                     <svg aria-hidden viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M5 12h14M13 6l6 6-6 6" />
                     </svg>
@@ -426,7 +459,7 @@ export function FloatingHeader() {
                           className="group/row flex items-center gap-3 py-3.5 font-display text-[1.15rem] font-bold text-paper transition-colors hover:text-brand-orange"
                         >
                           <span aria-hidden className="text-brand-orange [&>svg]:h-4 [&>svg]:w-4">
-                            {ROW_ICONS[g.label] ?? ROW_ICONS.pin}
+                            {ROW_ICONS[g.icon ?? g.label] ?? ROW_ICONS.pin}
                           </span>
                           {g.label}
                           <svg aria-hidden viewBox="0 0 24 24" className="ml-auto h-4 w-4 text-paper/40 transition-transform duration-300 group-hover/row:translate-x-1 group-hover/row:text-brand-orange" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
@@ -441,7 +474,7 @@ export function FloatingHeader() {
                                   href={c.href}
                                   tabIndex={shown ? 0 : -1}
                                   onClick={() => setOpen(false)}
-                                  className="group/sub flex items-center gap-3 py-1.5 font-sans text-[0.95rem] text-paper/70 transition-colors hover:text-brand-orange"
+                                  className="group/sub flex items-center gap-3 py-1.5 font-sans text-[0.98rem] text-paper/85 transition-colors hover:text-brand-orange"
                                 >
                                   <span aria-hidden className="h-px w-3 bg-white/25 transition-colors group-hover/sub:bg-brand-orange" />
                                   {c.label}
@@ -449,6 +482,31 @@ export function FloatingHeader() {
                                     <path d="M5 12h14M13 6l6 6-6 6" />
                                   </svg>
                                 </a>
+                                {/* third level (e.g. E-Commerce Ads -> Shopify Ads...): a tree hanging from
+                                    the parent's label - a vertical guide under it with a short branch to
+                                    each item (the last branch ends the guide), smaller text */}
+                                {c.children && (
+                                  <ul className="mb-1 ml-6">
+                                    {c.children.map((d) => (
+                                      <li
+                                        key={d.label}
+                                        className="group/sub2 relative pl-6 before:absolute before:left-0 before:top-0 before:h-full before:w-px before:bg-white/20 last:before:h-1/2 after:absolute after:left-0 after:top-1/2 after:h-px after:w-4 after:bg-white/20 after:transition-colors hover:after:bg-brand-orange"
+                                      >
+                                        <a
+                                          href={d.href}
+                                          tabIndex={shown ? 0 : -1}
+                                          onClick={() => setOpen(false)}
+                                          className="flex items-center gap-3 py-[5px] font-sans text-[0.9rem] text-paper/75 transition-colors hover:text-brand-orange"
+                                        >
+                                          {d.label}
+                                          <svg aria-hidden viewBox="0 0 24 24" className="ml-auto h-3 w-3 text-paper/25 transition-transform duration-300 group-hover/sub2:translate-x-1 group-hover/sub2:text-brand-orange" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                                            <path d="M5 12h14M13 6l6 6-6 6" />
+                                          </svg>
+                                        </a>
+                                      </li>
+                                    ))}
+                                  </ul>
+                                )}
                               </li>
                             ))}
                           </ul>

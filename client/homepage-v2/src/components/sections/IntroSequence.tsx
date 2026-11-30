@@ -4,7 +4,8 @@ import dynamic from 'next/dynamic';
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { COPY, INTRO, TEXT, TIMELINE } from '@/lib/animation/config';
+import { COPY, INTRO, LINKS, TEXT, TIMELINE } from '@/lib/animation/config';
+import { BrandButton } from '@/components/ui/BrandButton';
 import { introClock } from '@/lib/animation/introClock';
 import { progress } from '@/lib/animation/progress';
 import { applyReveal, visibility } from '@/lib/animation/reveal';
@@ -220,6 +221,10 @@ export function IntroSequence() {
           <p className="text-legible relative font-sans text-[clamp(0.95rem,1.05vw,1.08rem)] leading-relaxed text-paper/90">
             {COPY.hero.aside}
           </p>
+          {/* same CTA as the header (navy on orange) */}
+          <BrandButton href={LINKS.contact} className="pointer-events-auto relative mt-6">
+            Talk About Your Business
+          </BrandButton>
         </div>
         <div ref={el.hint} data-reveal className="absolute bottom-6 left-1/2 -translate-x-1/2 md:bottom-8">
           <ScrollHint />
