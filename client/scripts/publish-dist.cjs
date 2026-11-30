@@ -22,6 +22,7 @@ const entries = [
   'images',
   'js',
   'homepage-new',
+  'homepage-v2',
   'server',
 ];
 

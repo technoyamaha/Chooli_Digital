@@ -108,6 +108,19 @@ const liveRootSsrEntryPath = path.join(liveRootPath, 'server/entry-server.js');
 
 app.use('/homepage-new', express.static(path.join(clientDistPath, 'homepage-new'), { redirect: false }));
 app.use('/homepage-new', express.static(path.join(liveRootPath, 'homepage-new'), { redirect: false }));
+app.use(
+  '/homepage-v2',
+  express.static(path.join(clientDistPath, 'homepage-v2'), {
+    redirect: false,
+  })
+);
+
+app.use(
+  '/homepage-v2',
+  express.static(path.join(liveRootPath, 'homepage-v2'), {
+    redirect: false,
+  })
+);
 app.use(express.static(clientDistPath, { index: false }));
 ['assets', 'css', 'fonts', 'images', 'js'].forEach((assetDir) => {
   app.use(`/${assetDir}`, express.static(path.join(liveRootPath, assetDir), { index: false }));
