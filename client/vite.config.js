@@ -7,10 +7,15 @@ export default defineConfig({
   base: '/',
   server: {
     port: 5173,
-    watch: { ignored: ['**/homepage-new/.next/**', '**/homepage-new/out/**'] },
+    watch: { ignored: ['**/homepage-new/.next/**', '**/homepage-new/out/**', '**/homepage-v2/.next/**',
+    '**/homepage-v2/out/**',] },
     proxy: {
       '^/homepage-new(?:/|\\?|$)': {
         target: 'http://127.0.0.1:3010',
+        ws: true,
+      },
+      '^/homepage-v2(?:/|\\?|$)': {
+        target: 'http://127.0.0.1:3011',
         ws: true,
       },
       '/api': {

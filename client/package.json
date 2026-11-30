@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "dev:homepage-new": "npm --prefix homepage-new run dev -- --hostname 127.0.0.1 --port 3010",
+    "dev:homepage-v2": "npm --prefix homepage-v2 run dev -- --hostname 127.0.0.1 --port 3011",
     "build": "vite build",
     "build:ssr": "vite build && vite build --ssr src/entry-server.jsx --outDir dist/server",
     "build:ssr:local": "vite build --mode development && vite build --ssr src/entry-server.jsx --outDir dist/server --mode development",
