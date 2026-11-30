@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { COPY, TEXT } from '@/lib/animation/config';
+import { COPY, LINKS, TEXT } from '@/lib/animation/config';
+import { BrandButton } from '@/components/ui/BrandButton';
 import { progress } from '@/lib/animation/progress';
 import { applyReveal } from '@/lib/animation/reveal';
 
@@ -88,6 +89,11 @@ export function AboutChooli() {
           </li>
         ))}
       </ul>
+
+      {/* same CTA as the header (navy on orange); appears after the last card */}
+      <div data-step="0.066" data-rise="16" style={{ opacity: 0, pointerEvents: 'none' }} className="mt-7">
+        <BrandButton href={LINKS.contact}>Talk About Your Business</BrandButton>
+      </div>
     </div>
   );
 }
