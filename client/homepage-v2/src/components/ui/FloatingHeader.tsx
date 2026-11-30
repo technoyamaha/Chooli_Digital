@@ -241,7 +241,7 @@ export function FloatingHeader() {
         {THEME_SWITCH && <ThemeToggle />}
         {/* the one primary CTA (brand board: "Talk About Your Business"; navy on orange) */}
         <BrandButton href={LINKS.contact} size="sm">
-          Talk About Your Business testing
+          Talk About Your Business
         </BrandButton>
         </div>
       </header>
