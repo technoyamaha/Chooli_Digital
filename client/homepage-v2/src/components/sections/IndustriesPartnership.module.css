@@ -80,7 +80,9 @@
 /* desktop: the scene fills the right of the section (anchored right, so the welder is never
    cut); its left edge melts into the paper behind the end of the copy */
 @media (min-width: 1024px) {
+  /* desktop: the bar scene is replaced by the search demo (SearchDemo) */
   .scene {
+    display: none;
     position: absolute;
     inset: 0 0 0 40%;
     height: auto;
@@ -102,6 +104,23 @@
   .gus {
     width: clamp(190px, 15vw, 230px);
     margin-bottom: -5rem;
+  }
+  /* the real 3D Gus (PointingGusSlot): a transparent view standing on the same edge */
+  .gus3d {
+    position: relative;
+    flex-shrink: 0;
+    width: clamp(200px, 16vw, 250px);
+    aspect-ratio: 240 / 260;
+    margin-bottom: -5rem;
+    filter: drop-shadow(0 12px 18px rgba(23, 55, 106, 0.18));
+  }
+}
+.gus3d {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .gus3d {
+    display: block;
   }
 }
 
