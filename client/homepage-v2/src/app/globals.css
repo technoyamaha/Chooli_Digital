@@ -1,4 +1,8 @@
 @import 'tailwindcss';
+/* never scan build output: on the server (no .gitignore there) Tailwind would otherwise read the
+   previous export's HTML, where class names are HTML-escaped, and emit a broken url() */
+@source not '../../out';
+@source not '../../.next';
 
 @theme {
   --color-navy: #082d58;
