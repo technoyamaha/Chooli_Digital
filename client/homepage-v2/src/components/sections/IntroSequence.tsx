@@ -10,6 +10,7 @@ import { introClock } from '@/lib/animation/introClock';
 import { progress } from '@/lib/animation/progress';
 import { applyReveal, visibility } from '@/lib/animation/reveal';
 import { useDeviceProfile } from '@/lib/hooks/useDeviceProfile';
+import { introTimeline, mapScroll, useIsDesktop } from '@/lib/animation/introScroll';
 import { ScrollHint } from '@/components/ui/ScrollHint';
 import { GusIntro } from './GusIntro';
 import { AboutChooli } from './AboutChooli';
@@ -18,17 +19,6 @@ const Experience = dynamic(() => import('@/components/3d/Experience'), { ssr: fa
 
 /** the moment shown when the sequence cannot be scrubbed (reduced motion / no WebGL) */
 const STILL_PROGRESS = 0.985;
-
-/** scroll fraction -> timeline progress (piecewise linear, see TIMELINE.scrollMap) */
-function mapScroll(s: number) {
-  const m = TIMELINE.scrollMap;
-  for (let i = 1; i < m.length; i++) {
-    const [s0, p0] = m[i - 1];
-    const [s1, p1] = m[i];
-    if (s <= s1) return p0 + ((p1 - p0) * (s - s0)) / Math.max(1e-6, s1 - s0);
-  }
-  return m[m.length - 1][1];
-}
 
 /**
  * The pinned, scroll-controlled 3D introduction.
@@ -42,6 +32,9 @@ function mapScroll(s: number) {
 export function IntroSequence() {
   const root = useRef<HTMLElement>(null);
   const device = useDeviceProfile();
+  // desktop gets a shorter intro (about one scroll per screen); see TIMELINE.desktop
+  const desktop = useIsDesktop();
+  const timeline = introTimeline(desktop);
   const [sceneReady, setSceneReady] = useState(false);
   const [active, setActive] = useState(true);
   const [copyIn, setCopyIn] = useState(false);
@@ -109,7 +102,7 @@ export function IntroSequence() {
       gsap.to(state, {
         value: 1,
         ease: 'none',
-        onUpdate: () => progress.set(mapScroll(state.value)),
+        onUpdate: () => progress.set(mapScroll(state.value, timeline.scrollMap)),
         scrollTrigger: {
           trigger: section,
           start: 'top top',
@@ -124,7 +117,9 @@ export function IntroSequence() {
       ctx.revert();
       progress.set(0);
     };
-  }, [device.ready, scrub]);
+    // rebuilt when the layout crosses the desktop breakpoint (section height and map change)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [device.ready, scrub, desktop]);
 
   // Stop rendering WebGL whenever none of the scene can be seen. The next section slides up
   // OVER the pinned scene, so "the intro section is on screen" is not enough: once that
@@ -164,7 +159,7 @@ export function IntroSequence() {
       id="intro"
       aria-label="Introduction"
       className="relative"
-      style={{ height: still ? '100svh' : `${TIMELINE.scrollLengthVh}vh` }}
+      style={{ height: still ? '100svh' : `${timeline.scrollLengthVh}vh` }}
     >
       <div className="intro-backdrop sticky top-0 h-[100svh] w-full overflow-clip">
         {/* 3D scene */}

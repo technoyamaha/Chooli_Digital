@@ -9,9 +9,14 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'sw
 const marker = Permanent_Marker({ subsets: ['latin'], weight: '400', variable: '--font-marker', display: 'swap' });
 
 export const metadata: Metadata = {
-  title: 'Chooli Digital Marketing | 3D introduction prototype',
+  title: 'Digital Marketing Agency for Growing Businesses | Chooli',
   description:
-    'Chooli Digital Marketing helps businesses grow through SEO, Local SEO, paid advertising, web development and e-commerce management.',
+    'No-fluff digital marketing agency rooted in Indiana. SEO, PPC, web design & e-commerce services for businesses nationwide, plus white label for agencies.',
+  openGraph: {
+    title: 'Digital Marketing Agency for Growing Businesses | Chooli',
+    description:
+      'No-fluff digital marketing agency rooted in Indiana. SEO, PPC, web design & e-commerce services for businesses nationwide, plus white label for agencies.',
+  },
   // keep this page out of search engines: <meta name="robots" content="noindex, nofollow">
   robots: { index: false, follow: false },
 };

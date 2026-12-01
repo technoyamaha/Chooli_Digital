@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react';
 import { COPY, TEXT, TIMELINE } from '@/lib/animation/config';
 import { progress } from '@/lib/animation/progress';
 import { applyMask, applyReveal } from '@/lib/animation/reveal';
+import { introTimeline, isDesktopNow, scrollForProgress } from '@/lib/animation/introScroll';
 import { scrollPageTo } from '@/components/ui/SmoothScroll';
 import { BrandButton } from '@/components/ui/BrandButton';
 
@@ -38,24 +39,15 @@ export function GusIntro() {
   }, []);
 
   const g = COPY.gus;
-  // "Keep exploring": scroll smoothly on to the "Meet Chooli" screen (timeline progress ~0.95)
+  // "Keep exploring": glide straight on to the settled "Meet Chooli" screen
   const keepExploring = () => {
     const intro = document.getElementById('intro');
     if (!intro) return;
-    const target = 0.95;
-    const m = TIMELINE.scrollMap;
-    let s = 1;
-    for (let i = 1; i < m.length; i++) {
-      const [s0, p0] = m[i - 1];
-      const [s1, p1] = m[i];
-      if (target <= p1) {
-        s = s0 + ((target - p0) * (s1 - s0)) / Math.max(1e-6, p1 - p0);
-        break;
-      }
-    }
+    const { target, duration } = TIMELINE.keepExploring;
+    const s = scrollForProgress(target, introTimeline(isDesktopNow()).scrollMap);
     const range = Math.max(1, intro.offsetHeight - window.innerHeight * 2);
     const top = intro.getBoundingClientRect().top + window.scrollY + s * range;
-    scrollPageTo(top);
+    scrollPageTo(top, duration);
   };
   return (
     <div ref={root} className="pointer-events-none absolute inset-0">
