@@ -24,14 +24,12 @@ function liquid(fill: number, phase: number) {
   return `polygon(${pts.join(', ')}, 100% 100%, 0% 100%)`;
 }
 
-const smooth = (x: number) => x * x * (3 - 2 * x);
-
 /**
  * Loading screen for the 3D intro: the Chooli logo, drawn faintly, fills with its colours from
  * the bottom up like rising liquid (a gentle wave on the surface) while the scene downloads,
  * with "Loading… 64%" underneath. At 100% it settles with a soft glow and fades out to reveal
- * the opening shot. Progress is the real share of 3D files loaded (`real`), eased so it never
- * stalls or jumps; `ready` is the scene's first frame.
+ * the opening shot. Progress is the real share of model bytes downloaded (`real`), eased so it
+ * never stalls or jumps; `ready` is the scene's first frame.
  */
 export function IntroLoader({
   real,
@@ -62,6 +60,7 @@ export function IntroLoader({
     html.style.overflow = 'hidden'; // no scrolling the page underneath (also pauses Lenis)
     const start = performance.now();
     let shown = 0;
+    let fullAt = 0;
     let last = start;
     let frame = 0;
     const timers: ReturnType<typeof setTimeout>[] = [];
@@ -86,10 +85,15 @@ export function IntroLoader({
       if (isReady && age < FAST_MS) return finish(true);
       if (age > GIVE_UP_MS) return finish(false);
 
-      // before the 3D files report anything, creep forward a little so the fill has begun
-      const creep = Math.min(0.12, (age / 1000) * 0.03);
-      const target = isReady ? 1 : Math.min(0.92, 0.06 + 0.8 * smooth(Math.min(1, r)) + creep);
-      shown = Math.max(shown, shown + (target - shown) * Math.min(1, dt * (isReady ? 4 : 2)));
+      // `r` is the share of model bytes downloaded (0..1). Downloading fills up to 85%; after
+      // that the scene is being prepared (models parsed, first frame drawn), and the fill keeps
+      // rising gently toward 97% so it never sits still. A small creep at the start shows
+      // movement before the first bytes arrive.
+      const creep = Math.min(0.08, (age / 1000) * 0.05);
+      if (r >= 1 && !fullAt) fullAt = now;
+      const settle = fullAt ? 0.12 * (1 - Math.exp(-(now - fullAt) / 1800)) : 0;
+      const target = isReady ? 1 : Math.min(0.97, Math.max(creep, 0.04 + 0.81 * Math.min(1, r)) + settle);
+      shown = Math.max(shown, shown + (target - shown) * Math.min(1, dt * (isReady ? 4 : 3)));
       setFill(shown);
       if (colour.current) colour.current.style.clipPath = liquid(shown, (now / 1000) * 4);
       if (isReady && shown > 0.995) {
