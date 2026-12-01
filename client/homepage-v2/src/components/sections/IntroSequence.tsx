@@ -4,7 +4,8 @@ import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { COPY, INTRO, LINKS, TEXT, TIMELINE } from '@/lib/animation/config';
+import { CHARACTER, COPY, INTRO, LINKS, MOUNTAIN, TEXT, TIMELINE } from '@/lib/animation/config';
+import { preloadModels } from '@/lib/animation/preloadModels';
 import { BrandButton } from '@/components/ui/BrandButton';
 import { introClock } from '@/lib/animation/introClock';
 import { progress } from '@/lib/animation/progress';
@@ -42,6 +43,23 @@ export function IntroSequence() {
   const [revealed, setRevealed] = useState(false);
   const [loaderDone, setLoaderDone] = useState(false);
   const onLoadProgress = useCallback((share: number) => setLoaded((v) => Math.max(v, share)), []);
+  // both models download in parallel from the start, with byte progress for the loader; the 3D
+  // scene mounts once they are in three's cache (or straight away if the preload fails)
+  const [modelsIn, setModelsIn] = useState(false);
+  useEffect(() => {
+    if (!device.ready) return;
+    if (!device.webgl) return setModelsIn(true);
+    let live = true;
+    void import('@/components/3d/Experience'); // fetch the scene's code meanwhile
+    preloadModels([CHARACTER.url, device.lite ? MOUNTAIN.urlLite : MOUNTAIN.url], (share) => live && onLoadProgress(share))
+      .catch(() => undefined)
+      .finally(() => live && setModelsIn(true));
+    return () => {
+      live = false;
+    };
+    // the device profile is measured once; lite does not change mid-visit
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [device.ready]);
   const [active, setActive] = useState(true);
   const [copyIn, setCopyIn] = useState(false);
 
@@ -178,7 +196,7 @@ export function IntroSequence() {
       )}
       <div className="intro-backdrop sticky top-0 h-[100svh] w-full overflow-clip">
         {/* 3D scene */}
-        {device.ready && device.webgl && (
+        {device.ready && device.webgl && modelsIn && (
           <div
             className="absolute inset-0 transition-opacity duration-[1400ms] ease-out"
             style={{ opacity: sceneReady ? 1 : 0 }}
@@ -189,7 +207,6 @@ export function IntroSequence() {
               fixedProgress={still ? STILL_PROGRESS : undefined}
               active={active}
               onReady={() => setSceneReady(true)}
-              onProgress={onLoadProgress}
             />
           </div>
         )}

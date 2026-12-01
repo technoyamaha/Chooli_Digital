@@ -182,4 +182,5 @@ export const Character = forwardRef<CharacterHandle, CharacterProps>(function Ch
   );
 });
 
-useGLTF.preload(CHARACTER.url, false, true);
+// no useGLTF.preload here: the intro downloads the models itself (lib/animation/preloadModels.ts),
+// with byte progress for the loader, and hands them to three's cache

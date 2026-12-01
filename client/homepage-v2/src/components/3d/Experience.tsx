@@ -42,7 +42,8 @@ export default function Experience({ lite = false, reducedMotion = false, fixedP
       aria-hidden
     >
       <color attach="background" args={['#041A35']} />
-      <LoadProgress onProgress={onProgress} />
+      {/* only when someone listens: the intro's loader now gets byte progress from preloadModels */}
+      {onProgress && <LoadProgress onProgress={onProgress} />}
       <Suspense fallback={null}>
         <IntroScene lite={lite} reducedMotion={reducedMotion} fixedProgress={fixedProgress} onReady={onReady} />
       </Suspense>
