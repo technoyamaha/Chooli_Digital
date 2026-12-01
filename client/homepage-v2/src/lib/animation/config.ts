@@ -18,6 +18,8 @@ export const LINKS = {
   about: 'https://choolidigitalmarketing.com/about-us',
   contact: 'https://choolidigitalmarketing.com/contact',
   givingBack: 'https://choolidigitalmarketing.com/giving-back',
+  /** placeholder until the white label page's address is confirmed */
+  whiteLabel: 'https://choolidigitalmarketing.com/white-label',
   seo: 'https://choolidigitalmarketing.com/seo',
   locations: 'https://choolidigitalmarketing.com/locations',
   industries: 'https://choolidigitalmarketing.com/industries',

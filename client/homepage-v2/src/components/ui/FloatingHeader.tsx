@@ -18,10 +18,16 @@ interface NavGroup extends NavLink {
   children?: SubLink[];
   /** row icon key in ROW_ICONS when it is not the label itself (default: pin) */
   icon?: string;
+  /** one short line under the row's name (Industries) */
+  description?: string;
 }
 interface NavItem extends NavLink {
   /** submenu: groups (Services) or a flat list of links (Location) */
   groups?: NavGroup[];
+  /** submenu title shown as plain text instead of the "All …" link (the list has its own) */
+  heading?: string;
+  /** short line under the submenu list */
+  note?: string;
 }
 
 const S = LINKS.site;
@@ -51,6 +57,54 @@ const ROW_ICONS: Record<string, React.ReactNode> = {
     <svg viewBox="0 0 24 24" {...ICON}>
       <path d="M5 8h14l-1 12.5H6z" />
       <path d="M9 10.5V7a3 3 0 0 1 6 0v3.5" />
+    </svg>
+  ),
+  /* Industries */
+  cart: (
+    <svg viewBox="0 0 24 24" {...ICON}>
+      <path d="M3 4h2.2l2.3 10.5h10.8L20.5 7H6.4" />
+      <circle cx="9.5" cy="19" r="1.4" />
+      <circle cx="17" cy="19" r="1.4" />
+    </svg>
+  ),
+  factory: (
+    <svg viewBox="0 0 24 24" {...ICON}>
+      <path d="M3 20.5V9l5 3.2V9l5 3.2V9l5 3.2V4h3v16.5z" />
+      <path d="M7 16.5h2M11.5 16.5h2M16 16.5h2" />
+    </svg>
+  ),
+  home: (
+    <svg viewBox="0 0 24 24" {...ICON}>
+      <path d="m3.5 11 8.5-7 8.5 7" />
+      <path d="M5.5 9.5v11h13v-11" />
+      <path d="M10 20.5v-6h4v6" />
+    </svg>
+  ),
+  briefcase: (
+    <svg viewBox="0 0 24 24" {...ICON}>
+      <rect x="3" y="7" width="18" height="13" rx="2" />
+      <path d="M9 7V5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5v2M3 12.5h18" />
+    </svg>
+  ),
+  health: (
+    <svg viewBox="0 0 24 24" {...ICON}>
+      <path d="M12 20.5s-8-4.9-8-11A4.5 4.5 0 0 1 12 6.6 4.5 4.5 0 0 1 20 9.5c0 6.1-8 11-8 11Z" />
+      <path d="M7 12h2.5l1.5-2.5 2 5 1.5-2.5H17" />
+    </svg>
+  ),
+  grid: (
+    <svg viewBox="0 0 24 24" {...ICON}>
+      <rect x="4" y="4" width="6.5" height="6.5" rx="1.5" />
+      <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5" />
+      <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5" />
+      <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5" />
+    </svg>
+  ),
+  /** "View All Locations": folded map */
+  map: (
+    <svg viewBox="0 0 24 24" {...ICON}>
+      <path d="m3 6.5 6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z" />
+      <path d="M9 4v13.5M15 6.5V20" />
     </svg>
   ),
   pin: (
@@ -115,15 +169,30 @@ const NAV: NavItem[] = [
   {
     label: 'Location',
     href: LINKS.locations,
+    heading: 'Cities',
     groups: [
+      { label: 'Louisville, KY', href: `${S}/locations/louisville-ky-digital-marketing` },
+      { label: 'Jeffersonville, IN', href: `${S}/locations/jeffersonville-in-digital-marketing` },
       { label: 'New Albany, IN', href: `${S}/locations/new-albany-in-digital-marketing` },
       { label: 'Clarksville, IN', href: `${S}/locations/clarksville-in-digital-marketing` },
-      { label: 'Jeffersonville, IN', href: `${S}/locations/jeffersonville-in-digital-marketing` },
       { label: 'Sellersburg, IN', href: `${S}/locations/sellersburg-in-digital-marketing` },
-      { label: 'Louisville, KY', href: `${S}/locations/louisville-ky-digital-marketing` },
+      { label: 'View All Locations', href: LINKS.locations, icon: 'map' },
+    ],
+    note: 'Outside the area? We serve businesses nationwide.',
+  },
+  {
+    label: 'Industries',
+    href: LINKS.industries,
+    heading: 'Industries We Serve',
+    groups: [
+      { label: 'E-Commerce & Retail', description: 'Online stores, marketplaces, retailers', href: `${S}/industries/ecommerce-retail`, icon: 'cart' },
+      { label: 'Manufacturing & Industrial', description: 'Manufacturers, fabricators, industrial businesses', href: `${S}/industries/manufacturing-industrial`, icon: 'factory' },
+      { label: 'Home Services & Contractors', description: 'Service businesses, trades, contractors', href: `${S}/industries/home-services-contractors`, icon: 'home' },
+      { label: 'Professional Services', description: 'Attorneys, consultants, other professionals', href: `${S}/industries/professional-services`, icon: 'briefcase' },
+      { label: 'Healthcare & Dental', description: 'Dentists and healthcare practices', href: `${S}/industries/healthcare-dental`, icon: 'health' },
+      { label: 'View All Industries', href: LINKS.industries, icon: 'grid' },
     ],
   },
-  { label: 'Industries', href: LINKS.industries },
   { label: 'Blog', href: LINKS.blog },
   { label: 'About', href: LINKS.about },
   { label: 'Contact Us', href: LINKS.contact },
@@ -436,17 +505,23 @@ export function FloatingHeader() {
                   onMouseEnter={keepSubmenu}
                   className={`absolute inset-0 flex flex-col justify-center pl-14 transition-[opacity,transform,visibility] duration-[250ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] ${shown ? 'visible translate-x-0 opacity-100' : 'invisible translate-x-3 opacity-0'}`}
                 >
-                  <a
-                    href={item.href}
-                    tabIndex={shown ? 0 : -1}
-                    onClick={() => setOpen(false)}
-                    className="mb-5 inline-flex w-fit items-center gap-2 font-sans text-[0.82rem] font-extrabold uppercase tracking-[0.18em] text-brand-orange transition-colors hover:text-paper"
-                  >
-                    {item.label === 'Location' ? 'All locations' : item.label === 'E-Commerce' ? 'All E-Commerce' : item.label}
-                    <svg aria-hidden viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M5 12h14M13 6l6 6-6 6" />
-                    </svg>
-                  </a>
+                  {item.heading ? (
+                    <p className="mb-5 font-sans text-[0.82rem] font-extrabold uppercase tracking-[0.18em] text-brand-orange">
+                      {item.heading}
+                    </p>
+                  ) : (
+                    <a
+                      href={item.href}
+                      tabIndex={shown ? 0 : -1}
+                      onClick={() => setOpen(false)}
+                      className="mb-5 inline-flex w-fit items-center gap-2 font-sans text-[0.82rem] font-extrabold uppercase tracking-[0.18em] text-brand-orange transition-colors hover:text-paper"
+                    >
+                      {item.label === 'E-Commerce' ? 'All E-Commerce' : item.label}
+                      <svg aria-hidden viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M5 12h14M13 6l6 6-6 6" />
+                      </svg>
+                    </a>
+                  )}
                   {/* one row per entry (same style for Services and Location): orange icon, name,
                       arrow. A service's own pages follow it as smaller, indented rows. */}
                   <ul className="border-t border-white/10">
@@ -458,11 +533,20 @@ export function FloatingHeader() {
                           onClick={() => setOpen(false)}
                           className="group/row flex items-center gap-3 py-3.5 font-display text-[1.15rem] font-bold text-paper transition-colors hover:text-brand-orange"
                         >
-                          <span aria-hidden className="text-brand-orange [&>svg]:h-4 [&>svg]:w-4">
+                          <span aria-hidden className={`text-brand-orange ${g.description ? '[&>svg]:h-5 [&>svg]:w-5' : '[&>svg]:h-4 [&>svg]:w-4'}`}>
                             {ROW_ICONS[g.icon ?? g.label] ?? ROW_ICONS.pin}
                           </span>
-                          {g.label}
-                          <svg aria-hidden viewBox="0 0 24 24" className="ml-auto h-4 w-4 text-paper/40 transition-transform duration-300 group-hover/row:translate-x-1 group-hover/row:text-brand-orange" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                          {g.description ? (
+                            <span className="flex flex-col">
+                              {g.label}
+                              <span className="mt-0.5 font-sans text-[0.88rem] font-normal leading-snug text-paper/65 transition-colors group-hover/row:text-paper/85">
+                                {g.description}
+                              </span>
+                            </span>
+                          ) : (
+                            g.label
+                          )}
+                          <svg aria-hidden viewBox="0 0 24 24" className="ml-auto h-4 w-4 shrink-0 text-paper/40 transition-transform duration-300 group-hover/row:translate-x-1 group-hover/row:text-brand-orange" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
                             <path d="M5 12h14M13 6l6 6-6 6" />
                           </svg>
                         </a>
@@ -514,6 +598,12 @@ export function FloatingHeader() {
                       </li>
                     ))}
                   </ul>
+                  {item.note && (
+                    <p className="mt-5 flex items-center gap-2.5 font-sans text-[0.95rem] text-paper/80">
+                      <span aria-hidden className="h-px w-5 bg-brand-orange" />
+                      {item.note}
+                    </p>
+                  )}
                 </div>
               );
             })}
