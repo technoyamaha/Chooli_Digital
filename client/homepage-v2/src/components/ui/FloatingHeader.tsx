@@ -167,9 +167,9 @@ const NAV: NavItem[] = [
     ],
   },
   {
-    label: 'Location',
+    label: 'Locations',
     href: LINKS.locations,
-    heading: 'Cities',
+    heading: 'All Locations',
     groups: [
       { label: 'Louisville, KY', href: `${S}/locations/louisville-ky-digital-marketing` },
       { label: 'Jeffersonville, IN', href: `${S}/locations/jeffersonville-in-digital-marketing` },
@@ -333,7 +333,7 @@ export function FloatingHeader() {
             <span className="menu-icon-top" />
             <span className="menu-icon-bottom" />
           </span>
-          <span className="font-sans text-[0.8rem] font-extrabold uppercase tracking-[0.18em]">{open ? 'Close' : 'Menu'}</span>
+          <span className="font-sans text-[0.8rem] font-extrabold uppercase tracking-[0.18em] md:text-[0.95rem] md:tracking-[0.1em]">{open ? 'Close' : 'Menu'}</span>
         </button>
         </div>
 
@@ -410,7 +410,7 @@ export function FloatingHeader() {
                       }}
                       className={`group flex w-full items-baseline gap-4 font-display text-[clamp(1.7rem,3.2vw,3.1rem)] font-extrabold leading-[1.14] tracking-[-0.02em] md:py-0.5 md:text-[clamp(1.4rem,2.1vw,2.1rem)] md:font-semibold md:leading-[1.2] md:tracking-[-0.01em] hover:text-brand-orange ${isActive ? 'text-brand-orange' : 'text-paper'} ${open ? 'translate-y-0 opacity-100' : 'translate-y-full opacity-0'}`}
                     >
-                      <span className="w-8 shrink-0 font-sans text-[0.8rem] font-extrabold tabular-nums tracking-[0.12em] text-brand-orange">{String(i + 1).padStart(2, '0')}</span>
+                      <span className="w-8 shrink-0 font-sans text-[0.8rem] font-extrabold tabular-nums tracking-[0.12em] text-brand-orange md:w-10 md:text-[1.05rem] md:tracking-[0.04em]">{String(i + 1).padStart(2, '0')}</span>
                       {item.label}
                       {has && (
                         <svg
@@ -506,7 +506,7 @@ export function FloatingHeader() {
                   className={`absolute inset-0 flex flex-col justify-center pl-14 transition-[opacity,transform,visibility] duration-[250ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] ${shown ? 'visible translate-x-0 opacity-100' : 'invisible translate-x-3 opacity-0'}`}
                 >
                   {item.heading ? (
-                    <p className="mb-5 font-sans text-[0.82rem] font-extrabold uppercase tracking-[0.18em] text-brand-orange">
+                    <p className="mb-5 font-sans text-[0.82rem] font-extrabold uppercase tracking-[0.18em] text-brand-orange md:text-[1rem] md:tracking-[0.1em]">
                       {item.heading}
                     </p>
                   ) : (
@@ -514,7 +514,7 @@ export function FloatingHeader() {
                       href={item.href}
                       tabIndex={shown ? 0 : -1}
                       onClick={() => setOpen(false)}
-                      className="mb-5 inline-flex w-fit items-center gap-2 font-sans text-[0.82rem] font-extrabold uppercase tracking-[0.18em] text-brand-orange transition-colors hover:text-paper"
+                      className="mb-5 inline-flex w-fit items-center gap-2 font-sans text-[0.82rem] font-extrabold uppercase tracking-[0.18em] text-brand-orange md:text-[1rem] md:tracking-[0.1em] transition-colors hover:text-paper"
                     >
                       {item.label === 'E-Commerce' ? 'All E-Commerce' : item.label}
                       <svg aria-hidden viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">

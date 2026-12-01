@@ -435,10 +435,17 @@ body {
   --ring: rgba(23, 55, 106, 0.14);
 }
 .cb-btn--sm {
-  --h: 44px;
+  --h: 46px;
   --pad: 4px;
-  padding: 0 calc(var(--h) + 12px) 0 20px;
+  padding: 0 calc(var(--h) + 12px) 0 22px;
   font-size: 0.72rem;
+}
+/* header CTA on desktop: larger, less spaced-out caps so it reads easily */
+@media (min-width: 768px) {
+  .cb-btn--sm {
+    font-size: 0.86rem;
+    letter-spacing: 0.08em;
+  }
 }
 .cb-btn__fill {
   position: absolute;
