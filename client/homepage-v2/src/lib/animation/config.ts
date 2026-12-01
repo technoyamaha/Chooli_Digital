@@ -26,7 +26,24 @@ export const LINKS = {
   blog: 'https://choolidigitalmarketing.com/blog',
   phone: 'tel:+18129877007',
   email: 'mailto:support@choolidigitalmarketing.com',
+  /** PLACEHOLDER: replace with the real Google Business Profile share link (g.page / maps link) */
+  googleBusiness: 'https://www.google.com/search?q=Chooli+Digital+Marketing',
 } as const;
+
+/** PLACEHOLDER: social profile URLs ('#' until the real ones are supplied) */
+export const SOCIAL = [
+  { label: 'Facebook', icon: 'facebook', href: '#' },
+  { label: 'Instagram', icon: 'instagram', href: '#' },
+  { label: 'LinkedIn', icon: 'linkedin', href: '#' },
+  { label: 'YouTube', icon: 'youtube', href: '#' },
+] as const;
+
+/** PLACEHOLDER: business hours - confirm before launch */
+export const HOURS = [
+  { days: 'Monday - Friday', time: '9:00 AM - 5:00 PM' },
+  { days: 'Saturday', time: 'By appointment' },
+  { days: 'Sunday', time: 'Closed' },
+] as const;
 
 /* ------------------------------------------------------------------ assets */
 
