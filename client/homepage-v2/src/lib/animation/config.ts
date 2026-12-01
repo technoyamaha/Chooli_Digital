@@ -574,7 +574,7 @@ export const COPY = {
 export const STATS = [
   { value: 120, suffix: '+', label: 'Businesses helped', icon: 'briefcase', sample: true },
   { value: 8, suffix: '', label: 'Years in business', icon: 'calendar', sample: true },
-  { value: 4.9, decimals: 1, suffix: '', label: 'Average client rating', icon: 'google', sample: true },
+  { value: 5, decimals: 1, suffix: '', label: 'Average client rating', icon: 'google', sample: true },
   { value: 10, suffix: '%', label: 'Of every retainer given back', icon: 'heart', sample: false },
 ];
 

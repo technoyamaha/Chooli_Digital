@@ -121,8 +121,8 @@ export function ContactForm() {
                 <input id="cf-email" name="email" type="email" required autoComplete="email" placeholder="you@company.com" className={field} />
               </div>
               <div className="xl:col-span-2">
-                <label htmlFor="cf-phone" className={label}>Phone</label>
-                <input id="cf-phone" name="phone" type="tel" autoComplete="tel" placeholder="(812) 555-0123" className={field} />
+                <label htmlFor="cf-phone" className={label}>Phone<Req /></label>
+                <input id="cf-phone" name="phone" type="tel" required autoComplete="tel" placeholder="(812) 555-0123" className={field} />
               </div>
               <div className="xl:col-span-2">
                 <label htmlFor="cf-website" className={label}>Website</label>
