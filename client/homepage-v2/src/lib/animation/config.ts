@@ -185,37 +185,6 @@ export const ROPE_GUS = {
  * end, turns to the visitor, waves and folds his arms. A "Scroll to top" ring wraps him: hover
  * makes him wave again, a click makes him hop and the page glides back to the top.
  */
-/**
- * The small Gus beside "See Our Case Studies" (desktop only): the real Gus in his own
- * transparent view, playing the Meshy "Point" clip (scripts/gus-point/add-point-clip.mjs)
- * toward the button when the section comes into view, then holding it. Hovering the button
- * makes him point again.
- */
-export const POINTING_GUS = {
-  /** world units visible from the bottom to the top of the view (Gus is ~1.7 tall) */
-  viewHeight: 2.05,
-  /** feet above the bottom of the view, and sideways offset (negative = left, room for the arm) */
-  ground: 0.04,
-  x: -0.12,
-  /** the clip turns him side-on toward the button; this turns him back toward the visitor
-   * (radians, - = toward the visitor) so his face shows in a three-quarter view */
-  turn: -0.55,
-  /**
-   * The clip (3.47 s) stands still for ~1 s, raises the right arm (fully out 1.6-2.1 s), then
-   * lowers it. We play from `from` to `hold` and keep that frame, so he stays pointing.
-   * (scripts/gus-point/arm-angles.mjs prints the arm angles over the clip.)
-   */
-  from: 1.0,
-  hold: 1.75,
-  /** seconds to blend from standing into the clip */
-  blend: 0.25,
-  /** hover: pull the arm back this far (clip seconds) and point again, over `nudge` seconds */
-  nudgeBack: 0.3,
-  nudge: 0.7,
-  /** start pointing once this share of the view is on screen */
-  threshold: 0.5,
-};
-
 export const FAREWELL = {
   word: 'CHOOLI',
   /** walking speed in metres per second (the walk clip is scrubbed by distance, so legs match) */
