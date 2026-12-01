@@ -26,7 +26,7 @@ interface Common {
   tabIndex?: number;
 }
 type AsLink = Common & { href: string; onClick?: () => void; type?: never };
-type AsButton = Common & { href?: undefined; onClick: () => void; type?: 'button' };
+type AsButton = Common & { href?: undefined; onClick?: () => void; type?: 'button' | 'submit'; disabled?: boolean };
 
 /**
  * The one call-to-action button used across the homepage (flat brand colours): a pill with a
@@ -58,7 +58,7 @@ export function BrandButton(props: AsLink | AsButton) {
     );
   }
   return (
-    <button type="button" onClick={props.onClick} className={cls} tabIndex={tabIndex}>
+    <button type={props.type ?? 'button'} disabled={props.disabled} onClick={props.onClick} className={cls} tabIndex={tabIndex}>
       {inner}
     </button>
   );

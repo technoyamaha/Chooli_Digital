@@ -3,8 +3,10 @@ import { NextSection } from '@/components/sections/NextSection';
 import { IndustriesPartnership } from '@/components/sections/IndustriesPartnership';
 import { CaseStudies } from '@/components/sections/CaseStudies';
 import { HowWeWork } from '@/components/sections/HowWeWork';
+import { ContactForm } from '@/components/sections/ContactForm';
 import { MountainWordmark } from '@/components/sections/MountainWordmark';
 import { Community } from '@/components/sections/Community';
+import { WhiteLabel } from '@/components/sections/WhiteLabel';
 import { SummitCTA } from '@/components/sections/SummitCTA';
 import { Footer } from '@/components/sections/Footer';
 import { FloatingHeader } from '@/components/ui/FloatingHeader';
@@ -20,7 +22,9 @@ export default function Home() {
         <NextSection />
         <IndustriesPartnership />
         <CaseStudies />
+        <WhiteLabel />
         <HowWeWork />
+        <ContactForm />
         <MountainWordmark />
         <Community />
         <SummitCTA />

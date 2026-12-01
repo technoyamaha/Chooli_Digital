@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import { LINKS } from '@/lib/animation/config';
 import { BrandButton } from '@/components/ui/BrandButton';
 
 /**
@@ -237,9 +236,9 @@ export function HowWeWork() {
         })}
       </ol>
 
-      {/* same CTA as the header (navy on orange), centred under the last step */}
+      {/* same CTA as the header (navy on orange), centred under the last step; scrolls to the form below */}
       <div className="mt-14 flex justify-center px-6">
-        <BrandButton href={LINKS.contact}>Talk About Your Business</BrandButton>
+        <BrandButton href="#get-in-touch" icon="down">Talk About Your Business</BrandButton>
       </div>
     </section>
   );
