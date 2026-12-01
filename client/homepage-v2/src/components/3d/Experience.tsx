@@ -15,6 +15,8 @@ export interface ExperienceProps {
   onReady?: () => void;
   /** 0..1 share of the 3D files (models, textures) downloaded so far, for the loader */
   onProgress?: (share: number) => void;
+  /** Gus's model is downloaded: add him to the scene (see IntroScene) */
+  withCharacter?: boolean;
 }
 
 /** Passes the loading manager's progress (files done / files requested) up to the page. */
@@ -27,7 +29,7 @@ function LoadProgress({ onProgress }: { onProgress?: (share: number) => void }) 
 }
 
 /** The WebGL canvas. Loaded with next/dynamic (ssr: false) by the intro section. */
-export default function Experience({ lite = false, reducedMotion = false, fixedProgress, active = true, onReady, onProgress }: ExperienceProps) {
+export default function Experience({ lite = false, reducedMotion = false, fixedProgress, active = true, onReady, onProgress, withCharacter = true }: ExperienceProps) {
   const still = fixedProgress !== undefined;
   return (
     <Canvas
@@ -45,7 +47,7 @@ export default function Experience({ lite = false, reducedMotion = false, fixedP
       {/* only when someone listens: the intro's loader now gets byte progress from preloadModels */}
       {onProgress && <LoadProgress onProgress={onProgress} />}
       <Suspense fallback={null}>
-        <IntroScene lite={lite} reducedMotion={reducedMotion} fixedProgress={fixedProgress} onReady={onReady} />
+        <IntroScene lite={lite} reducedMotion={reducedMotion} fixedProgress={fixedProgress} onReady={onReady} withCharacter={withCharacter} />
       </Suspense>
     </Canvas>
   );

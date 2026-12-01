@@ -4,35 +4,72 @@
 }
 
 @media (min-width: 1024px) {
+  /* the right column: one framed "stage" that stays in view while the copy is read */
   .wrap {
-    position: absolute;
-    top: 5rem;
-    bottom: 5rem;
-    left: 50%;
-    right: 4vw;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
+    position: sticky;
+    top: clamp(5.5rem, 12vh, 8rem);
+    display: block;
   }
-  /* soft navy glow and a faint dot grid behind the card */
-  .wrap::before {
+  .stage {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(1.4rem, 2vw, 2.1rem);
+    border-radius: 30px;
+    background: linear-gradient(160deg, #e8f1fb 0%, #f4f8fd 52%, #fdf1e6 100%);
+    border: 1px solid rgba(23, 55, 106, 0.08);
+    box-shadow:
+      0 50px 90px -60px rgba(16, 54, 109, 0.55),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+  /* a faint dot grid and two soft colour glows behind the cards */
+  .stage::before {
     content: '';
     position: absolute;
-    inset: -2rem -4vw -2rem 0;
+    inset: 0;
     z-index: -1;
     background:
-      radial-gradient(ellipse 60% 55% at 55% 50%, rgba(96, 160, 204, 0.22), transparent 70%),
-      radial-gradient(circle, rgba(23, 55, 106, 0.12) 1px, transparent 1.4px) 0 0 / 22px 22px;
-    -webkit-mask-image: radial-gradient(ellipse 70% 65% at 55% 50%, #000 40%, transparent 100%);
-    mask-image: radial-gradient(ellipse 70% 65% at 55% 50%, #000 40%, transparent 100%);
+      radial-gradient(circle at 88% 8%, rgba(245, 134, 42, 0.22), transparent 32%),
+      radial-gradient(circle at 6% 92%, rgba(96, 160, 204, 0.3), transparent 38%),
+      radial-gradient(circle, rgba(23, 55, 106, 0.1) 1px, transparent 1.4px) 0 0 / 22px 22px;
+  }
+
+  .head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .live {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(23, 55, 106, 0.1);
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--color-brand-navy);
+  }
+  .liveDot {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: #3ac27a;
+    box-shadow: 0 0 0 0 rgba(58, 194, 122, 0.6);
+    animation: live 1.8s ease-out infinite;
+  }
+  @keyframes live {
+    to {
+      box-shadow: 0 0 0 7px rgba(58, 194, 122, 0);
+    }
   }
 
   .eyebrow {
-    width: 100%;
-    max-width: 32rem;
-    margin-bottom: 0.75rem;
-    font-size: 0.72rem;
+    margin: 0;
+    font-size: 0.76rem;
     font-weight: 800;
     letter-spacing: 0.22em;
     text-transform: uppercase;
@@ -43,8 +80,7 @@
     position: relative;
     z-index: 1;
     width: 100%;
-    max-width: 32rem;
-    padding: 0 1.4rem 1.1rem;
+    padding: 0 1.5rem 1.3rem;
     border-radius: 22px;
     background: rgba(255, 255, 255, 0.82);
     border: 1px solid rgba(23, 55, 106, 0.1);
@@ -74,7 +110,6 @@
   /* ---- industry chips (above the card) ---- */
   .chips {
     width: 100%;
-    max-width: 32rem;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -156,14 +191,13 @@
   .map {
     position: relative;
     width: 100%;
-    max-width: 30rem;
-    margin-top: -0.6rem;
+    margin-top: 1rem;
     display: grid;
     grid-template-columns: 1.15fr 1fr;
     align-items: center;
-    gap: 1rem;
-    padding: 1.6rem 1.3rem 1.1rem;
-    border-radius: 0 0 22px 22px;
+    gap: 1.2rem;
+    padding: 1.3rem 1.5rem;
+    border-radius: 22px;
     background:
       radial-gradient(ellipse at 20% 0%, rgba(96, 160, 204, 0.3), transparent 60%),
       linear-gradient(160deg, #24508f, var(--color-brand-navy) 55%, var(--color-brand-deep));

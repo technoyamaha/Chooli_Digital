@@ -4,7 +4,8 @@
 .section {
   position: relative;
   z-index: 10;
-  overflow: hidden;
+  /* clip (not hidden) so the search demo can stay in view with position: sticky */
+  overflow: clip;
   isolation: isolate;
   background: var(--color-paper);
 }
@@ -20,6 +21,176 @@
 
 .copy {
   max-width: 40rem;
+}
+
+/* ---- left column, top to bottom ---- */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-brand-orange);
+}
+.eyebrowDot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--color-brand-orange);
+  box-shadow: 0 0 0 4px rgba(245, 134, 42, 0.18);
+}
+
+/* the punchline: larger navy lead */
+.lead {
+  margin-top: 1.4rem;
+  font-family: var(--font-sans);
+  font-size: clamp(1.05rem, 1.2vw, 1.18rem);
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--color-brand-navy);
+}
+.lead p + p {
+  margin-top: 0.3rem;
+}
+
+.body {
+  margin-top: 0.9rem;
+  font-family: var(--font-sans);
+  font-size: clamp(0.95rem, 1vw, 1.03rem);
+  line-height: 1.6;
+  color: var(--color-brand-ink);
+}
+
+/* "You know" / "We know": two cards side by side */
+.know {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1.4rem;
+}
+.knowCard {
+  position: relative;
+  padding: 1.15rem 1.2rem 1.2rem;
+  border-radius: 18px;
+  background: #fff;
+  border: 1px solid rgba(23, 55, 106, 0.09);
+  box-shadow: 0 18px 36px -26px rgba(16, 54, 109, 0.45);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--color-brand-ink);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease;
+}
+.knowCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 26px 44px -26px rgba(16, 54, 109, 0.55);
+}
+.knowCard strong {
+  display: block;
+  margin: 0.75rem 0 0.25rem;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--color-brand-navy);
+}
+.knowIcon {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 12px;
+  color: var(--color-brand-navy);
+  background: rgba(96, 160, 204, 0.16);
+}
+.knowIcon svg {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+/* "We know" is Chooli's side: orange accents */
+.knowCardWe .knowIcon {
+  color: var(--color-brand-orange);
+  background: rgba(245, 134, 42, 0.14);
+}
+.knowCardWe strong {
+  color: var(--color-brand-orange);
+}
+
+/* the partnership: a navy card, the section's anchor */
+.partner {
+  position: relative;
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  margin-top: 1rem;
+  padding: 1.2rem 1.3rem;
+  overflow: hidden;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #17376a 0%, #10366d 60%, #1f559b 100%);
+  box-shadow: 0 24px 44px -26px rgba(16, 54, 109, 0.75);
+  font-family: var(--font-sans);
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: rgba(247, 249, 252, 0.85);
+}
+.partner::after {
+  /* a soft orange glow in the corner */
+  content: '';
+  position: absolute;
+  right: -3rem;
+  top: -3rem;
+  width: 10rem;
+  height: 10rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245, 134, 42, 0.35), transparent 70%);
+  pointer-events: none;
+}
+.partner strong {
+  font-weight: 700;
+  color: #fff;
+}
+.partnerIcon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 12px;
+  color: var(--color-brand-navy);
+  background: var(--color-brand-orange);
+}
+.partnerIcon svg {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+/* the location line, with a pin */
+.where {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  margin-top: 1.2rem;
+  font-family: var(--font-sans);
+  font-size: clamp(0.95rem, 1vw, 1.03rem);
+  line-height: 1.6;
+  color: var(--color-brand-ink);
+}
+.whereIcon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  margin-top: 0.1rem;
+  border-radius: 50%;
+  color: var(--color-brand-orange);
+  background: rgba(245, 134, 42, 0.12);
+}
+.whereIcon svg {
+  width: 1.1rem;
+  height: 1.1rem;
 }
 
 /* the "walk into a bar" set-up: bold italic navy on a hand-painted orange stroke */
@@ -96,8 +267,18 @@
       linear-gradient(180deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
     mask-composite: intersect;
   }
+  /* copy on the left, the search demo on the right (it stays in view while reading) */
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 5vw, 6rem);
+    align-items: start;
+  }
   .copy {
-    max-width: min(36rem, 44%);
+    max-width: 38rem;
+  }
+  .know {
+    grid-template-columns: 1fr 1fr;
   }
   /* standing on the section's bottom edge (= the content's bottom padding), sized so his
      pointing hand lines up with the button */

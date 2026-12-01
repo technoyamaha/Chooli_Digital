@@ -1,13 +1,20 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { preload } from 'react-dom';
 import styles from './IntroLoader.module.css';
 
 /** if the scene is ready this quickly, the loader leaves without showing the fill */
 const FAST_MS = 500;
 /** never keep the visitor waiting longer than this, even if the 3D scene fails to load */
-const GIVE_UP_MS = 20000;
+const GIVE_UP_MS = 10000;
 const LOGO = '/homepage-v2/brand/chooli-logo.svg';
+/**
+ * Behind the logo: a still of the 3D scene exactly as the loader reveals it (camera close to the
+ * mountain, CHOOLI not risen yet), softly blurred; it sharpens as the loader fades into the
+ * live scene. Captured from the scene at 1920x1080 and saved at 1600 px (about 60 KB).
+ */
+const BACKDROP = '/homepage-v2/images/loader-bg.webp';
 
 /**
  * The liquid surface as a CSS polygon: everything below a gentle wave at `fill` (0..1) is
@@ -74,7 +81,7 @@ export function IntroLoader({
       if (quick) return leave();
       setFill(1);
       setPhase('full');
-      timers.push(setTimeout(leave, 450));
+      timers.push(setTimeout(leave, 250)); // a short beat at 100%, then reveal
     };
 
     const tick = (now: number) => {
@@ -93,7 +100,8 @@ export function IntroLoader({
       if (r >= 1 && !fullAt) fullAt = now;
       const settle = fullAt ? 0.12 * (1 - Math.exp(-(now - fullAt) / 1800)) : 0;
       const target = isReady ? 1 : Math.min(0.97, Math.max(creep, 0.04 + 0.81 * Math.min(1, r)) + settle);
-      shown = Math.max(shown, shown + (target - shown) * Math.min(1, dt * (isReady ? 4 : 3)));
+      // once the scene is ready, finish the fill quickly (about 0.3 s) instead of easing slowly
+      shown = Math.max(shown, shown + (target - shown) * Math.min(1, dt * (isReady ? 9 : 3)));
       setFill(shown);
       if (colour.current) colour.current.style.clipPath = liquid(shown, (now / 1000) * 4);
       if (isReady && shown > 0.995) {
@@ -110,6 +118,9 @@ export function IntroLoader({
     };
   }, []);
 
+  // fetched with the page, ahead of the scripts, so the sky shows from the first paint
+  preload(BACKDROP, { as: 'image', fetchPriority: 'high' });
+
   const pct = Math.round(fill * 100);
   return (
     <div
@@ -118,6 +129,7 @@ export function IntroLoader({
       aria-live="polite"
       aria-label={`Loading ${pct}%`}
     >
+      <div aria-hidden className={styles.backdrop} style={{ backgroundImage: `url(${BACKDROP})` }} />
       <div aria-hidden className={styles.logo}>
         {/* empty: the logo as a faint silhouette */}
         {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -229,7 +229,7 @@ export function MountainWordmark() {
           <g clipPath="url(#wordmark-lettering)">
             <image
               ref={mountain}
-              href="/homepage-v2/images/how-we-work-bg.png"
+              href="/homepage-v2/images/how-we-work-bg.webp"
               x="0" y="-310" width="1920" height="1250"
               preserveAspectRatio="xMidYMid slice"
               filter="url(#wordmark-mountain-colour)"

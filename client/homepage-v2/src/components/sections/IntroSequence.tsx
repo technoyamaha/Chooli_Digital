@@ -43,17 +43,22 @@ export function IntroSequence() {
   const [revealed, setRevealed] = useState(false);
   const [loaderDone, setLoaderDone] = useState(false);
   const onLoadProgress = useCallback((share: number) => setLoaded((v) => Math.max(v, share)), []);
-  // both models download in parallel from the start, with byte progress for the loader; the 3D
-  // scene mounts once they are in three's cache (or straight away if the preload fails)
+  // Both models download in parallel from the start. The loader (and the 3D scene) only wait
+  // for the mountain: Gus is hidden in the opening shot, so he joins the scene when his own
+  // download is in. Each falls back to loading normally if its preload fails.
   const [modelsIn, setModelsIn] = useState(false);
+  const [gusIn, setGusIn] = useState(false);
   useEffect(() => {
     if (!device.ready) return;
     if (!device.webgl) return setModelsIn(true);
     let live = true;
     void import('@/components/3d/Experience'); // fetch the scene's code meanwhile
-    preloadModels([CHARACTER.url, device.lite ? MOUNTAIN.urlLite : MOUNTAIN.url], (share) => live && onLoadProgress(share))
+    preloadModels([device.lite ? MOUNTAIN.urlLite : MOUNTAIN.url], (share) => live && onLoadProgress(share))
       .catch(() => undefined)
       .finally(() => live && setModelsIn(true));
+    preloadModels([CHARACTER.url], () => undefined)
+      .catch(() => undefined)
+      .finally(() => live && setGusIn(true));
     return () => {
       live = false;
     };
@@ -205,8 +210,11 @@ export function IntroSequence() {
               lite={device.lite}
               reducedMotion={device.reducedMotion}
               fixedProgress={still ? STILL_PROGRESS : undefined}
-              active={active}
+              // keep drawing until the first frame is out, even when the page was reloaded
+              // scrolled down (the scene is then off screen and would never report ready)
+              active={active || !sceneReady}
               onReady={() => setSceneReady(true)}
+              withCharacter={gusIn}
             />
           </div>
         )}

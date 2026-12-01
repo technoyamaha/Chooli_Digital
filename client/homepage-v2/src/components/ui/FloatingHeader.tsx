@@ -360,7 +360,7 @@ export function FloatingHeader() {
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 hidden bg-cover bg-[center_60%] bg-no-repeat opacity-[0.13] mix-blend-screen grayscale md:block"
-          style={{ backgroundImage: "url('/homepage-v2/images/how-we-work-bg.png')" }}
+          style={{ backgroundImage: "url('/homepage-v2/images/how-we-work-bg.webp')" }}
         />
         <div
           aria-hidden
