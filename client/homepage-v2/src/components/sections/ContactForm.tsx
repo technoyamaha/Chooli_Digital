@@ -22,8 +22,10 @@ const ENDPOINT = '/api/contact';
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
 const field =
-  'w-full rounded-[12px] border border-white/15 bg-white/[0.07] px-4 py-3 font-sans text-[0.95rem] text-paper placeholder:text-paper/40 outline-none transition-[border-color,background-color,box-shadow] duration-200 hover:border-white/25 focus:border-brand-orange focus:bg-white/[0.1] focus:shadow-[0_0_0_3px_rgba(245,134,42,0.22)]';
+  'h-12 w-full rounded-[12px] border border-white/15 bg-white/[0.07] px-4 font-sans text-[0.95rem] text-paper placeholder:text-paper/40 outline-none transition-[border-color,background-color,box-shadow] duration-200 hover:border-white/25 focus:border-brand-orange focus:bg-white/[0.1] focus:shadow-[0_0_0_3px_rgba(245,134,42,0.22)]';
 const label = 'mb-1.5 block font-sans text-[0.72rem] font-extrabold uppercase tracking-[0.14em] text-paper/70';
+/** orange asterisk for required fields */
+const Req = () => <span className="text-brand-orange"> *</span>;
 
 /**
  * Compact lead form under "A Simple, No-Nonsense Approach": a brand-navy card (same look as the
@@ -66,7 +68,7 @@ export function ContactForm() {
 
   return (
     <section id="get-in-touch" aria-labelledby="contact-heading" className="relative z-10 scroll-mt-24 bg-white px-4 py-16 md:px-10 md:py-20">
-      <div className="relative mx-auto grid max-w-[1480px] gap-10 overflow-hidden rounded-[24px] border border-[rgba(96,160,204,0.32)] bg-[linear-gradient(120deg,#10366d_0%,#17376a_55%,#0d2a55_100%)] px-6 py-9 text-paper shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_30px_70px_-40px_rgba(16,54,109,0.75)] md:rounded-[28px] md:px-12 md:py-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-14">
+      <div className="relative mx-auto grid max-w-[1480px] gap-10 overflow-hidden rounded-[24px] border border-[rgba(96,160,204,0.32)] bg-[linear-gradient(120deg,#10366d_0%,#17376a_55%,#0d2a55_100%)] px-6 py-9 text-paper shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_30px_70px_-40px_rgba(16,54,109,0.75)] md:rounded-[28px] md:px-10 md:py-10 lg:grid-cols-[minmax(20rem,0.55fr)_minmax(0,1.45fr)] lg:gap-10">
         {/* faint mountain photograph + an orange glow, as on the Giving Back band */}
         <span
           aria-hidden
@@ -86,7 +88,7 @@ export function ContactForm() {
           <p className="mt-4 max-w-[26rem] font-sans text-[1rem] leading-relaxed text-paper/80">
             Tell us a little about your business and what you need. No pressure, no jargon, just a real conversation.
           </p>
-          <ul className="mt-7 space-y-3 font-sans text-[0.98rem] font-medium">
+          <ul className="mt-7 space-y-3 font-sans text-[0.98rem] font-medium lg:text-[0.9rem] xl:text-[0.98rem]">
             <li>
               <a href={LINKS.phone} className="inline-flex items-center gap-3 transition-colors hover:text-brand-orange">
                 <span aria-hidden className="grid h-9 w-9 place-items-center rounded-full bg-brand-orange/15 text-brand-orange ring-1 ring-inset ring-brand-orange/30">
@@ -112,7 +114,7 @@ export function ContactForm() {
         </div>
 
         {/* right: the form (five fields) */}
-        <div className="relative rounded-[20px] bg-white/[0.04] p-5 ring-1 ring-inset ring-white/10 md:p-7">
+        <div className="relative self-center rounded-[20px] bg-white/[0.04] p-5 ring-1 ring-inset ring-white/10 md:p-6">
           {status === 'sent' ? (
             <div role="status" className="flex min-h-[18rem] flex-col items-center justify-center text-center">
               <span aria-hidden className="grid h-14 w-14 place-items-center rounded-full bg-brand-orange text-brand-navy">
@@ -129,25 +131,27 @@ export function ContactForm() {
               </button>
             </div>
           ) : (
-            <form onSubmit={submit} className="grid gap-4 sm:grid-cols-2">
-              <div>
-                <label htmlFor="cf-name" className={label}>Name *</label>
+            /* 1280px+: name / email / phone on one row, website + need on the next, then the button
+               (6-column grid); smaller desktops and tablets: two per row; phones: one per row */
+            <form onSubmit={submit} className="grid gap-x-4 gap-y-4 sm:grid-cols-2 xl:grid-cols-6">
+              <div className="xl:col-span-2">
+                <label htmlFor="cf-name" className={label}>Name<Req /></label>
                 <input id="cf-name" name="name" required autoComplete="name" placeholder="Your name" className={field} />
               </div>
-              <div>
-                <label htmlFor="cf-email" className={label}>Email *</label>
+              <div className="xl:col-span-2">
+                <label htmlFor="cf-email" className={label}>Email<Req /></label>
                 <input id="cf-email" name="email" type="email" required autoComplete="email" placeholder="you@company.com" className={field} />
               </div>
-              <div>
+              <div className="xl:col-span-2">
                 <label htmlFor="cf-phone" className={label}>Phone</label>
                 <input id="cf-phone" name="phone" type="tel" autoComplete="tel" placeholder="(812) 555-0123" className={field} />
               </div>
-              <div>
+              <div className="xl:col-span-2">
                 <label htmlFor="cf-website" className={label}>Website</label>
                 <input id="cf-website" name="website" type="text" inputMode="url" autoComplete="url" placeholder="yourbusiness.com" className={field} />
               </div>
-              <div className="sm:col-span-2">
-                <label htmlFor="cf-need" className={label}>What do you need help with? *</label>
+              <div className="sm:col-span-2 xl:col-span-4">
+                <label htmlFor="cf-need" className={label}>What do you need help with?<Req /></label>
                 <div className="relative">
                   <select id="cf-need" name="need" required defaultValue="" className={`${field} appearance-none pr-11 [&>option]:bg-brand-navy [&>option]:text-paper`}>
                     <option value="" disabled>Choose one…</option>
@@ -161,14 +165,16 @@ export function ContactForm() {
                 </div>
               </div>
 
-              <div className="flex flex-col items-start gap-3 pt-1 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-col items-start gap-3 pt-1 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between xl:col-span-6">
                 <BrandButton type="submit" disabled={status === 'sending'} className={status === 'sending' ? 'pointer-events-none opacity-70' : ''}>
                   {status === 'sending' ? 'Sending…' : 'Talk About Your Business'}
                 </BrandButton>
-                <p className="font-sans text-[0.8rem] text-paper/55">* Required</p>
+                <p className="font-sans text-[0.8rem] text-paper/55">
+                  <span className="text-brand-orange">*</span> Required
+                </p>
               </div>
               {status === 'error' && (
-                <p role="alert" className="font-sans text-[0.9rem] text-[#ffb27a] sm:col-span-2">
+                <p role="alert" className="font-sans text-[0.9rem] text-[#ffb27a] sm:col-span-2 xl:col-span-6">
                   {error} Please try again, or call us at{' '}
                   <a href={LINKS.phone} className="font-semibold underline underline-offset-2">812-987-7007</a>.
                 </p>
