@@ -10,7 +10,7 @@
     "build": "vite build",
     "build:ssr": "vite build && vite build --ssr src/entry-server.jsx --outDir dist/server",
     "build:ssr:local": "vite build --mode development && vite build --ssr src/entry-server.jsx --outDir dist/server --mode development",
-    "deploy": "git fetch origin main && git archive origin/main client | tar -xf - --strip-components=1 -C . && npm install",
+    "deploy": "git fetch origin main && rm -rf homepage-new/src homepage-new/public homepage-v2/src homepage-v2/public && git archive origin/main client | tar -xf - --strip-components=1 -C . && npm install",
     "build:homepage-new": "npm install --prefix homepage-new --include=dev && npm --prefix homepage-new run build && node homepage-new/scripts/copy-export.mjs",
     "build:homepage-v2": "npm install --prefix homepage-v2 --include=dev && npm --prefix homepage-v2 run build && node homepage-v2/scripts/copy-export.mjs",
     "build:ssr:live": "npm run deploy && npm run build:ssr && npm run build:homepage-new && npm run build:homepage-v2 && node scripts/publish-dist.cjs",
