@@ -6,6 +6,7 @@ import { HowWeWork } from '@/components/sections/HowWeWork';
 import { ContactForm } from '@/components/sections/ContactForm';
 import { MountainWordmark } from '@/components/sections/MountainWordmark';
 import { Community } from '@/components/sections/Community';
+import { Faq } from '@/components/sections/Faq';
 import { WhiteLabel } from '@/components/sections/WhiteLabel';
 import { SummitCTA } from '@/components/sections/SummitCTA';
 import { Footer } from '@/components/sections/Footer';
@@ -27,6 +28,7 @@ export default function Home() {
         <ContactForm />
         <MountainWordmark />
         <Community />
+        <Faq />
         <SummitCTA />
       </main>
       <Footer />
