@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { useFrame, useThree } from '@react-three/fiber';
 import { CAMERA, CHARACTER, CINEMATIC, ENVIRONMENT, ROUTE, TIMELINE } from '@/lib/animation/config';
@@ -26,6 +26,11 @@ interface IntroSceneProps {
   /** render one fixed moment of the sequence instead of following scroll */
   fixedProgress?: number;
   onReady?: () => void;
+  /**
+   * Gus's model is downloaded: add him. The scene (mountain, sky, camera) shows without him,
+   * so the loader only has to wait for the mountain; he is hidden in the opening shot anyway.
+   */
+  withCharacter?: boolean;
 }
 
 /** cloud bank curtains in world z (the route runs along +z from ROUTE.start) */
@@ -40,7 +45,7 @@ const SAMPLE_STEP = 0.1; // metres between ground samples along the route
  * scroll-progress value. Nothing in here keeps its own animation clock except the
  * optional idle breathing and the one-time opening pull-back of the camera.
  */
-export function IntroScene({ lite = false, reducedMotion = false, fixedProgress, onReady }: IntroSceneProps) {
+export function IntroScene({ lite = false, reducedMotion = false, fixedProgress, onReady, withCharacter = true }: IntroSceneProps) {
   const character = useRef<CharacterHandle>(null);
   const sun = useRef<THREE.DirectionalLight>(null);
   const rim = useRef<THREE.DirectionalLight>(null);
@@ -168,42 +173,45 @@ export function IntroScene({ lite = false, reducedMotion = false, fixedProgress,
     }
     toWorld(live.sunDirection.toArray() as [number, number, number], v.sunDir).normalize();
 
-    const rig = character.current;
-    if (!rig?.group || !ground || !terrain) return;
+    if (!ground || !terrain) return;
     if (mountedAt.current === null) mountedAt.current = state.clock.elapsedTime;
 
     const p = fixedProgress ?? progress.value;
 
     // character ------------------------------------------------------------
+    // where Gus is on the route (the camera frames this point, so it is needed before he loads)
     const cs = characterState(p);
     const [cx, cz] = routePoint(cs.distance);
     v.char.set(cx, heightAtDistance(cs.distance), cz);
-    rig.group.position.copy(v.char);
-    rig.group.rotation.y = HEADING;
-    rig.group.visible = true;
-    const breathing = CHARACTER.idleBreathing && !reducedMotion && cs.walkWeight < 1;
-    // gesture (crossed arms) when Gus arrives at the "It's me, Gus." screen
-    const gs = gesture.current;
-    const dur = rig.gestureDuration;
-    const arrived = dur > 0 && !reducedMotion && fixedProgress === undefined && cs.walkWeight < 0.01 && p >= TIMELINE.walk[1] - 0.002 && p < CHARACTER.gesture.until;
-    const dt = Math.min(delta, 0.1);
-    if (arrived) {
-      if (!gs.active) {
-        gs.active = true;
-        gs.t = 0;
-      } else gs.t += dt;
-      const G = CHARACTER.gesture;
-      gs.w = G.hold
-        ? smoothstep(0, G.blendIn, gs.t)
-        : gs.t >= dur ? 0 : smoothstep(0, G.blendIn, gs.t) * (1 - smoothstep(dur - G.blendOut, dur, gs.t));
-    } else {
-      gs.active = false;
-      gs.w = Math.max(0, gs.w - dt / CHARACTER.gesture.leave);
+    const rig = character.current;
+    if (rig?.group) {
+      rig.group.position.copy(v.char);
+      rig.group.rotation.y = HEADING;
+      rig.group.visible = true;
+      const breathing = CHARACTER.idleBreathing && !reducedMotion && cs.walkWeight < 1;
+      // gesture (crossed arms) when Gus arrives at the "It's me, Gus." screen
+      const gs = gesture.current;
+      const dur = rig.gestureDuration;
+      const arrived = dur > 0 && !reducedMotion && fixedProgress === undefined && cs.walkWeight < 0.01 && p >= TIMELINE.walk[1] - 0.002 && p < CHARACTER.gesture.until;
+      const dt = Math.min(delta, 0.1);
+      if (arrived) {
+        if (!gs.active) {
+          gs.active = true;
+          gs.t = 0;
+        } else gs.t += dt;
+        const G = CHARACTER.gesture;
+        gs.w = G.hold
+          ? smoothstep(0, G.blendIn, gs.t)
+          : gs.t >= dur ? 0 : smoothstep(0, G.blendIn, gs.t) * (1 - smoothstep(dur - G.blendOut, dur, gs.t));
+      } else {
+        gs.active = false;
+        gs.w = Math.max(0, gs.w - dt / CHARACTER.gesture.leave);
+      }
+      const gestureTime = CHARACTER.gesture.hold && dur > 0 ? gs.t % dur : Math.min(gs.t, dur);
+      rig.setPose(cs.phase, cs.walkWeight, breathing ? state.clock.elapsedTime : 0, gestureTime, gs.w);
+      // hidden in the opening shot, fades in out of the haze as the visitor starts scrolling
+      rig.setOpacity(smoothstep(CHARACTER.fadeIn[0], CHARACTER.fadeIn[1], p));
     }
-    const gestureTime = CHARACTER.gesture.hold && dur > 0 ? gs.t % dur : Math.min(gs.t, dur);
-    rig.setPose(cs.phase, cs.walkWeight, breathing ? state.clock.elapsedTime : 0, gestureTime, gs.w);
-    // hidden in the opening shot, fades in out of the haze as the visitor starts scrolling
-    rig.setOpacity(smoothstep(CHARACTER.fadeIn[0], CHARACTER.fadeIn[1], p));
 
     // camera ---------------------------------------------------------------
     const aspect = size.width / Math.max(1, size.height);
@@ -305,9 +313,14 @@ export function IntroScene({ lite = false, reducedMotion = false, fixedProgress,
         renderOrder={4}
       />
       {!lite && <PostFX />}
-      <group visible={!!terrain}>
-        <Character ref={character} castShadow={!lite} />
-      </group>
+      {withCharacter && (
+        // his own Suspense: the rest of the scene keeps rendering while his model is parsed
+        <Suspense fallback={null}>
+          <group visible={!!terrain}>
+            <Character ref={character} castShadow={!lite} />
+          </group>
+        </Suspense>
+      )}
     </>
   );
 }

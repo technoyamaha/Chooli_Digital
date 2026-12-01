@@ -125,7 +125,7 @@ export function HowWeWork() {
 
   return (
     <section aria-labelledby="process-heading" className="relative z-10 bg-white pb-32 pt-28 text-brand-ink" style={{
-  backgroundImage: "url('/homepage-v2/images/how-we-work-bg.png')",
+  backgroundImage: "url('/homepage-v2/images/how-we-work-bg.webp')",
   backgroundSize: 'cover',
   backgroundPosition: 'center',
   backgroundRepeat: 'no-repeat',

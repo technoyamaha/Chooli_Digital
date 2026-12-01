@@ -141,7 +141,14 @@ export function SearchDemo() {
 
   return (
     <div ref={root} className={styles.wrap}>
-      <p className={styles.eyebrow}>How your customers search</p>
+      <div className={styles.stage}>
+      <div className={styles.head}>
+        <p className={styles.eyebrow}>How your customers search</p>
+        <span className={styles.live}>
+          <span aria-hidden className={styles.liveDot} />
+          Live example
+        </span>
+      </div>
 
       {/* the joke's five industries: the playing one lights up; click to play it */}
       <div className={styles.chips}>
@@ -238,6 +245,8 @@ export function SearchDemo() {
             See where we work <span aria-hidden>&rarr;</span>
           </a>
         </div>
+      </div>
+
       </div>
 
       <p className="sr-only">

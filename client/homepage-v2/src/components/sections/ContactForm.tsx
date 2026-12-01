@@ -72,7 +72,7 @@ export function ContactForm() {
         {/* faint mountain photograph + an orange glow, as on the Giving Back band */}
         <span
           aria-hidden
-          className="pointer-events-none absolute inset-0 -z-0 bg-[url('/homepage-v2/images/how-we-work-bg.png')] bg-cover bg-[center_62%] opacity-10 mix-blend-screen"
+          className="pointer-events-none absolute inset-0 -z-0 bg-[url('/homepage-v2/images/how-we-work-bg.webp')] bg-cover bg-[center_62%] opacity-10 mix-blend-screen"
         />
         <span aria-hidden className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(245,134,42,0.22),rgba(245,134,42,0)_65%)]" />
 

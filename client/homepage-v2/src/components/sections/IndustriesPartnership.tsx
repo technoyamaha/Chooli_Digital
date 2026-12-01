@@ -28,24 +28,44 @@ function TextLink({ href, children }: { href: string; children: React.ReactNode 
  *
  * "See Our Case Studies" is the only button, so Gus's pointing marks the main action.
  */
+/** 24 x 24 line icons for the "You know / We know" cards and the location line */
+function LineIcon({ d }: { d: string }) {
+  return (
+    <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+      <path d={d} />
+    </svg>
+  );
+}
+const ICON = {
+  // a storefront: the visitor's own business
+  store: 'M4 10v10h16V10M3 10l1.6-5h14.8L21 10M3 10c0 1.4 1.1 2.5 2.5 2.5S8 11.4 8 10c0 1.4 1.1 2.5 2.5 2.5S13 11.4 13 10c0 1.4 1.1 2.5 2.5 2.5S18 11.4 18 10c0 1.4 1.1 2.5 2.5 2.5M10 20v-5h4v5',
+  // a magnifier over a rising line: search and results
+  search: 'M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13ZM20 20l-4.8-4.8M7.5 12l2-2 1.5 1.5 3-3',
+  // a handshake: the partnership
+  hands: 'M3 11l3-3 4 1 3-2 3 1 5 3M3 11l5 5 2-1M21 11l-5 5-3-3M10 15l2 2 1-1M8.5 9.5 12 13',
+  pin: 'M12 21s-7-6.6-7-11.6A7 7 0 0 1 19 9.4C19 14.4 12 21 12 21ZM12 12a2.6 2.6 0 1 0 0-5.2 2.6 2.6 0 0 0 0 5.2Z',
+};
+
 export function IndustriesPartnership() {
   return (
     <section aria-labelledby="industries-heading" className={styles.section}>
       {/* the bar scene: a banner on phones only (desktop: the search demo on the right) */}
       <div aria-hidden className={styles.scene} />
 
-      <div className="relative z-10 mx-auto max-w-[1480px] px-6 pb-16 pt-10 md:px-[4vw] lg:py-20">
-        {/* desktop right side: "We Know the Internet." shown as a live search */}
-        <SearchDemo />
+      <div className={`relative z-10 mx-auto max-w-[1480px] px-6 pb-16 pt-10 md:px-[4vw] lg:py-24 ${styles.layout}`}>
         <div className={styles.copy}>
+          <p className={styles.eyebrow}>
+            <span aria-hidden className={styles.eyebrowDot} />
+            Industries we work with
+          </p>
           {/* allowed wider than the paragraphs, so it stays on two lines */}
           <h2
             id="industries-heading"
-            className="font-display text-[clamp(2rem,3.1vw,3.1rem)] font-extrabold leading-[1.08] tracking-[-0.025em] text-brand-navy lg:w-[max-content]"
+            className="mt-4 font-display text-[clamp(2rem,3.1vw,3.1rem)] font-extrabold leading-[1.08] tracking-[-0.025em] text-brand-navy lg:w-[max-content]"
           >
             You Know Your Business.
             <br />
-            We Know the Internet.
+            <span className="text-brand-orange">We Know the Internet.</span>
           </h2>
 
           {/* the joke set-up on an orange brush stroke */}
@@ -53,33 +73,63 @@ export function IndustriesPartnership() {
             A lawyer, a pool guy, a dentist, a LEGO builder, and a metal worker walk into a bar…
           </p>
 
-          <div className="mt-5 space-y-2.5 font-sans text-[clamp(0.95rem,1vw,1.03rem)] leading-[1.55] text-brand-ink">
+          {/* the punchline, a little larger */}
+          <div className={styles.lead}>
             <p>Sounds like the start of a bad joke, right?</p>
             <p>
               Nope. That&apos;s just a handful of the different industries we&apos;ve worked with (
               <TextLink href={LINKS.industries}>see the full list</TextLink>).
             </p>
-            <p>
-              We don&apos;t specialize in one industry because we&apos;re not going to pretend we know your business
-              better than you do.
-            </p>
-            <p>
-              You know the terminology, the little nuances, and the things your customers ask for that we&apos;d
-              probably never think of ourselves.
-            </p>
-            <p>We know Google, how people search, and how to turn that knowledge into actual business.</p>
+          </div>
+
+          <p className={styles.body}>
+            We don&apos;t specialize in one industry because we&apos;re not going to pretend we know your business better
+            than you do.
+          </p>
+
+          {/* you know / we know, side by side */}
+          <div className={styles.know}>
+            <div className={styles.knowCard}>
+              <span className={styles.knowIcon}>
+                <LineIcon d={ICON.store} />
+              </span>
+              <p>
+                <strong>You know</strong> the terminology, the little nuances, and the things your customers ask for
+                that we&apos;d probably never think of ourselves.
+              </p>
+            </div>
+            <div className={`${styles.knowCard} ${styles.knowCardWe}`}>
+              <span className={styles.knowIcon}>
+                <LineIcon d={ICON.search} />
+              </span>
+              <p>
+                <strong>We know</strong> Google, how people search, and how to turn that knowledge into actual
+                business.
+              </p>
+            </div>
+          </div>
+
+          {/* the partnership, as the section's anchor */}
+          <div className={styles.partner}>
+            <span className={styles.partnerIcon}>
+              <LineIcon d={ICON.hands} />
+            </span>
             <p>
               That&apos;s why working with Chooli is always a partnership.{' '}
-              <strong className="font-semibold text-brand-navy">
-                You bring the industry expertise. We bring the digital marketing expertise.
-              </strong>{' '}
-              Together, we figure out what works.
-            </p>
-            <p>
-              We&apos;re based in Charlestown, Indiana, working with businesses throughout Louisville, Southern
-              Indiana, and across the country (<TextLink href={LINKS.locations}>see where we work</TextLink>).
+              <strong>You bring the industry expertise. We bring the digital marketing expertise.</strong> Together,
+              we figure out what works.
             </p>
           </div>
+
+          <p className={styles.where}>
+            <span className={styles.whereIcon}>
+              <LineIcon d={ICON.pin} />
+            </span>
+            <span>
+              We&apos;re based in Charlestown, Indiana, working with businesses throughout Louisville, Southern Indiana,
+              and across the country (<TextLink href={LINKS.locations}>see where we work</TextLink>).
+            </span>
+          </p>
 
           {/* Gus points at the one button; the closing line sits above the button, beside him */}
           <div className={styles.closer}>
@@ -97,6 +147,9 @@ export function IndustriesPartnership() {
             </div>
           </div>
         </div>
+
+        {/* desktop right side: "We Know the Internet." shown as a live search (stays in view) */}
+        <SearchDemo />
       </div>
     </section>
   );

@@ -7,11 +7,39 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background:
-    radial-gradient(60% 55% at 50% 45%, rgba(96, 160, 204, 0.2), transparent 70%),
-    linear-gradient(180deg, #17376a 0%, #10366d 55%, #0b2246 100%);
-  color: #fff;
+  overflow: hidden;
+  /* the scene's own sky, shown while the backdrop image arrives */
+  background: linear-gradient(180deg, #2a6cc4 0%, #69a3e2 42%, #dfeaf5 64%, #b9c3cf 100%);
+  color: var(--color-brand-navy);
   transition: opacity 0.7s ease, visibility 0.7s;
+}
+
+/* the sky and mountain behind the logo (a still of the opening shot), softly blurred */
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-position: center;
+  background-size: cover;
+  filter: blur(6px) saturate(1.05);
+  transform: scale(1.05);
+  transition:
+    filter 0.7s ease,
+    transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+/* a brand navy overlay, deepest behind the logo, so the logo and text stand out on the sky */
+.backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(42% 46% at 50% 50%, rgba(11, 34, 70, 0.55), rgba(11, 34, 70, 0) 75%),
+    linear-gradient(180deg, rgba(23, 55, 106, 0.5) 0%, rgba(16, 54, 109, 0.42) 55%, rgba(11, 34, 70, 0.55) 100%);
+}
+/* leaving: the still comes into focus as it fades into the live scene */
+.leaving .backdrop {
+  filter: blur(0) saturate(1);
+  transform: scale(1);
 }
 
 .leaving {
@@ -22,6 +50,7 @@
 
 .logo {
   position: relative;
+  z-index: 1;
   width: clamp(9rem, 13vw, 13rem);
   aspect-ratio: 168 / 166;
   transition: filter 0.6s ease, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -37,7 +66,7 @@
 
 /* the empty logo: a faint, colourless silhouette the colour rises into */
 .ghost {
-  opacity: 0.22;
+  opacity: 0.3;
   filter: grayscale(1) brightness(1.8);
 }
 
@@ -48,13 +77,16 @@
 }
 
 .status {
+  position: relative;
+  z-index: 1;
   margin: 2.2rem 0 0;
   font-family: var(--font-sans);
   font-size: 0.9rem;
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(247, 249, 252, 0.75);
+  color: rgba(247, 249, 252, 0.9);
+  text-shadow: 0 1px 10px rgba(4, 20, 45, 0.6);
 }
 
 .dots {
