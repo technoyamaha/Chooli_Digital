@@ -549,6 +549,19 @@ export const COPY = {
 };
 
 /**
+ * Stats row under the case-study slider.
+ * PLACEHOLDER CONTENT: every stat marked `sample: true` is a SAMPLE number for layout review -
+ * replace it with the real figure and set `sample: false`. "10% given back" is real (see the
+ * Giving Back section). No badge is shown on the page, so check these flags before launch.
+ */
+export const STATS = [
+  { value: 120, suffix: '+', label: 'Businesses helped', icon: 'briefcase', sample: true },
+  { value: 8, suffix: '', label: 'Years in business', icon: 'calendar', sample: true },
+  { value: 4.9, decimals: 1, suffix: '', label: 'Average client rating', icon: 'google', sample: true },
+  { value: 10, suffix: '%', label: 'Of every retainer given back', icon: 'heart', sample: false },
+];
+
+/**
  * "Real results" case-study slider (section after the services).
  * PLACEHOLDER CONTENT: copied from the design mock-up so the layout can be reviewed. The
  * brand board forbids invented results and testimonials - replace every story with an

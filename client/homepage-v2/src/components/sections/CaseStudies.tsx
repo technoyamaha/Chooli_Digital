@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { CASES } from '@/lib/animation/config';
 import { BrandButton } from '@/components/ui/BrandButton';
+import { StatsRow } from './StatsRow';
 
 /**
  * "Real results. No magic." - case-study slider.
@@ -313,6 +314,11 @@ export function CaseStudies() {
             );
           })}
         </ul>
+      </div>
+
+      {/* social proof: a compact row of stats under the slider */}
+      <div className="mx-auto mt-14 max-w-[1480px] px-[4vw]">
+        <StatsRow />
       </div>
       <p className="sr-only" aria-live="polite">
         Story {active + 1} of {stories.length}
