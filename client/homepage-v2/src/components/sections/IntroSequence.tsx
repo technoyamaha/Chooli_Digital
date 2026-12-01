@@ -1,7 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { COPY, INTRO, LINKS, TEXT, TIMELINE } from '@/lib/animation/config';
@@ -12,6 +12,7 @@ import { applyReveal, visibility } from '@/lib/animation/reveal';
 import { useDeviceProfile } from '@/lib/hooks/useDeviceProfile';
 import { introTimeline, mapScroll, useIsDesktop } from '@/lib/animation/introScroll';
 import { ScrollHint } from '@/components/ui/ScrollHint';
+import { IntroLoader } from '@/components/ui/IntroLoader';
 import { GusIntro } from './GusIntro';
 import { AboutChooli } from './AboutChooli';
 
@@ -36,6 +37,11 @@ export function IntroSequence() {
   const desktop = useIsDesktop();
   const timeline = introTimeline(desktop);
   const [sceneReady, setSceneReady] = useState(false);
+  // loader (Gus's footprints) until the 3D scene is ready; the opening plays after it leaves
+  const [loaded, setLoaded] = useState(0);
+  const [revealed, setRevealed] = useState(false);
+  const [loaderDone, setLoaderDone] = useState(false);
+  const onLoadProgress = useCallback((share: number) => setLoaded((v) => Math.max(v, share)), []);
   const [active, setActive] = useState(true);
   const [copyIn, setCopyIn] = useState(false);
 
@@ -65,11 +71,12 @@ export function IntroSequence() {
     [],
   );
 
-  // opening sequence: starts when the scene is first shown (skipped without motion / WebGL)
+  // opening sequence: starts once the scene is shown and the loader has gone (skipped without
+  // motion / WebGL)
   useEffect(() => {
     if (still) introClock.skip();
-    else if (sceneReady) introClock.start();
-  }, [sceneReady, still]);
+    else if (sceneReady && revealed) introClock.start();
+  }, [sceneReady, revealed, still]);
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout> | undefined;
     const schedule = () => {
@@ -161,6 +168,14 @@ export function IntroSequence() {
       className="relative"
       style={{ height: still ? '100svh' : `${timeline.scrollLengthVh}vh` }}
     >
+      {!loaderDone && (
+        <IntroLoader
+          real={loaded}
+          ready={sceneReady || (device.ready && !device.webgl)}
+          onReveal={() => setRevealed(true)}
+          onDone={() => setLoaderDone(true)}
+        />
+      )}
       <div className="intro-backdrop sticky top-0 h-[100svh] w-full overflow-clip">
         {/* 3D scene */}
         {device.ready && device.webgl && (
@@ -174,6 +189,7 @@ export function IntroSequence() {
               fixedProgress={still ? STILL_PROGRESS : undefined}
               active={active}
               onReady={() => setSceneReady(true)}
+              onProgress={onLoadProgress}
             />
           </div>
         )}

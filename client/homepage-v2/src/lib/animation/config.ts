@@ -346,13 +346,13 @@ export const BRAND_WORD = {
 
 /** One-time opening sequence, in seconds from the moment the scene is first shown. */
 export const INTRO = {
-  /** the mountain alone, then CHOOLI rises from behind it */
-  wordAt: 1.0,
-  wordDuration: 2.6,
-  /** the floating header slides in */
-  headerAt: 3.0,
-  /** the hero copy and scroll hint appear */
-  copyAt: 3.6,
+  /** the mountain alone, then CHOOLI rises from behind it (quick after the loader: was 1.0 / 2.6) */
+  wordAt: 0.3,
+  wordDuration: 1.8,
+  /** the floating header slides in (was 3.0) */
+  headerAt: 1.8,
+  /** the hero copy and scroll hint appear (was 3.6) */
+  copyAt: 2.2,
 };
 
 export const CAMERA = {
@@ -371,7 +371,7 @@ export const CAMERA = {
     from: [0, 9, -40] as [number, number, number],
     /** while close, the camera aims this much further up/out (toward the summit) */
     lookFrom: [0, 26, -95] as [number, number, number],
-    duration: 4.5,
+    duration: 3.0, // seconds (was 4.5)
     scroll: 0.07,
   },
 };

@@ -1,7 +1,8 @@
 'use client';
 
-import { Suspense } from 'react';
+import { Suspense, useEffect } from 'react';
 import { Canvas } from '@react-three/fiber';
+import { useProgress } from '@react-three/drei';
 import { SHOTS } from '@/lib/animation/config';
 import { IntroScene } from './IntroScene';
 
@@ -12,10 +13,21 @@ export interface ExperienceProps {
   /** stop rendering while the intro is off-screen */
   active?: boolean;
   onReady?: () => void;
+  /** 0..1 share of the 3D files (models, textures) downloaded so far, for the loader */
+  onProgress?: (share: number) => void;
+}
+
+/** Passes the loading manager's progress (files done / files requested) up to the page. */
+function LoadProgress({ onProgress }: { onProgress?: (share: number) => void }) {
+  const { loaded, total } = useProgress();
+  useEffect(() => {
+    if (total > 0) onProgress?.(loaded / total);
+  }, [loaded, total, onProgress]);
+  return null;
 }
 
 /** The WebGL canvas. Loaded with next/dynamic (ssr: false) by the intro section. */
-export default function Experience({ lite = false, reducedMotion = false, fixedProgress, active = true, onReady }: ExperienceProps) {
+export default function Experience({ lite = false, reducedMotion = false, fixedProgress, active = true, onReady, onProgress }: ExperienceProps) {
   const still = fixedProgress !== undefined;
   return (
     <Canvas
@@ -30,6 +42,7 @@ export default function Experience({ lite = false, reducedMotion = false, fixedP
       aria-hidden
     >
       <color attach="background" args={['#041A35']} />
+      <LoadProgress onProgress={onProgress} />
       <Suspense fallback={null}>
         <IntroScene lite={lite} reducedMotion={reducedMotion} fixedProgress={fixedProgress} onReady={onReady} />
       </Suspense>
