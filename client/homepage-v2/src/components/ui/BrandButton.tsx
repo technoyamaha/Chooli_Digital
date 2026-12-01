@@ -1,11 +1,12 @@
 import type { ReactNode } from 'react';
 
-type Icon = 'right' | 'up-right' | 'down';
+type Icon = 'right' | 'up-right' | 'down' | 'phone';
 
 const PATHS: Record<Icon, string> = {
   right: 'M5 12h14M13 6l6 6-6 6',
   'up-right': 'M7 17 17 7M8 7h9v9',
   down: 'M12 5v14M6 13l6 6 6-6',
+  phone: 'M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2',
 };
 
 function Arrow({ icon }: { icon: Icon }) {
@@ -24,6 +25,8 @@ interface Common {
   tone?: 'orange' | 'light';
   className?: string;
   tabIndex?: number;
+  /** accessible name when the visible label is not enough (e.g. a phone number) */
+  ariaLabel?: string;
 }
 type AsLink = Common & { href: string; onClick?: () => void; type?: never };
 type AsButton = Common & { href?: undefined; onClick?: () => void; type?: 'button' | 'submit'; disabled?: boolean };
@@ -36,7 +39,7 @@ type AsButton = Common & { href?: undefined; onClick?: () => void; type?: 'butto
  * Styles: `.cb-btn` in globals.css.
  */
 export function BrandButton(props: AsLink | AsButton) {
-  const { children, icon = 'right', size = 'md', tone = 'orange', className = '', tabIndex } = props;
+  const { children, icon = 'right', size = 'md', tone = 'orange', className = '', tabIndex, ariaLabel } = props;
   const inner = (
     <>
       <span aria-hidden className="cb-btn__fill" />
@@ -52,13 +55,13 @@ export function BrandButton(props: AsLink | AsButton) {
   const cls = `cb-btn ${size === 'sm' ? 'cb-btn--sm' : ''} ${tone === 'light' ? 'cb-btn--light' : ''} ${className}`;
   if (props.href !== undefined) {
     return (
-      <a href={props.href} onClick={props.onClick} className={cls} tabIndex={tabIndex}>
+      <a href={props.href} onClick={props.onClick} className={cls} tabIndex={tabIndex} aria-label={ariaLabel}>
         {inner}
       </a>
     );
   }
   return (
-    <button type={props.type ?? 'button'} disabled={props.disabled} onClick={props.onClick} className={cls} tabIndex={tabIndex}>
+    <button type={props.type ?? 'button'} disabled={props.disabled} onClick={props.onClick} className={cls} tabIndex={tabIndex} aria-label={ariaLabel}>
       {inner}
     </button>
   );

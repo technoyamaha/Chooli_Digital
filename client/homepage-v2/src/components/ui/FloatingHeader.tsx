@@ -341,6 +341,11 @@ export function FloatingHeader() {
         <div className="header-cta pointer-events-auto flex items-center gap-3">
         {/* morning / night switch: hidden for now (THEME_SWITCH in config.ts) */}
         {THEME_SWITCH && <ThemeToggle />}
+        {/* click-to-call, beside the CTA (desktop; phones have "Call now" in the menu): the same
+            brand pill as the CTA in its light tone - paper pill, orange dot with a phone icon */}
+        <BrandButton href={LINKS.phone} size="sm" tone="light" icon="phone" ariaLabel="Call Chooli at 812-987-7007" className="!hidden md:!inline-flex">
+          812-987-7007
+        </BrandButton>
         {/* the one primary CTA (brand board: "Talk About Your Business"; navy on orange) */}
         <BrandButton href={LINKS.contact} size="sm">
           Talk About Your Business
