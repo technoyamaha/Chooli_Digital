@@ -23,6 +23,8 @@ const LABELS = [
   { label: 'Link Building', href: `${S}/seo/link-building`, x: 11, lift: 2.1, r: -12 },
   { label: 'Meta Ads', href: `${S}/ppc-management/meta-ads`, x: 73, lift: 2.1, r: -9 },
   { label: 'Web Development', href: `${S}/web-development`, x: 45, lift: 2.15, r: 8 },
+  // no /white-label page on the live site yet, so it jumps to the White Label section on this page
+  { label: 'White Label', href: '#white-label-heading', x: 85.5, lift: 2.1, r: 6 },
 ];
 /** top of the CHOOLI DIGITAL letters, as a share of the wordmark's height (SVG units / 508) */
 const LETTER_TOP = 52 / 508;
@@ -240,4 +242,4 @@ export function MountainWordmark() {
       </div>
     </section>
   );
-}
+}

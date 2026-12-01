@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { LINKS } from '@/lib/animation/config';
+import { BrandButton } from '@/components/ui/BrandButton';
 
 /**
  * "What we actually do" - the four core services, the first section after the 3D intro.
@@ -10,6 +11,8 @@ import { LINKS } from '@/lib/animation/config';
  * The cards sit on a gentle 3D curve (outer cards angled more); hovering a card turns it to
  * face the visitor and lifts it. Copy from the approved design; colours from the brand board.
  */
+// "Know more" links: the live service pages (checked 1 Dec). There is no e-commerce page on the
+// live site yet (/ecommerce shows the site's placeholder), so that card goes to Contact for now.
 const SERVICES = [
   {
     title: 'SEO & Local Search',
@@ -29,7 +32,7 @@ const SERVICES = [
   {
     title: 'Paid Advertising',
     body: 'Reach the right audience with Google, Meta and e-commerce ads that drive measurable results.',
-    href: LINKS.site,
+    href: `${LINKS.site}/ppc-management`,
     tone: 'bg-brand-navy',
     angle: 11,
     icon: (
@@ -43,7 +46,7 @@ const SERVICES = [
   {
     title: 'Web Development',
     body: 'Build a website that looks great, works smoothly, and converts.',
-    href: LINKS.site,
+    href: `${LINKS.site}/web-development`,
     tone: 'bg-brand-ridge',
     angle: -11,
     icon: (
@@ -61,7 +64,7 @@ const SERVICES = [
   {
     title: 'E-Commerce Management',
     body: 'Manage your Shopify, eBay, Walmart and Amazon stores and product listings.',
-    href: LINKS.site,
+    href: LINKS.contact,
     tone: 'bg-brand-sky',
     angle: -19,
     icon: (
@@ -174,6 +177,12 @@ export function NextSection() {
             </li>
           ))}
         </ul>
+
+        {/* the section's one main call to action, the same brand button as across the page;
+            it rises in after the cards */}
+        <div className="svc-rise mt-12 flex justify-center lg:mt-14" style={{ transitionDelay: '700ms' }}>
+          <BrandButton href={LINKS.contact}>Talk About Your Business</BrandButton>
+        </div>
         </div>
       </div>
     </section>
