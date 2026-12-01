@@ -265,7 +265,7 @@
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: url('/homepage-new/images/how-we-work-bg.png') center 62% / cover no-repeat;
+    background: url('/homepage-v2/images/how-we-work-bg.png') center 62% / cover no-repeat;
     opacity: 0.1;
     mix-blend-mode: screen;
   }

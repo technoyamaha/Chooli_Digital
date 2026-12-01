@@ -248,7 +248,7 @@ export function FloatingHeader() {
           }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/homepage-new/brand/chooli-logo.svg" alt="" width={52} height={44} className="h-[38px] w-[52px] shrink-0 object-contain" />
+          <img src="/homepage-v2/brand/chooli-logo.svg" alt="" width={52} height={44} className="h-[38px] w-[52px] shrink-0 object-contain" />
         </a>
         {/* compact menu button (left) */}
         <button
@@ -291,7 +291,7 @@ export function FloatingHeader() {
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 hidden bg-cover bg-[center_60%] bg-no-repeat opacity-[0.13] mix-blend-screen grayscale md:block"
-          style={{ backgroundImage: "url('/homepage-new/images/how-we-work-bg.png')" }}
+          style={{ backgroundImage: "url('/homepage-v2/images/how-we-work-bg.png')" }}
         />
         <div
           aria-hidden
@@ -390,7 +390,7 @@ export function FloatingHeader() {
 
                 {/* the logo, centred and large */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/homepage-new/brand/chooli-logo.svg" alt="Chooli Digital Marketing" width={168} height={166} className="relative mx-auto h-auto w-[min(11.5rem,15vw)] drop-shadow-[0_16px_36px_rgba(4,26,53,0.55)]" />
+                <img src="/homepage-v2/brand/chooli-logo.svg" alt="Chooli Digital Marketing" width={168} height={166} className="relative mx-auto h-auto w-[min(11.5rem,15vw)] drop-shadow-[0_16px_36px_rgba(4,26,53,0.55)]" />
 
                 <ul className="relative mx-auto mt-6 w-fit space-y-3 border-t border-white/10 pt-6 font-sans text-[1rem] font-medium text-paper md:space-y-4 md:text-[1.08rem]">
                   <li>

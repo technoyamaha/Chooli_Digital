@@ -52,7 +52,7 @@ export function Footer() {
             <a href={LINKS.site} className={styles.logoLink}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/homepage-new/brand/chooli-logo.svg"
+                src="/homepage-v2/brand/chooli-logo.svg"
                 alt="Chooli Digital Marketing"
                 width="168"
                 height="166"
@@ -140,4 +140,4 @@ export function Footer() {
       <FooterFinale />
     </footer>
   );
-}
+}

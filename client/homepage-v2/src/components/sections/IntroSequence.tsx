@@ -234,7 +234,7 @@ export function IntroSequence() {
         <div className="absolute bottom-6 left-[3vw] hidden md:block">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/homepage-new/brand/chooli-logo.svg"
+            src="/homepage-v2/brand/chooli-logo.svg"
             alt="Chooli Digital Marketing"
             width={168}
             height={166}

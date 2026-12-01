@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
+import { LINKS } from '@/lib/animation/config';
+import { BrandButton } from '@/components/ui/BrandButton';
 
 /**
  * "How we work together" - the four-step process as a vertical timeline.
@@ -124,7 +126,7 @@ export function HowWeWork() {
 
   return (
     <section aria-labelledby="process-heading" className="relative z-10 bg-white pb-32 pt-28 text-brand-ink" style={{
-  backgroundImage: "url('/homepage-new/images/how-we-work-bg.png')",
+  backgroundImage: "url('/homepage-v2/images/how-we-work-bg.png')",
   backgroundSize: 'cover',
   backgroundPosition: 'center',
   backgroundRepeat: 'no-repeat',
@@ -234,6 +236,11 @@ export function HowWeWork() {
           );
         })}
       </ol>
+
+      {/* same CTA as the header (navy on orange), centred under the last step */}
+      <div className="mt-14 flex justify-center px-6">
+        <BrandButton href={LINKS.contact}>Talk About Your Business</BrandButton>
+      </div>
     </section>
   );
 }
