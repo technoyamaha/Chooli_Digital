@@ -72,6 +72,48 @@
     flex-shrink: 0;
   }
 
+  /* social icons, right side of the bottom bar */
+  .follow {
+    display: flex;
+    align-items: center;
+    gap: 0.9vw;
+  }
+
+  .follow .contactLabel {
+    margin: 0;
+  }
+
+  .social {
+    display: flex;
+    gap: 0.55vw;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .socialLink {
+    display: grid;
+    place-items: center;
+    width: 2.3vw;
+    height: 2.3vw;
+    border-radius: 999px;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+    transition: background-color 200ms ease, color 200ms ease, transform 200ms ease;
+  }
+
+  .socialLink svg {
+    width: 1.05vw;
+    height: 1.05vw;
+  }
+
+  .socialLink:hover {
+    background: #f5862a;
+    color: #17376a;
+    transform: translateY(-2px);
+  }
+
   .logo {
     display: block;
     width: 6.4vw;
@@ -145,8 +187,8 @@
   /* ---------------------------------------------------------------- link columns */
   .columns {
     display: grid;
-    grid-template-columns: 1fr 1.15fr 1fr 0.8fr;
-    gap: 1.5vw;
+    grid-template-columns: 0.85fr 0.95fr 1.2fr 0.7fr 1.25fr;
+    gap: 1.8vw;
     margin-top: 2.6vw;
   }
 
@@ -208,6 +250,109 @@
     width: 1em;
     margin-right: 0.35em;
     opacity: 1;
+  }
+
+  /* business hours */
+  .hours {
+    display: grid;
+    gap: 0.35vw;
+    margin: 0.95vw 0 0;
+    font-size: 0.86vw;
+    line-height: 1.5;
+  }
+
+  .hoursRow {
+    display: flex;
+    justify-content: space-between;
+    gap: 1vw;
+    padding-bottom: 0.35vw;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.12);
+  }
+
+  .hoursRow dt {
+    color: rgba(247, 249, 252, 0.74);
+  }
+
+  .hoursRow dd {
+    margin: 0;
+    color: #fff;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .hoursRow dd.closed {
+    color: #f5862a;
+  }
+
+  /* Google Business Profile card */
+  .gbp {
+    display: flex;
+    align-items: center;
+    gap: 0.7vw;
+    margin-top: 1.1vw;
+    padding: 0.65vw 0.9vw 0.65vw 0.65vw;
+    border-radius: 0.9vw;
+    color: #fff;
+    text-decoration: none;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03));
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.16),
+      inset 0 0 0 1px rgba(96, 160, 204, 0.28);
+    transition: background-color 200ms ease, transform 200ms ease;
+  }
+
+  .gbp:hover {
+    background-color: rgba(255, 255, 255, 0.06);
+    transform: translateY(-2px);
+  }
+
+  .gbpIcon {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 2.3vw;
+    height: 2.3vw;
+    border-radius: 999px;
+    background: #fff;
+  }
+
+  .gbpIcon svg {
+    width: 1.2vw;
+    height: 1.2vw;
+  }
+
+  .gbpTitle {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 0.82vw;
+    font-weight: 700;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+
+  .gbpSub {
+    display: flex;
+    align-items: center;
+    gap: 0.4vw;
+    color: rgba(247, 249, 252, 0.7);
+    font-size: 0.72vw;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+
+  .gbpStars {
+    color: #f5a623;
+    letter-spacing: 0.05em;
+  }
+
+  .gbpArrow {
+    margin-left: auto;
+    color: #f5862a;
+    transition: transform 200ms ease;
+  }
+
+  .gbp:hover .gbpArrow {
+    transform: translateX(3px);
   }
 
   .footer a:focus-visible {
@@ -276,6 +421,9 @@
   .contact,
   .links a,
   .linkArrow,
+  .socialLink,
+  .gbp,
+  .gbpArrow,
   .toTopIcon {
     transition: none;
   }

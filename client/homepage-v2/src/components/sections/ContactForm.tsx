@@ -88,29 +88,6 @@ export function ContactForm() {
           <p className="mt-4 max-w-[26rem] font-sans text-[1rem] leading-relaxed text-paper/80">
             Tell us a little about your business and what you need. No pressure, no jargon, just a real conversation.
           </p>
-          <ul className="mt-7 space-y-3 font-sans text-[0.98rem] font-medium lg:text-[0.9rem] xl:text-[0.98rem]">
-            <li>
-              <a href={LINKS.phone} className="inline-flex items-center gap-3 transition-colors hover:text-brand-orange">
-                <span aria-hidden className="grid h-9 w-9 place-items-center rounded-full bg-brand-orange/15 text-brand-orange ring-1 ring-inset ring-brand-orange/30">
-                  <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />
-                  </svg>
-                </span>
-                812-987-7007
-              </a>
-            </li>
-            <li>
-              <a href={LINKS.email} className="inline-flex items-center gap-3 transition-colors hover:text-brand-orange">
-                <span aria-hidden className="grid h-9 w-9 place-items-center rounded-full bg-brand-orange/15 text-brand-orange ring-1 ring-inset ring-brand-orange/30">
-                  <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <rect x="3" y="5" width="18" height="14" rx="2" />
-                    <path d="m3 7 9 6 9-6" />
-                  </svg>
-                </span>
-                support@choolidigitalmarketing.com
-              </a>
-            </li>
-          </ul>
         </div>
 
         {/* right: the form (five fields) */}
