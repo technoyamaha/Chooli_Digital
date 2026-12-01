@@ -21,7 +21,7 @@ export function SummitCTA() {
         </p>
 
         <BrandButton href={LINKS.contact} icon="up-right" className={styles.ctaSlot}>
-          Start the Conversation
+          Talk About Your Business
         </BrandButton>
       </div>
     </section>
