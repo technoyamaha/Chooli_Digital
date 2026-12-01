@@ -24,12 +24,6 @@ export function WhiteLabel() {
 
         {/* the white label idea: the tag flips from our name to yours */}
         <div aria-hidden className={styles.tagWrap}>
-          {/* a pin with a cord running down into the tag's hole */}
-          <svg className={styles.string} viewBox="0 0 148 100" fill="none">
-            <path d="M34.5 8C30 24 39 44 34.5 63" stroke="#f5862a" strokeWidth="2" strokeLinecap="round" />
-            <circle cx="34.5" cy="6.5" r="5" fill="#17376a" />
-            <circle cx="33" cy="5" r="1.5" fill="rgba(255,255,255,0.6)" />
-          </svg>
           <span className={styles.tag}>
             <span className={styles.hole} />
             <span className={styles.flip}>
