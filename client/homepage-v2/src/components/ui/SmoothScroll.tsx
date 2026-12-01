@@ -10,8 +10,8 @@ import { SMOOTH_SCROLL } from '@/lib/animation/config';
 let current: Lenis | null = null;
 
 /** smooth-scroll the page to `top` (px) through Lenis, so it does not fight the native scroll */
-export function scrollPageTo(top: number) {
-  if (current) current.scrollTo(top, { duration: 1.6, easing: (t) => 1 - Math.pow(1 - t, 3) });
+export function scrollPageTo(top: number, duration = 1.6) {
+  if (current) current.scrollTo(top, { duration, easing: (t) => 1 - Math.pow(1 - t, 3) });
   else window.scrollTo({ top, behavior: 'smooth' });
 }
 

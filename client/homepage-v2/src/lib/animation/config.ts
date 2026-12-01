@@ -255,7 +255,28 @@ export const TIMELINE = {
    * smooths the scroll itself, so adding a second delay here would only feel rubbery.
    */
   scrub: true as number | boolean,
+  /**
+   * Desktop (>= 1024 px): a shorter intro, about one scroll per screen, so the hero reaches
+   * Services in about three scrolls:
+   *   hero -> "It's me, Gus."   ~0.63 viewport heights (walk + Gus copy in)
+   *   Gus  -> "Meet Chooli"     ~1.17 viewport heights (short hold, Gus copy out, camera turn)
+   *   Chooli -> Services        ~1 viewport height  (Services slides over the scene)
+   * Phones and tablets keep scrollLengthVh / scrollMap above.
+   */
+  desktop: {
+    scrollLengthVh: 380,
+    scrollMap: [
+      [0, 0],
+      [0.35, 0.58],
+      [1, 1],
+    ] as [number, number][],
+  },
+  /** "Keep exploring" on the Gus card: glide straight to the settled "Meet Chooli" screen */
+  keepExploring: { target: 0.97, duration: 0.9 },
 };
+
+/** the desktop breakpoint the intro uses for its shorter scroll (matches Tailwind's `lg`) */
+export const DESKTOP_QUERY = '(min-width: 1024px)';
 
 /**
  * Camera compositions. Coordinates are in the route's local frame:
@@ -504,6 +525,7 @@ export const COPY = {
       body: [
         'Most people spend their lives searching for Bigfoot. You found me on your first scroll. Impressive!',
         'I\u2019m Gus, your guide through the Chooli adventure. Stick around\u2014there\u2019s a lot more to discover.',
+        'Finding a marketing team that actually delivers should be that easy, too.',
       ],
       tagline: 'The adventure is just getting started.',
       cta: 'Keep exploring',
