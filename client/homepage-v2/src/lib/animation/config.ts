@@ -30,8 +30,8 @@ export const LINKS = {
 
 export const MOUNTAIN = {
   /** built from assets/mountain-new-latest.glb by scripts/convert_mountain_glb.py */
-  url: '/homepage-new/models/mountain.glb',
-  urlLite: '/homepage-new/models/mountain-lite.glb',
+  url: '/homepage-v2/models/mountain.glb',
+  urlLite: '/homepage-v2/models/mountain-lite.glb',
   /**
    * The source is 2.9 x 2.6 m. Its southern border is cut 0.37 m above its low northern
    * foot, and the summit rises 0.235 m above that cut. The ground plane is placed at the
@@ -98,7 +98,7 @@ export const CHARACTER = {
    * PBR material and the CrossArms loop, unchanged), Meshy's own walk from Walking-new.glb, and
    * an Idle retargeted from the Mixamo Waving.fbx, built by scripts/gus-new/convert.mjs.
    */
-  url: '/homepage-new/models/gus-new.glb',
+  url: '/homepage-v2/models/gus-new.glb',
   clips: { idle: 'Idle', walk: 'Walk', gesture: 'CrossArms', wave: 'Wave' },
   /**
    * When Gus reaches the "It's me, Gus." screen he folds his arms and keeps them crossed
