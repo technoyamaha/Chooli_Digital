@@ -527,7 +527,7 @@ export const COPY = {
     eyebrow: 'Chooli Digital Marketing',
     /** headline, two lines: the second (orange) is the payoff */
     line: 'Digital Marketing Agencies Are Everywhere.',
-    lineRest: 'Legends are Harder to Find.',
+    lineRest: 'Legends Are Harder To Find.',
     /** short positioning paragraph, bottom-right of the opening screen */
     aside: 'Chooli is a results-driven digital marketing agency specializing in SEO, paid ads, web development, and e-commerce growth.',
   },
