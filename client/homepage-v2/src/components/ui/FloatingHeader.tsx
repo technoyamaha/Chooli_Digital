@@ -335,7 +335,7 @@ export function FloatingHeader({ standalone = false }: { standalone?: boolean } 
           aria-expanded={open}
           aria-controls="site-menu"
           onClick={() => setOpen((o) => !o)}
-          className={`header-menu hdr-menu group pointer-events-auto flex h-[42px] items-center gap-2.5 rounded-[10px] pl-3.5 pr-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 md:h-[44px] ${open ? 'is-open' : ''}`}
+          className={`header-menu hdr-menu group pointer-events-auto cursor-pointer flex h-[42px] items-center gap-2.5 rounded-[10px] pl-3.5 pr-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 md:h-[44px] ${open ? 'is-open' : ''}`}
         >
           <span aria-hidden className="menu-icon">
             <span className="menu-icon-top" />
