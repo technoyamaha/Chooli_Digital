@@ -3,7 +3,9 @@
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { useFrame, useThree } from '@react-three/fiber';
-import { CAMERA, CHARACTER, CINEMATIC, ENVIRONMENT, ROUTE, TIMELINE } from '@/lib/animation/config';
+import { CAMERA, CHARACTER, CINEMATIC, ENVIRONMENT, MOUNTAIN, ROUTE, TIMELINE } from '@/lib/animation/config';
+
+const MOUNTAIN_GROUND = MOUNTAIN.groundY;
 import { clamp, smoothstep } from '@/lib/animation/math';
 import { progress } from '@/lib/animation/progress';
 import { HEADING, ROUTE_END, ROUTE_LENGTH, characterState, routePoint, shotState } from '@/lib/animation/timeline';
@@ -31,6 +33,38 @@ interface IntroSceneProps {
    * so the loader only has to wait for the mountain; he is hidden in the opening shot anyway.
    */
   withCharacter?: boolean;
+  /** the CHOOLI word behind the peak (the service-page banner leaves it out) */
+  brandWord?: boolean;
+  /** mouse parallax even on a fixed moment (service-page banner) */
+  parallax?: boolean;
+  /**
+   * service-page banner: a point of the scene to follow on screen ('summit', or [x, z] on the
+   * terrain); `on` gets its position on the canvas (px from the top left) whenever it moves,
+   * so a figure drawn over the canvas can stand there
+   */
+  track?: { at: 'summit' | [number, number]; on: (x: number, y: number) => void };
+  /**
+   * service-page banner: Gus stands still on the ground at `screen` (share of the canvas
+   * width / height, his feet), facing the camera, arms folded (the gesture loop), at `scale`
+   * and with `haze` (see Character); visible from the first frame, never moved by scroll
+   */
+  stand?: { screen: [number, number]; scale: number; haze: number };
+}
+
+/** finds the highest point of the terrain around the summit (coarse grid, then a fine one) */
+function findSummit(terrain: Terrain) {
+  let best = { x: 0, y: -Infinity, z: -105 };
+  const scan = (x0: number, x1: number, z0: number, z1: number, step: number) => {
+    for (let x = x0; x <= x1; x += step)
+      for (let z = z0; z <= z1; z += step) {
+        const y = terrain.heightAt(x, z);
+        if (y > best.y) best = { x, y, z };
+      }
+  };
+  scan(-30, 30, -140, -70, 1.5);
+  const { x, z } = best;
+  scan(x - 2, x + 2, z - 2, z + 2, 0.2);
+  return new THREE.Vector3(best.x, best.y, best.z);
 }
 
 /** cloud bank curtains in world z (the route runs along +z from ROUTE.start) */
@@ -45,7 +79,25 @@ const SAMPLE_STEP = 0.1; // metres between ground samples along the route
  * scroll-progress value. Nothing in here keeps its own animation clock except the
  * optional idle breathing and the one-time opening pull-back of the camera.
  */
-export function IntroScene({ lite = false, reducedMotion = false, fixedProgress, onReady, withCharacter = true }: IntroSceneProps) {
+export function IntroScene({
+  lite = false,
+  reducedMotion = false,
+  fixedProgress,
+  onReady,
+  withCharacter = true,
+  brandWord = true,
+  parallax = false,
+  track,
+  stand,
+}: IntroSceneProps) {
+  const standAt = useRef<{ key: string; pos: THREE.Vector3 } | null>(null);
+  const standRay = useMemo(() => new THREE.Raycaster(), []);
+  const summit = useRef<{ world: THREE.Vector3 | null; screen: THREE.Vector3; x: number; y: number }>({
+    world: null,
+    screen: new THREE.Vector3(),
+    x: NaN,
+    y: NaN,
+  });
   const character = useRef<CharacterHandle>(null);
   const sun = useRef<THREE.DirectionalLight>(null);
   const rim = useRef<THREE.DirectionalLight>(null);
@@ -61,7 +113,7 @@ export function IntroScene({ lite = false, reducedMotion = false, fixedProgress,
   const pointer = useRef({ x: 0, y: 0, sx: 0, sy: 0 });
   const gesture = useRef({ active: false, t: 0, w: 0 });
   useEffect(() => {
-    if (reducedMotion || fixedProgress !== undefined) return;
+    if (reducedMotion || (fixedProgress !== undefined && !parallax)) return;
     const move = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse') return;
       pointer.current.x = (e.clientX / window.innerWidth) * 2 - 1;
@@ -77,7 +129,7 @@ export function IntroScene({ lite = false, reducedMotion = false, fixedProgress,
       window.removeEventListener('pointermove', move);
       document.documentElement.removeEventListener('pointerleave', leave);
     };
-  }, [reducedMotion, fixedProgress]);
+  }, [reducedMotion, fixedProgress, parallax]);
 
   // ground heights along the route, lightly smoothed so the body does not jitter
   const ground = useMemo(() => {
@@ -184,7 +236,7 @@ export function IntroScene({ lite = false, reducedMotion = false, fixedProgress,
     const [cx, cz] = routePoint(cs.distance);
     v.char.set(cx, heightAtDistance(cs.distance), cz);
     const rig = character.current;
-    if (rig?.group) {
+    if (rig?.group && !stand) {
       rig.group.position.copy(v.char);
       rig.group.rotation.y = HEADING;
       rig.group.visible = true;
@@ -253,10 +305,61 @@ export function IntroScene({ lite = false, reducedMotion = false, fixedProgress,
       camera.updateProjectionMatrix();
     }
 
+    // standing Gus (service-page banner): his spot on the ground is found once per canvas size,
+    // from the camera's resting position, and then never changes
+    if (stand && rig?.group) {
+      const key = `${size.width}x${size.height}`;
+      if (!standAt.current || standAt.current.key !== key) {
+        camera.updateMatrixWorld();
+        camera.updateProjectionMatrix();
+        standRay.setFromCamera(new THREE.Vector2(stand.screen[0] * 2 - 1, 1 - stand.screen[1] * 2), camera);
+        const { origin, direction } = standRay.ray;
+        // march along the ray to the first ground it meets (the foothills rise before the plane would)
+        const pos = origin.clone();
+        let t = 2;
+        for (; t < 300; t += 0.5) {
+          pos.copy(origin).addScaledVector(direction, t);
+          if (pos.y <= terrain.heightAt(pos.x, pos.z)) break;
+        }
+        if (t >= 300) pos.copy(origin).addScaledVector(direction, 60);
+        pos.y = Math.max(MOUNTAIN_GROUND, terrain.heightAt(pos.x, pos.z));
+        standAt.current = { key, pos };
+      }
+      const g = rig.group;
+      g.position.copy(standAt.current.pos);
+      // facing the camera
+      g.rotation.y = Math.atan2(camera.position.x - g.position.x, camera.position.z - g.position.z);
+      g.scale.setScalar(stand.scale);
+      g.visible = true;
+      const dur = rig.gestureDuration;
+      rig.setPose(0, 0, 0, dur > 0 ? state.clock.elapsedTime % dur : 0, 1);
+      rig.setOpacity(1);
+    }
+
+    // the tracked point on screen, for a figure drawn over the canvas (service-page banner)
+    if (track) {
+      const s = summit.current;
+      if (!s.world) {
+        const at = track.at;
+        s.world = at === 'summit' ? findSummit(terrain) : new THREE.Vector3(at[0], terrain.heightAt(at[0], at[1]), at[1]);
+      }
+      camera.updateMatrixWorld();
+      camera.updateProjectionMatrix();
+      s.screen.copy(s.world).project(camera);
+      const x = ((s.screen.x + 1) / 2) * size.width;
+      const y = ((1 - s.screen.y) / 2) * size.height;
+      if (!(Math.abs(x - s.x) <= 0.25 && Math.abs(y - s.y) <= 0.25)) {
+        s.x = x;
+        s.y = y;
+        track.on(x, y);
+      }
+    }
+
     // key light + its shadow frustum follow the character --------------------
     if (sun.current) {
-      sun.current.position.copy(v.char).addScaledVector(v.sunDir, 60);
-      sun.current.target.position.copy(v.char);
+      const focus = stand && standAt.current ? standAt.current.pos : v.char;
+      sun.current.position.copy(focus).addScaledVector(v.sunDir, 60);
+      sun.current.target.position.copy(focus);
       sun.current.target.updateMatrixWorld();
     }
 
@@ -270,7 +373,7 @@ export function IntroScene({ lite = false, reducedMotion = false, fixedProgress,
   return (
     <>
       <Sky animate={!reducedMotion} />
-      <BrandWord fixedProgress={fixedProgress} />
+      {brandWord && <BrandWord fixedProgress={fixedProgress} />}
       <Fog />
       <hemisphereLight ref={hemi} args={[live.hemiSky.getHex(), live.hemiGround.getHex(), live.hemiIntensity]} />
       <directionalLight
@@ -317,7 +420,7 @@ export function IntroScene({ lite = false, reducedMotion = false, fixedProgress,
         // his own Suspense: the rest of the scene keeps rendering while his model is parsed
         <Suspense fallback={null}>
           <group visible={!!terrain}>
-            <Character ref={character} castShadow={!lite} />
+            <Character ref={character} castShadow={!lite} haze={stand?.haze ?? 0} />
           </group>
         </Suspense>
       )}

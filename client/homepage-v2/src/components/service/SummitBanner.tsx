@@ -1,0 +1,197 @@
+'use client';
+
+import dynamic from 'next/dynamic';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+
+const Experience = dynamic(() => import('@/components/3d/Experience'), { ssr: false });
+
+/**
+ * Service-page banner ("Cloud Bank"): the homepage-v2 hero's world, seen a little differently.
+ *
+ * - The same live 3D scene (mountain, drifting sky clouds, mist), without the CHOOLI word,
+ *   held on its opening wide shot with the camera window moved so the peak sits right of
+ *   centre. It fades in once (no loader, no opening move) and never follows scroll; only the
+ *   homepage's slight mouse tilt stays.
+ * - Gus stands far back in the middle of the banner, where the range meets the clouds, arms
+ *   folded, from the first frame. He is part of the 3D scene (as on the homepage): on the snowy
+ *   plain with his shadow, tinted by the haze like the mountains, clouds rolling across him.
+ *   He never moves.
+ * - The lower part of the banner disappears into a slowly drifting white cloud bank, and the
+ *   copy sits on it in navy and orange (the reverse of the homepage's white-on-dark).
+ *
+ * The shot is composed at the pixel scale of a 1440 x 900 homepage hero at any width: wider
+ * screens show more on each side rather than a bigger mountain.
+ */
+/**
+ * the shot: composed as on a 1200 x 750 screen (a wider, more distant shot than the homepage's
+ * 1440 x 900 frame shows), the window lowered `lift` px for sky above the peak and moved so the
+ * peak sits right of centre
+ */
+const FRAME = { width: 1200, height: 750, lift: 70, shift: 0.13 };
+/**
+ * Gus in the scene: his feet at this point of the banner (share of width / height: the middle,
+ * where the range meets the cloud bank), scaled up so he reads at that distance (about 75 px),
+ * with a medium distance haze
+ */
+const GUS_STAND = { screen: [0.5, 0.62] as [number, number], scale: 2.7, haze: 0.38 };
+
+/* ------------------------------------------------------------------ cloud bank */
+
+interface Puff {
+  id: string;
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+  freq: [number, number];
+  seed: number;
+  fill: number;
+  opacity: number;
+  drift: number;
+  duration: number;
+  delay?: number;
+}
+
+/** the billowing top edge of the bank (positions in % of the bank layer) */
+const PUFFS: Puff[] = [
+  { id: 'cb-a', left: -12, top: 0, width: 62, height: 46, freq: [0.0036, 0.0058], seed: 3, fill: 1.0, opacity: 0.95, drift: 4, duration: 64 },
+  { id: 'cb-b', left: 36, top: -6, width: 58, height: 46, freq: [0.004, 0.0062], seed: 19, fill: 0.95, opacity: 0.9, drift: -5, duration: 52, delay: -18 },
+  { id: 'cb-c', left: 70, top: 2, width: 50, height: 42, freq: [0.0042, 0.0064], seed: 27, fill: 1.0, opacity: 0.95, drift: 4, duration: 58, delay: -30 },
+  { id: 'cb-d', left: 12, top: 10, width: 70, height: 44, freq: [0.0034, 0.0055], seed: 41, fill: 1.15, opacity: 1, drift: -3, duration: 70, delay: -9 },
+];
+/**
+ * clouds rolling across Gus, in front of him: each travels the full width of the banner and
+ * starts again, at its own speed (`duration`, s) and thickness, so he drifts in and out of
+ * view; the thick one, every ~40 s, almost hides him for a moment. Positions in % of the banner.
+ */
+const PASSING: Puff[] = [
+  { id: 'pass-a', left: 0, top: 49, width: 26, height: 13, freq: [0.0055, 0.011], seed: 61, fill: 0.85, opacity: 0.55, drift: 0, duration: 19, delay: -6 },
+  { id: 'pass-b', left: 0, top: 51, width: 30, height: 12, freq: [0.005, 0.01], seed: 67, fill: 0.9, opacity: 0.72, drift: 0, duration: 27, delay: -20 },
+  { id: 'pass-c', left: 0, top: 47, width: 34, height: 17, freq: [0.0045, 0.009], seed: 73, fill: 1.05, opacity: 0.95, drift: 0, duration: 40, delay: -31 },
+];
+
+/** a cloud; `pass`: travels across the whole banner instead of drifting to and fro */
+function CloudPuff({ p, pass = false }: { p: Puff; pass?: boolean }) {
+  const W = 1600;
+  const H = Math.round((W * p.height) / (p.width * 2.4));
+  const gain = 3.2;
+  const cut = gain * 0.5 - p.fill + 0.15;
+  const style: CSSProperties & Record<'--drift', string> = {
+    left: `${p.left}%`,
+    top: `${p.top}%`,
+    width: `${p.width}%`,
+    height: `${p.height}%`,
+    opacity: p.opacity,
+    animationDuration: `${p.duration}s`,
+    animationDelay: `${p.delay ?? 0}s`,
+    '--drift': `${p.drift}%`,
+  };
+  return (
+    <div className={`${pass ? 'cloudbank-pass' : 'cloudbank-puff'} absolute`} style={style}>
+      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="h-full w-full">
+        <defs>
+          <radialGradient id={`${p.id}-m`} cx="50%" cy="60%" r="50%">
+            <stop offset="0%" stopColor="#fff" stopOpacity="1" />
+            <stop offset="60%" stopColor="#fff" stopOpacity="0.8" />
+            <stop offset="100%" stopColor="#fff" stopOpacity="0" />
+          </radialGradient>
+          <filter id={`${p.id}-f`} x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency={`${p.freq[0]} ${p.freq[1]}`} numOctaves={4} seed={p.seed} result="n" />
+            <feColorMatrix in="n" type="matrix" values={`0 0 0 0 0.97  0 0 0 0 0.98  0 0 0 0 1  ${gain} 0 0 0 ${-cut}`} result="c" />
+            <feComposite in="c" in2="SourceGraphic" operator="in" result="m" />
+            <feGaussianBlur in="m" stdDeviation="8" />
+          </filter>
+        </defs>
+        <rect width={W} height={H} fill={`url(#${p.id}-m)`} filter={`url(#${p.id}-f)`} />
+      </svg>
+    </div>
+  );
+}
+
+const CLOUD_CSS = `
+@keyframes cloudbank-drift { from { transform: translate3d(0,0,0); } to { transform: translate3d(var(--drift),0,0); } }
+.cloudbank-puff { will-change: transform; animation-name: cloudbank-drift; animation-timing-function: ease-in-out; animation-iteration-count: infinite; animation-direction: alternate; }
+@keyframes cloudbank-pass { from { transform: translate3d(-100%,0,0); } to { transform: translate3d(calc(100vw + 10%),0,0); } }
+.cloudbank-pass { will-change: transform; animation-name: cloudbank-pass; animation-timing-function: linear; animation-iteration-count: infinite; }
+@media (prefers-reduced-motion: reduce) { .cloudbank-puff, .cloudbank-pass { animation: none; } .cloudbank-pass { display: none; } }
+`;
+
+/* ------------------------------------------------------------------ banner */
+
+export function SummitBanner({ children }: { children: ReactNode }) {
+  const host = useRef<HTMLElement>(null);
+  const [active, setActive] = useState(true);
+  const [ready, setReady] = useState(false);
+  const [webgl, setWebgl] = useState(true);
+  const [reduced, setReduced] = useState(false);
+
+  useEffect(() => {
+    const el = host.current;
+    if (!el) return;
+    // stop rendering once the banner is off screen
+    const io = new IntersectionObserver(([e]) => setActive(e.isIntersecting));
+    io.observe(el);
+    setReduced(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    try {
+      const c = document.createElement('canvas');
+      setWebgl(!!(c.getContext('webgl2') || c.getContext('webgl')));
+    } catch {
+      setWebgl(false);
+    }
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <section ref={host} className="relative isolate h-[max(680px,90svh)] overflow-hidden bg-[#3d74c4]">
+      <style>{CLOUD_CSS}</style>
+
+      {/* the homepage hero scene (a still photograph if WebGL is unavailable) */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10 transition-opacity duration-700"
+        style={{ opacity: ready || !webgl ? 1 : 0 }}
+      >
+        {webgl ? (
+          <Experience
+            fixedProgress={0}
+            continuous={!reduced}
+            reducedMotion={reduced}
+            parallax={!reduced}
+            brandWord={false}
+            active={active || !ready}
+            withCharacter
+            stand={GUS_STAND}
+            frame={FRAME}
+            onReady={() => setReady(true)}
+          />
+        ) : (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src="/homepage-v2/images/loader-bg.webp" alt="" className="h-full w-full object-cover object-[64%_30%]" />
+        )}
+        {/* a light shade behind the floating header */}
+        <div className="absolute inset-x-0 top-0 h-40 bg-[linear-gradient(180deg,rgba(4,26,53,0.32),rgba(4,26,53,0))]" />
+      </div>
+
+      {/* the cloud bank: billowing top edge, then solid white the copy sits on */}
+      <div
+        aria-hidden
+        // thinner around Gus, so the snowy ground he stands on shows through
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-[56%] [mask-image:radial-gradient(ellipse_16%_20%_at_50%_26%,rgba(0,0,0,0.3)_0%,rgba(0,0,0,0.55)_55%,#000_100%)]"
+      >
+        {PUFFS.map((p) => (
+          <CloudPuff key={p.id} p={p} />
+        ))}
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0)_0%,rgba(250,251,253,0.55)_22%,rgba(255,255,255,0.92)_42%,#ffffff_62%)]" />
+      </div>
+
+      {/* clouds rolling across Gus, in front of him */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 z-[3]">
+        {PASSING.map((p) => (
+          <CloudPuff key={p.id} p={p} pass />
+        ))}
+      </div>
+
+      <div className="relative z-10 h-full">{children}</div>
+    </section>
+  );
+}

@@ -204,8 +204,13 @@ const NAV: NavItem[] = [
  * and a "Let's Talk" call to action on the right. Both slide in once the opening sequence reaches them; the menu
  * button opens a full-screen navigation panel.
  */
-export function FloatingHeader() {
-  const [shown, setShown] = useState(false);
+/**
+ * `standalone`: for inner pages (no 3D intro). The header and logo show at once, and the logo
+ * and the Home link go to the homepage instead of the #intro anchor.
+ */
+export function FloatingHeader({ standalone = false }: { standalone?: boolean } = {}) {
+  const home = standalone ? '/homepage-v2/' : '#intro';
+  const [shown, setShown] = useState(standalone);
   const [open, setOpen] = useState(false);
   /** main item whose submenu is shown on the right (hover / focus / click) */
   const [active, setActive] = useState<string | null>(null);
@@ -237,10 +242,12 @@ export function FloatingHeader() {
   }, [open]);
   useEffect(() => () => clearTimeout(switchTimer.current), []);
   const button = useRef<HTMLButtonElement>(null);
-  const [pastIntro, setPastIntro] = useState(false);
+  const [introOver, setPastIntro] = useState(false);
+  const pastIntro = standalone || introOver;
 
   // the intro animation is over once the first white section has slid up to the header
   useEffect(() => {
+    if (standalone) return;
     let frame = 0;
     const check = () => {
       frame = 0;
@@ -258,10 +265,11 @@ export function FloatingHeader() {
       window.removeEventListener('scroll', request);
       window.removeEventListener('resize', request);
     };
-  }, []);
+  }, [standalone]);
 
   // appear when the opening sequence gets here (or after a safety delay if the 3D scene never starts)
   useEffect(() => {
+    if (standalone) return;
     let timer: ReturnType<typeof setTimeout> | undefined;
     const schedule = () => {
       const e = introClock.elapsed();
@@ -276,7 +284,7 @@ export function FloatingHeader() {
       clearTimeout(timer);
       clearTimeout(fallback);
     };
-  }, []);
+  }, [standalone]);
 
   useEffect(() => {
     if (!open) return;
@@ -304,7 +312,7 @@ export function FloatingHeader() {
         {/* compact brand logo: joins the header once the 3D intro is over (the mountain word is
             the brand until then) */}
         <a
-          href="#intro"
+          href={home}
           aria-label="Chooli Digital Marketing - back to top"
           tabIndex={pastIntro ? 0 : -1}
           aria-hidden={!pastIntro}
@@ -392,7 +400,7 @@ export function FloatingHeader() {
                     onMouseEnter={() => hoverItem(has ? item.label : null)}
                   >
                     <a
-                      href={item.href}
+                      href={item.href === '#intro' ? home : item.href}
                       tabIndex={open ? 0 : -1}
                       aria-haspopup={has || undefined}
                       aria-expanded={has ? isActive : undefined}
