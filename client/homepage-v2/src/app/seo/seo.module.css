@@ -1,0 +1,132 @@
+/* SEO service page: desktop motion. Everything here stops for prefers-reduced-motion. */
+
+/* ---- bonfire: embers drifting up from the bottom of the navy section ---- */
+.embers {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -1;
+}
+.embers span {
+  position: absolute;
+  bottom: -12px;
+  left: var(--x);
+  width: var(--s, 6px);
+  height: var(--s, 6px);
+  border-radius: 9999px;
+  background: radial-gradient(circle, #ffd19a 0%, #f5862a 45%, rgba(245, 134, 42, 0) 70%);
+  opacity: 0;
+  animation: ember var(--d, 9s) linear var(--delay, 0s) infinite;
+}
+@keyframes ember {
+  0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0; }
+  10% { opacity: 0.9; }
+  60% { opacity: 0.55; }
+  100% { transform: translate3d(var(--drift, 30px), -560px, 0) scale(0.3); opacity: 0; }
+}
+
+/* the flame tile breathes */
+.flicker {
+  animation: flicker 2.6s ease-in-out infinite;
+}
+@keyframes flicker {
+  0%, 100% { box-shadow: 0 14px 28px -14px rgba(16, 54, 109, 0.8), 0 0 0 0 rgba(245, 134, 42, 0.0); transform: rotate(0deg); }
+  45% { box-shadow: 0 14px 28px -14px rgba(16, 54, 109, 0.8), 0 0 38px 8px rgba(245, 134, 42, 0.45); transform: rotate(-3deg) scale(1.04); }
+  70% { box-shadow: 0 14px 28px -14px rgba(16, 54, 109, 0.8), 0 0 24px 4px rgba(245, 134, 42, 0.3); transform: rotate(2deg); }
+}
+
+/* ---- a light sweep across a card on hover ---- */
+.sheen {
+  position: relative;
+  overflow: hidden;
+}
+.sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.55) 50%, transparent 65%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+.sheen:hover::after {
+  transition: transform 900ms cubic-bezier(.2, .7, .2, 1);
+  transform: translateX(120%);
+}
+
+/* ---- dotted line that flows left to right (reporting: tools -> outcomes) ---- */
+.flow {
+  stroke-dasharray: 2 10;
+  animation: flow 1.1s linear infinite;
+}
+@keyframes flow {
+  to { stroke-dashoffset: -12; }
+}
+
+/* ---- blinking caret after the typed search ---- */
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  margin-left: 3px;
+  vertical-align: -0.15em;
+  background: currentColor;
+  animation: caret 1s steps(1) infinite;
+}
+@keyframes caret {
+  50% { opacity: 0; }
+}
+
+/* ---- the river on the Greater Louisville map, gently flowing ---- */
+.river {
+  stroke-dasharray: 14 10;
+  animation: river 3s linear infinite;
+}
+@keyframes river {
+  to { stroke-dashoffset: -48; }
+}
+
+/* ---- slow float for decorative tiles ---- */
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+
+/* ---- map pin pulse (SVG circles) ---- */
+.ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+@keyframes ping {
+  0% { transform: scale(1); opacity: 0.7; }
+  80%, 100% { transform: scale(3.2); opacity: 0; }
+}
+
+/* ---- the delivery truck driving its route (its parent is a size container: the truck runs its full width) ---- */
+.drive {
+  animation: drive 5s cubic-bezier(.45, 0, .55, 1) infinite;
+}
+@keyframes drive {
+  0% { transform: translateX(0); opacity: 0; }
+  8% { opacity: 1; }
+  85% { transform: translateX(calc(100cqw - 100%)); opacity: 1; }
+  100% { transform: translateX(calc(100cqw - 100%)); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .embers,
+  .sheen::after { display: none; }
+  .flicker,
+  .flow,
+  .caret,
+  .river,
+  .float,
+  .drive,
+  .ping { animation: none; }
+}

@@ -3,6 +3,7 @@
 import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { useGLTF } from '@react-three/drei';
+import { useFrame } from '@react-three/fiber';
 import { CHARACTER } from '@/lib/animation/config';
 
 export interface CharacterHandle {
@@ -26,7 +27,15 @@ export interface CharacterProps {
   facingOffset?: number;
   castShadow?: boolean;
   materials?: Record<string, { color: string; roughness: number; metalness: number }>;
+  /**
+   * distance haze (service-page banner): the final colour is mixed this much (0..1) toward
+   * `hazeColor`, so a figure far back takes on the mist's colour like the mountains
+   */
+  haze?: number;
+  hazeColor?: string;
 }
+
+const noCompile = () => {};
 
 /**
  * Shifts a clip so it starts at t = 0 (Blender exports start at frame 1).
@@ -61,12 +70,35 @@ export const Character = forwardRef<CharacterHandle, CharacterProps>(function Ch
     facingOffset = CHARACTER.facingOffset,
     castShadow = true,
     materials = CHARACTER.materials,
+    haze = 0,
+    hazeColor = '#dde5ef',
   },
   ref,
 ) {
   const group = useRef<THREE.Group>(null);
   const fade = useRef(1);
   const gltf = useGLTF(url, false, true);
+  const hazeUniforms = useMemo(
+    () => ({
+      uHaze: { value: new THREE.Color(hazeColor) },
+      uHazeAmount: { value: haze },
+      uFeet: { value: 0 },
+      uBodyH: { value: 1 },
+    }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [],
+  );
+  const bounds = useMemo(() => new THREE.Box3(), []);
+  // feet and height in world space, for the haze's dissolve from the feet up
+  const boundsTick = useRef(0);
+  useFrame(() => {
+    // skinned bounds walk every vertex, so they are refreshed a few times a second, not every frame
+    if (haze <= 0 || boundsTick.current++ % 20 !== 0) return;
+    bounds.setFromObject(gltf.scene);
+    if (bounds.isEmpty()) return;
+    hazeUniforms.uFeet.value = bounds.min.y;
+    hazeUniforms.uBodyH.value = bounds.max.y - bounds.min.y;
+  });
 
   const rig = useMemo(() => {
     const mixer = new THREE.AnimationMixer(gltf.scene);
@@ -107,8 +139,46 @@ export const Character = forwardRef<CharacterHandle, CharacterProps>(function Ch
         mat.roughness = override.roughness;
         mat.metalness = override.metalness;
       }
+      // the model is shared (three's cache), so the haze is set or cleared on every mount.
+      // Hazed, he is drawn in the transparent pass after the mist curtains (which would
+      // otherwise wash him out completely), tinted toward the mist and dissolving into it
+      // from the feet up, so he reads as standing inside the fog bank.
+      if (haze > 0) {
+        hazeUniforms.uHaze.value.set(hazeColor);
+        hazeUniforms.uHazeAmount.value = haze;
+        m.renderOrder = 6;
+        mat.transparent = true;
+        mat.onBeforeCompile = (shader) => {
+          Object.assign(shader.uniforms, hazeUniforms);
+          shader.vertexShader = shader.vertexShader
+            .replace('void main() {', 'varying float vHazeY;\nvoid main() {')
+            .replace(
+              '#include <project_vertex>',
+              '#include <project_vertex>\nvHazeY = (modelMatrix * vec4(transformed, 1.0)).y;',
+            );
+          shader.fragmentShader = shader.fragmentShader
+            .replace(
+              'void main() {',
+              'uniform vec3 uHaze;\nuniform float uHazeAmount;\nuniform float uFeet;\nuniform float uBodyH;\nvarying float vHazeY;\nvoid main() {',
+            )
+            .replace(
+              '#include <fog_fragment>',
+              [
+                '#include <fog_fragment>',
+                'float hazeRel = clamp((vHazeY - uFeet) / max(uBodyH, 1e-3), 0.0, 1.0);',
+                'gl_FragColor.rgb = mix(gl_FragColor.rgb, uHaze, mix(0.85, uHazeAmount, smoothstep(0.0, 0.5, hazeRel)));',
+                'gl_FragColor.a *= smoothstep(0.02, 0.3, hazeRel);',
+              ].join('\n'),
+            );
+        };
+        mat.customProgramCacheKey = () => 'haze';
+      } else {
+        m.renderOrder = 0;
+        mat.onBeforeCompile = noCompile;
+        mat.customProgramCacheKey = () => '';
+      }
     });
-  }, [gltf, castShadow, materials]);
+  }, [gltf, castShadow, materials, haze, hazeColor]);
 
   // actions are started here (not in useMemo) so React strict-mode remounts restart them
   useEffect(() => {
@@ -160,7 +230,7 @@ export const Character = forwardRef<CharacterHandle, CharacterProps>(function Ch
           const m = obj as THREE.Mesh;
           if (!m.isMesh) return;
           const mat = m.material as THREE.MeshStandardMaterial;
-          const transparent = o < 0.999;
+          const transparent = o < 0.999 || haze > 0;
           if (mat.transparent !== transparent) {
             mat.transparent = transparent;
             mat.needsUpdate = true;
@@ -170,7 +240,7 @@ export const Character = forwardRef<CharacterHandle, CharacterProps>(function Ch
         });
       },
     }),
-    [rig, gltf, castShadow],
+    [rig, gltf, castShadow, haze],
   );
 
   return (
