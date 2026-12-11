@@ -7,6 +7,7 @@ import { Footer } from '@/components/sections/Footer';
 import { CountUp } from '@/components/service/CountUp';
 import { RevealOnView } from '@/components/service/RevealOnView';
 import { ServiceFaq } from '@/components/service/ServiceFaq';
+import { ServicesExplorer } from '@/components/service/ServicesExplorer';
 import { SummitBanner } from '@/components/service/SummitBanner';
 import { LINKS } from '@/lib/animation/config';
 import fx from './seo.module.css';
@@ -247,60 +248,131 @@ function Banner() {
   );
 }
 
-/** intro: how Chooli starts, and the first-year result */
+/* ------------------------------------------------------------------ intro: the plan in writing */
+
+/** the 51 first-year leads as a field of dots; these 12 (spread through it) became confirmed projects */
+const LEADS = 51;
+const WON = new Set([3, 8, 12, 17, 21, 26, 30, 34, 39, 43, 46, 49]);
+
+/** a hand-drawn marker loop around a word (scaled to its box) */
+const MARKER_LOOP = 'M8 30 C 4 12, 60 3, 150 5 C 236 7, 300 12, 296 30 C 292 50, 200 57, 120 55 C 52 53, 6 46, 10 26 C 13 14, 40 8, 70 7';
+
+/**
+ * Intro: the client's paragraph read as a plan being written. "What you want more of" is a short
+ * checklist an orange marker ticks and circles, one goal after another; the first-year result is a
+ * field of 51 lead dots, 12 of which light up orange as confirmed projects.
+ */
 function Intro() {
-  const wants: { icon: IconName; label: string; tone: string }[] = [
-    { icon: 'calendar', label: 'Booked appointments?', tone: TILE_SKY },
-    { icon: 'cart', label: 'Online orders?', tone: TILE_NAVY },
-    { icon: 'quote', label: 'Better quote requests?', tone: TILE_ORANGE },
+  const wants: { icon: IconName; label: string }[] = [
+    { icon: 'calendar', label: 'Booked appointments?' },
+    { icon: 'cart', label: 'Online orders?' },
+    { icon: 'quote', label: 'Better quote requests?' },
   ];
+  let won = 0;
   return (
-    <section className="relative bg-white pb-24 pt-16 text-brand-ink">
-      <div className={`${WRAP} grid grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] items-center gap-16`}>
+    <section className="relative isolate overflow-hidden bg-white pb-28 pt-20 text-brand-ink">
+      <span aria-hidden className="absolute -left-40 top-24 -z-10 h-[480px] w-[480px] rounded-full bg-[radial-gradient(circle,rgba(96,160,204,0.14),rgba(96,160,204,0)_65%)]" />
+      <div className={`${WRAP} grid grid-cols-[minmax(0,1fr)_minmax(0,1.02fr)] items-center gap-16`}>
+        {/* the plan, written down */}
         <div>
-          <p className={BODY}>
-            Chooli is an SEO agency based in Charlestown, Indiana. We start by asking what you want more of. Booked appointments? Online orders? Better quote
-            requests? Then we put the plan in writing so you know which searches we&rsquo;re targeting, what needs fixing, and where we&rsquo;ll start.
-          </p>
-          <ul className="mt-8 grid grid-cols-3 gap-4">
+          <RevealOnView>
+            <p className="font-display text-[1.75rem] font-extrabold leading-[1.3] tracking-[-0.015em] text-brand-navy">
+              Chooli is an SEO agency based in Charlestown, Indiana.
+            </p>
+            <p className={`mt-3 ${BODY}`}>We start by asking what you want more of.</p>
+          </RevealOnView>
+
+          <ul className="mt-7 grid gap-2">
             {wants.map((w, i) => (
-              <RevealOnView
-                as="li"
-                key={w.label}
-                delay={i * 140}
-                className={`${CARD} ${fx.sheen} group flex cursor-default flex-col items-start gap-4 p-5 transition-[transform,box-shadow] duration-300 hover:-translate-y-1.5 hover:shadow-[0_30px_50px_-30px_rgba(16,54,109,0.7)]`}
-              >
-                <span className="transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
-                  <Tile icon={w.icon} tone={w.tone} size="sm" />
+              <RevealOnView as="li" key={w.label} delay={150 + i * 130} from="left">
+                <span className={`${fx.want} relative inline-flex items-center gap-4 py-2 pl-1 pr-6`} style={{ '--i': i } as CSSProperties}>
+                  {/* the box the marker ticks */}
+                  <span className={`${fx.wantBox} relative grid h-9 w-9 shrink-0 place-items-center rounded-[10px] border-2 border-brand-navy/25 bg-white`}>
+                    <svg aria-hidden viewBox="0 0 24 24" className="h-6 w-6 text-white" fill="none" stroke="currentColor" strokeWidth={3.2} strokeLinecap="round" strokeLinejoin="round">
+                      <path className={fx.wantTick} pathLength={1} d="M5 12.5l4.5 4.5L19 7.5" />
+                    </svg>
+                  </span>
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#eef4fa] text-brand-navy">
+                    <Icon name={w.icon} className="h-5 w-5" />
+                  </span>
+                  <span className="relative font-display text-[1.35rem] font-extrabold text-brand-navy">
+                    {w.label}
+                    {/* the marker loop around the goal */}
+                    <svg aria-hidden viewBox="0 0 300 60" preserveAspectRatio="none" className="pointer-events-none absolute -inset-x-4 -inset-y-3 h-[calc(100%+1.5rem)] w-[calc(100%+2rem)] overflow-visible text-brand-orange" fill="none">
+                      <path className={fx.wantLoop} pathLength={1} d={MARKER_LOOP} stroke="currentColor" strokeWidth={3} strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+                    </svg>
+                  </span>
                 </span>
-                <span className="font-display text-[1.05rem] font-extrabold leading-snug text-brand-navy">{w.label}</span>
               </RevealOnView>
             ))}
           </ul>
+
+          <RevealOnView delay={600}>
+            <p className={`mt-7 ${BODY}`}>
+              Then we put{' '}
+              <span className="font-semibold text-brand-navy [background:linear-gradient(transparent_62%,rgba(245,134,42,0.32)_62%)]">the plan in writing</span> so you know
+              which searches we&rsquo;re targeting, what needs fixing, and where we&rsquo;ll start.
+            </p>
+          </RevealOnView>
         </div>
 
-        <RevealOnView as="figure" from="right" delay={200} className={`relative overflow-hidden rounded-[28px] ${NAVY_PANEL} p-10 text-white shadow-[0_40px_80px_-44px_rgba(16,54,109,0.9)]`}>
-          <span aria-hidden className="absolute inset-x-0 top-0 h-[5px] bg-[linear-gradient(90deg,#ff9a45,#f5862a,#e0661a)]" />
-          <span aria-hidden className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(245,134,42,0.3),rgba(245,134,42,0)_65%)]" />
-          <span aria-hidden className={`pointer-events-none absolute -bottom-6 -right-4 text-white/[0.06] ${fx.float}`}>
-            <Icon name="chart" className="h-40 w-40" stroke={1.6} />
-          </span>
-          <div className="relative grid grid-cols-2 gap-4">
-            <div className="rounded-[20px] bg-white/[0.07] p-6 ring-1 ring-inset ring-white/15 transition-colors duration-300 hover:bg-white/[0.12]">
-              <p className="font-display text-[3.4rem] font-extrabold leading-none text-white">
+        {/* the first-year result: 51 leads, 12 confirmed projects */}
+        <RevealOnView
+          as="figure"
+          from="right"
+          delay={200}
+          className={`${fx.ledger} group relative overflow-hidden rounded-[30px] p-10 shadow-[0_44px_80px_-50px_rgba(16,54,109,0.75)] ring-1 ring-inset ring-[#dfe8f2]`}
+        >
+          <div className="flex items-end gap-6">
+            <div>
+              <p className="font-display text-[4.2rem] font-extrabold leading-none tracking-[-0.03em] text-brand-navy">
                 <CountUp value={51} />
               </p>
-              <p className="mt-3 font-sans text-[1rem] font-semibold text-paper/70">leads</p>
+              <p className="mt-2 font-sans text-[1.02rem] font-semibold text-brand-ink/60">leads</p>
             </div>
-            <div className="rounded-[20px] bg-brand-orange/95 p-6 text-brand-navy shadow-[0_20px_40px_-20px_rgba(245,134,42,0.8)] transition-transform duration-300 hover:-translate-y-1">
-              <p className="font-display text-[3.4rem] font-extrabold leading-none">
+            {/* the funnel between them */}
+            <svg aria-hidden viewBox="0 0 120 24" className="mb-9 h-6 flex-1 text-brand-orange" fill="none">
+              <path className={fx.flow} d="M2 12 H 108" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" />
+              <path d="M104 5 L 114 12 L 104 19" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+            <div className="text-right">
+              <p className="font-display text-[4.2rem] font-extrabold leading-none tracking-[-0.03em] text-brand-orange">
                 <CountUp value={12} duration={1100} />
               </p>
-              <p className="mt-3 font-sans text-[1rem] font-semibold">confirmed projects</p>
+              <p className="mt-2 font-sans text-[1.02rem] font-semibold text-brand-ink/60">confirmed projects</p>
             </div>
           </div>
-          <figcaption className="relative mt-7 font-sans text-[1.12rem] leading-[1.7] text-paper/85">
-            In our first year working with an industrial installation company, organic search brought in 51 leads. The crew turned 12 into confirmed projects.
+
+          {/* one dot per lead; the confirmed projects light up orange once all 51 are in */}
+          <div aria-hidden className="mt-9 grid grid-cols-[repeat(17,minmax(0,1fr))] gap-[9px]">
+            {Array.from({ length: LEADS }, (_, i) => {
+              const isWon = WON.has(i);
+              const k = isWon ? won++ : 0;
+              return (
+                <span
+                  key={i}
+                  className="relative aspect-square rounded-full bg-[#dbe7f3] ring-1 ring-inset ring-[#c6d7ea] transition-[opacity,transform] duration-500 ease-out group-data-[reveal-state=armed]:scale-50 group-data-[reveal-state=armed]:opacity-0"
+                  style={{ transitionDelay: `${300 + i * 22}ms` }}
+                >
+                  {isWon && (
+                    <span
+                      className="absolute inset-0 grid place-items-center rounded-full bg-[linear-gradient(150deg,#ff9a45,#f5862a_50%,#e0661a)] text-white shadow-[0_6px_14px_-4px_rgba(245,134,42,0.85)] transition-[opacity,transform] duration-500 ease-[cubic-bezier(.3,1.6,.5,1)] group-data-[reveal-state=armed]:scale-0 group-data-[reveal-state=armed]:opacity-0"
+                      style={{ transitionDelay: `${1700 + k * 110}ms` }}
+                    >
+                      <svg viewBox="0 0 24 24" className="h-[62%] w-[62%]" fill="none" stroke="currentColor" strokeWidth={3.4} strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M5 12.5l4.5 4.5L19 7.5" />
+                      </svg>
+                    </span>
+                  )}
+                </span>
+              );
+            })}
+          </div>
+
+          <figcaption className="mt-9 border-t border-[#e3ebf4] pt-7 font-sans text-[1.1rem] leading-[1.7] text-brand-ink/75">
+            In our first year working with an industrial installation company, organic search brought in{' '}
+            <strong className="font-semibold text-brand-navy">51 leads</strong>. The crew turned <strong className="font-semibold text-brand-orange">12</strong> into
+            confirmed projects.
           </figcaption>
         </RevealOnView>
       </div>
@@ -308,14 +380,16 @@ function Intro() {
   );
 }
 
-/**
- * "Good SEO Starts With Understanding Your Business": Gus (the homepage's pointing render) stands on
- * the section's bottom edge under the heading and points across at the copy, split word for word
- * into two client cards and a navy payoff strip. Everything slides in once, in turn, on first view.
- */
-/** Gus's pointer: out from the finger (0,100), up into one loop, then down to the strip (228,88) */
-const GUS_CURVE = 'M2 100 C 40 100, 60 84, 70 60 C 80 34, 114 24, 122 48 C 130 72, 94 74, 100 48 C 106 22, 160 22, 186 52 C 200 68, 208 86, 226 88';
+/* ------------------------------------------------------------------ understanding: goals before keywords */
 
+/** the two dotted paths from the goal cards down into the search bar (viewBox 0 0 100 100, stretched) */
+const GOAL_PATHS = ['M 25 0 C 25 50, 60 45, 64 100', 'M 75 0 C 75 50, 71 48, 70 100'];
+
+/**
+ * "Good SEO Starts With Understanding Your Business": the two client goals are cards whose goal gets
+ * an orange marker stroke; dotted paths flow from both down into a search bar, where the "single
+ * keyword" is still an empty, dashed slot with a blinking cursor. Gus points at it. Word for word.
+ */
 function Understanding() {
   const examples: { icon: IconName; tone: string; lead: string; accent: string; tail?: string }[] = [
     { icon: 'scale', tone: TILE_NAVY, lead: 'A lawyer might want more ', accent: 'estate planning consultations', tail: '.' },
@@ -324,111 +398,73 @@ function Understanding() {
   return (
     <section className="relative isolate overflow-hidden pt-28">
       <div aria-hidden className="absolute inset-0 -z-10 bg-cover bg-[center_40%]" style={{ backgroundImage: `url('${IMG}/how-we-work-bg.webp')` }} />
-      <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,#f7f9fc_0%,rgba(247,249,252,0.7)_40%,rgba(247,249,252,0.55)_80%,rgba(247,249,252,0.4)_100%)]" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,#f7f9fc_0%,rgba(247,249,252,0.78)_40%,rgba(247,249,252,0.6)_80%,rgba(247,249,252,0.45)_100%)]" />
       <span aria-hidden className="absolute -right-40 top-10 -z-10 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(245,134,42,0.16),rgba(245,134,42,0)_65%)]" />
 
-      <div className={`${WRAP} grid grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] gap-12`}>
-        {/* heading (always three lines), then Gus rising from the bottom edge, pointing right */}
-        <div className="flex flex-col">
-          <RevealOnView>
-            <h2 className="font-display text-[clamp(2.3rem,3.1vw,3.4rem)] font-extrabold leading-[1.1] tracking-[-0.03em] text-brand-navy">
-              <span className="whitespace-nowrap">Good SEO Starts With</span>
-              <br />
-              <span className="text-brand-orange">
-                <span className="whitespace-nowrap">Understanding Your</span>
-                <br />
-                Business
+      <div className={WRAP}>
+        <RevealOnView className="text-center">
+          <Heading top="Good SEO Starts With" accent="Understanding Your Business" />
+        </RevealOnView>
+
+        {/* the two goals */}
+        <ul className="mx-auto mt-14 grid max-w-[1060px] grid-cols-2 gap-8">
+          {examples.map((ex, i) => (
+            <RevealOnView
+              as="li"
+              key={ex.icon}
+              delay={200 + i * 180}
+              className={`${CARD} group relative flex flex-col items-start gap-6 p-9 transition-[transform,box-shadow] duration-300 hover:-translate-y-1.5 hover:shadow-[0_40px_70px_-40px_rgba(16,54,109,0.7)]`}
+            >
+              <span className="transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105">
+                <Tile icon={ex.icon} tone={ex.tone} size="lg" />
               </span>
-            </h2>
-          </RevealOnView>
-          <RevealOnView delay={150} className="group relative mt-auto pt-10">
+              <p className="font-sans text-[1.22rem] leading-[1.65] text-brand-ink/75">
+                {ex.lead}
+                <strong
+                  className="bg-[linear-gradient(transparent_60%,rgba(245,134,42,0.38)_60%)] bg-no-repeat font-display font-extrabold text-brand-navy transition-[background-size] delay-[900ms] duration-[900ms] ease-out [background-size:100%_100%] group-data-[reveal-state=armed]:[background-size:0%_100%]"
+                >
+                  {ex.accent}
+                </strong>
+                {ex.tail}
+              </p>
+              {/* the dot the path leaves from */}
+              <span aria-hidden className="absolute -bottom-[7px] left-1/2 h-3.5 w-3.5 -translate-x-1/2 rounded-full border-[3px] border-white bg-brand-orange shadow-[0_0_0_5px_rgba(245,134,42,0.2)]" />
+            </RevealOnView>
+          ))}
+        </ul>
+
+        {/* both goals flow into the one decision: the keyword */}
+        <svg aria-hidden viewBox="0 0 100 100" preserveAspectRatio="none" className="mx-auto block h-[190px] w-full max-w-[1060px] text-brand-orange" fill="none">
+          {GOAL_PATHS.map((d) => (
+            <path key={d} className={fx.flow} d={d} stroke="currentColor" strokeWidth={3} strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+          ))}
+        </svg>
+
+        {/* Gus, pointing at the search bar (the row rises under the paths, so they end on the bar) */}
+        <div className="-mt-[86px] flex items-start">
+          <RevealOnView from="left" delay={300} className="-ml-6 shrink-0">
             <img
               src={`${IMG}/gus-point.webp`}
-              alt="Gus, the Chooli mascot, pointing at the examples"
+              alt="Gus, the Chooli mascot, pointing at the search bar"
               width={755}
               height={666}
               loading="lazy"
-              className="relative z-10 -mb-px block w-[400px] drop-shadow-[0_30px_40px_rgba(16,54,109,0.25)]"
+              className="relative z-10 -mb-px block w-[360px] drop-shadow-[0_30px_40px_rgba(16,54,109,0.25)]"
             />
-            {/*
-              hand-drawn dotted curve from his finger (384px in, 140px down), looping up and back down into
-              the navy strip; it stretches across the column gap (3rem) so the arrow meets the strip at any
-              width, and draws itself in after Gus
-            */}
-            <svg
-              aria-hidden
-              viewBox="0 0 228 120"
-              preserveAspectRatio="none"
-              className="pointer-events-none absolute left-[384px] right-[-2.75rem] top-[140px] z-20 h-[120px] overflow-visible text-brand-orange"
-              fill="none"
-            >
-              <defs>
-                <mask id="gus-curve-draw" maskUnits="userSpaceOnUse" x="-10" y="-10" width="250" height="140">
-                  <path
-                    d={GUS_CURVE}
-                    pathLength={1}
-                    stroke="#fff"
-                    strokeWidth={14}
-                    strokeLinecap="round"
-                    className="transition-[stroke-dashoffset] delay-700 duration-[1400ms] ease-out [stroke-dasharray:1] [stroke-dashoffset:0] group-data-[reveal-state=armed]:[stroke-dashoffset:1]"
-                  />
-                </mask>
-              </defs>
-              <path
-                d={GUS_CURVE}
-                mask="url(#gus-curve-draw)"
-                stroke="currentColor"
-                strokeWidth={3}
-                strokeLinecap="round"
-                strokeDasharray="0.1 8"
-                vectorEffect="non-scaling-stroke"
-              />
-            </svg>
-            {/* the arrowhead, kept unstretched, its tip on the strip's left edge */}
-            <svg
-              aria-hidden
-              viewBox="0 0 16 24"
-              className="pointer-events-none absolute right-[-2.75rem] top-[216px] z-20 h-6 w-4 text-brand-orange transition-opacity delay-[2000ms] duration-300 group-data-[reveal-state=armed]:opacity-0"
-              fill="none"
-            >
-              <path d="M2 2 L 14 12 L 2 22" stroke="currentColor" strokeWidth={3.5} strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
           </RevealOnView>
-        </div>
 
-        {/* the copy: two client stories and the payoff */}
-        <div className="self-center pb-24">
-          <ul className="grid gap-5">
-            {examples.map((ex, i) => (
-              <RevealOnView
-                as="li"
-                key={ex.icon}
-                delay={250 + i * 180}
-                from="right"
-                className={`${CARD} group relative flex items-start gap-6 p-8 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_34px_60px_-34px_rgba(16,54,109,0.7)] ${i === 1 ? 'ml-10' : ''}`}
-              >
-                <span aria-hidden className="absolute bottom-6 left-0 top-6 w-[4px] rounded-r-full bg-[linear-gradient(180deg,#ff9a45,#e0661a)] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                <span className="transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-105">
-                  <Tile icon={ex.icon} tone={ex.tone} />
-                </span>
-                <p className="pt-1 font-sans text-[1.15rem] leading-[1.65] text-brand-ink/75">
-                  {ex.lead}
-                  <strong className="font-display font-extrabold text-brand-navy">{ex.accent}</strong>
-                  {ex.tail}
-                </p>
-              </RevealOnView>
-            ))}
-          </ul>
-
-          <RevealOnView delay={650} className={`relative mt-6 flex items-center gap-6 overflow-hidden rounded-[24px] ${NAVY_PANEL} p-8 text-white shadow-[0_34px_70px_-40px_rgba(16,54,109,0.95)]`}>
-            <span aria-hidden className="absolute inset-x-0 top-0 h-[4px] bg-[linear-gradient(90deg,#ff9a45,#f5862a,#e0661a)]" />
-            <span aria-hidden className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-[radial-gradient(circle,rgba(245,134,42,0.3),rgba(245,134,42,0)_65%)]" />
-            <span className="relative">
-              <Tile icon="search" tone={TILE_ORANGE} />
-            </span>
-            <p className="relative font-display text-[1.35rem] font-extrabold leading-[1.35]">
-              We need to know that before we pick a <span className="text-brand-orange">single keyword</span>.
-            </p>
+          {/* his finger sits ~126px down the 360px render: the bar is centred on it */}
+          <RevealOnView delay={650} className="relative z-20 -ml-4 mt-[86px] flex-1">
+            <div className="flex h-[84px] items-center gap-5 rounded-full bg-white pl-3 pr-9 shadow-[0_40px_80px_-36px_rgba(16,54,109,0.75)] ring-1 ring-inset ring-[#dbe6f1]">
+              <span className="grid h-[62px] w-[62px] shrink-0 place-items-center rounded-full bg-[linear-gradient(150deg,#ff9a45,#f5862a_50%,#e0661a)] text-brand-navy shadow-[0_12px_24px_-12px_rgba(245,134,42,0.9)]">
+                <Icon name="search" className="h-7 w-7" stroke={2.6} />
+              </span>
+              <p className="font-display text-[1.32rem] font-extrabold leading-tight text-brand-navy">
+                We need to know that before we pick a{' '}
+                <span className="whitespace-nowrap rounded-[10px] border-2 border-dashed border-brand-orange bg-brand-orange/[0.08] px-2.5 py-0.5 text-brand-orange">single keyword</span>.
+                <span aria-hidden className={`${fx.caret} text-brand-orange`} />
+              </p>
+            </div>
           </RevealOnView>
         </div>
       </div>
@@ -436,119 +472,451 @@ function Understanding() {
   );
 }
 
-/** fixed positions so server and client render the same embers */
-const EMBERS = [
-  { x: '6%', s: 6, d: 9, delay: 0, drift: 30 },
-  { x: '14%', s: 4, d: 11, delay: 2.5, drift: -20 },
-  { x: '22%', s: 7, d: 8, delay: 5, drift: 40 },
-  { x: '31%', s: 5, d: 10, delay: 1.2, drift: 15 },
-  { x: '40%', s: 4, d: 12, delay: 6.5, drift: -35 },
-  { x: '52%', s: 6, d: 9.5, delay: 3.4, drift: 25 },
-  { x: '63%', s: 5, d: 11, delay: 0.8, drift: -15 },
-  { x: '72%', s: 7, d: 8.5, delay: 4.6, drift: 35 },
-  { x: '81%', s: 4, d: 10.5, delay: 2, drift: -25 },
-  { x: '90%', s: 6, d: 9, delay: 7, drift: 20 },
-  { x: '96%', s: 5, d: 12, delay: 5.6, drift: -30 },
-];
+/* ------------------------------------------------------------------ bonfire: a flare vs a fire that keeps growing */
 
-/** understanding the business, then the bonfire */
-function Foundations() {
+/**
+ * the comparison chart, drawn in a 1000 x 300 box (stretched to the panel's width). No values on
+ * purpose: it shows the shape of each approach, not a measured result.
+ * - the match (bought backlinks first): a fast spike that dies back to the baseline
+ * - the bonfire: the three steps, each one lifting the curve more than the last
+ */
+const CHART = {
+  base: 276,
+  match: 'M0 276 C 26 276, 44 70, 72 70 C 100 70, 118 236, 176 264 C 214 280, 260 276, 1000 276',
+  fire: 'M0 276 C 120 272, 230 256, 333 228 C 440 200, 560 178, 666 142 C 780 104, 900 64, 1000 30',
+  /** where each step ends on the curve (x share, y in the 300 box) */
+  marks: [
+    [0.333, 228],
+    [0.666, 142],
+    [1, 30],
+  ] as [number, number][],
+};
+
+/**
+ * "We're Building a Bonfire. Not Lighting a Match.": the heading and the client's paragraph, then a
+ * navy glass panel with the whole argument as one chart. The match flares and falls back to nothing;
+ * the bonfire climbs through the three steps, which sit under their own stretch of the curve.
+ * Word for word; the legend reuses the heading's own words.
+ */
+function Bonfire() {
   const steps = ['Get the right pages in place', 'Clear out the technical problems', 'Build on that foundation with content and outreach'];
   return (
-    <>
-      <Understanding />
+    <section className="relative isolate overflow-hidden bg-[linear-gradient(160deg,#10366d_0%,#17376a_50%,#0b2652_100%)] py-24 text-white">
+      <span aria-hidden className="absolute inset-0 -z-10 bg-cover bg-[center_62%] opacity-[0.08] mix-blend-screen" style={{ backgroundImage: `url('${IMG}/how-we-work-bg.webp')` }} />
+      <span aria-hidden className="absolute -right-40 -top-40 -z-10 h-[560px] w-[560px] rounded-full bg-[radial-gradient(circle,rgba(245,134,42,0.16),rgba(245,134,42,0)_65%)]" />
 
-      <section className="relative isolate overflow-hidden bg-[linear-gradient(120deg,#10366d_0%,#17376a_55%,#0d2a55_100%)] py-28 text-white">
-        <span aria-hidden className="absolute inset-0 -z-10 bg-cover bg-[center_62%] opacity-[0.12] mix-blend-screen" style={{ backgroundImage: `url('${IMG}/how-we-work-bg.webp')` }} />
-        <span aria-hidden className="absolute -bottom-40 -left-32 -z-10 h-[460px] w-[460px] rounded-full bg-[radial-gradient(circle,rgba(245,134,42,0.22),rgba(245,134,42,0)_65%)]" />
-        <span aria-hidden className={fx.embers}>
-          {EMBERS.map((e, i) => (
-            <span key={i} style={{ '--x': e.x, '--s': `${e.s}px`, '--d': `${e.d}s`, '--delay': `${e.delay}s`, '--drift': `${e.drift}px` } as CSSProperties} />
-          ))}
-        </span>
-
-        <div className={`${WRAP} grid grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] items-center gap-14`}>
+      <div className={WRAP}>
+        {/* the heading and the story */}
+        <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-end gap-16">
           <RevealOnView>
             <span className={`inline-grid rounded-2xl ${fx.flicker}`}>
-              <Tile icon="flame" tone={TILE_ORANGE} size="lg" />
+              <Tile icon="flame" tone={TILE_ORANGE} />
             </span>
-            <Heading top="We’re Building a Bonfire." accent="Not Lighting a Match." light className="mt-8" />
+            <Heading top="We’re Building a Bonfire." accent="Not Lighting a Match." light className="mt-7" />
           </RevealOnView>
-          <RevealOnView from="right" delay={150} className="rounded-[26px] bg-white/[0.06] p-10 ring-1 ring-inset ring-white/12 backdrop-blur-sm">
+          <RevealOnView from="right" delay={150}>
             <p className={BODY_LIGHT}>
               Throw some gasoline on a stick and you&rsquo;ll get a pretty good flame. Come back in five minutes and see how it&rsquo;s doing. Buying backlinks
               before Google can even find your most important pages works about as well. We get the right pages in place, clear out the technical problems, then
               build on that foundation with content and outreach.
             </p>
-            {/* the three steps on the homepage's "How we work" rail: orange line, square orange nodes, sky "01" badges */}
-            <ol className="relative mt-8 grid gap-3 border-t border-white/12 pt-8">
-              <span aria-hidden className="absolute bottom-[1.9rem] left-[1.375rem] top-[3.9rem] w-[2px] -translate-x-1/2 bg-brand-orange/25">
-                <span className="absolute inset-0 bg-brand-orange" />
-              </span>
-              {steps.map((s, i) => (
-                <RevealOnView
-                  as="li"
-                  key={s}
-                  delay={350 + i * 180}
-                  from="right"
-                  className="group relative flex items-center gap-4 rounded-[18px] py-2 pr-4 transition-colors duration-300 hover:bg-white/[0.06]"
-                >
-                  <span className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-[12px] border-[1.5px] border-brand-orange bg-brand-orange shadow-[0_0_0_6px_rgba(245,134,42,0.16)] transition-transform duration-300 group-hover:scale-110">
-                    <span className="block h-3 w-3 rounded-[3.5px] bg-white" />
-                  </span>
-                  <span className="flex h-9 min-w-9 items-center justify-center rounded-[10px] bg-[linear-gradient(150deg,#60A0CC,#1F559B)] px-2 font-sans text-[0.95rem] font-semibold text-white">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                  <span className="font-display text-[1.12rem] font-bold text-white">{s}</span>
-                </RevealOnView>
-              ))}
-            </ol>
           </RevealOnView>
         </div>
-      </section>
+
+        {/* the argument as one chart */}
+        <RevealOnView
+          delay={200}
+          className="group relative mt-12 overflow-hidden rounded-[30px] bg-white/[0.05] px-12 pb-9 pt-8 shadow-[0_50px_90px_-50px_rgba(0,0,0,0.6)] ring-1 ring-inset ring-white/12 backdrop-blur-sm"
+        >
+          {/* legend, in the heading's own words */}
+          <div className="flex items-center justify-end gap-8 font-sans text-[0.95rem] font-semibold">
+            <span className="flex items-center gap-3 text-white">
+              <span aria-hidden className="h-[4px] w-9 rounded-full bg-[linear-gradient(90deg,#ff9a45,#f5862a)]" />
+              Building a Bonfire
+            </span>
+            <span className="flex items-center gap-3 text-paper/55">
+              <span aria-hidden className="h-[3px] w-9 rounded-full bg-paper/50" />
+              Lighting a Match
+            </span>
+          </div>
+
+          <div className="relative mt-5 h-[250px]">
+            {/* faint guide lines and the three stretches of the curve */}
+            <div aria-hidden className="absolute inset-0 grid grid-rows-4">
+              {[0, 1, 2, 3].map((r) => (
+                <span key={r} className="border-t border-white/[0.07]" />
+              ))}
+            </div>
+            <div aria-hidden className="absolute inset-0 grid grid-cols-3">
+              {[0, 1, 2].map((c) => (
+                <span
+                  key={c}
+                  className="border-l border-dashed border-white/[0.12] transition-colors duration-700 first:border-l-0"
+                  style={{ transitionDelay: `${900 + c * 650}ms` }}
+                />
+              ))}
+            </div>
+
+            <svg aria-hidden viewBox="0 0 1000 300" preserveAspectRatio="none" className="absolute inset-0 h-full w-full overflow-visible" fill="none">
+              <defs>
+                <linearGradient id="bonfire-area" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stopColor="#f5862a" stopOpacity="0.38" />
+                  <stop offset="1" stopColor="#f5862a" stopOpacity="0" />
+                </linearGradient>
+                <linearGradient id="bonfire-line" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stopColor="#ffb35c" />
+                  <stop offset="1" stopColor="#f5862a" />
+                </linearGradient>
+              </defs>
+              {/* baseline */}
+              <path d={`M0 ${CHART.base} H 1000`} stroke="rgba(247,249,252,0.25)" strokeWidth={1.5} vectorEffect="non-scaling-stroke" />
+              {/* the match: flares first, then falls back to nothing */}
+              <path
+                d={CHART.match}
+                pathLength={1}
+                stroke="rgba(247,249,252,0.55)"
+                strokeWidth={2.5}
+                strokeDasharray="1"
+                strokeLinecap="round"
+                className="transition-[stroke-dashoffset] delay-[500ms] duration-[1400ms] ease-out [stroke-dashoffset:0] group-data-[reveal-state=armed]:[stroke-dashoffset:1]"
+              />
+              {/* the bonfire: area, then the line drawing itself through the three steps */}
+              <path
+                d={`${CHART.fire} V ${CHART.base} H 0 Z`}
+                fill="url(#bonfire-area)"
+                className="transition-opacity delay-[2200ms] duration-1000 group-data-[reveal-state=armed]:opacity-0"
+              />
+              <path
+                d={CHART.fire}
+                pathLength={1}
+                stroke="url(#bonfire-line)"
+                strokeWidth={4}
+                strokeDasharray="1"
+                strokeLinecap="round"
+                className="transition-[stroke-dashoffset] delay-[900ms] duration-[2200ms] ease-in-out [stroke-dashoffset:0] group-data-[reveal-state=armed]:[stroke-dashoffset:1]"
+              />
+            </svg>
+
+            {/* the flare's peak, marked where it dies out */}
+            <span
+              aria-hidden
+              className="absolute h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-paper/60 ring-4 ring-paper/10 transition-opacity delay-[900ms] duration-500 group-data-[reveal-state=armed]:opacity-0"
+              style={{ left: '7.2%', top: `${(70 / 300) * 100}%` }}
+            />
+
+            {/* the end of each step on the curve */}
+            {CHART.marks.map(([x, y], i) => (
+              <span
+                key={i}
+                aria-hidden
+                className={`absolute grid -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-brand-orange shadow-[0_0_0_6px_rgba(245,134,42,0.18),0_10px_24px_-6px_rgba(245,134,42,0.8)] transition-[opacity,transform] duration-500 ease-[cubic-bezier(.3,1.6,.5,1)] group-data-[reveal-state=armed]:scale-0 group-data-[reveal-state=armed]:opacity-0 ${i === 2 ? 'h-6 w-6' : 'h-4 w-4'}`}
+                style={{ left: `${x * 100}%`, top: `${(y / 300) * 100}%`, transitionDelay: `${1500 + i * 650}ms` }}
+              >
+                {i === 2 && <span className={`absolute inset-0 rounded-full bg-brand-orange/60 ${fx.ping}`} />}
+                <span className="relative h-2 w-2 rounded-full bg-white" />
+              </span>
+            ))}
+          </div>
+
+          {/* the three steps, each under its own stretch of the curve */}
+          <ol className="mt-7 grid grid-cols-3 gap-8">
+            {steps.map((s, i) => (
+              <li
+                key={s}
+                className="relative pt-5 transition-[opacity,transform] duration-700 group-data-[reveal-state=armed]:translate-y-4 group-data-[reveal-state=armed]:opacity-0"
+                style={{ transitionDelay: `${1300 + i * 650}ms` }}
+              >
+                <span aria-hidden className="absolute inset-x-0 top-0 h-[3px] rounded-full bg-white/10">
+                  <span
+                    className="absolute inset-y-0 left-0 w-full origin-left rounded-full bg-[linear-gradient(90deg,#ff9a45,#f5862a)] transition-transform duration-700 group-data-[reveal-state=armed]:scale-x-0"
+                    style={{ transitionDelay: `${1300 + i * 650}ms` }}
+                  />
+                </span>
+                <span className="flex items-start gap-4">
+                  <span className="flex h-9 min-w-9 shrink-0 items-center justify-center rounded-[10px] bg-[linear-gradient(150deg,#60A0CC,#1F559B)] px-2 font-sans text-[0.95rem] font-semibold text-white">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <span className="pt-1 font-display text-[1.12rem] font-bold leading-snug text-white">{s}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+        </RevealOnView>
+      </div>
+    </section>
+  );
+}
+
+/** understanding the business, then the bonfire */
+function Foundations() {
+  return (
+    <>
+      <Understanding />
+      <Bonfire />
     </>
   );
 }
 
-/** the five services, each an H3 card */
+/* ------------------------------------------------------------------ services: an explorer */
+
+/* one diagram per service, drawn in a 600 x 250 box (decorative; no words but the client's place names) */
+const V = { navy: '#17376a', orange: '#f5862a', sky: '#60a0cc', line: '#c9d8e8', soft: '#e3ecf5' };
+
+/** keyword research: searches mapped to pages, a gap flagged, the work put in order */
+function KeywordVisual() {
+  const searches = [52, 108, 164];
+  const pages = [
+    { y: 30, n: 2 },
+    { y: 102, n: 1 },
+  ];
+  const links = [
+    [52, 102],
+    [108, 30],
+    [164, 174],
+  ];
+  return (
+    <svg viewBox="0 0 600 250" className="absolute inset-0 h-full w-full" fill="none">
+      {links.map(([sy, py], i) => (
+        <path key={i} className={fx.flow} d={`M262 ${sy + 18} C 330 ${sy + 18}, 330 ${py + 26}, 398 ${py + 26}`} stroke={V.orange} strokeWidth={2.5} strokeLinecap="round" />
+      ))}
+      {searches.map((y, i) => (
+        <g key={y}>
+          <rect x="60" y={y} width="202" height="36" rx="18" fill="#fff" stroke={V.line} />
+          <circle cx="82" cy={y + 18} r="6.5" stroke={V.navy} strokeWidth="2.2" />
+          <path d={`M87 ${y + 23} l5 5`} stroke={V.navy} strokeWidth="2.2" strokeLinecap="round" />
+          <rect x="100" y={y + 14} width={[118, 92, 134][i]} height="8" rx="4" fill={V.soft} />
+        </g>
+      ))}
+      {pages.map((p) => (
+        <g key={p.y}>
+          <rect x="400" y={p.y} width="150" height="54" rx="10" fill="#fff" stroke={V.line} />
+          <rect x="400" y={p.y} width="150" height="13" rx="6" fill={V.navy} />
+          <rect x="414" y={p.y + 24} width="96" height="7" rx="3.5" fill={V.soft} />
+          <rect x="414" y={p.y + 37} width="70" height="7" rx="3.5" fill={V.soft} />
+          <circle cx="550" cy={p.y} r="12" fill={V.orange} />
+          <text x="550" y={p.y + 4.5} textAnchor="middle" fontSize="13" fontWeight="800" fill={V.navy} fontFamily="var(--font-montserrat)">
+            {p.n}
+          </text>
+        </g>
+      ))}
+      {/* the gap: a page that should exist */}
+      <rect x="400" y="174" width="150" height="54" rx="10" fill="rgba(245,134,42,0.06)" stroke={V.orange} strokeWidth="2" strokeDasharray="6 6" />
+      <circle cx="475" cy="201" r="13" fill={V.orange} />
+      <path d="M475 194v14M468 201h14" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" />
+      <circle cx="550" cy="174" r="12" fill={V.orange} />
+      <text x="550" y="178.5" textAnchor="middle" fontSize="13" fontWeight="800" fill={V.navy} fontFamily="var(--font-montserrat)">
+        3
+      </text>
+    </svg>
+  );
+}
+
+/** technical audit: a scan down the site, passes and problems, and a phone checkout that works */
+function TechnicalVisual() {
+  const rows = [true, false, true, false, true];
+  return (
+    <svg viewBox="0 0 600 250" className="absolute inset-0 h-full w-full" fill="none">
+      <rect x="60" y="26" width="350" height="200" rx="14" fill="#fff" stroke={V.line} />
+      <path d="M60 40a14 14 0 0 1 14-14h322a14 14 0 0 1 14 14v12H60Z" fill={V.navy} />
+      {[78, 92, 106].map((x) => (
+        <circle key={x} cx={x} cy="39" r="4" fill="rgba(255,255,255,0.45)" />
+      ))}
+      {rows.map((ok, i) => {
+        const y = 70 + i * 30;
+        return (
+          <g key={i}>
+            <rect x="80" y={y} width="14" height="14" rx="4" fill={V.soft} />
+            <rect x="104" y={y + 3.5} width={[190, 150, 210, 130, 170][i]} height="7" rx="3.5" fill={V.soft} />
+            <circle cx="378" cy={y + 7} r="10" fill={ok ? V.sky : V.orange} />
+            <path d={ok ? `M373 ${y + 7.5}l3.5 3.5 6.5-7` : `M374 ${y + 3}l8 8M382 ${y + 3}l-8 8`} stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+          </g>
+        );
+      })}
+      {/* the scan */}
+      <g className={fx.scan}>
+        <rect x="62" y="62" width="346" height="3" fill={V.orange} opacity="0.85" />
+        <rect x="62" y="40" width="346" height="22" fill="url(#scan-glow)" />
+      </g>
+      <defs>
+        <linearGradient id="scan-glow" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor={V.orange} stopOpacity="0" />
+          <stop offset="1" stopColor={V.orange} stopOpacity="0.16" />
+        </linearGradient>
+      </defs>
+      {/* the phone */}
+      <rect x="450" y="34" width="96" height="190" rx="18" fill="#fff" stroke={V.navy} strokeWidth="3" />
+      <rect x="484" y="44" width="28" height="5" rx="2.5" fill={V.line} />
+      <rect x="464" y="64" width="68" height="46" rx="8" fill={V.soft} />
+      <rect x="464" y="120" width="58" height="7" rx="3.5" fill={V.soft} />
+      <rect x="464" y="134" width="42" height="7" rx="3.5" fill={V.soft} />
+      <rect x="464" y="176" width="68" height="26" rx="13" fill={V.orange} />
+      <circle cx="532" cy="176" r="11" fill={V.sky} stroke="#fff" strokeWidth="2.5" />
+      <path d="M527.5 176.5l3 3 5.5-6" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+/** on-page content: a shopper's questions answered right on the product page */
+function ContentVisual() {
+  return (
+    <svg viewBox="0 0 600 250" className="absolute inset-0 h-full w-full" fill="none">
+      {/* the shopper's questions */}
+      <g>
+        <rect x="40" y="58" width="120" height="58" rx="16" fill="#fff" stroke={V.line} />
+        <path d="M66 116l-6 16 20-16" fill="#fff" stroke={V.line} strokeLinejoin="round" />
+        <rect x="62" y="114" width="22" height="4" fill="#fff" />
+        <text x="100" y="98" textAnchor="middle" fontSize="30" fontWeight="800" fill={V.orange} fontFamily="var(--font-montserrat)">
+          ?
+        </text>
+        <rect x="70" y="150" width="96" height="44" rx="14" fill="#fff" stroke={V.line} />
+        <text x="118" y="181" textAnchor="middle" fontSize="24" fontWeight="800" fill={V.sky} fontFamily="var(--font-montserrat)">
+          ?
+        </text>
+      </g>
+      <path className={fx.flow} d="M168 104 C 196 104, 196 124, 222 124" stroke={V.orange} strokeWidth="2.5" strokeLinecap="round" />
+      {/* the product page */}
+      <rect x="224" y="28" width="336" height="196" rx="16" fill="#fff" stroke={V.line} />
+      {[0, 1, 2].map((i) => (
+        <rect key={i} x={244 + i * 62} y="44" width="54" height="14" rx="7" fill={i === 1 ? V.navy : V.soft} />
+      ))}
+      {/* the building set */}
+      <rect x="244" y="72" width="124" height="132" rx="12" fill="#eef4fa" />
+      <rect x="268" y="160" width="76" height="26" rx="5" fill={V.navy} />
+      <rect x="280" y="134" width="52" height="26" rx="5" fill={V.orange} />
+      <rect x="292" y="108" width="28" height="26" rx="5" fill={V.sky} />
+      {[276, 296, 316, 336].map((x) => (
+        <rect key={x} x={x - 4} y="155" width="8" height="5" rx="2" fill={V.navy} />
+      ))}
+      {[288, 308, 324].map((x) => (
+        <rect key={x} x={x - 4} y="129" width="8" height="5" rx="2" fill={V.orange} />
+      ))}
+      {/* the description, improved */}
+      <rect x="388" y="76" width="140" height="12" rx="6" fill={V.navy} />
+      {[104, 122, 140, 158, 176].map((y, i) => (
+        <g key={y}>
+          {(i === 1 || i === 3) && <rect className={fx.mark} x="384" y={y - 5} width={[0, 156, 0, 128, 0][i]} height="17" rx="5" fill="rgba(245,134,42,0.22)" />}
+          <rect x="388" y={y} width={[150, 148, 136, 120, 92][i]} height="7" rx="3.5" fill={i === 1 || i === 3 ? '#e9b98d' : V.soft} />
+        </g>
+      ))}
+      <rect x="388" y="194" width="74" height="20" rx="10" fill={V.orange} />
+    </svg>
+  );
+}
+
+/** local SEO: strong near the shop in Charlestown, gone across the river in Louisville */
+function LocalVisual() {
+  return (
+    <svg viewBox="0 0 600 250" className="absolute inset-0 h-full w-full" fill="none">
+      <path d="M0 196 C 130 170, 230 214, 330 168 C 420 126, 500 156, 600 118" stroke="#a9cfe9" strokeWidth="26" strokeLinecap="round" />
+      <path d="M0 196 C 130 170, 230 214, 330 168 C 420 126, 500 156, 600 118" stroke="#cfe5f4" strokeWidth="10" strokeLinecap="round" />
+      {/* the service area */}
+      <ellipse cx="320" cy="126" rx="172" ry="100" stroke={V.orange} strokeOpacity="0.55" strokeWidth="2" strokeDasharray="7 8" />
+      {/* Charlestown: visible */}
+      <circle className={fx.ping} cx="214" cy="92" r="14" fill={V.orange} fillOpacity="0.35" />
+      <path d="M214 104s-15-13-15-25a15 15 0 0 1 30 0c0 12-15 25-15 25Z" fill={V.orange} />
+      <circle cx="214" cy="79" r="5.5" fill="#fff" />
+      <text x="214" y="128" textAnchor="middle" fontSize="15" fontWeight="800" fill={V.navy} fontFamily="var(--font-montserrat)">
+        Charlestown
+      </text>
+      {/* Louisville: missing */}
+      <path d="M430 200s-15-13-15-25a15 15 0 0 1 30 0c0 12-15 25-15 25Z" fill="none" stroke="#9fb3c9" strokeWidth="2.4" strokeDasharray="5 4" />
+      <circle cx="430" cy="175" r="5" fill="#9fb3c9" />
+      <text x="430" y="224" textAnchor="middle" fontSize="15" fontWeight="800" fill="#8aa0b8" fontFamily="var(--font-montserrat)">
+        Louisville
+      </text>
+      {/* the business profile */}
+      <rect x="440" y="22" width="136" height="74" rx="12" fill="#fff" stroke={V.line} />
+      <rect x="454" y="36" width="70" height="9" rx="4.5" fill={V.navy} />
+      {[0, 1, 2, 3, 4].map((i) => (
+        <path
+          key={i}
+          transform={`translate(${458 + i * 16} 60)`}
+          d="M0 -6 1.8 -1.8 6.3 -1.6 2.8 1.3 4 5.7 0 3.2 -4 5.7 -2.8 1.3 -6.3 -1.6 -1.8 -1.8Z"
+          fill={V.orange}
+        />
+      ))}
+      <rect x="454" y="76" width="98" height="7" rx="3.5" fill={V.soft} />
+    </svg>
+  );
+}
+
+/** link building: one trusted publication your buyers read, against links from anywhere */
+function LinksVisual() {
+  const weak = [
+    [470, 46],
+    [520, 128],
+    [462, 206],
+    [140, 210],
+  ];
+  return (
+    <svg viewBox="0 0 600 250" className="absolute inset-0 h-full w-full" fill="none">
+      {weak.map(([x, y]) => (
+        <path key={`${x}${y}`} d={`M${x} ${y} L 318 125`} stroke="#b8c8da" strokeWidth="1.6" strokeDasharray="4 6" />
+      ))}
+      {weak.map(([x, y]) => (
+        <g key={`n${x}${y}`}>
+          <rect x={x - 28} y={y - 18} width="56" height="36" rx="9" fill="#fff" stroke={V.line} />
+          <rect x={x - 17} y={y - 7} width="34" height="5" rx="2.5" fill={V.soft} />
+          <rect x={x - 17} y={y + 3} width="22" height="5" rx="2.5" fill={V.soft} />
+        </g>
+      ))}
+      {/* the trade publication buyers already trust */}
+      <path className={fx.flow} d="M170 125 L 290 125" stroke={V.orange} strokeWidth="4" strokeLinecap="round" />
+      <rect x="62" y="80" width="110" height="90" rx="14" fill={V.navy} />
+      <rect x="78" y="96" width="78" height="10" rx="5" fill="rgba(255,255,255,0.85)" />
+      <rect x="78" y="116" width="36" height="34" rx="5" fill={V.sky} />
+      <rect x="122" y="118" width="34" height="5" rx="2.5" fill="rgba(255,255,255,0.4)" />
+      <rect x="122" y="130" width="34" height="5" rx="2.5" fill="rgba(255,255,255,0.4)" />
+      <rect x="122" y="142" width="24" height="5" rx="2.5" fill="rgba(255,255,255,0.4)" />
+      <circle cx="166" cy="84" r="12" fill={V.orange} stroke="#fff" strokeWidth="2.5" />
+      <path d="M161.5 84.5l3 3 5.5-6" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+      {/* your site */}
+      <circle className={fx.ping} cx="318" cy="125" r="30" fill={V.orange} fillOpacity="0.25" />
+      <rect x="290" y="97" width="56" height="56" rx="16" fill={V.orange} />
+      <path d="M306 128l12-10 12 10v12h-24Z" stroke={V.navy} strokeWidth="2.6" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+/** the five services in one explorer: pick one on the left, read it (with its diagram) on the right */
 function Services() {
-  const services: { icon: IconName; tone: string; title: string; body: string; link?: { href: string; label: string }; span: string }[] = [
+  const services: { icon: IconName; tone: string; title: string; body: string; visual: ReactNode; link?: { href: string; label: string } }[] = [
     {
       icon: 'search',
       tone: TILE_SKY,
       title: 'Keyword Research & SEO Strategy',
       body: 'We look at what you rank for, who shows up ahead of you, and what a customer means when they type in a search. A phrase that gets a few dozen searches can be worth your time if the people using it need exactly what you sell. Your first-year plan maps those searches to pages, flags gaps, and puts the work in order.',
-      span: 'col-span-2',
+      visual: <KeywordVisual />,
     },
     {
       icon: 'gear',
       tone: TILE_NAVY,
       title: 'Technical SEO & Website Audits',
       body: 'Can Google find and index the pages that bring you business? Can someone on a phone book an appointment or finish checking out? We check both. We look for broken redirects, duplicate pages, confusing navigation, and mobile issues. Our developers work alongside our SEO team, so we can fix many of the problems we find.',
-      span: 'col-span-2',
+      visual: <TechnicalVisual />,
     },
     {
       icon: 'doc',
       tone: TILE_ORANGE,
       title: 'On-Page SEO & Content Development',
       body: 'Say you sell building sets online. A parent shopping for an eight-year-old wants to know how tricky the build is and whether it’ll fit on the bedroom shelf. Your team probably answers those questions every week. We use what you know to improve product descriptions, organize category pages, and help shoppers find a set they’ll actually buy.',
-      span: 'col-span-2',
+      visual: <ContentVisual />,
     },
     {
       icon: 'pin',
       tone: TILE_ORANGE,
       title: 'Local SEO & Google Business Profile Management',
       body: 'A contractor might show up in Maps near the shop in Charlestown and disappear across the river in Louisville. We check visibility throughout your service area, then work on your Google Business Profile, listings, reviews, and location pages where there’s room to improve.',
+      visual: <LocalVisual />,
       link: { href: LOCAL_SEO, label: 'Explore our local SEO services' },
-      span: 'col-span-3',
     },
     {
       icon: 'link',
       tone: TILE_SKY,
       title: 'Link Building & Off-Page SEO',
       body: 'Before we pursue a link, we look at who reads the publication and why your business belongs there. A mention in a trade publication your buyers already trust has a reason to exist. A high Domain Rating alone tells us very little about who’s on the other end of that link.',
+      visual: <LinksVisual />,
       link: { href: LINK_BUILDING, label: 'Explore our link building services' },
-      span: 'col-span-3',
     },
   ];
   return (
@@ -559,101 +927,299 @@ function Services() {
         <RevealOnView>
           <Heading top="Our Search Engine" accent="Optimization Services" />
         </RevealOnView>
-        <ul className="mt-14 grid grid-cols-6 gap-6">
-          {services.map((s, i) => (
-            <RevealOnView
-              as="li"
-              key={s.title}
-              delay={(i % 3) * 140}
-              className={`${CARD} ${s.span} ${fx.sheen} group relative flex flex-col overflow-hidden p-9 transition-[transform,box-shadow] duration-300 hover:-translate-y-2 hover:shadow-[0_40px_70px_-36px_rgba(16,54,109,0.75)]`}
-            >
-              {/* top bar: sky, with an orange sweep on hover */}
-              <span aria-hidden className="absolute inset-x-0 top-0 h-[5px] bg-[linear-gradient(90deg,#8cc2e6,#60a0cc,#4a87b5)]" />
-              <span aria-hidden className="absolute left-0 top-0 h-[5px] w-full origin-left scale-x-0 bg-[linear-gradient(90deg,#ff9a45,#f5862a,#e0661a)] transition-transform duration-500 group-hover:scale-x-100" />
-              {/* big ghost number, top right */}
-              <span aria-hidden className="pointer-events-none absolute right-7 top-5 font-display text-[4.5rem] font-extrabold leading-none text-brand-navy/[0.06] transition-colors duration-300 group-hover:text-brand-orange/[0.16]">
-                {String(i + 1).padStart(2, '0')}
-              </span>
-              <span className="inline-block self-start transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
-                <Tile icon={s.icon} tone={s.tone} />
-              </span>
-              <h3 className="mt-6 font-display text-[1.4rem] font-extrabold leading-tight text-brand-navy transition-colors duration-300 group-hover:text-brand-deep">{s.title}</h3>
-              <p className="mt-4 flex-1 font-sans text-[1.05rem] leading-[1.75] text-brand-ink/75">{s.body}</p>
-              {s.link && <ExploreLink href={s.link.href}>{s.link.label}</ExploreLink>}
-            </RevealOnView>
-          ))}
-        </ul>
+        <RevealOnView delay={150} className="mt-14">
+          <ServicesExplorer
+            items={services.map((s) => ({
+              title: s.title,
+              icon: <Tile icon={s.icon} tone={s.tone} size="sm" />,
+              visual: s.visual,
+              body: <p>{s.body}</p>,
+              cta: s.link ? <ExploreLink href={s.link.href}>{s.link.label}</ExploreLink> : undefined,
+            }))}
+          />
+        </RevealOnView>
       </div>
     </section>
   );
 }
 
-/** the metal fabricator: which rack did the buyer mean? */
-function Manufacturer() {
-  const options = ['A finished cabinet', 'An open rack frame', 'Just the rails'];
+/* ------------------------------------------------------------------ manufacturer: the case, step by step */
+
+/** isometric projection: box `w` (x) by `d` (z), its lowest corner on `base`, centred on `cx` */
+function iso(cx: number, base: number, w: number, d: number) {
+  const ox = cx - ((w - d) * 0.866) / 2;
+  const oy = base - (w + d) * 0.5;
+  const p = (x: number, y: number, z: number) => `${(ox + (x - z) * 0.866).toFixed(1)} ${(oy + (x + z) * 0.5 - y).toFixed(1)}`;
+  const path = (...pts: [number, number, number][]) => `M${pts.map(([x, y, z]) => p(x, y, z)).join(' L')}`;
+  return { p, path, shape: (...pts: [number, number, number][]) => `${path(...pts)} Z` };
+}
+
+/** a small line drawing of one of the three parts the buyer might have meant */
+function MiniPart({ kind, cx, base, h = 74, stroke = '#17376a' }: { kind: 'cabinet' | 'frame' | 'rails'; cx: number; base: number; h?: number; stroke?: string }) {
+  const w = 30, d = 22, t = 5;
+  const { path, shape } = iso(cx, base, w, d);
+  const s = { stroke, strokeWidth: 1.8, strokeLinejoin: 'round' as const, strokeLinecap: 'round' as const };
+  if (kind === 'rails')
+    return (
+      <g {...s}>
+        {[0, w - t].map((x) => (
+          <g key={x}>
+            <path d={shape([x, 0, d], [x + t, 0, d], [x + t, h, d], [x, h, d])} fill="#fff" />
+            <path d={shape([x + t, 0, d], [x + t, 0, d - t], [x + t, h, d - t], [x + t, h, d])} fill="#e3ecf5" />
+          </g>
+        ))}
+      </g>
+    );
+  if (kind === 'frame')
+    return (
+      <g {...s} fill="none">
+        <path d={path([0, 0, 0], [0, h, 0])} strokeOpacity={0.35} />
+        <path d={shape([0, h, 0], [w, h, 0], [w, h, d], [0, h, d])} />
+        <path d={path([0, h, d], [0, 0, d], [w, 0, d], [w, 0, 0], [w, h, 0])} />
+        <path d={path([w, h, d], [w, 0, d])} />
+        <path d={path([0, h / 2, d], [w, h / 2, d], [w, h / 2, 0])} strokeWidth={1.3} />
+      </g>
+    );
   return (
-    <section className="bg-white py-28 text-brand-ink">
-      <div className={`${WRAP} grid grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] items-center gap-16`}>
+    <g {...s}>
+      <path d={shape([0, h, 0], [w, h, 0], [w, h, d], [0, h, d])} fill="#e9f1f9" />
+      <path d={shape([w, 0, d], [w, 0, 0], [w, h, 0], [w, h, d])} fill="#dbe6f2" />
+      <path d={shape([0, 0, d], [w, 0, d], [w, h, d], [0, h, d])} fill="#fff" />
+      <path d={shape([3, 4, d], [w - 3, 4, d], [w - 3, h - 4, d], [3, h - 4, d])} fill="none" strokeWidth={1.2} />
+      {[h - 14, h - 20, h - 26].map((y) => (
+        <path key={y} d={path([9, y, d], [w - 9, y, d])} strokeWidth={1.2} />
+      ))}
+    </g>
+  );
+}
+
+const ART = 'absolute inset-0 h-full w-full';
+
+/** 01: a fabrication shop reaching for data center work */
+function ShopArt() {
+  return (
+    <svg viewBox="0 0 260 160" className={ART} fill="none">
+      <path d="M18 130 H 242" stroke={V.line} strokeWidth="2" strokeLinecap="round" />
+      <rect x="98" y="30" width="13" height="34" fill="#fff" stroke={V.navy} strokeWidth="2" />
+      <path d="M28 130 V 74 L 58 54 V 74 L 88 54 V 74 L 118 54 V 130 Z" fill="#fff" stroke={V.navy} strokeWidth="2" strokeLinejoin="round" />
+      {[40, 64, 88].map((x) => (
+        <rect key={x} x={x} y="84" width="16" height="11" rx="2" fill={V.soft} stroke={V.navy} strokeWidth="1.4" />
+      ))}
+      <rect x="60" y="106" width="28" height="24" rx="2" fill={V.sky} />
+      <path className={fx.flow} d="M130 96 H 170" stroke={V.orange} strokeWidth="2.6" strokeLinecap="round" />
+      <path d="M166 89l7 7-7 7" stroke={V.orange} strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+      <rect x="184" y="56" width="50" height="74" rx="7" fill={V.navy} />
+      {[0, 1, 2, 3].map((i) => (
+        <g key={i}>
+          <rect x="192" y={66 + i * 15} width="34" height="8" rx="2.5" fill="rgba(255,255,255,0.22)" />
+          <circle cx="220" cy={70 + i * 15} r="2" fill={i % 2 ? V.orange : V.sky} />
+        </g>
+      ))}
+      <circle cx="234" cy="56" r="12" fill={V.orange} />
+      <path d="M234 50v12M228 56h12" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/** 02: the search sounded good; the drawings told a different story */
+function DrawingsArt() {
+  const { shape, path } = iso(170, 132, 30, 22);
+  return (
+    <svg viewBox="0 0 260 160" className={ART} fill="none">
+      <defs>
+        <pattern id="mf-grid" width="12" height="12" patternUnits="userSpaceOnUse">
+          <path d="M12 0H0V12" stroke="rgba(255,255,255,0.16)" fill="none" />
+        </pattern>
+      </defs>
+      <g transform="rotate(-6 160 96)">
+        <rect x="84" y="46" width="152" height="104" rx="8" fill="#1d4f8f" />
+        <rect x="84" y="46" width="152" height="104" rx="8" fill="url(#mf-grid)" />
+        <g stroke="rgba(255,255,255,0.9)" strokeWidth="1.6" strokeLinejoin="round">
+          <path d={shape([0, 0, 22], [30, 0, 22], [30, 50, 22], [0, 50, 22])} />
+          <path d={shape([30, 0, 22], [30, 0, 0], [30, 50, 0], [30, 50, 22])} />
+          <path d={shape([0, 50, 0], [30, 50, 0], [30, 50, 22], [0, 50, 22])} />
+          <path d={path([0, 25, 22], [30, 25, 22])} strokeWidth="1.1" />
+        </g>
+        <path d="M100 138 H 136 M100 134 v8 M136 134 v8" stroke="#8cc2e6" strokeWidth="1.2" />
+      </g>
+      <rect x="14" y="22" width="196" height="42" rx="21" fill="#fff" stroke={V.line} />
+      <circle cx="37" cy="41" r="7" stroke={V.orange} strokeWidth="2.6" />
+      <path d="M42 46l5 5" stroke={V.orange} strokeWidth="2.6" strokeLinecap="round" />
+      <text x="54" y="48" fontSize="15.5" fontWeight="800" fill={V.navy} fontFamily="var(--font-montserrat)">
+        &ldquo;Server racks&rdquo;
+      </text>
+      <rect className={fx.blink} x="192" y="32" width="2.4" height="19" fill={V.orange} />
+    </svg>
+  );
+}
+
+/** 03: which one did the buyer mean? */
+function PartsArt() {
+  const xs: [number, 'cabinet' | 'frame' | 'rails'][] = [
+    [58, 'cabinet'],
+    [130, 'frame'],
+    [202, 'rails'],
+  ];
+  return (
+    <svg viewBox="0 0 260 160" className={ART} fill="none">
+      <path d="M22 140 H 238" stroke={V.line} strokeWidth="2" strokeLinecap="round" />
+      {xs.map(([cx, kind], i) => (
+        <g key={kind}>
+          <ellipse className={fx.consider} style={{ animationDelay: `${i * 2}s` }} cx={cx} cy="92" rx="38" ry="56" fill="url(#mf-glow)" />
+          <MiniPart kind={kind} cx={cx} base={138} />
+          <circle cx={cx + 24} cy="34" r="11" fill={V.orange} />
+          <text x={cx + 24} y="39" textAnchor="middle" fontSize="14" fontWeight="800" fill={V.navy} fontFamily="var(--font-montserrat)">
+            ?
+          </text>
+        </g>
+      ))}
+      <defs>
+        <radialGradient id="mf-glow">
+          <stop offset="0" stopColor={V.orange} stopOpacity="0.3" />
+          <stop offset="1" stopColor={V.orange} stopOpacity="0" />
+        </radialGradient>
+      </defs>
+    </svg>
+  );
+}
+
+/** 04: one page for rack and cabinet fabrication; the chassis page waits */
+function PagesArt() {
+  return (
+    <svg viewBox="0 0 260 160" className={ART} fill="none">
+      <rect x="30" y="24" width="112" height="118" rx="12" fill="#fff" />
+      <path d="M30 36a12 12 0 0 1 12-12h88a12 12 0 0 1 12 12v6H30Z" fill={V.orange} />
+      <MiniPart kind="cabinet" cx={66} base={116} h={48} />
+      <MiniPart kind="frame" cx={106} base={116} h={48} />
+      <rect x="44" y="124" width="70" height="5" rx="2.5" fill={V.soft} />
+      <rect x="44" y="133" width="46" height="5" rx="2.5" fill={V.soft} />
+      <circle cx="142" cy="26" r="13" fill={V.orange} stroke="#17376a" strokeWidth="3" />
+      <path d="M136.5 26.5l4 4 7-8" stroke="#17376a" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+      <rect x="164" y="40" width="78" height="102" rx="12" stroke="rgba(255,255,255,0.45)" strokeWidth="2" strokeDasharray="6 6" />
+      <path d="M180 96 l22 -11 l26 13 l-22 11 Z M180 96 v8 l26 13 v-8 M228 98 v8 l-22 11" stroke="rgba(255,255,255,0.45)" strokeWidth="1.6" strokeDasharray="4 4" strokeLinejoin="round" />
+      <rect x="226" y="26" width="30" height="30" rx="9" fill="rgba(255,255,255,0.14)" />
+      <path d="M237 34v14M245 34v14" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/** the cost of not asking: an afternoon on the clock and a quote for the wrong part */
+function EstimatorArt() {
+  return (
+    <svg aria-hidden viewBox="0 0 300 180" className="h-[180px] w-[300px]" fill="none">
+      <circle cx="78" cy="94" r="50" fill="#fff" stroke={V.navy} strokeWidth="3" />
+      <path d="M78 94 L78 44 A50 50 0 0 1 121.3 119 Z" fill={V.orange} fillOpacity="0.22" />
+      {Array.from({ length: 12 }, (_, i) => {
+        const a = (i * Math.PI) / 6;
+        return <path key={i} d={`M${78 + 42 * Math.sin(a)} ${94 - 42 * Math.cos(a)} L${78 + 47 * Math.sin(a)} ${94 - 47 * Math.cos(a)}`} stroke={V.navy} strokeWidth={i % 3 ? 1.4 : 2.6} strokeLinecap="round" />;
+      })}
+      <path d="M78 94 L101 104" stroke={V.navy} strokeWidth="4" strokeLinecap="round" />
+      <path className={fx.spin} style={{ transformOrigin: '78px 94px' }} d="M78 94 L78 58" stroke={V.orange} strokeWidth="3" strokeLinecap="round" />
+      <circle cx="78" cy="94" r="4.5" fill={V.navy} />
+      <g transform="rotate(5 220 96)">
+        <rect x="160" y="24" width="120" height="146" rx="10" fill="#fff" stroke={V.line} />
+        <path d="M160 34a10 10 0 0 1 10-10h100a10 10 0 0 1 10 10v10H160Z" fill={V.navy} />
+        {[60, 74, 88, 102].map((y, i) => (
+          <g key={y}>
+            <rect x="174" y={y} width={[58, 44, 52, 38][i]} height="6" rx="3" fill={V.soft} />
+            <rect x="248" y={y} width="20" height="6" rx="3" fill={V.soft} />
+          </g>
+        ))}
+        <path d="M174 122 H 268" stroke={V.line} />
+        <rect x="174" y="134" width="40" height="9" rx="4" fill={V.navy} fillOpacity="0.8" />
+        <rect x="236" y="134" width="32" height="9" rx="4" fill={V.navy} fillOpacity="0.8" />
+      </g>
+      <g transform="rotate(-14 232 104)">
+        <rect x="190" y="86" width="84" height="36" rx="8" stroke={V.orange} strokeWidth="3" fill="rgba(255,246,238,0.85)" />
+        <path d="M222 96l16 16M238 96l-16 16" stroke={V.orange} strokeWidth="3.4" strokeLinecap="round" />
+      </g>
+    </svg>
+  );
+}
+
+/**
+ * "What That Looks Like for a Manufacturer" as a case told in four steps along a rail (the paragraph,
+ * sentence by sentence, in order, each with its own small drawing; the decision in navy), then the
+ * paragraph's last line as the takeaway, with the afternoon on the clock and the wrong quote stamped.
+ */
+function Manufacturer() {
+  const steps: { text: ReactNode; art: ReactNode }[] = [
+    { text: <>A metal fabricator wanted more data center work.</>, art: <ShopArt /> },
+    { text: <>&ldquo;Server racks&rdquo; sounded promising until we got into the drawings.</>, art: <DrawingsArt /> },
+    { text: <>Did the buyer need a finished cabinet, an open rack frame, or just the rails?</>, art: <PartsArt /> },
+    {
+      text: <>We grouped rack and cabinet fabrication together and held off on a server chassis page until the shop confirmed it wanted those jobs.</>,
+      art: <PagesArt />,
+    },
+  ];
+  return (
+    <section className="relative isolate overflow-hidden bg-white py-28 text-brand-ink">
+      <span aria-hidden className="absolute -right-48 -top-24 -z-10 h-[560px] w-[560px] rounded-full bg-[radial-gradient(circle,rgba(96,160,204,0.14),rgba(96,160,204,0)_65%)]" />
+      <div className={WRAP}>
         <RevealOnView>
           <Heading top="What That Looks Like" accent="for a Manufacturer" />
-          <p className={`${BODY} mt-7`}>
-            A metal fabricator wanted more data center work. &ldquo;Server racks&rdquo; sounded promising until we got into the drawings. Did the buyer need a
-            finished cabinet, an open rack frame, or just the rails? We grouped rack and cabinet fabrication together and held off on a server chassis page until the
-            shop confirmed it wanted those jobs. That&rsquo;s a better time to ask than after the estimator spends an afternoon quoting the wrong part.
-          </p>
         </RevealOnView>
 
+        <RevealOnView delay={100} className="group relative mt-14">
+          <ol className="relative grid grid-cols-[1fr_1fr_1fr_1.32fr] gap-6">
+            {steps.map((s, i) => {
+              const last = i === steps.length - 1;
+              return (
+                <li
+                  key={i}
+                  className="relative flex flex-col items-start transition-[opacity,transform] duration-700 ease-out group-data-[reveal-state=armed]:translate-y-6 group-data-[reveal-state=armed]:opacity-0"
+                  style={{ transitionDelay: `${300 + i * 420}ms` }}
+                >
+                  <span
+                    aria-hidden
+                    className={`relative grid h-14 w-14 place-items-center rounded-full font-display text-[1.05rem] font-extrabold ring-[6px] ring-white ${
+                      last ? 'bg-brand-orange text-brand-navy' : 'bg-brand-navy text-white'
+                    }`}
+                  >
+                    {last && <span className={`${fx.ping} absolute inset-0 rounded-full bg-brand-orange/40`} />}
+                    <span className="relative">{last ? <Icon name="check" className="h-5 w-5" stroke={3} /> : String(i + 1).padStart(2, '0')}</span>
+                  </span>
+                  {/* the rail on to the next step: grey track, filled in as the case moves on */}
+                  {!last && (
+                    <span aria-hidden className="absolute left-[68px] right-[-12px] top-[27px] h-[3px] overflow-hidden rounded-full bg-[#e3ebf4]">
+                      <span
+                        className="absolute inset-0 origin-left rounded-full transition-transform duration-700 ease-out group-data-[reveal-state=armed]:scale-x-0"
+                        style={{ transitionDelay: `${600 + i * 420}ms`, background: ['linear-gradient(90deg,#60a0cc,#7d9bb8)', 'linear-gradient(90deg,#7d9bb8,#c08e5f)', 'linear-gradient(90deg,#c08e5f,#f5862a)'][i] }}
+                      />
+                    </span>
+                  )}
+                  <span aria-hidden className="h-5" />
+                  <div
+                    className={`flex w-full flex-1 flex-col overflow-hidden rounded-[24px] transition-[transform,box-shadow] duration-300 hover:-translate-y-1.5 ${
+                      last
+                        ? 'bg-[linear-gradient(160deg,#1f4a86,#10366d)] shadow-[0_40px_70px_-40px_rgba(16,54,109,0.9)]'
+                        : 'bg-white shadow-[0_30px_60px_-44px_rgba(16,54,109,0.65)] ring-1 ring-inset ring-[#e3ebf4] hover:shadow-[0_36px_64px_-40px_rgba(16,54,109,0.7)]'
+                    }`}
+                  >
+                    <div aria-hidden className={`relative h-[168px] ${last ? 'bg-white/[0.05]' : 'bg-[linear-gradient(160deg,#f2f7fc,#e6eff8)]'}`}>
+                      {s.art}
+                    </div>
+                    <p className={`px-6 pb-7 pt-6 font-display text-[1.08rem] font-semibold leading-[1.6] ${last ? 'text-white' : 'text-brand-navy'}`}>{s.text}</p>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </RevealOnView>
+
+        {/* the takeaway */}
         <RevealOnView
-          as="figure"
-          from="right"
-          delay={150}
-          className="relative overflow-hidden rounded-[26px] bg-white shadow-[0_40px_80px_-40px_rgba(16,54,109,0.55)] ring-1 ring-[#dbe7f2]"
+          delay={200}
+          className="group relative mt-10 grid grid-cols-[minmax(0,1fr)_300px] items-center gap-12 overflow-hidden rounded-[28px] bg-[#fff6ee] py-9 pl-14 pr-12 ring-1 ring-inset ring-[#fbe1c8]"
         >
-          {/* a search box, the query still being typed */}
-          <figcaption className="relative bg-[linear-gradient(120deg,#10366d_0%,#17376a_60%,#1f559b_100%)] px-7 py-5 text-white">
-            <span aria-hidden className="pointer-events-none absolute -right-10 -top-12 h-40 w-40 rounded-full bg-[radial-gradient(circle,rgba(245,134,42,0.35),rgba(245,134,42,0)_65%)]" />
-            <span className="relative flex items-center gap-3 rounded-full bg-white px-5 py-3 text-brand-navy shadow-[0_12px_26px_-14px_rgba(0,0,0,0.6)]">
-              <Icon name="search" className="h-5 w-5 text-brand-orange" stroke={2.6} />
-              <span className="font-display text-[1.15rem] font-extrabold">
-                &ldquo;Server racks&rdquo;
-                <span aria-hidden className={`${fx.caret} text-brand-orange`} />
-              </span>
+          <span aria-hidden className="absolute bottom-0 left-0 top-0 w-[6px] bg-[linear-gradient(180deg,#ff9a45,#e0661a)]" />
+          <p className="font-display text-[1.8rem] font-extrabold leading-[1.38] text-brand-navy">
+            That&rsquo;s a better time to ask than after the estimator spends an afternoon{' '}
+            <span className="bg-[linear-gradient(transparent_60%,rgba(245,134,42,0.38)_60%)] bg-no-repeat transition-[background-size] delay-700 duration-[1200ms] ease-out [background-size:100%_100%] group-data-[reveal-state=armed]:[background-size:0%_100%]">
+              quoting the wrong part.
             </span>
-          </figcaption>
-          <p className="px-7 pt-6 font-display text-[1.12rem] font-bold text-brand-navy">Did the buyer need&hellip;</p>
-          <ul className="grid gap-3 px-7 pb-6 pt-4">
-            {options.map((o, i) => (
-              <RevealOnView
-                as="li"
-                key={o}
-                delay={400 + i * 160}
-                from="right"
-                className="group flex cursor-default items-center gap-4 rounded-[16px] bg-[#f7f9fc] px-5 py-4 ring-1 ring-inset ring-[#e3ebf4] transition-[background-color,box-shadow,transform] duration-300 hover:translate-x-1.5 hover:bg-white hover:shadow-[0_18px_34px_-22px_rgba(16,54,109,0.6)] hover:ring-brand-orange/40"
-              >
-                <span className="transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
-                  <Tile icon="rack" tone={[TILE_SKY, TILE_NAVY, TILE_ORANGE][i]} size="sm" />
-                </span>
-                <span className="font-display text-[1.15rem] font-extrabold text-brand-navy">{o}</span>
-                <span aria-hidden className="ml-auto font-display text-[1.6rem] font-extrabold text-brand-orange opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                  ?
-                </span>
-              </RevealOnView>
-            ))}
-          </ul>
-          <div className="grid grid-cols-2 border-t border-[#e8eef5]">
-            <div className="flex items-center gap-3 px-7 py-5">
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand-orange text-brand-navy">
-                <Icon name="check" className="h-4 w-4" stroke={3} />
-              </span>
-              <span className="font-sans text-[1rem] font-semibold leading-snug text-brand-ink/80">Rack and cabinet fabrication together</span>
-            </div>
-            <div className="flex items-center gap-3 border-l border-[#e8eef5] bg-[#f7f9fc] px-7 py-5">
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#e6edf5] text-brand-ink/50">
-                <Icon name="x" className="h-4 w-4" stroke={2.6} />
-              </span>
-              <span className="font-sans text-[1rem] font-semibold leading-snug text-brand-ink/55">Held off on a server chassis page</span>
-            </div>
-          </div>
+          </p>
+          <EstimatorArt />
         </RevealOnView>
       </div>
     </section>
@@ -818,67 +1384,270 @@ function GreaterLouisville() {
   );
 }
 
-/** case study: from brand-name only to 100+ keywords, and the lead funnel */
-function FoundersName() {
-  const funnel: { n: string; label: string; tone: string }[] = [
-    { n: '51', label: 'leads', tone: 'bg-white/[0.08] text-white ring-1 ring-inset ring-white/15' },
-    { n: '29', label: 'qualified', tone: 'bg-white/[0.14] text-white ring-1 ring-inset ring-white/20' },
-    { n: '12', label: 'confirmed projects', tone: 'bg-brand-orange text-brand-navy' },
-  ];
+/** a person in a circle (decorative); `hat` gives them a hard hat */
+function Person({ cx, cy, r, fill, ink, ring, hat = false }: { cx: number; cy: number; r: number; fill: string; ink: string; ring?: string; hat?: boolean }) {
+  const s = r / 20;
   return (
-    <section className="bg-white py-28 text-brand-ink">
+    <g>
+      <circle cx={cx} cy={cy} r={r} fill={fill} stroke={ring} strokeWidth={ring ? 2 : 0} />
+      <circle cx={cx} cy={cy - 4 * s} r={5.2 * s} fill={ink} />
+      <path d={`M${cx - 9.5 * s} ${cy + 12 * s} a ${9.5 * s} ${8.5 * s} 0 0 1 ${19 * s} 0 Z`} fill={ink} />
+      {hat && <path d={`M${cx - 8 * s} ${cy - 6.5 * s} a ${8 * s} ${7.5 * s} 0 0 1 ${16 * s} 0 h ${2.5 * s} v ${2 * s} h ${-21 * s} v ${-2 * s} Z`} fill="#f5862a" />}
+    </g>
+  );
+}
+
+const FN_DRAW =
+  'transition-[stroke-dashoffset] duration-[900ms] ease-out [stroke-dashoffset:0] group-data-[reveal-state=armed]:[stroke-dashoffset:1]';
+
+/** the founder's reputation: people who knew the name, connected; the plant manager outside, searching */
+function ReputationArt() {
+  const ring = [0, 1, 2, 3, 4, 5].map((k) => {
+    const a = (k / 6) * Math.PI * 2 - Math.PI / 2;
+    return [210 + Math.cos(a) * 88, 150 + Math.sin(a) * 88] as const;
+  });
+  return (
+    <svg viewBox="0 -8 560 316" className="h-full w-full" fill="none">
+      <circle cx="210" cy="150" r="124" fill="rgba(96,160,204,0.09)" stroke="rgba(96,160,204,0.45)" strokeWidth="1.6" strokeDasharray="5 6" />
+      {ring.map(([x, y], k) => {
+        const [nx, ny] = ring[(k + 1) % 6];
+        return <path key={`r${k}`} d={`M${x} ${y} L${nx} ${ny}`} stroke="#c9d8e8" strokeWidth="1.6" />;
+      })}
+      {ring.map(([x, y], k) => (
+        <path key={`s${k}`} pathLength={1} strokeDasharray="1" className={FN_DRAW} style={{ transitionDelay: `${300 + k * 120}ms` }} d={`M210 150 L${x} ${y}`} stroke="#60a0cc" strokeWidth="2.2" />
+      ))}
+      {/* word getting around */}
+      {[0, 3].map((k) => {
+        const [x, y] = ring[k];
+        const mx = (210 + x) / 2 + 12, my = (150 + y) / 2 - 4;
+        return (
+          <g key={`b${k}`} className={fx.float} style={{ animationDelay: `${k * 0.6}s` }}>
+            <path d={`M${mx - 13} ${my - 9} h26 a5 5 0 0 1 5 5 v8 a5 5 0 0 1 -5 5 h-16 l-6 5 v-5 h-4 a5 5 0 0 1 -5 -5 v-8 a5 5 0 0 1 5 -5 Z`} fill="#f5862a" />
+            {[-7, 0, 7].map((d) => (
+              <circle key={d} cx={mx + d} cy={my} r="1.8" fill="#17376a" />
+            ))}
+          </g>
+        );
+      })}
+      {ring.map(([x, y], k) => (
+        <Person key={`p${k}`} cx={x} cy={y} r={17} fill="#fff" ink="#17376a" ring="#c9d8e8" />
+      ))}
+      {/* the founder */}
+      <circle cx="210" cy="150" r="38" stroke="#f5862a" strokeWidth="3" />
+      <Person cx={210} cy={150} r={31} fill="#17376a" ink="#fff" />
+      <text x="210" y="296" textAnchor="middle" fontSize="15" fontWeight="800" fill="#60a0cc" fontFamily="var(--font-montserrat)">
+        If you knew the name
+      </text>
+
+      {/* the plant manager, outside it */}
+      <path d="M440 150 H 338" stroke="#9fb3c9" strokeWidth="2" strokeDasharray="4 6" />
+      <circle cx="384" cy="150" r="12" fill="#fff" stroke="#c9d8e8" />
+      <path d="M379 145l10 10M389 145l-10 10" stroke="#8aa0b8" strokeWidth="2.2" strokeLinecap="round" />
+      <rect x="418" y="70" width="124" height="34" rx="17" fill="#fff" stroke="#dbe6f1" />
+      <circle cx="437" cy="87" r="6" stroke="#f5862a" strokeWidth="2.4" />
+      <path d="M441.5 91.5l4 4" stroke="#f5862a" strokeWidth="2.4" strokeLinecap="round" />
+      <rect x="452" y="83" width="58" height="8" rx="4" fill="#dbe6f1" />
+      <circle className={fx.ping} cx="528" cy="87" r="10" fill="rgba(245,134,42,0.3)" />
+      <circle cx="528" cy="87" r="10" fill="#f5862a" />
+      <text x="528" y="92" textAnchor="middle" fontSize="13" fontWeight="800" fill="#17376a" fontFamily="var(--font-montserrat)">
+        ?
+      </text>
+      <Person cx={470} cy={152} r={27} fill="url(#fn-sky)" ink="#fff" hat />
+      <text x="470" y="206" textAnchor="middle" fontSize="15" fontWeight="800" fill="#17376a" fontFamily="var(--font-montserrat)">
+        plant manager
+      </text>
+      <defs>
+        <linearGradient id="fn-sky" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#7db6dc" />
+          <stop offset="1" stopColor="#1f559b" />
+        </linearGradient>
+      </defs>
+    </svg>
+  );
+}
+
+/** the pages we built: the plant manager's search landing on an installation-job page (with a conveyor on it) */
+function JobPagesArt() {
+  return (
+    <svg viewBox="0 0 560 300" className="h-full w-full" fill="none">
+      <defs>
+        <clipPath id="fn-hero">
+          <rect x="244" y="134" width="268" height="92" rx="10" />
+        </clipPath>
+      </defs>
+      {/* the search */}
+      <Person cx={42} cy={52} r={22} fill="url(#fn-sky2)" ink="#fff" hat />
+      <rect x="76" y="30" width="256" height="44" rx="22" fill="#fff" stroke="#dbe6f1" />
+      <circle cx="98" cy="51" r="7" stroke="#f5862a" strokeWidth="2.6" />
+      <path d="M103 56l5 5" stroke="#f5862a" strokeWidth="2.6" strokeLinecap="round" />
+      <text x="115" y="57" fontSize="15" fontWeight="800" fill="#17376a" fontFamily="var(--font-montserrat)">
+        install a conveyor system
+      </text>
+      <path className={fx.flow} d="M170 80 C 170 150, 190 172, 222 172" stroke="#f5862a" strokeWidth="2.6" strokeLinecap="round" />
+      <path d="M215 165l8 7-8 7" stroke="#f5862a" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+
+      {/* more installation-job pages behind */}
+      <rect x="252" y="82" width="300" height="190" rx="14" fill="#fff" stroke="#e3ebf4" />
+      <rect x="240" y="91" width="300" height="190" rx="14" fill="#fff" stroke="#dbe6f1" />
+      {/* the conveyor installation page */}
+      <rect x="228" y="100" width="300" height="190" rx="14" fill="#fff" stroke="#c9d8e8" />
+      <path d="M228 114a14 14 0 0 1 14-14h272a14 14 0 0 1 14 14v8H228Z" fill="#17376a" />
+      {[244, 256, 268].map((x) => (
+        <circle key={x} cx={x} cy="111" r="3" fill="rgba(255,255,255,0.45)" />
+      ))}
+      <rect x="244" y="134" width="268" height="92" rx="10" fill="#eef4fa" />
+      <g clipPath="url(#fn-hero)">
+        {[0, 1].map((k) => (
+          <g key={k} className={fx.belt} style={{ animationDelay: `${k * -3}s` }}>
+            <rect x="250" y="172" width="28" height="24" rx="3" fill="#f5862a" />
+            <path d="M250 180 h28" stroke="rgba(23,55,106,0.25)" />
+            <rect x="300" y="178" width="22" height="18" rx="3" fill="#c9a27a" />
+            <rect x="344" y="168" width="30" height="28" rx="3" fill="#60a0cc" />
+          </g>
+        ))}
+      </g>
+      <rect x="262" y="196" width="232" height="13" rx="6.5" fill="#17376a" />
+      {[272, 300, 328, 356, 384, 412, 440, 468, 484].map((x) => (
+        <circle key={x} cx={x} cy="202.5" r="3.6" fill="#8cc2e6" />
+      ))}
+      <path d="M280 209 v15 M476 209 v15 M378 209 v15" stroke="#17376a" strokeWidth="3" strokeLinecap="round" />
+      <rect x="244" y="240" width="150" height="8" rx="4" fill="#dbe6f1" />
+      <rect x="244" y="256" width="104" height="7" rx="3.5" fill="#e9eff6" />
+      <rect x="420" y="246" width="92" height="28" rx="14" fill="#f5862a" />
+      <defs>
+        <linearGradient id="fn-sky2" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#7db6dc" />
+          <stop offset="1" stopColor="#1f559b" />
+        </linearGradient>
+      </defs>
+    </svg>
+  );
+}
+
+/**
+ * case study in four beats: the name (a word-of-mouth network with the plant manager left outside),
+ * the pages (his search landing on an installation-job page), the first year (keywords, drawn to
+ * scale), and the leads (a funnel drawn to scale). Every word is the client's; the two paragraphs
+ * are kept in order, the second split by sentence across the beats it describes.
+ */
+function FoundersName() {
+  const funnel = [
+    { n: 51, label: 'leads', fill: 'bg-[linear-gradient(90deg,#8cc2e6,#60a0cc)]' },
+    { n: 29, label: 'qualified', fill: 'bg-[linear-gradient(90deg,#d6e6f3,#a9c6e0)]' },
+    { n: 12, label: 'confirmed projects', fill: 'bg-[linear-gradient(90deg,#ff9a45,#e0661a)]' },
+  ];
+  const cardArt = 'relative h-[300px] bg-[linear-gradient(160deg,#f6f9fc,#eaf1f8)] px-6 pt-5';
+  const cardFoot = 'flex flex-1 items-center gap-4 border-t border-[#e8eef5] px-8 py-7';
+  const cardDot = 'grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand-orange text-brand-navy';
+  const cardText = 'font-sans text-[1.08rem] leading-[1.7] text-brand-ink/80';
+  return (
+    <section className="relative isolate overflow-hidden bg-white py-28 text-brand-ink">
+      <span aria-hidden className="absolute -left-48 top-1/3 -z-10 h-[560px] w-[560px] rounded-full bg-[radial-gradient(circle,rgba(96,160,204,0.14),rgba(96,160,204,0)_65%)]" />
       <div className={WRAP}>
-        <RevealOnView className={`relative overflow-hidden rounded-[32px] ${NAVY_PANEL} px-16 py-16 text-white shadow-[0_40px_80px_-44px_rgba(16,54,109,0.9)]`}>
-          <span aria-hidden className="absolute inset-x-0 top-0 h-[5px] bg-[linear-gradient(90deg,#ff9a45,#f5862a,#e0661a)]" />
-          <span aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(245,134,42,0.28),rgba(245,134,42,0)_65%)]" />
-          <div className="relative grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-14">
-            <div>
-              <Heading top="The Buyers Who Hadn’t Heard" accent="the Founder’s Name" light />
-              <p className={`${BODY_LIGHT} mt-7`}>
+        <RevealOnView>
+          <Heading top="The Buyers Who Hadn’t Heard" accent="the Founder’s Name" />
+        </RevealOnView>
+
+        {/* the name, then the pages */}
+        <div className="mt-12 grid grid-cols-2 gap-6">
+          <RevealOnView className={`${CARD} group flex flex-col overflow-hidden`}>
+            <div aria-hidden className={cardArt}>
+              <ReputationArt />
+            </div>
+            <div className={cardFoot}>
+              <span aria-hidden className={cardDot}>
+                <Icon name="chat" className="h-5 w-5" stroke={2.3} />
+              </span>
+              <p className={cardText}>
                 For years, an industrial installation company grew on its founder&rsquo;s reputation. If you knew the name, you could find the crew. If you were a
                 plant manager looking for someone to install a conveyor system, that was a different story.
               </p>
-              <p className={`${BODY_LIGHT} mt-4`}>
-                We built pages around the installation jobs the crew wanted to quote. In the first year, the company went from ranking only for its brand name to
-                ranking for over 100 additional keywords. For 60 of those, it was competing for the top three spots on Google.
-              </p>
             </div>
+          </RevealOnView>
+          <RevealOnView delay={150} className={`${CARD} group flex flex-col overflow-hidden`}>
+            <div aria-hidden className={cardArt}>
+              <JobPagesArt />
+            </div>
+            <div className={cardFoot}>
+              <span aria-hidden className={cardDot}>
+                <Icon name="doc" className="h-5 w-5" stroke={2.3} />
+              </span>
+              <p className={cardText}>We built pages around the installation jobs the crew wanted to quote.</p>
+            </div>
+          </RevealOnView>
+        </div>
 
-            <div className="flex flex-col justify-center gap-5">
-              <div className="grid grid-cols-2 gap-4">
-                <div className="rounded-[22px] bg-white/[0.07] p-7 ring-1 ring-inset ring-white/15 backdrop-blur-sm transition-[transform,background-color] duration-300 hover:-translate-y-1 hover:bg-white/[0.12]">
-                  <p className="font-display text-[3.2rem] font-extrabold leading-none">
-                    <CountUp value={100} suffix="+" />
-                  </p>
-                  <p className="mt-3 font-sans text-[1rem] font-semibold text-paper/70">additional keywords</p>
-                </div>
-                <div className="rounded-[22px] bg-white/[0.07] p-7 ring-1 ring-inset ring-white/15 backdrop-blur-sm transition-[transform,background-color] duration-300 hover:-translate-y-1 hover:bg-white/[0.12]">
-                  <p className="font-display text-[3.2rem] font-extrabold leading-none text-brand-orange">
-                    <CountUp value={60} />
-                  </p>
-                  <p className="mt-3 font-sans text-[1rem] font-semibold text-paper/70">competing for the top three spots on Google</p>
-                </div>
+        {/* the first year, and the leads */}
+        <RevealOnView
+          delay={100}
+          className={`${NAVY_PANEL} group relative mt-6 grid grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)] gap-12 overflow-hidden rounded-[32px] px-12 py-12 text-white shadow-[0_50px_90px_-50px_rgba(16,54,109,0.9)]`}
+        >
+          <span aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:40px_40px]" />
+          <span aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(245,134,42,0.3),rgba(245,134,42,0)_65%)]" />
+
+          {/* keywords, to scale */}
+          <div className="relative">
+            <p className="font-sans text-[1.1rem] leading-[1.7] text-paper/85">
+              In the first year, the company went from ranking only for its brand name to ranking for over 100 additional keywords. For 60 of those, it was
+              competing for the top three spots on Google.
+            </p>
+            <div aria-hidden className="mt-8 grid gap-5">
+              <div>
+                <p className="font-display text-[0.95rem] font-bold text-paper/60">only for its brand name</p>
+                <span className="mt-2 block h-9 rounded-[10px] bg-white/[0.06] ring-1 ring-inset ring-white/10">
+                  <span className="block h-full w-[14px] rounded-[10px] bg-white/70" />
+                </span>
               </div>
-
-              <div className="rounded-[24px] bg-white/[0.05] p-7 ring-1 ring-inset ring-white/12">
-                <div className="flex items-center gap-3">
-                  {funnel.map((f, i) => (
-                    <div key={f.label} className="contents">
-                      {i > 0 && <Icon name="chevron" className="h-5 w-5 shrink-0 text-brand-orange" stroke={2.8} />}
-                      <RevealOnView delay={300 + i * 220} from="right" className={`flex-1 rounded-[18px] px-5 py-5 text-center transition-transform duration-300 hover:-translate-y-1 ${f.tone}`}>
-                        <p className="font-display text-[2.4rem] font-extrabold leading-none">
-                          <CountUp value={Number(f.n)} duration={1000 + i * 250} />
-                        </p>
-                        <p className="mt-2 font-sans text-[0.92rem] font-semibold opacity-80">{f.label}</p>
-                      </RevealOnView>
-                    </div>
-                  ))}
-                </div>
-                <p className="mt-6 font-display text-[1.12rem] font-bold leading-snug text-paper/90">
-                  Organic search brought in 51 leads. The team qualified 29 of them and turned 12 into confirmed projects.
+              <div>
+                <p className="flex items-baseline gap-3">
+                  <span className="font-display text-[2.6rem] font-extrabold leading-none">
+                    <CountUp value={100} suffix="+" />
+                  </span>
+                  <span className="font-display text-[0.95rem] font-bold text-paper/75">additional keywords</span>
+                </p>
+                <span className="mt-3 flex h-9 overflow-hidden rounded-[10px]">
+                  <span
+                    className="h-full origin-left bg-[linear-gradient(90deg,#ff9a45,#f5862a)] transition-transform delay-300 duration-1000 ease-out group-data-[reveal-state=armed]:scale-x-0"
+                    style={{ width: '60%' }}
+                  />
+                  <span
+                    className="h-full origin-left border-l-2 border-[#12305d] bg-[linear-gradient(90deg,#60a0cc,#8cc2e6)] transition-transform delay-[900ms] duration-700 ease-out group-data-[reveal-state=armed]:scale-x-0"
+                    style={{ width: '40%' }}
+                  />
+                </span>
+                <p className="mt-3 flex items-center gap-2.5 font-sans text-[0.98rem] font-semibold text-paper/80">
+                  <span className="font-display text-[1.5rem] font-extrabold text-brand-orange">
+                    <CountUp value={60} />
+                  </span>
+                  competing for the top three spots on Google
                 </p>
               </div>
             </div>
+          </div>
+
+          {/* leads, to scale */}
+          <div className="relative flex flex-col justify-center rounded-[24px] bg-white/[0.06] p-8 ring-1 ring-inset ring-white/12">
+            <ul aria-hidden className="grid gap-4">
+              {funnel.map((f, i) => (
+                <li key={f.label} className="grid grid-cols-[132px_minmax(0,1fr)] items-center gap-4">
+                  <p className="flex items-baseline gap-2">
+                    <span className={`font-display text-[2.1rem] font-extrabold leading-none ${i === 2 ? 'text-brand-orange' : 'text-white'}`}>
+                      <CountUp value={f.n} duration={1000 + i * 250} />
+                    </span>
+                    <span className="font-sans text-[0.9rem] font-semibold leading-tight text-paper/70">{f.label}</span>
+                  </p>
+                  <span className="relative h-9 overflow-hidden rounded-[10px] bg-white/[0.07]">
+                    <span
+                      className={`absolute inset-y-0 left-0 origin-left rounded-[10px] transition-transform duration-1000 ease-out group-data-[reveal-state=armed]:scale-x-0 ${f.fill}`}
+                      style={{ width: `${(f.n / 51) * 100}%`, transitionDelay: `${600 + i * 300}ms` }}
+                    />
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-7 border-t border-white/12 pt-6 font-display text-[1.12rem] font-bold leading-snug text-white">
+              Organic search brought in 51 leads. The team qualified 29 of them and turned 12 into confirmed projects.
+            </p>
           </div>
         </RevealOnView>
       </div>
@@ -949,7 +1718,175 @@ function AiSearch() {
   );
 }
 
-/** reporting: the tools, and what the report should say */
+/** the data flow: three tools in, one picture in the middle, three outcomes out (viewBox 560 x 300; rows at 38/150/262) */
+const FLOW_ROWS = [38, 150, 262];
+const FLOW_IN = FLOW_ROWS.map((y) => `M0 ${y} C 150 ${y}, 160 150, 280 150`);
+const FLOW_OUT = FLOW_ROWS.map((y) => `M280 150 C 400 150, 410 ${y}, 560 ${y}`);
+
+function FlowLines() {
+  return (
+    <svg aria-hidden viewBox="0 0 560 300" className="h-[300px] w-full" fill="none">
+      <defs>
+        {[...FLOW_IN, ...FLOW_OUT].map((d, i) => (
+          <path key={i} id={`rep-flow-${i}`} d={d} />
+        ))}
+        <radialGradient id="rep-hub">
+          <stop offset="0" stopColor="#f5862a" stopOpacity="0.45" />
+          <stop offset="1" stopColor="#f5862a" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      {FLOW_IN.map((d) => (
+        <path key={d} d={d} stroke="rgba(255,255,255,0.22)" strokeWidth="2" strokeDasharray="2 7" strokeLinecap="round" />
+      ))}
+      {FLOW_OUT.map((d) => (
+        <path key={d} d={d} stroke="rgba(245,134,42,0.45)" strokeWidth="2" strokeDasharray="2 7" strokeLinecap="round" />
+      ))}
+      {/* data moving through: in from the tools, out to what it brought in */}
+      <g className={fx.particles}>
+        {[0, 1, 2].map((i) => (
+          <g key={i}>
+            <circle r="4.5" fill="#8cc2e6">
+              <animateMotion dur="3.2s" begin={`${i * 0.7}s`} repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="linear">
+                <mpath href={`#rep-flow-${i}`} />
+              </animateMotion>
+            </circle>
+            <circle r="4.5" fill="#f5862a">
+              <animateMotion dur="3.2s" begin={`${1.6 + i * 0.7}s`} repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="linear">
+                <mpath href={`#rep-flow-${i + 3}`} />
+              </animateMotion>
+            </circle>
+          </g>
+        ))}
+      </g>
+      {/* the hub: the picture we put together */}
+      <circle cx="280" cy="150" r="92" fill="url(#rep-hub)" />
+      <circle className={fx.ping} cx="280" cy="150" r="52" fill="rgba(245,134,42,0.25)" />
+      <circle cx="280" cy="150" r="50" fill="#fff" />
+      <circle cx="280" cy="150" r="50" stroke="rgba(245,134,42,0.9)" strokeWidth="3" />
+      {[0, 1, 2, 3].map((i) => (
+        <rect key={i} x={256 + i * 13} y={164 - [14, 24, 20, 34][i]} width="9" height={[14, 24, 20, 34][i]} rx="2.5" fill={i === 3 ? '#f5862a' : '#17376a'} />
+      ))}
+      <path d="M254 136 l14 -10 12 6 20 -16" stroke="#60a0cc" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+/** the one-page report: (1) what changed, (2) what we learned, (3) what we're doing about it. Decorative. */
+function ReportMock() {
+  const draw = 'transition-[stroke-dashoffset] duration-[1500ms] ease-out [stroke-dashoffset:0] group-data-[reveal-state=armed]:[stroke-dashoffset:1]';
+  const badge = (n: number) => (
+    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-orange font-display text-[0.9rem] font-extrabold text-brand-navy shadow-[0_8px_16px_-8px_rgba(245,134,42,0.9)]">
+      {n}
+    </span>
+  );
+  return (
+    <div
+      aria-hidden
+      className="relative -rotate-[1.5deg] rounded-[26px] bg-white shadow-[0_60px_100px_-55px_rgba(16,54,109,0.85)] ring-1 ring-inset ring-[#e3ebf4] transition-transform duration-500 hover:rotate-0"
+    >
+      <div className="flex items-center gap-3 rounded-t-[26px] bg-[linear-gradient(120deg,#1f4f8f,#17376a_60%,#10366d)] px-7 py-4">
+        <span className="h-4 w-4 rounded-[5px] bg-brand-orange" />
+        <span className="h-2.5 w-32 rounded-full bg-white/85" />
+        <span className="ml-auto h-2.5 w-20 rounded-full bg-white/30" />
+      </div>
+      <div className="divide-y divide-[#edf2f7] px-7">
+        {/* 1: what changed: visits climbing, bookings flat */}
+        <div className="flex gap-5 py-6">
+          {badge(1)}
+          <div className="flex-1">
+            <div className="flex gap-5 font-display text-[0.8rem] font-extrabold">
+              <span className="flex items-center gap-2 text-brand-sky">
+                <span className="h-[3px] w-5 rounded-full bg-brand-sky" />
+                Visits
+              </span>
+              <span className="flex items-center gap-2 text-brand-orange">
+                <span className="h-[3px] w-5 rounded-full bg-brand-orange" />
+                Bookings
+              </span>
+            </div>
+            <svg viewBox="0 0 400 110" preserveAspectRatio="none" className="mt-3 h-[110px] w-full" fill="none">
+              {[10, 40, 70, 100].map((y) => (
+                <path key={y} d={`M0 ${y} H400`} stroke="#edf2f7" strokeWidth="1.5" />
+              ))}
+              <path d="M0 104 C 60 100, 90 88, 140 80 S 230 52, 280 40 S 360 16, 400 10 V 110 H 0 Z" fill="rgba(96,160,204,0.1)" />
+              <path pathLength={1} strokeDasharray="1" className={draw} d="M0 104 C 60 100, 90 88, 140 80 S 230 52, 280 40 S 360 16, 400 10" stroke="#60a0cc" strokeWidth="3" strokeLinecap="round" />
+              <path
+                pathLength={1}
+                strokeDasharray="1"
+                className={draw}
+                style={{ transitionDelay: '350ms' }}
+                d="M0 98 C 80 100, 160 96, 240 98 S 360 97, 400 96"
+                stroke="#f5862a"
+                strokeWidth="3"
+                strokeLinecap="round"
+              />
+            </svg>
+          </div>
+        </div>
+        {/* 2: what we learned: which searches brought people in, and what they found when they landed */}
+        <div className="flex gap-5 py-6">
+          {badge(2)}
+          <svg viewBox="0 0 400 96" className="h-[96px] flex-1" fill="none">
+            {[8, 58].map((y, i) => (
+              <g key={y}>
+                <rect x="0" y={y} width="158" height="30" rx="15" fill="#f4f8fc" stroke="#dbe6f1" />
+                <circle cx="17" cy={y + 15} r="5.5" stroke="#17376a" strokeWidth="2" />
+                <path d={`M21 ${y + 19} l4 4`} stroke="#17376a" strokeWidth="2" strokeLinecap="round" />
+                <rect x="32" y={y + 11} width={[96, 78][i]} height="8" rx="4" fill="#dbe6f1" />
+                <path className={fx.flow} d={`M164 ${y + 15} C 210 ${y + 15}, 210 48, 254 48`} stroke="#f5862a" strokeWidth="2.2" strokeLinecap="round" />
+              </g>
+            ))}
+            <rect x="258" y="4" width="142" height="88" rx="10" fill="#fff" stroke="#dbe6f1" />
+            <path d="M258 14a10 10 0 0 1 10-10h122a10 10 0 0 1 10 10v6H258Z" fill="#17376a" />
+            <rect x="272" y="32" width="80" height="8" rx="4" fill="#dbe6f1" />
+            <rect x="272" y="48" width="104" height="6" rx="3" fill="#edf2f7" />
+            <rect x="272" y="60" width="66" height="6" rx="3" fill="#edf2f7" />
+            <rect x="272" y="74" width="44" height="10" rx="5" fill="#cfdbe8" />
+            <circle cx="396" cy="8" r="11" fill="#f5862a" />
+            <path d="M396 3v6M396 12.5v.5" stroke="#17376a" strokeWidth="2.6" strokeLinecap="round" />
+          </svg>
+        </div>
+        {/* 3: what we're doing about it */}
+        <div className="flex gap-5 py-6">
+          {badge(3)}
+          <ul className="flex flex-1 flex-col gap-3 pt-1">
+            {[0.82, 0.64, 0.74].map((w, i) => (
+              <li key={i} className="flex items-center gap-3">
+                <span
+                  className={`grid h-6 w-6 shrink-0 place-items-center rounded-[7px] ${i < 2 ? 'bg-brand-orange text-brand-navy' : 'ring-2 ring-inset ring-brand-orange/60'}`}
+                >
+                  {i < 2 && <Icon name="check" className="h-3.5 w-3.5" stroke={3.2} />}
+                </span>
+                <span className="h-2.5 rounded-full bg-[#e3ebf4]" style={{ width: `${w * 100}%` }} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** a phrase of the promise, underlined and numbered to match the report beside it */
+function Pledge({ n, children }: { n: number; children: ReactNode }) {
+  return (
+    <span className="whitespace-nowrap bg-[linear-gradient(transparent_64%,rgba(96,160,204,0.28)_64%)]">
+      {children}
+      {/* the number is CSS-generated, so it stays out of the text the page reads as */}
+      <span
+        aria-hidden
+        data-n={n}
+        className="ml-1.5 inline-grid h-6 w-6 -translate-y-[0.55em] place-items-center rounded-full bg-brand-orange align-middle font-display text-[0.75rem] font-extrabold text-brand-navy after:content-[attr(data-n)]"
+      />
+    </span>
+  );
+}
+
+/**
+ * reporting: the paragraph, then the tools flowing through one picture to calls, forms and sales
+ * (navy panel, data moving along the lines), then the report itself beside the promise it keeps,
+ * its three parts numbered to the three phrases.
+ */
 function Reporting() {
   const tools: { icon: IconName; label: string; tone: string }[] = [
     { icon: 'search', label: 'Search Console', tone: TILE_SKY },
@@ -978,62 +1915,63 @@ function Reporting() {
           </RevealOnView>
         </div>
 
-        {/* what we measure with, flowing through to what it brought in */}
-        <div className="relative mt-14 grid grid-cols-[minmax(0,1.2fr)_7rem_minmax(0,0.8fr)] items-center">
-          <ul className="grid grid-cols-3 gap-5">
-            {tools.map((t, i) => (
-              <RevealOnView
-                as="li"
-                key={t.label}
-                delay={i * 140}
-                className={`${CARD} ${fx.sheen} group flex cursor-default flex-col items-start gap-4 p-6 transition-[transform,box-shadow] duration-300 hover:-translate-y-1.5 hover:shadow-[0_30px_50px_-30px_rgba(16,54,109,0.7)]`}
-              >
+        {/* the flow: what we measure with, through to what it brought in */}
+        <RevealOnView
+          delay={100}
+          className={`${NAVY_PANEL} relative mt-14 grid grid-cols-[250px_minmax(0,1fr)_250px] items-center gap-6 overflow-hidden rounded-[32px] px-12 py-12 shadow-[0_50px_90px_-50px_rgba(16,54,109,0.9)]`}
+        >
+          <span aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:40px_40px]" />
+          <span aria-hidden className="pointer-events-none absolute -bottom-24 left-1/2 h-72 w-[42rem] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse,rgba(245,134,42,0.22),rgba(245,134,42,0)_70%)]" />
+          <ul className="relative flex h-[300px] flex-col justify-between">
+            {tools.map((t) => (
+              <li key={t.label} className="group flex h-[76px] items-center gap-4 rounded-[20px] bg-white/[0.07] px-4 ring-1 ring-inset ring-white/12 backdrop-blur-sm transition-colors duration-300 hover:bg-white/[0.12]">
                 <span className="transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
-                  <Tile icon={t.icon} tone={t.tone} />
+                  <Tile icon={t.icon} tone={t.tone} size="sm" />
                 </span>
-                <span className="font-display text-[1.15rem] font-extrabold leading-snug text-brand-navy">{t.label}</span>
-              </RevealOnView>
+                <span className="font-display text-[1.08rem] font-extrabold leading-snug text-white">{t.label}</span>
+              </li>
             ))}
           </ul>
-
-          <span aria-hidden className="relative flex h-full items-center justify-center">
-            <svg viewBox="0 0 112 20" preserveAspectRatio="none" className="absolute inset-x-0 top-1/2 h-5 w-full -translate-y-1/2 text-brand-orange">
-              <path d="M0 10 H 112" stroke="currentColor" strokeWidth={3} strokeLinecap="round" fill="none" className={fx.flow} vectorEffect="non-scaling-stroke" />
-            </svg>
-            <span className="relative grid h-14 w-14 place-items-center rounded-full bg-brand-orange text-white shadow-[0_12px_26px_-12px_rgba(245,134,42,0.9)]">
-              <Icon name="arrow" className="h-5 w-5" stroke={2.6} />
+          <div className="relative">
+            <span aria-hidden className="absolute left-0 top-0 font-display text-[0.78rem] font-extrabold uppercase tracking-[0.16em] text-brand-sky">
+              how people find you
             </span>
-          </span>
-
-          <ul className="grid grid-cols-3 gap-3">
-            {outcomes.map((o, i) => (
-              <RevealOnView
-                as="li"
+            <span aria-hidden className="absolute right-0 top-0 font-display text-[0.78rem] font-extrabold uppercase tracking-[0.16em] text-brand-orange">
+              what they do next
+            </span>
+            <FlowLines />
+          </div>
+          <ul className="relative flex h-[300px] flex-col justify-between">
+            {outcomes.map((o) => (
+              <li
                 key={o.label}
-                delay={450 + i * 140}
-                from="right"
-                className="group flex cursor-default flex-col items-center gap-2 rounded-[20px] bg-[linear-gradient(150deg,#1f4f8f,#17376a_55%,#0d2a55)] px-3 py-5 text-white shadow-[0_18px_34px_-20px_rgba(16,54,109,0.9)] transition-transform duration-300 hover:-translate-y-1.5"
+                className="group flex h-[76px] items-center gap-4 rounded-[20px] bg-white px-5 shadow-[0_18px_34px_-20px_rgba(0,0,0,0.6)] transition-transform duration-300 hover:-translate-x-1"
               >
-                <span className="grid h-11 w-11 place-items-center rounded-full bg-white/10 text-brand-orange transition-colors duration-300 group-hover:bg-brand-orange group-hover:text-brand-navy">
-                  <Icon name={o.icon} className="h-5 w-5" stroke={2.2} />
+                <span className="grid h-11 w-11 place-items-center rounded-full bg-brand-orange text-brand-navy transition-transform duration-300 group-hover:scale-110">
+                  <Icon name={o.icon} className="h-5 w-5" stroke={2.3} />
                 </span>
-                <span className="font-display text-[1rem] font-extrabold">{o.label}</span>
-              </RevealOnView>
+                <span className="font-display text-[1.15rem] font-extrabold text-brand-navy">{o.label}</span>
+              </li>
             ))}
           </ul>
-        </div>
-
-        {/* the promise, set like the homepage's case-study quote */}
-        <RevealOnView className="relative mt-12 flex items-center gap-8 overflow-hidden rounded-[26px] bg-paper p-10 ring-1 ring-inset ring-[#e3ebf4]">
-          <span aria-hidden className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(245,134,42,0.18),rgba(245,134,42,0)_65%)]" />
-          <span className={`relative ${fx.float}`}>
-            <Tile icon="doc" tone={TILE_ORANGE} size="lg" />
-          </span>
-          <p className="relative border-l-[5px] border-brand-orange pl-8 font-display text-[1.35rem] font-bold leading-[1.5] text-brand-navy">
-            Your report should tell you what changed, what we learned, and what we&rsquo;re doing about it.{' '}
-            <span className="text-brand-orange">You shouldn&rsquo;t need a meeting to translate it.</span>
-          </p>
         </RevealOnView>
+
+        {/* the report, and the promise it keeps */}
+        <div className="mt-20 grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-center gap-16">
+          <RevealOnView from="left" className="group">
+            <ReportMock />
+          </RevealOnView>
+          <RevealOnView delay={150}>
+            <span className={`inline-block ${fx.float}`}>
+              <Tile icon="doc" tone={TILE_ORANGE} size="lg" />
+            </span>
+            <p className="mt-8 font-display text-[1.95rem] font-extrabold leading-[1.45] text-brand-navy">
+              Your report should tell you <Pledge n={1}>what changed</Pledge>, <Pledge n={2}>what we learned</Pledge>, and{' '}
+              <Pledge n={3}>what we&rsquo;re doing about it</Pledge>.{' '}
+              <span className="mt-6 block border-l-[5px] border-brand-orange pl-6 text-[1.6rem] leading-[1.4] text-brand-orange">You shouldn&rsquo;t need a meeting to translate it.</span>
+            </p>
+          </RevealOnView>
+        </div>
       </div>
     </section>
   );
@@ -1098,14 +2036,34 @@ function Faq() {
     },
   ];
   return (
-    <section className="bg-paper py-28 text-brand-ink">
-      <div className={`${WRAP} grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] items-start gap-16`}>
-        <RevealOnView className="sticky top-32">
-          <Heading top="A Few Things" accent="You Might Be Wondering" />
-        </RevealOnView>
-        <RevealOnView delay={100} from="right">
-          <ServiceFaq items={faqs} />
-        </RevealOnView>
+    <section className="relative isolate bg-paper py-28 text-brand-ink">
+      <span aria-hidden className="absolute -left-40 top-40 -z-10 h-[480px] w-[480px] rounded-full bg-[radial-gradient(circle,rgba(96,160,204,0.16),rgba(96,160,204,0)_65%)]" />
+      <div className={WRAP}>
+        <ServiceFaq
+          heading={
+            <RevealOnView>
+              <Heading top="A Few Things" accent="You Might Be Wondering" />
+            </RevealOnView>
+          }
+          items={faqs}
+          aside={
+            /* Gus, pointing over at the questions */
+            <RevealOnView delay={200} from="left" className="relative mt-6 w-[380px]">
+              <span aria-hidden className="absolute bottom-10 left-6 h-[300px] w-[300px] rounded-full bg-[radial-gradient(circle,rgba(96,160,204,0.26),rgba(96,160,204,0)_68%)]" />
+              <span aria-hidden className="absolute right-0 top-[26%] z-10 grid h-12 w-12 place-items-center rounded-full bg-brand-orange font-display text-[1.4rem] font-extrabold text-brand-navy shadow-[0_14px_28px_-12px_rgba(245,134,42,0.9)]">
+                ?
+              </span>
+              <img
+                src={`${IMG}/gus-point.webp`}
+                alt="Gus, the Chooli mascot, pointing at the questions"
+                width={755}
+                height={666}
+                loading="lazy"
+                className="relative block w-[340px] [mask-image:linear-gradient(180deg,#000_70%,transparent_98%)]"
+              />
+            </RevealOnView>
+          }
+        />
       </div>
     </section>
   );

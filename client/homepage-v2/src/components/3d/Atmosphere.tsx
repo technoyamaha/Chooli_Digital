@@ -17,7 +17,15 @@ export const toWorld = (v: [number, number, number], out = new THREE.Vector3()) 
  * The clouds are part of the sky dome, so every mountain sits in front of them and they
  * move with the camera.
  */
-export function Sky({ animate = true }: { animate?: boolean }) {
+/** per-page sky cloud overrides (service-page banner): `cover` is added to the theme's cover
+ * (negative = more cloud), `size` replaces CLOUDS.size, `speed` multiplies the drift */
+export interface SkyClouds {
+  cover?: number;
+  size?: number;
+  speed?: number;
+}
+
+export function Sky({ animate = true, clouds }: { animate?: boolean; clouds?: SkyClouds }) {
   const material = useMemo(() => {
     const sun = toWorld([ENVIRONMENT.glowDirection[0], 0, ENVIRONMENT.glowDirection[1]]).normalize();
     const wind = toWorld([CLOUDS.wind[0], 0, CLOUDS.wind[1]]);
@@ -35,7 +43,7 @@ export function Sky({ animate = true }: { animate?: boolean }) {
         uTime: { value: 0 },
         uWind: { value: new THREE.Vector2(wind.x, wind.z) },
         uCover: { value: live.clouds.cover },
-        uScale: { value: CLOUDS.size },
+        uScale: { value: clouds?.size ?? CLOUDS.size },
         uOpacity: { value: CLOUDS.opacity },
         uLit: { value: live.clouds.lit },
         uShade: { value: live.clouds.shade },
@@ -126,8 +134,8 @@ export function Sky({ animate = true }: { animate?: boolean }) {
   useEffect(() => () => material.dispose(), [material]);
 
   useFrame((_, delta) => {
-    if (animate) material.uniforms.uTime.value += Math.min(delta, 0.1) * CLOUDS.speed;
-    material.uniforms.uCover.value = live.clouds.cover;
+    if (animate) material.uniforms.uTime.value += Math.min(delta, 0.1) * CLOUDS.speed * (clouds?.speed ?? 1);
+    material.uniforms.uCover.value = live.clouds.cover + (clouds?.cover ?? 0);
   });
 
   return (
