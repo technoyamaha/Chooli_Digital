@@ -407,7 +407,9 @@ export function IntroScene({
       sun.current.target.updateMatrixWorld();
     }
 
-    if (!readySent.current) {
+    // the service-page banner fades the scene in on this, so there it waits for Gus too (he is
+    // placed above in the frame his model arrives): the mountain and Gus appear together
+    if (!readySent.current && (!stand || !withCharacter || rig?.group)) {
       readySent.current = true;
       onReady?.();
     }
