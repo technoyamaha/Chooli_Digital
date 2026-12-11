@@ -106,12 +106,6 @@ const ssrEntryPath = path.join(clientDistPath, 'server/entry-server.js');
 const liveRootIndexPath = path.join(liveRootPath, 'index.html');
 const liveRootSsrEntryPath = path.join(liveRootPath, 'server/entry-server.js');
 
-// v2 SEO page (exported from homepage-v2's /seo route by copy-export.mjs). /seo-v2 is its only
-// address, so the old /homepage-v2/seo path redirects there.
-app.get(/^\/homepage-v2\/seo(?:\.html)?\/?$/, (req, res) => {
-  const query = req.originalUrl.includes('?') ? req.originalUrl.slice(req.originalUrl.indexOf('?')) : '';
-  res.redirect(301, `/seo-v2${query}`);
-});
 app.use('/homepage-new', express.static(path.join(clientDistPath, 'homepage-new'), { redirect: false }));
 app.use('/homepage-new', express.static(path.join(liveRootPath, 'homepage-new'), { redirect: false }));
 app.use(
@@ -127,7 +121,7 @@ app.use(
     redirect: false,
   })
 );
-// v2 SEO page (see the /homepage-v2/seo redirect above)
+// v2 SEO page, also built for /seo-v2 by copy-export.mjs (for now the menu links /homepage-v2/seo/)
 app.use('/seo-v2', express.static(path.join(clientDistPath, 'seo-v2'), { redirect: false }));
 app.use('/seo-v2', express.static(path.join(liveRootPath, 'seo-v2'), { redirect: false }));
 app.use(express.static(clientDistPath, { index: false }));
