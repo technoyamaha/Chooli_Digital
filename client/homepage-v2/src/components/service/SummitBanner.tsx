@@ -160,16 +160,40 @@ export function SummitBanner({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <section ref={host} className="relative isolate h-[max(680px,90svh)] overflow-hidden bg-[#3d74c4]">
+    <section
+      ref={host}
+      className="relative isolate h-[max(680px,90svh)] overflow-hidden bg-[linear-gradient(180deg,#3a6db8_0%,#6c97cf_34%,#b9cbe0_52%,#e6ebf1_66%,#ffffff_80%)]"
+    >
       <style>{CLOUD_CSS}</style>
 
-      {/* the homepage hero scene (a still photograph if WebGL is unavailable) */}
+      {/*
+        a still of the same shot (mountains, sky and mist, without Gus) so the page shows the
+        mountain from its first paint, not a flat blue box, while the models download; the live
+        scene, with Gus, fades in over it (and without WebGL it is all that shows). It was rendered
+        from this scene on a 2560 x 1440 screen (banner 2560 x 1296). The 3D keeps a fixed pixel
+        scale, anchored at the top and at 63% across (FRAME.shift), so the still is shown at its
+        own size (object-fit: none) at 63% / 0: on any 16:9 screen the live scene lands exactly
+        on it. Re-render it if FRAME, GUS_STAND, the sky or the mountain change.
+      */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        aria-hidden
+        alt=""
+        src="/homepage-v2/images/seo-banner-poster.webp"
+        width={2560}
+        height={1296}
+        fetchPriority="high"
+        decoding="async"
+        className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-none object-[63%_0%]"
+      />
+
+      {/* the homepage hero scene, live */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 transition-opacity duration-700"
-        style={{ opacity: ready || !webgl ? 1 : 0 }}
+        className="pointer-events-none absolute inset-0 -z-10 transition-opacity duration-1000 ease-out"
+        style={{ opacity: ready ? 1 : 0 }}
       >
-        {webgl ? (
+        {webgl && (
           <Experience
             fixedProgress={0}
             continuous={!reduced}
@@ -183,13 +207,10 @@ export function SummitBanner({ children }: { children: ReactNode }) {
             frame={FRAME}
             onReady={() => setReady(true)}
           />
-        ) : (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src="/homepage-v2/images/loader-bg.webp" alt="" className="h-full w-full object-cover object-[64%_30%]" />
         )}
-        {/* a light shade behind the floating header */}
-        <div className="absolute inset-x-0 top-0 h-40 bg-[linear-gradient(180deg,rgba(4,26,53,0.32),rgba(4,26,53,0))]" />
       </div>
+      {/* a light shade behind the floating header */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-40 bg-[linear-gradient(180deg,rgba(4,26,53,0.32),rgba(4,26,53,0))]" />
 
       {/* the cloud bank: billowing top edge, then solid white the copy sits on */}
       <div
