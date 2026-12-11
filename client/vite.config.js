@@ -18,6 +18,11 @@ export default defineConfig({
         target: 'http://127.0.0.1:3011',
         ws: true,
       },
+      // the v2 SEO page lives at /seo-v2 (built from homepage-v2's /seo route)
+      '^/seo-v2/?(?:\\?|$)': {
+        target: 'http://127.0.0.1:3011',
+        rewrite: (path) => path.replace(/^\/seo-v2\/?/, '/homepage-v2/seo'),
+      },
       '/api': {
         target: 'http://localhost:5001',
         changeOrigin: true,

@@ -23,6 +23,7 @@ const entries = [
   'js',
   'homepage-new',
   'homepage-v2',
+  'seo-v2',
   'server',
 ];
 

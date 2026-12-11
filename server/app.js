@@ -121,6 +121,9 @@ app.use(
     redirect: false,
   })
 );
+// v2 SEO page (exported from homepage-v2's /seo route by copy-export.mjs)
+app.use('/seo-v2', express.static(path.join(clientDistPath, 'seo-v2'), { redirect: false }));
+app.use('/seo-v2', express.static(path.join(liveRootPath, 'seo-v2'), { redirect: false }));
 app.use(express.static(clientDistPath, { index: false }));
 ['assets', 'css', 'fonts', 'images', 'js'].forEach((assetDir) => {
   app.use(`/${assetDir}`, express.static(path.join(liveRootPath, assetDir), { index: false }));

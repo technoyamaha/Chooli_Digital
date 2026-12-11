@@ -13,7 +13,8 @@ import { LINKS } from '@/lib/animation/config';
 import fx from './seo.module.css';
 
 /**
- * Service page: SEO Services (desktop only), served at /homepage-v2/seo; live URL /seo.
+ * Service page: SEO Services (desktop only), built from the /homepage-v2/seo route and
+ * published at /seo-v2 (Vite dev proxy, copy-export.mjs and server/app.js map it).
  * Copy: Chooli_SEO_Copy_and_Launch_Guide_v2.pdf, word for word (no added copy).
  * Page title = H1, section titles = H2, individual services and FAQ questions = H3.
  * The look is homepage-v2's: mountain render with a navy wash and Gus on the summit, Montserrat 800
@@ -21,7 +22,7 @@ import fx from './seo.module.css';
  * homepage header and footer.
  */
 
-const URL = `${LINKS.site}/seo`;
+const URL = `${LINKS.site}/seo-v2`;
 const TITLE = 'Louisville & Southern Indiana SEO Services | Chooli Digital Marketing';
 const DESCRIPTION =
   'SEO services for Louisville and Southern Indiana businesses. Chooli builds a first-year plan around the customers you want to reach and what you want them to do next.';
