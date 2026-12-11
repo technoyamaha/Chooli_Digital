@@ -61,6 +61,7 @@ type IconName =
   | 'cart'
   | 'calendar'
   | 'quote'
+  | 'invoice'
   | 'scale'
   | 'pool';
 
@@ -128,6 +129,12 @@ const ICONS: Record<IconName, ReactNode> = {
     <>
       <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
       <path d="M3.5 10h17M8 3v4M16 3v4" />
+    </>
+  ),
+  invoice: (
+    <>
+      <path d="M6 3h12v18l-2-1.3-2 1.3-2-1.3-2 1.3-2-1.3-2 1.3Z" />
+      <path d="M12 6.5v10M14.4 8.6c-.4-.7-1.2-1.1-2.4-1.1-1.4 0-2.4.7-2.4 1.7 0 2.5 4.8 1.3 4.8 3.8 0 1-1 1.8-2.4 1.8-1.2 0-2-.5-2.5-1.2" />
     </>
   ),
   quote: <path d="M9.5 7H6.5A1.5 1.5 0 0 0 5 8.5v3A1.5 1.5 0 0 0 6.5 13H9c0 2-1 3.5-3 4M18.5 7h-3A1.5 1.5 0 0 0 14 8.5v3a1.5 1.5 0 0 0 1.5 1.5H18c0 2-1 3.5-3 4" />,
@@ -266,7 +273,7 @@ function Intro() {
   const wants: { icon: IconName; label: string }[] = [
     { icon: 'calendar', label: 'Booked appointments?' },
     { icon: 'cart', label: 'Online orders?' },
-    { icon: 'quote', label: 'Better quote requests?' },
+    { icon: 'invoice', label: 'Better quote requests?' },
   ];
   let won = 0;
   return (
@@ -461,7 +468,7 @@ function Understanding() {
               </span>
               <p className="font-display text-[1.32rem] font-extrabold leading-tight text-brand-navy">
                 We need to know that before we pick a{' '}
-                <span className="whitespace-nowrap rounded-[10px] border-2 border-dashed border-brand-orange bg-brand-orange/[0.08] px-2.5 py-0.5 text-brand-orange">single keyword</span>.
+                <span className="whitespace-nowrap rounded-[10px] border-2 border-dashed border-brand-orange bg-brand-orange/[0.08] px-2.5 py-0.5 text-brand-orange">single keyword</span>
                 <span aria-hidden className={`${fx.caret} text-brand-orange`} />
               </p>
             </div>
@@ -1290,6 +1297,79 @@ function ServiceAreaMap() {
   );
 }
 
+/** the nationwide shipper (decorative): the product card says in stock and when it arrives, and orders fan out across the country; the river barely registers */
+const SHIP_PINS: [number, number][] = [
+  [318, 58],
+  [372, 176],
+  [430, 104],
+  [500, 50],
+  [492, 196],
+];
+const shipRoute = ([x, y]: [number, number]) => `M212 124 C ${262 + (x - 212) * 0.25} ${124 + (y - 124) * 0.1}, ${x - 60} ${y}, ${x} ${y}`;
+
+function ShippingArt() {
+  return (
+    <svg viewBox="0 0 520 240" className="h-full w-full" fill="none">
+      <defs>
+        <pattern id="ship-dots" width="14" height="14" patternUnits="userSpaceOnUse">
+          <circle cx="2" cy="2" r="1.3" fill="rgba(255,255,255,0.22)" />
+        </pattern>
+        <linearGradient id="ship-fade" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#fff" stopOpacity="0" />
+          <stop offset="0.15" stopColor="#fff" stopOpacity="1" />
+          <stop offset="1" stopColor="#fff" stopOpacity="1" />
+        </linearGradient>
+        <mask id="ship-mask">
+          <rect x="190" y="0" width="330" height="240" fill="url(#ship-fade)" />
+        </mask>
+        <path id="ship-main" d={shipRoute(SHIP_PINS[3])} />
+      </defs>
+      {/* the country, as a dotted map */}
+      <rect x="190" y="0" width="330" height="240" fill="url(#ship-dots)" mask="url(#ship-mask)" />
+      {/* the river: there, but it doesn't change the picture */}
+      <path d="M262 0 C 250 50, 284 90, 266 130 S 246 200, 270 240" stroke="rgba(140,194,230,0.35)" strokeWidth="9" strokeLinecap="round" />
+      {/* orders going out */}
+      {SHIP_PINS.map((p, i) => (
+        <path key={i} d={shipRoute(p)} stroke={i === 3 ? '#f5862a' : 'rgba(255,255,255,0.35)'} strokeWidth={i === 3 ? 2.6 : 1.8} strokeDasharray={i === 3 ? '6 6' : '3 6'} strokeLinecap="round" className={i === 3 ? fx.flow : undefined} />
+      ))}
+      {SHIP_PINS.map(([x, y], i) => (
+        <g key={`p${i}`}>
+          {i === 3 && <circle className={fx.ping} cx={x} cy={y} r="12" fill="rgba(245,134,42,0.35)" />}
+          <circle cx={x} cy={y} r={i === 3 ? 9 : 6} fill={i === 3 ? '#f5862a' : '#8cc2e6'} stroke="#17376a" strokeWidth="2" />
+        </g>
+      ))}
+      {/* the truck on its way */}
+      <g className={fx.particles}>
+        <g>
+          <rect x="-15" y="-10" width="30" height="20" rx="6" fill="#f5862a" />
+          <path d="M-8 -3 h8 v7 h-8Z M0 0 h4 l3 3 v1 h-7Z" fill="#17376a" />
+          <animateMotion dur="5s" repeatCount="indefinite" rotate="0">
+            <mpath href="#ship-main" />
+          </animateMotion>
+        </g>
+      </g>
+
+      {/* the product page */}
+      <rect x="10" y="34" width="202" height="172" rx="16" fill="#fff" />
+      <rect x="24" y="48" width="64" height="64" rx="12" fill="#eef4fa" />
+      <path d="M56 64 l18 9 v20 l-18 9 l-18 -9 v-20 Z" fill="#f5862a" />
+      <path d="M38 73 l18 9 l18 -9 M56 82 v20" stroke="#17376a" strokeOpacity="0.35" strokeWidth="1.6" strokeLinejoin="round" />
+      <rect x="100" y="56" width="96" height="9" rx="4.5" fill="#17376a" />
+      <rect x="100" y="74" width="70" height="7" rx="3.5" fill="#dbe6f1" />
+      <rect x="100" y="94" width="44" height="12" rx="6" fill="#17376a" fillOpacity="0.12" />
+      {/* in stock */}
+      <circle cx="36" cy="140" r="11" fill="#60a0cc" />
+      <path d="M31 140.5l3.5 3.5 6.5-7" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+      <rect x="56" y="136" width="96" height="8" rx="4" fill="#dbe6f1" />
+      {/* when it arrives */}
+      <circle cx="36" cy="176" r="11" fill="#f5862a" />
+      <rect x="30" y="171" width="12" height="11" rx="2" stroke="#17376a" strokeWidth="1.8" />
+      <path d="M30 175 h12 M33.5 169 v3.5 M38.5 169 v3.5" stroke="#17376a" strokeWidth="1.8" strokeLinecap="round" />
+      <rect x="56" y="172" width="78" height="8" rx="4" fill="#dbe6f1" />
+    </svg>
+  );
+}
+
 /** service areas across the river, and the nationwide shipper */
 function GreaterLouisville() {
   const towns = ['New Albany', 'Jeffersonville', 'Clarksville', 'Louisville'];
@@ -1342,26 +1422,10 @@ function GreaterLouisville() {
                 If you sell online and ship nationwide, the picture changes. Someone searching for a particular product may care a whole lot more about whether
                 it&rsquo;s in stock and when it&rsquo;ll arrive than which side of the river you&rsquo;re on.
               </p>
-              {/* order -> on the road -> at the door: a truck drives the dotted route between them */}
-              <div aria-hidden className="relative mt-8 flex items-center justify-between rounded-[20px] bg-white/[0.05] px-6 py-6 ring-1 ring-inset ring-white/10">
-                <svg viewBox="0 0 100 10" preserveAspectRatio="none" className="absolute inset-x-[4.25rem] top-1/2 h-3 -translate-y-1/2 text-white/40">
-                  <path d="M0 5 H 100" stroke="currentColor" strokeWidth={2.5} strokeLinecap="round" fill="none" className={fx.flow} vectorEffect="non-scaling-stroke" />
-                </svg>
-                <span className="relative grid h-12 w-12 place-items-center rounded-full bg-white/10 text-white ring-1 ring-inset ring-white/20">
-                  <Icon name="cart" className="h-5 w-5" stroke={2.2} />
-                </span>
-                <span className="pointer-events-none absolute inset-x-[4.25rem] top-1/2 -translate-y-1/2 [container-type:inline-size]">
-                  <span className={`block w-12 ${fx.drive}`}>
-                    <span className="grid h-10 w-10 place-items-center rounded-[12px] bg-brand-orange text-brand-navy shadow-[0_10px_22px_-10px_rgba(245,134,42,0.9)]">
-                      <Icon name="truck" className="h-5 w-5" stroke={2.2} />
-                    </span>
-                  </span>
-                </span>
-                <span className="relative grid h-12 w-12 place-items-center rounded-full bg-brand-orange text-brand-navy shadow-[0_0_0_6px_rgba(245,134,42,0.18)]">
-                  <Icon name="pin" className="h-5 w-5" stroke={2.4} />
-                </span>
+              <div aria-hidden className="relative mt-8 min-h-[230px] flex-1">
+                <ShippingArt />
               </div>
-              <ul className="mt-auto grid grid-cols-2 gap-3 pt-8">
+              <ul className="mt-6 grid grid-cols-2 gap-3">
                 {['Whether it’s in stock', 'When it’ll arrive'].map((t, i) => (
                   <RevealOnView
                     as="li"
@@ -1369,8 +1433,9 @@ function GreaterLouisville() {
                     delay={500 + i * 160}
                     className="flex items-center gap-3 rounded-[18px] bg-white/[0.08] px-5 py-4 ring-1 ring-inset ring-white/15 transition-colors duration-300 hover:bg-white/[0.14]"
                   >
-                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-orange text-brand-navy">
-                      <Icon name="check" className="h-4 w-4" stroke={3} />
+                    {/* matched to the two rows on the product card: sky tick, orange calendar */}
+                    <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full text-brand-navy ${i === 0 ? 'bg-brand-sky text-white' : 'bg-brand-orange'}`}>
+                      <Icon name={i === 0 ? 'check' : 'calendar'} className="h-4 w-4" stroke={i === 0 ? 3 : 2.4} />
                     </span>
                     <span className="font-display text-[1.05rem] font-extrabold">{t}</span>
                   </RevealOnView>
@@ -1655,62 +1720,138 @@ function FoundersName() {
   );
 }
 
-/** AI search: the Saturday-appointments question */
+/** a small orange number badge, to tie a phrase of the copy to its part of a picture (CSS-generated digit) */
+function Badge({ n, className = '' }: { n: number; className?: string }) {
+  return (
+    <span
+      aria-hidden
+      data-n={n}
+      className={`grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-orange font-display text-[0.8rem] font-extrabold text-brand-navy shadow-[0_8px_16px_-8px_rgba(245,134,42,0.9)] after:content-[attr(data-n)] ${className}`}
+    />
+  );
+}
+
+/**
+ * AI search: the paragraphs on the left, the three things we do numbered in the second; on the right,
+ * what the assistant does with the question: (1) reads your page, where "comprehensive care" gives
+ * way to the details, (2) a search tool can get at it, (3) answers with your practice and the
+ * sources behind it. Words in the picture are the client's own.
+ */
 function AiSearch() {
   return (
-    <section className="bg-paper py-28 text-brand-ink">
-      <div className={`${WRAP} grid grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] items-center gap-16`}>
-        <RevealOnView>
-          <Heading top="What About" accent="AI Search, AEO & GEO?" />
-          <p className={`${BODY} mt-7`}>
-            Apparently, digital marketing needed a few more acronyms. AEO and GEO are terms you&rsquo;ll hear when people talk about showing up in AI-generated
-            answers. The business question is simpler. When someone asks Google or ChatGPT for a recommendation, what can it learn about your business?
-          </p>
-          <p className={`${BODY} mt-4`}>
-            Say someone asks which Louisville dentists offer Saturday appointments for kids. If your practice does both but your site only says &ldquo;comprehensive
-            care,&rdquo; the best answer is sitting at your front desk. We get those details onto the right pages, check that search tools can access them, and look
-            for credible sources that back them up.
-          </p>
-        </RevealOnView>
+    <section className="relative isolate overflow-hidden bg-paper py-28 text-brand-ink">
+      <span aria-hidden className="absolute -right-48 top-10 -z-10 h-[560px] w-[560px] rounded-full bg-[radial-gradient(circle,rgba(245,134,42,0.1),rgba(245,134,42,0)_65%)]" />
+      <div className={`${WRAP} grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-center gap-16`}>
+        <div>
+          <RevealOnView>
+            <Heading top="What About" accent="AI Search, AEO & GEO?" />
+          </RevealOnView>
+          <RevealOnView delay={120}>
+            <p className={`${BODY} mt-7`}>
+              Apparently, digital marketing needed a few more acronyms. AEO and GEO are terms you&rsquo;ll hear when people talk about showing up in AI-generated
+              answers. The business question is simpler. When someone asks Google or ChatGPT for a recommendation, what can it learn about your business?
+            </p>
+          </RevealOnView>
+          <RevealOnView delay={220}>
+            <p className={`${BODY} mt-5`}>
+              Say someone asks which Louisville dentists offer Saturday appointments for kids. If your practice does both but your site only says &ldquo;comprehensive
+              care,&rdquo; the best answer is sitting at your front desk. <Pledge n={1}>We get those details onto the right pages</Pledge>,{' '}
+              <Pledge n={2}>check that search tools can access them</Pledge>, and <Pledge n={3}>look for credible sources that back them up</Pledge>.
+            </p>
+          </RevealOnView>
+        </div>
 
+        {/* the assistant at work */}
         <RevealOnView
-          as="figure"
           from="right"
           delay={150}
-          className="relative overflow-hidden rounded-[26px] bg-white shadow-[0_40px_80px_-40px_rgba(16,54,109,0.55)] ring-1 ring-[#dbe7f2]"
+          className="group relative overflow-hidden rounded-[28px] bg-white shadow-[0_50px_90px_-50px_rgba(16,54,109,0.75)] ring-1 ring-inset ring-[#dbe7f2]"
         >
-          <figcaption className="relative flex items-center gap-3 overflow-hidden bg-[linear-gradient(120deg,#10366d_0%,#17376a_60%,#1f559b_100%)] px-7 py-5 text-white">
-            <span aria-hidden className="pointer-events-none absolute -right-10 -top-12 h-40 w-40 rounded-full bg-[radial-gradient(circle,rgba(245,134,42,0.35),rgba(245,134,42,0)_65%)]" />
+          <div aria-hidden className="relative flex items-center gap-3 overflow-hidden bg-[linear-gradient(120deg,#10366d_0%,#17376a_60%,#1f559b_100%)] px-7 py-5 text-white">
+            <span className="pointer-events-none absolute -right-10 -top-12 h-40 w-40 rounded-full bg-[radial-gradient(circle,rgba(245,134,42,0.35),rgba(245,134,42,0)_65%)]" />
             <Icon name="chat" className="h-5 w-5 text-brand-orange" stroke={2.4} />
-            <span className="font-display text-[1.2rem] font-extrabold">Google or ChatGPT</span>
-            <span aria-hidden className="ml-auto flex gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
-              <span className="h-2.5 w-2.5 rounded-full bg-white/25" />
-              <span className="h-2.5 w-2.5 rounded-full bg-brand-orange" />
-            </span>
-          </figcaption>
-          <div className="grid gap-5 bg-[linear-gradient(180deg,#ffffff,#f7f9fc)] p-7">
-            <RevealOnView delay={350} from="right" className="ml-auto max-w-[85%]">
-              <p className="rounded-[20px] rounded-br-[6px] bg-brand-navy px-6 py-4 font-sans text-[1.05rem] leading-snug text-white shadow-[0_16px_30px_-18px_rgba(16,54,109,0.8)]">
-                Which Louisville dentists offer Saturday appointments for kids?
-              </p>
-            </RevealOnView>
-            <RevealOnView delay={1000} from="left" className="flex items-center gap-4 rounded-[18px] bg-[#f7f9fc] px-5 py-4 ring-1 ring-inset ring-[#e3ebf4]">
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#e6edf5] text-brand-ink/50">
-                <Icon name="x" className="h-4 w-4" stroke={2.6} />
+            <span className="font-display text-[1.15rem] font-extrabold">Google or ChatGPT</span>
+          </div>
+
+          <div aria-hidden className="grid gap-5 bg-[linear-gradient(180deg,#ffffff,#f7f9fc)] p-7">
+            {/* the question */}
+            <p className="ml-auto max-w-[86%] rounded-[20px] rounded-br-[6px] bg-brand-navy px-5 py-3.5 font-sans text-[1rem] leading-snug text-white shadow-[0_16px_30px_-18px_rgba(16,54,109,0.8)]">
+              Which Louisville dentists offer Saturday appointments for kids?
+            </p>
+
+            {/* 1 + 2: your page, read by a search tool */}
+            <div className="relative overflow-hidden rounded-[20px] bg-white p-5 ring-1 ring-inset ring-[#e3ebf4]">
+              <span className={`${fx.scan} pointer-events-none absolute inset-x-0 top-0 h-10 bg-[linear-gradient(180deg,rgba(96,160,204,0),rgba(96,160,204,0.18))] [border-bottom:2px_solid_rgba(96,160,204,0.7)]`} />
+              <div className="flex items-center gap-3">
+                <span className="h-5 w-5 rounded-[6px] bg-brand-orange" />
+                <span className="h-2.5 w-36 rounded-full bg-[#dbe6f1]" />
+                <span className="ml-auto flex items-center gap-2 rounded-full bg-brand-sky/12 py-1 pl-1.5 pr-2 text-brand-sky">
+                  <span className="grid h-6 w-6 place-items-center rounded-full bg-brand-sky text-white">
+                    <Icon name="search" className="h-3.5 w-3.5" stroke={2.8} />
+                  </span>
+                  <Icon name="check" className="h-4 w-4" stroke={3} />
+                </span>
+                <Badge n={2} />
+              </div>
+              <div className="mt-4 flex items-start gap-4">
+                <div className="flex-1">
+                  <p className="font-display text-[1rem] font-bold text-brand-ink/45 line-through decoration-brand-orange decoration-2">&ldquo;comprehensive care&rdquo;</p>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {['Saturday appointments', 'for kids'].map((t, i) => (
+                      <span
+                        key={t}
+                        className="inline-flex items-center gap-2 rounded-[10px] bg-brand-orange/[0.14] px-3 py-1.5 font-display text-[0.95rem] font-extrabold text-brand-navy ring-1 ring-inset ring-brand-orange/40 transition-[opacity,transform] duration-500 ease-out group-data-[reveal-state=armed]:translate-y-2 group-data-[reveal-state=armed]:opacity-0"
+                        style={{ transitionDelay: `${700 + i * 200}ms` }}
+                      >
+                        <Icon name="check" className="h-3.5 w-3.5 text-brand-orange" stroke={3.2} />
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                <Badge n={1} />
+              </div>
+            </div>
+
+            {/* 3: the answer, with your practice and the sources behind it */}
+            <div className="flex items-start gap-3">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[linear-gradient(150deg,#ff9a45,#e0661a)] text-white shadow-[0_10px_20px_-10px_rgba(245,134,42,0.9)]">
+                <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor">
+                  <path d="M12 2.5c.6 4.6 2.9 6.9 7.5 7.5-4.6.6-6.9 2.9-7.5 7.5-.6-4.6-2.9-6.9-7.5-7.5 4.6-.6 6.9-2.9 7.5-7.5Z" />
+                  <path d="M19 15.5c.3 2 1.3 3 3.3 3.3-2 .3-3 1.3-3.3 3.2-.3-1.9-1.3-2.9-3.2-3.2 1.9-.3 2.9-1.3 3.2-3.3Z" opacity="0.7" />
+                </svg>
               </span>
-              <span className="font-display text-[1.1rem] font-bold text-brand-ink/55 line-through decoration-brand-orange/70">&ldquo;comprehensive care&rdquo;</span>
-            </RevealOnView>
-            <RevealOnView
-              delay={1300}
-              from="left"
-              className="flex items-center gap-4 rounded-[18px] bg-[linear-gradient(90deg,rgba(245,134,42,0.16),rgba(245,134,42,0.04))] px-5 py-4 shadow-[0_18px_34px_-24px_rgba(245,134,42,0.9)] ring-1 ring-inset ring-brand-orange/30 transition-transform duration-300 hover:translate-x-1.5"
-            >
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand-orange text-brand-navy">
-                <Icon name="check" className="h-4 w-4" stroke={3} />
-              </span>
-              <span className="font-display text-[1.1rem] font-bold text-brand-navy">We get those details onto the right pages</span>
-            </RevealOnView>
+              <div
+                className="flex-1 rounded-[20px] rounded-tl-[6px] bg-white p-5 shadow-[0_24px_44px_-30px_rgba(16,54,109,0.6)] ring-1 ring-inset ring-[#e3ebf4] transition-[opacity,transform] delay-[1200ms] duration-500 ease-out group-data-[reveal-state=armed]:translate-y-3 group-data-[reveal-state=armed]:opacity-0"
+              >
+                <span className="block h-2.5 w-[88%] rounded-full bg-[#e3ebf4]" />
+                <span className="mt-2 block h-2.5 w-[64%] rounded-full bg-[#e3ebf4]" />
+                <div className="mt-4 flex items-center gap-3 rounded-[14px] bg-[linear-gradient(90deg,rgba(245,134,42,0.12),rgba(245,134,42,0.03))] p-3 ring-1 ring-inset ring-brand-orange/35">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-[12px] bg-brand-navy text-brand-orange">
+                    <Icon name="pin" className="h-5 w-5" stroke={2.4} />
+                  </span>
+                  <span className="flex flex-1 flex-col gap-1.5">
+                    <span className="h-2.5 w-[60%] rounded-full bg-brand-navy" />
+                    <span className="flex gap-1.5">
+                      <span className="h-2 w-16 rounded-full bg-brand-orange/60" />
+                      <span className="h-2 w-10 rounded-full bg-brand-orange/60" />
+                    </span>
+                  </span>
+                  <Icon name="check" className="h-5 w-5 text-brand-orange" stroke={3} />
+                </div>
+                <div className="mt-4 flex items-center gap-2">
+                  {[0, 1, 2].map((k) => (
+                    <span key={k} className="flex items-center gap-1.5 rounded-full bg-[#f1f5f9] py-1 pl-1 pr-3 ring-1 ring-inset ring-[#e3ebf4]">
+                      <span className={`grid h-5 w-5 place-items-center rounded-full text-white ${['bg-brand-sky', 'bg-brand-navy', 'bg-[#8aa0b8]'][k]}`}>
+                        <Icon name="link" className="h-3 w-3" stroke={2.6} />
+                      </span>
+                      <span className="h-1.5 w-8 rounded-full bg-[#cfdbe8]" />
+                    </span>
+                  ))}
+                  <Badge n={3} className="ml-auto" />
+                </div>
+              </div>
+            </div>
           </div>
         </RevealOnView>
       </div>
