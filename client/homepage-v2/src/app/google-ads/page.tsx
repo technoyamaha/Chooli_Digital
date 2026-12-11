@@ -331,22 +331,28 @@ function Banner() {
           </ol>
         </nav>
 
-        <h1 className="mt-6 font-display text-[clamp(2.6rem,3.3vw,3.6rem)] font-extrabold leading-[1.05] tracking-[-0.035em] text-brand-navy">
-          <span className="whitespace-nowrap">Google Ads Management for</span>
-          <br />
-          <span className="whitespace-nowrap text-brand-orange">Louisville &amp; Southern Indiana</span>
-        </h1>
-        <div className="mt-6 flex items-center gap-12">
-          <div className="max-w-[660px]">
-            <p className="font-sans text-[1.1rem] leading-[1.7] text-brand-ink/80">
+        <div className="mt-6 grid grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] items-end gap-14">
+          <h1 className="font-display text-[clamp(2.7rem,3.5vw,3.8rem)] font-extrabold leading-[1.05] tracking-[-0.035em] text-brand-navy">
+            Google Ads{' '}
+            <br />
+            Management for{' '}
+            <br />
+            <span className="text-brand-orange">
+              Louisville &amp;{' '}
+              <br />
+              Southern Indiana
+            </span>
+          </h1>
+          <div className="pb-1">
+            <p className="font-sans text-[1.05rem] leading-[1.7] text-brand-ink/80">
               If a campaign starts wasting money on the fifth of the month, the last thing you want is to find out on the thirtieth.{' '}
               <span className="font-semibold text-brand-navy">Google&rsquo;s been happy to run your card the whole time.</span>
             </p>
-          </div>
-          <div className="shrink-0 pb-1">
-            <BrandButton href={CONTACT} icon="up-right">
-              Let&rsquo;s Talk
-            </BrandButton>
+            <div className="mt-6">
+              <BrandButton href={CONTACT} icon="up-right">
+                Let&rsquo;s Talk
+              </BrandButton>
+            </div>
           </div>
         </div>
       </div>
