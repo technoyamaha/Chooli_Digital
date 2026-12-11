@@ -120,12 +120,14 @@ const NAV: NavItem[] = [
   { label: 'Home', href: '#intro' },
   {
     label: 'Services',
-    href: '/seo-v2',
+    href: '/homepage-v2/seo/',
     groups: [
       {
         label: 'SEO',
-        /* the new v2 SEO page (same host: localhost:5173 in dev, the live domain in production) */
-        href: '/seo-v2',
+        /* the new v2 SEO page (same host: localhost:5173 in dev, the live domain in production).
+           For now at /homepage-v2/seo/: /seo-v2 loops on the live server until its .htaccess
+           lets that folder through */
+        href: '/homepage-v2/seo/',
         children: [
           { label: 'Local SEO', href: `${S}/seo/local-seo` },
           { label: 'Link Building', href: `${S}/seo/link-building` },
