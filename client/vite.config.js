@@ -23,7 +23,7 @@ export default defineConfig({
             res.end();
           };
           if (/^\/seo-v2\/?$/.test(pathname)) return redirect('/homepage-v2/seo/');
-          const route = pathname.match(/^\/homepage-v2\/(seo|landing)(\/?)$/);
+          const route = pathname.match(/^\/homepage-v2\/(seo|landing|meta-ads)(\/?)$/);
           if (route && !route[2] && page) return redirect(`/homepage-v2/${route[1]}/`);
           if (route && route[2]) req.url = `/homepage-v2/${route[1]}${search}`;
           next();
