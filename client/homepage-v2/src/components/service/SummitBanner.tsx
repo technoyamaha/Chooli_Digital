@@ -33,7 +33,13 @@ const FRAME = { width: 1200, height: 750, lift: 70, shift: 0.13 };
  * where the range meets the cloud bank), scaled up so he reads at that distance (about 75 px),
  * with a medium distance haze
  */
-const GUS_STAND = { screen: [0.5, 0.62] as [number, number], scale: 2.7, haze: 0.38 };
+const GUS_STAND = { screen: [0.5, 0.57] as [number, number], scale: 4.8, haze: 0.1 };
+/**
+ * the 3D sky's own clouds, fuller than on the homepage: shaded, sunlit cumulus that sit behind
+ * the mountains and drift across the whole sky (cover: added to the theme's, lower = more cloud;
+ * size: lower = bigger clouds; speed: x the homepage drift)
+ */
+const SKY_CLOUDS = { cover: -0.1, size: 1.1, speed: 3 };
 
 /* ------------------------------------------------------------------ cloud bank */
 
@@ -50,6 +56,8 @@ interface Puff {
   drift: number;
   duration: number;
   delay?: number;
+  /** edge softness (SVG blur, in viewBox units); default 8 */
+  blur?: number;
 }
 
 /** the billowing top edge of the bank (positions in % of the bank layer) */
@@ -60,15 +68,16 @@ const PUFFS: Puff[] = [
   { id: 'cb-d', left: 12, top: 10, width: 70, height: 44, freq: [0.0034, 0.0055], seed: 41, fill: 1.15, opacity: 1, drift: -3, duration: 70, delay: -9 },
 ];
 /**
- * clouds rolling across Gus, in front of him: each travels the full width of the banner and
- * starts again, at its own speed (`duration`, s) and thickness, so he drifts in and out of
- * view; the thick one, every ~40 s, almost hides him for a moment. Positions in % of the banner.
+ * thin, broken wisps drifting across Gus, in front of him: each travels the full width of the
+ * banner and starts again, at its own speed (`duration`, s). They are light enough that he always
+ * stays visible, just softened for a moment as one passes. Positions in % of the banner.
  */
 const PASSING: Puff[] = [
-  { id: 'pass-a', left: 0, top: 49, width: 26, height: 13, freq: [0.0055, 0.011], seed: 61, fill: 0.85, opacity: 0.55, drift: 0, duration: 19, delay: -6 },
-  { id: 'pass-b', left: 0, top: 51, width: 30, height: 12, freq: [0.005, 0.01], seed: 67, fill: 0.9, opacity: 0.72, drift: 0, duration: 27, delay: -20 },
-  { id: 'pass-c', left: 0, top: 47, width: 34, height: 17, freq: [0.0045, 0.009], seed: 73, fill: 1.05, opacity: 0.95, drift: 0, duration: 40, delay: -31 },
+  { id: 'pass-a', left: 0, top: 47, width: 24, height: 9, freq: [0.006, 0.014], seed: 61, fill: 0.7, opacity: 0.4, drift: 0, duration: 34, delay: -6 },
+  { id: 'pass-b', left: 0, top: 51, width: 30, height: 8, freq: [0.0055, 0.013], seed: 67, fill: 0.72, opacity: 0.45, drift: 0, duration: 46, delay: -27 },
+  { id: 'pass-c', left: 0, top: 43, width: 20, height: 7, freq: [0.0065, 0.015], seed: 73, fill: 0.65, opacity: 0.3, drift: 0, duration: 58, delay: -41 },
 ];
+
 
 /** a cloud; `pass`: travels across the whole banner instead of drifting to and fro */
 function CloudPuff({ p, pass = false }: { p: Puff; pass?: boolean }) {
@@ -90,16 +99,25 @@ function CloudPuff({ p, pass = false }: { p: Puff; pass?: boolean }) {
     <div className={`${pass ? 'cloudbank-pass' : 'cloudbank-puff'} absolute`} style={style}>
       <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="h-full w-full">
         <defs>
-          <radialGradient id={`${p.id}-m`} cx="50%" cy="60%" r="50%">
-            <stop offset="0%" stopColor="#fff" stopOpacity="1" />
-            <stop offset="60%" stopColor="#fff" stopOpacity="0.8" />
-            <stop offset="100%" stopColor="#fff" stopOpacity="0" />
-          </radialGradient>
+          {p.blur ? (
+            // free-floating cloud: fades out well inside its box, so no edge is ever cut off
+            <radialGradient id={`${p.id}-m`} cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="#fff" stopOpacity="1" />
+              <stop offset="40%" stopColor="#fff" stopOpacity="0.85" />
+              <stop offset="78%" stopColor="#fff" stopOpacity="0" />
+            </radialGradient>
+          ) : (
+            <radialGradient id={`${p.id}-m`} cx="50%" cy="60%" r="50%">
+              <stop offset="0%" stopColor="#fff" stopOpacity="1" />
+              <stop offset="60%" stopColor="#fff" stopOpacity="0.8" />
+              <stop offset="100%" stopColor="#fff" stopOpacity="0" />
+            </radialGradient>
+          )}
           <filter id={`${p.id}-f`} x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
             <feTurbulence type="fractalNoise" baseFrequency={`${p.freq[0]} ${p.freq[1]}`} numOctaves={4} seed={p.seed} result="n" />
             <feColorMatrix in="n" type="matrix" values={`0 0 0 0 0.97  0 0 0 0 0.98  0 0 0 0 1  ${gain} 0 0 0 ${-cut}`} result="c" />
             <feComposite in="c" in2="SourceGraphic" operator="in" result="m" />
-            <feGaussianBlur in="m" stdDeviation="8" />
+            <feGaussianBlur in="m" stdDeviation={p.blur ?? 8} />
           </filter>
         </defs>
         <rect width={W} height={H} fill={`url(#${p.id}-m)`} filter={`url(#${p.id}-f)`} />
@@ -161,6 +179,7 @@ export function SummitBanner({ children }: { children: ReactNode }) {
             active={active || !ready}
             withCharacter
             stand={GUS_STAND}
+            skyClouds={SKY_CLOUDS}
             frame={FRAME}
             onReady={() => setReady(true)}
           />
@@ -175,16 +194,16 @@ export function SummitBanner({ children }: { children: ReactNode }) {
       {/* the cloud bank: billowing top edge, then solid white the copy sits on */}
       <div
         aria-hidden
-        // thinner around Gus, so the snowy ground he stands on shows through
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-[56%] [mask-image:radial-gradient(ellipse_16%_20%_at_50%_26%,rgba(0,0,0,0.3)_0%,rgba(0,0,0,0.55)_55%,#000_100%)]"
+        // opened up around Gus: only a light mist curls around his legs, the rest of him stays clear
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-[52%] [mask-image:radial-gradient(ellipse_9%_16%_at_50%_4%,rgba(0,0,0,0.25)_0%,rgba(0,0,0,0.5)_60%,#000_100%)]"
       >
         {PUFFS.map((p) => (
-          <CloudPuff key={p.id} p={p} />
+          <CloudPuff key={p.id} p={{ ...p, top: p.top + 6, opacity: p.opacity * 0.85 }} />
         ))}
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0)_0%,rgba(250,251,253,0.55)_22%,rgba(255,255,255,0.92)_42%,#ffffff_62%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0)_0%,rgba(250,251,253,0.35)_10%,rgba(255,255,255,0.78)_24%,rgba(255,255,255,0.95)_38%,#ffffff_52%)]" />
       </div>
 
-      {/* clouds rolling across Gus, in front of him */}
+      {/* light wisps drifting across Gus, in front of him */}
       <div aria-hidden className="pointer-events-none absolute inset-0 z-[3]">
         {PASSING.map((p) => (
           <CloudPuff key={p.id} p={p} pass />

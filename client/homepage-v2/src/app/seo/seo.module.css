@@ -130,3 +130,84 @@
   .drive,
   .ping { animation: none; }
 }
+
+/* ================================================================ redesign (11 Dec) */
+
+/* ---- intro: the marker ticks and circles each goal in turn (3 goals, 7.5 s round) ---- */
+.want { --round: 7.5s; }
+.wantBox { animation: want-box var(--round) ease-in-out infinite; animation-delay: calc(var(--i) * 2.5s); }
+.wantTick { stroke-dasharray: 1; stroke-dashoffset: 1; animation: want-draw var(--round) ease-in-out infinite; animation-delay: calc(var(--i) * 2.5s); }
+.wantLoop { stroke-dasharray: 1; stroke-dashoffset: 1; animation: want-draw var(--round) ease-in-out infinite; animation-delay: calc(var(--i) * 2.5s + 0.15s); }
+@keyframes want-box {
+  0%, 2% { background: #fff; border-color: rgba(23, 55, 106, 0.25); }
+  6%, 30% { background: #f5862a; border-color: #f5862a; }
+  36%, 100% { background: #fff; border-color: rgba(23, 55, 106, 0.25); }
+}
+@keyframes want-draw {
+  0%, 2% { stroke-dashoffset: 1; opacity: 1; }
+  12%, 30% { stroke-dashoffset: 0; opacity: 1; }
+  36% { stroke-dashoffset: 0; opacity: 0; }
+  37%, 100% { stroke-dashoffset: 1; opacity: 0; }
+}
+
+/* ---- intro: the result card on faint ledger paper ---- */
+.ledger {
+  background-color: #fff;
+  background-image:
+    linear-gradient(rgba(96, 160, 204, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(96, 160, 204, 0.09) 1px, transparent 1px);
+  background-size: 26px 26px;
+  background-position: -1px -1px;
+}
+
+/* ---- services: the audit scan sweeping down the site, a highlighter pass over the copy ---- */
+.scan { animation: scan 3.6s ease-in-out infinite; }
+@keyframes scan {
+  0% { transform: translateY(0); opacity: 0; }
+  10% { opacity: 1; }
+  85% { transform: translateY(150px); opacity: 1; }
+  100% { transform: translateY(150px); opacity: 0; }
+}
+.mark { transform-box: fill-box; transform-origin: left center; animation: mark 4.2s ease-in-out infinite; }
+@keyframes mark {
+  0%, 8% { transform: scaleX(0); }
+  30%, 85% { transform: scaleX(1); }
+  100% { transform: scaleX(1); opacity: 0; }
+}
+
+/* ---- manufacturer: a dot running the case rail, the estimator weighing each part, the afternoon going by ---- */
+.travel { animation: travel 7s ease-in-out infinite; }
+@keyframes travel {
+  0% { left: 0; opacity: 0; }
+  8% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+.spin { transform-box: view-box; animation: spin 5s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.consider { opacity: 0; animation: consider 6s ease-in-out infinite; }
+@keyframes consider {
+  0%, 4% { opacity: 0; }
+  12%, 28% { opacity: 1; }
+  36%, 100% { opacity: 0; }
+}
+.blink { animation: caret 1s steps(1) infinite; }
+
+/* ---- case study: boxes riding the conveyor on the job page ---- */
+.belt { animation: belt 6s linear infinite; }
+@keyframes belt {
+  from { transform: translateX(-140px); }
+  to { transform: translateX(300px); }
+}
+
+/* ---- reporting: the data moving through the flow (SMIL), hidden when motion is reduced ---- */
+.particles { pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .particles { display: none; }
+  .belt { animation: none; }
+  .consider, .blink, .travel, .spin { animation: none; }
+  .scan, .mark { animation: none; }
+  .wantBox, .wantTick, .wantLoop { animation: none; }
+  .wantTick, .wantLoop { stroke-dashoffset: 1; }
+}

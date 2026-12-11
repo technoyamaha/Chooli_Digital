@@ -18,7 +18,22 @@ export interface CharacterHandle {
   gestureDuration: number;
   /** 0 = invisible, 1 = fully visible (fades the materials, drops the shadow when faint) */
   setOpacity: (opacity: number) => void;
+  /**
+   * turns his head around the vertical axis by `yaw` radians (+ = to his left), shared between
+   * upper spine, neck and head so it reads as a natural look. Call after `setPose`.
+   */
+  lookYaw: (yaw: number) => void;
 }
+
+/** how a look-around turn is shared out, from the chest up */
+const LOOK_BONES: [string, number][] = [
+  ['Spine02', 0.15],
+  ['neck', 0.35],
+  ['Head', 0.5],
+];
+const _up = new THREE.Vector3(0, 1, 0);
+const _axis = new THREE.Vector3();
+const _pq = new THREE.Quaternion();
 
 export interface CharacterProps {
   url?: string;
@@ -221,6 +236,27 @@ export const Character = forwardRef<CharacterHandle, CharacterProps>(function Ch
           gesture.setEffectiveWeight(g);
         }
         mixer.update(0);
+      },
+      lookYaw(yaw) {
+        for (const [name, share] of LOOK_BONES) {
+          const b = gltf.scene.getObjectByName(name);
+          if (!b?.parent) continue;
+          const st = (b.userData.look ??= { q: new THREE.Quaternion(), after: new THREE.Quaternion(), set: false }) as {
+            q: THREE.Quaternion;
+            after: THREE.Quaternion;
+            set: boolean;
+          };
+          // a bone the clip does not animate keeps last frame's turn: take it off first
+          if (st.set && b.quaternion.equals(st.after)) b.quaternion.premultiply(st.q.clone().invert());
+          // the world's up axis, in the bone's parent space
+          b.parent.updateWorldMatrix(true, false);
+          b.parent.getWorldQuaternion(_pq).invert();
+          _axis.copy(_up).applyQuaternion(_pq).normalize();
+          st.q.setFromAxisAngle(_axis, yaw * share);
+          b.quaternion.premultiply(st.q);
+          st.after.copy(b.quaternion);
+          st.set = true;
+        }
       },
       setOpacity(o) {
         if (Math.abs(o - fade.current) < 1e-3) return;

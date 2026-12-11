@@ -9,7 +9,7 @@ const MOUNTAIN_GROUND = MOUNTAIN.groundY;
 import { clamp, smoothstep } from '@/lib/animation/math';
 import { progress } from '@/lib/animation/progress';
 import { HEADING, ROUTE_END, ROUTE_LENGTH, characterState, routePoint, shotState } from '@/lib/animation/timeline';
-import { Fog, Sky, toWorld } from './Atmosphere';
+import { Fog, Sky, toWorld, type SkyClouds } from './Atmosphere';
 import { BrandWord } from './BrandWord';
 import { Footprints } from './Landscape';
 import { Mist } from './Mist';
@@ -49,6 +49,43 @@ interface IntroSceneProps {
    * and with `haze` (see Character); visible from the first frame, never moved by scroll
    */
   stand?: { screen: [number, number]; scale: number; haze: number };
+  /** service-page banner: fuller, larger, faster sky clouds (see Sky) */
+  skyClouds?: SkyClouds;
+}
+
+/**
+ * a waiting look-around for the standing Gus: [head turn (rad, + = his left), seconds held].
+ * He looks ahead, turns slowly to one side, glances back, checks the other side... Turns ease
+ * in and out and take longer the further they go, so it never looks mechanical.
+ */
+const WAIT_LOOKS: [number, number][] = [
+  [0, 1.8],
+  [0.85, 2.2],
+  [0.66, 0.9],
+  [0.05, 1.5],
+  [-0.9, 2.4],
+  [-0.7, 0.8],
+  [-0.08, 2.1],
+  [0.45, 1.1],
+  [-0.28, 1.3],
+];
+const turnTime = (from: number, to: number) => 0.6 + Math.abs(to - from) * 1.5;
+const WAIT_LOOP = WAIT_LOOKS.reduce((t, [yaw, hold], i) => t + hold + turnTime(yaw, WAIT_LOOKS[(i + 1) % WAIT_LOOKS.length][0]), 0);
+function waitingYaw(time: number) {
+  let t = time % WAIT_LOOP;
+  for (let i = 0; i < WAIT_LOOKS.length; i++) {
+    const [yaw, hold] = WAIT_LOOKS[i];
+    if (t < hold) return yaw;
+    t -= hold;
+    const next = WAIT_LOOKS[(i + 1) % WAIT_LOOKS.length][0];
+    const turn = turnTime(yaw, next);
+    if (t < turn) {
+      const k = t / turn;
+      return yaw + (next - yaw) * (k * k * (3 - 2 * k));
+    }
+    t -= turn;
+  }
+  return 0;
 }
 
 /** finds the highest point of the terrain around the summit (coarse grid, then a fine one) */
@@ -89,6 +126,7 @@ export function IntroScene({
   parallax = false,
   track,
   stand,
+  skyClouds,
 }: IntroSceneProps) {
   const standAt = useRef<{ key: string; pos: THREE.Vector3 } | null>(null);
   const standRay = useMemo(() => new THREE.Raycaster(), []);
@@ -332,7 +370,13 @@ export function IntroScene({
       g.scale.setScalar(stand.scale);
       g.visible = true;
       const dur = rig.gestureDuration;
-      rig.setPose(0, 0, 0, dur > 0 ? state.clock.elapsedTime % dur : 0, 1);
+      // the folded-arms clip's last pose does not quite match its first (the whole body jumps
+      // ~1.7 deg if it simply loops), so it plays forward, then glides back, easing to a stop at
+      // each end: no seam, no sudden reversal
+      const swing = dur > 0 ? (dur * (1 - Math.cos((Math.PI * state.clock.elapsedTime) / dur))) / 2 : 0;
+      rig.setPose(0, 0, 0, swing, 1);
+      // waiting: he slowly looks from side to side
+      rig.lookYaw(reducedMotion ? 0 : waitingYaw(state.clock.elapsedTime));
       rig.setOpacity(1);
     }
 
@@ -372,7 +416,7 @@ export function IntroScene({
   const r = ENVIRONMENT.shadowRadius;
   return (
     <>
-      <Sky animate={!reducedMotion} />
+      <Sky animate={!reducedMotion} clouds={skyClouds} />
       {brandWord && <BrandWord fixedProgress={fixedProgress} />}
       <Fog />
       <hemisphereLight ref={hemi} args={[live.hemiSky.getHex(), live.hemiGround.getHex(), live.hemiIntensity]} />

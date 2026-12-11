@@ -6,6 +6,7 @@ import type { PerspectiveCamera } from 'three';
 import { useProgress } from '@react-three/drei';
 import { SHOTS } from '@/lib/animation/config';
 import { IntroScene } from './IntroScene';
+import type { SkyClouds } from './Atmosphere';
 
 export interface ExperienceProps {
   lite?: boolean;
@@ -33,6 +34,7 @@ export interface ExperienceProps {
   parallax?: boolean;
   track?: { at: 'summit' | [number, number]; on: (x: number, y: number) => void };
   stand?: { screen: [number, number]; scale: number; haze: number };
+  skyClouds?: SkyClouds;
 }
 
 /** applies `frame`: the camera keeps the full frame's proportions and draws a window of it */
@@ -75,6 +77,7 @@ export default function Experience({
   parallax,
   track,
   stand,
+  skyClouds,
 }: ExperienceProps) {
   const still = fixedProgress !== undefined;
   return (
@@ -104,6 +107,7 @@ export default function Experience({
           parallax={parallax}
           track={track}
           stand={stand}
+          skyClouds={skyClouds}
         />
       </Suspense>
     </Canvas>
