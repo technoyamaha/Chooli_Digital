@@ -120,11 +120,12 @@ const NAV: NavItem[] = [
   { label: 'Home', href: '#intro' },
   {
     label: 'Services',
-    href: LINKS.seo,
+    href: '/seo-v2',
     groups: [
       {
         label: 'SEO',
-        href: `${S}/seo`,
+        /* the new v2 SEO page (same host: localhost:5173 in dev, the live domain in production) */
+        href: '/seo-v2',
         children: [
           { label: 'Local SEO', href: `${S}/seo/local-seo` },
           { label: 'Link Building', href: `${S}/seo/link-building` },
