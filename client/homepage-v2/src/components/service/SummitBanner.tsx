@@ -2,8 +2,14 @@
 
 import dynamic from 'next/dynamic';
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { preload } from 'react-dom';
+import { CHARACTER, MOUNTAIN } from '@/lib/animation/config';
+import { preloadModels } from '@/lib/animation/preloadModels';
 
 const Experience = dynamic(() => import('@/components/3d/Experience'), { ssr: false });
+
+/** the banner scene's models: the full mountain (the banner never uses the lite one) and Gus */
+const MODELS = [MOUNTAIN.url, CHARACTER.url];
 
 /**
  * Service-page banner ("Cloud Bank"): the homepage-v2 hero's world, seen a little differently.
@@ -142,6 +148,15 @@ export function SummitBanner({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
   const [webgl, setWebgl] = useState(true);
   const [reduced, setReduced] = useState(false);
+
+  // download the models from the start instead of once the 3D code has loaded (about 2.8 s in):
+  // <link rel="preload"> tags in the page head start them while the HTML is still parsing, and
+  // preloadModels hands the finished files to three's cache, where useGLTF finds them
+  for (const url of MODELS) preload(url, { as: 'fetch', crossOrigin: 'anonymous' });
+
+  useEffect(() => {
+    preloadModels(MODELS, () => undefined).catch(() => undefined);
+  }, []);
 
   useEffect(() => {
     const el = host.current;
