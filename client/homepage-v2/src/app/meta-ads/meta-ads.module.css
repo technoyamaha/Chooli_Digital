@@ -93,7 +93,20 @@
   100% { stroke-dashoffset: 1; }
 }
 
+/* ---- blinking caret after text being written ---- */
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 0.9rem;
+  background: currentColor;
+  animation: caret 1s steps(1) infinite;
+}
+@keyframes caret {
+  50% { opacity: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .caret,
   .sheen::after { display: none; }
   .flow,
   .float,
