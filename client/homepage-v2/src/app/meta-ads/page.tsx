@@ -527,6 +527,68 @@ function ReelStage() {
   );
 }
 
+/** a small picture of each step: pick the shot, write the ad, set up the campaign, watch what happens */
+function StepArt({ index }: { index: number }) {
+  if (index === 0)
+    return (
+      <div className="grid h-full grid-cols-3 gap-2">
+        {(['image', 'play', 'film'] as const).map((n, k) => (
+          <span
+            key={n}
+            className={`relative grid place-items-center rounded-[10px] ${k === 1 ? 'bg-white text-brand-navy ring-2 ring-brand-orange' : 'bg-white/10 text-white/45'}`}
+          >
+            <Icon name={n} className="h-5 w-5" stroke={2} />
+            {k === 1 && (
+              <span className="absolute -right-1.5 -top-1.5 grid h-5 w-5 place-items-center rounded-full bg-brand-orange text-brand-navy">
+                <Icon name="check" className="h-3 w-3" stroke={3.4} />
+              </span>
+            )}
+          </span>
+        ))}
+      </div>
+    );
+  if (index === 1)
+    return (
+      <div className="flex h-full flex-col justify-center gap-2">
+        <span className="flex items-center gap-2">
+          <span className="h-5 w-5 rounded-full bg-white/80" />
+          <span className="h-2 w-16 rounded-full bg-white/60" />
+        </span>
+        <span className="h-2 w-[92%] rounded-full bg-white/30" />
+        <span className="flex items-center gap-1">
+          <span className="h-2 w-[58%] rounded-full bg-brand-orange" />
+          <span className={`${fx.caret} text-brand-orange`} />
+        </span>
+      </div>
+    );
+  if (index === 2)
+    return (
+      <div className="flex h-full flex-col justify-center gap-2.5">
+        {[true, true].map((on, k) => (
+          <span key={k} className="flex items-center gap-2">
+            <span className={`h-2 rounded-full bg-white/40 ${k ? 'w-12' : 'w-16'}`} />
+            <span className="ml-auto flex h-4 w-7 items-center justify-end rounded-full bg-brand-orange p-0.5">
+              <span className="h-3 w-3 rounded-full bg-white" />
+            </span>
+          </span>
+        ))}
+        <span className="relative h-1.5 rounded-full bg-white/15">
+          <span className="absolute inset-y-0 left-0 w-[62%] rounded-full bg-brand-sky" />
+          <span className="absolute left-[62%] top-1/2 h-3.5 w-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-white ring-2 ring-brand-sky" />
+        </span>
+      </div>
+    );
+  return (
+    <svg viewBox="0 0 200 64" className="h-full w-full" fill="none" preserveAspectRatio="none">
+      {[16, 32, 48].map((y) => (
+        <path key={y} d={`M0 ${y}H200`} stroke="rgba(255,255,255,0.08)" strokeWidth="1" />
+      ))}
+      <path d="M2 54 C 30 50, 44 40, 66 42 S 104 26, 126 28 S 168 12, 196 8" stroke="#f5862a" strokeWidth="3" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+      <path d="M2 54 C 30 50, 44 40, 66 42 S 104 26, 126 28 S 168 12, 196 8 V64 H2Z" fill="rgba(245,134,42,0.14)" />
+    </svg>
+  );
+}
+
 /** what Chooli does, as the four steps the copy names */
 const INTRO_STEPS: { icon: IconName; label: string }[] = [
   { icon: 'eye', label: 'Choose What to Show' },
@@ -537,7 +599,7 @@ const INTRO_STEPS: { icon: IconName; label: string }[] = [
 
 function Intro() {
   return (
-    <section className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#ffffff_0%,#f7f9fc_100%)] py-28">
+    <section className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#ffffff_0%,#f7f9fc_100%)] pb-20 pt-28">
       <div className={WRAP}>
         <div className="grid grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] items-center gap-16">
           <ReelStage />
@@ -587,25 +649,26 @@ function Intro() {
           </div>
         </div>
 
-        {/* the four things we do */}
-        <ol aria-hidden className="relative mt-20 grid grid-cols-4 gap-5">
-          <svg viewBox="0 0 100 4" preserveAspectRatio="none" className="absolute inset-x-[12%] top-[46px] -z-10 h-1 text-brand-orange/60">
-            <path d="M0 2H100" stroke="currentColor" strokeWidth="2" className={fx.flow} vectorEffect="non-scaling-stroke" />
-          </svg>
+        {/* the four things we do, as one process band */}
+        <ol aria-hidden className={`relative mt-20 grid grid-cols-4 overflow-hidden rounded-[28px] ${NAVY_PANEL} text-white shadow-[0_40px_80px_-44px_rgba(16,54,109,0.95)]`}>
+          <span className="pointer-events-none absolute -right-24 -top-28 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(245,134,42,0.28),rgba(245,134,42,0)_65%)]" />
           {INTRO_STEPS.map((s, i) => (
-            <RevealOnView
-              as="li"
-              key={s.label}
-              delay={i * 140}
-              className={`${CARD} ${fx.sheen} flex flex-col items-center px-6 pb-7 pt-6 text-center transition-transform duration-300 hover:-translate-y-1`}
-            >
-              <span className="relative">
-                <Tile icon={s.icon} tone={i === 3 ? TILE_ORANGE : i % 2 ? TILE_SKY : TILE_NAVY} />
-                <span className="absolute -right-2 -top-2 grid h-6 w-6 place-items-center rounded-full bg-white font-display text-[0.75rem] font-extrabold text-brand-navy shadow-[0_4px_10px_-4px_rgba(16,54,109,0.6)] ring-1 ring-inset ring-[#dbe7f2]">
-                  {i + 1}
+            <RevealOnView as="li" key={s.label} delay={i * 160} className={`relative flex flex-col p-7 ${i ? 'border-l border-white/10' : ''} ${i === 3 ? 'bg-white/[0.05]' : ''}`}>
+              {i > 0 && (
+                <span className="absolute -left-4 top-[127px] z-10 grid h-8 w-8 place-items-center rounded-full bg-brand-orange text-brand-navy shadow-[0_0_0_5px_rgba(23,55,106,1)]">
+                  <Icon name="chevron" className="h-4 w-4" stroke={3} />
                 </span>
-              </span>
-              <span className="mt-4 font-display text-[1.08rem] font-extrabold leading-snug text-brand-navy">{s.label}</span>
+              )}
+              <div className="flex items-center justify-between">
+                <span className={`grid h-11 w-11 place-items-center rounded-[14px] ${i === 3 ? 'bg-brand-orange text-brand-navy' : 'bg-white/10 text-brand-orange'}`}>
+                  <Icon name={s.icon} className="h-5 w-5" stroke={2.3} />
+                </span>
+                <span className="font-display text-[2.4rem] font-extrabold leading-none tracking-[-0.04em] text-white/15">0{i + 1}</span>
+              </div>
+              <div className="mt-6 h-[92px] rounded-[16px] bg-white/[0.06] p-3.5 ring-1 ring-inset ring-white/10">
+                <StepArt index={i} />
+              </div>
+              <span className="mt-6 font-display text-[1.12rem] font-extrabold leading-snug">{s.label}</span>
             </RevealOnView>
           ))}
         </ol>
@@ -647,58 +710,126 @@ function KitchenArt() {
   );
 }
 
-/** what the team sends and what we make of it: the customer's questions, the material, the ad */
+/** "does it fit?": a project photo of the cabinet fitted between two counter runs, the gap measured */
+function FitArt() {
+  return (
+    <svg viewBox="0 0 160 100" className="block h-auto w-full" fill="none">
+      <rect width="160" height="100" fill="#eef4fa" />
+      <rect x="0" y="88" width="160" height="12" fill="#dfe8f1" />
+      {[0, 116].map((x) => (
+        <g key={x}>
+          <rect x={x} y="50" width="44" height="38" fill="#fff" stroke="#c9d8e8" strokeWidth="1.5" />
+          <rect x={x - 2} y="46" width="48" height="5" rx="1.5" fill="#17376a" />
+        </g>
+      ))}
+      <rect x="48" y="30" width="64" height="58" rx="3" fill="#fff" stroke="#17376a" strokeWidth="2" />
+      <path d="M80 30v58" stroke="#17376a" strokeWidth="1.5" />
+      <rect x="72" y="52" width="3" height="10" rx="1.5" fill="#f5862a" />
+      <rect x="85" y="52" width="3" height="10" rx="1.5" fill="#f5862a" />
+      <g stroke="#f5862a" strokeWidth="1.8" strokeLinecap="round">
+        <path pathLength={1} className={fx.measure} d="M48 18H112" />
+        <path d="M48 13v10M112 13v10" />
+      </g>
+      <circle cx="136" cy="20" r="9" fill="#f5862a" />
+      <path d="M131.5 20.5l3 3 5.5-6" stroke="#17376a" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+/** "how long does installation take?": thirty seconds of footage from the shop */
+function ShopClipArt() {
+  return (
+    <svg viewBox="0 0 160 100" className="block h-auto w-full" fill="none">
+      <rect width="160" height="100" fill="#e6edf5" />
+      <path d="M0 30H160" stroke="#d3dee9" strokeWidth="1.5" />
+      {[16, 40, 64].map((x) => (
+        <rect key={x} x={x} y="14" width="4" height="14" rx="2" fill="#9fb3c8" />
+      ))}
+      <rect x="10" y="66" width="140" height="6" rx="2" fill="#8aa0b8" />
+      <path d="M22 72v20M138 72v20" stroke="#8aa0b8" strokeWidth="4" strokeLinecap="round" />
+      <rect x="40" y="34" width="50" height="32" rx="2.5" fill="#fff" stroke="#17376a" strokeWidth="2" />
+      <path d="M65 34v32" stroke="#17376a" strokeWidth="1.5" />
+      <path d="M100 58h20l6 4h-26Z" fill="#f5862a" />
+      <rect x="112" y="48" width="6" height="12" rx="2" fill="#17376a" />
+      <circle cx="80" cy="50" r="15" fill="rgba(23,55,106,0.82)" />
+      <path d="M76 43.5v13l10-6.5Z" fill="#fff" />
+      <rect x="114" y="80" width="38" height="14" rx="7" fill="#17376a" />
+      <text x="133" y="90.5" textAnchor="middle" fontSize="9" fontWeight="800" fill="#fff" className="font-display">
+        0:30
+      </text>
+      <rect x="0" y="97" width="160" height="3" fill="rgba(23,55,106,0.2)" />
+      <rect x="0" y="97" width="160" height="3" fill="#f5862a" className={fx.progress} style={{ transformBox: 'fill-box' }} />
+    </svg>
+  );
+}
+
+/** "what does the back of it look like?": a product demo turning the cabinet round to its back */
+function BackArt() {
+  return (
+    <svg viewBox="0 0 160 100" className="block h-auto w-full" fill="none">
+      <rect width="160" height="100" fill="#eef4fa" />
+      <rect x="0" y="88" width="160" height="12" fill="#dfe8f1" />
+      <ellipse cx="80" cy="88" rx="46" ry="6" fill="#d3dee9" />
+      <rect x="54" y="24" width="52" height="62" rx="3" fill="#f4f8fc" stroke="#17376a" strokeWidth="2" />
+      {[36, 52, 68].map((y) => (
+        <path key={y} d={`M54 ${y}H106`} stroke="#8aa0b8" strokeWidth="2" />
+      ))}
+      {[
+        [60, 30],
+        [100, 30],
+        [60, 80],
+        [100, 80],
+      ].map(([x, y]) => (
+        <circle key={`${x}-${y}`} cx={x} cy={y} r="2" fill="#f5862a" />
+      ))}
+      <path d="M38 40a46 26 0 0 1 84 0" stroke="#f5862a" strokeWidth="2.2" strokeLinecap="round" strokeDasharray="4 5" className={fx.flow} />
+      <path d="M118 33l4 7-8 1" stroke="#f5862a" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="20" cy="20" r="10" fill="#17376a" />
+      <path d="M17 15.5v9l7-4.5Z" fill="#fff" />
+    </svg>
+  );
+}
+
+/** what the team sends: each question customers ask close to buying, answered by the photo or clip that shows it */
 function BriefBoard() {
-  const questions = ['Does it fit?', 'How long does installation take?', 'What does the back of it look like?'];
-  const material: { icon: IconName; label: string }[] = [
-    { icon: 'image', label: 'A Project Photo' },
-    { icon: 'play', label: 'A Product Demo' },
-    { icon: 'film', label: 'Footage From the Shop' },
+  const rows: { q: string; icon: IconName; label: string; art: ReactNode }[] = [
+    { q: 'Does it fit?', icon: 'image', label: 'A Project Photo', art: <FitArt /> },
+    { q: 'How long does installation take?', icon: 'film', label: 'Footage From the Shop', art: <ShopClipArt /> },
+    { q: 'What does the back of it look like?', icon: 'play', label: 'A Product Demo', art: <BackArt /> },
   ];
   return (
-    <div aria-hidden className={`${CARD} relative overflow-hidden p-8`}>
-      {/* the customer, close to buying */}
-      <div className="flex items-start gap-4">
-        <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#eef3f9] text-brand-navy ring-1 ring-inset ring-[#dbe7f2]">
-          <Icon name="user" className="h-6 w-6" stroke={2} />
-        </span>
-        <div className="flex flex-col items-start gap-2">
-          {questions.map((q, i) => (
-            <RevealOnView
-              key={q}
-              delay={200 + i * 220}
-              from="left"
-              className="rounded-[18px] rounded-tl-[6px] bg-[#f1f5f9] px-4 py-2.5 font-sans text-[1rem] font-medium text-brand-navy ring-1 ring-inset ring-[#e3ebf4]"
-            >
-              {q}
-            </RevealOnView>
-          ))}
-        </div>
+    <div aria-hidden className={`${CARD} overflow-hidden`}>
+      <div className="flex items-center justify-between border-b border-[#e3ebf4] bg-[#f7f9fc] px-7 py-4">
+        <span className="font-sans text-[0.72rem] font-extrabold uppercase tracking-[0.16em] text-brand-navy/50">The Question</span>
+        <span className="font-sans text-[0.72rem] font-extrabold uppercase tracking-[0.16em] text-brand-orange">The Photo or Clip</span>
       </div>
-
-      {/* the photo or clip you'd answer with */}
-      <div className="relative my-5 flex items-center gap-3 pl-6">
-        <svg viewBox="0 0 10 40" className="h-10 w-2.5 text-brand-orange">
-          <path d="M5 0V40" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" className={fx.flow} />
-        </svg>
-        <Chip tone="orange">
-          <Icon name="arrow" className="h-3.5 w-3.5 rotate-90" stroke={3} />
-          The Photo or Clip
-        </Chip>
-      </div>
-      <div className="grid grid-cols-3 gap-3">
-        {material.map((m, i) => (
-          <RevealOnView
-            key={m.label}
-            delay={900 + i * 150}
-            className={`${fx.sheen} flex flex-col items-center gap-3 rounded-[18px] bg-[linear-gradient(160deg,#f7fafd,#eaf1f8)] px-3 py-5 text-center ring-1 ring-inset ring-[#dbe7f2]`}
-          >
-            <Tile icon={m.icon} tone={i === 1 ? TILE_ORANGE : i === 0 ? TILE_SKY : TILE_NAVY} size="sm" />
-            <span className="font-display text-[0.92rem] font-extrabold leading-tight text-brand-navy">{m.label}</span>
+      <ol className="divide-y divide-dashed divide-[#dbe6f1]">
+        {rows.map((r, i) => (
+          <RevealOnView as="li" key={r.q} delay={200 + i * 220} className="grid grid-cols-[auto_minmax(32px,1fr)_210px] items-center gap-3 px-7 py-5">
+            <div className="flex items-start gap-3">
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#eef3f9] text-brand-navy ring-1 ring-inset ring-[#dbe7f2]">
+                <Icon name="user" className="h-4 w-4" stroke={2.2} />
+              </span>
+              <span className="max-w-[190px] rounded-[16px] rounded-tl-[5px] bg-[#f1f5f9] px-4 py-2.5 font-sans text-[0.98rem] font-medium leading-snug text-brand-navy ring-1 ring-inset ring-[#e3ebf4]">
+                {r.q}
+              </span>
+            </div>
+            <span className="flex items-center text-brand-orange">
+              <span className="h-0 flex-1 border-t-2 border-dashed border-brand-orange/70" />
+              <Icon name="chevron" className="-ml-1 h-4 w-4" stroke={3} />
+            </span>
+            <div className={`${fx.sheen} overflow-hidden rounded-[14px] bg-white shadow-[0_16px_30px_-20px_rgba(16,54,109,0.7)] ring-1 ring-inset ring-[#dbe7f2]`}>
+              {r.art}
+              <span className="flex items-center gap-2 px-3 py-2">
+                <span className={`grid h-6 w-6 place-items-center rounded-[8px] ${i === 0 ? TILE_SKY : i === 1 ? TILE_NAVY : TILE_ORANGE}`}>
+                  <Icon name={r.icon} className="h-3.5 w-3.5" stroke={2.4} />
+                </span>
+                <span className="font-display text-[0.8rem] font-extrabold text-brand-navy">{r.label}</span>
+              </span>
+            </div>
           </RevealOnView>
         ))}
-      </div>
-
+      </ol>
     </div>
   );
 }
@@ -794,24 +925,19 @@ function NextScreen() {
   );
 }
 
-/** a quiet partition between two light sections: a hairline with an icon badge in the middle */
-function Divider({ icon }: { icon: IconName }) {
+/** a partition between two light sections: a hairline that fades out at both ends, with a short orange mark in the middle */
+function Divider() {
   return (
-    <div aria-hidden className={`${WRAP} flex items-center gap-6`}>
-      <span className="h-px flex-1 bg-[linear-gradient(90deg,rgba(201,216,232,0),#c9d8e8)]" />
-      <span className="grid h-14 w-14 place-items-center rounded-full bg-white text-brand-orange shadow-[0_14px_30px_-16px_rgba(16,54,109,0.6)] ring-1 ring-inset ring-[#dbe7f2]">
-        <span className="grid h-9 w-9 place-items-center rounded-full bg-brand-orange/[0.12]">
-          <Icon name={icon} className="h-5 w-5" stroke={2.3} />
-        </span>
-      </span>
-      <span className="h-px flex-1 bg-[linear-gradient(90deg,#c9d8e8,rgba(201,216,232,0))]" />
+    <div aria-hidden className={`${WRAP} relative flex items-center`}>
+      <span className="h-px flex-1 bg-[linear-gradient(90deg,rgba(201,216,232,0),#c9d8e8_50%,rgba(201,216,232,0))]" />
+      <span className="absolute left-1/2 h-[3px] w-16 -translate-x-1/2 rounded-full bg-brand-orange" />
     </div>
   );
 }
 
 function FromYourTeam() {
   return (
-    <section className="relative isolate overflow-hidden pb-20 pt-28">
+    <section className="relative isolate overflow-hidden pb-28 pt-20">
       <div aria-hidden className="absolute inset-0 -z-10 bg-cover bg-[center_40%]" style={{ backgroundImage: `url('${IMG}/how-we-work-bg.webp')` }} />
       <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,#ffffff_0%,rgba(247,249,252,0.75)_40%,rgba(247,249,252,0.8)_75%,#f7f9fc_100%)]" />
       <div className={WRAP}>
@@ -911,50 +1037,62 @@ function AreaArt() {
   );
 }
 
-/** the online retailer's first order: what the ad, the box and the shipping take out of one product, and what's left */
+/** the online retailer's first order, as a receipt: one product, less the ad, the box and the shipping, and what's left is the question */
 function FirstOrderArt() {
-  const parts: { label: string; width: string; tone: string; icon: IconName }[] = [
-    { label: 'Paid for the Ad', width: '30%', tone: 'bg-brand-orange text-brand-navy', icon: 'dollar' },
-    { label: 'Packed the Box', width: '20%', tone: 'bg-brand-sky text-white', icon: 'box' },
-    { label: 'Shipped It', width: '22%', tone: 'bg-white text-brand-navy', icon: 'truck' },
+  const lines: { label: string; icon: IconName; tone: string; w: string }[] = [
+    { label: 'Paid for the Ad', icon: 'dollar', tone: 'bg-brand-orange text-brand-navy', w: 'w-14' },
+    { label: 'Packed the Box', icon: 'box', tone: 'bg-brand-sky text-white', w: 'w-10' },
+    { label: 'Shipped It', icon: 'truck', tone: 'bg-brand-navy text-white', w: 'w-12' },
   ];
   return (
-    <div aria-hidden className="rounded-[20px] bg-white/[0.06] p-6 ring-1 ring-inset ring-white/10">
-      <div className="flex items-center gap-3">
-        <span className="grid h-11 w-11 place-items-center rounded-[14px] bg-white text-brand-navy">
-          <Icon name="box" className="h-6 w-6" stroke={2} />
+    <div aria-hidden className="relative">
+      <div className="relative mx-auto w-[86%] -rotate-[1.5deg] transition-transform duration-500 group-hover:rotate-0">
+        <span className="absolute -top-3 right-6 z-10">
+          <Chip tone="sky">
+            <Icon name="user" className="h-3.5 w-3.5" stroke={2.6} />
+            First-Time Customer
+          </Chip>
         </span>
-        <span className="flex flex-col gap-1.5">
-          <span className="h-2.5 w-28 rounded-full bg-white/80" />
-          <span className="h-2 w-16 rounded-full bg-white/30" />
-        </span>
-        <Chip tone="sky" className="ml-auto">
-          <Icon name="user" className="h-3.5 w-3.5" stroke={2.6} />
-          First-Time Customer
-        </Chip>
-      </div>
-      {/* one product's price, taken apart */}
-      <div className="mt-6 flex h-12 overflow-hidden rounded-[14px] ring-1 ring-inset ring-white/20">
-        {parts.map((p, i) => (
-          <span
-            key={p.label}
-            className={`grid place-items-center border-r-2 border-brand-navy transition-[flex-basis,opacity] duration-700 ease-out group-data-[reveal-state=armed]:opacity-0 ${p.tone}`}
-            style={{ flexBasis: p.width, transitionDelay: `${500 + i * 250}ms` }}
-          >
-            <Icon name={p.icon} className="h-5 w-5" stroke={2.3} />
-          </span>
-        ))}
-        <span className="grid flex-1 place-items-center bg-[repeating-linear-gradient(135deg,rgba(255,255,255,0.08)_0_8px,rgba(255,255,255,0.02)_8px_16px)] font-display text-[1.4rem] font-extrabold text-brand-orange">
-          ?
-        </span>
-      </div>
-      <div className="mt-4 flex flex-wrap gap-2">
-        {parts.map((p) => (
-          <span key={p.label} className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 font-display text-[0.8rem] font-extrabold text-white">
-            <span className={`h-2.5 w-2.5 rounded-full ${p.tone.split(' ')[0]}`} />
-            {p.label}
-          </span>
-        ))}
+        <div className="rounded-t-[16px] bg-white px-6 pb-5 pt-6 text-brand-navy shadow-[0_30px_50px_-30px_rgba(6,22,48,0.9)]">
+          {/* the product */}
+          <div className="flex items-center gap-3">
+            <span className="grid h-11 w-11 place-items-center rounded-[12px] bg-[#eef3f9] text-brand-navy">
+              <Icon name="box" className="h-6 w-6" stroke={2} />
+            </span>
+            <span className="flex flex-col gap-1.5">
+              <span className="h-2.5 w-24 rounded-full bg-brand-navy" />
+              <span className="h-2 w-14 rounded-full bg-[#dbe6f1]" />
+            </span>
+            <span className="ml-auto h-4 w-16 rounded-full bg-brand-navy" />
+          </div>
+          <div className="my-4 border-t-2 border-dashed border-[#dbe6f1]" />
+          {/* what the first order costs */}
+          <ul className="grid gap-3">
+            {lines.map((l, i) => (
+              <li
+                key={l.label}
+                className="flex items-center gap-3 transition-[opacity,transform] duration-500 ease-out group-data-[reveal-state=armed]:translate-x-3 group-data-[reveal-state=armed]:opacity-0"
+                style={{ transitionDelay: `${500 + i * 200}ms` }}
+              >
+                <span className={`grid h-7 w-7 place-items-center rounded-full ${l.tone}`}>
+                  <Icon name={l.icon} className="h-3.5 w-3.5" stroke={2.4} />
+                </span>
+                <span className="font-display text-[0.92rem] font-extrabold">{l.label}</span>
+                <span className="mx-1 flex-1 border-b-2 border-dotted border-[#dbe6f1]" />
+                <span className="font-display text-[0.9rem] font-extrabold text-brand-navy/50">&minus;</span>
+                <span className={`h-2.5 ${l.w} rounded-full bg-[#c9d8e8]`} />
+              </li>
+            ))}
+          </ul>
+          <div className="mt-4 flex items-center gap-3 rounded-[12px] bg-brand-orange/[0.1] px-3 py-2.5 ring-1 ring-inset ring-brand-orange/35">
+            <span className="h-2.5 w-20 rounded-full bg-brand-navy/70" />
+            <span className="ml-auto grid h-9 w-9 place-items-center rounded-full bg-brand-orange font-display text-[1.25rem] font-extrabold text-brand-navy">?</span>
+          </div>
+        </div>
+        {/* the torn edge */}
+        <svg viewBox="0 0 200 8" preserveAspectRatio="none" className="block h-2.5 w-full">
+          <path d="M0 0H200V2 L195 8 L190 2 L185 8 L180 2 L175 8 L170 2 L165 8 L160 2 L155 8 L150 2 L145 8 L140 2 L135 8 L130 2 L125 8 L120 2 L115 8 L110 2 L105 8 L100 2 L95 8 L90 2 L85 8 L80 2 L75 8 L70 2 L65 8 L60 2 L55 8 L50 2 L45 8 L40 2 L35 8 L30 2 L25 8 L20 2 L15 8 L10 2 L5 8 L0 2Z" fill="#fff" />
+        </svg>
       </div>
     </div>
   );
@@ -963,7 +1101,7 @@ function FirstOrderArt() {
 function WhoSees() {
   return (
     <section className="relative isolate overflow-hidden bg-[#f7f9fc] pb-28">
-      <Divider icon="user" />
+      <Divider />
       <div className={`${WRAP} pt-14`}>
         <RevealOnView className="text-center">
           <Heading top="Who Should" accent="See the Ad?" />
