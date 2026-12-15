@@ -14,7 +14,8 @@
 export interface TocItem {
   id: string;
   text: string;
-  /** the section's number, as shown beside its heading ("01") */
+  /** the section's number, as shown beside its heading ("01"); '' for an unnumbered section in a
+   *  post that numbers its own points */
   n: string;
 }
 
@@ -136,13 +137,24 @@ export function prepareArticle(raw: string): Article {
   const level = (html.match(/<h2>/g) || []).length >= 2 ? 2 : 3;
   const toc: TocItem[] = [];
   const used = new Set<string>();
-  html = html.replace(new RegExp(`<h${level}>([^<]*)</h${level}>`, 'g'), (_, t: string) => {
-    let id = slugify(text(t));
+  const headRe = new RegExp(`<h${level}>([^<]*)</h${level}>`, 'g');
+  const OWN = /^(\d{1,2})[.)]\s+(.+)$/;
+  // a post that numbers its own points ("1. Your Website Message…") keeps those numbers: they move
+  // into the badge, and its unnumbered sections get an arrow instead
+  const ownNumbers = [...html.matchAll(headRe)].some((m) => OWN.test(text(m[1])));
+  html = html.replace(headRe, (_, t: string) => {
+    const plain = text(t);
+    const own = plain.match(OWN);
+    const label = own ? own[2] : plain;
+    let id = slugify(label);
     while (used.has(id)) id += '-2';
     used.add(id);
-    const n = String(toc.length + 1).padStart(2, '0');
-    toc.push({ id, text: text(t), n });
-    return `<h${level} id="${id}" class="pa-h" data-n="${n}"><span class="pa-h__n" aria-hidden="true">${n}</span><span class="pa-h__t">${t}</span></h${level}>`;
+    const n = ownNumbers ? (own ? own[1].padStart(2, '0') : '') : String(toc.length + 1).padStart(2, '0');
+    toc.push({ id, text: label, n });
+    const badge = n
+      ? `<span class="pa-h__n"${own ? '' : ' aria-hidden="true"'}>${n}</span>`
+      : `<span class="pa-h__n pa-h__n--go" aria-hidden="true">${ARROW}</span>`;
+    return `<h${level} id="${id}" class="pa-h">${badge}<span class="pa-h__t">${own ? label : t}</span></h${level}>`;
   });
 
   // the opening paragraph

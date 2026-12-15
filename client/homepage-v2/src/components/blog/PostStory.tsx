@@ -70,6 +70,8 @@ const CSS = `
 .pa-h__n { flex: none; margin-top: 0.2em; display: grid; place-items: center; height: 2.1rem; min-width: 2.1rem; padding: 0 0.55rem; border-radius: 999px;
   font-family: var(--font-display); font-size: 0.82rem; font-weight: 800; letter-spacing: 0.04em; color: #fff;
   background: linear-gradient(150deg, #ffb067, #f5862a 60%, #e0681a); box-shadow: 0 8px 18px -8px rgba(245,134,42,0.9); }
+.pa-h__n--go { background: var(--color-brand-navy); box-shadow: 0 8px 18px -8px rgba(23,55,106,0.8); }
+.pa-h__n--go svg { width: 0.95rem; height: 0.95rem; }
 .pa-body h2:not(.pa-h), .pa-body h3:not(.pa-h):not(.pa-quick__title) { scroll-margin-top: 120px; margin-top: 2.2em; font-family: var(--font-display); font-weight: 800; font-size: 1.4rem; line-height: 1.25; letter-spacing: -0.015em; color: var(--color-brand-navy); text-transform: capitalize; }
 .pa-body h4 { margin-top: 1.8em; font-family: var(--font-display); font-weight: 800; font-size: 1.12rem; color: var(--color-brand-navy); text-transform: capitalize; }
 
@@ -131,6 +133,32 @@ const CSS = `
 .pa-h.pa-in::before { animation: pa-grow 1.2s cubic-bezier(0.65,0,0.35,1) both; transform-origin: left; }
 @keyframes pa-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
+/* tablets and phones */
+@media (max-width: 1023.98px) {
+  .pa-h { scroll-margin-top: 170px; }
+  .pa-body h2:not(.pa-h), .pa-body h3:not(.pa-h):not(.pa-quick__title) { scroll-margin-top: 170px; }
+}
+@media (max-width: 767.98px) {
+  .pa-body { font-size: 1.04rem; line-height: 1.78; }
+  .pa-lede { font-size: 1.2rem; }
+  .pa-h { font-size: 1.45rem; gap: 0.65rem; margin-top: 2.2em !important; padding-top: 1.1em; }
+  .pa-h__n { height: 1.8rem; min-width: 1.8rem; font-size: 0.72rem; margin-top: 0.05em; }
+  .pa-body h2:not(.pa-h), .pa-body h3:not(.pa-h):not(.pa-quick__title) { font-size: 1.22rem; }
+  .pa-quick { padding: 1.4rem 1.3rem 1.5rem; border-radius: 20px; }
+  .pa-quick__icon { position: static; margin-bottom: 0.9rem; width: 2.5rem; height: 2.5rem; }
+  .pa-quick__title { font-size: 1.25rem; }
+  .pa-quick p:last-child { font-size: 1.02rem; }
+  .pa-punch { padding-left: 1.1em; }
+  .pa-punch p { font-size: 1.55rem; }
+  .pa-list--grid { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
+  .pa-list--grid li { font-size: 0.98rem; }
+  .pa-table { border-radius: 16px; }
+  .pa-table table { min-width: 560px; font-size: 0.92rem; }
+  .pa-table thead th, .pa-table tbody th, .pa-table tbody td { padding: 0.8rem 0.9rem; }
+  .pa-cta .cb-btn { max-width: 100%; }
+  .pa-cta .cb-btn__label { white-space: normal; line-height: 1.25; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pa-anim { animation: none !important; }
   .pa-js .pa-body > * { opacity: 1; transform: none; transition: none; }
@@ -184,7 +212,7 @@ function Word({ on, i, warm, children }: { on: boolean; i: number; warm?: boolea
 
 function Pill({ icon, children }: { icon: string; children: ReactNode }) {
   return (
-    <span className="inline-flex items-center gap-2 rounded-full bg-white/12 px-4 py-2 font-sans text-[0.82rem] font-semibold text-white/90 ring-1 ring-inset ring-white/25 backdrop-blur-md">
+    <span className="inline-flex items-center gap-2 rounded-full bg-white/12 px-4 py-2 font-sans text-[0.82rem] max-md:px-3 max-md:py-1.5 max-md:text-[0.74rem] font-semibold text-white/90 ring-1 ring-inset ring-white/25 backdrop-blur-md">
       <span className="text-[#ffc58a]">
         <Svg d={icon} />
       </span>
@@ -221,7 +249,7 @@ function Hero({ post, dek, comments }: { post: FullPost; dek: string; comments: 
   const last = words.pop() ?? '';
 
   return (
-    <section aria-labelledby="post-title" className="relative h-[86svh] min-h-[700px] overflow-clip bg-[#17376a]">
+    <section aria-labelledby="post-title" className="relative h-[86svh] min-h-[700px] overflow-clip bg-[#17376a] max-lg:h-auto max-lg:min-h-0">
       <div aria-hidden className="absolute inset-0 overflow-clip">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={POSTER} alt="" fetchPriority="high" className="pa-anim absolute inset-0 h-full w-full object-cover [animation:pa-drift_26s_ease-in-out_infinite_alternate]" />
@@ -230,9 +258,10 @@ function Hero({ post, dek, comments }: { post: FullPost; dek: string; comments: 
         <div className="absolute inset-x-0 bottom-0 h-[22%] bg-[linear-gradient(to_bottom,rgba(247,249,252,0),rgba(247,249,252,0.85)_72%,#f7f9fc)]" />
       </div>
 
-      <div className={`${WRAP} grid h-full grid-cols-12 items-center gap-x-10 pb-[12svh] pt-[110px]`}>
+      {/* phones and tablets: the story, then the drawing below it */}
+      <div className={`${WRAP} grid h-full grid-cols-12 items-center gap-x-10 pb-[12svh] pt-[110px] max-lg:flex max-lg:flex-col max-lg:items-stretch max-lg:pb-20 max-lg:pt-[128px] max-md:pb-16 max-md:pt-[108px]`}>
         <div className="col-span-7">
-          <nav aria-label="Breadcrumb" className={`mb-7 flex items-center gap-2 font-sans text-[0.78rem] font-bold uppercase tracking-[0.18em] text-white/70 transition-opacity duration-700 ${on ? 'opacity-100' : 'opacity-0'}`}>
+          <nav aria-label="Breadcrumb" className={`mb-7 flex items-center gap-2 font-sans text-[0.78rem] max-md:mb-5 max-md:text-[0.68rem] font-bold uppercase tracking-[0.18em] text-white/70 transition-opacity duration-700 ${on ? 'opacity-100' : 'opacity-0'}`}>
             <a href="/homepage-v2/blog/" className="rounded-full bg-white/10 px-3 py-1.5 text-[#ffc58a] ring-1 ring-inset ring-white/20 transition-colors hover:bg-white/20">
               Blog
             </a>
@@ -240,7 +269,7 @@ function Hero({ post, dek, comments }: { post: FullPost; dek: string; comments: 
             <span className="truncate capitalize">{post.title}</span>
           </nav>
 
-          <h1 id="post-title" className="relative font-display text-[clamp(3rem,4.4vw,4.6rem)] font-extrabold capitalize leading-[1.03] tracking-[-0.045em] text-white [text-shadow:0_6px_40px_rgba(10,16,50,0.45)]">
+          <h1 id="post-title" className="relative font-display text-[clamp(3rem,4.4vw,4.6rem)] max-lg:text-[clamp(2.35rem,8.4vw,4.2rem)] font-extrabold capitalize leading-[1.03] tracking-[-0.045em] text-white [text-shadow:0_6px_40px_rgba(10,16,50,0.45)]">
             {words.map((w, i) => (
               <span key={i}>
                 <Word on={on} i={i}>
@@ -278,12 +307,12 @@ function Hero({ post, dek, comments }: { post: FullPost; dek: string; comments: 
           </h1>
 
           {dek && (
-            <p className={`mt-7 max-w-[34ch] font-display text-[1.5rem] font-bold capitalize leading-[1.3] text-white/88 transition-[opacity,transform] delay-[600ms] duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${on ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'}`}>
+            <p className={`mt-7 max-w-[34ch] font-display text-[1.5rem] font-bold max-md:mt-5 max-md:text-[1.18rem] capitalize leading-[1.3] text-white/88 transition-[opacity,transform] delay-[600ms] duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${on ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'}`}>
               {dek}
             </p>
           )}
 
-          <div className={`mt-9 flex flex-wrap gap-2.5 transition-[opacity,transform] delay-[850ms] duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${on ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'}`}>
+          <div className={`mt-9 flex flex-wrap gap-2.5 max-md:mt-6 max-md:gap-2 transition-[opacity,transform] delay-[850ms] duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${on ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'}`}>
             <Pill icon={Icon.calendar}>
               <time dateTime={post.date}>{postDate(post.date)}</time>
             </Pill>
@@ -300,7 +329,7 @@ function Hero({ post, dek, comments }: { post: FullPost; dek: string; comments: 
         </div>
 
         {/* the post's drawing, in a pane of glass that leans toward the pointer */}
-        <div className="col-span-5 [perspective:1400px]" onPointerMove={tilt} onPointerLeave={reset}>
+        <div className="col-span-5 [perspective:1400px] max-lg:mt-12 max-lg:w-full max-lg:max-w-[560px] max-md:mt-10" onPointerMove={tilt} onPointerLeave={reset}>
           <div
             ref={frame}
             style={{ ['--rx' as string]: '3deg', ['--ry' as string]: '-6deg' }}
@@ -371,7 +400,7 @@ function Trail({ article, readTime, progress, active, onGo }: { article: Article
                         : 'bg-white text-brand-navy/45 ring-2 ring-inset ring-[#d6e0ec]'
                   }`}
                 >
-                  {t.n}
+                  {t.n || <Svg d="M5 12h14M13 6l6 6-6 6" className="h-3 w-3" />}
                 </span>
                 <span
                   className={`line-clamp-2 font-sans text-[0.9rem] leading-[1.4] capitalize transition-colors duration-300 ${
@@ -409,6 +438,54 @@ function Trail({ article, readTime, progress, active, onGo }: { article: Article
           </span>
         </a>
       )}
+    </nav>
+  );
+}
+
+/**
+ * The trail on phones and tablets: a bar under the header with the current section, the reading
+ * share and a fold-out list of the sections.
+ */
+function PocketTrail({ article, progress, active, onGo }: { article: Article; progress: number; active: number; onGo: (id: string) => void }) {
+  const [open, setOpen] = useState(false);
+  const now = article.toc[active];
+  if (!article.toc.length) return null;
+  return (
+    <nav aria-label="On This Page" className="relative overflow-clip rounded-[18px] border border-[#e1e9f2] bg-white/90 shadow-[0_18px_40px_-28px_rgba(23,55,106,0.65)] backdrop-blur-md">
+      <button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)} className="flex w-full cursor-pointer items-center gap-3 px-4 py-3 text-left outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-orange">
+        <span aria-hidden className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-brand-orange text-[0.62rem] font-extrabold text-white">{now?.n || <Svg d="M5 12h14M13 6l6 6-6 6" className="h-3.5 w-3.5" />}</span>
+        <span className="min-w-0 flex-1">
+          <span className="block font-sans text-[0.62rem] font-extrabold uppercase tracking-[0.18em] text-[#b9510f]">On This Page</span>
+          <span className="block truncate font-sans text-[0.9rem] font-bold capitalize text-brand-navy">{now?.text}</span>
+        </span>
+        <span className="font-display text-[0.78rem] font-extrabold tabular-nums text-brand-navy/55">{Math.round(progress * 100)}%</span>
+        <span aria-hidden className={`grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-orange/12 text-brand-orange transition-transform duration-300 ${open ? 'rotate-180' : ''}`}>
+          <Svg d="M6 9l6 6 6-6" />
+        </span>
+      </button>
+      {/* how far along: a line along the bar's foot */}
+      <span aria-hidden className="absolute inset-x-0 bottom-0 h-[3px] origin-left bg-[linear-gradient(90deg,#ffb067,#f5862a)]" style={{ transform: `scaleX(${progress})` }} />
+      <div className={`grid transition-[grid-template-rows] duration-300 ease-out ${open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}>
+        <div className="overflow-hidden">
+          <ol data-lenis-prevent className="max-h-[55svh] overflow-y-auto border-t border-[#e1e9f2] px-2 py-2">
+            {article.toc.map((t, i) => (
+              <li key={t.id}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOpen(false);
+                    onGo(t.id);
+                  }}
+                  className={`flex w-full cursor-pointer items-start gap-3 rounded-[10px] px-2 py-2 text-left capitalize ${i === active ? 'bg-brand-orange/10 font-bold text-brand-navy' : 'text-brand-ink/70'}`}
+                >
+                  <span className={`mt-px grid h-5 w-5 shrink-0 place-items-center rounded-full text-[0.55rem] font-extrabold ${i <= active ? 'bg-brand-orange text-white' : 'bg-[#eef2f7] text-brand-navy/50'}`}>{t.n || <Svg d="M5 12h14M13 6l6 6-6 6" className="h-2.5 w-2.5" />}</span>
+                  <span className="text-[0.9rem] leading-[1.35]">{t.text}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
     </nav>
   );
 }
@@ -451,9 +528,9 @@ function Comments({ postId, comments }: { postId: number; comments: PostComment[
     'w-full rounded-[14px] border border-[#dbe4ef] bg-white px-5 py-4 font-sans text-[1rem] text-brand-navy outline-none transition-[border-color,box-shadow] placeholder:text-brand-ink/45 focus:border-brand-orange/60 focus:shadow-[0_0_0_4px_rgba(245,134,42,0.14)]';
 
   return (
-    <div className="grid grid-cols-12 gap-x-14">
-      <div className="col-span-5">
-        <h2 className="font-display text-[2.6rem] font-extrabold leading-[1.08] tracking-[-0.03em] text-brand-navy">
+    <div className="grid grid-cols-12 gap-x-14 max-lg:grid-cols-1 max-lg:gap-y-10">
+      <div className="col-span-5 max-lg:col-span-1">
+        <h2 className="font-display text-[2.6rem] font-extrabold max-md:text-[2rem] leading-[1.08] tracking-[-0.03em] text-brand-navy">
           Leave A <span className="text-brand-orange">Reply</span>
         </h2>
         <p className="mt-4 max-w-[36ch] text-[1.05rem] leading-[1.7] text-brand-ink/70">Your email address will not be published. Required fields are marked *</p>
@@ -476,11 +553,11 @@ function Comments({ postId, comments }: { postId: number; comments: PostComment[
         )}
       </div>
 
-      <form onSubmit={submit} className="relative col-span-7 rounded-[26px] border border-[#e1e9f2] bg-white/85 p-8 shadow-[0_34px_70px_-48px_rgba(23,55,106,0.7)] backdrop-blur-md">
-        <div className="grid grid-cols-2 gap-4">
+      <form onSubmit={submit} className="relative col-span-7 rounded-[26px] border border-[#e1e9f2] bg-white/85 p-8 max-lg:col-span-1 max-md:p-5 shadow-[0_34px_70px_-48px_rgba(23,55,106,0.7)] backdrop-blur-md">
+        <div className="grid grid-cols-2 gap-4 max-md:grid-cols-1 max-md:gap-3">
           <input className={field} type="text" placeholder="Name *" aria-label="Name" value={name} onChange={(e) => setName(e.target.value)} required />
           <input className={field} type="email" placeholder="Email" aria-label="Email address" value={email} onChange={(e) => setEmail(e.target.value)} />
-          <textarea className={`${field} col-span-2 min-h-[170px] resize-y`} placeholder="Comment *" aria-label="Message" value={content} onChange={(e) => setContent(e.target.value)} required />
+          <textarea className={`${field} col-span-2 min-h-[170px] resize-y max-md:col-span-1`} placeholder="Comment *" aria-label="Message" value={content} onChange={(e) => setContent(e.target.value)} required />
         </div>
         <div className="mt-6 flex flex-wrap items-center gap-5">
           <BrandButton type="submit" disabled={busy} icon="up-right">
@@ -574,7 +651,8 @@ export function PostStory({ post, article, faq, more }: { post: FullPost; articl
 
   const go = useCallback((id: string) => {
     const h = document.getElementById(id);
-    if (h) scrollPageTo(h.getBoundingClientRect().top + window.scrollY - 110, 1.2);
+    // below desktop the contents bar sits under the header, so stop further down
+    if (h) scrollPageTo(h.getBoundingClientRect().top + window.scrollY - (window.innerWidth < 1024 ? 168 : 110), 1.2);
   }, []);
 
   return (
@@ -588,29 +666,35 @@ export function PostStory({ post, article, faq, more }: { post: FullPost; articl
       <Hero post={post} dek={article.dek} comments={comments.length} />
 
       {/* the article and its trail */}
-      <section aria-label="Article" className="relative bg-[#f7f9fc] pb-24 pt-6">
+      <section aria-label="Article" className="relative bg-[#f7f9fc] pb-24 pt-6 max-md:pb-16">
         <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[520px] bg-[radial-gradient(ellipse_at_85%_0%,rgba(245,134,42,0.10),rgba(245,134,42,0)_55%),radial-gradient(ellipse_at_0%_30%,rgba(96,160,204,0.10),rgba(96,160,204,0)_55%)]" />
-        <div className={`${WRAP} grid grid-cols-[300px_minmax(0,1fr)] gap-16`}>
-          <aside className="relative">
+        {/* phones and tablets: the trail folds into a bar that stays at the top while reading */}
+        <div className="sticky top-[86px] z-30 mb-6 lg:hidden max-md:top-[78px]">
+          <div className={WRAP}>
+            <PocketTrail article={article} progress={progress} active={active} onGo={go} />
+          </div>
+        </div>
+        <div className={`${WRAP} grid grid-cols-[300px_minmax(0,1fr)] gap-16 max-lg:grid-cols-1 max-lg:gap-0`}>
+          <aside className="relative max-lg:hidden">
             <div className="sticky top-28">
               <Trail article={article} readTime={post.readTime} progress={progress} active={active} onGo={go} />
             </div>
           </aside>
-          <div ref={body} className="min-w-0 max-w-[780px]">
+          <div ref={body} className="min-w-0 max-w-[780px] max-lg:mx-auto max-lg:w-full">
             <div className="pa-body" dangerouslySetInnerHTML={{ __html: article.html }} />
           </div>
         </div>
       </section>
 
       {faq.length > 0 && (
-        <section aria-labelledby="post-faq" className="relative border-t border-[#e1e9f2] bg-white py-24">
+        <section aria-labelledby="post-faq" className="relative border-t border-[#e1e9f2] bg-white py-24 max-md:py-16">
           <div className={WRAP}>
             <ServiceFaq
               items={faq}
               heading={
                 <>
                   <Eyebrow>FAQ</Eyebrow>
-                  <h2 id="post-faq" className="font-display text-[clamp(2.4rem,3.4vw,3.4rem)] font-extrabold leading-[1.05] tracking-[-0.035em] text-brand-navy">
+                  <h2 id="post-faq" className="font-display text-[clamp(2.4rem,3.4vw,3.4rem)] max-md:text-[2.1rem] font-extrabold leading-[1.05] tracking-[-0.035em] text-brand-navy">
                     Frequently Asked <br />
                     <span className="text-brand-orange">Questions</span>
                   </h2>
@@ -621,7 +705,7 @@ export function PostStory({ post, article, faq, more }: { post: FullPost; articl
         </section>
       )}
 
-      <section aria-label="Leave A Reply" className="relative overflow-clip bg-[#f7f9fc] py-24">
+      <section aria-label="Leave A Reply" className="relative overflow-clip bg-[#f7f9fc] py-24 max-md:py-16">
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-[url('/homepage-v2/images/how-we-work-bg.webp')] bg-cover bg-[center_40%] opacity-[0.35]" />
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_bottom,#f7f9fc,rgba(247,249,252,0.6)_40%,#f7f9fc)]" />
         <div className={WRAP}>
@@ -630,20 +714,23 @@ export function PostStory({ post, article, faq, more }: { post: FullPost; articl
       </section>
 
       {more.length > 0 && (
-        <section aria-labelledby="post-more" className="relative bg-[#f7f9fc] pb-28 pt-6">
+        <section aria-labelledby="post-more" className="relative bg-[#f7f9fc] pb-28 pt-6 max-md:pb-20">
           <div className={WRAP}>
-            <div className="mb-10 flex items-end justify-between gap-8">
+            <div className="mb-10 flex items-end justify-between gap-8 max-md:mb-7">
               <div>
                 <Eyebrow>Blog</Eyebrow>
-                <h2 id="post-more" className="font-display text-[clamp(2.4rem,3.4vw,3.4rem)] font-extrabold leading-[1.05] tracking-[-0.035em] text-brand-navy">
+                <h2 id="post-more" className="font-display text-[clamp(2.4rem,3.4vw,3.4rem)] max-md:text-[2.1rem] font-extrabold leading-[1.05] tracking-[-0.035em] text-brand-navy">
                   Latest News &amp; <br />
                   <span className="text-brand-orange">Marketing Tips</span>
                 </h2>
               </div>
             </div>
-            <div className="grid grid-cols-3 gap-7">
-              {more.map((p) => (
-                <Card key={p.id} post={p} size="large" />
+            {/* tablets show two, phones stack all three */}
+            <div className="grid grid-cols-3 gap-7 max-lg:grid-cols-2 max-md:grid-cols-1 max-md:gap-5">
+              {more.map((p, i) => (
+                <div key={p.id} className={i === 2 ? 'md:max-lg:hidden' : ''}>
+                  <Card post={p} size="large" />
+                </div>
               ))}
             </div>
           </div>
