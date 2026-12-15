@@ -314,24 +314,24 @@ function Opening({ device }: { device: Device }) {
         />
         <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[34svh] bg-[linear-gradient(to_bottom,rgba(251,241,234,0)_0%,rgba(251,241,234,0.55)_45%,rgba(251,241,234,0.92)_75%,#fbf1ea_100%)]" />
 
-        <div className="absolute inset-0 flex items-center max-lg:portrait:items-start max-lg:portrait:pt-28 max-md:items-start max-md:pt-24">
+        <div className="absolute inset-0 flex items-center max-lg:portrait:items-start max-lg:portrait:pt-28 max-md:items-start max-md:pt-24 [@media(max-height:520px)]:items-start [@media(max-height:520px)]:pt-[76px]">
           <div className={WRAP}>
-            <div ref={copy} className="max-w-[640px] max-lg:portrait:mx-auto max-lg:portrait:text-center max-md:mx-auto max-md:text-center">
+            <div ref={copy} className="max-w-[640px] max-lg:portrait:mx-auto max-lg:portrait:text-center max-md:mx-auto max-md:text-center [@media(max-height:520px)]:mx-0 [@media(max-height:520px)]:max-w-[60%] [@media(max-height:520px)]:text-left">
               <h1
                 id="gb-title"
-                className={`font-display text-[clamp(3.4rem,6.2vw,6.6rem)] font-extrabold leading-[0.96] tracking-[-0.045em] text-white [text-shadow:0_6px_40px_rgba(70,30,60,0.35)] max-md:text-[2.9rem] ${stepClass(intro, 0)}`}
+                className={`font-display text-[clamp(3.4rem,6.2vw,6.6rem)] font-extrabold leading-[0.96] tracking-[-0.045em] text-white [text-shadow:0_6px_40px_rgba(70,30,60,0.35)] max-md:text-[2.9rem] [@media(max-height:520px)]:text-[2.3rem] ${stepClass(intro, 0)}`}
               >
                 Giving Back{' '}
                 <br />
                 <span className="bg-gradient-to-r from-[#fff1d6] via-[#ffd08f] to-[#ffb067] bg-clip-text text-transparent">To The Community</span>
               </h1>
               <p
-                className={`mt-8 max-w-[560px] font-display text-[clamp(1.2rem,1.6vw,1.5rem)] font-bold leading-[1.4] text-white [text-shadow:0_2px_18px_rgba(60,25,60,0.45)] max-lg:portrait:mx-auto max-md:mx-auto max-md:mt-5 max-md:text-[1.08rem] ${stepClass(intro, 1)}`}
+                className={`mt-8 max-w-[560px] font-display text-[clamp(1.2rem,1.6vw,1.5rem)] font-bold leading-[1.4] text-white [text-shadow:0_2px_18px_rgba(60,25,60,0.45)] max-lg:portrait:mx-auto max-md:mx-auto max-md:mt-5 max-md:text-[1.08rem] [@media(max-height:520px)]:mx-0 [@media(max-height:520px)]:mt-3 [@media(max-height:520px)]:text-[1rem] ${stepClass(intro, 1)}`}
               >
                 At Chooli Digital Marketing, we believe business growth should create a bigger impact.
               </p>
               <div
-                className={`mt-6 max-w-[540px] space-y-3 font-sans text-[1.06rem] leading-[1.75] text-white/92 [text-shadow:0_1px_14px_rgba(60,25,60,0.55)] max-lg:portrait:mx-auto max-md:mx-auto max-md:mt-4 max-md:text-[0.94rem] max-md:leading-[1.6] ${stepClass(intro, 2)}`}
+                className={`mt-6 max-w-[540px] space-y-3 font-sans text-[1.06rem] leading-[1.75] text-white/92 [text-shadow:0_1px_14px_rgba(60,25,60,0.55)] max-lg:portrait:mx-auto max-md:mx-auto max-md:mt-4 max-md:text-[0.94rem] [@media(max-height:520px)]:mx-0 max-md:leading-[1.6] [@media(max-height:520px)]:mt-2 [@media(max-height:520px)]:space-y-1 [@media(max-height:520px)]:text-[0.86rem] [@media(max-height:520px)]:leading-[1.5] ${stepClass(intro, 2)}`}
               >
                 <p>
                   We help local businesses grow through{' '}
@@ -353,7 +353,7 @@ function Opening({ device }: { device: Device }) {
             </div>
           </div>
         </div>
-        <div className={`absolute bottom-8 left-1/2 -translate-x-1/2 transition-opacity duration-1000 ${intro ? 'opacity-100' : 'opacity-0'} max-md:hidden`}>
+        <div className={`absolute bottom-8 left-1/2 -translate-x-1/2 transition-opacity duration-1000 ${intro ? 'opacity-100' : 'opacity-0'} max-md:hidden [@media(max-height:520px)]:hidden`}>
           <ScrollHint tone="dark" />
         </div>
       </div>
@@ -410,7 +410,7 @@ const PALM = { x: 14, y: 19 };
 
 function GusWithLanterns() {
   return (
-    <div aria-hidden className="gb-anim relative mx-auto aspect-[524/1100] h-[clamp(400px,38vw,560px)] max-md:h-[310px]">
+    <div aria-hidden className="gb-anim relative mx-auto aspect-[524/1100] h-[clamp(400px,38vw,560px)] max-md:h-[310px] [@media(max-height:520px)]:h-[74svh]">
       {/* a patch of soft snow and his shadow, so he stands on something */}
       <div className="absolute -bottom-[3%] left-1/2 h-[12%] w-[190%] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.95),rgba(255,247,241,0.6)_40%,rgba(255,247,241,0)_70%)]" />
       <div className="absolute bottom-[0.5%] left-[54%] h-[4%] w-[78%] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(ellipse,rgba(120,62,40,0.32),rgba(120,62,40,0)_70%)]" />
@@ -735,28 +735,28 @@ function Finale({ device }: { device: Device }) {
         </div>
         <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[24svh] bg-gradient-to-b from-[#141a44] to-transparent" />
         <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[70svh] bg-[radial-gradient(ellipse_at_50%_30%,rgba(20,18,60,0.45),rgba(20,18,60,0)_62%)]" />
-        <div className={`${WRAP} pt-[15svh] text-center max-md:pt-[13svh]`}>
+        <div className={`${WRAP} pt-[15svh] text-center max-md:pt-[13svh] [@media(max-height:520px)]:pt-[64px]`}>
           <div className={`flex justify-center ${stepClass(shown, 0)}`}>
             <Kicker n="05" light />
           </div>
           <h2
             id="gb-join"
-            className={`font-display text-[clamp(2.8rem,5.4vw,5.6rem)] font-extrabold leading-[1] tracking-[-0.045em] text-white [text-shadow:0_6px_40px_rgba(20,15,60,0.5)] max-md:text-[2.4rem] ${stepClass(shown, 0)}`}
+            className={`font-display text-[clamp(2.8rem,5.4vw,5.6rem)] font-extrabold leading-[1] tracking-[-0.045em] text-white [text-shadow:0_6px_40px_rgba(20,15,60,0.5)] max-md:text-[2.4rem] [@media(max-height:520px)]:text-[2.1rem] ${stepClass(shown, 0)}`}
           >
             Join Us in Making{' '}
             <br />
             <span className="bg-gradient-to-r from-[#ffd59a] via-[#ffb067] to-[#ff8a6a] bg-clip-text text-transparent">a Difference</span>
           </h2>
           <p
-            className={`mx-auto mt-7 max-w-[600px] font-display text-[clamp(1.15rem,1.5vw,1.4rem)] font-bold leading-[1.45] text-white [text-shadow:0_2px_16px_rgba(20,15,60,0.55)] max-md:mt-5 max-md:text-[1.04rem] ${stepClass(shown, 1)}`}
+            className={`mx-auto mt-7 max-w-[600px] font-display text-[clamp(1.15rem,1.5vw,1.4rem)] font-bold leading-[1.45] text-white [text-shadow:0_2px_16px_rgba(20,15,60,0.55)] max-md:mt-5 max-md:text-[1.04rem] [@media(max-height:520px)]:mt-2 [@media(max-height:520px)]:text-[0.98rem] ${stepClass(shown, 1)}`}
           >
             Together, we can grow your business and give back to the causes that matter.
           </p>
-          <p className={`mx-auto mt-4 max-w-[580px] font-sans text-[1.06rem] leading-[1.7] text-white/88 [text-shadow:0_2px_14px_rgba(20,15,60,0.6)] max-md:text-[0.94rem] ${stepClass(shown, 2)}`}>
+          <p className={`mx-auto mt-4 max-w-[580px] font-sans text-[1.06rem] leading-[1.7] text-white/88 [text-shadow:0_2px_14px_rgba(20,15,60,0.6)] max-md:text-[0.94rem] [@media(max-height:520px)]:mt-2 [@media(max-height:520px)]:text-[0.85rem] [@media(max-height:520px)]:leading-[1.5] ${stepClass(shown, 2)}`}>
             If you are ready to build a stronger marketing strategy while supporting your community, Chooli Digital Marketing is ready to help.
           </p>
           <div className={stepClass(shown, 3)}>
-            <BrandButton href={LINKS.contact} className="mt-9 max-md:mt-7">
+            <BrandButton href={LINKS.contact} className="mt-9 max-md:mt-7 [@media(max-height:520px)]:mt-4">
               Contact Chooli Digital Marketing
             </BrandButton>
           </div>
