@@ -132,3 +132,12 @@ export const theme = {
 export function applyThemeToDocument() {
   if (typeof document !== 'undefined') document.documentElement.dataset.theme = name;
 }
+
+/**
+ * Another page's own look for the shared scene parts (Giving Back): copies `p` into `live`,
+ * so every material that reads it follows. `null` puts the current theme back.
+ */
+export function setLivePalette(p: ThemePalette | null) {
+  const src = p ? build(p) : name === 'night' ? night : morning;
+  blend(live as unknown as Record<string, unknown>, src as unknown as Record<string, unknown>, src as unknown as Record<string, unknown>, 0);
+}
