@@ -23,7 +23,7 @@ import { PostFX } from '@/components/3d/PostFX';
 import { Character, type CharacterHandle } from '@/components/3d/Character';
 import { Ground, Mountain, type Terrain } from '@/components/3d/Mountain';
 
-export type SceneMode = 'hero' | 'finale' | 'contact';
+export type SceneMode = 'hero' | 'finale' | 'contact' | 'blog';
 
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 const smooth = (a: number, b: number, x: number) => {
@@ -50,7 +50,7 @@ const AFTERNOON: ThemePalette = {
   glow: { warm: '#ffc9a0', cool: '#b6bfe0', strength: 0.5 },
   mist: { color: '#f1e3e6', opacity: 0.5 },
 };
-const PALETTE: Record<SceneMode, ThemePalette> = { hero: AFTERNOON, finale: THEMES.night, contact: THEMES.night };
+const PALETTE: Record<SceneMode, ThemePalette> = { hero: AFTERNOON, finale: THEMES.night, contact: THEMES.night, blog: THEMES.morning };
 /** which palette `live` holds right now (shared by both canvases) */
 let applied: SceneMode | null = null;
 
@@ -82,6 +82,22 @@ const SHOTS: Record<SceneMode, { wide: [Shot, Shot]; tall: [Shot, Shot] }> = {
     tall: [
       { cam: [0.2, 2.4, 13], look: [0, 4.6, 0], fov: 56 },
       { cam: [0.2, 2.2, 11.5], look: [0, 4.3, 0], fov: 56 },
+    ],
+  },
+  /**
+   * the blog: bright day, no lanterns; Gus left of centre, presenting the newest post on the right.
+   * A still camera at the wide view (the whole peak and the sky): no ease-in, so the mountain looks
+   * the same in the loading still and once the scene runs
+   */
+  blog: {
+    wide: [
+      { cam: [0.2, 1.85, 11.7], look: [1.45, 2.55, 0], fov: 40 },
+      { cam: [0.2, 1.85, 11.7], look: [1.45, 2.55, 0], fov: 40 },
+    ],
+    // phones and tablets: Gus in the band between the heading and the post at the foot
+    tall: [
+      { cam: [0.5, 1.9, 10.5], look: [0.2, -0.35, 0], fov: 50 },
+      { cam: [0.5, 1.9, 10.5], look: [0.2, -0.35, 0], fov: 50 },
     ],
   },
   /** the contact page: one screen, no scroll move; Gus in the middle, between the copy and the form */
@@ -306,11 +322,19 @@ function lookYaw(time: number) {
 /** the finale's wave: every `every` seconds */
 /** counted from when the finale had faded in over its loading still (which shows him at rest) */
 const WAVE = { every: 8.5, first: 0.8 };
+/**
+ * the blog's Gus points to the newest post once: seconds after arriving; when in the Point clip his
+ * arm is out at the post; how long he holds it there (the clip slowed to `slow`); then he folds his
+ * arms straight from the point, over `blend` seconds
+ */
+const POINT = { after: 0.5, out: 1.75, hold: 1.2, slow: 0.15, blend: 0.8 };
 
 /** `from`: he starts this share of the way along his path, near enough to be seen soon after the scene appears */
 const WALK = { speed: 1.1, delay: 0, from: 0.4 };
 /** the scene holds its first frame (the loading still) this long into the canvas's 1 s fade over that still */
 const FADE_IN = 0.35;
+/** the blog holds it until the fade is over, so the still and the live Gus never show at once (a ghost) */
+const FADE_IN_BLOG = 1.05;
 
 function World({ mode, progress, lite, still, onReady, attention, cue }: Omit<SceneProps, 'active'>) {
   const [terrain, setTerrain] = useState<Terrain | null>(null);
@@ -397,7 +421,12 @@ function World({ mode, progress, lite, still, onReady, attention, cue }: Omit<Sc
     if (s.arrivedAt < 0 && t > WALK.delay) {
       // eases in over the first metre and out over the last one
       const left = ROUTE_LENGTH - s.walked;
-      const pace = WALK.speed * (0.35 + 0.65 * smooth(0, 1, s.walked)) * (0.25 + 0.75 * smooth(0, 0.9, left));
+      // the blog's Gus keeps a steady pace and slows only a little into his last step (scrubbing the
+      // legs by distance, a crawl at the end reads as slow motion)
+      const pace =
+        mode === 'blog'
+          ? WALK.speed * (0.6 + 0.4 * smooth(0, 0.7, left))
+          : WALK.speed * (0.35 + 0.65 * smooth(0, 1, s.walked)) * (0.25 + 0.75 * smooth(0, 0.9, left));
       s.walked = Math.min(ROUTE_LENGTH, s.walked + pace * dt);
       if (s.walked >= ROUTE_LENGTH - 1e-3) s.arrivedAt = time;
     }
@@ -408,7 +437,10 @@ function World({ mode, progress, lite, still, onReady, attention, cue }: Omit<Sc
       const g = rig.group;
       g.position.copy(v.gus);
       const walking = s.arrivedAt < 0;
-      const walkW = walking ? smooth(0, 0.5, s.walked) * smooth(0, 0.45, ROUTE_LENGTH - s.walked) : 0;
+      const walkW = walking ? smooth(0, 0.5, s.walked) * smooth(0, mode === 'blog' ? 0.28 : 0.45, ROUTE_LENGTH - s.walked) : 0;
+      // the blog's walk is timed so his last step lands with his feet together (the clip's first frame),
+      // so he settles into standing without sliding
+      const phase = mode === 'blog' ? (s.walked - ROUTE_LENGTH) / CHARACTER.stride : s.walked / CHARACTER.stride;
       // once arrived he turns a little toward the camera
       const want = walking ? HEADING : Math.atan2(camera.position.x - g.position.x, camera.position.z - g.position.z) * 0.35 + HEADING * 0.65;
       // the finale's Gus is already on his mark, turned as in the loading still
@@ -419,6 +451,8 @@ function World({ mode, progress, lite, still, onReady, attention, cue }: Omit<Sc
       const since = s.arrivedAt >= 0 ? time - s.arrivedAt : -1;
       let gTime = 0;
       let gWeight = 0;
+      let hTime = 0;
+      let hWeight = 0;
       if (mode === 'hero') {
         // arms fold after he arrives; the clip glides forward and back with no seam (as on the service pages)
         s.arms += ((since > 0.4 ? 1 : 0) - s.arms) * Math.min(1, dt * 2);
@@ -436,13 +470,28 @@ function World({ mode, progress, lite, still, onReady, attention, cue }: Omit<Sc
         const w = s.waveFrom >= 0 && time >= s.waveFrom ? (time - s.waveFrom) % WAVE.every : -1;
         gTime = Math.min(Math.max(w, 0), dur);
         gWeight = w >= 0 ? smooth(0, 0.35, w) * (1 - smooth(dur - 0.5, dur, w)) : 0;
+      } else if (mode === 'blog' && dur > 0 && !still) {
+        // a moment after he arrives he points to the newest post beside him, once; while his arm is
+        // still out at the post he folds his arms (the hero's CrossArms hold, folded all through)
+        // and keeps them folded, so he never drops back to standing with his arms down
+        if (s.waveFrom < 0 && since >= 0) s.waveFrom = time + POINT.after;
+        const w = s.waveFrom >= 0 && time >= s.waveFrom ? time - s.waveFrom : -1;
+        // once his arm is out at the post the clip runs slowly, so he holds the point
+        const at = Math.max(w, 0);
+        gTime = Math.min(at < POINT.out ? at : POINT.out + (at - POINT.out) * POINT.slow, dur);
+        const fold = POINT.out + POINT.hold;
+        gWeight = w >= 0 ? smooth(0, 0.4, w) * (1 - smooth(fold, fold + POINT.blend, w)) : 0;
+        const f = w - fold;
+        const hd = rig.holdDuration;
+        hWeight = f >= 0 ? smooth(0, POINT.blend, f) : 0;
+        hTime = f >= 0 && hd > 0 ? (hd * (1 - Math.cos((Math.PI * f) / hd))) / 2 : 0;
       } else if (dur > 0 && !still) {
         // the wave plays through, then he rests, and waves again
         const w = Math.max(0, t - WAVE.first) % WAVE.every;
         gTime = Math.min(w, dur);
         gWeight = t > WAVE.first ? smooth(0, 0.35, w) * (1 - smooth(dur - 0.5, dur, w)) : 0;
       }
-      rig.setPose(s.walked / CHARACTER.stride, walkW, still ? 0 : time, gTime, gWeight);
+      rig.setPose(phase, walkW, still ? 0 : time, gTime, gWeight, hTime, hWeight);
       if (mode === 'hero' && walkIn && since > 2.5) rig.lookYaw(lookYaw(since - 2.5) * s.arms);
       if (mode === 'contact' && !still) {
         // he turns his head toward the form while the visitor is filling it in (+ = his left, the screen's right)
@@ -469,7 +518,7 @@ function World({ mode, progress, lite, still, onReady, attention, cue }: Omit<Sc
       const dist = v.cam.distanceTo(v.look);
       v.cam.add(toWorld([m.sx * CAMERA.parallax[0] * dist, m.sy * CAMERA.parallax[1] * dist, 0], v.a));
       // the hero eases in as Gus arrives
-      if (walkIn) v.cam.add(toWorld([0.6, 0.5, 3.5], v.a).multiplyScalar(1 - smooth(0, 6, t)));
+      if (walkIn && mode !== 'blog') v.cam.add(toWorld([0.6, 0.5, 3.5], v.a).multiplyScalar(1 - smooth(0, 6, t)));
     }
     const floor = terrain.heightAt(v.cam.x, v.cam.z) + CAMERA.minClearance;
     if (v.cam.y < floor) v.cam.y = floor;
@@ -494,7 +543,7 @@ function World({ mode, progress, lite, still, onReady, attention, cue }: Omit<Sc
     if (!readySent.current && s.frames > 6) {
       readySent.current = true;
       onReady();
-      s.shown = time + FADE_IN;
+      s.shown = time + (mode === 'blog' ? FADE_IN_BLOG : FADE_IN);
     }
   });
 
@@ -512,16 +561,24 @@ function World({ mode, progress, lite, still, onReady, attention, cue }: Omit<Sc
 
       <Mountain lite={lite} receiveShadow={!lite} onReady={setTerrain} />
       <Ground />
-      <Mist animate={!still} />
-      <Lanterns count={lite ? 70 : 140} share={share} glow={mode === 'hero' ? 0.75 : 1.1} />
+      {/* the blog has no mist: it rolled in once the scene ran and veiled the mountain in a white layer */}
+      {mode !== 'blog' && <Mist animate={!still} />}
+      {/* lanterns belong to Giving Back (and the Contact page's sky); the blog has none */}
+      {mode !== 'blog' && <Lanterns count={lite ? 70 : 140} share={share} glow={mode === 'hero' ? 0.75 : 1.1} />}
       {mode === 'hero' && terrain && <FirstLantern at={v.mark} progress={progress} />}
-      {!lite && <PostFX />}
+      {!lite && <PostFX samples={mode === 'blog' ? 4 : 0} />}
       <Suspense fallback={null}>
         <group visible={!!terrain}>
           <Character
             ref={character}
             castShadow={!lite}
-            clips={mode !== 'hero' ? { idle: CHARACTER.clips.idle, walk: CHARACTER.clips.walk, gesture: CHARACTER.clips.wave } : undefined}
+            clips={
+              mode === 'hero'
+                ? undefined
+                : mode === 'blog'
+                  ? { idle: CHARACTER.clips.idle, walk: CHARACTER.clips.walk, gesture: CHARACTER.clips.point, hold: CHARACTER.clips.gesture }
+                  : { idle: CHARACTER.clips.idle, walk: CHARACTER.clips.walk, gesture: CHARACTER.clips.wave }
+            }
           />
         </group>
       </Suspense>

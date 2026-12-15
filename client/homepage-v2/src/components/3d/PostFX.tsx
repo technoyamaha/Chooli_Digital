@@ -43,7 +43,7 @@ const GradeShader = {
  * highlights -> tone mapping + colour space -> grade (contrast, saturation, vignette).
  * Takes over rendering from react-three-fiber (render priority 1).
  */
-export function PostFX() {
+export function PostFX({ samples = 0 }: { samples?: number } = {}) {
   const gl = useThree((s) => s.gl);
   const scene = useThree((s) => s.scene);
   const camera = useThree((s) => s.camera);
@@ -51,7 +51,12 @@ export function PostFX() {
   const dpr = useThree((s) => s.viewport.dpr);
 
   const { composer, grade } = useMemo(() => {
-    const composer = new EffectComposer(gl);
+    // `samples` > 0: the scene pass is multisampled, so edges (Gus's fur against the snow) stay smooth
+    // instead of the composer's default aliased target
+    const composer =
+      samples > 0
+        ? new EffectComposer(gl, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples }))
+        : new EffectComposer(gl);
     composer.addPass(new RenderPass(scene, camera));
     const B = CINEMATIC.bloom;
     composer.addPass(new UnrealBloomPass(new THREE.Vector2(256, 256), B.strength, B.radius, B.threshold));
@@ -59,7 +64,7 @@ export function PostFX() {
     const grade = new ShaderPass(GradeShader);
     composer.addPass(grade);
     return { composer, grade };
-  }, [gl, scene, camera]);
+  }, [gl, scene, camera, samples]);
 
   useEffect(() => {
     composer.setPixelRatio(dpr);
