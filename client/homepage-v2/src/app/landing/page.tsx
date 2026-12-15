@@ -152,7 +152,7 @@ function Eyebrow({ children, center = false }: { children: ReactNode; center?: b
 /** v2 heading: Title Case, Montserrat 800, second part orange */
 function Heading({ top, accent, light = false, className = '' }: { top: ReactNode; accent: ReactNode; light?: boolean; className?: string }) {
   return (
-    <h2 className={`mt-3 font-display text-[clamp(2.6rem,3.5vw,3.75rem)] font-extrabold leading-[1.08] tracking-[-0.03em] ${light ? 'text-white' : 'text-brand-navy'} ${className}`}>
+    <h2 className={`mt-3 font-display text-[clamp(2.6rem,3.5vw,3.75rem)] max-md:text-[2.1rem] font-extrabold leading-[1.08] tracking-[-0.03em] ${light ? 'text-white' : 'text-brand-navy'} ${className}`}>
       {top}
       <br />
       <span className="text-brand-orange">{accent}</span>
@@ -160,7 +160,7 @@ function Heading({ top, accent, light = false, className = '' }: { top: ReactNod
   );
 }
 
-const WRAP = 'mx-auto w-full max-w-[1280px] px-10';
+const WRAP = 'mx-auto w-full max-w-[1280px] px-10 max-lg:px-8 max-md:px-5';
 
 /* ------------------------------------------------------------------ content */
 
@@ -289,13 +289,13 @@ const FAQS: { q: string; a: ReactNode; note?: string }[] = [
 function LandingHeader() {
   return (
     <header className="pointer-events-none fixed inset-x-0 top-0 z-50">
-      <div className="mx-auto flex max-w-[1480px] items-center justify-between px-10 pt-5">
+      <div className="mx-auto flex max-w-[1480px] items-center justify-between px-10 pt-5 max-lg:px-6 max-md:px-4 max-md:pt-4">
         <div className="flex items-center gap-2.5">
           <a href="/homepage-v2/" aria-label="Chooli Digital Marketing home" className="hdr-logo pointer-events-auto flex h-[44px] w-[52px] items-center overflow-hidden rounded-[10px]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/homepage-v2/brand/chooli-logo.svg" alt="" className="h-full w-full object-contain" />
           </a>
-          <span className="hdr-menu pointer-events-auto flex h-[44px] items-center gap-2 rounded-[10px] px-4 font-sans text-[0.78rem] font-extrabold uppercase tracking-[0.16em] text-paper">
+          <span className="hdr-menu pointer-events-auto flex h-[44px] items-center gap-2 rounded-[10px] px-4 max-lg:hidden font-sans text-[0.78rem] font-extrabold uppercase tracking-[0.16em] text-paper">
             <Icon name="flag" className="h-4 w-4 text-brand-orange" stroke={2.4} />
             Google Ads Management
           </span>
@@ -303,12 +303,13 @@ function LandingHeader() {
         <div className="pointer-events-auto flex items-center gap-2.5">
           <a
             href={TEL}
-            className="hdr-menu flex h-[46px] items-center gap-2.5 rounded-full pl-1.5 pr-5 font-display text-[1.05rem] font-extrabold tracking-[0.02em] text-paper"
+            aria-label={`Call ${PHONE}`}
+            className="hdr-menu flex h-[46px] items-center gap-2.5 rounded-full pl-1.5 pr-5 max-md:pr-1.5 font-display text-[1.05rem] font-extrabold tracking-[0.02em] text-paper"
           >
             <span className="grid h-[34px] w-[34px] place-items-center rounded-full bg-brand-orange text-brand-navy">
               <Icon name="phone" className="h-4 w-4" stroke={2.4} />
             </span>
-            {PHONE}
+            <span className="max-md:hidden">{PHONE}</span>
           </a>
           <BrandButton href="#book" size="sm" icon="down">
             Book Free Review
@@ -335,21 +336,21 @@ function Hero() {
       />
       <span aria-hidden className="absolute -left-40 top-1/3 -z-10 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(245,134,42,0.22),rgba(245,134,42,0)_65%)]" />
 
-      <div className={`${WRAP} grid min-h-[100svh] grid-cols-[minmax(0,1fr)_460px] items-center gap-16 pb-28 pt-32`}>
+      <div className={`${WRAP} grid min-h-[100svh] grid-cols-[minmax(0,1fr)_460px] items-center gap-16 max-lg:gap-10 pb-28 pt-32 max-lg:min-h-0 max-lg:grid-cols-1 max-lg:pb-12 max-md:pt-28`}>
         {/* pitch */}
         <div>
           <Eyebrow>Louisville &amp; Southern Indiana</Eyebrow>
-          <h1 className="mt-5 font-display text-[clamp(3.4rem,4.3vw,4.9rem)] font-extrabold leading-[1.02] tracking-[-0.035em] [text-shadow:0_0.2vw_1.2vw_rgba(6,22,48,0.35)]">
+          <h1 className="mt-5 font-display text-[clamp(3.4rem,4.3vw,4.9rem)] max-md:text-[2.5rem] font-extrabold leading-[1.02] tracking-[-0.035em] [text-shadow:0_0.2vw_1.2vw_rgba(6,22,48,0.35)]">
             Google Ads That
             <br />
             Make Your <span className="text-brand-orange">Phone Ring.</span>
           </h1>
-          <p className="mt-6 max-w-[38rem] font-sans text-[1.3rem] leading-[1.65] text-paper/85">
+          <p className="mt-6 max-w-[38rem] font-sans text-[1.3rem] leading-[1.65] text-paper/85 max-md:text-[1.08rem]">
             If your ads get clicks but your phone stays quiet, something in the setup is costing you money. Book a free 20-minute review and Chooli will show
             you where it&apos;s going, using your own account data.
           </p>
 
-          <div className="mt-9 flex items-center gap-6">
+          <div className="mt-9 flex items-center gap-6 max-md:flex-col max-md:items-start max-md:gap-5">
             <BrandButton href="#book" icon="down">
               Book My Free Ads Review
             </BrandButton>
@@ -397,7 +398,7 @@ function Hero() {
               Chooli will call you back within <Todo dark>response time</Todo> to pick a time.
             </p>
 
-            <div className="mt-6 grid grid-cols-2 gap-x-3.5 gap-y-4">
+            <div className="mt-6 grid grid-cols-2 max-md:grid-cols-1 gap-x-3.5 gap-y-4">
               <div>
                 <label htmlFor="lp-name" className={label}>Your name</label>
                 <input id="lp-name" name="name" autoComplete="name" placeholder="Jane Smith" className={field} />
@@ -455,13 +456,13 @@ function Hero() {
       </div>
 
       {/* towns band along the bottom of the hero */}
-      <div className="absolute inset-x-0 bottom-0 border-t border-white/10 bg-[rgba(10,32,66,0.55)] backdrop-blur-md">
-        <div className={`${WRAP} flex h-[72px] items-center justify-between gap-6 whitespace-nowrap`}>
+      <div className="absolute inset-x-0 bottom-0 border-t border-white/10 bg-[rgba(10,32,66,0.55)] backdrop-blur-md max-lg:relative">
+        <div className={`${WRAP} flex h-[72px] items-center justify-between gap-6 whitespace-nowrap max-xl:h-auto max-xl:flex-wrap max-xl:gap-y-3 max-xl:py-5`}>
           <p className="flex items-center gap-2.5 font-sans text-[0.78rem] font-extrabold uppercase tracking-[0.16em] text-paper/60">
             <Icon name="pin" className="h-4 w-4 text-brand-orange" />
             Serving
           </p>
-          <ul className="flex flex-1 items-center justify-between gap-3">
+          <ul className="flex flex-1 items-center justify-between gap-3 max-xl:basis-full max-xl:flex-wrap max-xl:justify-start max-xl:gap-x-3 max-xl:gap-y-2 max-xl:order-last">
             {TOWNS.map((t, i) => (
               <li key={t} className="flex items-center gap-3 font-display text-[1.02rem] font-bold text-paper/90">
                 {i > 0 && <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-brand-orange/80" />}
@@ -480,7 +481,7 @@ function Leaks() {
   return (
     <section className="relative overflow-hidden bg-white py-28 text-brand-ink">
       <div className={WRAP}>
-        <div className="flex items-end justify-between gap-10">
+        <div className="flex items-end justify-between gap-10 max-lg:flex-col max-lg:items-start max-lg:gap-5">
           <div>
             <Eyebrow>Where the money goes</Eyebrow>
             <Heading top="Four Places Local Ad" accent="Budgets Usually Leak." />
@@ -491,7 +492,7 @@ function Leaks() {
         </div>
 
         {/* clean white cards: brand colour lives in the top bar and the icon tile, text stays dark on white */}
-        <div className="mt-14 grid grid-cols-4 gap-5">
+        <div className="mt-14 grid grid-cols-4 max-xl:grid-cols-2 max-md:grid-cols-1 gap-5">
           {LEAKS.map((l, i) => (
             <article
               key={l.title}
@@ -513,10 +514,10 @@ function Leaks() {
         </div>
 
         {/* Gus points at an example search terms report */}
-        <div className="relative mt-24 grid grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] items-center gap-6 overflow-hidden rounded-[32px] bg-[linear-gradient(180deg,#eef5fb_0%,#f7f9fc_100%)] px-14 pt-14 ring-1 ring-inset ring-[#dbe7f2]">
+        <div className="relative mt-24 grid grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] max-lg:grid-cols-1 items-center gap-6 overflow-hidden rounded-[32px] bg-[linear-gradient(180deg,#eef5fb_0%,#f7f9fc_100%)] px-14 max-md:px-5 max-lg:px-8 pt-14 ring-1 ring-inset ring-[#dbe7f2]">
           <div className="self-start">
             <Eyebrow>A real-world example</Eyebrow>
-            <h3 className="mt-3 font-display text-[2.6rem] font-extrabold leading-[1.1] tracking-[-0.025em] text-brand-navy">
+            <h3 className="mt-3 font-display text-[2.6rem] font-extrabold leading-[1.1] tracking-[-0.025em] text-brand-navy max-md:text-[2rem]">
               Who&apos;s Really
               <br />
               <span className="text-brand-orange">Clicking Your Ads?</span>
@@ -545,7 +546,7 @@ function Leaks() {
             </div>
             <ul>
               {REPORT_ROWS.map((r) => (
-                <li key={r.search} className="flex items-center gap-4 border-t border-[#e8eef5] px-7 py-4">
+                <li key={r.search} className="flex items-center gap-4 border-t border-[#e8eef5] px-7 py-4 max-md:gap-3 max-md:px-4">
                   <span className="grid h-7 w-7 place-items-center rounded-full bg-[#fdeee4] text-[#c2541a]">
                     <Icon name="x" className="h-3.5 w-3.5" stroke={2.6} />
                   </span>
@@ -553,7 +554,7 @@ function Leaks() {
                   <span className="rounded-full bg-[#fdf1e9] px-3 py-1 font-sans text-[0.85rem] font-bold text-[#8a3a0f]">{r.who}</span>
                 </li>
               ))}
-              <li className="flex items-center gap-4 border-t border-[#e8eef5] bg-[linear-gradient(90deg,rgba(245,134,42,0.12),rgba(245,134,42,0.02))] px-7 py-4">
+              <li className="flex items-center gap-4 border-t border-[#e8eef5] bg-[linear-gradient(90deg,rgba(245,134,42,0.12),rgba(245,134,42,0.02))] px-7 py-4 max-md:gap-3 max-md:px-4">
                 <span className="grid h-7 w-7 place-items-center rounded-full bg-brand-orange text-brand-navy">
                   <Icon name="check" className="h-4 w-4" stroke={2.8} />
                 </span>
@@ -588,11 +589,11 @@ function Included() {
           <Heading top="Everything We Handle" accent="When We Run Your Ads." className="mx-auto" />
         </div>
 
-        <div className="mt-14 grid grid-cols-2 gap-6">
+        <div className="mt-14 grid grid-cols-2 max-md:grid-cols-1 gap-6">
           {cards.map((c, ci) => (
             <div
               key={c.tag}
-              className="rounded-[26px] bg-white/80 p-10 shadow-[0_30px_70px_-40px_rgba(16,54,109,0.6)] ring-1 ring-inset ring-white backdrop-blur-xl"
+              className="rounded-[26px] bg-white/80 p-10 max-md:p-6 shadow-[0_30px_70px_-40px_rgba(16,54,109,0.6)] ring-1 ring-inset ring-white backdrop-blur-xl"
             >
               <div className="flex items-center gap-4">
                 <span
@@ -630,7 +631,7 @@ function Steps() {
   return (
     <section className="relative bg-paper py-28">
       <div className={WRAP}>
-        <div className="flex items-end justify-between gap-10">
+        <div className="flex items-end justify-between gap-10 max-lg:flex-col max-lg:items-start max-lg:gap-5">
           <div>
             <Eyebrow>How it works</Eyebrow>
             <Heading top="Three Steps." accent="No Runaround." />
@@ -640,7 +641,7 @@ function Steps() {
           </BrandButton>
         </div>
 
-        <ol className="relative mt-16 grid grid-cols-3 gap-6">
+        <ol className="relative mt-16 grid grid-cols-3 max-md:grid-cols-1 gap-6">
           {/* trail: dashed line behind the nodes */}
           <span aria-hidden className="absolute left-[16%] right-[16%] top-[44px] border-t-2 border-dashed border-brand-orange/45" />
           {STEPS.map((s, i) => (
@@ -671,7 +672,7 @@ function Reviews() {
       <span aria-hidden className="absolute -right-32 -top-32 -z-10 h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(245,134,42,0.22),rgba(245,134,42,0)_65%)]" />
 
       <div className={WRAP}>
-        <div className="flex items-end justify-between gap-10">
+        <div className="flex items-end justify-between gap-10 max-lg:flex-col max-lg:items-start max-lg:gap-5">
           <div>
             <Eyebrow>Google reviews</Eyebrow>
             <Heading top="What Local Owners" accent="Say About Chooli." light />
@@ -692,11 +693,11 @@ function Reviews() {
           </div>
         </div>
 
-        <div className="mt-14 grid grid-cols-2 gap-6">
+        <div className="mt-14 grid grid-cols-2 max-md:grid-cols-1 gap-6">
           {REVIEWS.map((r) => (
             <blockquote
               key={r.name}
-              className="relative flex flex-col rounded-[26px] bg-white/[0.06] p-10 ring-1 ring-inset ring-white/12 backdrop-blur-sm transition-colors duration-300 hover:bg-white/[0.09]"
+              className="relative flex flex-col rounded-[26px] bg-white/[0.06] p-10 max-md:p-6 ring-1 ring-inset ring-white/12 backdrop-blur-sm transition-colors duration-300 hover:bg-white/[0.09]"
             >
               <span className="grid h-12 w-12 place-items-center rounded-2xl bg-brand-orange text-brand-navy">
                 <Icon name="quote" className="h-6 w-6" stroke={2.4} />
@@ -731,7 +732,7 @@ function CaseStudy() {
   return (
     <section className="bg-white py-28">
       <div className={WRAP}>
-        <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] items-center gap-12">
+        <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] max-lg:grid-cols-1 items-center gap-12 max-lg:gap-8">
           <div>
             <Eyebrow>Case study</Eyebrow>
             <Heading top="How One Local" accent="Account Changed." />
@@ -743,7 +744,7 @@ function CaseStudy() {
             </div>
           </div>
 
-          <div className="relative grid grid-cols-3 gap-4">
+          <div className="relative grid grid-cols-3 max-md:grid-cols-1 gap-4">
             {cols.map((c, i) => (
               <div key={c.label} className="relative flex flex-col rounded-[22px] bg-white p-6 shadow-[0_24px_50px_-36px_rgba(16,54,109,0.6)] ring-1 ring-inset ring-[#e3ebf4]">
                 <span className={`grid h-12 w-12 place-items-center rounded-2xl ${c.tone}`}>
@@ -754,7 +755,7 @@ function CaseStudy() {
                   <Todo block>{c.todo}</Todo>
                 </div>
                 {i < cols.length - 1 && (
-                  <span className="absolute -right-[22px] top-1/2 z-10 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full bg-brand-navy text-white ring-4 ring-white">
+                  <span className="absolute -right-[22px] top-1/2 z-10 grid h-9 w-9 -translate-y-1/2 max-md:-bottom-[22px] max-md:right-1/2 max-md:top-auto max-md:translate-x-1/2 max-md:translate-y-0 max-md:rotate-90 place-items-center rounded-full bg-brand-navy text-white ring-4 ring-white">
                     <Icon name="arrow" className="h-4 w-4" stroke={2.6} />
                   </span>
                 )}
@@ -772,7 +773,7 @@ function MeetAndFit() {
   return (
     <section className="bg-paper py-28">
       <div className={WRAP}>
-        <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-center gap-16">
+        <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] max-lg:grid-cols-1 items-center gap-16 max-lg:gap-10">
           <div className="relative">
             <div className="overflow-hidden rounded-[30px] shadow-[0_40px_80px_-44px_rgba(16,54,109,0.8)]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -796,7 +797,7 @@ function MeetAndFit() {
               No account managers and no handoffs. Chooli works with businesses across Louisville, Jeffersonville, New Albany, Clarksville and Sellersburg,
               and we&apos;re happy to meet in person.
             </p>
-            <ul className="mt-7 grid grid-cols-2 gap-3">
+            <ul className="mt-7 grid grid-cols-2 max-md:grid-cols-1 gap-3">
               {['No account managers', 'No handoffs', 'Local to Southern Indiana', 'Happy to meet in person'].map((t) => (
                 <li key={t} className="flex items-center gap-3 rounded-2xl bg-white px-4 py-3.5 font-sans text-[1.05rem] font-semibold text-brand-navy ring-1 ring-inset ring-[#e3ebf4]">
                   <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-brand-orange text-brand-navy">
@@ -819,8 +820,8 @@ function MeetAndFit() {
           <Eyebrow center>Before you book</Eyebrow>
           <Heading top="Is This A Fit" accent="For Your Business?" className="mx-auto" />
         </div>
-        <div className="mt-12 grid grid-cols-2 gap-6">
-          <div className="relative overflow-hidden rounded-[26px] bg-[linear-gradient(150deg,#1f4f8f_0%,#17376a_55%,#0d2a55_100%)] p-10 text-white shadow-[0_30px_60px_-36px_rgba(16,54,109,0.8)]">
+        <div className="mt-12 grid grid-cols-2 max-md:grid-cols-1 gap-6">
+          <div className="relative overflow-hidden rounded-[26px] bg-[linear-gradient(150deg,#1f4f8f_0%,#17376a_55%,#0d2a55_100%)] p-10 max-md:p-6 text-white shadow-[0_30px_60px_-36px_rgba(16,54,109,0.8)]">
             <span aria-hidden className="pointer-events-none absolute -right-16 -top-16 h-52 w-52 rounded-full bg-[radial-gradient(circle,rgba(245,134,42,0.3),rgba(245,134,42,0)_65%)]" />
             <span className="grid h-12 w-12 place-items-center rounded-2xl bg-brand-orange text-brand-navy">
               <Icon name="check" className="h-6 w-6" stroke={3} />
@@ -831,7 +832,7 @@ function MeetAndFit() {
               what every dollar returned.
             </p>
           </div>
-          <div className="rounded-[26px] bg-white p-10 ring-1 ring-inset ring-[#dbe5f0]">
+          <div className="rounded-[26px] bg-white p-10 max-md:p-6 ring-1 ring-inset ring-[#dbe5f0]">
             <span className="grid h-12 w-12 place-items-center rounded-2xl bg-[#eef2f7] text-brand-ink/60">
               <Icon name="x" className="h-6 w-6" stroke={2.6} />
             </span>
@@ -850,8 +851,8 @@ function MeetAndFit() {
 function LandingFaq() {
   return (
     <section className="bg-white py-28">
-      <div className={`${WRAP} grid grid-cols-[minmax(0,0.95fr)_minmax(0,1.25fr)] gap-14`}>
-        <div className="sticky top-28 self-start">
+      <div className={`${WRAP} grid grid-cols-[minmax(0,0.95fr)_minmax(0,1.25fr)] max-lg:grid-cols-1 gap-14 max-lg:gap-10`}>
+        <div className="sticky top-28 self-start max-lg:static">
           <Eyebrow>FAQ</Eyebrow>
           <Heading top="Your Questions," accent="Answered." />
           <p className="mt-5 max-w-[26rem] font-sans text-[1.12rem] leading-relaxed text-brand-ink/70">
@@ -897,15 +898,15 @@ function LandingFaq() {
 /** closing CTA on the v2 summit artwork (Gus climbing to the Chooli flag) */
 function SummitClose() {
   return (
-    <section className="relative isolate aspect-[1946/808] w-full overflow-hidden text-white">
+    <section className="relative isolate aspect-[1946/808] max-lg:aspect-auto w-full overflow-hidden text-white">
       <div aria-hidden className="absolute inset-0 -z-10 bg-cover bg-center" style={{ backgroundImage: `url('${IMG}/summit-cta-bg-new.webp')` }} />
       <div
         aria-hidden
-        className="absolute inset-0 -z-10 bg-[radial-gradient(48%_34%_at_50%_0%,rgba(23,55,106,0.55)_0%,rgba(23,55,106,0)_100%),linear-gradient(180deg,rgba(29,61,108,0)_72%,rgba(29,61,108,0.55)_90%,#1d3d6c_100%),linear-gradient(90deg,rgba(14,40,80,0.92)_0%,rgba(23,55,106,0.8)_28%,rgba(23,55,106,0.38)_46%,rgba(23,55,106,0)_62%)]"
+        className="absolute inset-0 -z-10 bg-[radial-gradient(48%_34%_at_50%_0%,rgba(23,55,106,0.55)_0%,rgba(23,55,106,0)_100%),linear-gradient(180deg,rgba(29,61,108,0)_72%,rgba(29,61,108,0.55)_90%,#1d3d6c_100%),linear-gradient(90deg,rgba(14,40,80,0.92)_0%,rgba(23,55,106,0.8)_28%,rgba(23,55,106,0.38)_46%,rgba(23,55,106,0)_62%)] max-lg:bg-[linear-gradient(180deg,rgba(14,40,80,0.9)_0%,rgba(23,55,106,0.84)_100%)]"
       />
       <div className="absolute left-[12%] top-[14%] w-[36%]">
         <Eyebrow>Free 20-minute review</Eyebrow>
-        <h2 className="mt-4 font-display text-[3.5vw] font-extrabold leading-[1.12] tracking-[-0.025em] [text-shadow:0_0.2vw_1.2vw_rgba(6,22,48,0.35)]">
+        <h2 className="mt-4 font-display text-[3.5vw] max-lg:text-[clamp(1.9rem,5.6vw,2.7rem)] max-md:whitespace-normal font-extrabold leading-[1.12] tracking-[-0.025em] [text-shadow:0_0.2vw_1.2vw_rgba(6,22,48,0.35)]">
           Find Out What Your
           <br />
           Ad Budget Is
@@ -935,7 +936,7 @@ function LandingFooter() {
     'group flex items-center gap-3 rounded-full bg-white/[0.06] py-2 pl-2 pr-5 ring-1 ring-inset ring-white/12 transition-colors duration-300 hover:bg-white/[0.1] hover:ring-brand-orange/50';
   return (
     <footer className="relative bg-[linear-gradient(180deg,#1d3d6c_0%,#10366d_100%)] text-paper">
-      <div className={`${WRAP} flex items-center justify-between gap-10 border-t border-white/10 py-8`}>
+      <div className={`${WRAP} flex items-center justify-between gap-10 border-t border-white/10 py-8 max-lg:flex-col max-lg:items-start max-lg:gap-6`}>
         <div className="flex items-center gap-4">
           <a href="/homepage-v2/" aria-label="Chooli Digital Marketing home" className="block h-[56px] w-[58px]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -947,7 +948,7 @@ function LandingFooter() {
           </div>
         </div>
 
-        <nav aria-label="Contact" className="flex items-center gap-3">
+        <nav aria-label="Contact" className="flex items-center gap-3 max-md:flex-col max-md:items-start">
           <a href={TEL} className={pill}>
             <span className="grid h-9 w-9 place-items-center rounded-full bg-brand-orange text-brand-navy">
               <Icon name="phone" className="h-4 w-4" stroke={2.4} />

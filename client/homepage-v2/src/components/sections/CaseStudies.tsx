@@ -18,6 +18,10 @@ import { StatsRow } from './StatsRow';
 const GAP = 30;
 
 function sizes(viewport: number) {
+  // phones and tablets: the open story takes most of the width (at 55% its copy no longer fits),
+  // with slivers of its neighbours either side
+  if (viewport < 768) return { active: viewport - 48, inactive: 44 };
+  if (viewport < 1024) return { active: viewport * 0.78, inactive: viewport * 0.12 };
   return {
     active: Math.min(870, viewport * 0.55),
     inactive: Math.min(345, viewport * 0.215),
@@ -261,7 +265,7 @@ export function CaseStudies() {
                   {/* laid out at the open card's width from the start, so nothing re-wraps while
                       the card widens; it rises in once the card is nearly open */}
                   <div
-                    className="absolute inset-y-0 left-1/2 flex flex-col p-[3.6rem]"
+                    className="absolute inset-y-0 left-1/2 flex flex-col p-[3.6rem] max-lg:p-10 max-md:p-6"
                     style={{
                       width: wA,
                       transform: `translateX(-50%) translateY(${isActive ? 0 : 14}px)`,
@@ -281,14 +285,14 @@ export function CaseStudies() {
                       <span className="rounded-full bg-white/20 px-3 py-1 font-sans text-[0.62rem] font-extrabold uppercase tracking-[0.2em]">Sample story</span>
                     )}
                   </div>
-                  <div className="mt-auto grid grid-cols-[1fr_auto] gap-12">
+                  <div className="mt-auto grid grid-cols-[1fr_auto] gap-12 max-md:grid-cols-1 max-md:gap-5">
                     <div>
-                      <p className="text-[1.15rem] leading-relaxed text-white/90">{s.problem}</p>
-                      <blockquote className="mt-7 border-l-[5px] border-white pl-8 font-display text-[1.45rem] font-bold leading-[1.45]">
+                      <p className="text-[1.15rem] leading-relaxed text-white/90 max-md:text-[0.98rem]">{s.problem}</p>
+                      <blockquote className="mt-7 border-l-[5px] border-white pl-8 font-display text-[1.45rem] font-bold leading-[1.45] max-md:mt-4 max-md:pl-4 max-md:text-[1.05rem]">
                         &ldquo;{s.quote}&rdquo;
                       </blockquote>
                     </div>
-                    <dl className="flex flex-col justify-center gap-6 pt-2">
+                    <dl className="flex flex-col justify-center gap-6 pt-2 max-md:flex-row max-md:flex-wrap max-md:gap-x-6 max-md:gap-y-3">
                       {s.metrics.map((m) => (
                         <div key={m.label}>
                           <dt className="font-display text-[1.6rem] font-extrabold leading-none">{m.value}</dt>
@@ -297,7 +301,7 @@ export function CaseStudies() {
                       ))}
                     </dl>
                   </div>
-                  <div className="mt-12 flex items-center justify-between">
+                  <div className="mt-12 flex items-center justify-between max-md:mt-6">
                     <span className="flex items-center gap-4">
                       <span aria-hidden className="flex h-14 w-14 items-center justify-center rounded-full bg-brand-navy font-display text-[1.3rem] font-bold">
                         {s.author.charAt(0)}

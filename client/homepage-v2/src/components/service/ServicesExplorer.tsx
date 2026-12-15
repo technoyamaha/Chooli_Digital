@@ -44,7 +44,7 @@ export function ServicesExplorer({ items }: { items: ExplorerItem[] }) {
   };
 
   return (
-    <div className="grid grid-cols-[400px_minmax(0,1fr)] items-start gap-10">
+    <div className="grid grid-cols-[400px_minmax(0,1fr)] items-start gap-10 max-lg:grid-cols-1 max-lg:gap-6">
       {/* the list */}
       <div role="tablist" aria-orientation="vertical" className="relative flex flex-col gap-2">
         {items.map((it, i) => {
@@ -110,15 +110,15 @@ export function ServicesExplorer({ items }: { items: ExplorerItem[] }) {
                 on ? 'visible translate-y-0 opacity-100' : 'pointer-events-none invisible translate-y-3 opacity-0'
               }`}
             >
-              <div aria-hidden className="relative h-[250px] overflow-hidden bg-[linear-gradient(160deg,#f2f7fc,#e6eff8)]">
+              <div aria-hidden className="relative h-[250px] overflow-hidden max-md:h-[190px] bg-[linear-gradient(160deg,#f2f7fc,#e6eff8)]">
                 <span className="absolute inset-x-0 top-0 h-[4px] bg-[linear-gradient(90deg,#ff9a45,#f5862a,#e0661a)]" />
                 {it.visual}
               </div>
-              <div className="px-11 pb-10 pt-8">
+              <div className="px-11 pb-10 pt-8 max-md:px-6 max-md:pb-8 max-md:pt-6">
                 <p aria-hidden className="font-display text-[0.9rem] font-extrabold uppercase tracking-[0.14em] text-brand-orange">
                   {String(i + 1).padStart(2, '0')} &middot; {it.title}
                 </p>
-                <div className="mt-4 font-sans text-[1.14rem] leading-[1.8] text-brand-ink/75">{it.body}</div>
+                <div className="mt-4 font-sans text-[1.14rem] leading-[1.8] max-md:text-[1.04rem] text-brand-ink/75">{it.body}</div>
                 {it.cta}
               </div>
             </div>

@@ -293,6 +293,15 @@ body {
   background: radial-gradient(closest-side, rgba(16, 54, 109, 0.62), rgba(16, 54, 109, 0.32) 55%, transparent);
   filter: blur(8px);
 }
+/* phones and tablets: nothing decorative (a glow, a card still sliding in) may make the page scroll
+   sideways; clip keeps sticky elements working, unlike hidden */
+@media (max-width: 1023px) {
+  body { overflow-x: clip; }
+}
+/* phones: the wash stays inside the screen (wider, it made the page scroll sideways) */
+@media (max-width: 767px) {
+  .hero-wash { inset: -38% -6% -42% -30%; }
+}
 [data-theme='night'] .hero-wash {
   background: radial-gradient(closest-side, rgba(4, 26, 53, 0.6), rgba(4, 26, 53, 0.25) 55%, transparent);
 }
@@ -465,6 +474,12 @@ body {
 .cb-btn__label {
   position: relative;
   transition: transform 0.55s var(--ease);
+}
+/* small phones: long labels ("Explore White Label Services") would run off the screen, so the
+   pill tightens its spacing and, if it still doesn't fit, lets the label wrap */
+@media (max-width: 479px) {
+  .cb-btn:not(.cb-btn--sm) { max-width: 100%; letter-spacing: 0.06em; font-size: 0.74rem; padding: 0 calc(var(--h) + 10px) 0 20px; }
+  .cb-btn:not(.cb-btn--sm) .cb-btn__label { white-space: normal; line-height: 1.2; }
 }
 .cb-btn__arrow {
   position: absolute;

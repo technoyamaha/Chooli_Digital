@@ -46,6 +46,17 @@ const GUS_STAND = { screen: [0.5, 0.57] as [number, number], scale: 4.8, haze: 0
  * size: lower = bigger clouds; speed: x the homepage drift)
  */
 const SKY_CLOUDS = { cover: -0.1, size: 1.1, speed: 3 };
+/**
+ * narrower than 1024 px the scene is cropped around its middle, where Gus's spot would land on the
+ * mountainside (his feet then fade to white against rock). There he keeps his desktop spot on the
+ * snow plain, about 208 px of the shot left of the peak (as on a 1600 px screen), and the view is
+ * centred between the two: Gus sits `NARROW_PAIR` px left of the screen's centre, the peak as far right.
+ */
+const NARROW_PAIR = 104;
+/** and his feet stay on the same row of the shot as on a 1600 x 900 screen (57% of an 810 px banner) */
+const NARROW_FEET = 462;
+/** where the peak is on the still below (rendered 2560 px wide, peak at 63% across) */
+const POSTER_PEAK = 0.63 * 2560;
 
 /* ------------------------------------------------------------------ cloud bank */
 
@@ -148,6 +159,8 @@ export function SummitBanner({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
   const [webgl, setWebgl] = useState(true);
   const [reduced, setReduced] = useState(false);
+  /** the scene's size when narrower than 1024 px, null when wider, undefined until measured */
+  const [narrow, setNarrow] = useState<{ w: number; h: number } | null | undefined>(undefined);
 
   // download the models from the start instead of once the 3D code has loaded (about 2.8 s in):
   // <link rel="preload"> tags in the page head start them while the HTML is still parsing, and
@@ -164,6 +177,10 @@ export function SummitBanner({ children }: { children: ReactNode }) {
     // stop rendering once the banner is off screen
     const io = new IntersectionObserver(([e]) => setActive(e.isIntersecting));
     io.observe(el);
+    // (the scene is max(680px, 90svh) tall, as on desktop)
+    const measure = () => setNarrow(window.innerWidth < 1024 ? { w: el.clientWidth, h: Math.max(680, 0.9 * window.innerHeight) } : null);
+    measure();
+    window.addEventListener('resize', measure);
     setReduced(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     try {
       const c = document.createElement('canvas');
@@ -171,79 +188,101 @@ export function SummitBanner({ children }: { children: ReactNode }) {
     } catch {
       setWebgl(false);
     }
-    return () => io.disconnect();
+    return () => {
+      io.disconnect();
+      window.removeEventListener('resize', measure);
+    };
   }, []);
+
+  const frame = narrow ? { ...FRAME, shift: NARROW_PAIR / narrow.w } : FRAME;
+  const gusX = narrow ? 0.5 - NARROW_PAIR / narrow.w : GUS_STAND.screen[0];
+  const gusY = narrow ? Math.min(0.75, NARROW_FEET / narrow.h) : GUS_STAND.screen[1];
+  const stand = narrow ? { ...GUS_STAND, screen: [gusX, gusY] as [number, number] } : GUS_STAND;
+  // the mist around Gus's legs opens where he stands (on desktop 13% of the bank above his feet)
+  const bankMask = narrow
+    ? `radial-gradient(ellipse 9% 16% at ${(gusX * 100).toFixed(1)}% ${Math.max(4, ((gusY - 0.48) / 0.52) * 100 - 13).toFixed(1)}%, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.5) 60%, #000 100%)`
+    : undefined;
 
   return (
     <section
       ref={host}
-      className="relative isolate h-[max(680px,90svh)] overflow-hidden bg-[linear-gradient(180deg,#3a6db8_0%,#6c97cf_34%,#b9cbe0_52%,#e6ebf1_66%,#ffffff_80%)]"
+      className="relative isolate h-[max(680px,90svh)] overflow-hidden bg-[linear-gradient(180deg,#3a6db8_0%,#6c97cf_34%,#b9cbe0_52%,#e6ebf1_66%,#ffffff_80%)] max-lg:h-auto max-lg:bg-[linear-gradient(180deg,#3a6db8_0px,#6c97cf_220px,#b9cbe0_340px,#e6ebf1_430px,#ffffff_520px)]"
     >
       <style>{CLOUD_CSS}</style>
 
       {/*
-        a still of the same shot (mountains, sky and mist, without Gus) so the page shows the
-        mountain from its first paint, not a flat blue box, while the models download; the live
-        scene, with Gus, fades in over it (and without WebGL it is all that shows). It was rendered
-        from this scene on a 2560 x 1440 screen (banner 2560 x 1296). The 3D keeps a fixed pixel
-        scale, anchored at the top and at 63% across (FRAME.shift), so the still is shown at its
-        own size (object-fit: none) at 63% / 0: on any 16:9 screen the live scene lands exactly
-        on it. Re-render it if FRAME, GUS_STAND, the sky or the mountain change.
+        the scene. At 1024 px and wider it fills the banner. Narrower, the copy no longer fits on
+        the cloud bank beside the mountain, so the scene keeps the desktop banner's height at the
+        top (same proportions, so Gus still lands on the snow plain and the scene still ends in the
+        white bank) and the copy flows on under it.
       */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        aria-hidden
-        alt=""
-        src="/homepage-v2/images/seo-banner-poster.webp"
-        width={2560}
-        height={1296}
-        fetchPriority="high"
-        decoding="async"
-        className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-none object-[63%_0%]"
-      />
+      <div className="absolute inset-0 max-lg:bottom-auto max-lg:h-[max(680px,90svh)]">
+        {/*
+          a still of the same shot (mountains, sky and mist, without Gus) so the page shows the
+          mountain from its first paint, not a flat blue box, while the models download; the live
+          scene, with Gus, fades in over it (and without WebGL it is all that shows). It was rendered
+          from this scene on a 2560 x 1440 screen (banner 2560 x 1296). The 3D keeps a fixed pixel
+          scale, anchored at the top and at 63% across (FRAME.shift), so the still is shown at its
+          own size (object-fit: none) at 63% / 0: on any 16:9 screen the live scene lands exactly
+          on it. Re-render it if FRAME, GUS_STAND, the sky or the mountain change.
+        */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          aria-hidden
+          alt=""
+          src="/homepage-v2/images/seo-banner-poster.webp"
+          width={2560}
+          height={1296}
+          fetchPriority="high"
+          decoding="async"
+          className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-none object-[63%_0%]"
+          style={narrow ? { objectPosition: `${Math.round(narrow.w / 2 + NARROW_PAIR - POSTER_PEAK)}px 0px` } : undefined}
+        />
 
-      {/* the homepage hero scene, live */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 transition-opacity duration-1000 ease-out"
-        style={{ opacity: ready ? 1 : 0 }}
-      >
-        {webgl && (
-          <Experience
-            fixedProgress={0}
-            continuous={!reduced}
-            reducedMotion={reduced}
-            parallax={!reduced}
-            brandWord={false}
-            active={active || !ready}
-            withCharacter
-            stand={GUS_STAND}
-            skyClouds={SKY_CLOUDS}
-            frame={FRAME}
-            onReady={() => setReady(true)}
-          />
-        )}
-      </div>
-      {/* a light shade behind the floating header */}
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-40 bg-[linear-gradient(180deg,rgba(4,26,53,0.32),rgba(4,26,53,0))]" />
+        {/* the homepage hero scene, live */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 -z-10 transition-opacity duration-1000 ease-out"
+          style={{ opacity: ready ? 1 : 0 }}
+        >
+          {webgl && narrow !== undefined && (
+            <Experience
+              fixedProgress={0}
+              continuous={!reduced}
+              reducedMotion={reduced}
+              parallax={!reduced}
+              brandWord={false}
+              active={active || !ready}
+              withCharacter
+              stand={stand}
+              skyClouds={SKY_CLOUDS}
+              frame={frame}
+              onReady={() => setReady(true)}
+            />
+          )}
+        </div>
+        {/* a light shade behind the floating header */}
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-40 bg-[linear-gradient(180deg,rgba(4,26,53,0.32),rgba(4,26,53,0))]" />
 
-      {/* the cloud bank: billowing top edge, then solid white the copy sits on */}
-      <div
-        aria-hidden
-        // opened up around Gus: only a light mist curls around his legs, the rest of him stays clear
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-[52%] [mask-image:radial-gradient(ellipse_9%_16%_at_50%_4%,rgba(0,0,0,0.25)_0%,rgba(0,0,0,0.5)_60%,#000_100%)]"
-      >
-        {PUFFS.map((p) => (
-          <CloudPuff key={p.id} p={{ ...p, top: p.top + 6, opacity: p.opacity * 0.85 }} />
-        ))}
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0)_0%,rgba(250,251,253,0.35)_10%,rgba(255,255,255,0.78)_24%,rgba(255,255,255,0.95)_38%,#ffffff_52%)]" />
-      </div>
+        {/* the cloud bank: billowing top edge, then solid white the copy sits on */}
+        <div
+          aria-hidden
+          // opened up around Gus: only a light mist curls around his legs, the rest of him stays clear
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-[52%] [mask-image:radial-gradient(ellipse_9%_16%_at_50%_4%,rgba(0,0,0,0.25)_0%,rgba(0,0,0,0.5)_60%,#000_100%)]"
+          style={bankMask ? { maskImage: bankMask, WebkitMaskImage: bankMask } : undefined}
+        >
+          {PUFFS.map((p) => (
+            <CloudPuff key={p.id} p={{ ...p, top: p.top + 6, opacity: p.opacity * 0.85 }} />
+          ))}
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(255,255,255,0)_0%,rgba(250,251,253,0.35)_10%,rgba(255,255,255,0.78)_24%,rgba(255,255,255,0.95)_38%,#ffffff_52%)]" />
+        </div>
 
-      {/* light wisps drifting across Gus, in front of him */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 z-[3]">
-        {PASSING.map((p) => (
-          <CloudPuff key={p.id} p={p} pass />
-        ))}
+        {/* light wisps drifting across Gus, in front of him */}
+        <div aria-hidden className="pointer-events-none absolute inset-0 z-[3]">
+          {PASSING.map((p) => (
+            <CloudPuff key={p.id} p={p} pass />
+          ))}
+        </div>
       </div>
 
       <div className="relative z-10 h-full">{children}</div>
