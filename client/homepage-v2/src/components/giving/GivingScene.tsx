@@ -23,7 +23,7 @@ import { PostFX } from '@/components/3d/PostFX';
 import { Character, type CharacterHandle } from '@/components/3d/Character';
 import { Ground, Mountain, type Terrain } from '@/components/3d/Mountain';
 
-export type SceneMode = 'hero' | 'finale';
+export type SceneMode = 'hero' | 'finale' | 'contact';
 
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 const smooth = (a: number, b: number, x: number) => {
@@ -50,7 +50,7 @@ const AFTERNOON: ThemePalette = {
   glow: { warm: '#ffc9a0', cool: '#b6bfe0', strength: 0.5 },
   mist: { color: '#f1e3e6', opacity: 0.5 },
 };
-const PALETTE: Record<SceneMode, ThemePalette> = { hero: AFTERNOON, finale: THEMES.night };
+const PALETTE: Record<SceneMode, ThemePalette> = { hero: AFTERNOON, finale: THEMES.night, contact: THEMES.night };
 /** which palette `live` holds right now (shared by both canvases) */
 let applied: SceneMode | null = null;
 
@@ -82,6 +82,17 @@ const SHOTS: Record<SceneMode, { wide: [Shot, Shot]; tall: [Shot, Shot] }> = {
     tall: [
       { cam: [0.2, 2.4, 13], look: [0, 4.6, 0], fov: 56 },
       { cam: [0.2, 2.2, 11.5], look: [0, 4.3, 0], fov: 56 },
+    ],
+  },
+  /** the contact page: one screen, no scroll move; Gus in the middle, between the copy and the form */
+  contact: {
+    wide: [
+      { cam: [0.3, 1.35, 9.4], look: [0, 2.9, 0], fov: 40 },
+      { cam: [0.3, 1.35, 9.4], look: [0, 2.9, 0], fov: 40 },
+    ],
+    tall: [
+      { cam: [0.2, 2.0, 11], look: [0, 3.7, 0], fov: 50 },
+      { cam: [0.2, 2.0, 11], look: [0, 3.7, 0], fov: 50 },
     ],
   },
 };
@@ -301,7 +312,7 @@ const WALK = { speed: 1.1, delay: 0, from: 0.4 };
 /** the scene holds its first frame (the loading still) this long into the canvas's 1 s fade over that still */
 const FADE_IN = 0.35;
 
-function World({ mode, progress, lite, still, onReady }: Omit<SceneProps, 'active'>) {
+function World({ mode, progress, lite, still, onReady, attention, cue }: Omit<SceneProps, 'active'>) {
   const [terrain, setTerrain] = useState<Terrain | null>(null);
   const character = useRef<CharacterHandle>(null);
   const sun = useRef<THREE.DirectionalLight>(null);
@@ -310,14 +321,14 @@ function World({ mode, progress, lite, still, onReady }: Omit<SceneProps, 'activ
   const hemi = useRef<THREE.HemisphereLight>(null);
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
   const size = useThree((s) => s.size);
-  const share = useRef(mode === 'hero' ? 0.35 : 0.85);
+  const share = useRef(mode === 'hero' ? 0.35 : mode === 'contact' ? 0.55 : 0.85);
   /**
    * `shown` is when the canvas had faded in over the loading still. Until then the hero holds its
    * first frame (camera pulled back, Gus not yet in sight), which is what the still shows, so the
    * hand-over can't be seen; then Gus walks in and the camera eases in.
    */
-  const walkIn = mode === 'hero' && !still;
-  const st = useRef({ frames: 0, shown: -1, walked: walkIn ? ROUTE_LENGTH * WALK.from : ROUTE_LENGTH, arrivedAt: walkIn ? -1 : 0, arms: 0, yaw: HEADING });
+  const walkIn = mode !== 'finale' && !still;
+  const st = useRef({ frames: 0, shown: -1, walked: walkIn ? ROUTE_LENGTH * WALK.from : ROUTE_LENGTH, arrivedAt: walkIn ? -1 : 0, arms: 0, yaw: HEADING, waveFrom: -1, cue: 0, look: 0 });
   const readySent = useRef(false);
   const mouse = useRef({ x: 0, y: 0, sx: 0, sy: 0 });
 
@@ -413,6 +424,18 @@ function World({ mode, progress, lite, still, onReady }: Omit<SceneProps, 'activ
         s.arms += ((since > 0.4 ? 1 : 0) - s.arms) * Math.min(1, dt * 2);
         gWeight = s.arms;
         gTime = dur > 0 ? (dur * (1 - Math.cos((Math.PI * Math.max(0, since)) / dur))) / 2 : 0;
+      } else if (mode === 'contact' && dur > 0 && !still) {
+        // he waves hello on arriving and every so often after; and again whenever the page cues it
+        // (the message was sent)
+        if (s.waveFrom < 0 && since >= 0) s.waveFrom = time + 0.2;
+        const c = cue?.current ?? 0;
+        if (c !== s.cue) {
+          s.cue = c;
+          if (since >= 0) s.waveFrom = time;
+        }
+        const w = s.waveFrom >= 0 && time >= s.waveFrom ? (time - s.waveFrom) % WAVE.every : -1;
+        gTime = Math.min(Math.max(w, 0), dur);
+        gWeight = w >= 0 ? smooth(0, 0.35, w) * (1 - smooth(dur - 0.5, dur, w)) : 0;
       } else if (dur > 0 && !still) {
         // the wave plays through, then he rests, and waves again
         const w = Math.max(0, t - WAVE.first) % WAVE.every;
@@ -420,7 +443,12 @@ function World({ mode, progress, lite, still, onReady }: Omit<SceneProps, 'activ
         gWeight = t > WAVE.first ? smooth(0, 0.35, w) * (1 - smooth(dur - 0.5, dur, w)) : 0;
       }
       rig.setPose(s.walked / CHARACTER.stride, walkW, still ? 0 : time, gTime, gWeight);
-      if (walkIn && since > 2.5) rig.lookYaw(lookYaw(since - 2.5) * s.arms);
+      if (mode === 'hero' && walkIn && since > 2.5) rig.lookYaw(lookYaw(since - 2.5) * s.arms);
+      if (mode === 'contact' && !still) {
+        // he turns his head toward the form while the visitor is filling it in (+ = his left, the screen's right)
+        s.look += ((since >= 0 ? (attention?.current ?? 0) * 0.6 : 0) - s.look) * Math.min(1, dt * 3);
+        rig.lookYaw(s.look);
+      }
       // always fully solid: he comes into view with the canvas's own fade over the loading still
       // (fading the body itself draws his fur see-through over itself, which looks broken)
       rig.setOpacity(1);
@@ -441,7 +469,7 @@ function World({ mode, progress, lite, still, onReady }: Omit<SceneProps, 'activ
       const dist = v.cam.distanceTo(v.look);
       v.cam.add(toWorld([m.sx * CAMERA.parallax[0] * dist, m.sy * CAMERA.parallax[1] * dist, 0], v.a));
       // the hero eases in as Gus arrives
-      if (mode === 'hero') v.cam.add(toWorld([0.6, 0.5, 3.5], v.a).multiplyScalar(1 - smooth(0, 6, t)));
+      if (walkIn) v.cam.add(toWorld([0.6, 0.5, 3.5], v.a).multiplyScalar(1 - smooth(0, 6, t)));
     }
     const floor = terrain.heightAt(v.cam.x, v.cam.z) + CAMERA.minClearance;
     if (v.cam.y < floor) v.cam.y = floor;
@@ -453,7 +481,7 @@ function World({ mode, progress, lite, still, onReady }: Omit<SceneProps, 'activ
     }
 
     // lanterns: more rise as the hero scrolls on
-    share.current = mode === 'hero' ? 0.3 + 0.35 * p : 0.85 + 0.15 * p;
+    share.current = mode === 'hero' ? 0.3 + 0.35 * p : mode === 'contact' ? 0.55 : 0.85 + 0.15 * p;
 
     // key light and its shadow follow Gus
     if (sun.current) {
@@ -493,7 +521,7 @@ function World({ mode, progress, lite, still, onReady }: Omit<SceneProps, 'activ
           <Character
             ref={character}
             castShadow={!lite}
-            clips={mode === 'finale' ? { idle: CHARACTER.clips.idle, walk: CHARACTER.clips.walk, gesture: CHARACTER.clips.wave } : undefined}
+            clips={mode !== 'hero' ? { idle: CHARACTER.clips.idle, walk: CHARACTER.clips.walk, gesture: CHARACTER.clips.wave } : undefined}
           />
         </group>
       </Suspense>
@@ -514,6 +542,10 @@ export interface SceneProps {
   /** reduced motion: Gus starts on his mark, the camera holds still */
   still: boolean;
   onReady: () => void;
+  /** contact: 0..1, how much Gus looks toward the form (1 while it is being filled in) */
+  attention?: MutableRefObject<number>;
+  /** contact: bump the number to make Gus wave (the message was sent) */
+  cue?: MutableRefObject<number>;
 }
 
 export default function GivingScene(props: SceneProps) {
@@ -529,7 +561,7 @@ export default function GivingScene(props: SceneProps) {
     >
       <color attach="background" args={['#041A35']} />
       <Suspense fallback={null}>
-        <World mode={props.mode} progress={props.progress} lite={props.lite} still={props.still} onReady={props.onReady} />
+        <World mode={props.mode} progress={props.progress} lite={props.lite} still={props.still} onReady={props.onReady} attention={props.attention} cue={props.cue} />
       </Suspense>
     </Canvas>
   );
