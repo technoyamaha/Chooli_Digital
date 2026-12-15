@@ -19,8 +19,8 @@ export function ServiceFaq({ items, heading, aside }: { items: FaqItem[]; headin
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <div className="grid grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] items-start gap-16">
-      <div className="sticky top-32">
+    <div className="grid grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] items-start gap-16 max-lg:grid-cols-1 max-lg:gap-8">
+      <div className="sticky top-32 max-lg:static">
         {heading}
         {aside}
       </div>
@@ -44,7 +44,7 @@ export function ServiceFaq({ items, heading, aside }: { items: FaqItem[]; headin
                   aria-expanded={isOpen}
                   aria-controls={`svc-faq-a-${i}`}
                   onClick={() => setOpen(isOpen ? null : i)}
-                  className="group flex w-full cursor-pointer items-center gap-5 px-6 py-5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-orange"
+                  className="group flex w-full cursor-pointer items-center gap-5 px-6 py-5 text-left max-md:gap-3.5 max-md:px-4 max-md:py-4 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-orange"
                 >
                   <span
                     aria-hidden
@@ -54,7 +54,7 @@ export function ServiceFaq({ items, heading, aside }: { items: FaqItem[]; headin
                   >
                     {f.icon ?? <span className="font-display text-[1rem] font-extrabold">{String(i + 1).padStart(2, '0')}</span>}
                   </span>
-                  <span className={`font-display text-[1.18rem] font-extrabold leading-snug transition-colors ${isOpen ? 'text-brand-navy' : 'text-brand-navy/85 group-hover:text-brand-navy'}`}>
+                  <span className={`font-display text-[1.18rem] font-extrabold leading-snug transition-colors max-md:text-[1.02rem] ${isOpen ? 'text-brand-navy' : 'text-brand-navy/85 group-hover:text-brand-navy'}`}>
                     {f.q}
                   </span>
                   {/* "+" that turns into "−" */}
@@ -76,7 +76,7 @@ export function ServiceFaq({ items, heading, aside }: { items: FaqItem[]; headin
                 className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}
               >
                 <div className="overflow-hidden">
-                  <p className="mb-6 ml-[92px] mr-16 border-l-[3px] border-brand-orange pl-5 font-sans text-[1.08rem] leading-[1.75] text-brand-ink/75">{f.a}</p>
+                  <p className="mb-6 ml-[92px] mr-16 border-l-[3px] max-md:mx-4 max-md:text-[1rem] border-brand-orange pl-5 font-sans text-[1.08rem] leading-[1.75] text-brand-ink/75">{f.a}</p>
                 </div>
               </div>
             </li>

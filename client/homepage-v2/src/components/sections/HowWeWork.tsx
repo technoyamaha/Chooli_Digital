@@ -143,7 +143,7 @@ export function HowWeWork() {
 
       <ol ref={list} className="relative mx-auto mt-16 flex max-w-[56rem] flex-col gap-5 px-6">
         {/* centre rail: faint track + orange fill that grows with scroll */}
-        <div ref={rail} aria-hidden className="pointer-events-none absolute left-1/2 z-20 w-[2px] -translate-x-1/2 bg-brand-orange/20">
+        <div ref={rail} aria-hidden className="pointer-events-none absolute left-1/2 z-20 max-md:left-[62px] w-[2px] -translate-x-1/2 bg-brand-orange/20">
           <div ref={fill} className="absolute inset-0 origin-top bg-brand-orange" style={{ transform: 'scaleY(0)' }} />
           {/* glowing dot riding the front of the line */}
           <div
@@ -158,7 +158,7 @@ export function HowWeWork() {
           const flip = i % 2 === 1; // even-numbered steps: copy on the left, icon on the right
           const number = String(i + 1).padStart(2, '0');
           const badge = (
-            <div className={`flex items-center gap-5 ${flip ? 'flex-row-reverse justify-start' : ''}`}>
+            <div className={`flex items-center gap-5 ${flip ? 'flex-row-reverse justify-start max-md:flex-row' : ''}`}>
               <span
                 className={`relative flex h-[5.3rem] w-[5.3rem] items-center justify-center overflow-hidden rounded-[22px] bg-brand-sky/12 transition-[box-shadow,transform] duration-700 ${
                   on ? 'scale-100 shadow-[0_18px_34px_-14px_rgba(23,55,106,0.6)]' : 'scale-95'
@@ -187,7 +187,7 @@ export function HowWeWork() {
             </div>
           );
           const copy = (
-            <div className={flip ? 'text-right' : ''}>
+            <div className={flip ? 'text-right max-md:text-left' : ''}>
               <h3
                 className={`font-display text-[1.6rem] font-extrabold tracking-[-0.015em] transition-colors duration-500 ${
                   on ? 'text-brand-navy' : 'text-brand-navy/45'
@@ -196,7 +196,7 @@ export function HowWeWork() {
                 {step.title}
               </h3>
               <p
-                className={`mt-3 max-w-[20rem] text-[1.02rem] leading-[1.75] transition-colors duration-500 ${flip ? 'ml-auto' : ''} ${
+                className={`mt-3 max-w-[20rem] text-[1.02rem] leading-[1.75] transition-colors duration-500 ${flip ? 'ml-auto max-md:ml-0' : ''} ${
                   on ? 'text-brand-ink/75' : 'text-brand-ink/45'
                 }`}
               >
@@ -207,12 +207,12 @@ export function HowWeWork() {
           return (
             <li
               key={step.title}
-              className={`relative grid grid-cols-[1fr_5.5rem_1fr] items-center rounded-[30px] px-12 py-10 transition-[background-color,box-shadow] duration-700 ${
+              className={`relative grid grid-cols-[1fr_5.5rem_1fr] items-center rounded-[30px] px-12 py-10 max-md:grid-cols-[2.75rem_minmax(0,1fr)] max-md:items-start max-md:gap-x-4 max-md:gap-y-4 max-md:px-4 max-md:py-7 transition-[background-color,box-shadow] duration-700 ${
                 on ? 'bg-paper shadow-[0_1px_0_rgba(23,55,106,0.04)]' : 'bg-transparent'
               }`}
             >
-              <div className={flip ? 'flex justify-end' : ''}>{flip ? copy : badge}</div>
-              <div className="flex justify-center">
+              <div className={`${flip ? 'flex justify-end max-md:row-start-2 max-md:justify-start' : 'max-md:row-start-1'} max-md:col-start-2`}>{flip ? copy : badge}</div>
+              <div className="flex justify-center max-md:col-start-1 max-md:row-span-2 max-md:row-start-1">
                 <span
                   ref={(n) => {
                     nodes.current[i] = n;
@@ -230,7 +230,7 @@ export function HowWeWork() {
                   />
                 </span>
               </div>
-              <div className={flip ? 'flex justify-end' : ''}>{flip ? badge : copy}</div>
+              <div className={`${flip ? 'flex justify-end max-md:row-start-1 max-md:justify-start' : 'max-md:row-start-2'} max-md:col-start-2`}>{flip ? badge : copy}</div>
             </li>
           );
         })}

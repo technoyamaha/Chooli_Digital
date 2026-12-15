@@ -247,6 +247,11 @@
 @media (prefers-reduced-motion: reduce) {
   .gus { animation: none; }
 }
+/* small phones: Gus shrinks so he, the line and the button fit across the screen */
+@media (max-width: 479px) {
+  .gus { width: 84px; margin-bottom: -3rem; }
+  .closer > div { min-width: 0; flex: 1; }
+}
 
 /* desktop: the scene fills the right of the section (anchored right, so the welder is never
    cut); its left edge melts into the paper behind the end of the copy */

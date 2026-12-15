@@ -38,7 +38,7 @@ const IMG = '/homepage-v2/images';
 const CONTACT = `${LINKS.site}/contact`;
 const LOCAL_SEO = `${LINKS.site}/seo/local-seo`;
 const LINK_BUILDING = `${LINKS.site}/seo/link-building`;
-const WRAP = 'mx-auto w-full max-w-[1280px] px-10';
+const WRAP = 'mx-auto w-full max-w-[1280px] px-10 max-lg:px-8 max-md:px-5';
 
 /* ------------------------------------------------------------------ icons */
 
@@ -165,9 +165,9 @@ function Icon({ name, className = 'h-5 w-5', stroke = 2 }: { name: IconName; cla
 function Heading({ top, accent, light = false, className = '' }: { top: ReactNode; accent: ReactNode; light?: boolean; className?: string }) {
   return (
     <h2
-      className={`font-display text-[clamp(2.5rem,3.3vw,3.5rem)] font-extrabold leading-[1.1] tracking-[-0.03em] ${light ? 'text-white' : 'text-brand-navy'} ${className}`}
+      className={`font-display text-[clamp(2.5rem,3.3vw,3.5rem)] max-md:text-[2.05rem] font-extrabold leading-[1.1] tracking-[-0.03em] ${light ? 'text-white' : 'text-brand-navy'} ${className}`}
     >
-      {top}
+      {top}{' '}
       <br />
       <span className="text-brand-orange">{accent}</span>
     </h2>
@@ -213,9 +213,9 @@ function ExploreLink({ href, children, light = false }: { href: string; children
 function Banner() {
   return (
     <SummitBanner>
-      <div className={`${WRAP} flex h-full flex-col justify-end pb-16`}>
+      <div className={`${WRAP} flex h-full flex-col justify-end pb-16 max-lg:pt-[calc(max(680px,90svh)*0.68)] max-md:pb-12`}>
         <nav aria-label="Breadcrumb" className="self-start rounded-full bg-white/80 px-5 py-2.5 shadow-[0_10px_24px_-16px_rgba(16,54,109,0.6)] ring-1 ring-inset ring-[#dbe7f2] backdrop-blur-md">
-          <ol className="flex items-center gap-2 font-sans text-[0.8rem] font-extrabold uppercase tracking-[0.16em] text-brand-navy/70">
+          <ol className="flex items-center gap-2 font-sans text-[0.8rem] font-extrabold uppercase tracking-[0.16em] text-brand-navy/70 max-md:flex-wrap max-md:gap-x-1.5 max-md:gap-y-1 max-md:text-[0.66rem] max-md:tracking-[0.1em] max-md:[&>li]:whitespace-nowrap">
             <li>
               <a href="/homepage-v2/" className="transition-colors hover:text-brand-orange">
                 Home
@@ -230,9 +230,9 @@ function Banner() {
           </ol>
         </nav>
 
-        <div className="mt-6 grid grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] items-end gap-16">
-          <h1 className="font-display text-[clamp(2.8rem,3.7vw,4rem)] font-extrabold leading-[1.04] tracking-[-0.035em] text-brand-navy">
-            SEO Services in
+        <div className="mt-6 grid grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] max-lg:grid-cols-1 items-end gap-16 max-lg:gap-10">
+          <h1 className="font-display text-[clamp(2.8rem,3.7vw,4rem)] max-md:text-[2.35rem] font-extrabold leading-[1.04] tracking-[-0.035em] text-brand-navy">
+            SEO Services in{' '}
             <br />
             <span className="text-brand-orange">Louisville &amp; Southern Indiana</span>
           </h1>
@@ -280,7 +280,7 @@ function Intro() {
   return (
     <section className="relative isolate overflow-hidden bg-white pb-28 pt-20 text-brand-ink">
       <span aria-hidden className="absolute -left-40 top-24 -z-10 h-[480px] w-[480px] rounded-full bg-[radial-gradient(circle,rgba(96,160,204,0.14),rgba(96,160,204,0)_65%)]" />
-      <div className={`${WRAP} grid grid-cols-[minmax(0,1fr)_minmax(0,1.02fr)] items-center gap-16`}>
+      <div className={`${WRAP} grid grid-cols-[minmax(0,1fr)_minmax(0,1.02fr)] max-lg:grid-cols-1 items-center gap-16 max-lg:gap-10`}>
         {/* the plan, written down */}
         <div>
           <RevealOnView>
@@ -329,7 +329,7 @@ function Intro() {
           as="figure"
           from="right"
           delay={200}
-          className={`${fx.ledger} group relative overflow-hidden rounded-[30px] p-10 shadow-[0_44px_80px_-50px_rgba(16,54,109,0.75)] ring-1 ring-inset ring-[#dfe8f2]`}
+          className={`${fx.ledger} group relative overflow-hidden rounded-[30px] p-10 max-md:p-6 shadow-[0_44px_80px_-50px_rgba(16,54,109,0.75)] ring-1 ring-inset ring-[#dfe8f2]`}
         >
           <div className="flex items-end gap-6">
             <div>
@@ -415,7 +415,7 @@ function Understanding() {
         </RevealOnView>
 
         {/* the two goals */}
-        <ul className="mx-auto mt-14 grid max-w-[1060px] grid-cols-2 gap-8">
+        <ul className="mx-auto mt-14 grid max-w-[1060px] grid-cols-2 max-md:grid-cols-1 gap-8">
           {examples.map((ex, i) => (
             <RevealOnView
               as="li"
@@ -449,25 +449,25 @@ function Understanding() {
         </svg>
 
         {/* Gus, pointing at the search bar (the row rises under the paths, so they end on the bar) */}
-        <div className="-mt-[86px] flex items-start">
-          <RevealOnView from="left" delay={300} className="-ml-6 shrink-0">
+        <div className="-mt-[86px] flex items-start max-md:mt-0 max-md:flex-col max-md:items-center">
+          <RevealOnView from="left" delay={300} className="-ml-6 shrink-0 max-md:ml-0">
             <img
               src={`${IMG}/gus-point.webp`}
               alt="Gus, the Chooli mascot, pointing at the search bar"
               width={755}
               height={666}
               loading="lazy"
-              className="relative z-10 -mb-px block w-[360px] drop-shadow-[0_30px_40px_rgba(16,54,109,0.25)]"
+              className="relative z-10 -mb-px block w-[360px] max-md:w-[230px] drop-shadow-[0_30px_40px_rgba(16,54,109,0.25)]"
             />
           </RevealOnView>
 
           {/* his finger sits ~126px down the 360px render: the bar is centred on it */}
-          <RevealOnView delay={650} className="relative z-20 -ml-4 mt-[86px] flex-1">
-            <div className="flex h-[84px] items-center gap-5 rounded-full bg-white pl-3 pr-9 shadow-[0_40px_80px_-36px_rgba(16,54,109,0.75)] ring-1 ring-inset ring-[#dbe6f1]">
+          <RevealOnView delay={650} className="relative z-20 -ml-4 mt-[86px] flex-1 max-md:-mt-2 max-md:ml-0 max-md:w-full">
+            <div className="flex h-[84px] items-center gap-5 rounded-full bg-white pl-3 pr-9 max-md:h-auto max-md:gap-3.5 max-md:rounded-[26px] max-md:py-3 max-md:pr-5 shadow-[0_40px_80px_-36px_rgba(16,54,109,0.75)] ring-1 ring-inset ring-[#dbe6f1]">
               <span className="grid h-[62px] w-[62px] shrink-0 place-items-center rounded-full bg-[linear-gradient(150deg,#ff9a45,#f5862a_50%,#e0661a)] text-brand-navy shadow-[0_12px_24px_-12px_rgba(245,134,42,0.9)]">
                 <Icon name="search" className="h-7 w-7" stroke={2.6} />
               </span>
-              <p className="font-display text-[1.32rem] font-extrabold leading-tight text-brand-navy">
+              <p className="font-display text-[1.32rem] font-extrabold leading-tight text-brand-navy max-md:text-[1.05rem]">
                 We need to know that before we pick a{' '}
                 <span className="whitespace-nowrap rounded-[10px] border-2 border-dashed border-brand-orange bg-brand-orange/[0.08] px-2.5 py-0.5 text-brand-orange">single keyword</span>
                 <span aria-hidden className={`${fx.caret} text-brand-orange`} />
@@ -515,7 +515,7 @@ function Bonfire() {
 
       <div className={WRAP}>
         {/* the heading and the story */}
-        <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-end gap-16">
+        <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] max-lg:grid-cols-1 items-end gap-16 max-lg:gap-10">
           <RevealOnView>
             <span className={`inline-grid rounded-2xl ${fx.flicker}`}>
               <Tile icon="flame" tone={TILE_ORANGE} />
@@ -534,7 +534,7 @@ function Bonfire() {
         {/* the argument as one chart */}
         <RevealOnView
           delay={200}
-          className="group relative mt-12 overflow-hidden rounded-[30px] bg-white/[0.05] px-12 pb-9 pt-8 shadow-[0_50px_90px_-50px_rgba(0,0,0,0.6)] ring-1 ring-inset ring-white/12 backdrop-blur-sm"
+          className="group relative mt-12 overflow-hidden rounded-[30px] bg-white/[0.05] px-12 max-md:px-6 pb-9 pt-8 shadow-[0_50px_90px_-50px_rgba(0,0,0,0.6)] ring-1 ring-inset ring-white/12 backdrop-blur-sm"
         >
           {/* legend, in the heading's own words */}
           <div className="flex items-center justify-end gap-8 font-sans text-[0.95rem] font-semibold">
@@ -627,7 +627,7 @@ function Bonfire() {
           </div>
 
           {/* the three steps, each under its own stretch of the curve */}
-          <ol className="mt-7 grid grid-cols-3 gap-8">
+          <ol className="mt-7 grid grid-cols-3 max-md:grid-cols-1 gap-8">
             {steps.map((s, i) => (
               <li
                 key={s}
@@ -1169,7 +1169,7 @@ function Manufacturer() {
         </RevealOnView>
 
         <RevealOnView delay={100} className="group relative mt-14">
-          <ol className="relative grid grid-cols-[1fr_1fr_1fr_1.32fr] gap-6">
+          <ol className="relative grid grid-cols-[1fr_1fr_1fr_1.32fr] gap-6 max-lg:grid-cols-2 max-md:grid-cols-1">
             {steps.map((s, i) => {
               const last = i === steps.length - 1;
               return (
@@ -1189,7 +1189,7 @@ function Manufacturer() {
                   </span>
                   {/* the rail on to the next step: grey track, filled in as the case moves on */}
                   {!last && (
-                    <span aria-hidden className="absolute left-[68px] right-[-12px] top-[27px] h-[3px] overflow-hidden rounded-full bg-[#e3ebf4]">
+                    <span aria-hidden className="absolute left-[68px] right-[-12px] top-[27px] h-[3px] max-lg:hidden overflow-hidden rounded-full bg-[#e3ebf4]">
                       <span
                         className="absolute inset-0 origin-left rounded-full transition-transform duration-700 ease-out group-data-[reveal-state=armed]:scale-x-0"
                         style={{ transitionDelay: `${600 + i * 420}ms`, background: ['linear-gradient(90deg,#60a0cc,#7d9bb8)', 'linear-gradient(90deg,#7d9bb8,#c08e5f)', 'linear-gradient(90deg,#c08e5f,#f5862a)'][i] }}
@@ -1218,10 +1218,10 @@ function Manufacturer() {
         {/* the takeaway */}
         <RevealOnView
           delay={200}
-          className="group relative mt-10 grid grid-cols-[minmax(0,1fr)_300px] items-center gap-12 overflow-hidden rounded-[28px] bg-[#fff6ee] py-9 pl-14 pr-12 ring-1 ring-inset ring-[#fbe1c8]"
+          className="group relative mt-10 grid grid-cols-[minmax(0,1fr)_300px] items-center gap-12 max-lg:gap-8 overflow-hidden rounded-[28px] bg-[#fff6ee] py-9 pl-14 pr-12 max-md:grid-cols-1 max-md:pl-8 max-md:pr-6 ring-1 ring-inset ring-[#fbe1c8]"
         >
           <span aria-hidden className="absolute bottom-0 left-0 top-0 w-[6px] bg-[linear-gradient(180deg,#ff9a45,#e0661a)]" />
-          <p className="font-display text-[1.8rem] font-extrabold leading-[1.38] text-brand-navy">
+          <p className="font-display text-[1.8rem] font-extrabold leading-[1.38] text-brand-navy max-md:text-[1.35rem]">
             That&rsquo;s a better time to ask than after the estimator spends an afternoon{' '}
             <span className="bg-[linear-gradient(transparent_60%,rgba(245,134,42,0.38)_60%)] bg-no-repeat transition-[background-size] delay-700 duration-[1200ms] ease-out [background-size:100%_100%] group-data-[reveal-state=armed]:[background-size:0%_100%]">
               quoting the wrong part.
@@ -1383,11 +1383,11 @@ function GreaterLouisville() {
         <RevealOnView>
           <Heading top="SEO for Businesses Across" accent="Greater Louisville" />
         </RevealOnView>
-        <div className="mt-14 grid grid-cols-2 gap-6">
+        <div className="mt-14 grid grid-cols-2 max-md:grid-cols-1 gap-6">
           <RevealOnView
             as="article"
             delay={100}
-            className="rounded-[28px] bg-white/85 p-10 shadow-[0_30px_70px_-40px_rgba(16,54,109,0.6)] ring-1 ring-inset ring-white backdrop-blur-xl transition-transform duration-300 hover:-translate-y-1"
+            className="rounded-[28px] bg-white/85 p-10 max-md:p-6 shadow-[0_30px_70px_-40px_rgba(16,54,109,0.6)] ring-1 ring-inset ring-white backdrop-blur-xl transition-transform duration-300 hover:-translate-y-1"
           >
             <ServiceAreaMap />
             <p className={`${BODY} mt-7`}>
@@ -1414,7 +1414,7 @@ function GreaterLouisville() {
             as="article"
             delay={250}
             from="right"
-            className={`group relative overflow-hidden rounded-[28px] ${NAVY_PANEL} p-10 text-white shadow-[0_30px_60px_-36px_rgba(16,54,109,0.9)] transition-transform duration-300 hover:-translate-y-1`}
+            className={`group relative overflow-hidden rounded-[28px] ${NAVY_PANEL} p-10 max-md:p-6 text-white shadow-[0_30px_60px_-36px_rgba(16,54,109,0.9)] transition-transform duration-300 hover:-translate-y-1`}
           >
             <span aria-hidden className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(245,134,42,0.3),rgba(245,134,42,0)_65%)]" />
             <div className="relative flex h-full flex-col">
@@ -1426,7 +1426,7 @@ function GreaterLouisville() {
               <div aria-hidden className="relative mt-8 min-h-[230px] flex-1">
                 <ShippingArt />
               </div>
-              <ul className="mt-6 grid grid-cols-2 gap-3">
+              <ul className="mt-6 grid grid-cols-2 max-md:grid-cols-1 gap-3">
                 {['Whether it’s in stock', 'When it’ll arrive'].map((t, i) => (
                   <RevealOnView
                     as="li"
@@ -1615,7 +1615,7 @@ function FoundersName() {
         </RevealOnView>
 
         {/* the name, then the pages */}
-        <div className="mt-12 grid grid-cols-2 gap-6">
+        <div className="mt-12 grid grid-cols-2 max-md:grid-cols-1 gap-6">
           <RevealOnView className={`${CARD} group flex flex-col overflow-hidden`}>
             <div aria-hidden className={cardArt}>
               <ReputationArt />
@@ -1646,7 +1646,7 @@ function FoundersName() {
         {/* the first year, and the leads */}
         <RevealOnView
           delay={100}
-          className={`${NAVY_PANEL} group relative mt-6 grid grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)] gap-12 overflow-hidden rounded-[32px] px-12 py-12 text-white shadow-[0_50px_90px_-50px_rgba(16,54,109,0.9)]`}
+          className={`${NAVY_PANEL} group relative mt-6 grid grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)] max-lg:grid-cols-1 gap-12 max-lg:gap-8 overflow-hidden rounded-[32px] px-12 max-md:px-6 py-12 text-white shadow-[0_50px_90px_-50px_rgba(16,54,109,0.9)]`}
         >
           <span aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:40px_40px]" />
           <span aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(245,134,42,0.3),rgba(245,134,42,0)_65%)]" />
@@ -1742,7 +1742,7 @@ function AiSearch() {
   return (
     <section className="relative isolate overflow-hidden bg-paper py-28 text-brand-ink">
       <span aria-hidden className="absolute -right-48 top-10 -z-10 h-[560px] w-[560px] rounded-full bg-[radial-gradient(circle,rgba(245,134,42,0.1),rgba(245,134,42,0)_65%)]" />
-      <div className={`${WRAP} grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-center gap-16`}>
+      <div className={`${WRAP} grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] max-lg:grid-cols-1 items-center gap-16 max-lg:gap-10`}>
         <div>
           <RevealOnView>
             <Heading top="What About" accent="AI Search, AEO & GEO?" />
@@ -1774,7 +1774,7 @@ function AiSearch() {
             <span className="font-display text-[1.15rem] font-extrabold">Google or ChatGPT</span>
           </div>
 
-          <div aria-hidden className="grid gap-5 bg-[linear-gradient(180deg,#ffffff,#f7f9fc)] p-7">
+          <div aria-hidden className="grid gap-5 bg-[linear-gradient(180deg,#ffffff,#f7f9fc)] p-7 max-md:grid-cols-[minmax(0,1fr)] max-md:p-4">
             {/* the question */}
             <p className="ml-auto max-w-[86%] rounded-[20px] rounded-br-[6px] bg-brand-navy px-5 py-3.5 font-sans text-[1rem] leading-snug text-white shadow-[0_16px_30px_-18px_rgba(16,54,109,0.8)]">
               Which Louisville dentists offer Saturday appointments for kids?
@@ -1840,7 +1840,7 @@ function AiSearch() {
                   </span>
                   <Icon name="check" className="h-5 w-5 text-brand-orange" stroke={3} />
                 </div>
-                <div className="mt-4 flex items-center gap-2">
+                <div className="mt-4 flex items-center gap-2 max-md:flex-wrap">
                   {[0, 1, 2].map((k) => (
                     <span key={k} className="flex items-center gap-1.5 rounded-full bg-[#f1f5f9] py-1 pl-1 pr-3 ring-1 ring-inset ring-[#e3ebf4]">
                       <span className={`grid h-5 w-5 place-items-center rounded-full text-white ${['bg-brand-sky', 'bg-brand-navy', 'bg-[#8aa0b8]'][k]}`}>
@@ -2012,7 +2012,7 @@ function ReportMock() {
 /** a phrase of the promise, underlined and numbered to match the report beside it */
 function Pledge({ n, children }: { n: number; children: ReactNode }) {
   return (
-    <span className="whitespace-nowrap bg-[linear-gradient(transparent_64%,rgba(96,160,204,0.28)_64%)]">
+    <span className="whitespace-nowrap bg-[linear-gradient(transparent_64%,rgba(96,160,204,0.28)_64%)] max-md:whitespace-normal">
       {children}
       {/* the number is CSS-generated, so it stays out of the text the page reads as */}
       <span
@@ -2044,7 +2044,7 @@ function Reporting() {
     <section className="relative isolate overflow-hidden bg-white py-28 text-brand-ink">
       <span aria-hidden className="absolute -right-40 -top-20 -z-10 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(96,160,204,0.14),rgba(96,160,204,0)_65%)]" />
       <div className={WRAP}>
-        <div className="grid grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] items-start gap-16">
+        <div className="grid grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] max-lg:grid-cols-1 items-start gap-16 max-lg:gap-10">
           <RevealOnView>
             <Heading top="You’ll Know What We’re Doing." accent="And Why." />
           </RevealOnView>
@@ -2060,11 +2060,11 @@ function Reporting() {
         {/* the flow: what we measure with, through to what it brought in */}
         <RevealOnView
           delay={100}
-          className={`${NAVY_PANEL} relative mt-14 grid grid-cols-[250px_minmax(0,1fr)_250px] items-center gap-6 overflow-hidden rounded-[32px] px-12 py-12 shadow-[0_50px_90px_-50px_rgba(16,54,109,0.9)]`}
+          className={`${NAVY_PANEL} relative mt-14 grid grid-cols-[250px_minmax(0,1fr)_250px] items-center gap-6 overflow-hidden rounded-[32px] px-12 max-md:px-6 py-12 max-lg:grid-cols-[200px_minmax(0,1fr)_200px] max-lg:px-6 max-md:grid-cols-1 max-md:py-8 shadow-[0_50px_90px_-50px_rgba(16,54,109,0.9)]`}
         >
           <span aria-hidden className="pointer-events-none absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.04)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.04)_1px,transparent_1px)] bg-[size:40px_40px]" />
           <span aria-hidden className="pointer-events-none absolute -bottom-24 left-1/2 h-72 w-[42rem] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse,rgba(245,134,42,0.22),rgba(245,134,42,0)_70%)]" />
-          <ul className="relative flex h-[300px] flex-col justify-between">
+          <ul className="relative flex h-[300px] flex-col justify-between max-md:h-auto max-md:gap-3">
             {tools.map((t) => (
               <li key={t.label} className="group flex h-[76px] items-center gap-4 rounded-[20px] bg-white/[0.07] px-4 ring-1 ring-inset ring-white/12 backdrop-blur-sm transition-colors duration-300 hover:bg-white/[0.12]">
                 <span className="transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
@@ -2074,7 +2074,7 @@ function Reporting() {
               </li>
             ))}
           </ul>
-          <div className="relative">
+          <div className="relative max-md:hidden">
             <span aria-hidden className="absolute left-0 top-0 font-display text-[0.78rem] font-extrabold uppercase tracking-[0.16em] text-brand-sky">
               how people find you
             </span>
@@ -2083,7 +2083,7 @@ function Reporting() {
             </span>
             <FlowLines />
           </div>
-          <ul className="relative flex h-[300px] flex-col justify-between">
+          <ul className="relative flex h-[300px] flex-col justify-between max-md:h-auto max-md:gap-3">
             {outcomes.map((o) => (
               <li
                 key={o.label}
@@ -2099,7 +2099,7 @@ function Reporting() {
         </RevealOnView>
 
         {/* the report, and the promise it keeps */}
-        <div className="mt-20 grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-center gap-16">
+        <div className="mt-20 grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] max-lg:grid-cols-1 items-center gap-16 max-lg:gap-10">
           <RevealOnView from="left" className="group">
             <ReportMock />
           </RevealOnView>
@@ -2107,10 +2107,10 @@ function Reporting() {
             <span className={`inline-block ${fx.float}`}>
               <Tile icon="doc" tone={TILE_ORANGE} size="lg" />
             </span>
-            <p className="mt-8 font-display text-[1.95rem] font-extrabold leading-[1.45] text-brand-navy">
+            <p className="mt-8 font-display text-[1.95rem] font-extrabold leading-[1.45] text-brand-navy max-md:text-[1.4rem]">
               Your report should tell you <Pledge n={1}>what changed</Pledge>, <Pledge n={2}>what we learned</Pledge>, and{' '}
               <Pledge n={3}>what we&rsquo;re doing about it</Pledge>.{' '}
-              <span className="mt-6 block border-l-[5px] border-brand-orange pl-6 text-[1.6rem] leading-[1.4] text-brand-orange">You shouldn&rsquo;t need a meeting to translate it.</span>
+              <span className="mt-6 block border-l-[5px] border-brand-orange pl-6 text-[1.6rem] leading-[1.4] text-brand-orange max-md:text-[1.2rem]">You shouldn&rsquo;t need a meeting to translate it.</span>
             </p>
           </RevealOnView>
         </div>
@@ -2122,18 +2122,18 @@ function Reporting() {
 /** closing call to action on the v2 summit artwork (Gus climbing to the Chooli flag) */
 function RightCompany() {
   return (
-    <section className="relative isolate aspect-[1946/808] w-full overflow-hidden text-white">
+    <section className="relative isolate aspect-[1946/808] max-lg:aspect-auto w-full overflow-hidden text-white">
       <div aria-hidden className="absolute inset-0 -z-10 bg-cover bg-center" style={{ backgroundImage: `url('${IMG}/summit-cta-bg-new.webp')` }} />
       <div
         aria-hidden
-        className="absolute inset-0 -z-10 bg-[radial-gradient(48%_34%_at_50%_0%,rgba(23,55,106,0.55)_0%,rgba(23,55,106,0)_100%),linear-gradient(90deg,rgba(14,40,80,0.92)_0%,rgba(23,55,106,0.8)_28%,rgba(23,55,106,0.38)_46%,rgba(23,55,106,0)_62%)]"
+        className="absolute inset-0 -z-10 bg-[radial-gradient(48%_34%_at_50%_0%,rgba(23,55,106,0.55)_0%,rgba(23,55,106,0)_100%),linear-gradient(90deg,rgba(14,40,80,0.92)_0%,rgba(23,55,106,0.8)_28%,rgba(23,55,106,0.38)_46%,rgba(23,55,106,0)_62%)] max-lg:bg-[linear-gradient(180deg,rgba(14,40,80,0.9)_0%,rgba(23,55,106,0.84)_100%)]"
       />
-      <div className="absolute left-[8%] top-1/2 w-[38%] -translate-y-1/2">
+      <div className="absolute left-[8%] top-1/2 w-[38%] -translate-y-1/2 max-lg:static max-lg:mx-auto max-lg:w-auto max-lg:max-w-[640px] max-lg:translate-y-0 max-lg:px-8 max-lg:py-20 max-md:px-5 max-md:py-16">
         <RevealOnView from="left">
-        <h2 className="font-display text-[3vw] font-extrabold leading-[1.12] tracking-[-0.025em] [text-shadow:0_0.2vw_1.2vw_rgba(6,22,48,0.35)]">
-          Is Chooli the Right
+        <h2 className="font-display text-[3vw] max-lg:text-[clamp(1.9rem,5.6vw,2.7rem)] max-md:whitespace-normal font-extrabold leading-[1.12] tracking-[-0.025em] [text-shadow:0_0.2vw_1.2vw_rgba(6,22,48,0.35)]">
+          Is Chooli the Right{' '}
           <br />
-          SEO Company <span className="text-brand-orange">for</span>
+          SEO Company <span className="text-brand-orange">for</span>{' '}
           <br />
           <span className="text-brand-orange">Your Business?</span>
         </h2>
@@ -2178,7 +2178,7 @@ function Faq() {
     },
   ];
   return (
-    <section className="relative isolate bg-paper py-28 text-brand-ink">
+    <section className="relative isolate bg-paper py-28 text-brand-ink max-lg:overflow-x-clip">
       <span aria-hidden className="absolute -left-40 top-40 -z-10 h-[480px] w-[480px] rounded-full bg-[radial-gradient(circle,rgba(96,160,204,0.16),rgba(96,160,204,0)_65%)]" />
       <div className={WRAP}>
         <ServiceFaq
@@ -2190,7 +2190,7 @@ function Faq() {
           items={faqs}
           aside={
             /* Gus, pointing over at the questions */
-            <RevealOnView delay={200} from="left" className="relative mt-6 w-[380px]">
+            <RevealOnView delay={200} from="left" className="relative mt-6 w-[380px] max-lg:mx-auto max-md:w-[260px]">
               <span aria-hidden className="absolute bottom-10 left-6 h-[300px] w-[300px] rounded-full bg-[radial-gradient(circle,rgba(96,160,204,0.26),rgba(96,160,204,0)_68%)]" />
               <span aria-hidden className="absolute right-0 top-[26%] z-10 grid h-12 w-12 place-items-center rounded-full bg-brand-orange font-display text-[1.4rem] font-extrabold text-brand-navy shadow-[0_14px_28px_-12px_rgba(245,134,42,0.9)]">
                 ?
@@ -2201,7 +2201,7 @@ function Faq() {
                 width={755}
                 height={666}
                 loading="lazy"
-                className="relative block w-[340px] [mask-image:linear-gradient(180deg,#000_70%,transparent_98%)]"
+                className="relative block w-[340px] max-md:w-[230px] [mask-image:linear-gradient(180deg,#000_70%,transparent_98%)]"
               />
             </RevealOnView>
           }

@@ -68,7 +68,7 @@ export function ContactForm() {
 
   return (
     <section id="get-in-touch" aria-labelledby="contact-heading" className="relative z-10 scroll-mt-24 bg-white px-4 py-16 md:px-10 md:py-20">
-      <div className="relative mx-auto grid max-w-[1480px] gap-10 overflow-hidden rounded-[24px] border border-[rgba(96,160,204,0.32)] bg-[linear-gradient(120deg,#10366d_0%,#17376a_55%,#0d2a55_100%)] px-6 py-9 text-paper shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_30px_70px_-40px_rgba(16,54,109,0.75)] md:rounded-[28px] md:px-10 md:py-10 lg:grid-cols-[minmax(20rem,0.55fr)_minmax(0,1.45fr)] lg:gap-10">
+      <div className="relative mx-auto grid max-w-[1480px] grid-cols-[minmax(0,1fr)] gap-10 overflow-hidden rounded-[24px] border border-[rgba(96,160,204,0.32)] bg-[linear-gradient(120deg,#10366d_0%,#17376a_55%,#0d2a55_100%)] px-6 py-9 text-paper shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_30px_70px_-40px_rgba(16,54,109,0.75)] md:rounded-[28px] md:px-10 md:py-10 lg:grid-cols-[minmax(20rem,0.55fr)_minmax(0,1.45fr)] lg:gap-10">
         {/* faint mountain photograph + an orange glow, as on the Giving Back band */}
         <span
           aria-hidden

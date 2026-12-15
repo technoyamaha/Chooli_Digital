@@ -358,8 +358,17 @@ export function FloatingHeader({ standalone = false }: { standalone?: boolean } 
           812-987-7007
         </BrandButton>
         {/* the one primary CTA (brand board: "Talk About Your Business"; navy on orange) */}
-        <BrandButton href={LINKS.contact} size="sm">
-          Talk About Your Business
+        <BrandButton href={LINKS.contact} size="sm" ariaLabel="Talk About Your Business">
+          {/* phones: with the logo showing, the full label runs off the screen, so it shortens to the
+              pages' own "Let's Talk" */}
+          {standalone ? (
+            <>
+              <span className="sm:hidden">Let&rsquo;s Talk</span>
+              <span className="max-sm:hidden">Talk About Your Business</span>
+            </>
+          ) : (
+            'Talk About Your Business'
+          )}
         </BrandButton>
         </div>
       </header>
@@ -389,9 +398,10 @@ export function FloatingHeader({ standalone = false }: { standalone?: boolean } 
             if (!(e.target as HTMLElement).closest('a, button, [data-submenu]')) setOpen(false);
           }}
         >
-        <nav className="mx-auto flex h-full max-w-[1240px] items-center px-12 pb-10 pt-28">
-          <div className="grid w-full grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] items-stretch gap-16">
-          <div>
+        <nav className="mx-auto flex h-full max-w-[1240px] items-center px-12 pb-10 pt-28 max-lg:px-8 max-md:items-start max-md:overflow-y-auto max-md:px-6 max-md:pt-24">
+          <div className="grid w-full grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] items-stretch gap-16 max-lg:gap-10 max-md:grid-cols-1 max-md:gap-0">
+          {/* phones: one column; tapping a section with a submenu swaps the list for its submenu */}
+          <div className={submenuOpen ? 'max-md:hidden' : ''}>
             <ul className="space-y-0.5 md:space-y-1.5">
               {NAV.map((item, i) => {
                 const has = !!item.groups;
@@ -407,7 +417,10 @@ export function FloatingHeader({ standalone = false }: { standalone?: boolean } 
                       tabIndex={open ? 0 : -1}
                       aria-haspopup={has || undefined}
                       aria-expanded={has ? isActive : undefined}
-                      onFocus={() => {
+                      onFocus={(e) => {
+                        // keyboard focus opens the submenu; a tap's focus doesn't (its click does,
+                        // otherwise that same click would already follow the link)
+                        if (!e.currentTarget.matches(':focus-visible')) return;
                         keepSubmenu();
                         setActive(has ? item.label : null);
                       }}
@@ -460,14 +473,14 @@ export function FloatingHeader({ standalone = false }: { standalone?: boolean } 
           {/* submenu of the active item. The divider runs the full height of the main list,
               whether or not a submenu is open; the submenu is centred beside it. */}
           <div
-            className={`relative border-l transition-colors duration-500 ${submenuOpen ? 'border-white/15' : 'border-transparent'}`}
+            className={`relative border-l transition-colors duration-500 max-md:border-l-0 ${submenuOpen ? 'border-white/15' : 'border-transparent max-md:hidden'}`}
           >
             {/* default (no submenu open): a brand card - the logo, centred, and the contact details
                 from the live site (choolidigitalmarketing.com) */}
             <div
               data-submenu
               aria-hidden={!brandShown}
-              className={`absolute inset-0 flex items-center justify-center pl-6 transition-[opacity,transform,visibility] ease-[cubic-bezier(0.2,0.8,0.2,1)] ${brandShown ? 'visible translate-y-0 opacity-100 duration-500 delay-150' : 'invisible translate-y-3 opacity-0 duration-150'}`}
+              className={`absolute inset-0 flex items-center justify-center pl-6 max-md:hidden transition-[opacity,transform,visibility] ease-[cubic-bezier(0.2,0.8,0.2,1)] ${brandShown ? 'visible translate-y-0 opacity-100 duration-500 delay-150' : 'invisible translate-y-3 opacity-0 duration-150'}`}
             >
               <div className="glass-panel relative w-full max-w-[30rem] overflow-hidden rounded-[28px] px-10 md:max-w-[36rem] pb-9 pt-10">
                 {/* soft brand glow in the corner */}
@@ -519,8 +532,20 @@ export function FloatingHeader({ standalone = false }: { standalone?: boolean } 
                   data-submenu
                   aria-hidden={!shown}
                   onMouseEnter={keepSubmenu}
-                  className={`absolute inset-0 flex flex-col justify-center pl-14 transition-[opacity,transform,visibility] duration-[250ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] ${shown ? 'visible translate-x-0 opacity-100' : 'invisible translate-x-3 opacity-0'}`}
+                  className={`absolute inset-0 flex flex-col justify-center pl-14 max-lg:pl-10 max-md:relative max-md:inset-auto max-md:pl-0 transition-[opacity,transform,visibility] duration-[250ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] ${shown ? 'visible translate-x-0 opacity-100' : 'invisible translate-x-3 opacity-0 max-md:hidden'}`}
                 >
+                  {/* phones: back to the main list */}
+                  <button
+                    type="button"
+                    tabIndex={shown ? 0 : -1}
+                    onClick={() => setActive(null)}
+                    className="mb-6 inline-flex w-fit items-center gap-2 font-sans text-[0.82rem] font-extrabold uppercase tracking-[0.18em] text-paper/70 transition-colors hover:text-paper md:hidden"
+                  >
+                    <svg aria-hidden viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M19 12H5M11 6l-6 6 6 6" />
+                    </svg>
+                    Menu
+                  </button>
                   {item.heading ? (
                     <p className="mb-5 font-sans text-[0.82rem] font-extrabold uppercase tracking-[0.18em] text-brand-orange md:text-[1rem] md:tracking-[0.1em]">
                       {item.heading}

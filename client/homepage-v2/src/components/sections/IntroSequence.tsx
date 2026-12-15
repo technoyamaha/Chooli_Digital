@@ -253,7 +253,7 @@ export function IntroSequence() {
         </div>
         {/* positioning paragraph, bottom-right, level with the headline */}
         {/* a navy glass card (like "A word from Gus"), so the text reads on the bright mist */}
-        <div ref={el.heroAside} data-reveal className="glass-panel absolute bottom-[16svh] right-[5.5vw] hidden max-w-[min(25rem,31vw)] rounded-[22px] px-7 py-6 md:block">
+        <div ref={el.heroAside} data-reveal className="glass-panel absolute bottom-[16svh] right-[5.5vw] hidden max-w-[min(25rem,31vw)] rounded-[22px] px-7 py-6 lg:block">
           <span aria-hidden className="block h-[3px] w-10 rounded-full bg-brand-orange" />
           <p className="relative mt-4 font-sans text-[clamp(1rem,1.1vw,1.12rem)] font-medium leading-relaxed text-white [text-shadow:0_1px_2px_rgba(4,26,53,0.35)]">
             {/* a non-breaking hyphen keeps "e-commerce" on one line */}

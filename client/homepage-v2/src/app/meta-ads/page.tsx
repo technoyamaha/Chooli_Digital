@@ -36,7 +36,7 @@ export const metadata: Metadata = {
 const IMG = '/homepage-v2/images';
 const CONTACT = `${LINKS.site}/contact`;
 const PAID_ADS = `${LINKS.site}/paid-ads`;
-const WRAP = 'mx-auto w-full max-w-[1280px] px-10';
+const WRAP = 'mx-auto w-full max-w-[1280px] px-10 max-lg:px-8 max-md:px-5';
 
 /* ------------------------------------------------------------------ icons */
 
@@ -185,9 +185,9 @@ function Heading({
 }) {
   return (
     <h2
-      className={`font-display ${size === 'md' ? 'text-[clamp(2.2rem,2.7vw,2.9rem)]' : 'text-[clamp(2.5rem,3.3vw,3.5rem)]'} font-extrabold leading-[1.1] tracking-[-0.03em] ${light ? 'text-white' : 'text-brand-navy'} ${className}`}
+      className={`font-display ${size === 'md' ? 'text-[clamp(2.2rem,2.7vw,2.9rem)]' : 'text-[clamp(2.5rem,3.3vw,3.5rem)]'} max-md:text-[2.05rem] font-extrabold leading-[1.1] tracking-[-0.03em] ${light ? 'text-white' : 'text-brand-navy'} ${className}`}
     >
-      {top}
+      {top}{' '}
       <br />
       <span className="text-brand-orange">{accent}</span>
     </h2>
@@ -239,9 +239,9 @@ function Chip({ children, tone = 'light', className = '' }: { children: ReactNod
 function Banner() {
   return (
     <SummitBanner>
-      <div className={`${WRAP} flex h-full flex-col justify-end pb-16`}>
+      <div className={`${WRAP} flex h-full flex-col justify-end pb-16 max-lg:pt-[calc(max(680px,90svh)*0.68)] max-md:pb-12`}>
         <nav aria-label="Breadcrumb" className="self-start rounded-full bg-white/80 px-5 py-2.5 shadow-[0_10px_24px_-16px_rgba(16,54,109,0.6)] ring-1 ring-inset ring-[#dbe7f2] backdrop-blur-md">
-          <ol className="flex items-center gap-2 font-sans text-[0.8rem] font-extrabold uppercase tracking-[0.16em] text-brand-navy/70">
+          <ol className="flex items-center gap-2 font-sans text-[0.8rem] font-extrabold uppercase tracking-[0.16em] text-brand-navy/70 max-md:flex-wrap max-md:gap-x-1.5 max-md:gap-y-1 max-md:text-[0.66rem] max-md:tracking-[0.1em] max-md:[&>li]:whitespace-nowrap">
             <li>
               <a href="/homepage-v2/" className="transition-colors hover:text-brand-orange">
                 Home
@@ -264,9 +264,9 @@ function Banner() {
           </ol>
         </nav>
 
-        <div className="mt-6 grid grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] items-end gap-14">
-          <h1 className="font-display text-[clamp(2.7rem,3.5vw,3.8rem)] font-extrabold leading-[1.05] tracking-[-0.035em] text-brand-navy">
-            Facebook &amp; Instagram Ads for
+        <div className="mt-6 grid grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] max-lg:grid-cols-1 items-end gap-14 max-lg:gap-10">
+          <h1 className="font-display text-[clamp(2.7rem,3.5vw,3.8rem)] max-md:text-[2.35rem] font-extrabold leading-[1.05] tracking-[-0.035em] text-brand-navy">
+            Facebook &amp; Instagram Ads for{' '}
             <br />
             <span className="text-brand-orange">Louisville and Southern Indiana</span>
           </h1>
@@ -601,12 +601,12 @@ function Intro() {
   return (
     <section className="relative isolate overflow-hidden bg-[linear-gradient(180deg,#ffffff_0%,#f7f9fc_100%)] pb-20 pt-28">
       <div className={WRAP}>
-        <div className="grid grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] items-center gap-16">
+        <div className="grid grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] max-lg:grid-cols-1 items-center gap-16 max-lg:gap-10">
           <ReelStage />
           <div>
             <RevealOnView>
               <p className="font-display text-[clamp(2.2rem,2.7vw,2.9rem)] font-extrabold leading-[1.12] tracking-[-0.03em] text-brand-navy">
-                That&rsquo;s What Facebook and
+                That&rsquo;s What Facebook and{' '}
                 <br />
                 <span className="text-brand-orange">Instagram Do Well.</span>
               </p>
@@ -629,7 +629,7 @@ function Intro() {
                   Do you sell the shelf by itself, or are you hoping it starts a conversation about a whole kitchen?
                 </p>
               </div>
-              <div aria-hidden className="mt-5 grid grid-cols-2 gap-3 pl-[60px]">
+              <div aria-hidden className="mt-5 grid grid-cols-2 max-md:grid-cols-1 gap-3 pl-[60px] max-md:pl-0">
                 {[
                   { icon: 'cart' as const, label: 'The Shelf by Itself' },
                   { icon: 'chat' as const, label: 'A Whole Kitchen' },
@@ -650,7 +650,7 @@ function Intro() {
         </div>
 
         {/* the four things we do, as one process band */}
-        <ol aria-hidden className={`relative mt-20 grid grid-cols-4 overflow-hidden rounded-[28px] ${NAVY_PANEL} text-white shadow-[0_40px_80px_-44px_rgba(16,54,109,0.95)]`}>
+        <ol aria-hidden className={`relative mt-20 grid grid-cols-4 max-lg:grid-cols-2 max-md:grid-cols-1 overflow-hidden rounded-[28px] ${NAVY_PANEL} text-white shadow-[0_40px_80px_-44px_rgba(16,54,109,0.95)]`}>
           <span className="pointer-events-none absolute -right-24 -top-28 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(245,134,42,0.28),rgba(245,134,42,0)_65%)]" />
           {INTRO_STEPS.map((s, i) => (
             <RevealOnView as="li" key={s.label} delay={i * 160} className={`relative flex flex-col p-7 ${i ? 'border-l border-white/10' : ''} ${i === 3 ? 'bg-white/[0.05]' : ''}`}>
@@ -805,7 +805,7 @@ function BriefBoard() {
       </div>
       <ol className="divide-y divide-dashed divide-[#dbe6f1]">
         {rows.map((r, i) => (
-          <RevealOnView as="li" key={r.q} delay={200 + i * 220} className="grid grid-cols-[auto_minmax(32px,1fr)_210px] items-center gap-3 px-7 py-5">
+          <RevealOnView as="li" key={r.q} delay={200 + i * 220} className="grid grid-cols-[auto_minmax(32px,1fr)_210px] items-center gap-3 px-7 py-5 max-md:grid-cols-1 max-md:px-5">
             <div className="flex items-start gap-3">
               <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#eef3f9] text-brand-navy ring-1 ring-inset ring-[#dbe7f2]">
                 <Icon name="user" className="h-4 w-4" stroke={2.2} />
@@ -814,7 +814,7 @@ function BriefBoard() {
                 {r.q}
               </span>
             </div>
-            <span className="flex items-center text-brand-orange">
+            <span className="flex items-center text-brand-orange max-md:hidden">
               <span className="h-0 flex-1 border-t-2 border-dashed border-brand-orange/70" />
               <Icon name="chevron" className="-ml-1 h-4 w-4" stroke={3} />
             </span>
@@ -837,7 +837,7 @@ function BriefBoard() {
 /** after the ad, two ways it can go: the next screen shows the finished kitchen and a way to ask, or the money goes on people who just want a shelf */
 function NextScreen() {
   return (
-    <div aria-hidden className="relative grid w-full grid-cols-[150px_64px_minmax(0,1fr)] items-start">
+    <div aria-hidden className="relative grid w-full grid-cols-[150px_64px_minmax(0,1fr)] items-start max-md:grid-cols-[112px_28px_minmax(0,1fr)]">
       {/* the ad */}
       <div className="relative z-10 pt-4">
         <div className="overflow-hidden rounded-[16px] bg-white shadow-[0_24px_40px_-22px_rgba(6,22,48,0.9)]">
@@ -886,7 +886,7 @@ function NextScreen() {
             <span className="font-display text-[0.8rem] font-extrabold text-brand-navy">The Finished Kitchen</span>
             <span className="ml-auto h-2.5 w-20 rounded-full bg-white" />
           </div>
-          <div className="grid grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] items-stretch">
+          <div className="grid grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] max-lg:grid-cols-1 items-stretch">
             <KitchenArt />
             <div className="flex flex-col justify-center gap-2 p-3">
               <span className="h-5 rounded-[6px] bg-[#f1f5f9] ring-1 ring-inset ring-[#e3ebf4]" />
@@ -941,7 +941,7 @@ function FromYourTeam() {
       <div aria-hidden className="absolute inset-0 -z-10 bg-cover bg-[center_40%]" style={{ backgroundImage: `url('${IMG}/how-we-work-bg.webp')` }} />
       <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,#ffffff_0%,rgba(247,249,252,0.75)_40%,rgba(247,249,252,0.8)_75%,#f7f9fc_100%)]" />
       <div className={WRAP}>
-        <div className="grid grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] items-center gap-16">
+        <div className="grid grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] max-lg:grid-cols-1 items-center gap-16 max-lg:gap-10">
           <RevealOnView>
             <Heading top="What Do We Need" accent="From Your Team?" />
             <p className={`${BODY} mt-7`}>
@@ -958,10 +958,10 @@ function FromYourTeam() {
         <RevealOnView
           as="article"
           delay={100}
-          className={`relative mt-10 grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] overflow-hidden rounded-[30px] ${NAVY_PANEL} text-white shadow-[0_40px_80px_-40px_rgba(16,54,109,0.9)]`}
+          className={`relative mt-10 grid grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] max-lg:grid-cols-1 overflow-hidden rounded-[30px] ${NAVY_PANEL} text-white shadow-[0_40px_80px_-40px_rgba(16,54,109,0.9)]`}
         >
           <span aria-hidden className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(245,134,42,0.28),rgba(245,134,42,0)_65%)]" />
-          <div className="relative flex flex-col justify-center p-12">
+          <div className="relative flex flex-col justify-center p-12 max-md:p-6">
             <div aria-hidden className="flex items-center gap-2">
               {['Opening Shot', 'Copy', 'The Ad'].map((t, i) => (
                 <span key={t} className="flex items-center gap-2">
@@ -1106,11 +1106,11 @@ function WhoSees() {
         <RevealOnView className="text-center">
           <Heading top="Who Should" accent="See the Ad?" />
         </RevealOnView>
-        <div className="mt-14 grid grid-cols-2 gap-6">
+        <div className="mt-14 grid grid-cols-2 max-md:grid-cols-1 gap-6">
           <RevealOnView
             as="article"
             delay={100}
-            className="rounded-[28px] bg-white p-10 shadow-[0_30px_70px_-40px_rgba(16,54,109,0.6)] ring-1 ring-inset ring-[#e3ebf4] transition-transform duration-300 hover:-translate-y-1"
+            className="rounded-[28px] bg-white p-10 max-md:p-6 shadow-[0_30px_70px_-40px_rgba(16,54,109,0.6)] ring-1 ring-inset ring-[#e3ebf4] transition-transform duration-300 hover:-translate-y-1"
           >
             <AreaArt />
             <p className={`${BODY} mt-7`}>
@@ -1122,7 +1122,7 @@ function WhoSees() {
             as="article"
             delay={250}
             from="right"
-            className={`group relative overflow-hidden rounded-[28px] ${NAVY_PANEL} p-10 text-white shadow-[0_30px_60px_-36px_rgba(16,54,109,0.9)] transition-transform duration-300 hover:-translate-y-1`}
+            className={`group relative overflow-hidden rounded-[28px] ${NAVY_PANEL} p-10 max-md:p-6 text-white shadow-[0_30px_60px_-36px_rgba(16,54,109,0.9)] transition-transform duration-300 hover:-translate-y-1`}
           >
             <span aria-hidden className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(245,134,42,0.3),rgba(245,134,42,0)_65%)]" />
             <div className="relative">
@@ -1294,7 +1294,7 @@ function WhichAd() {
         <RevealOnView>
           <Heading light top="How Do We Decide Which" accent="Ad to Keep Running?" />
         </RevealOnView>
-        <div className="mt-12 grid grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] items-center gap-16">
+        <div className="mt-12 grid grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] max-lg:grid-cols-1 items-center gap-16 max-lg:gap-10">
           <RevealOnView delay={100}>
             <p className={BODY_LIGHT}>
               Say you run a toy store. We could show the box a model train kit comes in, or run a ten-second clip of the finished train rounding the track. Same kit,
@@ -1305,7 +1305,7 @@ function WhichAd() {
 
           {/* the test: two ads, everything else the same */}
           <RevealOnView delay={150} from="right" className="rounded-[28px] bg-white/[0.06] p-8 ring-1 ring-inset ring-white/12 backdrop-blur-sm">
-            <div aria-hidden className="grid grid-cols-2 gap-6">
+            <div aria-hidden className="grid grid-cols-2 max-md:grid-cols-1 gap-6">
               <AdCard letter="A" label="The Box">
                 <KitBoxArt />
               </AdCard>
@@ -1318,7 +1318,7 @@ function WhichAd() {
                 </div>
               </AdCard>
             </div>
-            <div aria-hidden className="mt-6 grid grid-cols-4 gap-2">
+            <div aria-hidden className="mt-6 grid grid-cols-4 max-md:grid-cols-2 gap-2">
               {['Same Kit', 'Same Price', 'Same Audience', 'Same Product Page'].map((s) => (
                 <span key={s} className="flex items-center justify-center gap-1.5 rounded-[12px] bg-white/[0.08] px-2 py-2.5 text-center font-display text-[0.8rem] font-extrabold leading-tight text-white ring-1 ring-inset ring-white/10">
                   <span className="text-brand-orange">=</span>
@@ -1329,7 +1329,7 @@ function WhichAd() {
           </RevealOnView>
         </div>
 
-        <div className="mt-16 grid grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] items-center gap-16">
+        <div className="mt-16 grid grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] max-lg:grid-cols-1 items-center gap-16 max-lg:gap-10">
           <RevealOnView delay={100} from="left" className="group">
             <WeeklyReview />
           </RevealOnView>
@@ -1438,9 +1438,9 @@ function LeadFlip() {
     { title: 'Per Booked Job', key: 'perJob', max: 300, winner: 1, tone: 'bg-brand-orange' },
   ];
   return (
-    <div aria-hidden className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-8 border-t border-[#e3ebf4] bg-[#f7f9fc] px-9 py-8">
+    <div aria-hidden className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-8 border-t border-[#e3ebf4] bg-[#f7f9fc] px-9 py-8 max-md:grid-cols-1 max-md:gap-5 max-md:px-5 max-md:py-6">
       {groups.map((g, gi) => (
-        <div key={g.title} className={gi ? 'col-start-3' : ''}>
+        <div key={g.title} className={gi ? 'col-start-3 max-md:col-start-auto' : ''}>
           <div className="flex items-center justify-between">
             <span className={LEAD_HEAD}>{g.title}</span>
             <span className={`inline-flex items-center gap-1.5 font-display text-[0.8rem] font-extrabold ${gi ? 'text-brand-orange' : 'text-brand-sky'}`}>
@@ -1465,7 +1465,7 @@ function LeadFlip() {
         </div>
       ))}
       {/* the turn between the two */}
-      <span className="col-start-2 row-start-1 grid h-12 w-12 place-items-center rounded-full bg-white text-brand-orange shadow-[0_10px_24px_-12px_rgba(16,54,109,0.6)] ring-1 ring-inset ring-[#dbe7f2]">
+      <span className="col-start-2 row-start-1 grid h-12 w-12 place-items-center rounded-full bg-white text-brand-orange max-md:col-start-1 max-md:row-start-2 max-md:rotate-90 max-md:justify-self-center shadow-[0_10px_24px_-12px_rgba(16,54,109,0.6)] ring-1 ring-inset ring-[#dbe7f2]">
         <Icon name="arrow" className="h-5 w-5" stroke={2.6} />
       </span>
     </div>
@@ -1476,6 +1476,9 @@ function LeadFlip() {
 function LeadTable() {
   return (
     <RevealOnView className="group mt-14 overflow-hidden rounded-[28px] bg-white shadow-[0_40px_80px_-46px_rgba(16,54,109,0.6)] ring-1 ring-inset ring-[#e3ebf4]">
+      {/* below 1024 px the six columns don't fit: the table keeps its width and scrolls sideways */}
+      <div className="max-lg:overflow-x-auto">
+      <div className="max-lg:min-w-[920px]">
       <div aria-hidden className={`${LEAD_GRID} border-b border-[#e3ebf4] bg-[linear-gradient(120deg,#1f4f8f,#17376a_60%,#0d2a55)] px-9 py-4`}>
         {['Ad', 'Spend', 'Inquiries', 'Booked', 'Per Inquiry', 'Per Job'].map((h, i) => (
           <span key={h} className={`font-sans text-[0.72rem] font-extrabold uppercase tracking-[0.16em] ${i === 5 ? 'pl-4 text-brand-orange' : 'text-white/70'}`}>
@@ -1487,6 +1490,8 @@ function LeadTable() {
         {LEAD_ADS.map((ad, i) => (
           <LeadRow key={ad.name} ad={ad} index={i} />
         ))}
+      </div>
+      </div>
       </div>
       <LeadFlip />
     </RevealOnView>
@@ -1529,7 +1534,7 @@ function CheaperLead() {
     <section className="relative isolate overflow-hidden bg-white py-28">
       <span aria-hidden className="absolute -right-40 top-24 -z-10 h-[560px] w-[560px] rounded-full bg-[radial-gradient(circle,rgba(245,134,42,0.1),rgba(245,134,42,0)_65%)]" />
       <div className={WRAP}>
-        <div className="grid grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] items-center gap-16">
+        <div className="grid grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] max-lg:grid-cols-1 items-center gap-16 max-lg:gap-10">
           <RevealOnView>
             <Tile icon="dollar" tone={TILE_ORANGE} />
             <Heading size="md" top="Does a Cheaper Lead" accent="Actually Cost You Less?" className="mt-6" />
@@ -1547,7 +1552,7 @@ function CheaperLead() {
 
         <RevealOnView
           delay={100}
-          className="mt-8 grid grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] items-center gap-12 rounded-[28px] bg-[linear-gradient(120deg,#f7f9fc,#eef4fa)] p-10 ring-1 ring-inset ring-[#e3ebf4]"
+          className="mt-8 grid grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] max-lg:grid-cols-1 items-center gap-12 max-lg:gap-8 rounded-[28px] bg-[linear-gradient(120deg,#f7f9fc,#eef4fa)] p-10 max-md:p-6 ring-1 ring-inset ring-[#e3ebf4]"
         >
           <div className="flex items-start gap-5">
             <Tile icon="calendar" tone={TILE_ORANGE} />
@@ -1638,7 +1643,7 @@ function Retargeting() {
         <JourneyStep icon="exit" tone="bg-[#e6edf5] text-brand-navy/60" title="Left" delay={350} />
 
         <JourneyStep icon="chat" tone="bg-brand-orange text-brand-navy" title="A Second Ad" delay={550}>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-2 max-md:grid-cols-1 gap-4">
             {/* the same photo, a fifth time */}
             <div className="rounded-[18px] bg-[#f7f9fc] p-4 ring-1 ring-inset ring-[#e3ebf4]">
               <div className="relative h-[112px]">
@@ -1696,10 +1701,10 @@ function LookedAndLeft() {
     <section className="relative isolate overflow-hidden py-28">
       <div aria-hidden className="absolute inset-0 -z-10 bg-cover bg-[center_60%]" style={{ backgroundImage: `url('${IMG}/how-we-work-bg.webp')` }} />
       <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,#ffffff_0%,rgba(247,249,252,0.8)_35%,rgba(247,249,252,0.82)_75%,#f7f9fc_100%)]" />
-      <div className={`${WRAP} grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-center gap-16`}>
+      <div className={`${WRAP} grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] max-lg:grid-cols-1 items-center gap-16 max-lg:gap-10`}>
         <RevealOnView>
           <Tile icon="return" tone={TILE_NAVY} />
-          <Heading size="md" top="What About People" accent={<span className="whitespace-nowrap">Who Looked and Left?</span>} className="mt-6" />
+          <Heading size="md" top="What About People" accent={<span className="whitespace-nowrap max-md:whitespace-normal">Who Looked and Left?</span>} className="mt-6" />
           <p className={`${BODY} mt-7`}>
             <span className="font-display text-[1.35rem] font-extrabold text-brand-navy">That&rsquo;s where retargeting can help.</span> A shopper who looked at a
             product may still be wondering whether it fits their space.{' '}
@@ -1719,18 +1724,18 @@ function LookedAndLeft() {
 
 function BeforeTheyBuy() {
   return (
-    <section className="relative isolate aspect-[1946/808] w-full overflow-hidden text-white">
+    <section className="relative isolate aspect-[1946/808] max-lg:aspect-auto w-full overflow-hidden text-white">
       <div aria-hidden className="absolute inset-0 -z-10 bg-cover bg-center" style={{ backgroundImage: `url('${IMG}/summit-cta-bg-new.webp')` }} />
       <div
         aria-hidden
-        className="absolute inset-0 -z-10 bg-[radial-gradient(48%_34%_at_50%_0%,rgba(23,55,106,0.55)_0%,rgba(23,55,106,0)_100%),linear-gradient(90deg,rgba(14,40,80,0.92)_0%,rgba(23,55,106,0.8)_28%,rgba(23,55,106,0.38)_46%,rgba(23,55,106,0)_62%)]"
+        className="absolute inset-0 -z-10 bg-[radial-gradient(48%_34%_at_50%_0%,rgba(23,55,106,0.55)_0%,rgba(23,55,106,0)_100%),linear-gradient(90deg,rgba(14,40,80,0.92)_0%,rgba(23,55,106,0.8)_28%,rgba(23,55,106,0.38)_46%,rgba(23,55,106,0)_62%)] max-lg:bg-[linear-gradient(180deg,rgba(14,40,80,0.9)_0%,rgba(23,55,106,0.84)_100%)]"
       />
-      <div className="absolute left-[8%] top-1/2 w-[38%] -translate-y-1/2">
+      <div className="absolute left-[8%] top-1/2 w-[38%] -translate-y-1/2 max-lg:static max-lg:mx-auto max-lg:w-auto max-lg:max-w-[640px] max-lg:translate-y-0 max-lg:px-8 max-lg:py-20 max-md:px-5 max-md:py-16">
         <RevealOnView from="left">
-          <h2 className="font-display text-[3vw] font-extrabold leading-[1.12] tracking-[-0.025em] [text-shadow:0_0.2vw_1.2vw_rgba(6,22,48,0.35)]">
-            What Do Customers
+          <h2 className="font-display text-[3vw] max-lg:text-[clamp(1.9rem,5.6vw,2.7rem)] max-md:whitespace-normal font-extrabold leading-[1.12] tracking-[-0.025em] [text-shadow:0_0.2vw_1.2vw_rgba(6,22,48,0.35)]">
+            What Do Customers{' '}
             <br />
-            Need to See
+            Need to See{' '}
             <br />
             <span className="text-brand-orange">Before They Buy?</span>
           </h2>
