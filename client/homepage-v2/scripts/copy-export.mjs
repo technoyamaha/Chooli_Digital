@@ -9,13 +9,23 @@ await cp(out, dist, { recursive: true });
 // On the live server a request for /homepage-v2/<route> finds that folder, gets a slash added
 // and then shows the CMS shell, because the folder has no index.html. So put a copy of each page
 // in its folder: /homepage-v2/seo and /homepage-v2/landing open at /homepage-v2/<route>/.
-for (const name of await readdir(out)) {
-  if (!name.endsWith('.html') || name.startsWith('_') || name === 'index.html' || name === '404.html') continue;
-  const route = name.slice(0, -'.html'.length);
-  const folder = await stat(new URL(`${route}/`, out)).catch(() => null);
-  if (!folder?.isDirectory()) continue;
-  await copyFile(new URL(name, out), new URL(`${route}/index.html`, dist));
+// Nested pages too (blog posts: out/blog/<slug>.html -> /homepage-v2/blog/<slug>/).
+async function pagesIntoFolders(dir) {
+  for (const entry of await readdir(new URL(dir, out), { withFileTypes: true })) {
+    const name = entry.name;
+    if (name.startsWith('_')) continue; // _next (scripts and styles), _not-found
+    if (entry.isDirectory()) {
+      await pagesIntoFolders(`${dir}${name}/`);
+      continue;
+    }
+    if (!name.endsWith('.html') || name === 'index.html' || name === '404.html') continue;
+    const route = `${dir}${name.slice(0, -'.html'.length)}`;
+    const folder = await stat(new URL(`${route}/`, out)).catch(() => null);
+    if (!folder?.isDirectory()) continue;
+    await copyFile(new URL(`${dir}${name}`, out), new URL(`${route}/index.html`, dist));
+  }
 }
+await pagesIntoFolders('');
 
 // the SEO page is also built for /seo-v2 (dist/seo-v2/index.html), for when the live server lets
 // that folder through without its trailing-slash redirect loop; until then the menu links
