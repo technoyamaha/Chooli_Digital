@@ -13,9 +13,11 @@ export interface CharacterHandle {
    * Deterministic pose: `phase` = walk cycles completed (fraction = position in cycle),
    * `walkWeight` 0..1 blends standing -> walking, `idleTime` = seconds into the idle clip.
    */
-  setPose: (phase: number, walkWeight: number, idleTime: number, gestureTime?: number, gestureWeight?: number) => void;
+  setPose: (phase: number, walkWeight: number, idleTime: number, gestureTime?: number, gestureWeight?: number, holdTime?: number, holdWeight?: number) => void;
   /** length of the gesture clip in seconds (0 if the model has none) */
   gestureDuration: number;
+  /** length of the second gesture, the one held after it (`clips.hold`; 0 if none) */
+  holdDuration: number;
   /** 0 = invisible, 1 = fully visible (fades the materials, drops the shadow when faint) */
   setOpacity: (opacity: number) => void;
   /**
@@ -37,7 +39,8 @@ const _pq = new THREE.Quaternion();
 
 export interface CharacterProps {
   url?: string;
-  clips?: { idle: string; walk: string; gesture?: string };
+  /** `hold`: an optional second gesture the parent can blend in after the first (the blog's Gus points, then folds his arms) */
+  clips?: { idle: string; walk: string; gesture?: string; hold?: string };
   scale?: number;
   facingOffset?: number;
   castShadow?: boolean;
@@ -80,7 +83,7 @@ export function normalizeClip(source: THREE.AnimationClip) {
 export const Character = forwardRef<CharacterHandle, CharacterProps>(function Character(
   {
     url = CHARACTER.url,
-    clips = CHARACTER.clips,
+    clips = CHARACTER.clips as NonNullable<CharacterProps["clips"]>,
     scale = CHARACTER.scale,
     facingOffset = CHARACTER.facingOffset,
     castShadow = true,
@@ -125,8 +128,10 @@ export const Character = forwardRef<CharacterHandle, CharacterProps>(function Ch
     const idle = idleClip ? mixer.clipAction(normalizeClip(idleClip)) : null;
     const walk = walkClip ? mixer.clipAction(normalizeClip(walkClip)) : null;
     const gesture = gestureClip ? mixer.clipAction(normalizeClip(gestureClip)) : null;
-    return { mixer, idle, walk, gesture };
-  }, [gltf, clips.idle, clips.walk, clips.gesture, url]);
+    const holdClip = clips.hold ? find(clips.hold) : undefined;
+    const hold = holdClip ? mixer.clipAction(normalizeClip(holdClip)) : null;
+    return { mixer, idle, walk, gesture, hold };
+  }, [gltf, clips.idle, clips.walk, clips.gesture, clips.hold, url]);
 
   useEffect(() => {
     gltf.scene.traverse((o) => {
@@ -197,7 +202,7 @@ export const Character = forwardRef<CharacterHandle, CharacterProps>(function Ch
 
   // actions are started here (not in useMemo) so React strict-mode remounts restart them
   useEffect(() => {
-    [rig.idle, rig.walk, rig.gesture].forEach((a) => {
+    [rig.idle, rig.walk, rig.gesture, rig.hold].forEach((a) => {
       if (!a) return;
       a.reset();
       a.play();
@@ -217,9 +222,16 @@ export const Character = forwardRef<CharacterHandle, CharacterProps>(function Ch
       get gestureDuration() {
         return rig.gesture ? rig.gesture.getClip().duration : 0;
       },
-      setPose(phase, walkWeight, idleTime, gestureTime = 0, gestureWeight = 0) {
-        const { mixer, idle, walk, gesture } = rig;
-        const g = gesture ? Math.min(1, Math.max(0, gestureWeight)) : 0;
+      get holdDuration() {
+        return rig.hold ? rig.hold.getClip().duration : 0;
+      },
+      setPose(phase, walkWeight, idleTime, gestureTime = 0, gestureWeight = 0, holdTime = 0, holdWeight = 0) {
+        const { mixer, idle, walk, gesture, hold } = rig;
+        let g1 = gesture ? Math.min(1, Math.max(0, gestureWeight)) : 0;
+        let h = hold ? Math.min(1, Math.max(0, holdWeight)) : 0;
+        // the two gestures share what the body clips give up
+        if (g1 + h > 1) [g1, h] = [g1 / (g1 + h), h / (g1 + h)];
+        const g = g1 + h;
         if (walk) {
           const d = walk.getClip().duration;
           const cycle = phase - Math.floor(phase);
@@ -233,7 +245,11 @@ export const Character = forwardRef<CharacterHandle, CharacterProps>(function Ch
         }
         if (gesture) {
           gesture.time = Math.min(gestureTime, gesture.getClip().duration);
-          gesture.setEffectiveWeight(g);
+          gesture.setEffectiveWeight(g1);
+        }
+        if (hold) {
+          hold.time = Math.min(holdTime, hold.getClip().duration);
+          hold.setEffectiveWeight(h);
         }
         mixer.update(0);
       },
